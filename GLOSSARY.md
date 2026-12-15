@@ -1,0 +1,130 @@
+# Steal&Sleeve
+
+Il vocabolario del gioco: un incrementale in cui si rubano bustine di carte collezionabili inventate, si spacchettano e si rivendono fino a comprare la villa.
+
+## Tempo di gioco
+
+**Giornata**:
+La fase a tempo in cui il giocatore ruba o compra nei **Negozi**; finisce quando i negozi chiudono.
+_Evita_: turno, livello
+
+**Sera**:
+La fase senza tempo dopo la **Giornata**, in cui si fa tutto ciò che non è rubare: spacchettare, vendere, costruire, comprare **Potenziamenti**.
+_Evita_: notte, fase magazzino
+
+**Cambio città**:
+Il ricominciare da capo in una nuova città dopo aver comprato l'**Obiettivo finale**, guadagnando **Notorietà**.
+_Evita_: reset, rinascita
+
+## Merce
+
+**Bustina**:
+Una confezione sigillata di 5 **Carte** dello stesso **Set**.
+_Evita_: pacchetto, pacchetto di carte, busta
+
+**Box**:
+Una scatola sigillata che contiene più **Bustine** dello stesso **Set**.
+_Evita_: display, cassa, scatola
+
+**Carta**:
+Una singola carta collezionabile, con una **Rarità** e un valore di mercato.
+_Evita_: figurina
+
+**Set**:
+Un'espansione di **Carte** con un tema e un nome propri; definisce il valore di **Bustine** e **Box**.
+_Evita_: espansione, serie, collezione
+
+**Rarità**:
+La categoria di valore di una **Carta**: Comune, Non comune, Rara, Ultra rara, Segreta, Leggendaria.
+
+**Copia**:
+Una **Carta** prodotta dal **Duplicatore** a partire da un originale; vale meno dell'originale e non conta per l'**Album**.
+_Evita_: clone, falso
+
+**Album**:
+La collezione personale di **Carte** del giocatore; completare un **Set** nell'album dà un bonus permanente.
+_Evita_: raccoglitore (che è il macchinario che ci mette le carte), collezione
+
+## Luoghi
+
+**Negozio**:
+Uno dei negozi di carte della strada, dove si ruba o si compra; ha un livello e una **Scorta**.
+_Evita_: store, shop
+
+**Tuo negozio**:
+Il negozio del giocatore a inizio strada: davanti il locale per i **Clienti**, dietro il **Retrobottega**.
+_Evita_: base, covo, magazzino
+
+**Retrobottega**:
+Lo spazio dietro il **Tuo negozio**, a griglia, che cresce di livello fino a diventare un capannone pieno di macchinari.
+_Evita_: magazzino (come nome del luogo), base, fabbrica
+
+**Scivolo**:
+Il punto all'ingresso del **Tuo negozio** dove si svuotano tasche e sacco; ciò che ci entra finisce nel **Deposito**.
+_Evita_: cestino, tubo, pickup
+
+**Deposito**:
+L'area del **Retrobottega** che contiene **Bustine** e **Box** non ancora aperti.
+_Evita_: inventario, magazzino
+
+**Ferramenta Industriale**:
+Il negozio di fronte al **Tuo negozio** dove si comprano i macchinari; aperta solo di **Sera**.
+_Evita_: negozio dei macchinari, shop
+
+**Obiettivo finale**:
+Il bene costosissimo da comprare per finire una città (la villa nella prima città).
+_Evita_: fine del gioco, trofeo
+
+## Furto e sorveglianza
+
+**Osservatore**:
+Chiunque possa scoprire un furto: commesso, controllore o telecamera.
+_Evita_: guardia (che è solo il controllore), nemico
+
+**Sospetto**:
+Quanto un **Osservatore** dubita del giocatore; quando è pieno l'osservatore viene a controllare.
+_Evita_: allerta, aggro
+
+**Flagrante**:
+L'essere visti direttamente mentre si ruba; costa un **Richiamo**.
+_Evita_: beccato, scoperto
+
+**Richiamo**:
+L'avvertimento che un **Negozio** dà dopo un **Flagrante**; al terzo scatta la **Cacciata**.
+_Evita_: strike, avvertimento
+
+**Cacciata**:
+L'essere accompagnati fuori da un **Negozio**, che resta chiuso al giocatore fino alla **Giornata** successiva.
+_Evita_: ban, espulsione
+
+**Scorta**:
+Le **Bustine** e i **Box** presenti in un **Negozio** in una **Giornata**; si rifornisce ogni mattina.
+_Evita_: stock, inventario
+
+## Vendita
+
+**Veicolo di vendita**:
+Il mezzo parcheggiato dietro il **Retrobottega** che porta la merce al grossista; parte dal pickup e arriva all'astronave.
+_Evita_: pickup (che è solo il primo veicolo), furgone
+
+**Cliente**:
+Un personaggio che entra nel **Tuo negozio** e compra dagli espositori, pagando più del grossista.
+_Evita_: compratore, acquirente
+
+## Progressione
+
+**Potenziamento**:
+Un miglioramento permanente comprato con i soldi (fino al **Cambio città**).
+_Evita_: upgrade, abilità
+
+**Sbustatore**:
+Un dipendente che apre **Bustine** a una scrivania del **Retrobottega**; si compra una volta sola.
+_Evita_: dipendente, operaio
+
+**Duplicatore**:
+Il macchinario che, con una certa probabilità, produce una **Copia** della **Carta** che riceve.
+_Evita_: fotocopiatrice, clonatore
+
+**Notorietà**:
+La valuta guadagnata col **Cambio città**, che compra bonus permanenti per tutte le città successive.
+_Evita_: prestigio (che è il sistema, non la valuta), fama
