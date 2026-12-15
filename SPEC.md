@@ -441,8 +441,8 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 **Come funziona**
 - Ogni carta originale che entra ha una **probabilità** di essere duplicata. Se va bene escono l'originale + una copia; se va male esce solo l'originale (non si perde niente).
 - La copia vale una **percentuale del valore** dell'originale (la "qualità della copia").
-- Sulla copia c'è un piccolo timbro **"COPIA"** e le varianti (olografica, full art) diventano normali, a meno di comprare l'Inchiostro olografico.
-- Effetto comico: nell'1% dei casi la copia esce stampata male e diventa una variante **Errore di stampa** (×5).
+- Sulla copia c'è un grosso timbro rosso e storto **"COPIA"** sull'illustrazione, riconoscibile anche sul nastro, e le varianti (olografica, full art) diventano normali, a meno di comprare l'Inchiostro olografico.
+- Effetto comico: nell'1% dei casi la copia esce stampata male e diventa una variante **Errore di stampa** (×5, §7.2).
 
 **Regole per non rompere l'economia**
 - **Una copia non si può duplicare** e **ogni originale si duplica una sola volta** (dopo il primo passaggio riceve il segno "già fotocopiata"). Senza queste regole basterebbe mettere 10 duplicatori in fila per moltiplicare le carte all'infinito.
@@ -483,9 +483,17 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 
 ### 7.2 Carta
 - **Nome**: parola inventata da sillabe (uguale in tutte le lingue) + titolo tradotto dal tema del set (es. "Brontolauro il Furibondo" / "Brontolauro the Furious").
-- **Creatura/illustrazione**: assemblata da parti modulari (corpo, occhi, bocca, corna/orecchie, accessorio) con palette dal tema del set — parti modellate in Blender o semplici sprite 2D; renderizzata su una texture via `SubViewport`.
+- **Creatura/illustrazione**: modellino 3D low-poly assemblato da parti modulari modellate in Blender, su una pedana con lo sfondo del set.
+  - **Parti comuni a tutti i set:** 8 corpi, 8 paia di occhi, 8 bocche, 8 corna/orecchie (32 modelli), più pose delle braccia, motivo sul corpo, sopracciglia e proporzioni variabili.
+  - **Parti proprie di ogni set:** 5 accessori da mettere in testa, 1 sfondo e la palette di colori. Un set nuovo costa quindi 6 modelli.
+  - La rarità **non** cambia la creatura.
 - **Tipo/elemento** (inventati e buffi): Fritto, Gommoso, Elettrico, Polveroso, Cosmico, Bagnato…
-- **Statistiche finte** (PS, Attacco) solo per gusto.
+- **Statistiche finte**: **Attacco** (stella arancione, a sinistra) e **Difesa** (scudo blu, a destra), solo per gusto: non cambiano il prezzo.
+- **Aspetto** (carta 512×716 px):
+  - tutta la carta ha il **colore della rarità**; in alto nome e icona del tipo, al centro l'illustrazione in una finestra quadrata, sotto Attacco, stelle e Difesa, in fondo sigla del set con numero e titolo;
+  - **da 1 a 6 stelle** ripetono la rarità, così non si legge solo dal colore;
+  - colori: Comune grigio, Non comune verde, Rara blu, Ultra rara viola, Segreta rosso, Leggendaria oro.
+- **Come si genera:** tutto parte dal seed della carta, quindi la stessa carta è sempre uguale. La creatura si fotografa con un `SubViewport`, la carta si disegna **una volta sola** e diventa una texture con mipmap, riusata da tutte le sue copie in scena. Nel prototipo: circa 20–45 ms per carta, quindi va fatto in anticipo e poche carte per fotogramma, non al momento dell'apertura. L'inquadratura si adatta all'altezza della creatura, così l'accessorio non finisce sotto il nome.
 - **Rarità** e probabilità (bustina da 5 carte, ultima carta = "slot raro"):
 
 | Rarità | Prob. nello slot raro | Valore base (set base) |
@@ -497,7 +505,10 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 | Segreta | 2,7% | 40 € |
 | **Leggendaria** | 0,3% | 250 € |
 
-- **Varianti** (moltiplicatori, cumulabili): Olografica ×2, Full art ×3, Errore di stampa ×5 (rarissima e divertente: nome sbagliato, colori invertiti).
+- **Varianti** (moltiplicatori, cumulabili):
+  - **Olografica ×2**: riflessi arcobaleno e brillantini che si muovono inclinando la carta, solo sull'illustrazione: il colore della rarità resta sempre leggibile.
+  - **Full art ×3**: **solo Segrete e Leggendarie**. L'illustrazione copre tutta la carta, senza bordo colorato; la rarità si legge dalle stelle, più grandi e del colore della rarità.
+  - **Errore di stampa ×5** (rarissima e divertente): un dato della carta è sbagliato, uno a caso fra nome storpiato, Attacco/Difesa assurdi (es. −7 e 9999) e illustrazione capovolta. **Il gioco non lo segnala**: sta al giocatore accorgersene. Lo smistatore programmabile può riconoscerlo (§6.4).
 
 ### 7.3 Prezzo di mercato
 `prezzo = valore_base_rarità × moltiplicatore_set × varianti × domanda × (qualità_copia se è una copia)`
@@ -945,6 +956,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Comprare è una scelta di stile, non deve per forza convenire (§3.5).
 - Obiettivo finale: comprare la villa in fondo alla strada (100 M €); sblocca il cambio città; un trofeo diverso per città (§2.1).
 - Prestigio con difficoltà crescente, tetto alla 3ª ripartenza (§9.8).
+- Aspetto delle carte: colore della rarità su tutta la carta più stelle, creature 3D low-poly da parti modulari; Full art solo per Segrete e Leggendarie; errori di stampa come dati sbagliati, non segnalati (§7.2).
 - Lingue: IT, EN, ES, FR, DE, PT-BR al lancio (§11).
 
 **Aperte:**

@@ -37,6 +37,22 @@ _Evita_: espansione, serie, collezione
 **Rarità**:
 La categoria di valore di una **Carta**: Comune, Non comune, Rara, Ultra rara, Segreta, Leggendaria.
 
+**Variante**:
+Una versione speciale di una **Carta** che ne moltiplica il valore: Olografica, **Full art** o **Errore di stampa**. Può averne più di una.
+_Evita_: edizione, versione
+
+**Full art**:
+La **Variante** in cui l'illustrazione copre tutta la **Carta**; esiste solo per Segrete e Leggendarie.
+_Evita_: carta intera, alternativa
+
+**Errore di stampa**:
+La **Variante** in cui un dato della **Carta** è sbagliato (nome, **Attacco** e **Difesa**, o illustrazione); il gioco non la segnala.
+_Evita_: carta difettosa, misprint
+
+**Attacco** e **Difesa**:
+I due numeri stampati sulla **Carta**, solo per gusto: non influenzano il valore.
+_Evita_: PS, statistiche, forza
+
 **Copia**:
 Una **Carta** prodotta dal **Duplicatore** a partire da un originale; vale meno dell'originale e non conta per l'**Album**.
 _Evita_: clone, falso
