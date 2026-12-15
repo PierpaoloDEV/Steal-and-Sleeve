@@ -10,4 +10,4 @@ Ticket: https://github.com/PierpaoloDEV/Steal-and-Sleeve/issues/5. Non va unito 
 
 **Tasti:** frecce ← → modo di aprire, ↑ ↓ livello di Mani da prestigiatore, Spazio tenuto raffica (in D dal livello 2), F soglia del freno, 2-6 rarità della prossima bustina, 7 olografica.
 
-**Audio:** i suoni sono sintetici. Lo strappo scelto è una registrazione (`tear.wav`, WAV mono di 0,57 s) che non è in questo branch: se il file c'è il prototipo lo usa, altrimenti suona la versione sintetica.
+**Audio:** lo strappo (`tear.wav`, 0,57 s) è una registrazione vera. Tutti gli altri suoni sono sintetici e provvisori.
