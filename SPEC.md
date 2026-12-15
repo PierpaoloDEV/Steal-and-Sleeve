@@ -886,6 +886,15 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Personaggi: corpo a "fagiolo"/capsula stilizzato con poche animazioni (idle, walk, point/"EHI!", push-out, unpack al banco).
 - Il retrobottega va modellato a **moduli** (pareti, pavimento a piastrelle della griglia) così si allarga a ogni livello senza rifare il modello.
 
+**Verificato con una prova reale (Blender 5.3.1 → Godot 4.8):**
+- Export: `export_format='GLB'`, `export_yup=True`, `export_apply=True` (modificatori applicati), `export_image_format='NONE'` (la palette **non** va dentro i `.glb`).
+- Scala 1:1 e origine alla base arrivano intatte. Assi: Blender (x, y, z) → Godot (x, z, −y); il lato che in Blender guarda verso −Y (vista frontale) in Godot guarda verso +Z, cioè il "fronte" dei modelli di Godot.
+- Suffissi: `-col` → mesh + `StaticBody3D` con forma concava; `-colonly` → solo `StaticBody3D` concavo (anche figlio di un'altra mesh); `-convcol` → mesh + forma convessa. Il suffisso sparisce dal nome del nodo (`shelf_small-col` → `shelf_small`).
+- **Palette unica:** se la texture è incorporata nel `.glb`, Godot ne estrae una copia per ogni modello. Quindi: una sola `res://assets/textures/palette.png`, un solo materiale `res://assets/materials/palette.tres` (filtro *Nearest*), e uno script di import (`res://scripts/import/palette_post_import.gd`, un `EditorScenePostImport`) che sostituisce ogni materiale chiamato `palette` con quello condiviso. Lo script è impostato come predefinito per tutte le scene importate (`[importer_defaults]` in `project.godot`), così vale per ogni nuovo `.glb` senza toccarlo a mano.
+- In Blender il materiale si chiama `palette` e la texture usa l'interpolazione *Closest*; le UV di ogni faccia puntano al centro di un quadratino della palette.
+- I sorgenti `.blend` stanno **fuori** da `res://` (per esempio in `blender/` alla radice del repo), altrimenti Godot prova a importarli da solo.
+- L'import funziona anche headless (`godot --headless --path . --import`), quindi la pipeline può girare in CI.
+
 **Lista asset iniziale (MVP):** scaffale, bancone, vetrinetta con anta, porta del negozio, facciata negozio (modulare con insegna), il tuo negozio (locale + retrobottega), scivolo, deposito, banco da lavoro, strada/marciapiede, pickup, bustina, box, chiave, personaggio commesso.
 **Dopo:** Ferramenta Industriale, nastro dritto/curva, baia di carico, scrivania, braccio meccanico, smistatori, cassetta carte, espositori, clienti, corriere in bici, drone, veicoli (furgone, camion, tir, elicottero, UFO, astronave).
 
