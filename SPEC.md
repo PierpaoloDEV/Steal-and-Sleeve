@@ -225,35 +225,57 @@ Ogni "osservatore" ha due zone:
 
 | Zona | Forma (valori base commesso) | Effetto se rubi qui |
 |---|---|---|
-| **Cono diretto** | 70°, 7 m | **Colto in flagrante** → +1 richiamo |
-| **Periferia** | 140°, 11 m (anello attorno al cono) | Il **sospetto** sale; oltre la soglia l'osservatore viene a controllarti |
+| **Cono diretto** | 60°, 6 m | Dopo **0,4 s** di grazia: **colto in flagrante** → +1 richiamo |
+| **Periferia** | 140°, 9 m (anello attorno al cono) | Il **sospetto** sale di 60%/s; oltre la soglia l'osservatore viene a controllarti |
 | Fuori | — | Nessun effetto |
 
+- **Attimo di grazia:** quando un commesso ti vede direttamente mentre rubi fa un "Ah!" che si sente anche di spalle. Se molli il tasto entro 0,4 s non c'è flagrante, ma il sospetto è salito.
+- Il cono segue la **testa**, che si gira prima del corpo. Se il commesso guarda in basso (telefono, cassa) vede solo al 30% della distanza.
 - Il cono è bloccato dagli scaffali (raycast di linea di vista).
-- **All'inizio i coni sono invisibili.** Il giocatore deve capire chi lo guarda dalla direzione della testa degli NPC, dall'icona "?" sopra un osservatore sospettoso e dalla lucina rossa delle telecamere.
+- **All'inizio i coni sono invisibili.** Il giocatore capisce chi lo guarda da:
+  - la direzione della testa degli NPC (visiera e nasone la rendono leggibile da lontano);
+  - l'icona sopra la testa: "?" gialla sospettoso, "?" arancione indaga, "!" rossa flagrante;
+  - passi e voce, che arrivano dalla posizione dell'NPC;
+  - gli **specchi antitaccheggio** tondi sopra gli scaffali: mentre rubi dai le spalle al negozio, e alzando gli occhi vedi dov'è il commesso. Ci sono in tutti i negozi fin dall'inizio;
+  - la lucina rossa delle telecamere.
+- Nessun indicatore "ti vedono" sull'HUD.
 - I coni diventano visibili con gli **Occhiali speciali** (§9.1.3): proiettati a terra, giallo = periferia, rosso = diretto.
 
 ### 4.2 Stati dell'osservatore (macchina a stati)
-1. **Tranquillo** — sta al bancone / fa il giro / sistema scaffali.
-2. **Sospettoso** (sospetto > 50%) — si gira verso di te, icona "?" sulla testa.
-3. **Indaga** (sospetto = 100%) — cammina verso di te e ti tiene nel cono diretto per ~6 s. Se rubi adesso → flagrante.
-4. **Flagrante** — "EHI!": ti confisca l'oggetto rubato, +1 richiamo, torna Tranquillo ma con sospetto che cala più lentamente.
-5. **Cacciata** — al **3° richiamo**: ti accompagna fuori, chiude la porta (animazione porta in faccia + cartello "CHIUSO"). **Il negozio resta chiuso per te fino a fine giornata** (né rubare né comprare).
+1. **Tranquillo** — segue il suo carattere (§4.4).
+2. **Sospettoso** (sospetto > 50%) — "Mh?", guarda per almeno 2 s dove ti ha visto l'ultima volta, icona "?".
+3. **Indaga** (sospetto = 100%) — cammina verso di te e ti tiene nel cono diretto per ~6 s. Se rubi adesso → flagrante. Poi se ne va e il sospetto scende al 25%. Se esci dal negozio lascia perdere.
+4. **Flagrante** — "EHI!": l'oggetto ti scappa di mano, vola al commesso e torna sullo scaffale; +1 richiamo. Dura ~1,5 s, in cui non puoi prendere un altro richiamo, poi ti fissa per 2 s. Il sospetto resta al 40% e per 20 s cala a metà velocità.
+5. **Cacciata** — al **3° richiamo**. **Il negozio resta chiuso per te fino a fine giornata** (né rubare né comprare). Due scene:
+   - **Accompagnato** (la prima cacciata della giornata): il commesso ti raggiunge, ti prende per il colletto e ti porta fuori camminando all'indietro davanti alla sua faccia arrabbiata; poi porta in faccia e cartello "CHIUSO" che dondola.
+   - **Lampo** (le successive nella stessa giornata): "FUORI!", lo schermo si chiude a cerchio, sei già seduto sul marciapiede e la porta sbatte. Circa 2 secondi.
 
-Il sospetto cala nel tempo se non fai nulla di strano (−10%/s fuori dalla vista).
+Il sospetto cala nel tempo se non fai nulla di strano: −10%/s fuori dalla vista, −5%/s se ti vede.
 
 ### 4.3 Richiami
 - Il limite è **sempre 3 richiami**, qualunque sia il livello del negozio (per ora; si potrà rivedere in bilanciamento).
+- Sono **del negozio**, non del singolo osservatore: con più commessi restano 3 in tutto.
 - I richiami si azzerano ogni giornata.
 
 ### 4.4 Chi sorveglia (in base al livello del negozio)
-| Livello negozio | Sorveglianza |
-|---|---|
-| 1 | 1 commesso al bancone, cono stretto, distratto (si gira spesso verso la cassa) |
-| 2 | commesso che fa giri tra gli scaffali |
-| 3 | + 1 **controllore** (guardia) che pattuglia |
-| 4 | + **telecamere** (1–2) con cono che oscilla; box dietro vetrina |
-| 5–6 | più controllori, telecamere extra, box dietro al bancone, chiave in punti più difficili; il Megastore (6) ha due piani di scaffali |
+I commessi hanno tre **caratteri**, con gli stessi coni e la stessa macchina a stati:
+
+| Carattere | Dove sta | Cosa fa da tranquillo | Come si batte |
+|---|---|---|---|
+| **Distratto** | al bancone | abitudini fisse: telefono (5–7,5 s) → sospiro → occhiata larga (3,2 s) → cassa (3,5–5,5 s) → occhiata | impari il ritmo |
+| **Curioso** | al bancone | alterna la cassa (3–5 s) a occhiate dirette a te (1,5–2 s). Il sospetto sale anche se corri davanti a lui (+25%/s) o sparisci dietro uno scaffale per più di 7 s (+9%/s); cala di 20%/s se guardi le bustine senza rubare | fai il cliente |
+| **Girovago** | tra gli scaffali | giro fisso a 1,25 m/s con pause di 2–3,5 s per sistemare; ogni tanto torna indietro ("Ah, già…") | ascolti i passi e tieni lo scaffale in mezzo |
+
+Più il negozio cresce, più commessi ci sono, mescolati:
+
+| Livello negozio | Commessi | Altra sorveglianza |
+|---|---|---|
+| 1 | 1 Distratto | — |
+| 2 | 1 Girovago | — |
+| 3 | Distratto + Girovago | 1 **controllore** (guardia) che pattuglia |
+| 4 | Curioso + Girovago | controllore + **telecamere** (1–2) con cono che oscilla a destra e a sinistra; box dietro vetrina |
+| 5 | Curioso + 2 Girovaghi | più controllori e telecamere, box dietro al bancone, chiave in punti più difficili |
+| 6 — Megastore | Curioso + Distratto ai banconi + 2 Girovaghi | come il 5, con più controllori e telecamere, e due piani di scaffali |
 
 **Telecamere:** cono che ruota avanti e indietro. Se ti riprendono mentre rubi → +1 richiamo *e* il controllore più vicino passa in "Indaga". Le telecamere non hanno periferia (o vedono o no).
 
@@ -943,7 +965,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - I sorgenti `.blend` stanno **fuori** da `res://` (per esempio in `blender/` alla radice del repo), altrimenti Godot prova a importarli da solo.
 - L'import funziona anche headless (`godot --headless --path . --import`), quindi la pipeline può girare in CI.
 
-**Lista asset iniziale (MVP):** scaffale, bancone, vetrinetta con anta, porta del negozio, facciata negozio (modulare con insegna), il tuo negozio (locale + retrobottega), scivolo, deposito, banco da lavoro, strada/marciapiede, pickup, bustina, box, chiave, personaggio commesso.
+**Lista asset iniziale (MVP):** scaffale, bancone, vetrinetta con anta, specchio antitaccheggio, porta del negozio, facciata negozio (modulare con insegna), il tuo negozio (locale + retrobottega), scivolo, deposito, banco da lavoro, strada/marciapiede, pickup, bustina, box, chiave, personaggio commesso.
 **Dopo:** Ferramenta Industriale, nastro dritto/curva, baia di carico, scrivania, braccio meccanico, smistatori, cassetta carte, espositori, clienti, corriere in bici, drone, veicoli (furgone, camion, tir, elicottero, UFO, astronave).
 
 ---
@@ -988,7 +1010,10 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Scorte dei negozi finite, rifornite ogni mattina (§3.7).
 - Moltiplicatori dei set per livello del negozio (§7.1) e curva di bilanciamento verso la villa (§8.1).
 - Sbustatori comprati una volta, tutti uguali, nessuno stipendio; scala di velocità poi bracci meccanici (§6.5, §9.6).
-- 3 richiami per qualunque negozio (§4.3).
+- 3 richiami per qualunque negozio, in tutto e non per commesso (§4.3).
+- Commessi con tre caratteri (Distratto, Curioso, Girovago), sempre più numerosi e mescolati col livello del negozio; 0,4 s di grazia prima del flagrante (§4.1, §4.4).
+- Specchi antitaccheggio sopra gli scaffali per capire chi ti guarda, nessun indicatore sull'HUD (§4.1).
+- Cacciata con scena completa la prima volta nella giornata, lampo le successive (§4.2).
 - Coni invisibili all'inizio, visibili con gli Occhiali speciali; i muri li bloccano anche negli occhiali (§9.1.3).
 - Comprare è una scelta di stile, non deve per forza convenire (§3.5).
 - Obiettivo finale: comprare la villa in fondo alla strada (100 M €); sblocca il cambio città; un trofeo diverso per città (§2.1).

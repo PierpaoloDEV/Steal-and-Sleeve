@@ -105,12 +105,20 @@ _Evita_: fine del gioco, trofeo
 Chiunque possa scoprire un furto: commesso, controllore o telecamera.
 _Evita_: guardia (che è solo il controllore), nemico
 
+**Carattere**:
+Il modo di comportarsi di un commesso: **Distratto** (abitudini fisse al bancone), **Curioso** (ti studia dal bancone) o **Girovago** (gira tra gli scaffali).
+_Evita_: tipo, personalità, IA
+
+**Specchio antitaccheggio**:
+Lo specchio tondo sopra gli scaffali di un **Negozio**, in cui il giocatore vede dove sono gli **Osservatori** mentre dà loro le spalle.
+_Evita_: specchio convesso, retrovisore
+
 **Sospetto**:
 Quanto un **Osservatore** dubita del giocatore; quando è pieno l'osservatore viene a controllare.
 _Evita_: allerta, aggro
 
 **Flagrante**:
-L'essere visti direttamente mentre si ruba; costa un **Richiamo**.
+L'essere visti direttamente mentre si ruba, senza smettere in tempo; costa un **Richiamo**.
 _Evita_: beccato, scoperto
 
 **Richiamo**:
