@@ -61,6 +61,14 @@ _Evita_: clone, falso
 La collezione personale di **Carte** del giocatore; completare un **Set** nell'album dà un bonus permanente.
 _Evita_: raccoglitore (che è il macchinario che ci mette le carte), collezione
 
+**Scalata**:
+Il momento in cui la **Carta** dello slot raro, ancora coperta, accende una stella alla volta fino alla sua **Rarità**, prima di girarsi.
+_Evita_: suspense, rivelazione
+
+**Raffica**:
+L'apertura a mano di **Bustine** una dopo l'altra tenendo premuto un tasto; si ferma da sola sulle **Carte** più rare.
+_Evita_: apertura automatica (che è quella di **Sbustatori** e macchinari), auto-open
+
 ## Luoghi
 
 **Negozio**:

@@ -360,8 +360,45 @@ L'espansione si compra come potenziamento (§9.6); la stanza si allarga con un'a
 Al livello 1 si gioca solo in prima persona. Dal livello 2 si può entrare in **modalità costruzione** (camera dall'alto, griglia, piazza/ruota/sposta/rimuovi), stile factory game molto semplificato.
 
 ### 6.2 Spacchettare a mano
-- Al **banco da lavoro** prendi una bustina dal deposito e la apri: animazione di apertura, le carte si rivelano una alla volta, brillantini e suono speciale sulle rare.
-- È lento ma divertente, ed è l'unico modo al livello 1. Potenziamento "Mani da prestigiatore" per aprire più in fretta.
+Al **banco da lavoro** apri le bustine del deposito. È lento ma divertente, ed è l'unico modo al livello 1 del retrobottega.
+
+**Come si apre una bustina**
+1. **Lo strappo:** la bustina arriva davanti a te; trascini il mouse verso destra, la pellicola resiste per un attimo, poi cede e si strappa insieme al suono. Un clic secco fa lo strappo da solo.
+2. **Le 4 carte normali** si distribuiscono da sole ai lati, già scoperte.
+3. **La scalata:** la carta dello slot raro resta coperta al centro e sopra si accendono le stelle una alla volta, con la nota che sale e la luce che prende il colore della rarità raggiunta. A ogni stella l'attesa si allunga (circa 0,15 s alla prima, 1 s alla sesta). Quando le stelle si fermano, la carta si gira.
+4. Un clic raccoglie tutto nel vassoio e arriva la bustina successiva.
+
+Il tempo si spende solo quando la carta è buona: una Non comune si vede in meno di mezzo secondo, una Leggendaria in circa 3,5 secondi.
+
+**Enfasi per rarità** (ogni gradino aggiunge qualcosa al precedente):
+
+| Rarità | Effetti quando si gira |
+|---|---|
+| Comune, Non comune | suono breve, pochi brillantini |
+| Rara | nome e valore in alto, tre note, luce blu |
+| Ultra rara | + il banco si scurisce, raggi dietro la carta, scossa leggera |
+| Segreta | + più brillantini e scossa più forte |
+| Leggendaria | + buio e mezzo secondo di silenzio prima di girarsi, pioggia di stelle, fanfara |
+
+- I brillantini escono da **dietro** la carta, così non coprono l'illustrazione.
+- **"NUOVA!"** compare sulle carte che mancano nell'album, errori di stampa compresi. Conta solo il numero della carta: se hai già la versione normale, l'errata non risulta nuova, altrimenti la scritta svelerebbe l'errore (§7.2).
+- **Suono dello strappo:** una registrazione vera, con piccole variazioni di tono e volume a ogni bustina.
+
+**La raffica:** tenendo premuto **Spazio** le bustine si aprono da sole una dopo l'altra. Si ferma da sola quando esce una carta **Ultra rara o superiore**, mostrata con la scena completa; per ripartire si lascia e si ripreme Spazio. La soglia si può cambiare da Rara a Leggendaria.
+
+**Mani da prestigiatore** (potenziamento, §9.6):
+
+| Livello | Effetto |
+|---|---|
+| 0 | una bustina alla volta |
+| 1 | animazioni più veloci (×1,4) |
+| 2 | ancora più veloci (×1,9) e sblocca la **raffica** |
+| 3 | **3 bustine insieme** (×2,2) |
+| 4 | **5 bustine insieme** (×2,6) |
+
+Con più bustine insieme le carte normali piovono direttamente nel vassoio e quelle degli slot rari fanno la scalata una accanto all'altra. Da Ultra rara in su la scena va sempre a velocità normale.
+
+Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0, circa 0,9 s in raffica al livello 2, 0,2–0,3 s in raffica al livello 4. **Da bilanciare:** la raffica è molto più veloce dei primi sbustatori (4 bustine al minuto), quindi il livello 2 non deve arrivare prima che l'automazione serva a qualcosa.
 
 ### 6.3 La Ferramenta Industriale (negozio dei macchinari)
 - È un negozio vero della strada, di fronte al tuo. Ci entri in prima persona, scegli dal catalogo al bancone e paghi.
@@ -716,7 +753,7 @@ I **macchinari** si comprano alla Ferramenta (§6.3); qui ci sono i potenziament
 |---|---|
 | **Espandi retrobottega** (livelli, §6.1) | più spazio, sblocca nuovi macchinari |
 | **Assumi sbustatore** (ognuno costa di più) | +1 dipendente, senza stipendio (serve una scrivania) |
-| **Mani da prestigiatore** (livelli) | apri più in fretta al banco da lavoro |
+| **Mani da prestigiatore** (4 livelli, §6.2) | apri più in fretta al banco; liv. 2 sblocca la raffica, liv. 3 e 4 aprono 3 e 5 bustine insieme |
 | **Deposito più grande** (livelli) | +capacità del deposito |
 | **Velocità sbustatori** (scala qui sotto) | gli sbustatori aprono più bustine al minuto |
 | **Bracci meccanici Mk2, Mk3** | potenziano tutti i bracci già piazzati |
@@ -796,7 +833,7 @@ La difficoltà sale alla 1ª, 2ª e 3ª ripartenza; **dalla 4ª in poi resta ugu
 **Fase sera**
 - Resoconto giornata (tabella animata, contatore che sale — molto "incrementale")
 - Menu potenziamenti a schede (Giocatore / Veicolo / Strada / Città / Crew / Magazzino / Clienti)
-- Banco da lavoro (rivelazione carta per carta)
+- Banco da lavoro (strappo, scalata delle stelle, raffica: §6.2)
 - Schermata di conferma partenza del veicolo, e pannello regole della Centralina
 - Catalogo della Ferramenta (al bancone del negozio, o dal Catalogo online)
 - Modalità costruzione magazzino (camera dall'alto, celle libere/occupate, pezzi da montare)
@@ -957,6 +994,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Obiettivo finale: comprare la villa in fondo alla strada (100 M €); sblocca il cambio città; un trofeo diverso per città (§2.1).
 - Prestigio con difficoltà crescente, tetto alla 3ª ripartenza (§9.8).
 - Aspetto delle carte: colore della rarità su tutta la carta più stelle, creature 3D low-poly da parti modulari; Full art solo per Segrete e Leggendarie; errori di stampa come dati sbagliati, non segnalati (§7.2).
+- Apertura delle bustine a mano: strappo con il mouse, carte normali distribuite da sole, scalata delle stelle sulla carta dello slot raro; raffica con freno da Ultra rara in su (§6.2).
 - Lingue: IT, EN, ES, FR, DE, PT-BR al lancio (§11).
 
 **Aperte:**
