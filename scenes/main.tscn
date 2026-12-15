@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cj52vgx8ba308"]
+
+[ext_resource type="Script" uid="uid://cmr63oxp00sjy" path="res://scripts/main.gd" id="1_main"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+tonemap_mode = 2
+ssao_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="CubeMat"]
+albedo_color = Color(1, 0.55, 0.15, 1)
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="CubeMesh"]
+material = SubResource("CubeMat")
+
+[sub_resource type="BoxShape3D" id="CubeShape"]
+
+[sub_resource type="StandardMaterial3D" id="GroundMat"]
+albedo_color = Color(0.3, 0.45, 0.35, 1)
+
+[sub_resource type="PlaneMesh" id="GroundMesh"]
+material = SubResource("GroundMat")
+size = Vector2(20, 20)
+
+[node name="Main" type="Node3D" unique_id=788880577]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2044519793]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1975297148]
+transform = Transform3D(0.8660253, -0.35355332, 0.35355374, 0, 0.70710725, 0.7071064, -0.50000024, -0.61237204, 0.61237276, -2.438344, 3.1374283, 1.2677975)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=243542824]
+transform = Transform3D(1, 0, 0, 0, 0.928477, 0.371391, 0, -0.371391, 0.928477, 0, 2.5, 4.5)
+
+[node name="Cube" type="StaticBody3D" parent="." unique_id=1944479975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Cube" unique_id=1701107077]
+mesh = SubResource("CubeMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Cube" unique_id=2031089187]
+shape = SubResource("CubeShape")
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=1335119738]
+mesh = SubResource("GroundMesh")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2032346114]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=595694009]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 400.0
+offset_bottom = 70.0
+theme_override_font_sizes/font_size = 36
+text = "Punti: 0"

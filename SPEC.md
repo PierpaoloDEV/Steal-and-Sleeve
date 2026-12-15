@@ -1,0 +1,942 @@
+# SPEC — "Steal&Sleeve"
+
+> Gioco incrementale 3D in prima persona: rubi (o compri) bustine di carte collezionabili inventate nei negozi della tua strada, le porti nel tuo negozio, le spacchetti nel retrobottega (che diventa un magazzino automatizzato), le vendi con un veicolo (dal pickup fino all'astronave) o ai clienti e reinvesti in potenziamenti, fino a una città intera di negozi da svaligiare.
+
+- **Engine:** Godot 4.8 (Forward+), GDScript
+- **Asset 3D:** Blender → export glTF (`.glb`) → Godot
+- **Stile grafico:** low-poly, colori piatti, poche texture (palette), leggibilità prima di tutto
+- **Piattaforma:** PC (mouse + tastiera), 1280×720 base, scalabile
+- **Lingue:** vedi §11
+- **Stato attuale della cartella:** progetto Godot vuoto con una scena di esempio (`scenes/main.tscn`, cubo cliccabile). Verrà sostituita.
+
+---
+
+## 1. Concept e tono
+
+Il giocatore ha un piccolo negozio all'inizio di una strada piena di negozi di carte collezionabili, e zero soldi. Il tono è leggero e comico: commessi impiccioni, carte dai nomi assurdi, un pickup scassato, clienti strambi. Nessuna violenza: se vieni scoperto ti cacciano e ti chiudono la porta in faccia, niente di più.
+
+Le carte **non** si ispirano a nessun brand esistente: sono generate proceduralmente (nomi, creature, rarità, valori) — vedi §7.
+
+---
+
+## 2. Core loop
+
+```
+┌──────────────────────── GIORNO (a tempo) ────────────────────────┐
+│  Si fa SOLO una cosa: RUBARE (o comprare) bustine e box          │
+│  Esci dal TUO NEGOZIO (inizio strada) → entri negli altri negozi │
+│  Mano, aspiratore, granate; la Banda ruba con te                 │
+│  Tasche piene → torni al tuo negozio → le svuoti nello SCIVOLO   │
+│     (o le consegni al Corriere / ai Droni)                       │
+│     → finiscono nel DEPOSITO del retrobottega                    │
+│  Se ti scoprono 3 volte → cacciato, quel negozio è chiuso a te   │
+│  Fine tempo: i negozi chiudono, torni a casa                     │
+└──────────────────────────────────────────────────────────────────┘
+                               ↓
+┌──────────────────────── SERA (senza tempo) ──────────────────────┐
+│  Resoconto del bottino della giornata                            │
+│  Tutto quello che NON è rubare si fa qui:                        │
+│  Spacchetti (a mano al banco, o con dipendenti/macchinari)       │
+│  Carichi il VEICOLO DI VENDITA → confermi → venduto all'ingrosso │
+│  Rifornisci gli espositori per i clienti                         │
+│  Compri macchinari alla FERRAMENTA (aperta la sera) e li piazzi  │
+│  Compri potenziamenti, allarghi il retrobottega                  │
+│  → "Inizia nuova giornata"                                       │
+└──────────────────────────────────────────────────────────────────┘
+
+  IN AUTOMATICO ANCHE DI GIORNO (senza che tu faccia niente),
+  una volta comprati: macchinari del retrobottega ·
+  vendita automatica del veicolo · clienti serviti dal tuo commesso
+```
+
+**Regola delle due fasi:**
+- **Giorno = solo furti.** Durante il giorno nel tuo negozio puoi solo svuotare le tasche nello Scivolo, appena entri dalla porta. Banco da lavoro, modalità costruzione, carico del veicolo, espositori e Ferramenta sono disponibili **solo di sera**.
+- **Sera = tutto il resto**, senza timer: finisci quando vuoi con "Inizia nuova giornata".
+- Le cose **automatiche** che hai comprato (macchinari, clienti col tuo commesso, vendita automatica) continuano a lavorare anche di giorno: non richiedono la tua presenza, quindi non ti distraggono dal rubare. All'inizio della partita non ce n'è nessuna e la sera fai tutto a mano.
+
+Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sbloccano negozi più ricchi (ma più sorvegliati), più automazione nel retrobottega e clienti migliori. All'inizio è tutto manuale; con i potenziamenti il negozio inizia a guadagnare anche mentre sei fuori a rubare (la parte *idle* dell'incrementale).
+
+### 2.1 Obiettivo finale: la Villa
+**Lore:** sei partito senza un soldo e vuoi diventare ricchissimo grazie alle carte. Il sogno è la **villa sulla collina** in fondo alla strada.
+
+- **Dove:** in fondo alla strada principale, su una collinetta, c'è la villa con un cartello **"IN VENDITA"**. Si vede già dal primo giorno, uscendo dal tuo negozio: è sempre lì a ricordarti l'obiettivo.
+- **Indicatore:** davanti al cancello c'è un grande **cartellone a termometro** che si riempie in base a quanti soldi hai rispetto al prezzo (es. "Hai il 12% del prezzo"). Lo stesso indicatore compare piccolo nel menu dei potenziamenti.
+- **Prezzo:** **100.000.000 €** nella prima città (vedi i conti in §8.1: circa 16 ore di gioco). Nelle città successive vale il moltiplicatore dei costi del prestigio (§9.8).
+- **Acquisto:** vai al cancello, parli con l'agente immobiliare, schermata di **conferma** ("Sei sicuro? Spenderai 100.000.000 €"). Comprarla è una scelta: puoi anche continuare ad accumulare prima di farlo.
+- **Finale:** breve scena di festa (entri nella villa, piscina piena di carte, fuochi d'artificio), poi la **schermata delle statistiche**: giorni impiegati, bustine rubate e comprate, volte in cui sei stato cacciato, carta più preziosa trovata, soldi guadagnati in totale. Poi i titoli di coda.
+- **Dopo il finale** il giocatore sceglie:
+  - **Continua in questa città**: gioco libero, nessun limite;
+  - **Cambia città**: il prestigio (§9.8). **Si sblocca solo comprando l'obiettivo finale.**
+
+**Un obiettivo diverso per ogni città** (tutti finiscono in una **Bacheca dei trofei** nel tuo negozio):
+
+| Città | Obiettivo finale |
+|---|---|
+| 1ª | Villa sulla collina |
+| 2ª | Yacht di lusso (ormeggiato al porto in fondo alla strada) |
+| 3ª | Castello |
+| 4ª e successive | Isola privata (stesso prezzo della 3ª, come la difficoltà) |
+
+---
+
+## 3. Fase GIORNO — la strada
+
+### 3.1 Layout
+- Una **strada centrale** con negozi ai due lati.
+- **A inizio strada c'è il tuo negozio**: davanti il locale (bancone, vetrine per i clienti — §5.4), dietro il retrobottega/magazzino (§6).
+- **In fondo alla strada principale c'è la Villa in vendita**, l'obiettivo finale (§2.1).
+- Di fronte al tuo negozio c'è la **Ferramenta Industriale**, il negozio dove si comprano macchinari e nastri per il retrobottega (§6.3). Lì non si ruba: è un fornitore onesto e sorvegliatissimo. È aperta **solo la sera**, quando gli altri negozi sono chiusi.
+- All'inizio ci sono **2 negozi** da svaligiare. Ogni potenziamento "Nuovo negozio" aggiunge un lotto lungo la strada; quando la strada è piena si sblocca una **nuova via** (quartiere), fino a formare una piccola città (§9.4).
+- Visuale: **prima persona** (serve per "mirare" la bustina e per lo stealth).
+
+### 3.2 Timer della giornata
+- Durata base: **4 minuti reali**; con "Sveglia presto" (12 livelli da +30 s) arriva a **10 minuti**.
+- Perché cresce: all'inizio ci sono 2 negozi e bastano pochi giri; a fine partita servono ~8–10 minuti per usare tutte le cariche di granata e l'aspiratore in 20 negozi (vedi §8.1).
+- Orologio in HUD (es. 09:00 → 19:00 in-game).
+- A **−60 s** suona la campanella dei negozi: "Si chiude tra un minuto!".
+- A tempo scaduto i negozi chiudono e hai **30 s** per rientrare nel tuo negozio. Ciò che hai ancora in tasca se non rientri in tempo **va perso** (incentivo a non fare l'ingordo all'ultimo secondo).
+
+### 3.3 Inventario del giocatore
+| Contenitore | Cosa contiene | Base | Note |
+|---|---|---|---|
+| **Tasche** | bustine rubate o comprate | 4 slot | potenziabile (giacca, cappotto, borsone) |
+| **Mani** | 1 oggetto "fisico" trasportato (bustina da comprare, box, chiave) | 1 | carrello da potenziamento |
+
+### 3.4 Svuotare le tasche: lo Scivolo
+- Quando le tasche sono piene l'HUD lo segnala: devi **tornare al tuo negozio**.
+- Appena entri c'è lo **Scivolo** (un tubo/cestone vicino alla porta): interazione "[E] Svuota tasche" → le bustine scivolano nel **Deposito** del retrobottega. Anche i box si buttano nello scivolo.
+- È un viaggio avanti e indietro: i potenziamenti (tasche più grandi, scarpe, e soprattutto **Corriere e Droni**, §9.5.1) servono a ridurlo.
+
+### 3.5 Due modi di ottenere la merce
+Rubare e comprare sono **due stili di gioco, a scelta del giocatore**. Comprare non deve per forza "convenire": è un'opzione divertente e sicura; rubare è più divertente e rischioso. All'inizio hai 0 €, quindi la prima giornata si ruba per forza.
+
+#### A) COMPRARE (sicuro, costa)
+1. Afferri la bustina dallo scaffale ("[F] Prendi" → la tieni in mano, visibile).
+2. La porti al **bancone**.
+3. Parli col commesso → schermata di pagamento → paghi.
+4. La bustina va in tasca come "pagata" e puoi uscire senza problemi.
+
+- Comprare **non** genera sospetto.
+- Uscire dal negozio con un oggetto **in mano non pagato** davanti a un commesso = flagrante.
+
+#### B) RUBARE (gratis, rischioso)
+1. Miri una bustina sullo scaffale → l'HUD mostra **"[E] Ruba"**.
+2. Tieni premuto: barra di furto (base **0,8 s**, riducibile con "Mani veloci").
+3. Completata la barra, la bustina finisce in tasca.
+
+L'esito dipende da chi ti vede **durante** la barra di furto (vedi §4).
+
+### 3.6 Box (merce di valore)
+- Un **box** contiene 10–36 bustine dello stesso set e vale di più della somma delle bustine sfuse (+ una "carta promo" garantita).
+- I box sono in una **vetrinetta chiusa a chiave** (o dietro al bancone nei negozi potenziati).
+- La **chiave** è nascosta nel negozio, in uno tra 3–5 punti scelti a caso ogni giornata (cassetto, retrobottega, sotto il registratore, giacca del commesso appesa, vaso…). Prenderla è a sua volta un furto (stessa meccanica, ma più lenta).
+- Il box **non entra in tasca**: lo porti in mano, ingombrante (velocità −40%). Se un commesso ti vede col box in mano non pagato → flagrante.
+- Il potenziamento "Borsone" permette di nascondere 1 box.
+- Il box si può anche **comprare**: lo porti al bancone dopo aver aperto la vetrinetta, oppure lo chiedi al commesso (prezzo pieno).
+
+### 3.7 Scorte dei negozi
+Ogni negozio ha una **scorta finita** di bustine e box, che si **rifornisce ogni mattina**. Potenziare un negozio lo rende più grande, con più scaffali, più merce e set più costosi (§7.1):
+
+| Livello negozio | Superficie | Bustine sugli scaffali | Box | Scorta totale (in bustine) |
+|---|---|---|---|---|
+| 1 | 8×8 m (64 m²) | 40 | 0 | 40 |
+| 2 | 10×10 m (100 m²) | 80 | 1 | 104 |
+| 3 | 14×12 m (168 m²) | 150 | 2 | 198 |
+| 4 | 18×14 m (252 m²) | 400 | 5 | 520 |
+| 5 | 24×18 m (432 m²) | 800 | 10 | 1.040 |
+| 6 — Megastore | 32×24 m (768 m²) | 1.600 | 20 | 2.080 |
+| Fiera (1 giorno a settimana) | 40×30 m (1.200 m²) | 2.500 | 40 | 3.460 |
+
+Le scorte sono il "tetto" di quanto si può rubare in una giornata: a fine partita (20 negozi, quasi tutti di livello 5–6) la città contiene circa **27.000 bustine al giorno**. Gli strumenti qui sotto servono a portarsene via il più possibile.
+
+### 3.8 Furti massicci
+Rubando una bustina alla volta si arriva a qualche decina di bustine al giorno. Per arrivare alle migliaia ci sono tre strumenti, in ordine di sblocco.
+
+#### A) Aspiratore (gadget)
+- Un aspirapolvere modificato, portato a spalla. Tieni premuto il tasto destro: aspira le bustine (e più avanti i box) davanti a te, in un **cono** di 60° fino al suo **raggio d'azione**.
+- **La capienza dell'aspiratore si somma alle tasche**: quando è pieno devi svuotarlo nello Scivolo o darlo a Corriere/Droni, come le tasche.
+- **È rumoroso:** mentre aspiri, il sospetto degli osservatori che ti hanno in periferia sale **3 volte più in fretta**. Se un osservatore ti vede direttamente mentre aspiri è un flagrante: +1 richiamo e ti confisca le ultime 10 bustine aspirate.
+
+| Potenziamento | Livelli | Costo indicativo |
+|---|---|---|
+| **Aspiratore** (sblocco: raggio 1,5 m, 2 bustine/s, capienza +10) | — | 3.000 € |
+| **Raggio d'azione** | 1,5 → 2,5 → 4 → 6 → 9 m | 8.000 € → 30.000 € → 150.000 € → 800.000 € |
+| **Potenza** (velocità di aspirazione) | 2 → 4 → 8 → 15 bustine/s | 10.000 € → 60.000 € → 400.000 € |
+| **Sacco più grande** (capienza, si somma alle tasche) | +10 → +25 → +60 → +150 → +400 | 5.000 € → 25.000 € → 120.000 € → 700.000 € |
+| **Silenziatore** (livelli) | il sospetto sale ×3 → ×2 → ×1,5 | 50.000 € → 500.000 € |
+| **Bocchettone largo** | aspira anche i box (un box = 10 posti nel sacco) | 100.000 € |
+
+**Formula** (quante bustine porti via con l'aspiratore in una giornata):
+
+```
+bustine per giro   = tasche + capienza del sacco
+durata di un giro  = (bustine per giro ÷ velocità) + tempo per svuotare (Scivolo o droni) + spostamenti
+bustine al giorno  = min( minuti dedicati ÷ durata di un giro × bustine per giro ,  scorta rimasta nei negozi )
+```
+
+Esempio di fine partita: sacco +400 con tasche 20 (420 bustine), 15 bustine/s → 28 s per riempirlo, più ~15 s tra uscire, consegnare ai droni e rientrare: **~570 bustine al minuto** finché ci sono bustine sugli scaffali.
+
+#### B) Granata risucchiatutto (gadget)
+- La lanci dentro un negozio (tasto G, si vede l'arco di lancio). Dopo 1,5 s si apre un **vortice** per 3 s: tutte le bustine e i box liberi nel **raggio** volano dentro e vengono teletrasportati direttamente nello **Scivolo** del tuo negozio (stessa tecnologia strana dell'UFO). Non passano dalle tasche.
+- I box chiusi in vetrinetta li risucchia solo il potenziamento **Risucchio potenziato** (rompe il vetro).
+- **Conseguenza:** fa un baccano enorme. Scatta l'allarme, vieni **cacciato subito** e il negozio è chiuso per te fino a domani. Quindi la granata è la "mossa finale" in un negozio, e ogni negozio si può granatare una volta al giorno.
+- Con **Granata silenziosa** l'allarme scatta solo se un osservatore ti vede lanciarla (cono diretto): il commesso si gira, vede gli scaffali vuoti e resta a bocca aperta.
+- Le **cariche** si ricaricano ogni mattina.
+
+**Formula del bottino di una granata:**
+
+`bustine risucchiate = scorta rimasta nel negozio × min(1, π × raggio² ÷ superficie del negozio)`
+
+(cioè la parte di negozio coperta dal vortice, al massimo tutto).
+
+| Potenziamento | Livelli | Costo indicativo |
+|---|---|---|
+| **Granata risucchiatutto** (sblocco, 1 carica, raggio 3 m) | — | 12.000 € |
+| **Raggio** | 3 → 5 → 8 → 12 → 18 m | 40.000 € → 150.000 € → 600.000 € → 2,5 M € |
+| **Cariche al giorno** | 1 → 2 → 3 → 5 → 8 → 12 | 30.000 € → 120.000 € → 500.000 € → 2 M € → 6 M € |
+| **Risucchio potenziato** | una tantum | 250.000 € |
+| **Granata silenziosa** | una tantum | 1 M € |
+
+Esempi: raggio 3 m in un negozio di livello 3 → 198 × (28 ÷ 168) ≈ **33 bustine**. Raggio 12 m in un negozio di livello 5 → lo svuota tutto: **1.040 bustine**. Raggio 18 m in un Megastore → lo svuota tutto: **2.080 bustine**.
+
+#### C) La Banda (furti automatici)
+- Assumi dei **ladri** (una tantum, senza stipendio come gli sbustatori), fino a 20.
+- Durante la giornata ogni ladro va da solo in un negozio aperto e ruba dalla sua scorta, a un ritmo fisso; a fine giornata porta tutto nel deposito.
+- Ogni ladro ha una probabilità di farsi beccare: in quel caso torna a casa a mani vuote per quel giorno.
+- Ruba dalla stessa scorta da cui rubi tu: se mandi la banda in un negozio e poi ci tiri una granata, la granata ne trova di meno.
+
+`bustine della banda al giorno = ladri × ritmo × durata della giornata (min) × (1 − probabilità di essere beccati)`
+
+| Potenziamento | Effetto |
+|---|---|
+| **Assumi ladro** (ognuno costa di più) | +1 ladro (base: 3 bustine/min, 20% di essere beccato) |
+| **Banda addestrata** (livelli) | ritmo 3 → 6 → 10 → 15 bustine/min |
+| **Banda furtiva** (livelli) | probabilità di essere beccati 20% → 10% → 5% |
+| **Capobanda** | ogni ladro ha anche una mini-granata al giorno (raggio 3 m) |
+
+Esempio di fine partita: 20 ladri × 15 bustine/min × 10 min × 95% ≈ **2.850 bustine al giorno**.
+
+---
+
+## 4. Stealth: commessi, controllori, telecamere
+
+### 4.1 Coni visivi
+Ogni "osservatore" ha due zone:
+
+| Zona | Forma (valori base commesso) | Effetto se rubi qui |
+|---|---|---|
+| **Cono diretto** | 70°, 7 m | **Colto in flagrante** → +1 richiamo |
+| **Periferia** | 140°, 11 m (anello attorno al cono) | Il **sospetto** sale; oltre la soglia l'osservatore viene a controllarti |
+| Fuori | — | Nessun effetto |
+
+- Il cono è bloccato dagli scaffali (raycast di linea di vista).
+- **All'inizio i coni sono invisibili.** Il giocatore deve capire chi lo guarda dalla direzione della testa degli NPC, dall'icona "?" sopra un osservatore sospettoso e dalla lucina rossa delle telecamere.
+- I coni diventano visibili con gli **Occhiali speciali** (§9.1.3): proiettati a terra, giallo = periferia, rosso = diretto.
+
+### 4.2 Stati dell'osservatore (macchina a stati)
+1. **Tranquillo** — sta al bancone / fa il giro / sistema scaffali.
+2. **Sospettoso** (sospetto > 50%) — si gira verso di te, icona "?" sulla testa.
+3. **Indaga** (sospetto = 100%) — cammina verso di te e ti tiene nel cono diretto per ~6 s. Se rubi adesso → flagrante.
+4. **Flagrante** — "EHI!": ti confisca l'oggetto rubato, +1 richiamo, torna Tranquillo ma con sospetto che cala più lentamente.
+5. **Cacciata** — al **3° richiamo**: ti accompagna fuori, chiude la porta (animazione porta in faccia + cartello "CHIUSO"). **Il negozio resta chiuso per te fino a fine giornata** (né rubare né comprare).
+
+Il sospetto cala nel tempo se non fai nulla di strano (−10%/s fuori dalla vista).
+
+### 4.3 Richiami
+- Il limite è **sempre 3 richiami**, qualunque sia il livello del negozio (per ora; si potrà rivedere in bilanciamento).
+- I richiami si azzerano ogni giornata.
+
+### 4.4 Chi sorveglia (in base al livello del negozio)
+| Livello negozio | Sorveglianza |
+|---|---|
+| 1 | 1 commesso al bancone, cono stretto, distratto (si gira spesso verso la cassa) |
+| 2 | commesso che fa giri tra gli scaffali |
+| 3 | + 1 **controllore** (guardia) che pattuglia |
+| 4 | + **telecamere** (1–2) con cono che oscilla; box dietro vetrina |
+| 5–6 | più controllori, telecamere extra, box dietro al bancone, chiave in punti più difficili; il Megastore (6) ha due piani di scaffali |
+
+**Telecamere:** cono che ruota avanti e indietro. Se ti riprendono mentre rubi → +1 richiamo *e* il controllore più vicino passa in "Indaga". Le telecamere non hanno periferia (o vedono o no).
+
+### 4.5 Rischio / ricompensa
+Potenziare un negozio = merce più costosa (set migliori, più box) **ma** più sicurezza. Se ti fanno cacciare dal negozio "ricco" devi ripiegare su quelli meno potenziati e guadagni meno: è la tensione centrale della fase giorno.
+
+---
+
+## 5. Deposito e vendite
+
+### 5.1 Deposito
+- Tutto quello che butti nello Scivolo (o che ti portano Corriere e Droni) finisce nel **Deposito** del retrobottega: bustine e box non ancora aperti, accumulati di giorno in giorno.
+- Dal deposito puoi: spacchettare (§6), caricare bustine/box sul veicolo per venderli sigillati, o mandarli sui nastri.
+
+### 5.2 Il veicolo di vendita (vendita all'ingrosso)
+- All'inizio è un **pickup scassato**, parcheggiato nel garage dietro il retrobottega.
+- Ci carichi dentro **carte, bustine sigillate e box**: a mano all'inizio, poi con il **Nastro al veicolo** (§6.3).
+- Vendita manuale: "[E] Parti a vendere" → schermata di **conferma** con riepilogo e valore stimato → confermi. Il veicolo parte, vende tutto a un grossista e **l'incasso arriva subito**; torna dopo il tempo di viaggio, durante il quale non puoi caricarlo.
+- A mano si fa partire **la sera**; di giorno parte solo in automatico, se hai la Centralina (§5.3).
+
+| Cosa vendi | Prezzo dal grossista | Spazio occupato |
+|---|---|---|
+| Carta | valore di mercato (§7.3) | 10 carte = 1 slot |
+| Bustina sigillata | ~70% del prezzo in negozio | 1 slot |
+| Box sigillato | ~75% del prezzo in negozio | 10 slot |
+
+- **Scommessa chiave:** vendere sigillato (sicuro) o aprire (rischio)? Il **Radar delle rare** (§9.1.2) serve proprio a decidere questo.
+
+#### Scala dei veicoli (ognuno sostituisce il precedente)
+| Tier | Veicolo | Capienza | Viaggio | Costo indicativo | Note |
+|---|---|---|---|---|---|
+| 0 | Pickup scassato | 40 slot | 30 s | — | tossisce quando parte |
+| 1 | Furgone | 120 slot | 30 s | 600 € | |
+| 2 | Camion | 400 slot | 40 s | 5.000 € | |
+| 3 | Tir | 1.200 slot | 50 s | 30.000 € | il rimorchio sporge dal garage |
+| 4 | Elicottero cargo | 3.000 slot | 20 s | 200.000 € | atterra su un eliporto sul tetto |
+| 5 | UFO | 10.000 slot | 8 s | 1,5 M € | carica la merce con un raggio traente |
+| 6 | Astronave | 40.000 slot | 5 s | 12 M € | decolla dal cortile con conto alla rovescia |
+| 7+ | Astronave +1, +2… | ×1,5 a livello | 5 s | ×3 a livello | per il loop infinito |
+
+Con il potenziamento **Secondo veicolo** puoi averne due: uno parte mentre l'altro è in viaggio.
+
+### 5.3 Vendita automatica
+- Si compra alla Ferramenta la **Centralina di spedizione** (§6.3): da quel momento il veicolo parte **da solo**, di giorno e di sera.
+- Regole impostabili dal giocatore:
+  - parti quando il carico è pieno almeno al **X%**;
+  - oppure parti ogni **N minuti**;
+  - non partire se il carico vale meno di **X €**.
+- Insieme a Nastro al veicolo e smistatori (§6.4), la catena "deposito → spacchettamento → smistamento → vendita" diventa completamente automatica.
+- La vendita manuale resta sempre possibile (pulsante "Parti adesso").
+
+### 5.4 I Clienti (vendita al dettaglio, da potenziamento)
+- Con il potenziamento **"Apri il bancone"** il locale davanti del tuo negozio si apre al pubblico **da subito, di giorno e di sera**.
+- Insieme al bancone arriva il **tuo commesso** (un NPC con un nome buffo), che sta in cassa e vende al posto tuo: tu non devi restare dietro al bancone.
+- Carte, bustine o box vanno negli **espositori**: li riempi a mano o con l'**Alimentatore espositori** (§6.3), un nastro che porta le carte dal retrobottega al negozio.
+- I clienti entrano, girano e comprano **pagando più del grossista**, ma con un ritmo limitato (clienti al minuto) e gusti diversi.
+
+| Cliente | Cosa cerca | Paga | Come si sblocca |
+|---|---|---|---|
+| **Ragazzino** | comuni e non comuni | +10% | base |
+| **Collezionista** | carte di un set preciso (lo dice entrando); **non compra copie** | +50% su quel set | base |
+| **Speculatore** | bustine e box sigillati | +30% | potenziamento "Scaffale sigillati" |
+| **Riccone** | solo Ultra rare o superiori; **non compra copie** | ×2 | potenziamento "Arredo di lusso" |
+| **Influencer** | compra a caso e ti fa pubblicità | prezzo pieno | raro, con "Insegna luminosa" |
+| **Turista** | qualunque cosa "tipica" | +20% | con "Nuova via" (città più grande) |
+
+L'**Influencer** porta +30% di clienti per il giorno dopo. Il **Collezionista** a volte fa un'offerta su una carta che hai nell'album (puoi rifiutare).
+
+### 5.5 Resoconto serale
+A inizio sera compare il resoconto della giornata: bustine e box portati a casa, incassi (veicolo + clienti), negozi da cui sei stato cacciato, record personali.
+
+---
+
+## 6. Il retrobottega che diventa magazzino (logistica)
+
+### 6.1 Lo spazio: griglia e livelli
+Il retrobottega è una **griglia di celle**. 1 cella = 1,5 m × 1,5 m (abbastanza per camminarci in prima persona).
+
+**Ingombro dei macchinari** (in celle):
+
+| Elemento | Ingombro |
+|---|---|
+| Nastro, curva, splitter, unione, cassetta carte, centralina | 1×1 |
+| Baia di carico, raccoglitore, nastro al veicolo, alimentatore espositori | 1×2 |
+| Scrivania sbustatore, braccio meccanico, smistatore per rarità | 2×2 |
+| Smistatore programmabile, **duplicatore** | 2×3 |
+| Linea di spacchettamento automatica | 3×5 |
+| *Fissi:* banco da lavoro (2), deposito (2), scivolo (1), porta del garage (1) | 6 in tutto (8 dal livello 4, porta del garage più larga) |
+
+**Come ho calcolato lo spazio:** `celle libere ≈ celle totali − elementi fissi − 25% di corridoi` (serve spazio per camminare e raggiungere i macchinari). Ogni livello è dimensionato per contenere comodamente quello che si sblocca in quella fase, con un piccolo margine: quando il layout tipico riempie la stanza, è il momento giusto per l'espansione successiva.
+
+| Livello | Nome | Dimensioni | Celle libere | Cosa si sblocca | Layout tipico che ci sta | Costo espansione |
+|---|---|---|---|---|---|---|
+| 1 | Stanzetta | 4×4 (16) | 0 | niente da comprare: solo il banco da lavoro | banco, deposito, scivolo | — (di partenza) |
+| 2 | Stanza | 6×6 (36) | ~21 | nastri, baia di carico, scrivania sbustatore, cassetta | 1 baia + **1–2 scrivanie** + ~8 nastri + 1 cassetta (~19 celle) | 300 € |
+| 3 | Piccolo magazzino | 10×8 (80) | ~54 | splitter, nastri veloci, smistatore per rarità, raccoglitore | 1 baia + 4 scrivanie + 1 smistatore + 2 cassette + raccoglitore + ~25 nastri (~51) | 2.500 € |
+| 4 | Magazzino | 14×11 (154) | ~107 | smistatore programmabile, nastro al veicolo, alimentatore espositori, centralina, **duplicatore** | 2 baie + 7 postazioni + 1 smistatore programmabile + **1 duplicatore** + nastro al veicolo + ~45 nastri (~98) | 15.000 € |
+| 5 | Grande magazzino | 20×15 (300) | ~217 | **bracci meccanici**, nastri express | 2 baie + 12 bracci + 3 smistatori + **2 duplicatori** + ~110 nastri (~198) | 90.000 € |
+| 6 | Capannone | 24×19 (456) | ~334 | **linea di spacchettamento automatica** | 4 linee + 15 bracci + smistatori + **3 duplicatori** (~318) | 750.000 € |
+| 7+ | Capannone +1… | +4 celle per lato | — | — | — | ×5 a livello |
+
+L'espansione si compra come potenziamento (§9.6); la stanza si allarga con un'animazione di muri che si spostano, e i macchinari già piazzati restano dove sono.
+
+Al livello 1 si gioca solo in prima persona. Dal livello 2 si può entrare in **modalità costruzione** (camera dall'alto, griglia, piazza/ruota/sposta/rimuovi), stile factory game molto semplificato.
+
+### 6.2 Spacchettare a mano
+- Al **banco da lavoro** prendi una bustina dal deposito e la apri: animazione di apertura, le carte si rivelano una alla volta, brillantini e suono speciale sulle rare.
+- È lento ma divertente, ed è l'unico modo al livello 1. Potenziamento "Mani da prestigiatore" per aprire più in fretta.
+
+### 6.3 La Ferramenta Industriale (negozio dei macchinari)
+- È un negozio vero della strada, di fronte al tuo. Ci entri in prima persona, scegli dal catalogo al bancone e paghi.
+- I pezzi comprati vengono consegnati nel retrobottega, in un'area **"Pezzi da montare"**; li piazzi in modalità costruzione.
+- Un pezzo smontato torna in "Pezzi da montare"; si può rivendere alla Ferramenta al 50%.
+- Il catalogo mostra anche i macchinari dei livelli futuri, con il lucchetto e il livello di retrobottega richiesto.
+- Potenziamento **Catalogo online**: compri direttamente dalla modalità costruzione senza attraversare la strada.
+
+| Macchinario | Cosa fa | Ingombro | Livello retrobottega | Prezzo indicativo |
+|---|---|---|---|---|
+| **Nastro trasportatore** | trasporta bustine o carte in una direzione | 1×1 | 2 | 10 € |
+| **Curva** | cambia direzione | 1×1 | 2 | 10 € |
+| **Baia di carico** | prende bustine dal deposito e le mette su un nastro (scegli tu: "manda 20 bustine del set X" o "tutto") | 1×2 | 2 | 100 € |
+| **Scrivania sbustatore** | uno sbustatore apre le bustine: ingresso bustine → uscita carte | 2×2 | 2 | 120 € (+ assumere lo sbustatore, §6.5) |
+| **Cassetta carte** | raccoglie le carte a fine nastro; se è piena il nastro si ferma | 1×1 | 2 | 40 € |
+| **Splitter / Unione** | divide un flusso in 2 / unisce 2 flussi | 1×1 | 3 | 80 € |
+| **Nastro veloce** | come il nastro, ×2 velocità | 1×1 | 3 | 40 € |
+| **Smistatore per rarità** | 2 uscite: carte ≥ rarità scelta da un lato, il resto dall'altro | 2×2 | 3 | 600 € |
+| **Raccoglitore** | mette le carte nell'album (collezione) | 1×2 | 3 | 300 € |
+| **Smistatore programmabile** | 3 uscite con regole impostabili (§6.4) | 2×3 | 4 | 4.000 € |
+| **Nastro al veicolo** | porta la merce dentro il veicolo di vendita | 1×2 (a muro, lato garage) | 4 | 1.500 € |
+| **Alimentatore espositori** | porta le carte agli espositori del negozio (serve "Apri il bancone") | 1×2 (a muro, lato negozio) | 4 | 2.500 € |
+| **Centralina di spedizione** | abilita la vendita automatica del veicolo (§5.3) | 1×1 | 4 | 10.000 € |
+| **Duplicatore di carte** | con una certa probabilità crea una copia della carta che riceve (§6.8) | 2×3 | 4 | 40.000 € |
+| **Braccio meccanico** | apre bustine da solo, molto più veloce di uno sbustatore | 2×2 | 5 | 8.000 € |
+| **Nastro express** | ×4 velocità | 1×1 | 5 | 150 € |
+| **Linea di spacchettamento automatica** | macchinario industriale tutto in uno: pesca dal deposito da sola (non serve la baia), apre e mette in fila le carte su un nastro (§6.5) | 3×5 | 6 | 120.000 € |
+
+### 6.4 Smistatori: dove va ogni carta
+Tre destinazioni tipiche: **Collezione** (raccoglitore/album), **Negozio** (alimentatore espositori → clienti), **Ingrosso** (nastro al veicolo).
+
+- **Smistatore per rarità** (semplice): una soglia, due uscite. Es. "Rara o superiore → uscita A, il resto → uscita B".
+- **Smistatore programmabile**: tre uscite e una lista di **regole** che il giocatore scrive in un pannello, valutate in ordine (la prima che corrisponde decide). Ogni regola = condizione → uscita.
+
+Condizioni disponibili:
+- **Manca nell'album** / **già nell'album** (l'opzione che chiedevi: separa le carte nuove da quelle che hai già);
+- rarità ≥ / ≤ X;
+- set X;
+- variante (olografica, full art, errore di stampa);
+- valore di mercato ≥ / ≤ X €;
+- richiesta dai clienti oggi (in tendenza);
+- **è una copia** / **è un originale** / **originale non ancora duplicato** (per il Duplicatore, §6.8);
+- **sempre** (regola finale per "tutto il resto").
+
+Esempio di configurazione:
+```
+1. Manca nell'album            → Collezione
+2. Valore ≥ 5 €                → Negozio   (i clienti pagano di più)
+3. Sempre                      → Ingrosso
+```
+
+### 6.5 Sbustatori e bracci meccanici
+- Gli **sbustatori** sono dipendenti tutti uguali. **Si comprano una volta sola** come un potenziamento ("Assumi sbustatore", ogni nuovo costa di più) e **non hanno stipendio**. Ognuno ha bisogno di una scrivania.
+- La loro velocità sale con la scala "Velocità sbustatori" (§9.6).
+- I **bracci meccanici** sono macchinari (Ferramenta, livello 5): non servono persone, sono molto più veloci e si potenziano con la scala "Bracci meccanici".
+- La **linea di spacchettamento automatica** è il passo finale: un grosso macchinario industriale, tipo catena di montaggio al contrario. Visivamente è un tunnel lungo con dentro rulli, lame che tagliano le bustine, ventose che separano le carte e una fila di carte che esce dall'altro lato.
+  - **Perché è più veloce:** dentro ci sono più stazioni in fila che lavorano contemporaneamente su bustine diverse, mentre un braccio ne apre una alla volta.
+  - **Perché conviene:** 300 bustine/min in 15 celle. Per fare lo stesso servono 5 bracci Mk3 (20 celle) più baie e nastri per alimentarli; la linea invece pesca dal deposito da sola.
+  - Costa molto (120.000 €) e si sblocca solo col capannone (livello 6).
+
+### 6.6 Flusso tipico (a metà partita)
+```
+Deposito → Baia di carico → nastro → [Scrivania o Braccio meccanico] → nastro → Smistatore programmabile
+                                                                          ├─ manca nell'album → Raccoglitore
+                                                                          ├─ Ultra rara o più → Duplicatore → originali + copie → Alimentatore espositori → clienti
+                                                                          └─ il resto → Nastro al veicolo → (Centralina) → vendita
+```
+Colli di bottiglia visibili (nastri che si intasano, scrivanie ferme, cassette piene, veicolo pieno) = gli obiettivi naturali dei potenziamenti.
+
+### 6.7 Simulazione
+- La logistica è simulata a tick discreti (es. 10 tick/s) su griglia, indipendentemente dal rendering.
+- **Gira sempre**, di giorno e di sera: mentre sei in strada a rubare, i macchinari che hai già piazzato continuano a lavorare, i clienti comprano e (con la Centralina) il veicolo vende. È la parte idle del gioco. Tu invece costruisci, spacchetti a mano e vendi a mano solo la sera (§2).
+
+### 6.8 Il Duplicatore di carte
+Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 40.000 €, 2×3 celle). Le carte entrano da un lato ed escono dall'altro; ogni tanto ne esce anche una **copia**.
+
+**Come funziona**
+- Ogni carta originale che entra ha una **probabilità** di essere duplicata. Se va bene escono l'originale + una copia; se va male esce solo l'originale (non si perde niente).
+- La copia vale una **percentuale del valore** dell'originale (la "qualità della copia").
+- Sulla copia c'è un piccolo timbro **"COPIA"** e le varianti (olografica, full art) diventano normali, a meno di comprare l'Inchiostro olografico.
+- Effetto comico: nell'1% dei casi la copia esce stampata male e diventa una variante **Errore di stampa** (×5).
+
+**Regole per non rompere l'economia**
+- **Una copia non si può duplicare** e **ogni originale si duplica una sola volta** (dopo il primo passaggio riceve il segno "già fotocopiata"). Senza queste regole basterebbe mettere 10 duplicatori in fila per moltiplicare le carte all'infinito.
+- Le copie **non valgono per l'album**.
+- Collezionista e Riccone **non comprano copie**; Ragazzino, Speculatore, Turista e il grossista sì.
+- Le copie contano per la saturazione del mercato (§7.3): vendere 50 copie della stessa carta in un giorno ne abbassa il prezzo.
+
+**Potenziamenti** (in §9.6)
+
+| Potenziamento | Livelli | Effetto |
+|---|---|---|
+| **Probabilità di duplicazione** | base 20% → 30 → 40 → 50 → 60 → 70% (massimo) | più copie |
+| **Qualità della copia** | base 40% → 50 → 60 → 70% del valore (massimo) | copie che valgono di più |
+| **Velocità del duplicatore** | Mk1 6 carte/min → Mk2 15 → Mk3 30 | più carte per macchina |
+| **Inchiostro olografico** | una tantum | la copia mantiene la variante (olografica, full art) |
+
+**Come si usa bene:** duplicare le comuni non serve (una copia di una carta da 0,05 € vale 2 centesimi). Conviene mettere uno smistatore prima del duplicatore e mandargli solo le carte di valore: è un altro motivo per comprare lo smistatore programmabile. Anche per questo un duplicatore lento (6 carte/min) basta all'inizio: le carte Ultra rare o superiori sono circa 1 ogni 8 bustine.
+
+---
+
+## 7. Carte generate proceduralmente
+
+### 7.1 Set (espansioni)
+- Ogni set ha nome, colore/tema, numero di carte (es. 60), prezzo della bustina, livello di negozio minimo per trovarlo.
+- Esempi di set: *"Mostri del Condominio"*, *"Verdure Arrabbiate"*, *"Leggende del Parcheggio"*, *"Spazio Profondo Low-Cost"*.
+- Nuovi set escono man mano che la città cresce (il primo negozio vende solo il set base).
+- Più il negozio è potenziato, più vale il set che vende:
+
+| Livello del negozio | Moltiplicatore del set | Prezzo bustina | Prezzo box (24 bustine) |
+|---|---|---|---|
+| 1 | ×1 | 4 € | 80 € |
+| 2 | ×2,5 | 10 € | 200 € |
+| 3 | ×6 | 24 € | 480 € |
+| 4 | ×15 | 60 € | 1.200 € |
+| 5 | ×40 | 160 € | 3.200 € |
+| 6 — Megastore | ×40 (stesso set, molta più scorta) | 160 € | 3.200 € |
+| Fiera | ×100 | 400 € | 8.000 € |
+
+### 7.2 Carta
+- **Nome**: parola inventata da sillabe (uguale in tutte le lingue) + titolo tradotto dal tema del set (es. "Brontolauro il Furibondo" / "Brontolauro the Furious").
+- **Creatura/illustrazione**: assemblata da parti modulari (corpo, occhi, bocca, corna/orecchie, accessorio) con palette dal tema del set — parti modellate in Blender o semplici sprite 2D; renderizzata su una texture via `SubViewport`.
+- **Tipo/elemento** (inventati e buffi): Fritto, Gommoso, Elettrico, Polveroso, Cosmico, Bagnato…
+- **Statistiche finte** (PS, Attacco) solo per gusto.
+- **Rarità** e probabilità (bustina da 5 carte, ultima carta = "slot raro"):
+
+| Rarità | Prob. nello slot raro | Valore base (set base) |
+|---|---|---|
+| Comune | — (slot normali) | 0,05 € |
+| Non comune | 60% | 0,25 € |
+| Rara | 28% | 1,50 € |
+| Ultra rara | 9% | 8 € |
+| Segreta | 2,7% | 40 € |
+| **Leggendaria** | 0,3% | 250 € |
+
+- **Varianti** (moltiplicatori, cumulabili): Olografica ×2, Full art ×3, Errore di stampa ×5 (rarissima e divertente: nome sbagliato, colori invertiti).
+
+### 7.3 Prezzo di mercato
+`prezzo = valore_base_rarità × moltiplicatore_set × varianti × domanda × (qualità_copia se è una copia)`
+- **Domanda**: ogni carta ha un andamento che oscilla giorno per giorno (±30%); vendere tante copie della stessa carta in un giorno ne abbassa il prezzo (incentiva lo smistamento e i clienti).
+- Il resoconto serale mostra le "carte in tendenza".
+
+### 7.4 Collezione (Album)
+- Le carte mandate al Raccoglitore (o messe a mano) riempiono l'album.
+- **Completare un set** dà un bonus permanente (es. +5% valore di vendita di quel set, +1 slot tasca, −5% sospetto). È la ragione per non vendere tutto.
+
+---
+
+## 8. Economia di partenza (valori indicativi da bilanciare)
+
+| Voce | Valore |
+|---|---|
+| Soldi iniziali | 0 € |
+| Prezzo bustina set base | 4 € |
+| Valore medio di una bustina aperta (set base) | ~3,3 € (molto variabile: a volte esce la Leggendaria) |
+| Rivendita bustina sigillata (veicolo) | ~2,8 € |
+| Prezzo box set base (24 bustine) | 80 € |
+| Rivendita box sigillato (veicolo) | ~60 € |
+| Primo sbustatore | 150 € (una tantum) |
+| Giornata 1 attesa | ~15–25 bustine rubate → ~60 € |
+
+Curva: costi dei potenziamenti esponenziali (`costo = base × 1,15^livello` per quelli a livelli), tipico degli incrementali. Non ci sono costi continui.
+
+### 8.1 Bilanciamento: bustine rubate, spacchettamento, duplicatore e villa
+Conti di riferimento per tarare i numeri; vanno verificati giocando.
+
+**Valore di una bustina.** Valore medio di una bustina aperta del set base: ~3,3 € (83% del prezzo). Circa il **77% di quel valore sta nelle carte Ultra rare o superiori**, che escono in ~1 bustina su 8. Per gli altri set si moltiplica per il moltiplicatore del set (§7.1).
+
+**I tre limiti al furto.** Quanto si ruba in un giorno dipende sempre dal più stretto di questi tre:
+1. **tempo**: la durata della giornata (§3.2);
+2. **capienza**: tasche + sacco dell'aspiratore, e quanto in fretta le svuoti (Scivolo, Corriere, Droni);
+3. **scorta**: quante bustine ci sono nei negozi quel giorno (§3.7).
+
+**Formula del bottino di una giornata:**
+
+```
+bottino del giorno = min( scorta totale della città ,
+                          aspiratore/furti a mano            (limitati da tempo e capienza)
+                        + Σ granate [ scorta rimasta × min(1, π·raggio² ÷ superficie) ]
+                        + ladri × ritmo × durata giornata × (1 − prob. di essere beccati) )
+```
+
+**Basta l'aspiratore da solo?** No. Anche al massimo (~570 bustine/min) e usandolo per 8 minuti si arriva a **~4.500 bustine al giorno**, mentre a fine partita il retrobottega ne apre **~20.000**. L'aspiratore è lo strumento principale fino a metà partita; dopo servono granata e Banda per svuotare i negozi grandi.
+
+**Bustine rubate e capacità del retrobottega, fase per fase:**
+
+| Fase | Durata giornata | Negozi | Scorta della città | Aspiratore / mano | Granate | Banda | **Rubate al giorno** | Il retrobottega ne apre |
+|---|---|---|---|---|---|---|---|---|
+| 1. Inizio | 4 min | 2 (liv. 1) | 80 | ~40 (a mano) | — | — | **~40** | ~30 (banco a mano) |
+| 2. Prime macchine | 5 min | 4–5 (liv. 2–3) | ~700 | ~300 (sacco +25) | — | 2 ladri: ~25 | **~320** | 80–400 (1–4 scrivanie) |
+| 3. Automazione | 6–7 min | 8 (liv. 3–4) | ~2.900 | ~900 (sacco +60) | 1–3, raggio 3–8 m: ~400 | 6 ladri: ~210 | **~1.500** | ~1.000–1.500 (7 postazioni) |
+| 4. Bracci | 8 min | 14 (liv. 4–5) | ~9.800 | ~1.500 | 5, raggio 12 m: ~5.200 | 12 ladri: ~860 | **~7.500** | 3.000–7.200 (12 bracci) |
+| 5. Capannone | 10 min | 20 (liv. 5–6) | ~27.000 | ~3.000 | 12, raggio 18 m: ~20.800 | 20 ladri: ~2.850 | **~26.000** | ~20.000 (linee + bracci) |
+
+In ogni fase si ruba **un po' più** di quanto il retrobottega riesca ad aprire. È voluto: il deposito si riempie e il collo di bottiglia spinge a comprare il macchinario successivo. Le bustine in eccesso non si perdono: restano nel deposito o si vendono sigillate.
+
+**Quanto rende il duplicatore.** Se gli mandi solo le carte Ultra rare o superiori, il guadagno extra è circa `probabilità × qualità × 77%` del valore delle carte:
+
+| Duplicatore | Probabilità | Qualità copia | Valore extra |
+|---|---|---|---|
+| Appena comprato | 20% | 40% | +6% |
+| A metà dei potenziamenti | 40% | 60% | +18% |
+| Al massimo | 70% | 70% | **+38%** (circa +40% con l'Inchiostro olografico) |
+
+Le bustine rubate non costano niente, quindi ogni copia è guadagno pulito: a fine partita il duplicatore vale circa **+40% di incasso**.
+
+**Incasso previsto della prima città** (conta il minimo tra bustine rubate e bustine aperte):
+
+| Fase | Giorni | Bustine aperte al giorno | Valore medio a bustina | Incasso al giorno |
+|---|---|---|---|---|
+| 1. Inizio | 1–7 | ~30–40 | 3,3 € (×1) | ~120 € |
+| 2. Prime macchine | 8–20 | ~300 | ~13 € (×4) | ~4.000 € |
+| 3. Automazione | 21–40 | ~1.200 | ~33 € (×10), +6–18% duplicatore | ~45.000 € |
+| 4. Bracci | 41–65 | ~6.000 | ~80 € (×25), +25% duplicatore | ~600.000 € |
+| 5. Capannone | 66–100 | ~20.000 | ~100 € (×30), +40% duplicatore, +15% clienti | ~3,2 M € |
+
+**Villa (100 M €) intorno al giorno 95–100.** Circa 15 M € accumulati entro la fase 4, poi ~3,2 M € al giorno nella fase 5 (circa 30–35 giorni, contando le spese per i potenziamenti). Senza duplicatore l'incasso finale scende a ~2,3 M € al giorno e servirebbero circa 12 giorni in più.
+
+**Durata in ore** (giorno + sera):
+
+| Fase | Giorni | Durata di un ciclo | Totale |
+|---|---|---|---|
+| 1–2 | 1–20 | ~4–5 min di giorno + ~3 min di sera | ~2,5 h |
+| 3–4 | 21–65 | ~6–8 min + ~2 min | ~7 h |
+| 5 | 66–100 | ~10 min + ~1–2 min | ~6,5 h |
+
+In tutto **circa 16 ore** per la villa nella prima città.
+
+**Leve per il bilanciamento** (tutte in risorse di dati, senza toccare il codice): scorte dei negozi, potenziamenti di aspiratore e granata, ritmo della banda, durata della giornata, moltiplicatori dei set, prezzo della villa.
+
+---
+
+## 9. Potenziamenti
+
+Tutti i potenziamenti si comprano **una volta** (o un livello alla volta) e restano per sempre, fino al cambio città (§9.8).
+
+### 9.1 Giocatore
+| Potenziamento | Effetto |
+|---|---|
+| **Giacca con tasche interne** (livelli) | +2 slot tasca per livello |
+| **Mani veloci** (livelli) | −15% tempo di furto per livello |
+| **Scarpe** (tier, §9.1.1) | +velocità di camminata e corsa |
+| **Radar delle rare** (livelli, §9.1.2) | probabilità che una bustina contenga una carta di valore |
+| **Occhiali speciali** (livelli, §9.1.3) | vedi i coni visivi |
+| **Aspiratore** (raggio, potenza, sacco, silenziatore, bocchettone largo) | aspira le bustine davanti a te; il sacco si somma alle tasche (§3.8 A) |
+| **Granata risucchiatutto** (raggio, cariche, risucchio potenziato, silenziosa) | risucchia bustine e box nel raggio e li manda allo Scivolo (§3.8 B) |
+| **Scarpe silenziose** | il sospetto in periferia sale più lentamente |
+| **Faccia d'angelo** | il sospetto cala più in fretta |
+| **Borsone** | nasconde 1 box (non conta come "in mano") |
+| **Carrello della spesa** | trasporti fino a 4 oggetti fisici (da comprare o box) alla volta |
+| **Monetina** (consumabile) | la lanci: l'osservatore si gira verso il rumore per 3 s |
+| **Travestimento** (consumabile) | rientri in un negozio da cui sei stato cacciato, richiami azzerati (1 volta al giorno) |
+| **Grimaldello** | apri le vetrinette senza chiave (minigioco breve, rumoroso) |
+| **Parlantina** | sconto sugli acquisti al bancone |
+| **Scontrino falso** | se ti beccano in flagrante, 50% di chance di cavartela senza richiamo |
+
+#### 9.1.1 Scarpe (si compra un tier alla volta, ognuno sostituisce il precedente)
+| Tier | Scarpe | Velocità | Costo indicativo | Extra |
+|---|---|---|---|---|
+| 0 | Ciabatte (di partenza) | 100% | — | — |
+| 1 | Scarpe da ginnastica | 115% | 50 € | — |
+| 2 | Scarpe da running | 130% | 300 € | — |
+| 3 | Scarpe da corsa professionali | 150% | 1.500 € | scatto più lungo |
+| 4 | Scarpe con le molle | 175% | 8.000 € | piccolo salto extra |
+| 5 | Scarpe a razzo | 200% | 40.000 € | scia di fumo comica; un po' rumorose (+sospetto in periferia) |
+| 6+ | Scarpe a razzo +1, +2… | +5% a livello | ×1,5 ogni livello | per il loop infinito |
+
+Le **Scarpe silenziose** si combinano con tutti i tier (e compensano il rumore di quelle a razzo).
+
+#### 9.1.2 Radar delle rare
+Il contenuto di ogni bustina viene deciso nel momento in cui compare sullo scaffale (con un seed). Il radar "legge" quel contenuto e mostra una **probabilità**, non una certezza (c'è sempre un margine d'errore, così resta un azzardo).
+
+| Livello | Dove funziona | Cosa mostra |
+|---|---|---|
+| 1 | nel retrobottega, sul deposito | fascia: Bassa / Media / Alta |
+| 2 | nel retrobottega | percentuale (es. "Carta di valore: 34%", errore ±15%) |
+| 3 | **anche nei negozi**, quando miri una bustina | percentuale, errore ±10% |
+| 4 | nei negozi | evidenzia la bustina migliore di ogni scaffale |
+| 5 | ovunque | percentuale, errore ±5%, e la rarità più alta probabile ("forse una Segreta!") |
+
+Uso tipico: le bustine con probabilità bassa le vendi sigillate col veicolo, quelle alte le apri. Nei negozi scegli quale bustina rubare o comprare.
+
+#### 9.1.3 Occhiali speciali
+All'inizio i coni visivi sono invisibili (§4.1). Gli occhiali si attivano/disattivano con un tasto. **Muri e scaffali bloccano i coni anche negli occhiali**: dove l'NPC non vede, non vedi nemmeno il suo cono.
+
+| Livello | Cosa vedi |
+|---|---|
+| 1 | il cono diretto (rosso) dei **commessi** |
+| 2 | anche la **periferia** (gialla) dei commessi |
+| 3 | anche i coni di **controllori e telecamere** |
+
+### 9.2 Veicolo di vendita
+| Potenziamento | Effetto |
+|---|---|
+| **Veicolo successivo** (scala a tier, §5.2) | pickup → furgone → camion → tir → elicottero → UFO → astronave |
+| **Secondo veicolo** | puoi far partire un veicolo mentre l'altro è in viaggio |
+| **Contatti all'ingrosso** (livelli) | +5% sul prezzo del grossista per livello |
+| **Centralina di spedizione** | macchinario della Ferramenta: vendita automatica (§5.3) |
+
+### 9.3 Giornata e strada
+| Potenziamento | Effetto |
+|---|---|
+| **Sveglia presto** (12 livelli) | +30 s alla durata della giornata: da 4 a 10 minuti |
+| **Saldi del giovedì** | un giorno a settimana i prezzi d'acquisto sono −30% |
+| **Soffiata** | a inizio giornata sai dove è nascosta la chiave di un negozio |
+| **Catalogo online** | compri i macchinari della Ferramenta direttamente dalla modalità costruzione |
+
+### 9.4 Negozi e città
+| Potenziamento | Effetto |
+|---|---|
+| **Nuovo negozio** | aggiunge un negozio alla strada (livello 1) |
+| **Potenzia negozio X** (uno per volta, fino al livello 6 Megastore) | +livello: negozio più grande, set più costosi, più bustine e box (§3.7), **più sicurezza** (§4.4) |
+| **Nuova via** | sblocca un quartiere con nuovi lotti e un nuovo tema di negozi (fumetteria, edicola, centro commerciale, fiera del collezionismo) |
+| **Negozio speciale: Fiera** | evento settimanale con set esclusivi e sorveglianza altissima |
+
+### 9.5 Crew (complici che ti aiutano in strada, una tantum)
+| Complice | Effetto |
+|---|---|
+| **Il Palo** | entra con te e distrae un commesso parlando (gli gira il cono) per X secondi |
+| **La Banda** | ladri che rubano da soli nei negozi aperti (§3.8 C) |
+| **Corriere → Droni** | ti svuotano le tasche e portano tutto allo Scivolo (§9.5.1) |
+| **L'Hacker** | spegne le telecamere di un negozio per 60 s |
+| **Il Compratore** | NPC che compra legalmente per te dai negozi in cui sei stato cacciato |
+
+#### 9.5.1 Corriere e Droni (scala a tier)
+Servono a non dover tornare al tuo negozio ogni volta che hai le tasche piene. Corriere e droni **non entrano nei negozi**: ti aspettano fuori, quindi devi comunque uscire dalla porta.
+
+| Tier | Nome | Come funziona | Capienza per viaggio | Tempo di andata/ritorno |
+|---|---|---|---|---|
+| 1 | **Corriere** in bicicletta | premi un tasto fuori da un negozio: arriva pedalando, prende le tasche, torna allo Scivolo | tasche + 1 box | 40 s (cooldown) |
+| 2 | Corriere in motorino | come sopra, più veloce | tasche + 2 box | 25 s |
+| 3 | **Drone** | quando esci da un negozio con le tasche piene arriva **da solo**, ti svuota e vola allo Scivolo | tasche + 1 box | 20 s |
+| 4 | Sciame di 2 droni | due droni a turno: mentre uno torna, l'altro è già disponibile | tasche + 2 box ciascuno | 15 s |
+| 5 | Drone cargo | sollevano anche i box più grossi; 3 droni | tasche + 4 box ciascuno | 10 s |
+| 6+ | +1 drone, +velocità | — | — | −10% a livello |
+
+### 9.6 Retrobottega / magazzino
+I **macchinari** si comprano alla Ferramenta (§6.3); qui ci sono i potenziamenti.
+
+| Potenziamento | Effetto |
+|---|---|
+| **Espandi retrobottega** (livelli, §6.1) | più spazio, sblocca nuovi macchinari |
+| **Assumi sbustatore** (ognuno costa di più) | +1 dipendente, senza stipendio (serve una scrivania) |
+| **Mani da prestigiatore** (livelli) | apri più in fretta al banco da lavoro |
+| **Deposito più grande** (livelli) | +capacità del deposito |
+| **Velocità sbustatori** (scala qui sotto) | gli sbustatori aprono più bustine al minuto |
+| **Bracci meccanici Mk2, Mk3** | potenziano tutti i bracci già piazzati |
+| **Duplicatore: probabilità** (livelli) | 20% → 70% di probabilità di copia (§6.8) |
+| **Duplicatore: qualità della copia** (livelli) | la copia vale dal 40% al 70% dell'originale |
+| **Duplicatore: velocità** (Mk2, Mk3) | da 6 a 15 e 30 carte/min per duplicatore |
+| **Inchiostro olografico** | le copie mantengono la variante |
+
+**Scala "Velocità sbustatori"** (vale per tutti gli sbustatori; i tier si comprano in ordine). Sono semplici potenziamenti di velocità con un nome e un'icona buffi, così sono più riconoscibili di "Velocità +1":
+
+| Tier | Nome | Perché sono più veloci | Bustine/min per scrivania |
+|---|---|---|---|
+| 0 | Mani nude | strappano la bustina coi denti | 4 |
+| 1 | Taglierino | aprono la bustina con un taglio netto | 6 |
+| 2 | Guanti antiscivolo | prendono le carte senza farle cadere | 8 |
+| 3 | Corso di formazione | hanno imparato la tecnica giusta | 11 |
+| 4 | Macchinetta del caffè | sono più svegli e lavorano più in fretta (comprata una volta, nessun costo continuo) | 15 |
+
+**Scala "Bracci meccanici"** (il braccio si compra alla Ferramenta; i potenziamenti valgono per tutti i bracci):
+
+| Tier | Nome | Bustine/min per braccio |
+|---|---|---|
+| Mk1 | Braccio meccanico | 25 |
+| Mk2 | Braccio meccanico Mk2 | 40 |
+| Mk3 | Braccio meccanico Mk3 (doppio braccio) | 60 |
+| — | **Linea di spacchettamento automatica** (macchinario a parte, 3×5, §6.5) | 300 |
+| +1… | Overclock | +10% a livello |
+
+### 9.7 Vendita ai clienti
+| Potenziamento | Effetto |
+|---|---|
+| **Apri il bancone** | apre il negozio ai clienti **da subito, di giorno e di sera**; include il **tuo commesso** che vende al posto tuo e 2 espositori (§5.4) |
+| **Espositori extra** (livelli) | +1 espositore |
+| **Commesso esperto** (livelli) | serve i clienti più in fretta e a volte convince a comprare una carta in più |
+| **Insegna luminosa** (livelli) | +clienti al minuto; sblocca l'Influencer |
+| **Scaffale sigillati** | sblocca lo Speculatore |
+| **Arredo di lusso** | sblocca il Riccone |
+| **Asta del sabato** | una volta a settimana metti all'asta una carta: 3 clienti fanno offerte crescenti |
+| **Carta fedeltà** | i clienti che hanno comprato tornano più spesso |
+
+### 9.8 Meta-progressione (prestigio) — per il loop infinito
+- **"Cambia città"**: si sblocca dopo aver comprato l'obiettivo finale della città (§2.1). Ricominci in una nuova città (si azzerano negozi, soldi, magazzino, potenziamenti) guadagnando **Notorietà** in base al valore totale accumulato, con un bonus se hai raggiunto l'obiettivo in pochi giorni.
+- La Notorietà compra bonus permanenti: soldi iniziali, slot tasca extra, sbustatore iniziale gratis, set esclusivi della nuova città, moltiplicatore valore carte.
+- Ogni città ha un tema e set diversi (rinnova la collezione).
+
+#### Difficoltà crescente (con tetto a 3)
+Il **livello di difficoltà** è:
+
+`d = min(numero_città_cambiate, 3)`
+
+La difficoltà sale alla 1ª, 2ª e 3ª ripartenza; **dalla 4ª in poi resta uguale alla 3ª**.
+
+| Cosa cambia | Formula | d = 0 (prima città) | d = 1 | d = 2 | d = 3 (massimo) |
+|---|---|---|---|---|---|
+| Costo di tutti i potenziamenti | `× 1,5^d` | ×1 | ×1,5 | ×2,25 | ×3,38 |
+| Ricavo di vendita (veicolo e clienti) | `× 0,85^d` | ×1 | ×0,85 | ×0,72 | ×0,61 |
+| Prezzo d'acquisto nei negozi | `× 1,2^d` | ×1 | ×1,2 | ×1,44 | ×1,73 |
+| Velocità di crescita del sospetto | `× (1 + 0,2·d)` | ×1 | ×1,2 | ×1,4 | ×1,6 |
+| Raggio dei coni visivi | `× (1 + 0,1·d)` | ×1 | ×1,1 | ×1,2 | ×1,3 |
+| **Notorietà guadagnata** (ricompensa) | `× (1 + 0,5·d)` | ×1 | ×1,5 | ×2 | ×2,5 |
+
+- I bonus della Notorietà compensano in parte: la ripartenza dev'essere più dura ma **più veloce** nelle prime giornate.
+- Tutti i moltiplicatori stanno in un'unica risorsa di dati (`DifficultyCurve`), così si bilanciano senza toccare il codice.
+
+---
+
+## 10. HUD e interfaccia
+
+**Fase giorno**
+- Orologio della giornata e soldi (in alto)
+- Slot tasche (in basso), oggetto in mano
+- Prompt contestuali al centro: "[E] Ruba", "[F] Prendi", "[E] Paga", "[E] Svuota tasche"
+- Pallini dei richiami (0/3) del negozio in cui ti trovi
+- Icona occhiali (attivi/disattivi) se posseduti
+- Minimappa della strada con negozi aperti/chiusi
+
+**Fase sera**
+- Resoconto giornata (tabella animata, contatore che sale — molto "incrementale")
+- Menu potenziamenti a schede (Giocatore / Veicolo / Strada / Città / Crew / Magazzino / Clienti)
+- Banco da lavoro (rivelazione carta per carta)
+- Schermata di conferma partenza del veicolo, e pannello regole della Centralina
+- Catalogo della Ferramenta (al bancone del negozio, o dal Catalogo online)
+- Modalità costruzione magazzino (camera dall'alto, celle libere/occupate, pezzi da montare)
+- Pannello regole dello Smistatore programmabile
+- Album collezione
+- Impostazioni (lingua, audio, sensibilità mouse)
+
+---
+
+## 11. Lingue
+
+**Al lancio:** italiano, inglese, spagnolo, francese, tedesco, portoghese (Brasile).
+- Tedesco e portoghese brasiliano li aggiungo io: su PC (Steam) sono tra le lingue più usate dopo l'inglese e usano lo stesso alfabeto, quindi costano poco.
+
+**In un secondo momento:** cinese semplificato, russo, giapponese, coreano, polacco, turco.
+- Cinese semplificato e russo sono tra le lingue più diffuse su Steam; giapponese e coreano sono forti per i giochi di collezionismo.
+- Richiedono font con caratteri non latini (es. famiglia Noto Sans CJK / Cirillico), quindi meglio aggiungerle dopo aver fissato l'interfaccia.
+
+**Come si fa in Godot:**
+- Tutti i testi dell'interfaccia passano da `tr()` fin dal primo giorno; traduzioni in un file CSV (una colonna per lingua) importato da Godot.
+- Lingua scelta automaticamente da quella del sistema, modificabile nelle impostazioni.
+- I nomi delle carte sono parole inventate (uguali in ogni lingua); si traducono solo titoli, tipi, nomi dei set e descrizioni.
+- Lasciare spazio nei layout: tedesco e francese sono in media 30% più lunghi dell'italiano.
+
+---
+
+## 12. Architettura Godot
+
+### 12.1 Struttura cartelle
+```
+res://
+├─ assets/
+│  ├─ models/        # .glb da Blender (negozi, scaffali, pickup, personaggi, nastri…)
+│  ├─ textures/      # palette, icone
+│  ├─ audio/
+│  └─ fonts/
+├─ data/             # Resource .tres: set di carte, potenziamenti, negozi, clienti, DifficultyCurve
+├─ localization/     # translations.csv
+├─ scenes/
+│  ├─ main.tscn      # bootstrap: carica menu / giorno / sera
+│  ├─ day/           # street.tscn, shop.tscn, player.tscn, vacuum.tscn, grenade.tscn
+│  ├─ home/          # my_shop.tscn (locale + retrobottega), chute.tscn, vehicle_*.tscn, workbench.tscn
+│  ├─ hardware/      # hardware_store.tscn (Ferramenta Industriale)
+│  ├─ npc/           # clerk.tscn, guard.tscn, camera.tscn, customer.tscn, my_clerk.tscn, courier.tscn, drone.tscn, crew_*.tscn
+│  ├─ warehouse/     # grid.tscn, belt.tscn, desk.tscn, robot_arm.tscn, sorter.tscn, prog_sorter.tscn…
+│  └─ ui/            # hud.tscn, day_report.tscn, upgrades.tscn, vehicle_confirm.tscn, catalog.tscn, sorter_rules.tscn, album.tscn…
+└─ scripts/
+   ├─ autoload/      # GameState, Economy, CardDB, DayClock, WarehouseSim, Prestige, SaveSystem, EventBus
+   ├─ day/
+   ├─ home/
+   ├─ npc/
+   ├─ warehouse/
+   └─ ui/
+```
+
+### 12.2 Autoload (singleton)
+| Nome | Responsabilità |
+|---|---|
+| `GameState` | soldi, giorno corrente, tasche, deposito, livelli potenziamenti, stato città |
+| `Economy` | prezzi di mercato, domanda giornaliera, prezzi grossista e clienti |
+| `CardDB` | generazione deterministica dei set e delle carte (seed per set) |
+| `DayClock` | timer della giornata, segnali `day_started`, `closing_warning`, `day_ended` |
+| `WarehouseSim` | simulazione a tick della logistica, sempre attiva (giorno e sera), anche quando la scena del retrobottega non è caricata |
+| `Sales` | veicolo di vendita (viaggi, Centralina automatica) e clienti del tuo negozio |
+| `Prestige` | città cambiate, Notorietà, moltiplicatori di difficoltà |
+| `SaveSystem` | salvataggio JSON in `user://save.json` a fine di ogni giornata e di ogni sera |
+| `EventBus` | segnali globali (furto riuscito, flagrante, cacciata, tasche svuotate, vendita…) |
+
+### 12.3 Dati come Resource
+- `CardSetData` (nome, tema, palette, n. carte, prezzo, seed, livello minimo negozio)
+- `UpgradeData` (id, categoria, costo base, crescita, livello max, effetto, prerequisiti)
+- `ShopData` (livello, superficie, scorta di bustine e box, set in vendita, sorveglianza, punti chiave)
+- `CustomerType` (cosa cerca, moltiplicatore prezzo, condizione di sblocco)
+- `MachineData` (id, ingombro in celle, livello retrobottega richiesto, prezzo, velocità)
+- `VehicleData` (tier, capienza, tempo di viaggio, prezzo, scena)
+- `DifficultyCurve` (moltiplicatori del prestigio)
+
+Le carte **non** si salvano una per una: si salvano `set_id + indice + variante + copia/originale + già duplicata`; tutto il resto è rigenerato dal seed.
+
+### 12.4 Sistemi chiave
+- **Player**: `CharacterBody3D` prima persona, `RayCast3D` dalla camera per l'interazione.
+- **Interagibili**: componente `Interactable` con le azioni disponibili ("ruba", "prendi", "paga", "apri", "svuota tasche", "parti a vendere").
+- **Visione NPC**: componente `VisionCone` riutilizzabile da commessi, controllori e telecamere: test angolo + distanza + raycast di occlusione; espone `can_see_directly(target)` e `in_peripheral(target)`. Il disegno a terra è nascosto e si accende solo con gli Occhiali speciali.
+- **NPC**: macchina a stati (§4.2) + `NavigationAgent3D` su `NavigationRegion3D` del negozio.
+- **Negozio**: scena unica parametrica (`shop.tscn` + `ShopData`) che piazza scaffali, bancone, vetrinette, punti chiave e sorveglianza in base al livello.
+- **Strada**: il tuo negozio sempre al lotto 0, poi i lotti dei negozi posseduti in `GameState`.
+- **Bustine**: il contenuto viene generato (con seed) quando la bustina compare sullo scaffale, non quando la apri. Serve al Radar e rende le aperture riproducibili per il debug.
+
+---
+
+## 13. Pipeline Blender → Godot
+
+- Modellazione **low-poly**, materiali a tinta unita o con una **texture palette** condivisa (un'unica immagine 256×256 di colori, UV mappate sui quadratini).
+- Scala: 1 unità Blender = 1 m; asse forward coerente; origine alla base dell'oggetto.
+- Export **glTF binario (`.glb`)** in `res://assets/models/` → Godot importa automaticamente.
+- Usare i **suffissi di import di Godot** per le collisioni: `-col` (mesh + collisione), `-colonly` (solo collisione), `-convcol` (convessa).
+- Nomi oggetti in inglese snake_case (`shelf_small`, `counter`, `display_case`, `pickup_truck`).
+- Personaggi: corpo a "fagiolo"/capsula stilizzato con poche animazioni (idle, walk, point/"EHI!", push-out, unpack al banco).
+- Il retrobottega va modellato a **moduli** (pareti, pavimento a piastrelle della griglia) così si allarga a ogni livello senza rifare il modello.
+
+**Lista asset iniziale (MVP):** scaffale, bancone, vetrinetta con anta, porta del negozio, facciata negozio (modulare con insegna), il tuo negozio (locale + retrobottega), scivolo, deposito, banco da lavoro, strada/marciapiede, pickup, bustina, box, chiave, personaggio commesso.
+**Dopo:** Ferramenta Industriale, nastro dritto/curva, baia di carico, scrivania, braccio meccanico, smistatori, cassetta carte, espositori, clienti, corriere in bici, drone, veicoli (furgone, camion, tir, elicottero, UFO, astronave).
+
+---
+
+## 14. Roadmap a milestone
+
+| # | Milestone | Contenuto | "Fatto" quando… |
+|---|---|---|---|
+| **M0** | Base del progetto | struttura cartelle, autoload vuoti, `tr()` e CSV lingue, player in prima persona in una stanza grigia | ci si muove e si interagisce con un cubo |
+| **M1** | Furto e acquisto | negozio singolo, scaffali con bustine, ruba/prendi/paga, tasche | si possono rubare e comprare bustine |
+| **M2** | Stealth | commesso con `VisionCone`, sospetto, flagrante, 3 richiami, cacciata e porta chiusa | si può essere cacciati da un negozio |
+| **M3** | Giornata | strada con il tuo negozio + 2 negozi, scivolo, deposito, timer, chiusura | loop giorno → resoconto → nuovo giorno |
+| **M4** | Carte e vendita | generazione procedurale set/carte, banco da lavoro, pickup con conferma | si aprono bustine e si guadagna |
+| **M5** | Potenziamenti | menu sera, prime categorie (tasche, scarpe, occhiali, radar, espansione retrobottega), salvataggio | il primo loop incrementale è completo e giocabile |
+| **M6** | Magazzino | Ferramenta, griglia e livelli del retrobottega, modalità costruzione, nastri, baia, scrivanie e sbustatori | lo spacchettamento si automatizza |
+| **M7** | Box e chiavi | vetrinette, chiave nascosta, trasporto box, scorte dei negozi | si possono rubare box |
+| **M8** | Sicurezza avanzata | controllori, telecamere, livelli negozio | negozi potenziati più difficili |
+| **M9** | Vendita avanzata | scala dei veicoli, smistatori (anche programmabile), nastro al veicolo, Centralina, bancone con il tuo commesso e clienti, duplicatore | il negozio guadagna anche mentre sei fuori |
+| **M9a** | Furti massicci | aspiratore, granata risucchiatutto, Banda | si rubano migliaia di bustine al giorno |
+| **M9b** | Città e crew | nuove vie, complici, corriere e droni, bracci meccanici, set multipli, album | progressione a medio termine |
+| **M10** | Finale, prestigio e rifinitura | villa e cartellone a termometro, scena finale e statistiche, cambia città, Notorietà, difficoltà, trofei, bilanciamento, audio, lingue extra | loop infinito |
+
+**MVP giocabile = M0–M5.**
+
+---
+
+## 15. Decisioni prese e domande aperte
+
+**Decise:**
+- Prima persona.
+- Il tuo negozio a inizio strada; tasche svuotate nello Scivolo, o consegnate a Corriere e Droni (§3.4, §9.5.1). Niente scivoli a metà strada.
+- Veicolo di vendita nel retrobottega: vendita manuale con conferma in qualunque momento; vendita automatica con la Centralina (§5.2, §5.3).
+- Scala dei veicoli: pickup → furgone → camion → tir → elicottero → UFO → astronave (§5.2).
+- Clienti di giorno e di sera, appena compri "Apri il bancone", con il tuo commesso in cassa (§5.4).
+- Retrobottega a griglia che cresce per livelli; spazio dimensionato sui macchinari di ogni fase (§6.1).
+- Macchinari comprati alla Ferramenta Industriale, il negozio di fronte al tuo (§6.3).
+- Smistatore programmabile con regole (es. "manca nell'album → collezione") (§6.4).
+- Macchinari, clienti e vendita automatica lavorano sempre, anche mentre rubi (§6.7).
+- Duplicatore di carte a probabilità, potenziabile; niente copie di copie, copie escluse dall'album e da Collezionista/Riccone (§6.8).
+- Niente fornitore: le bustine arrivano solo rubando o comprando; per le grandi quantità ci sono aspiratore, granata risucchiatutto e Banda (§3.8).
+- Giornata da 4 a 10 minuti (Sveglia presto); di giorno solo furti, tutto il resto la sera (§2, §3.2).
+- Scorte dei negozi finite, rifornite ogni mattina (§3.7).
+- Moltiplicatori dei set per livello del negozio (§7.1) e curva di bilanciamento verso la villa (§8.1).
+- Sbustatori comprati una volta, tutti uguali, nessuno stipendio; scala di velocità poi bracci meccanici (§6.5, §9.6).
+- 3 richiami per qualunque negozio (§4.3).
+- Coni invisibili all'inizio, visibili con gli Occhiali speciali; i muri li bloccano anche negli occhiali (§9.1.3).
+- Comprare è una scelta di stile, non deve per forza convenire (§3.5).
+- Obiettivo finale: comprare la villa in fondo alla strada (100 M €); sblocca il cambio città; un trofeo diverso per città (§2.1).
+- Prestigio con difficoltà crescente, tetto alla 3ª ripartenza (§9.8).
+- Lingue: IT, EN, ES, FR, DE, PT-BR al lancio (§11).
+
+**Aperte:**
+- Nessuna al momento.
