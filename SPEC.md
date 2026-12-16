@@ -179,7 +179,7 @@ Rubando una bustina alla volta si arriva a qualche decina di bustine al giorno. 
 #### A) Aspiratore (gadget)
 - Un aspirapolvere modificato, portato a spalla. Tieni premuto il tasto destro: aspira le bustine (e più avanti i box) davanti a te, in un **cono** di 60° fino al suo **raggio d'azione**.
 - **La capienza dell'aspiratore si somma alle tasche**: quando è pieno devi svuotarlo nello Scivolo o darlo a Corriere/Droni, come le tasche.
-- **È rumoroso:** mentre aspiri, il sospetto degli osservatori che ti hanno in periferia sale **3 volte più in fretta**. Se un osservatore ti vede direttamente mentre aspiri è un flagrante: +1 richiamo e ti confisca le ultime 10 bustine aspirate.
+- **È rumoroso:** mentre aspiri, il sospetto degli osservatori che ti hanno in periferia sale **3 volte più in fretta**. Se un commesso o un controllore ti vede direttamente mentre aspiri è un flagrante: prendi i richiami (§4.3) e ti confisca le ultime 10 bustine aspirate.
 
 | Potenziamento | Livelli | Costo indicativo |
 |---|---|---|
@@ -203,8 +203,8 @@ Esempio di fine partita: sacco +400 con tasche 20 (420 bustine), 15 bustine/s �
 #### B) Granata risucchiatutto (gadget)
 - La lanci dentro un negozio (tasto G, si vede l'arco di lancio). Dopo 1,5 s si apre un **vortice** per 3 s: tutte le bustine e i box liberi nel **raggio** volano dentro e vengono teletrasportati direttamente nello **Scivolo** del tuo negozio (stessa tecnologia strana dell'UFO). Non passano dalle tasche.
 - I box chiusi in vetrinetta li risucchia solo il potenziamento **Risucchio potenziato** (rompe il vetro).
-- **Conseguenza:** fa un baccano enorme. Scatta l'allarme, vieni **cacciato subito** e il negozio è chiuso per te fino a domani. Quindi la granata è la "mossa finale" in un negozio, e ogni negozio si può granatare una volta al giorno.
-- Con **Granata silenziosa** l'allarme scatta solo se un osservatore ti vede lanciarla (cono diretto): il commesso si gira, vede gli scaffali vuoti e resta a bocca aperta.
+- **Conseguenza:** fa un baccano enorme. Suona la sirena, vieni **cacciato subito** e il negozio è chiuso per te fino a domani. Quindi la granata è la "mossa finale" in un negozio, e ogni negozio si può granatare una volta al giorno.
+- Con **Granata silenziosa** la sirena suona solo se un osservatore ti vede lanciarla (cono diretto): il commesso si gira, vede gli scaffali vuoti e resta a bocca aperta.
 - Le **cariche** si ricaricano ogni mattina.
 
 **Formula del bottino di una granata:**
@@ -269,7 +269,7 @@ Ogni "osservatore" ha due zone:
 1. **Tranquillo** — segue il suo carattere (§4.4).
 2. **Sospettoso** (sospetto > 50%) — "Mh?", guarda per almeno 2 s dove ti ha visto l'ultima volta, icona "?".
 3. **Indaga** (sospetto = 100%) — cammina verso di te e ti tiene nel cono diretto per ~6 s. Se rubi adesso → flagrante. Poi se ne va e il sospetto scende al 25%. Se esci dal negozio lascia perdere.
-4. **Flagrante** — "EHI!": l'oggetto ti scappa di mano, vola al commesso e torna sullo scaffale; +1 richiamo. Dura ~1,5 s, in cui non puoi prendere un altro richiamo, poi ti fissa per 2 s. Il sospetto resta al 40% e per 20 s cala a metà velocità.
+4. **Flagrante** — "EHI!": l'oggetto ti scappa di mano, vola al commesso e torna sullo scaffale; +1 richiamo (+2 se è il controllore, §4.3). Dura ~1,5 s, in cui non puoi prendere un altro richiamo, poi ti fissa per 2 s. Il sospetto resta al 40% e per 20 s cala a metà velocità.
 5. **Cacciata** — al **3° richiamo**. **Il negozio resta chiuso per te fino a fine giornata** (né rubare né comprare). Due scene:
    - **Accompagnato** (la prima cacciata della giornata): il commesso ti raggiunge, ti prende per il colletto e ti porta fuori camminando all'indietro davanti alla sua faccia arrabbiata; poi porta in faccia e cartello "CHIUSO" che dondola.
    - **Lampo** (le successive nella stessa giornata): "FUORI!", lo schermo si chiude a cerchio, sei già seduto sul marciapiede e la porta sbatte. Circa 2 secondi.
@@ -278,6 +278,7 @@ Il sospetto cala nel tempo se non fai nulla di strano: −10%/s fuori dalla vist
 
 ### 4.3 Richiami
 - Il limite è **sempre 3 richiami**, qualunque sia il livello del negozio (per ora; si potrà rivedere in bilanciamento).
+- Un flagrante del **commesso** costa 1 richiamo, uno del **controllore** ne costa 2. Le **telecamere** non ne danno (§4.4).
 - Sono **del negozio**, non del singolo osservatore: con più commessi restano 3 in tutto.
 - I richiami si azzerano ogni giornata.
 
@@ -296,12 +297,35 @@ Più il negozio cresce, più commessi ci sono, mescolati:
 |---|---|---|
 | 1 | 1 Distratto | — |
 | 2 | 1 Girovago | — |
-| 3 | Distratto + Girovago | 1 **controllore** (guardia) che pattuglia |
-| 4 | Curioso + Girovago | controllore + **telecamere** (1–2) con cono che oscilla a destra e a sinistra; box dietro vetrina |
-| 5 | Curioso + 2 Girovaghi | più controllori e telecamere, box dietro al bancone, chiave in punti più difficili |
-| 6 — Megastore | Curioso + Distratto ai banconi + 2 Girovaghi | come il 5, con più controllori e telecamere, e due piani di scaffali |
+| 3 | Distratto + Girovago | 1 **controllore** |
+| 4 | Curioso + Girovago | 1 controllore, 2 **telecamere**; box dietro vetrina |
+| 5 | Curioso + 2 Girovaghi | 2 controllori, 3 telecamere; box dietro al bancone, chiave in punti più difficili |
+| 6 — Megastore | Curioso + Distratto ai banconi + 2 Girovaghi | 3 controllori (uno per piano, il terzo fa su e giù per le scale), 6 telecamere (3 per piano); due piani di scaffali |
 
-**Telecamere:** cono che ruota avanti e indietro. Se ti riprendono mentre rubi → +1 richiamo *e* il controllore più vicino passa in "Indaga". Le telecamere non hanno periferia (o vedono o no).
+I numeri di controllori e telecamere, e i valori qui sotto, sono da verificare giocando: non c'è ancora un prototipo con più osservatori insieme.
+
+#### Il controllore
+Il commesso lavora e ogni tanto guarda; il controllore **guarda sempre**, e punisce il doppio.
+
+- **Giro:** corridoi principali a ~1 m/s; a ogni incrocio si ferma 2 s e guarda a destra e a sinistra. Il percorso cambia ogni mattina ma resta uguale per tutta la giornata.
+- **Vista:** cono diretto di **50° e 8 m** (più stretto e più lungo del commesso); periferia come il commesso.
+- **Grazia:** **0,3 s** invece di 0,4.
+- **Flagrante:** vale **2 richiami** su 3, con un colpo di fischietto e due pallini che si accendono insieme. Da solo non può mai cacciarti al primo colpo.
+- **Si riconosce** da divisa, cappello e un mazzo di chiavi che tintinna.
+
+#### Le telecamere
+- **Movimento:** 4 s verso destra, 1,5 s ferma, 4 s verso sinistra, 1,5 s ferma, sempre con lo stesso ritmo. Copre 100° con un cono di 40° lungo 9 m. Gli scaffali la bloccano e sotto di lei c'è un punto cieco.
+- **Si nota** dalla lucina rossa e da un leggero ronzio. Niente periferia e niente sospetto: o vede o no.
+- **Non dà richiami: fa scattare l'allarme.**
+  1. Se ti riprende mentre rubi, o con un box rubato in mano, lampeggia e fa "bip bip" per **0,8 s**: se smetti in tempo non succede niente.
+  2. Altrimenti parte l'**allarme** e il **commesso più vicino ti corre incontro**, lasciando il suo posto. Corre a ~5,5 m/s: un po' più di te in ciabatte (~5 m/s), meno di te già con le scarpe da ginnastica.
+  3. Se ti raggiunge scatta la **confisca**: tutte le bustine in tasca, un quarto di quelle nel sacco dell'aspiratore e il box rubato che hai in mano. La merce torna sugli scaffali; quella pagata non si tocca. Nessun richiamo.
+  4. Se esci dal negozio prima, ti tieni tutto e puoi rientrare subito: l'allarme finisce.
+- Con un allarme in corso, le altre telecamere non ne fanno partire un secondo.
+
+#### Più osservatori insieme
+- Il **sospetto è di ognuno**, non del negozio. Quando però un commesso diventa Sospettoso avvisa il controllore più vicino ("Ehi, occhio a quello!"), che devia il giro verso di te.
+- Se ti vedono in due conta **solo chi ti becca per primo**: durante la scena del flagrante (~1,5 s) nessuno può dare altri richiami.
 
 ### 4.5 Rischio / ricompensa
 Potenziare un negozio = merce più costosa (set migliori, più box) **ma** più sicurezza. Se ti fanno cacciare dal negozio "ricco" devi ripiegare su quelli meno potenziati e guadagni meno: è la tensione centrale della fase giorno.
@@ -1036,7 +1060,8 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Scorte dei negozi finite, rifornite ogni mattina (§3.7).
 - Moltiplicatori dei set per livello del negozio (§7.1) e curva di bilanciamento verso la villa (§8.1).
 - Sbustatori comprati una volta, tutti uguali, nessuno stipendio; scala di velocità poi bracci meccanici (§6.5, §9.6).
-- 3 richiami per qualunque negozio, in tutto e non per commesso (§4.3).
+- 3 richiami per qualunque negozio, in tutto e non per commesso; il controllore ne toglie 2 (§4.3).
+- Controllore: guarda sempre, giro fisso per la giornata. Telecamere: niente richiami, fanno scattare l'allarme e il commesso ti insegue per confiscarti la merce; se esci prima te la tieni (§4.4).
 - Commessi con tre caratteri (Distratto, Curioso, Girovago), sempre più numerosi e mescolati col livello del negozio; 0,4 s di grazia prima del flagrante (§4.1, §4.4).
 - Specchi antitaccheggio sopra gli scaffali per capire chi ti guarda, nessun indicatore sull'HUD (§4.1).
 - Cacciata con scena completa la prima volta nella giornata, lampo le successive (§4.2).

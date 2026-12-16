@@ -107,7 +107,11 @@ _Evita_: fine del gioco, trofeo
 
 **Osservatore**:
 Chiunque possa scoprire un furto: commesso, controllore o telecamera.
-_Evita_: guardia (che è solo il controllore), nemico
+_Evita_: guardia, nemico
+
+**Controllore**:
+L'**Osservatore** che pattuglia i **Negozi** più grandi senza mai distrarsi; un suo **Flagrante** costa due **Richiami**.
+_Evita_: guardia, vigilante
 
 **Carattere**:
 Il modo di comportarsi di un commesso: **Distratto** (abitudini fisse al bancone), **Curioso** (ti studia dal bancone) o **Girovago** (gira tra gli scaffali).
@@ -122,8 +126,16 @@ Quanto un **Osservatore** dubita del giocatore; quando è pieno l'osservatore vi
 _Evita_: allerta, aggro
 
 **Flagrante**:
-L'essere visti direttamente mentre si ruba, senza smettere in tempo; costa un **Richiamo**.
+L'essere visti direttamente da un commesso o da un **Controllore** mentre si ruba, senza smettere in tempo; costa uno o più **Richiami**.
 _Evita_: beccato, scoperto
+
+**Allarme**:
+Ciò che fa scattare una telecamera quando riprende un furto: il commesso più vicino corre verso il giocatore per la **Confisca**.
+_Evita_: allerta, flagrante (che dà **Richiami**)
+
+**Confisca**:
+Il perdere le **Bustine** rubate che si hanno addosso, perché un commesso ti ha raggiunto durante un **Allarme**.
+_Evita_: perquisizione, sequestro
 
 **Richiamo**:
 L'avvertimento che un **Negozio** dà dopo un **Flagrante**; al terzo scatta la **Cacciata**.
