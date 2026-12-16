@@ -114,7 +114,7 @@ Chiunque possa scoprire un furto: commesso, controllore o telecamera.
 _Evita_: guardia, nemico
 
 **Controllore**:
-L'**Osservatore** che pattuglia i **Negozi** più grandi senza mai distrarsi; un suo **Flagrante** costa due **Richiami**.
+L'**Osservatore** che pattuglia i **Negozi** più grandi senza mai distrarsi.
 _Evita_: guardia, vigilante
 
 **Carattere**:
@@ -130,12 +130,12 @@ Quanto un **Osservatore** dubita del giocatore; quando è pieno l'osservatore vi
 _Evita_: allerta, aggro
 
 **Flagrante**:
-L'essere visti direttamente da un commesso o da un **Controllore** mentre si ruba, senza smettere in tempo; costa uno o più **Richiami**.
+L'essere visti direttamente da un commesso o da un **Controllore** mentre si ruba, senza smettere in tempo; costa un **Richiamo**.
 _Evita_: beccato, scoperto
 
 **Allarme**:
-Ciò che fa scattare una telecamera quando riprende un furto: il commesso più vicino corre verso il giocatore per la **Confisca**.
-_Evita_: allerta, flagrante (che dà **Richiami**)
+Ciò che fa scattare una telecamera quando riprende un furto: il commesso più vicino corre verso il giocatore e, se lo raggiunge, gli dà un **Richiamo**.
+_Evita_: allerta, flagrante (che è l'essere visti da una persona)
 
 **Granata risucchiatutto**:
 Il gadget da lanciare in un **Negozio** che apre un **Vortice** e manda allo **Scivolo** le **Bustine** e i **Box** nel suo raggio.
@@ -149,12 +149,8 @@ _Evita_: esplosione, portale
 Ciò che suona quando qualcuno sente la **Granata risucchiatutto** o la vede lanciare: i dipendenti inseguono il giocatore e la saracinesca si chiude.
 _Evita_: allarme (che è quello delle telecamere)
 
-**Confisca**:
-Il perdere le **Bustine** rubate che si hanno addosso, perché si viene presi durante un **Allarme** o una **Sirena**.
-_Evita_: perquisizione, sequestro
-
 **Richiamo**:
-L'avvertimento che un **Negozio** dà dopo un **Flagrante**; al terzo scatta la **Cacciata**.
+L'avvertimento che un **Negozio** dà dopo un **Flagrante** o quando si viene raggiunti durante un **Allarme**; al terzo scatta la **Cacciata**.
 _Evita_: strike, avvertimento
 
 **Cacciata**:
