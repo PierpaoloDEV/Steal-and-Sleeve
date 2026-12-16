@@ -133,8 +133,20 @@ _Evita_: beccato, scoperto
 Ciò che fa scattare una telecamera quando riprende un furto: il commesso più vicino corre verso il giocatore per la **Confisca**.
 _Evita_: allerta, flagrante (che dà **Richiami**)
 
+**Granata risucchiatutto**:
+Il gadget da lanciare in un **Negozio** che apre un **Vortice** e manda allo **Scivolo** le **Bustine** e i **Box** nel suo raggio.
+_Evita_: bomba, granata aspirante
+
+**Vortice**:
+Ciò che la **Granata risucchiatutto** apre per qualche secondo; al crescere del raggio è una **Tromba d'aria**, uno **Sciacquone** o un **Buco nero**.
+_Evita_: esplosione, portale
+
+**Sirena**:
+Ciò che suona quando qualcuno sente la **Granata risucchiatutto** o la vede lanciare: i dipendenti inseguono il giocatore e la saracinesca si chiude.
+_Evita_: allarme (che è quello delle telecamere)
+
 **Confisca**:
-Il perdere le **Bustine** rubate che si hanno addosso, perché un commesso ti ha raggiunto durante un **Allarme**.
+Il perdere le **Bustine** rubate che si hanno addosso, perché si viene presi durante un **Allarme** o una **Sirena**.
 _Evita_: perquisizione, sequestro
 
 **Richiamo**:

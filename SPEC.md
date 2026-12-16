@@ -178,8 +178,10 @@ Rubando una bustina alla volta si arriva a qualche decina di bustine al giorno. 
 
 #### A) Aspiratore (gadget)
 - Un aspirapolvere modificato, portato a spalla. Tieni premuto il tasto destro: aspira le bustine (e più avanti i box) davanti a te, in un **cono** di 60° fino al suo **raggio d'azione**.
+- **Come si muovono le bustine:** si staccano una dopo l'altra a ritmo costante e vanno dritte verso la bocca ondeggiando appena, **senza ruotare**.
 - **La capienza dell'aspiratore si somma alle tasche**: quando è pieno devi svuotarlo nello Scivolo o darlo a Corriere/Droni, come le tasche.
 - **È rumoroso:** mentre aspiri, il sospetto degli osservatori che ti hanno in periferia sale **3 volte più in fretta**. Se un commesso o un controllore ti vede direttamente mentre aspiri è un flagrante: prendi i richiami (§4.3) e ti confisca le ultime 10 bustine aspirate.
+- Il motore ha un suono basso, sotto i "bip bip" delle telecamere (§4.4), che devono restare sempre udibili; si abbassa ancora quando qualcuno ti sta beccando.
 
 | Potenziamento | Livelli | Costo indicativo |
 |---|---|---|
@@ -202,9 +204,34 @@ Esempio di fine partita: sacco +400 con tasche 20 (420 bustine), 15 bustine/s �
 
 #### B) Granata risucchiatutto (gadget)
 - La lanci dentro un negozio (tasto G, si vede l'arco di lancio). Dopo 1,5 s si apre un **vortice** per 3 s: tutte le bustine e i box liberi nel **raggio** volano dentro e vengono teletrasportati direttamente nello **Scivolo** del tuo negozio (stessa tecnologia strana dell'UFO). Non passano dalle tasche.
+- **L'aspetto del vortice cambia con il raggio**, così ogni potenziamento si vede:
+
+  | Raggio | Vortice | Cosa si vede |
+  |---|---|---|
+  | 3 e 5 m | **Tromba d'aria** | le bustine girano in aria attorno a un imbuto di vento |
+  | 8 e 12 m | **Sciacquone** | un gorgo sul pavimento le trascina a spirale verso il centro |
+  | 18 m | **Buco nero** | una sfera nera con un anello di luce inghiotte tutto il negozio |
+
+- Volano via anche cartacce e cappelli dei commessi.
 - I box chiusi in vetrinetta li risucchia solo il potenziamento **Risucchio potenziato** (rompe il vetro).
-- **Conseguenza:** fa un baccano enorme. Suona la sirena, vieni **cacciato subito** e il negozio è chiuso per te fino a domani. Quindi la granata è la "mossa finale" in un negozio, e ogni negozio si può granatare una volta al giorno.
-- Con **Granata silenziosa** la sirena suona solo se un osservatore ti vede lanciarla (cono diretto): il commesso si gira, vede gli scaffali vuoti e resta a bocca aperta.
+- **Il rumore decide cosa succede dopo.** All'inizio la sente tutto il negozio; la **Granata silenziosa** accorcia la distanza a cui la sentono commessi e controllori:
+
+  | Granata silenziosa | Chi la sente |
+  |---|---|
+  | nessuna | tutto il negozio |
+  | livello 1 | chi è entro 12 m |
+  | livello 2 | chi è entro 8 m |
+  | livello 3 | chi è entro 4 m |
+  | livello 4 | nessuno |
+
+  Chi ti vede lanciarla (cono diretto) se ne accorge comunque, anche al livello 4.
+- **Se qualcuno la sente:** suona la **sirena**. Chi ha sentito resta di sasso per 1 s, poi ti insegue a ~5,5 m/s, e in **7 s** scende la saracinesca.
+  - Se esci in tempo ti tieni tutto.
+  - Se ti prendono, o la saracinesca si chiude con te dentro, scatta la confisca come nell'allarme (§4.4: tasche, un quarto del sacco, box rubato in mano) e finisci fuori. Quello che la granata ha già mandato nello Scivolo è salvo.
+  - In ogni caso il negozio resta chiuso per te fino a domani, come dopo una cacciata.
+- **Se nessuno la sente:** niente sirena, il negozio resta aperto e puoi continuare a rubare. I commessi trovano gli scaffali vuoti e restano a bocca aperta.
+- Mentre miri, lo schermo dice quante bustine prenderai e in quanti ti sentiranno.
+- Ogni negozio si può granatare una volta al giorno.
 - Le **cariche** si ricaricano ogni mattina.
 
 **Formula del bottino di una granata:**
@@ -219,7 +246,7 @@ Esempio di fine partita: sacco +400 con tasche 20 (420 bustine), 15 bustine/s �
 | **Raggio** | 3 → 5 → 8 → 12 → 18 m | 40.000 € → 150.000 € → 600.000 € → 2,5 M € |
 | **Cariche al giorno** | 1 → 2 → 3 → 5 → 8 → 12 | 30.000 € → 120.000 € → 500.000 € → 2 M € → 6 M € |
 | **Risucchio potenziato** | una tantum | 250.000 € |
-| **Granata silenziosa** | una tantum | 1 M € |
+| **Granata silenziosa** | si sente ovunque → 12 m → 8 m → 4 m → mai | l'ultimo livello 1 M €; i primi tre da fissare con il bilanciamento (§8.1) |
 
 Esempi: raggio 3 m in un negozio di livello 3 → 198 × (28 ÷ 168) ≈ **33 bustine**. Raggio 12 m in un negozio di livello 5 → lo svuota tutto: **1.040 bustine**. Raggio 18 m in un Megastore → lo svuota tutto: **2.080 bustine**.
 
@@ -302,7 +329,7 @@ Più il negozio cresce, più commessi ci sono, mescolati:
 | 5 | Curioso + 2 Girovaghi | 2 controllori, 3 telecamere; box dietro al bancone, chiave in punti più difficili |
 | 6 — Megastore | Curioso + Distratto ai banconi + 2 Girovaghi | 3 controllori (uno per piano, il terzo fa su e giù per le scale), 6 telecamere (3 per piano); due piani di scaffali |
 
-I numeri di controllori e telecamere, e i valori qui sotto, sono da verificare giocando: non c'è ancora un prototipo con più osservatori insieme.
+I numeri di controllori e telecamere, e i valori qui sotto, sono da rifinire giocando: più osservatori insieme sono stati provati solo in un prototipo, nei livelli 3 e 5.
 
 #### Il controllore
 Il commesso lavora e ogni tanto guarda; il controllore **guarda sempre**, e punisce il doppio.
@@ -726,7 +753,7 @@ Tutti i potenziamenti si comprano **una volta** (o un livello alla volta) e rest
 | **Radar delle rare** (livelli, §9.1.2) | probabilità che una bustina contenga una carta di valore |
 | **Occhiali speciali** (livelli, §9.1.3) | vedi i coni visivi |
 | **Aspiratore** (raggio, potenza, sacco, silenziatore, bocchettone largo) | aspira le bustine davanti a te; il sacco si somma alle tasche (§3.8 A) |
-| **Granata risucchiatutto** (raggio, cariche, risucchio potenziato, silenziosa) | risucchia bustine e box nel raggio e li manda allo Scivolo (§3.8 B) |
+| **Granata risucchiatutto** (raggio, cariche, risucchio potenziato, silenziosa a livelli) | risucchia bustine e box nel raggio e li manda allo Scivolo; più è silenziosa, meno dipendenti la sentono (§3.8 B) |
 | **Scarpe silenziose** | il sospetto in periferia sale più lentamente |
 | **Faccia d'angelo** | il sospetto cala più in fretta |
 | **Borsone** | nasconde 1 box (non conta come "in mano") |
@@ -1056,6 +1083,9 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Macchinari, clienti e vendita automatica lavorano sempre, anche mentre rubi (§6.7).
 - Duplicatore di carte a probabilità, potenziabile; niente copie di copie, copie escluse dall'album e da Collezionista/Riccone (§6.8).
 - Niente fornitore: le bustine arrivano solo rubando o comprando; per le grandi quantità ci sono aspiratore, granata risucchiatutto e Banda (§3.8).
+- Aspiratore a ritmo costante, con le bustine che ondeggiano senza ruotare; il rumore conta solo per chi ti ha in periferia (§3.8 A).
+- Vortice della granata che cambia col raggio: Tromba d'aria, Sciacquone, Buco nero (§3.8 B).
+- Dopo la granata decide il rumore: se qualcuno la sente, sirena e 7 s per uscire prima della saracinesca, poi negozio chiuso fino a domani; se nessuno la sente il negozio resta aperto. Granata silenziosa a 4 livelli (§3.8 B).
 - Giornata da 4 a 10 minuti (Sveglia presto); di giorno solo furti, tutto il resto la sera (§2, §3.2).
 - Scorte dei negozi finite, rifornite ogni mattina (§3.7).
 - Moltiplicatori dei set per livello del negozio (§7.1) e curva di bilanciamento verso la villa (§8.1).
