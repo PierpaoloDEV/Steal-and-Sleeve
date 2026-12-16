@@ -4,6 +4,10 @@ Il vocabolario del gioco: un incrementale in cui si rubano bustine di carte coll
 
 ## Tempo di gioco
 
+**Partita**:
+Un percorso di gioco completo e separato dagli altri, dal primo giorno attraverso tutti i **Cambi città**; il giocatore ne può tenere tre.
+_Evita_: slot (che è lo spazio nelle tasche e nel veicolo), salvataggio, profilo
+
 **Giornata**:
 La fase a tempo in cui il giocatore ruba o compra nei **Negozi**; inizia quando gira il **Cartello** su APERTO e finisce quando i negozi chiudono.
 _Evita_: turno, livello

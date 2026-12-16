@@ -64,9 +64,9 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 - **Prezzo:** **100.000.000 €** nella prima città (vedi i conti in §8.1: circa 16 ore di gioco). Nelle città successive vale il moltiplicatore dei costi del prestigio (§9.8).
 - **Acquisto:** vai al cancello, parli con l'agente immobiliare, schermata di **conferma** ("Sei sicuro? Spenderai 100.000.000 €"). Comprarla è una scelta: puoi anche continuare ad accumulare prima di farlo.
 - **Finale:** breve scena di festa (entri nella villa, piscina piena di carte, fuochi d'artificio), poi la **schermata delle statistiche**: giorni impiegati, bustine rubate e comprate, volte in cui sei stato cacciato, carta più preziosa trovata, soldi guadagnati in totale. Poi i titoli di coda.
-- **Dopo il finale** il giocatore sceglie:
+- **Dopo il finale** il giocatore sceglie (se esce prima, al rientro ritrova statistiche e scelta, §12.5):
   - **Continua in questa città**: gioco libero, nessun limite;
-  - **Cambia città**: il prestigio (§9.8). **Si sblocca solo comprando l'obiettivo finale.**
+  - **Cambia città**: il prestigio (§9.8), con conferma perché alla città vecchia non si torna. **Si sblocca solo comprando l'obiettivo finale.**
 
 **Un obiettivo diverso per ogni città** (tutti finiscono in una **Bacheca dei trofei** nel tuo negozio):
 
@@ -422,7 +422,7 @@ Con il potenziamento **Secondo veicolo** puoi averne due: uno parte mentre l'alt
 L'**Influencer** porta +30% di clienti per il giorno dopo. Il **Collezionista** a volte fa un'offerta su una carta che hai nell'album (puoi rifiutare).
 
 ### 5.5 Resoconto serale
-A inizio sera compare il resoconto della giornata: bustine e box portati a casa, incassi (veicolo + clienti), negozi da cui sei stato cacciato, record personali.
+A inizio sera compare il resoconto della giornata: bustine e box portati a casa, incassi (veicolo + clienti), negozi da cui sei stato cacciato, record personali. Se esci dal gioco prima di chiuderlo, lo ritrovi al rientro.
 
 ---
 
@@ -616,7 +616,7 @@ Colli di bottiglia visibili solo a vista, senza indicatori (nastri che si intasa
 - **Veicolo:** il viaggio è un timer dentro il tick; con la Centralina parte da solo di giorno e di sera.
 - **Clienti:** arrivano, scelgono e pagano dentro il tick, solo di giorno (§5.4). Quelli che vedi camminare recitano un acquisto già deciso.
 - **Il tempo:** di giorno gira insieme all'orologio. **La sera i macchinari continuano a muoversi in tempo reale, ma senza orologio**: così vedi subito se quello che hai costruito funziona. Fermarsi la sera non è un exploit, perché si consuma solo il deposito. Il menu di pausa (Esc) ferma tutto; banco da lavoro, catalogo e Pezzi da montare no. Tra la sera e la giornata dopo non passa tempo.
-- **A gioco chiuso non succede niente:** nessun guadagno offline, riprendi esattamente da dove avevi salvato.
+- **A gioco chiuso non succede niente:** nessun guadagno offline, riprendi esattamente da dove avevi salvato (§12.5).
 - **Deterministica:** la casualità (duplicatore, arrivi dei clienti, errori di stampa) viene da un generatore con seed salvato insieme alla partita. Stesso stato e stessi input danno lo stesso risultato: test e bug riproducibili, e il simulatore di bilanciamento usa lo stesso codice accelerato.
 - **Giornata economica:** domanda del giorno e saturazione del mercato (§7.3) valgono dalla mattina fino a quando giri il cartello su APERTO il giorno dopo.
 
@@ -992,6 +992,10 @@ La difficoltà sale alla 1ª, 2ª e 3ª ripartenza; **dalla 4ª in poi resta ugu
 - Album collezione
 - Impostazioni (lingua, audio, sensibilità mouse)
 
+**Menu principale e pausa**
+- Scelta della partita: 3 partite, ognuna con città, giorno, soldi, percentuale della villa e tempo di gioco (§12.5)
+- Menu di pausa (Esc): "Ultimo salvataggio: 20 secondi fa", nessun tasto "Salva"; uscendo di giorno avvisa che la giornata ricomincerà da capo
+
 ---
 
 ## 11. Lingue
@@ -1050,7 +1054,7 @@ res://
 | `WarehouseSim` | simulazione a tick fissi (10/s, deterministica) di macchinari, nastri, veicolo e clienti, sempre attiva (giorno e sera) e identica che la scena del retrobottega sia caricata o no (§6.7) |
 | `Sales` | veicolo di vendita (viaggi, Centralina automatica) e clienti del tuo negozio |
 | `Prestige` | città cambiate, Notorietà, moltiplicatori di difficoltà |
-| `SaveSystem` | salvataggio JSON in `user://save.json` a fine di ogni giornata e di ogni sera |
+| `SaveSystem` | salvataggio automatico in JSON, un file per partita (`user://save_1.json` … `save_3.json`) più le copie delle ultime 3 mattine; impostazioni in un file a parte (§12.5) |
 | `EventBus` | segnali globali (furto riuscito, flagrante, cacciata, tasche svuotate, vendita…) |
 
 ### 12.3 Dati come Resource
@@ -1072,6 +1076,34 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - **Negozio**: scena unica parametrica (`shop.tscn` + `ShopData`) che piazza scaffali, bancone, vetrinette, punti chiave e sorveglianza in base al livello.
 - **Strada**: il tuo negozio sempre al lotto 0, poi i lotti dei negozi posseduti in `GameState`.
 - **Bustine**: il contenuto viene generato (con seed) quando la bustina compare sullo scaffale, non quando la apri. Serve al Radar e rende le aperture riproducibili per il debug.
+
+### 12.5 Salvataggio
+**Solo automatico:** niente tasto "Salva" e nessun modo di tornare a un giorno passato.
+
+| Quando | Cosa succede |
+|---|---|
+| Giri il cartello su APERTO | si salva la mattina: è il punto da cui riparte la giornata |
+| Durante la giornata | **non si salva niente** |
+| Inizio sera | si salva il risultato della giornata, prima del resoconto |
+| Durante la sera | ogni minuto, dopo ogni acquisto o vendita e quando esci |
+| Compri l'obiettivo finale | si salva subito, prima della scena di festa |
+
+**Cosa ritrovi**
+- **Uscita o crash di giorno:** la giornata **ricomincia da quando hai girato il cartello**, con le stesse scorte, l'orologio pieno e i richiami a zero. Anche macchinari, incassi e deposito tornano a quel momento. Chi esce dal menu viene avvisato: "La giornata di oggi ricomincerà da capo". Chi vuole può usarlo per rifare una giornata andata male: è accettato.
+- **Uscita di sera:** tutto com'era, compresi la tua posizione, ogni oggetto sui nastri, il lavoro a metà dei macchinari e il viaggio del veicolo. I clienti non si salvano mai, perché ci sono solo di giorno.
+- **Bustina che stavi aprendo:** se lo strappo non era finito torna chiusa; se era finito le carte sono già nel vassoio, senza rivedere la scalata delle stelle.
+- **Resoconto serale:** ricompare finché non lo chiudi.
+- **Finale:** l'acquisto resta; salti la festa e ritrovi le statistiche e la scelta tra continuare e cambiare città.
+- **Ricaricare non cambia la fortuna:** contenuto delle bustine e stato del generatore casuale sono nel salvataggio (§6.7, §12.4).
+
+**Partite**
+- **3 partite**, del tutto separate: anche Notorietà, trofei e Album sono della singola partita. Una partita nuova parte da zero. In comune ci sono solo le impostazioni (lingua, audio, sensibilità).
+- Il cambio città continua nella stessa partita e alla città vecchia non si torna.
+- Cancellare una partita chiede conferma.
+
+**Se il file si rovina:** il gioco tiene di nascosto le copie delle **ultime 3 mattine** e le usa solo in questo caso, avvisando: "Il salvataggio è danneggiato, riprendo dal giorno 12".
+
+**Formato:** ogni file ha un numero di versione, per aggiornare i salvataggi vecchi quando il gioco cambia. Si scrive prima su un file temporaneo e poi si sostituisce quello buono, così un crash durante la scrittura non lo rovina. I seed si scrivono come testo, perché i numeri interi grandi perdono precisione in JSON.
 
 ---
 
@@ -1158,6 +1190,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Aspetto delle carte: colore della rarità su tutta la carta più stelle, creature 3D low-poly da parti modulari; Full art solo per Segrete e Leggendarie; errori di stampa come dati sbagliati, non segnalati (§7.2).
 - Apertura delle bustine a mano: strappo con il mouse, carte normali distribuite da sole, scalata delle stelle sulla carta dello slot raro; raffica con freno da Ultra rara in su (§6.2).
 - Costruzione nel retrobottega in prima persona, griglia intorno al mirino; pezzi comprati nel menu dei Pezzi da montare, niente area di consegna; curve automatiche, nessun pezzo curva; macchinari con ingresso dietro e uscita davanti tranne la scrivania sbustatore; si ruotano anche da piazzati; i nastri trascinano il giocatore; colli di bottiglia solo a vista (§6.1).
+- Salvataggio solo automatico; chi esce di giorno ricomincia la giornata da quando ha girato il cartello, di sera riprende dal punto esatto. 3 partite separate, nessun ritorno a giorni passati, copie nascoste delle ultime 3 mattine solo per i file rovinati (§12.5).
 - Lingue: IT, EN, ES, FR, DE, PT-BR al lancio (§11).
 
 **Aperte:**
