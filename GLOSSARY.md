@@ -99,6 +99,10 @@ _Evita_: inventario, magazzino
 Il negozio di fronte al **Tuo negozio** dove si comprano i macchinari; aperta solo di **Sera**.
 _Evita_: negozio dei macchinari, shop
 
+**Pezzi da montare**:
+I macchinari e i nastri comprati alla **Ferramenta Industriale** e non ancora piazzati nel **Retrobottega**; si aprono come un menu e non occupano spazio.
+_Evita_: inventario (sono le tasche), area di consegna, bancale
+
 **Obiettivo finale**:
 Il bene costosissimo da comprare per finire una città (la villa nella prima città).
 _Evita_: fine del gioco, trofeo

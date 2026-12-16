@@ -50,7 +50,7 @@ Le carte **non** si ispirano a nessun brand esistente: sono generate proceduralm
 ```
 
 **Regola delle due fasi:**
-- **Giorno = solo furti.** Durante il giorno nel tuo negozio puoi solo svuotare le tasche nello Scivolo, appena entri dalla porta. Banco da lavoro, modalità costruzione, carico del veicolo, espositori e Ferramenta sono disponibili **solo di sera**.
+- **Giorno = solo furti.** Durante il giorno nel tuo negozio puoi solo svuotare le tasche nello Scivolo, appena entri dalla porta. Banco da lavoro, costruzione nel retrobottega, carico del veicolo, espositori e Ferramenta sono disponibili **solo di sera**.
 - **Sera = tutto il resto**, senza timer: finisci quando vuoi con "Inizia nuova giornata".
 - Le cose **automatiche** che hai comprato (macchinari, clienti col tuo commesso, vendita automatica) continuano a lavorare anche di giorno: non richiedono la tua presenza, quindi non ti distraggono dal rubare. All'inizio della partita non ce n'è nessuna e la sera fai tutto a mano.
 
@@ -454,7 +454,18 @@ Il retrobottega è una **griglia di celle**. 1 cella = 1,5 m × 1,5 m (abbastanz
 
 L'espansione si compra come potenziamento (§9.6); la stanza si allarga con un'animazione di muri che si spostano, e i macchinari già piazzati restano dove sono.
 
-Al livello 1 si gioca solo in prima persona. Dal livello 2 si può entrare in **modalità costruzione** (camera dall'alto, griglia, piazza/ruota/sposta/rimuovi), stile factory game molto semplificato.
+**Come si costruisce** (dal livello 2, di sera). Sempre in **prima persona**: niente camera dall'alto né modalità a parte, stile factory game moderno molto semplificato.
+- **Pezzi da montare:** i macchinari e i nastri comprati e non ancora piazzati. Si aprono con un tasto (es. Tab) come un menu: scegli un pezzo e ce l'hai in mano. Non occupano spazio nel retrobottega.
+- Con un pezzo in mano la **griglia** compare per terra intorno a dove guardi, e sulla cella mirata c'è l'**anteprima** del pezzo: verde se ci sta, rossa se no.
+- **R** ruota, **clic** piazza. Con un nastro in mano, **tenendo premuto** e camminando o guardandoti intorno lo stendi cella per cella; le curve si fanno da sole quando cambi direzione.
+- **Clic destro** su un pezzo piazzato lo smonta e lo rimette nei Pezzi da montare.
+
+**Collegamenti**
+- I nastri hanno un verso e portano la merce sulla cella davanti.
+- I macchinari hanno **ingresso e uscita fissi** su lati precisi, segnati sul macchinario e nell'anteprima: per collegarli bisogna ruotarli nel verso giusto. Gli smistatori hanno un'uscita per ogni destinazione.
+- **Eccezione, la scrivania sbustatore:** nessun lato fisso. Prende le bustine da qualunque nastro che punta dentro e mette le carte su qualunque nastro accanto che va via; con più nastri in uscita le distribuisce a turno.
+
+**Colli di bottiglia: solo a vista.** Niente icone, percentuali o mappe colorate: la merce si accumula sui nastri, lo sbustatore dorme se non ha bustine o si guarda intorno se l'uscita è bloccata, le cassette si riempiono a vista.
 
 ### 6.2 Spacchettare a mano
 Al **banco da lavoro** apri le bustine del deposito. È lento ma divertente, ed è l'unico modo al livello 1 del retrobottega.
@@ -499,10 +510,10 @@ Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0,
 
 ### 6.3 La Ferramenta Industriale (negozio dei macchinari)
 - È un negozio vero della strada, di fronte al tuo. Ci entri in prima persona, scegli dal catalogo al bancone e paghi.
-- I pezzi comprati vengono consegnati nel retrobottega, in un'area **"Pezzi da montare"**; li piazzi in modalità costruzione.
-- Un pezzo smontato torna in "Pezzi da montare"; si può rivendere alla Ferramenta al 50%.
+- I pezzi comprati finiscono nei **Pezzi da montare** (§6.1), il menu da cui li prendi per piazzarli; nel retrobottega non c'è nessuna area di consegna.
+- Un pezzo smontato torna nei Pezzi da montare; si può rivendere alla Ferramenta al 50%.
 - Il catalogo mostra anche i macchinari dei livelli futuri, con il lucchetto e il livello di retrobottega richiesto.
-- Potenziamento **Catalogo online**: compri direttamente dalla modalità costruzione senza attraversare la strada.
+- Potenziamento **Catalogo online**: compri direttamente dal menu dei Pezzi da montare senza attraversare la strada.
 
 | Macchinario | Cosa fa | Ingombro | Livello retrobottega | Prezzo indicativo |
 |---|---|---|---|---|
@@ -563,7 +574,7 @@ Deposito → Baia di carico → nastro → [Scrivania o Braccio meccanico] → n
                                                                           ├─ Ultra rara o più → Duplicatore → originali + copie → Alimentatore espositori → clienti
                                                                           └─ il resto → Nastro al veicolo → (Centralina) → vendita
 ```
-Colli di bottiglia visibili (nastri che si intasano, scrivanie ferme, cassette piene, veicolo pieno) = gli obiettivi naturali dei potenziamenti.
+Colli di bottiglia visibili solo a vista, senza indicatori (nastri che si intasano, sbustatori fermi, cassette piene, veicolo pieno) = gli obiettivi naturali dei potenziamenti.
 
 ### 6.7 Simulazione
 - La logistica è simulata a tick discreti (es. 10 tick/s) su griglia, indipendentemente dal rendering.
@@ -813,7 +824,7 @@ All'inizio i coni visivi sono invisibili (§4.1). Gli occhiali si attivano/disat
 | **Sveglia presto** (12 livelli) | +30 s alla durata della giornata: da 4 a 10 minuti |
 | **Saldi del giovedì** | un giorno a settimana i prezzi d'acquisto sono −30% |
 | **Soffiata** | a inizio giornata sai dove è nascosta la chiave di un negozio |
-| **Catalogo online** | compri i macchinari della Ferramenta direttamente dalla modalità costruzione |
+| **Catalogo online** | compri i macchinari della Ferramenta direttamente dal menu dei Pezzi da montare |
 
 ### 9.4 Negozi e città
 | Potenziamento | Effetto |
@@ -935,7 +946,7 @@ La difficoltà sale alla 1ª, 2ª e 3ª ripartenza; **dalla 4ª in poi resta ugu
 - Banco da lavoro (strappo, scalata delle stelle, raffica: §6.2)
 - Schermata di conferma partenza del veicolo, e pannello regole della Centralina
 - Catalogo della Ferramenta (al bancone del negozio, o dal Catalogo online)
-- Modalità costruzione magazzino (camera dall'alto, celle libere/occupate, pezzi da montare)
+- Costruzione nel retrobottega in prima persona (griglia per terra intorno al mirino, anteprima verde/rossa) e menu dei Pezzi da montare
 - Pannello regole dello Smistatore programmabile
 - Album collezione
 - Impostazioni (lingua, audio, sensibilità mouse)
@@ -1057,7 +1068,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 | **M3** | Giornata | strada con il tuo negozio + 2 negozi, scivolo, deposito, timer, chiusura | loop giorno → resoconto → nuovo giorno |
 | **M4** | Carte e vendita | generazione procedurale set/carte, banco da lavoro, pickup con conferma | si aprono bustine e si guadagna |
 | **M5** | Potenziamenti | menu sera, prime categorie (tasche, scarpe, occhiali, radar, espansione retrobottega), salvataggio | il primo loop incrementale è completo e giocabile |
-| **M6** | Magazzino | Ferramenta, griglia e livelli del retrobottega, modalità costruzione, nastri, baia, scrivanie e sbustatori | lo spacchettamento si automatizza |
+| **M6** | Magazzino | Ferramenta, griglia e livelli del retrobottega, costruzione in prima persona, nastri, baia, scrivanie e sbustatori | lo spacchettamento si automatizza |
 | **M7** | Box e chiavi | vetrinette, chiave nascosta, trasporto box, scorte dei negozi | si possono rubare box |
 | **M8** | Sicurezza avanzata | controllori, telecamere, livelli negozio | negozi potenziati più difficili |
 | **M9** | Vendita avanzata | scala dei veicoli, smistatori (anche programmabile), nastro al veicolo, Centralina, bancone con il tuo commesso e clienti, duplicatore | il negozio guadagna anche mentre sei fuori |
@@ -1102,6 +1113,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Prestigio con difficoltà crescente, tetto alla 3ª ripartenza (§9.8).
 - Aspetto delle carte: colore della rarità su tutta la carta più stelle, creature 3D low-poly da parti modulari; Full art solo per Segrete e Leggendarie; errori di stampa come dati sbagliati, non segnalati (§7.2).
 - Apertura delle bustine a mano: strappo con il mouse, carte normali distribuite da sole, scalata delle stelle sulla carta dello slot raro; raffica con freno da Ultra rara in su (§6.2).
+- Costruzione nel retrobottega in prima persona, griglia intorno al mirino; pezzi comprati nel menu dei Pezzi da montare, niente area di consegna; macchinari con ingresso e uscita fissi tranne la scrivania sbustatore; colli di bottiglia solo a vista (§6.1).
 - Lingue: IT, EN, ES, FR, DE, PT-BR al lancio (§11).
 
 **Aperte:**
