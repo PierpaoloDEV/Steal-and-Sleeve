@@ -176,8 +176,22 @@ Il mezzo parcheggiato dietro il **Retrobottega** che porta la merce al grossista
 _Evita_: pickup (che è solo il primo veicolo), furgone
 
 **Cliente**:
-Un personaggio che entra nel **Tuo negozio** durante la **Giornata** e compra dagli espositori, pagando più del grossista.
+Un personaggio che entra nel **Tuo negozio** durante la **Giornata** e compra a caso dagli **Espositori**, pagando più del grossista.
 _Evita_: compratore, acquirente
+
+**Espositore**:
+Il mobile del **Tuo negozio** dove stanno le **Carte** in vendita ai **Clienti**.
+_Evita_: vetrina, vetrinetta (che è quella chiusa a chiave degli altri **Negozi**), scaffale
+
+**Riccone**:
+Il **Cliente** raro che paga il doppio.
+
+**Influencer**:
+Il **Cliente** raro che il giorno dopo ne fa arrivare di più.
+
+**Asta illegale**:
+L'evento raro di fine **Giornata** in cui tre incappucciati si contendono la **Carta** più cara rimasta negli **Espositori**.
+_Evita_: asta del sabato
 
 ## Progressione
 

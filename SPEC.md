@@ -104,7 +104,7 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 
 ### 3.1 Layout
 - Una **strada centrale** con negozi ai due lati.
-- **A inizio strada c'è il tuo negozio**: davanti il locale (bancone, vetrine per i clienti — §5.4), dietro il retrobottega/magazzino (§6).
+- **A inizio strada c'è il tuo negozio**: davanti il locale (bancone, espositori per i clienti — §5.4), dietro il retrobottega/magazzino (§6).
 - **In fondo alla strada principale c'è la Villa in vendita**, l'obiettivo finale (§2.1).
 - Di fronte al tuo negozio c'è la **Ferramenta Industriale**, il negozio dove si comprano macchinari e nastri per il retrobottega (§6.3). Lì non si ruba: è un fornitore onesto e sorvegliatissimo. È aperta **solo la sera**, quando gli altri negozi sono chiusi.
 - All'inizio ci sono **2 negozi** da svaligiare. Ogni potenziamento "Nuovo negozio" aggiunge un lotto lungo la strada; quando la strada è piena si sblocca una **nuova via** (quartiere), fino a formare una piccola città (§9.4).
@@ -404,25 +404,57 @@ Con il potenziamento **Secondo veicolo** puoi averne due: uno parte mentre l'alt
 - La vendita manuale resta sempre possibile (pulsante "Parti adesso").
 
 ### 5.4 I Clienti (vendita al dettaglio, da potenziamento)
-- Con il potenziamento **"Apri il bancone"** il locale davanti del tuo negozio si apre al pubblico. I clienti entrano **solo di giorno**, quando il cartello dice APERTO; la sera il negozio è chiuso (i dettagli in "Come scelgono e comprano i clienti").
-- Insieme al bancone arriva il **tuo commesso** (un NPC con un nome buffo), che sta in cassa e vende al posto tuo: tu non devi restare dietro al bancone.
-- Carte, bustine o box vanno negli **espositori**: li riempi a mano o con l'**Alimentatore espositori** (§6.3), un nastro che porta le carte dal retrobottega al negozio.
-- I clienti entrano, girano e comprano **pagando più del grossista**, ma con un ritmo limitato (clienti al minuto) e gusti diversi.
-- Si vedono sempre: entrano nel tuo negozio anche mentre passi per la strada, girano un po' facendo finta di pensare (o vanno dritti a un espositore) e pagano in cassa. L'acquisto però lo decide la simulazione (§6.7); il cliente che vedi lo recita soltanto.
+Un extra stabile, **circa 10–20% dell'incasso** in ogni fase se il negozio resta aggiornato: pagano più del grossista ma comprano poco alla volta. Il veicolo resta la fonte principale.
 
-| Cliente | Cosa cerca | Paga | Come si sblocca |
-|---|---|---|---|
-| **Ragazzino** | comuni e non comuni | +10% | base |
-| **Collezionista** | carte di un set preciso (lo dice entrando); **non compra copie** | +50% su quel set | base |
-| **Speculatore** | bustine e box sigillati | +30% | potenziamento "Scaffale sigillati" |
-| **Riccone** | solo Ultra rare o superiori; **non compra copie** | ×2 | potenziamento "Arredo di lusso" |
-| **Influencer** | compra a caso e ti fa pubblicità | prezzo pieno | raro, con "Insegna luminosa" |
-| **Turista** | qualunque cosa "tipica" | +20% | con "Nuova via" (città più grande) |
+- **Quando:** con il potenziamento **"Apri il bancone"** il locale davanti si apre al pubblico. I clienti entrano **solo di giorno**, quando il cartello dice APERTO. Se gli espositori sono vuoti **non entra nessuno**.
+- **Il tuo commesso** (un NPC con un nome buffo) arriva insieme al bancone e vende al posto tuo. Sta sempre al passo con i clienti: non c'è nessuna fila da gestire.
+- **Come comprano:** nessun gusto. Ogni cliente prende **da 1 a 3 carte a caso** tra quelle esposte e non tratta. Conviene quindi esporre solo carte di valore: ogni carta povera ruba il posto a una ricca.
+- **Quanto pagano:** il prezzo di mercato di oggi **+30%**, anche per le **copie** (che partono dal loro valore più basso, §6.8). Le loro compere non contano per la saturazione del mercato (§7.3).
+- **Come si vedono:** tanti aspetti buffi, tutti con le stesse regole. Entrano anche mentre passi per la strada, girano un po' facendo finta di pensare e pagano in cassa. L'acquisto lo decide la simulazione (§6.7); il cliente che vedi lo recita soltanto.
 
-L'**Influencer** porta +30% di clienti per il giorno dopo. Il **Collezionista** a volte fa un'offerta su una carta che hai nell'album (puoi rifiutare).
+**I due clienti speciali**
+
+| Cliente | Cosa ha di diverso | Quando arriva |
+|---|---|---|
+| **Riccone** | paga il **doppio** del prezzo di mercato | circa 1 cliente su 10, dal livello 4 del tuo negozio |
+| **Influencer** | paga come gli altri, ma il giorno dopo arriva **+30% di clienti** | circa un giorno su 7, dal livello 2 |
+
+**I livelli del tuo negozio.** Un'unica scala di potenziamenti: a ogni livello il locale cambia aspetto e tutto cresce insieme.
+
+| Livello | Nome | Espositori | Clienti al minuto | Novità |
+|---|---|---|---|---|
+| 1 | Apri il bancone | 2 | 3 | arriva il tuo commesso |
+| 2 | Insegna luminosa | 4 | 6 | Influencer |
+| 3 | Scaffale sigillati | 6 | 10 | si vendono anche **bustine e box** |
+| 4 | Arredo di lusso | 8 | 15 | Riccone |
+| 5 | Boutique | 12 | 20 | — |
+
+A fine partita: 20 clienti × 2 carte × 10 minuti = **400 carte al giorno**. Se sono tutte Segrete o Leggendarie fanno circa +11–14% di incasso. Numeri da verificare col simulatore (§8.1).
+
+**Riempire gli espositori.** Ognuno tiene **20 carte**; bustine e box vanno solo nello Scaffale sigillati.
+- **A mano, la sera:** E sull'espositore apre le tue carte; clicchi quelle da esporre, oppure **"Riempi con le più care"**.
+- **In automatico:** l'uscita **Negozio** dello smistatore e l'**Alimentatore espositori** (§6.3, §6.4).
+- Le carte non vendute restano esposte per il giorno dopo.
+
+#### L'asta illegale
+Un evento raro. A fine giornata, prima del resoconto, bussano alla porta **tre tizi incappucciati** e si contendono la carta più cara che hai in negozio.
+
+- **Quando:** ogni sera c'è il **10%** di probabilità, ma mai due aste in 5 giorni: in pratica una ogni due settimane circa.
+- **Su cosa:** la carta **più cara rimasta negli espositori**, se è almeno Ultra rara. Altrimenti l'asta non parte.
+- **Come va:** si parte dal prezzo di mercato e ogni rilancio vale **+25%** sul precedente. I primi 2 rilanci ci sono sempre; dopo ognuno c'è il 75% di probabilità che ne arrivi un altro, fino a 10 in tutto.
+- Il giocatore guarda la scena e può velocizzarla, ma non decide niente. L'incasso entra nel resoconto.
+
+| Esito | La carta viene pagata |
+|---|---|
+| Minimo (2 rilanci) | ×1,6 |
+| Tipico | ×2,4 |
+| In media | ×3,5 |
+| Massimo (10 rilanci, 1 asta su 10) | ×9,3 |
+
+A metà partita è un colpo che si sente; a fine partita vale circa l'1% della giornata e resta solo un momento divertente.
 
 ### 5.5 Resoconto serale
-A inizio sera compare il resoconto della giornata: bustine e box portati a casa, incassi (veicolo + clienti), negozi da cui sei stato cacciato, record personali. Se esci dal gioco prima di chiuderlo, lo ritrovi al rientro.
+A inizio sera compare il resoconto della giornata: bustine e box portati a casa, incassi (veicolo + clienti + eventuale asta illegale, §5.4), negozi da cui sei stato cacciato, record personali. Se esci dal gioco prima di chiuderlo, lo ritrovi al rientro.
 
 ---
 
@@ -531,7 +563,7 @@ Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0,
 | **Baia di carico** | prende bustine dal deposito e le mette su un nastro (scegli tu: "manda 20 bustine del set X" o "tutto") | 1×2 | 2 | 100 € |
 | **Scrivania sbustatore** | uno sbustatore apre le bustine: ingresso bustine → uscita carte | 2×2 | 2 | 120 € (+ assumere lo sbustatore, §6.5) |
 | **Cassetta carte** | raccoglie le carte a fine nastro; se è piena il nastro si ferma | 1×1 | 2 | 40 € |
-| **Splitter / Unione** | divide un flusso in 2 / unisce 2 flussi | 1×1 | 3 | 80 € |
+| **Splitter / Unione** | divide un flusso in 2, un oggetto di qua e uno di là; **se un lato è pieno manda tutto dall'altro** / unisce 2 flussi | 1×1 | 3 | 80 € |
 | **Nastro veloce** | come il nastro, ×2 velocità: **4 oggetti/s** | 1×1 | 3 | 40 € |
 | **Smistatore per rarità** | 2 uscite: carte ≥ rarità scelta da un lato, il resto dall'altro | 2×2 | 3 | 600 € |
 | **Raccoglitore** | mette le carte nell'album (collezione) | 1×2 | 3 | 300 € |
@@ -580,6 +612,14 @@ Tre destinazioni tipiche: **Collezione** (raccoglitore/album), **Negozio** (alim
 - Uno smistatore smontato e rimontato **ricorda le regole**.
 - **"Manca nell'album" vale una volta per carta:** quando una carta parte per la Collezione il suo posto è prenotato, e la prossima uguale non risulta più mancante.
 - Se il nastro dell'uscita scelta è pieno, lo smistatore **si ferma e aspetta**: non manda la carta altrove.
+- **Vale anche per il Negozio**, che vende più piano del veicolo e la sera non vende affatto: prima o poi gli espositori si riempiono e la linea si blocca. È un collo di bottiglia che risolve il giocatore, e il gioco non lo spiega. Il rimedio è uno **Splitter** prima dell'Alimentatore, con l'altro lato verso il veicolo:
+
+```
+Smistatore → (Negozio) → Splitter ─┬→ Alimentatore → espositori
+                                   └→ Nastro al veicolo
+```
+
+  Così però metà delle carte va al veicolo anche quando in negozio c'è posto. Per fare meglio si alza la soglia dello smistatore, si fa crescere il negozio o si mettono due Splitter in fila.
 
 ### 6.5 Sbustatori e bracci meccanici
 - Gli **sbustatori** sono dipendenti tutti uguali. **Si comprano una volta sola** come un potenziamento ("Assumi sbustatore", ogni nuovo costa di più) e **non hanno stipendio**. Ognuno ha bisogno di una scrivania.
@@ -594,7 +634,7 @@ Tre destinazioni tipiche: **Collezione** (raccoglitore/album), **Negozio** (alim
 ```
 Deposito → Baia di carico → nastro → [Scrivania o Braccio meccanico] → nastro → Smistatore programmabile
                                                                           ├─ manca nell'album → Raccoglitore
-                                                                          ├─ Ultra rara o più → Duplicatore → originali + copie → Alimentatore espositori → clienti
+                                                                          ├─ Ultra rara o più → Duplicatore → originali + copie → Splitter → Alimentatore espositori → clienti (se è pieno → Nastro al veicolo)
                                                                           └─ il resto → Nastro al veicolo → (Centralina) → vendita
 ```
 Colli di bottiglia visibili solo a vista, senza indicatori (nastri che si intasano, sbustatori fermi, cassette piene, veicolo pieno) = gli obiettivi naturali dei potenziamenti.
@@ -633,8 +673,8 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 - **Una copia non si può duplicare** e **ogni originale si duplica una sola volta** (dopo il primo passaggio riceve il segno "già fotocopiata"). Senza queste regole basterebbe mettere 10 duplicatori in fila per moltiplicare le carte all'infinito.
 - Le carte che non si possono duplicare (copie e originali già fotocopiati) **passano e basta**: non serve filtrarle prima.
 - Le copie **non valgono per l'album**.
-- Collezionista e Riccone **non comprano copie**; Ragazzino, Speculatore, Turista e il grossista sì.
-- Le copie contano per la saturazione del mercato (§7.3): vendere 50 copie della stessa carta in un giorno ne abbassa il prezzo.
+- Le comprano tutti, grossista e clienti, al valore della copia.
+- Le copie vendute al grossista contano per la saturazione del mercato (§7.3): vendere 50 copie della stessa carta in un giorno ne abbassa il prezzo.
 
 **Potenziamenti** (in §9.6)
 
@@ -698,7 +738,7 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 
 ### 7.3 Prezzo di mercato
 `prezzo = valore_base_rarità × moltiplicatore_set × varianti × domanda × (qualità_copia se è una copia)`
-- **Domanda**: ogni carta ha un andamento che oscilla giorno per giorno (±30%); vendere tante copie della stessa carta in un giorno (giornata più sera, §6.7) ne abbassa il prezzo (incentiva lo smistamento e i clienti).
+- **Domanda**: ogni carta ha un andamento che oscilla giorno per giorno (±30%); vendere al grossista tante copie della stessa carta in un giorno (giornata più sera, §6.7) ne abbassa il prezzo. Le compere dei clienti non contano (incentiva lo smistamento e i clienti).
 - Il resoconto serale mostra le "carte in tendenza".
 
 ### 7.4 Collezione (Album)
@@ -932,17 +972,16 @@ I **macchinari** si comprano alla Ferramenta (§6.3); qui ci sono i potenziament
 | — | **Linea di spacchettamento automatica** (macchinario a parte, 3×5, §6.5) | 300 |
 | +1… | Overclock | +10% a livello |
 
-### 9.7 Vendita ai clienti
-| Potenziamento | Effetto |
-|---|---|
-| **Apri il bancone** | apre il negozio ai clienti **da subito, solo di giorno** (cartello su APERTO); include il **tuo commesso** che vende al posto tuo e 2 espositori (§5.4) |
-| **Espositori extra** (livelli) | +1 espositore |
-| **Commesso esperto** (livelli) | serve i clienti più in fretta e a volte convince a comprare una carta in più |
-| **Insegna luminosa** (livelli) | +clienti al minuto; sblocca l'Influencer |
-| **Scaffale sigillati** | sblocca lo Speculatore |
-| **Arredo di lusso** | sblocca il Riccone |
-| **Asta del sabato** | una volta a settimana metti all'asta una carta: 3 clienti fanno offerte crescenti |
-| **Carta fedeltà** | i clienti che hanno comprato tornano più spesso |
+### 9.7 Il tuo negozio (vendita ai clienti)
+Un'unica scala, un livello alla volta; i numeri di ogni livello sono in §5.4.
+
+| Livello | Potenziamento | Effetto |
+|---|---|---|
+| 1 | **Apri il bancone** | apre il negozio ai clienti, solo di giorno; include il **tuo commesso** e 2 espositori |
+| 2 | **Insegna luminosa** | più espositori e clienti; sblocca l'Influencer |
+| 3 | **Scaffale sigillati** | più espositori e clienti; si vendono anche bustine e box |
+| 4 | **Arredo di lusso** | più espositori e clienti; sblocca il Riccone |
+| 5 | **Boutique** | 12 espositori, 20 clienti al minuto |
 
 ### 9.8 Meta-progressione (prestigio) — per il loop infinito
 - **"Cambia città"**: si sblocca dopo aver comprato l'obiettivo finale della città (§2.1). Ricominci in una nuova città (si azzerano negozi, soldi, magazzino, potenziamenti) guadagnando **Notorietà** in base al valore totale accumulato, con un bonus se hai raggiunto l'obiettivo in pochi giorni.
@@ -1061,7 +1100,8 @@ res://
 - `CardSetData` (nome, tema, palette, n. carte, prezzo, seed, livello minimo negozio)
 - `UpgradeData` (id, categoria, costo base, crescita, livello max, effetto, prerequisiti)
 - `ShopData` (livello, superficie, scorta di bustine e box, set in vendita, sorveglianza, punti chiave)
-- `CustomerType` (cosa cerca, moltiplicatore prezzo, condizione di sblocco)
+- `CustomerType` (aspetto, moltiplicatore prezzo, frequenza, livello del negozio richiesto)
+- `MyShopLevel` (espositori, clienti al minuto, novità, prezzo, scena del locale)
 - `MachineData` (id, ingombro in celle, livello retrobottega richiesto, prezzo, velocità)
 - `VehicleData` (tier, capienza, tempo di viaggio, prezzo, scena)
 - `DifficultyCurve` (moltiplicatori del prestigio)
@@ -1084,7 +1124,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 |---|---|
 | Giri il cartello su APERTO | si salva la mattina: è il punto da cui riparte la giornata |
 | Durante la giornata | **non si salva niente** |
-| Inizio sera | si salva il risultato della giornata, prima del resoconto |
+| Inizio sera | si salva il risultato della giornata, prima dell'eventuale asta illegale e del resoconto |
 | Durante la sera | ogni minuto, dopo ogni acquisto o vendita e quando esci |
 | Compri l'obiettivo finale | si salva subito, prima della scena di festa |
 
@@ -1092,7 +1132,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - **Uscita o crash di giorno:** la giornata **ricomincia da quando hai girato il cartello**, con le stesse scorte, l'orologio pieno e i richiami a zero. Anche macchinari, incassi e deposito tornano a quel momento. Chi esce dal menu viene avvisato: "La giornata di oggi ricomincerà da capo". Chi vuole può usarlo per rifare una giornata andata male: è accettato.
 - **Uscita di sera:** tutto com'era, compresi la tua posizione, ogni oggetto sui nastri, il lavoro a metà dei macchinari e il viaggio del veicolo. I clienti non si salvano mai, perché ci sono solo di giorno.
 - **Bustina che stavi aprendo:** se lo strappo non era finito torna chiusa; se era finito le carte sono già nel vassoio, senza rivedere la scalata delle stelle.
-- **Resoconto serale:** ricompare finché non lo chiudi.
+- **Resoconto serale e asta illegale:** il resoconto ricompare finché non lo chiudi; un'asta interrotta riparte e finisce allo stesso modo (§5.4).
 - **Finale:** l'acquisto resta; salti la festa e ritrovi le statistiche e la scelta tra continuare e cambiare città.
 - **Ricaricare non cambia la fortuna:** contenuto delle bustine e stato del generatore casuale sono nel salvataggio (§6.7, §12.4).
 
@@ -1160,14 +1200,18 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Il tuo negozio a inizio strada; tasche svuotate nello Scivolo, o consegnate a Corriere e Droni (§3.4, §9.5.1). Niente scivoli a metà strada.
 - Veicolo di vendita nel retrobottega: vendita manuale con conferma in qualunque momento; vendita automatica con la Centralina (§5.2, §5.3).
 - Scala dei veicoli: pickup → furgone → camion → tir → elicottero → UFO → astronave (§5.2).
-- Clienti solo di giorno (cartello su APERTO), appena compri "Apri il bancone", con il tuo commesso in cassa (§5.4).
+- Clienti solo di giorno (cartello su APERTO), appena compri "Apri il bancone", con il tuo commesso in cassa; nessuno entra se gli espositori sono vuoti (§5.4).
+- Clienti senza gusti: 1–3 carte a caso, +30% anche sulle copie, fuori dalla saturazione del mercato; speciali solo Riccone (paga il doppio) e Influencer (+30% di clienti il giorno dopo). Circa 10–20% dell'incasso (§5.4).
+- Il tuo negozio cresce con un'unica scala a 5 livelli (§5.4).
+- Asta illegale: evento raro di fine giornata sulla carta più cara rimasta negli espositori, pagata da 1,6 a 9,3 volte (§5.4).
+- Negozio pieno = linea ferma, lo risolve il giocatore con uno Splitter, che manda tutto dall'altro lato se uno è pieno (§6.4).
 - Retrobottega a griglia che cresce per livelli; spazio dimensionato sui macchinari di ogni fase (§6.1).
 - Macchinari comprati alla Ferramenta Industriale, il negozio di fronte al tuo (§6.3).
 - Smistatore programmabile: tre cassette, una per uscita, su cui si trascinano gli adesivi delle carte volute; conta l'ordine delle cassette e l'ultima prende tutto il resto. 8 adesivi, nessuna "e", niente filtro per set né per tendenza; il vassoio sotto la carta prende il colore dell'uscita (§6.4).
 - Macchinari, clienti e vendita automatica lavorano anche mentre rubi; macchinari e veicolo anche la sera (§6.7).
 - Una sola simulazione a tick, uguale dentro e fuori dal retrobottega; la scena è solo una vista. Carte come oggetti singoli, nastri da 2/4/8 oggetti/s, linea automatica con 3 uscite; deterministica, niente guadagni a gioco chiuso (§6.7).
 - La giornata inizia girando il cartello APERTO/CHIUSO sulla vetrina del tuo negozio (§2).
-- Duplicatore di carte a probabilità, potenziabile; niente copie di copie, copie escluse dall'album e da Collezionista/Riccone (§6.8).
+- Duplicatore di carte a probabilità, potenziabile; niente copie di copie, copie escluse dall'album ma vendibili a tutti (§6.8).
 - Niente fornitore: le bustine arrivano solo rubando o comprando; per le grandi quantità ci sono aspiratore, granata risucchiatutto e Banda (§3.8).
 - Aspiratore a ritmo costante, con le bustine che ondeggiano senza ruotare; il rumore conta solo per chi ti ha in periferia (§3.8 A).
 - Vortice della granata che cambia col raggio: Tromba d'aria, Sciacquone, Buco nero (§3.8 B).
