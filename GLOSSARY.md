@@ -189,6 +189,18 @@ _Evita_: dipendente, operaio
 Il macchinario che, con una certa probabilità, produce una **Copia** della **Carta** che riceve.
 _Evita_: fotocopiatrice, clonatore
 
+**Smistatore programmabile**:
+Il macchinario che manda ogni **Carta** a una delle sue tre **Uscite**, secondo gli **Adesivi**.
+_Evita_: filtro, sorter
+
+**Uscita**:
+Uno dei tre lati da cui una **Carta** lascia lo **Smistatore programmabile**; nel pannello è una cassetta e prende il nome da ciò che c'è in fondo al nastro.
+_Evita_: cassetta carte (che è il macchinario che raccoglie le carte a fine nastro), canale
+
+**Adesivo**:
+Ciò che si attacca a un'**Uscita** per dirle quali **Carte** vuole, per esempio "manca nell'album"; più adesivi valgono come "oppure".
+_Evita_: regola, condizione, filtro
+
 **Notorietà**:
 La valuta guadagnata col **Cambio città**, che compra bonus permanenti per tutte le città successive.
 _Evita_: prestigio (che è il sistema, non la valuta), fama

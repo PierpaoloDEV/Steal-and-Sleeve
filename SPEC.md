@@ -534,7 +534,7 @@ Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0,
 | **Nastro veloce** | come il nastro, ×2 velocità | 1×1 | 3 | 40 € |
 | **Smistatore per rarità** | 2 uscite: carte ≥ rarità scelta da un lato, il resto dall'altro | 2×2 | 3 | 600 € |
 | **Raccoglitore** | mette le carte nell'album (collezione) | 1×2 | 3 | 300 € |
-| **Smistatore programmabile** | 3 uscite con regole impostabili (§6.4) | 2×3 | 4 | 4.000 € |
+| **Smistatore programmabile** | 3 uscite, a ognuna dici con gli adesivi quali carte vuole (§6.4) | 2×3 | 4 | 4.000 € |
 | **Nastro al veicolo** | porta la merce dentro il veicolo di vendita | 1×2 (a muro, lato garage) | 4 | 1.500 € |
 | **Alimentatore espositori** | porta le carte agli espositori del negozio (serve "Apri il bancone") | 1×2 (a muro, lato negozio) | 4 | 2.500 € |
 | **Centralina di spedizione** | abilita la vendita automatica del veicolo (§5.3) | 1×1 | 4 | 10.000 € |
@@ -547,24 +547,38 @@ Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0,
 Tre destinazioni tipiche: **Collezione** (raccoglitore/album), **Negozio** (alimentatore espositori → clienti), **Ingrosso** (nastro al veicolo).
 
 - **Smistatore per rarità** (semplice): una soglia, due uscite. Es. "Rara o superiore → uscita A, il resto → uscita B".
-- **Smistatore programmabile**: tre uscite e una lista di **regole** che il giocatore scrive in un pannello, valutate in ordine (la prima che corrisponde decide). Ogni regola = condizione → uscita.
+- **Smistatore programmabile**: tre uscite e gli **adesivi** che dicono quali carte vuole ognuna.
 
-Condizioni disponibili:
-- **Manca nell'album** / **già nell'album** (l'opzione che chiedevi: separa le carte nuove da quelle che hai già);
-- rarità ≥ / ≤ X;
-- set X;
-- variante (olografica, full art, errore di stampa);
-- valore di mercato ≥ / ≤ X €;
-- richiesta dai clienti oggi (in tendenza);
-- **è una copia** / **è un originale** / **originale non ancora duplicato** (per il Duplicatore, §6.8);
-- **sempre** (regola finale per "tutto il resto").
+**Come si danno le regole.** Guardando lo smistatore, **E** apre un pannello con **tre cassette**, una per uscita, e sotto il foglio degli adesivi.
+- **Trascini un adesivo** su una cassetta e quella uscita vuole quelle carte. **Clic** o rotella sull'adesivo cambiano il valore (Rara → Ultra rara, 5 € → 10 €), **clic destro** lo stacca.
+- **L'ordine è quello delle cassette**, da sinistra a destra: la prima sceglie per prima, la seconda sceglie tra le carte rimaste, **l'ultima prende tutto il resto** e non ha adesivi. ◀ ▶ scambiano due cassette.
+- Più adesivi sulla stessa cassetta vogliono dire **"oppure"**. Non esiste la "e": per "Rara **e** olografica" servono due smistatori in fila.
+- **Configurazioni pronte**, un clic ciascuna e poi modificabili:
 
-Esempio di configurazione:
-```
-1. Manca nell'album            → Collezione
-2. Valore ≥ 5 €                → Negozio   (i clienti pagano di più)
-3. Sempre                      → Ingrosso
-```
+| Configurazione | Prima cassetta | Seconda cassetta | Tutto il resto |
+|---|---|---|---|
+| **Prima l'album** (quella di uno smistatore nuovo) | Collezione: manca nell'album | Negozio: vale almeno 5 € | Ingrosso |
+| **Vetrina ricca** | Negozio: rarità almeno Rara | Collezione: manca nell'album | Ingrosso |
+| **Tieni i tesori** | Collezione: rarità almeno Segreta, oppure una variante qualsiasi | — | Ingrosso |
+| **Via tutto** | — | — | Ingrosso |
+
+**Gli 8 adesivi:**
+- **manca nell'album** / **è già nell'album**;
+- **rarità almeno** / **al massimo** X;
+- **variante**: qualsiasi, olografica, full art o errore di stampa;
+- **vale almeno** / **al massimo** X € (il prezzo di mercato di oggi, §7.3: comprende già la tendenza);
+- **è una copia**.
+
+**Come si vede dove va ogni carta**
+- Appena lo smistatore decide, il vassoio sotto la carta prende il **colore dell'uscita**, che resta visibile sul nastro. Ogni uscita ha anche un simbolo (● ▲ ■), così non si legge solo dal colore.
+- Il macchinario continua a lavorare con il pannello aperto: ogni carta compare in alto e vola nella sua cassetta, dove restano in vista le ultime arrivate.
+
+**Dettagli**
+- **Il nome delle cassette** viene da ciò che c'è in fondo al nastro: Raccoglitore → Collezione, Alimentatore espositori → Negozio, Nastro al veicolo → Ingrosso, ma anche Duplicatore o Cassetta carte. Un'uscita senza nastro è grigia e non si può usare.
+- Le modifiche valgono **subito**, senza "Salva"; le carte che hanno già il vassoio colorato vanno dove erano dirette.
+- Uno smistatore smontato e rimontato **ricorda le regole**.
+- **"Manca nell'album" vale una volta per carta:** quando una carta parte per la Collezione il suo posto è prenotato, e la prossima uguale non risulta più mancante.
+- Se il nastro dell'uscita scelta è pieno, lo smistatore **si ferma e aspetta**: non manda la carta altrove.
 
 ### 6.5 Sbustatori e bracci meccanici
 - Gli **sbustatori** sono dipendenti tutti uguali. **Si comprano una volta sola** come un potenziamento ("Assumi sbustatore", ogni nuovo costa di più) e **non hanno stipendio**. Ognuno ha bisogno di una scrivania.
@@ -599,6 +613,7 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 
 **Regole per non rompere l'economia**
 - **Una copia non si può duplicare** e **ogni originale si duplica una sola volta** (dopo il primo passaggio riceve il segno "già fotocopiata"). Senza queste regole basterebbe mettere 10 duplicatori in fila per moltiplicare le carte all'infinito.
+- Le carte che non si possono duplicare (copie e originali già fotocopiati) **passano e basta**: non serve filtrarle prima.
 - Le copie **non valgono per l'album**.
 - Collezionista e Riccone **non comprano copie**; Ragazzino, Speculatore, Turista e il grossista sì.
 - Le copie contano per la saturazione del mercato (§7.3): vendere 50 copie della stessa carta in un giorno ne abbassa il prezzo.
@@ -955,7 +970,7 @@ La difficoltà sale alla 1ª, 2ª e 3ª ripartenza; **dalla 4ª in poi resta ugu
 - Schermata di conferma partenza del veicolo, e pannello regole della Centralina
 - Catalogo della Ferramenta (al bancone del negozio, o dal Catalogo online)
 - Costruzione nel retrobottega in prima persona (griglia per terra intorno al mirino, anteprima verde/rossa) e menu dei Pezzi da montare
-- Pannello regole dello Smistatore programmabile
+- Pannello dello Smistatore programmabile: tre cassette e gli adesivi da trascinarci sopra (§6.4)
 - Album collezione
 - Impostazioni (lingua, audio, sensibilità mouse)
 
@@ -1098,7 +1113,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Clienti di giorno e di sera, appena compri "Apri il bancone", con il tuo commesso in cassa (§5.4).
 - Retrobottega a griglia che cresce per livelli; spazio dimensionato sui macchinari di ogni fase (§6.1).
 - Macchinari comprati alla Ferramenta Industriale, il negozio di fronte al tuo (§6.3).
-- Smistatore programmabile con regole (es. "manca nell'album → collezione") (§6.4).
+- Smistatore programmabile: tre cassette, una per uscita, su cui si trascinano gli adesivi delle carte volute; conta l'ordine delle cassette e l'ultima prende tutto il resto. 8 adesivi, nessuna "e", niente filtro per set né per tendenza; il vassoio sotto la carta prende il colore dell'uscita (§6.4).
 - Macchinari, clienti e vendita automatica lavorano sempre, anche mentre rubi (§6.7).
 - Duplicatore di carte a probabilità, potenziabile; niente copie di copie, copie escluse dall'album e da Collezionista/Riccone (§6.8).
 - Niente fornitore: le bustine arrivano solo rubando o comprando; per le grandi quantità ci sono aspiratore, granata risucchiatutto e Banda (§3.8).
