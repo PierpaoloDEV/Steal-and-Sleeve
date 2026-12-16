@@ -434,7 +434,7 @@ Il retrobottega è una **griglia di celle**. 1 cella = 1,5 m × 1,5 m (abbastanz
 
 | Elemento | Ingombro |
 |---|---|
-| Nastro, curva, splitter, unione, cassetta carte, centralina | 1×1 |
+| Nastro, splitter, unione, cassetta carte, centralina | 1×1 |
 | Baia di carico, raccoglitore, nastro al veicolo, alimentatore espositori | 1×2 |
 | Scrivania sbustatore, braccio meccanico, smistatore per rarità | 2×2 |
 | Smistatore programmabile, **duplicatore** | 2×3 |
@@ -457,13 +457,21 @@ L'espansione si compra come potenziamento (§9.6); la stanza si allarga con un'a
 
 **Come si costruisce** (dal livello 2, di sera). Sempre in **prima persona**: niente camera dall'alto né modalità a parte, stile factory game moderno molto semplificato.
 - **Pezzi da montare:** i macchinari e i nastri comprati e non ancora piazzati. Si aprono con un tasto (es. Tab) come un menu: scegli un pezzo e ce l'hai in mano. Non occupano spazio nel retrobottega.
-- Con un pezzo in mano la **griglia** compare per terra intorno a dove guardi, e sulla cella mirata c'è l'**anteprima** del pezzo: verde se ci sta, rossa se no.
-- **R** ruota, **clic** piazza. Con un nastro in mano, **tenendo premuto** e camminando o guardandoti intorno lo stendi cella per cella; le curve si fanno da sole quando cambi direzione.
+- Con un pezzo in mano la **griglia** compare per terra intorno a dove guardi, e sulla cella mirata c'è l'**anteprima** del pezzo: verde se ci sta, rossa se no. Si arriva a circa **7 m**, sempre uguale in ogni livello.
+- **Clic** piazza. Dopo averlo piazzato tieni in mano lo stesso pezzo finché ne hai; poi mani vuote. Un tasto rimette via quello che hai in mano.
+- Con un nastro in mano, **tenendo premuto** e camminando o guardandoti intorno lo stendi cella per cella. **Le curve si fanno da sole** quando cambi direzione: non esiste un pezzo "curva" da comprare (vale anche per nastri veloci ed express).
+- **R** ruota di 90°: il pezzo piazzato che guardi, se ne guardi uno (anche con un altro pezzo in mano), altrimenti l'anteprima di quello in mano. Un pezzo piazzato ruota sul posto con la merce che ha dentro; se dopo la rotazione non ci sta, non ruota e lampeggia rosso.
 - **Clic destro** su un pezzo piazzato lo smonta e lo rimette nei Pezzi da montare.
+- Un macchinario non si piazza sulla cella dove sei in piedi (anteprima rossa); un nastro sì.
+- **I nastri trascinano anche il giocatore:** se ci sali sopra ti porta con sé come la merce.
 
 **Collegamenti**
 - I nastri hanno un verso e portano la merce sulla cella davanti.
-- I macchinari hanno **ingresso e uscita fissi** su lati precisi, segnati sul macchinario e nell'anteprima: per collegarli bisogna ruotarli nel verso giusto. Gli smistatori hanno un'uscita per ogni destinazione.
+- I macchinari hanno **ingresso e uscita fissi**, con una regola unica: **dietro entra, davanti esce**. Per collegarli bisogna ruotarli nel verso giusto.
+  - Splitter, smistatori e duplicatore hanno le uscite in più sui lati; l'unione ha gli ingressi in più sui lati.
+  - La baia di carico ha solo l'uscita (davanti); la linea di spacchettamento automatica pesca dal deposito da sola e ha solo l'uscita.
+  - Cassetta carte, raccoglitore, nastro al veicolo e alimentatore espositori hanno solo l'ingresso e prendono **da qualunque lato**.
+  - **Come si vedono:** sul modello ci sono le aperture (fessure, scivoli); quando tieni il macchinario in mano o lo guardi da vicino compaiono frecce per terra, verdi dove entra e arancioni dove esce.
 - **Eccezione, la scrivania sbustatore:** nessun lato fisso. Prende le bustine da qualunque nastro che punta dentro e mette le carte su qualunque nastro accanto che va via; con più nastri in uscita le distribuisce a turno.
 
 **Colli di bottiglia: solo a vista.** Niente icone, percentuali o mappe colorate: la merce si accumula sui nastri, lo sbustatore dorme se non ha bustine o si guarda intorno se l'uscita è bloccata, le cassette si riempiono a vista.
@@ -519,7 +527,6 @@ Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0,
 | Macchinario | Cosa fa | Ingombro | Livello retrobottega | Prezzo indicativo |
 |---|---|---|---|---|
 | **Nastro trasportatore** | trasporta bustine o carte in una direzione | 1×1 | 2 | 10 € |
-| **Curva** | cambia direzione | 1×1 | 2 | 10 € |
 | **Baia di carico** | prende bustine dal deposito e le mette su un nastro (scegli tu: "manda 20 bustine del set X" o "tutto") | 1×2 | 2 | 100 € |
 | **Scrivania sbustatore** | uno sbustatore apre le bustine: ingresso bustine → uscita carte | 2×2 | 2 | 120 € (+ assumere lo sbustatore, §6.5) |
 | **Cassetta carte** | raccoglie le carte a fine nastro; se è piena il nastro si ferma | 1×1 | 2 | 40 € |
@@ -1055,7 +1062,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - L'import funziona anche headless (`godot --headless --path . --import`), quindi la pipeline può girare in CI.
 
 **Lista asset iniziale (MVP):** scaffale, bancone, vetrinetta con anta, specchio antitaccheggio, porta del negozio, facciata negozio (modulare con insegna), il tuo negozio (locale + retrobottega), scivolo, deposito, banco da lavoro, bacheca, foglietto, strada/marciapiede, pickup, bustina, box, chiave, personaggio commesso.
-**Dopo:** Ferramenta Industriale, nastro dritto/curva, baia di carico, scrivania, braccio meccanico, smistatori, cassetta carte, espositori, clienti, corriere in bici, drone, veicoli (furgone, camion, tir, elicottero, UFO, astronave).
+**Dopo:** Ferramenta Industriale, nastro (dritto e curva), baia di carico, scrivania, braccio meccanico, smistatori, cassetta carte, espositori, clienti, corriere in bici, drone, veicoli (furgone, camion, tir, elicottero, UFO, astronave).
 
 ---
 
@@ -1115,7 +1122,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Prestigio con difficoltà crescente, tetto alla 3ª ripartenza (§9.8).
 - Aspetto delle carte: colore della rarità su tutta la carta più stelle, creature 3D low-poly da parti modulari; Full art solo per Segrete e Leggendarie; errori di stampa come dati sbagliati, non segnalati (§7.2).
 - Apertura delle bustine a mano: strappo con il mouse, carte normali distribuite da sole, scalata delle stelle sulla carta dello slot raro; raffica con freno da Ultra rara in su (§6.2).
-- Costruzione nel retrobottega in prima persona, griglia intorno al mirino; pezzi comprati nel menu dei Pezzi da montare, niente area di consegna; macchinari con ingresso e uscita fissi tranne la scrivania sbustatore; colli di bottiglia solo a vista (§6.1).
+- Costruzione nel retrobottega in prima persona, griglia intorno al mirino; pezzi comprati nel menu dei Pezzi da montare, niente area di consegna; curve automatiche, nessun pezzo curva; macchinari con ingresso dietro e uscita davanti tranne la scrivania sbustatore; si ruotano anche da piazzati; i nastri trascinano il giocatore; colli di bottiglia solo a vista (§6.1).
 - Lingue: IT, EN, ES, FR, DE, PT-BR al lancio (§11).
 
 **Aperte:**
