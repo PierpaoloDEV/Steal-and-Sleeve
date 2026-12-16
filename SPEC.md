@@ -77,6 +77,27 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 | 3ª | Castello |
 | 4ª e successive | Isola privata (stesso prezzo della 3ª, come la difficoltà) |
 
+### 2.2 Il primo giorno: il Foglietto
+**Regola:** il gioco dice **cosa** fare e con **quale tasto**, mai come farlo bene. Nessun suggerimento su commessi, richiami, specchi, acquisti, Album o Radar: il giocatore li scopre da solo, e i richiami valgono da subito.
+
+**Inizio partita**
+- Si comincia nel retrobottega, davanti alla **Bacheca** appesa sopra il banco da lavoro, con il **Foglietto** attaccato sopra. Una breve animazione te lo fa staccare e prendere in mano.
+- È scritto a penna da te stesso ("Cose da fare per diventare ricco"). Con **J** lo abbassi e lo riprendi; mentre lo leggi puoi camminare e il gioco non va in pausa.
+- Ci sono cinque cose, ognuna col suo tasto, che si cancellano con una riga di penna quando le fai:
+  1. ruba una bustina;
+  2. svuota le tasche nello Scivolo;
+  3. apri le bustine al banco da lavoro;
+  4. vendi le carte con il pickup;
+  5. compra il primo potenziamento.
+- Finite tutte e cinque (di solito la prima sera), il Foglietto torna appeso alla Bacheca e J non serve più. Se ne manca qualcuna, resta in mano anche nei giorni dopo.
+
+**Aiuti nascosti, mai dichiarati**
+- **Orologio del primo giorno:** fermo sull'ora di apertura finché non svuoti le tasche nello Scivolo per la prima volta, oppure fino alla prima cacciata. Poi parte la giornata intera di 4 minuti, e da lì scorre anche con il Foglietto in mano.
+- **Segreta garantita:** la **prima sera**, una delle prime bustine aperte contiene sempre una Segreta (40 €). Solo quella sera: se torni a mani vuote, la perdi.
+- **Il potenziamento più economico costa al massimo 40 €.** Senza la Segreta, aprendo 16 bustine si resta sotto i 50 € circa 6 volte su 10 (simulazione, senza varianti); con la Segreta circa 1 volta su 100.
+
+**Partite successive:** una partita nuova ripete tutto uguale, senza tasto "salta" perché niente blocca il giocatore. Dopo il **cambio città** non c'è niente di tutto questo: né Foglietto, né orologio fermo, né Segreta garantita.
+
 ---
 
 ## 3. Fase GIORNO — la strada
@@ -90,6 +111,7 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 - Visuale: **prima persona** (serve per "mirare" la bustina e per lo stealth).
 
 ### 3.2 Timer della giornata
+- Il primo giorno l'orologio parte solo al primo Scivolo o alla prima cacciata (§2.2).
 - Durata base: **4 minuti reali**; con "Sveglia presto" (12 livelli da +30 s) arriva a **10 minuti**.
 - Perché cresce: all'inizio ci sono 2 negozi e bastano pochi giri; a fine partita servono ~8–10 minuti per usare tutte le cariche di granata e l'aspiratore in 20 negozi (vedi §8.1).
 - Orologio in HUD (es. 09:00 → 19:00 in-game).
@@ -108,10 +130,12 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 - È un viaggio avanti e indietro: i potenziamenti (tasche più grandi, scarpe, e soprattutto **Corriere e Droni**, §9.5.1) servono a ridurlo.
 
 ### 3.5 Due modi di ottenere la merce
-Rubare e comprare sono **due stili di gioco, a scelta del giocatore**. Comprare non deve per forza "convenire": è un'opzione divertente e sicura; rubare è più divertente e rischioso. All'inizio hai 0 €, quindi la prima giornata si ruba per forza.
+**Il gioco è rubare.** Comprare è un'alternativa secondaria, quasi uno scherzo: il gioco non la spiega mai e chi la scopre sblocca un obiettivo (es. "Cliente onesto"). Deve però essere **possibile giocare comprando**, sapendo che la partita diventa molto più difficile e un po' più lunga. All'inizio hai 0 €, quindi le prime bustine si rubano per forza.
+
+**Da bilanciare:** al prezzo base una bustina comprata a 4 € rende in media ~3,3 € aperta e ~2,8 € sigillata, quindi all'inizio chi compra va in perdita.
 
 #### A) COMPRARE (sicuro, costa)
-1. Afferri la bustina dallo scaffale ("[F] Prendi" → la tieni in mano, visibile).
+1. Afferri la bustina dallo scaffale con **F** (la tieni in mano, visibile). Il tasto **non compare a schermo**: mirando una bustina si legge solo "[E] Ruba".
 2. La porti al **bancone**.
 3. Parli col commesso → schermata di pagamento → paghi.
 4. La bustina va in tasca come "pagata" e puoi uscire senza problemi.
@@ -591,7 +615,8 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 | Prezzo box set base (24 bustine) | 80 € |
 | Rivendita box sigillato (veicolo) | ~60 € |
 | Primo sbustatore | 150 € (una tantum) |
-| Giornata 1 attesa | ~15–25 bustine rubate → ~60 € |
+| Giornata 1 attesa | ~15–25 bustine rubate → ~60 € (più la Segreta garantita, §2.2) |
+| Potenziamento più economico | al massimo 40 € (§2.2) |
 
 Curva: costi dei potenziamenti esponenziali (`costo = base × 1,15^livello` per quelli a livelli), tipico degli incrementali. Non ci sono costi continui.
 
@@ -847,7 +872,8 @@ La difficoltà sale alla 1ª, 2ª e 3ª ripartenza; **dalla 4ª in poi resta ugu
 **Fase giorno**
 - Orologio della giornata e soldi (in alto)
 - Slot tasche (in basso), oggetto in mano
-- Prompt contestuali al centro: "[E] Ruba", "[F] Prendi", "[E] Paga", "[E] Svuota tasche"
+- Prompt contestuali al centro: "[E] Ruba", "[E] Paga", "[E] Svuota tasche" ("[F] Prendi" resta nascosto, §3.5)
+- Foglietto del primo giorno, in mano con J (§2.2)
 - Pallini dei richiami (0/3) del negozio in cui ti trovi
 - Icona occhiali (attivi/disattivi) se posseduti
 - Minimappa della strada con negozi aperti/chiusi
@@ -965,7 +991,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - I sorgenti `.blend` stanno **fuori** da `res://` (per esempio in `blender/` alla radice del repo), altrimenti Godot prova a importarli da solo.
 - L'import funziona anche headless (`godot --headless --path . --import`), quindi la pipeline può girare in CI.
 
-**Lista asset iniziale (MVP):** scaffale, bancone, vetrinetta con anta, specchio antitaccheggio, porta del negozio, facciata negozio (modulare con insegna), il tuo negozio (locale + retrobottega), scivolo, deposito, banco da lavoro, strada/marciapiede, pickup, bustina, box, chiave, personaggio commesso.
+**Lista asset iniziale (MVP):** scaffale, bancone, vetrinetta con anta, specchio antitaccheggio, porta del negozio, facciata negozio (modulare con insegna), il tuo negozio (locale + retrobottega), scivolo, deposito, banco da lavoro, bacheca, foglietto, strada/marciapiede, pickup, bustina, box, chiave, personaggio commesso.
 **Dopo:** Ferramenta Industriale, nastro dritto/curva, baia di carico, scrivania, braccio meccanico, smistatori, cassetta carte, espositori, clienti, corriere in bici, drone, veicoli (furgone, camion, tir, elicottero, UFO, astronave).
 
 ---
@@ -1015,7 +1041,8 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Specchi antitaccheggio sopra gli scaffali per capire chi ti guarda, nessun indicatore sull'HUD (§4.1).
 - Cacciata con scena completa la prima volta nella giornata, lampo le successive (§4.2).
 - Coni invisibili all'inizio, visibili con gli Occhiali speciali; i muri li bloccano anche negli occhiali (§9.1.3).
-- Comprare è una scelta di stile, non deve per forza convenire (§3.5).
+- Il gioco è rubare; giocare comprando è possibile ma molto più difficile e un po' più lungo, e il gioco non lo spiega (§3.5).
+- Primo giorno: un Foglietto con cinque cose da fare, staccato dalla Bacheca; il gioco dice cosa fare e con quale tasto, mai come. Orologio fermo fino al primo Scivolo, Segreta garantita solo la prima sera (§2.2).
 - Obiettivo finale: comprare la villa in fondo alla strada (100 M €); sblocca il cambio città; un trofeo diverso per città (§2.1).
 - Prestigio con difficoltà crescente, tetto alla 3ª ripartenza (§9.8).
 - Aspetto delle carte: colore della rarità su tutta la carta più stelle, creature 3D low-poly da parti modulari; Full art solo per Segrete e Leggendarie; errori di stampa come dati sbagliati, non segnalati (§7.2).

@@ -83,6 +83,10 @@ _Evita_: base, covo, magazzino
 Lo spazio dietro il **Tuo negozio**, a griglia, che cresce di livello fino a diventare un capannone pieno di macchinari.
 _Evita_: magazzino (come nome del luogo), base, fabbrica
 
+**Bacheca**:
+Il pannello appeso sopra il banco da lavoro nel **Retrobottega**, dove sta il **Foglietto**.
+_Evita_: lavagna, bacheca dei trofei (che raccoglie gli **Obiettivi finali** delle città)
+
 **Scivolo**:
 Il punto all'ingresso del **Tuo negozio** dove si svuotano tasche e sacco; ciò che ci entra finisce nel **Deposito**.
 _Evita_: cestino, tubo, pickup
@@ -144,6 +148,10 @@ Un personaggio che entra nel **Tuo negozio** e compra dagli espositori, pagando 
 _Evita_: compratore, acquirente
 
 ## Progressione
+
+**Foglietto**:
+La lista a penna delle cinque cose da fare il primo giorno, che il giocatore tiene in mano finché non le ha completate.
+_Evita_: tutorial, missioni, diario
 
 **Potenziamento**:
 Un miglioramento permanente comprato con i soldi (fino al **Cambio città**).
