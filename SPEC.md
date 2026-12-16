@@ -228,7 +228,7 @@ Esempio di fine partita: sacco +400 con tasche 20 (420 bustine), 15 bustine/s �
 - **Se qualcuno la sente:** suona la **sirena**. Chi ha sentito resta di sasso per 1 s, poi ti insegue a ~5,5 m/s, e in **7 s** scende la saracinesca.
   - **Se scappi in tempo** il negozio non chiude: la sirena finisce, la saracinesca risale e puoi rientrare subito.
   - **Se ti prendono**, o la saracinesca si chiude con te dentro, finisci fuori e il negozio resta chiuso per te fino a domani, come dopo una cacciata.
-  - In entrambi i casi ti tieni tutto quello che hai addosso e quello che la granata ha mandato nello Scivolo.
+  - In entrambi i casi ti tieni le bustine in tasca e nel sacco, e quello che la granata ha mandato nello Scivolo. Se non riesci a scappare, il box rubato che hai in mano torna sullo scaffale.
 - **Se nessuno la sente:** niente sirena, il negozio resta aperto e puoi continuare a rubare. I commessi trovano gli scaffali vuoti e restano a bocca aperta.
 - Mentre miri, lo schermo dice quante bustine prenderai e in quanti ti sentiranno.
 - Ogni negozio si può granatare una volta al giorno.
@@ -306,7 +306,7 @@ Il sospetto cala nel tempo se non fai nulla di strano: −10%/s fuori dalla vist
 ### 4.3 Richiami
 - Il limite è **sempre 3 richiami**, qualunque sia il livello del negozio (per ora; si potrà rivedere in bilanciamento).
 - Un flagrante costa **1 richiamo**, che sia del **commesso** o del **controllore**. Le **telecamere** non ne danno da sole, ma se durante l'allarme il commesso ti raggiunge ne prendi 1 (§4.4).
-- **Nessuno ti toglie mai quello che hai già rubato:** in un flagrante perdi solo l'oggetto che hai in mano in quel momento (§4.2).
+- **Nessuno ti toglie mai le bustine che hai in tasca o nel sacco.** Quando ti prendono (flagrante, allarme o sirena della granata) torna sullo scaffale solo l'oggetto rubato che hai in mano, bustina o box.
 - Sono **del negozio**, non del singolo osservatore: con più commessi restano 3 in tutto.
 - I richiami si azzerano ogni giornata.
 
@@ -347,7 +347,7 @@ Il commesso lavora e ogni tanto guarda; il controllore **guarda sempre**. Punisc
 - **Non ti becca lei: fa scattare l'allarme.**
   1. Se ti riprende mentre rubi, o con un box rubato in mano, lampeggia e fa "bip bip" per **0,8 s**: se smetti in tempo non succede niente.
   2. Altrimenti parte l'**allarme** e il **commesso più vicino ti corre incontro**, lasciando il suo posto. Corre a ~5,5 m/s: un po' più di te in ciabatte (~5 m/s), meno di te già con le scarpe da ginnastica.
-  3. Se ti raggiunge prendi **1 richiamo** e l'allarme finisce. Ti tieni tutto quello che hai addosso.
+  3. Se ti raggiunge prendi **1 richiamo** e l'allarme finisce. Il box rubato che hai in mano torna sullo scaffale; le bustine in tasca e nel sacco restano tue.
   4. Se esci dal negozio prima, niente richiamo e puoi rientrare subito: l'allarme finisce.
 - Con un allarme in corso, le altre telecamere non ne fanno partire un secondo.
 
@@ -1103,7 +1103,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Moltiplicatori dei set per livello del negozio (§7.1) e curva di bilanciamento verso la villa (§8.1).
 - Sbustatori comprati una volta, tutti uguali, nessuno stipendio; scala di velocità poi bracci meccanici (§6.5, §9.6).
 - 3 richiami per qualunque negozio, in tutto e non per commesso; anche il controllore ne dà 1 alla volta (§4.3).
-- Nessuna confisca: chi ti becca non ti toglie mai le bustine che hai già rubato (§4.3).
+- Nessuna confisca: chi ti prende non ti toglie mai le bustine in tasca o nel sacco; torna sullo scaffale solo l'oggetto rubato che hai in mano, box compreso (§4.3).
 - Controllore: guarda sempre, giro fisso per la giornata. Telecamere: fanno scattare l'allarme e il commesso ti insegue; se ti raggiunge è 1 richiamo, se esci prima niente (§4.4).
 - Commessi con tre caratteri (Distratto, Curioso, Girovago), sempre più numerosi e mescolati col livello del negozio; 0,4 s di grazia prima del flagrante (§4.1, §4.4).
 - Specchi antitaccheggio sopra gli scaffali per capire chi ti guarda, nessun indicatore sull'HUD (§4.1).
