@@ -41,18 +41,18 @@ Le carte **non** si ispirano a nessun brand esistente: sono generate proceduralm
 │  Rifornisci gli espositori per i clienti                         │
 │  Compri macchinari alla FERRAMENTA (aperta la sera) e li piazzi  │
 │  Compri potenziamenti, allarghi il retrobottega                  │
-│  → "Inizia nuova giornata"                                       │
+│  → giri il CARTELLO su APERTO: inizia la nuova giornata          │
 └──────────────────────────────────────────────────────────────────┘
 
-  IN AUTOMATICO ANCHE DI GIORNO (senza che tu faccia niente),
-  una volta comprati: macchinari del retrobottega ·
-  vendita automatica del veicolo · clienti serviti dal tuo commesso
+  IN AUTOMATICO (senza che tu faccia niente), una volta comprati:
+  macchinari del retrobottega e vendita automatica del veicolo
+  (giorno e sera) · clienti serviti dal tuo commesso (solo di giorno)
 ```
 
 **Regola delle due fasi:**
 - **Giorno = solo furti.** Durante il giorno nel tuo negozio puoi solo svuotare le tasche nello Scivolo, appena entri dalla porta. Banco da lavoro, costruzione nel retrobottega, carico del veicolo, espositori e Ferramenta sono disponibili **solo di sera**.
-- **Sera = tutto il resto**, senza timer: finisci quando vuoi con "Inizia nuova giornata".
-- Le cose **automatiche** che hai comprato (macchinari, clienti col tuo commesso, vendita automatica) continuano a lavorare anche di giorno: non richiedono la tua presenza, quindi non ti distraggono dal rubare. All'inizio della partita non ce n'è nessuna e la sera fai tutto a mano.
+- **Sera = tutto il resto**, senza timer: finisci quando vuoi girando il **cartello** sulla vetrina del tuo negozio da CHIUSO ad APERTO (con conferma, "Apri il negozio e inizia la giornata?"). Il tuo negozio apre come gli altri e parte l'orologio. A fine giornata, quando chiudono i negozi, il cartello torna su CHIUSO da solo.
+- Le cose **automatiche** che hai comprato (macchinari, vendita automatica, clienti col tuo commesso) continuano a lavorare anche di giorno: non richiedono la tua presenza, quindi non ti distraggono dal rubare. All'inizio della partita non ce n'è nessuna e la sera fai tutto a mano.
 
 Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sbloccano negozi più ricchi (ma più sorvegliati), più automazione nel retrobottega e clienti migliori. All'inizio è tutto manuale; con i potenziamenti il negozio inizia a guadagnare anche mentre sei fuori a rubare (la parte *idle* dell'incrementale).
 
@@ -404,10 +404,11 @@ Con il potenziamento **Secondo veicolo** puoi averne due: uno parte mentre l'alt
 - La vendita manuale resta sempre possibile (pulsante "Parti adesso").
 
 ### 5.4 I Clienti (vendita al dettaglio, da potenziamento)
-- Con il potenziamento **"Apri il bancone"** il locale davanti del tuo negozio si apre al pubblico **da subito, di giorno e di sera**.
+- Con il potenziamento **"Apri il bancone"** il locale davanti del tuo negozio si apre al pubblico. I clienti entrano **solo di giorno**, quando il cartello dice APERTO; la sera il negozio è chiuso (i dettagli in "Come scelgono e comprano i clienti").
 - Insieme al bancone arriva il **tuo commesso** (un NPC con un nome buffo), che sta in cassa e vende al posto tuo: tu non devi restare dietro al bancone.
 - Carte, bustine o box vanno negli **espositori**: li riempi a mano o con l'**Alimentatore espositori** (§6.3), un nastro che porta le carte dal retrobottega al negozio.
 - I clienti entrano, girano e comprano **pagando più del grossista**, ma con un ritmo limitato (clienti al minuto) e gusti diversi.
+- Si vedono sempre: entrano nel tuo negozio anche mentre passi per la strada, girano un po' facendo finta di pensare (o vanno dritti a un espositore) e pagano in cassa. L'acquisto però lo decide la simulazione (§6.7); il cliente che vedi lo recita soltanto.
 
 | Cliente | Cosa cerca | Paga | Come si sblocca |
 |---|---|---|---|
@@ -469,7 +470,7 @@ L'espansione si compra come potenziamento (§9.6); la stanza si allarga con un'a
 - I nastri hanno un verso e portano la merce sulla cella davanti.
 - I macchinari hanno **ingresso e uscita fissi**, con una regola unica: **dietro entra, davanti esce**. Per collegarli bisogna ruotarli nel verso giusto.
   - Splitter, smistatori e duplicatore hanno le uscite in più sui lati; l'unione ha gli ingressi in più sui lati.
-  - La baia di carico ha solo l'uscita (davanti); la linea di spacchettamento automatica pesca dal deposito da sola e ha solo l'uscita.
+  - La baia di carico ha solo l'uscita (davanti); la linea di spacchettamento automatica pesca dal deposito da sola e ha solo l'uscita, larga quanto lei: **3 aperture affiancate** sul davanti, una per nastro.
   - Cassetta carte, raccoglitore, nastro al veicolo e alimentatore espositori hanno solo l'ingresso e prendono **da qualunque lato**.
   - **Come si vedono:** sul modello ci sono le aperture (fessure, scivoli); quando tieni il macchinario in mano o lo guardi da vicino compaiono frecce per terra, verdi dove entra e arancioni dove esce.
 - **Eccezione, la scrivania sbustatore:** nessun lato fisso. Prende le bustine da qualunque nastro che punta dentro e mette le carte su qualunque nastro accanto che va via; con più nastri in uscita le distribuisce a turno.
@@ -526,12 +527,12 @@ Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0,
 
 | Macchinario | Cosa fa | Ingombro | Livello retrobottega | Prezzo indicativo |
 |---|---|---|---|---|
-| **Nastro trasportatore** | trasporta bustine o carte in una direzione | 1×1 | 2 | 10 € |
+| **Nastro trasportatore** | trasporta bustine o carte in una direzione; 1 cella/s, **2 oggetti/s** (§6.7) | 1×1 | 2 | 10 € |
 | **Baia di carico** | prende bustine dal deposito e le mette su un nastro (scegli tu: "manda 20 bustine del set X" o "tutto") | 1×2 | 2 | 100 € |
 | **Scrivania sbustatore** | uno sbustatore apre le bustine: ingresso bustine → uscita carte | 2×2 | 2 | 120 € (+ assumere lo sbustatore, §6.5) |
 | **Cassetta carte** | raccoglie le carte a fine nastro; se è piena il nastro si ferma | 1×1 | 2 | 40 € |
 | **Splitter / Unione** | divide un flusso in 2 / unisce 2 flussi | 1×1 | 3 | 80 € |
-| **Nastro veloce** | come il nastro, ×2 velocità | 1×1 | 3 | 40 € |
+| **Nastro veloce** | come il nastro, ×2 velocità: **4 oggetti/s** | 1×1 | 3 | 40 € |
 | **Smistatore per rarità** | 2 uscite: carte ≥ rarità scelta da un lato, il resto dall'altro | 2×2 | 3 | 600 € |
 | **Raccoglitore** | mette le carte nell'album (collezione) | 1×2 | 3 | 300 € |
 | **Smistatore programmabile** | 3 uscite, a ognuna dici con gli adesivi quali carte vuole (§6.4) | 2×3 | 4 | 4.000 € |
@@ -540,7 +541,7 @@ Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0,
 | **Centralina di spedizione** | abilita la vendita automatica del veicolo (§5.3) | 1×1 | 4 | 10.000 € |
 | **Duplicatore di carte** | con una certa probabilità crea una copia della carta che riceve (§6.8) | 2×3 | 4 | 40.000 € |
 | **Braccio meccanico** | apre bustine da solo, molto più veloce di uno sbustatore | 2×2 | 5 | 8.000 € |
-| **Nastro express** | ×4 velocità | 1×1 | 5 | 150 € |
+| **Nastro express** | ×4 velocità: **8 oggetti/s** | 1×1 | 5 | 150 € |
 | **Linea di spacchettamento automatica** | macchinario industriale tutto in uno: pesca dal deposito da sola (non serve la baia), apre e mette in fila le carte su un nastro (§6.5) | 3×5 | 6 | 120.000 € |
 
 ### 6.4 Smistatori: dove va ogni carta
@@ -586,7 +587,7 @@ Tre destinazioni tipiche: **Collezione** (raccoglitore/album), **Negozio** (alim
 - I **bracci meccanici** sono macchinari (Ferramenta, livello 5): non servono persone, sono molto più veloci e si potenziano con la scala "Bracci meccanici".
 - La **linea di spacchettamento automatica** è il passo finale: un grosso macchinario industriale, tipo catena di montaggio al contrario. Visivamente è un tunnel lungo con dentro rulli, lame che tagliano le bustine, ventose che separano le carte e una fila di carte che esce dall'altro lato.
   - **Perché è più veloce:** dentro ci sono più stazioni in fila che lavorano contemporaneamente su bustine diverse, mentre un braccio ne apre una alla volta.
-  - **Perché conviene:** 300 bustine/min in 15 celle. Per fare lo stesso servono 5 bracci Mk3 (20 celle) più baie e nastri per alimentarli; la linea invece pesca dal deposito da sola.
+  - **Perché conviene:** ~290 bustine/min (24 carte/s, su 3 nastri express) in 15 celle. Per fare lo stesso servono 5 bracci Mk3 (20 celle) più baie e nastri per alimentarli; la linea invece pesca dal deposito da sola.
   - Costa molto (120.000 €) e si sblocca solo col capannone (livello 6).
 
 ### 6.6 Flusso tipico (a metà partita)
@@ -599,8 +600,25 @@ Deposito → Baia di carico → nastro → [Scrivania o Braccio meccanico] → n
 Colli di bottiglia visibili solo a vista, senza indicatori (nastri che si intasano, sbustatori fermi, cassette piene, veicolo pieno) = gli obiettivi naturali dei potenziamenti.
 
 ### 6.7 Simulazione
-- La logistica è simulata a tick discreti (es. 10 tick/s) su griglia, indipendentemente dal rendering.
-- **Gira sempre**, di giorno e di sera: mentre sei in strada a rubare, i macchinari che hai già piazzato continuano a lavorare, i clienti comprano e (con la Centralina) il veicolo vende. È la parte idle del gioco. Tu invece costruisci, spacchetti a mano e vendi a mano solo la sera (§2).
+**Una sola simulazione, sempre vera.** `WarehouseSim` fa girare a tick fissi (**10 tick/s**, staccati dagli fps) tutto quello che lavora da solo: macchinari, nastri, veicolo di vendita e clienti. Gira allo stesso modo ovunque sia il giocatore: in strada, nel negozio, nel retrobottega. Non esiste una "resa media" calcolata a parte quando non guardi. La scena del retrobottega è solo una **vista**: quando ci sei legge lo stato della simulazione e interpola le posizioni tra un tick e l'altro; quando non ci sei non si disegna niente, ma la logica è la stessa. Così quello che trovi al rientro (nastri intasati, cassette piene) è esattamente quello che avresti visto restando lì.
+
+- **Perché si può:** la logistica non crea valore dal nulla (a parte il duplicatore), trasforma solo il deposito. A fine partita sui nastri ci sono al massimo qualche migliaio di oggetti, fatti solo di dati e non di nodi: un carico leggero.
+- **Gli oggetti:** ogni **carta** sui nastri è un oggetto a sé, con la sua identità (set, indice, variante, copia/originale, già duplicata), perché lo smistatore decide carta per carta. Il **deposito** è una lista di bustine e box con il contenuto già generato (§12.4).
+- **I nastri:** ogni cella ha **2 posti**; bustina e carta occupano un posto ciascuna. Le portate vanno confrontate con chi produce (5 carte a bustina):
+
+| Nastro | Velocità | Portata | Dove morde |
+|---|---|---|---|
+| Normale | 1 cella/s (1,5 m/s) | 2 oggetti/s | 2 scrivanie al massimo la saturano: spinta verso i nastri veloci al livello 3 |
+| Veloce | 2 celle/s | 4 oggetti/s | regge giusto 4 scrivanie al Corso di formazione (3,7 carte/s) |
+| Express | 4 celle/s | 8 oggetti/s | un braccio Mk3 (5 carte/s) e mezzo |
+
+  La linea automatica ha 3 aperture d'uscita affiancate: con 3 nastri express fa **24 carte/s** (~290 bustine/min). I numeri sono da verificare col simulatore di bilanciamento (§8.1).
+- **Veicolo:** il viaggio è un timer dentro il tick; con la Centralina parte da solo di giorno e di sera.
+- **Clienti:** arrivano, scelgono e pagano dentro il tick, solo di giorno (§5.4). Quelli che vedi camminare recitano un acquisto già deciso.
+- **Il tempo:** di giorno gira insieme all'orologio. **La sera i macchinari continuano a muoversi in tempo reale, ma senza orologio**: così vedi subito se quello che hai costruito funziona. Fermarsi la sera non è un exploit, perché si consuma solo il deposito. Il menu di pausa (Esc) ferma tutto; banco da lavoro, catalogo e Pezzi da montare no. Tra la sera e la giornata dopo non passa tempo.
+- **A gioco chiuso non succede niente:** nessun guadagno offline, riprendi esattamente da dove avevi salvato.
+- **Deterministica:** la casualità (duplicatore, arrivi dei clienti, errori di stampa) viene da un generatore con seed salvato insieme alla partita. Stesso stato e stessi input danno lo stesso risultato: test e bug riproducibili, e il simulatore di bilanciamento usa lo stesso codice accelerato.
+- **Giornata economica:** domanda del giorno e saturazione del mercato (§7.3) valgono dalla mattina fino a quando giri il cartello su APERTO il giorno dopo.
 
 ### 6.8 Il Duplicatore di carte
 Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 40.000 €, 2×3 celle). Le carte entrano da un lato ed escono dall'altro; ogni tanto ne esce anche una **copia**.
@@ -680,7 +698,7 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 
 ### 7.3 Prezzo di mercato
 `prezzo = valore_base_rarità × moltiplicatore_set × varianti × domanda × (qualità_copia se è una copia)`
-- **Domanda**: ogni carta ha un andamento che oscilla giorno per giorno (±30%); vendere tante copie della stessa carta in un giorno ne abbassa il prezzo (incentiva lo smistamento e i clienti).
+- **Domanda**: ogni carta ha un andamento che oscilla giorno per giorno (±30%); vendere tante copie della stessa carta in un giorno (giornata più sera, §6.7) ne abbassa il prezzo (incentiva lo smistamento e i clienti).
 - Il resoconto serale mostra le "carte in tendenza".
 
 ### 7.4 Collezione (Album)
@@ -917,7 +935,7 @@ I **macchinari** si comprano alla Ferramenta (§6.3); qui ci sono i potenziament
 ### 9.7 Vendita ai clienti
 | Potenziamento | Effetto |
 |---|---|
-| **Apri il bancone** | apre il negozio ai clienti **da subito, di giorno e di sera**; include il **tuo commesso** che vende al posto tuo e 2 espositori (§5.4) |
+| **Apri il bancone** | apre il negozio ai clienti **da subito, solo di giorno** (cartello su APERTO); include il **tuo commesso** che vende al posto tuo e 2 espositori (§5.4) |
 | **Espositori extra** (livelli) | +1 espositore |
 | **Commesso esperto** (livelli) | serve i clienti più in fretta e a volte convince a comprare una carta in più |
 | **Insegna luminosa** (livelli) | +clienti al minuto; sblocca l'Influencer |
@@ -1029,7 +1047,7 @@ res://
 | `Economy` | prezzi di mercato, domanda giornaliera, prezzi grossista e clienti |
 | `CardDB` | generazione deterministica dei set e delle carte (seed per set) |
 | `DayClock` | timer della giornata, segnali `day_started`, `closing_warning`, `day_ended` |
-| `WarehouseSim` | simulazione a tick della logistica, sempre attiva (giorno e sera), anche quando la scena del retrobottega non è caricata |
+| `WarehouseSim` | simulazione a tick fissi (10/s, deterministica) di macchinari, nastri, veicolo e clienti, sempre attiva (giorno e sera) e identica che la scena del retrobottega sia caricata o no (§6.7) |
 | `Sales` | veicolo di vendita (viaggi, Centralina automatica) e clienti del tuo negozio |
 | `Prestige` | città cambiate, Notorietà, moltiplicatori di difficoltà |
 | `SaveSystem` | salvataggio JSON in `user://save.json` a fine di ogni giornata e di ogni sera |
@@ -1110,11 +1128,13 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Il tuo negozio a inizio strada; tasche svuotate nello Scivolo, o consegnate a Corriere e Droni (§3.4, §9.5.1). Niente scivoli a metà strada.
 - Veicolo di vendita nel retrobottega: vendita manuale con conferma in qualunque momento; vendita automatica con la Centralina (§5.2, §5.3).
 - Scala dei veicoli: pickup → furgone → camion → tir → elicottero → UFO → astronave (§5.2).
-- Clienti di giorno e di sera, appena compri "Apri il bancone", con il tuo commesso in cassa (§5.4).
+- Clienti solo di giorno (cartello su APERTO), appena compri "Apri il bancone", con il tuo commesso in cassa (§5.4).
 - Retrobottega a griglia che cresce per livelli; spazio dimensionato sui macchinari di ogni fase (§6.1).
 - Macchinari comprati alla Ferramenta Industriale, il negozio di fronte al tuo (§6.3).
 - Smistatore programmabile: tre cassette, una per uscita, su cui si trascinano gli adesivi delle carte volute; conta l'ordine delle cassette e l'ultima prende tutto il resto. 8 adesivi, nessuna "e", niente filtro per set né per tendenza; il vassoio sotto la carta prende il colore dell'uscita (§6.4).
-- Macchinari, clienti e vendita automatica lavorano sempre, anche mentre rubi (§6.7).
+- Macchinari, clienti e vendita automatica lavorano anche mentre rubi; macchinari e veicolo anche la sera (§6.7).
+- Una sola simulazione a tick, uguale dentro e fuori dal retrobottega; la scena è solo una vista. Carte come oggetti singoli, nastri da 2/4/8 oggetti/s, linea automatica con 3 uscite; deterministica, niente guadagni a gioco chiuso (§6.7).
+- La giornata inizia girando il cartello APERTO/CHIUSO sulla vetrina del tuo negozio (§2).
 - Duplicatore di carte a probabilità, potenziabile; niente copie di copie, copie escluse dall'album e da Collezionista/Riccone (§6.8).
 - Niente fornitore: le bustine arrivano solo rubando o comprando; per le grandi quantità ci sono aspiratore, granata risucchiatutto e Banda (§3.8).
 - Aspiratore a ritmo costante, con le bustine che ondeggiano senza ruotare; il rumore conta solo per chi ti ha in periferia (§3.8 A).

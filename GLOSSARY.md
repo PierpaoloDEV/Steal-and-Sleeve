@@ -5,12 +5,16 @@ Il vocabolario del gioco: un incrementale in cui si rubano bustine di carte coll
 ## Tempo di gioco
 
 **Giornata**:
-La fase a tempo in cui il giocatore ruba o compra nei **Negozi**; finisce quando i negozi chiudono.
+La fase a tempo in cui il giocatore ruba o compra nei **Negozi**; inizia quando gira il **Cartello** su APERTO e finisce quando i negozi chiudono.
 _Evita_: turno, livello
 
 **Sera**:
 La fase senza tempo dopo la **Giornata**, in cui si fa tutto ciò che non è rubare: spacchettare, vendere, costruire, comprare **Potenziamenti**.
 _Evita_: notte, fase magazzino
+
+**Cartello**:
+Il cartello APERTO/CHIUSO sulla vetrina del **Tuo negozio**; girarlo su APERTO fa iniziare la **Giornata**, e torna su CHIUSO da solo quando i negozi chiudono.
+_Evita_: saracinesca, pulsante "nuova giornata"
 
 **Cambio città**:
 Il ricominciare da capo in una nuova città dopo aver comprato l'**Obiettivo finale**, guadagnando **Notorietà**.
@@ -168,7 +172,7 @@ Il mezzo parcheggiato dietro il **Retrobottega** che porta la merce al grossista
 _Evita_: pickup (che è solo il primo veicolo), furgone
 
 **Cliente**:
-Un personaggio che entra nel **Tuo negozio** e compra dagli espositori, pagando più del grossista.
+Un personaggio che entra nel **Tuo negozio** durante la **Giornata** e compra dagli espositori, pagando più del grossista.
 _Evita_: compratore, acquirente
 
 ## Progressione
