@@ -93,8 +93,8 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 
 **Aiuti nascosti, mai dichiarati**
 - **Orologio del primo giorno:** fermo sull'ora di apertura finché non svuoti le tasche nello Scivolo per la prima volta, oppure fino alla prima cacciata. Poi parte la giornata intera di 4 minuti, e da lì scorre anche con il Foglietto in mano.
-- **Segreta garantita:** la **prima sera**, una delle prime bustine aperte contiene sempre una Segreta (40 €). Solo quella sera: se torni a mani vuote, la perdi.
-- **Il potenziamento più economico costa al massimo 40 €.** È la **Giacca con tasche interne** (35 €); la prima sera si possono permettere anche Scarpe da ginnastica o Mani veloci (§9.0). Senza la Segreta, aprendo 16 bustine si resta sotto i 50 € circa 6 volte su 10 (simulazione, senza varianti); con la Segreta circa 1 volta su 100.
+- **Segreta garantita:** la **prima sera**, una delle prime bustine aperte contiene sempre una Segreta (40 €, o di più se è una variante) nello slot raro. Solo quella sera: se torni a mani vuote, la perdi.
+- **Il potenziamento più economico costa al massimo 40 €.** È la **Giacca con tasche interne** (35 €); la prima sera si possono permettere anche Scarpe da ginnastica o Mani veloci (§9.0). Senza la Segreta, aprendo 16 bustine si resta sotto i 50 € circa 6 volte su 10 (simulazione); con la Segreta quasi mai.
 
 **Partite successive:** una partita nuova ripete tutto uguale, senza tasto "salta" perché niente blocca il giocatore. Dopo il **cambio città** non c'è niente di tutto questo: né Foglietto, né orologio fermo, né Segreta garantita.
 
@@ -130,10 +130,10 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 - È un viaggio avanti e indietro: i potenziamenti (tasche più grandi, scarpe, e soprattutto **Corriere e Droni**, §9.5.1) servono a ridurlo.
 
 ### 3.5 Due modi di ottenere la merce
-**Il gioco è rubare.** Comprare è un'alternativa secondaria, quasi uno scherzo: il gioco non la spiega mai e chi la scopre sblocca un obiettivo (es. "Cliente onesto"). Deve però essere **possibile giocare comprando**, sapendo che la partita diventa molto più difficile e un po' più lunga. All'inizio hai 0 €, quindi le prime bustine si rubano per forza.
+**Il gioco è rubare.** Comprare è un'alternativa secondaria, quasi uno scherzo: il gioco non la spiega mai e chi la scopre sblocca un **traguardo** (es. "Cliente onesto"). Deve però essere **possibile giocare comprando**, sapendo che la partita diventa molto più difficile e un po' più lunga. All'inizio hai 0 €, quindi le prime bustine si rubano per forza.
 
-**Quanto rende comprare:** a prezzo pieno una bustina da 4 € rende in media ~3,3 € aperta, quindi all'inizio chi compra va in perdita. Dal retrobottega 2 lo rendono possibile due potenziamenti:
-- **Parlantina**, 3 livelli da −10%: al −20% si guadagna circa +4% sulle bustine e +25% sui box, al −30% circa +19% e +42%;
+**Quanto rende comprare:** a prezzo pieno è una **scommessa che di solito va male**. Una bustina da 4 € rende in media ~4 €, cioè quanto costa. Un box da 40 € rende in media ~48 €, ma quello tipico (mediana) solo ~25 €, e **2 box su 3 sono in perdita**: la media la fanno i pochi box con una Segreta o una Leggendaria. Si guadagna solo sui grandi numeri (dopo 50 box si è ancora in perdita 1 volta su 4), e all'inizio si porta un solo oggetto per volta. Dal retrobottega 2 lo rendono praticabile due potenziamenti:
+- **Parlantina**, 3 livelli da −10%: in media, al −20% si guadagna circa +24% sulle bustine e +49% sui box, al −30% circa +42% e +70% (da verificare col simulatore: se è troppo, si abbassa Parlantina);
 - **Carrello della spesa**, 10 oggetti per viaggio al bancone. Senza, un compratore guadagna circa dieci volte meno di chi ruba; con il carrello circa 2–3 volte meno (stima).
 
 Radar e clienti (+30%) aiutano ancora.
@@ -174,6 +174,8 @@ Ogni negozio ha una **scorta finita** di bustine e box, che si **rifornisce ogni
 | 5 | 24×18 m (432 m²) | 800 | 10 | 920 |
 | 6 — Megastore | 32×24 m (768 m²) | 1.600 | 20 | 1.840 |
 | Fiera (1 giorno a settimana) | 40×30 m (1.200 m²) | 2.500 | 40 | 2.980 |
+
+Dal livello 2, il **20% delle bustine sugli scaffali** è di un set più vecchio, sullo scaffale **"Vecchie edizioni"** (§7.1). I box sono sempre del set nuovo.
 
 Le scorte sono il "tetto" di quanto si può rubare in una giornata: a fine partita (20 negozi, quasi tutti di livello 5–6) la città contiene circa **24.000 bustine al giorno**. Gli strumenti qui sotto servono a portarsene via il più possibile.
 
@@ -384,7 +386,7 @@ Potenziare un negozio = merce più costosa (set migliori, più box) **ma** più 
 | Bustina sigillata | 40% del prezzo in negozio | 1 slot |
 | Box sigillato | 45% del prezzo in negozio | 5 slot |
 
-- **Scommessa chiave:** vendere sigillato (sicuro) o aprire (rischio)? In media aprire rende **il doppio** (set base: ~3,3 € contro 1,6 €), ma una bustina senza carte Ultra rare o superiori vale solo ~0,9 € aperta: quelle conviene venderle chiuse. Il **Radar delle rare** (§9.1.2) serve proprio a riconoscerle.
+- **Scommessa chiave:** vendere sigillato (sicuro) o aprire (rischio)? In media aprire rende **2,5 volte tanto** (set base: ~4 € contro 1,6 €), ma una bustina senza carte Ultra rare o superiori vale solo ~1 € aperta: quelle conviene venderle chiuse. Il **Radar delle rare** (§9.1.2) serve proprio a riconoscerle.
 
 #### Scala dei veicoli (ognuno sostituisce il precedente)
 | Tier | Veicolo | Capienza | Viaggio | Costo indicativo | Note |
@@ -460,7 +462,7 @@ Un evento raro. A fine giornata, prima del resoconto, bussano alla porta **tre t
 A metà partita è un colpo che si sente; a fine partita vale circa l'1% della giornata e resta solo un momento divertente.
 
 ### 5.5 Resoconto serale
-A inizio sera compare il resoconto della giornata: bustine e box portati a casa, incassi (veicolo + clienti + eventuale asta illegale, §5.4), negozi da cui sei stato cacciato, record personali. Se esci dal gioco prima di chiuderlo, lo ritrovi al rientro.
+A inizio sera compare il resoconto della giornata: bustine e box portati a casa, incassi (veicolo + clienti + eventuale asta illegale, §5.4), negozi da cui sei stato cacciato, record personali, Bustine d'oro aperte dai macchinari (§7.2) e set completati nell'album (§7.4) dopo l'ultimo resoconto. Se esci dal gioco prima di chiuderlo, lo ritrovi al rientro.
 
 ---
 
@@ -520,11 +522,13 @@ Al **banco da lavoro** apri le bustine del deposito. È lento ma divertente, ed 
 
 **Come si apre una bustina**
 1. **Lo strappo:** la bustina arriva davanti a te; trascini il mouse verso destra, la pellicola resiste per un attimo, poi cede e si strappa insieme al suono. Un clic secco fa lo strappo da solo.
-2. **Le 4 carte normali** si distribuiscono da sole ai lati, già scoperte.
+2. **Le 3 carte normali e il jolly** (§7.2) si distribuiscono da sole ai lati, già scoperte. Se però il jolly è **Raro o superiore arriva coperto** e ha una sua scalata, prima di quella dello slot raro: due carte coperte sono già il segnale di una bustina buona.
 3. **La scalata:** la carta dello slot raro resta coperta al centro e sopra si accendono le stelle una alla volta, con la nota che sale e la luce che prende il colore della rarità raggiunta. A ogni stella l'attesa si allunga (circa 0,15 s alla prima, 1 s alla sesta). Quando le stelle si fermano, la carta si gira.
 4. Un clic raccoglie tutto nel vassoio e arriva la bustina successiva.
 
 Il tempo si spende solo quando la carta è buona: una Non comune si vede in meno di mezzo secondo, una Leggendaria in circa 3,5 secondi.
+
+**La Bustina d'oro** (§7.2): da chiusa è identica alle altre. Quando la strappi esce luce dorata e le 5 carte arrivano tutte coperte, con **5 scalate in fila dalla meno rara alla più rara**.
 
 **Enfasi per rarità** (ogni gradino aggiunge qualcosa al precedente):
 
@@ -540,7 +544,7 @@ Il tempo si spende solo quando la carta è buona: una Non comune si vede in meno
 - **"NUOVA!"** compare sulle carte che mancano nell'album, errori di stampa compresi. Conta solo il numero della carta: se hai già la versione normale, l'errata non risulta nuova, altrimenti la scritta svelerebbe l'errore (§7.2).
 - **Suono dello strappo:** una registrazione vera, con piccole variazioni di tono e volume a ogni bustina.
 
-**La raffica:** tenendo premuto **Spazio** le bustine si aprono da sole una dopo l'altra. Si ferma da sola quando esce una carta **Ultra rara o superiore**, mostrata con la scena completa; per ripartire si lascia e si ripreme Spazio. La soglia si può cambiare da Rara a Leggendaria.
+**La raffica:** tenendo premuto **Spazio** le bustine si aprono da sole una dopo l'altra. Si ferma da sola quando esce una carta **Ultra rara o superiore**, dallo slot raro o dal jolly, mostrata con la scena completa; per ripartire si lascia e si ripreme Spazio. La soglia si può cambiare da Rara a Leggendaria. Davanti a una Bustina d'oro si ferma sempre.
 
 **Mani da prestigiatore** (potenziamento, §9.6):
 
@@ -698,9 +702,9 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 ## 7. Carte generate proceduralmente
 
 ### 7.1 Set (espansioni)
-- Ogni set ha nome, colore/tema, numero di carte (es. 60), prezzo della bustina, livello di negozio minimo per trovarlo.
+- Ogni set ha nome, tema, colori, stile grafico (§7.2), prezzo della bustina e livello di negozio in cui si trova. **Ogni set ha 120 carte.**
 - Esempi di set: *"Mostri del Condominio"*, *"Verdure Arrabbiate"*, *"Leggende del Parcheggio"*, *"Spazio Profondo Low-Cost"*.
-- Nuovi set escono man mano che la città cresce (il primo negozio vende solo il set base).
+- **11 set per città**: 1 al livello 1 (il set base), 2 per ogni livello dal 2 al 5, 2 della Fiera.
 - Più il negozio è potenziato, più vale il set che vende:
 
 | Livello del negozio | Moltiplicatore del set | Prezzo bustina | Prezzo box (12 bustine) |
@@ -713,34 +717,78 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 | 6 — Megastore | ×40 (stesso set, molta più scorta) | 160 € | 1.600 € |
 | Fiera | ×100 | 400 € | 4.000 € |
 
+**Le carte di un set.** Salendo di livello ci sono più Segrete e Leggendarie diverse, al posto di qualche Comune. Le probabilità delle bustine (§7.2) sono le stesse per tutti, quindi il valore medio di una bustina non cambia: cambia solo quanto è lungo completare il set.
+
+| Set del livello | Comuni | Non comuni | Rare | Ultra rare | Segrete | Leggendarie | Bustine per completarlo (mediana) | Nel 90% dei casi entro |
+|---|---|---|---|---|---|---|---|---|
+| 1 e 2 | 48 | 32 | 22 | 10 | 6 | 2 | ~830 | ~1.800 |
+| 3 | 47 | 32 | 22 | 10 | 6 | 3 | ~1.450 | ~3.000 |
+| 4 e Fiera | 44 | 32 | 22 | 10 | 8 | 4 | ~2.250 | ~4.500 |
+| 5 (e 6) | 40 | 32 | 22 | 10 | 10 | 6 | ~4.050 | ~7.300 |
+
+Simulazione con le probabilità di §7.2, jolly e Bustine d'oro compresi. Nel set base si trovano ~50 carte diverse il primo giorno e ~100 dopo 100 bustine; completarlo è un obiettivo lungo, verso metà partita (stima: giorno 40–45).
+
+**Quando esce un set nuovo**
+- Il **primo** negozio della strada che raggiunge un livello porta uno dei due set di quel livello, il **secondo** porta l'altro; i successivi si alternano.
+- Ogni negozio vende **un solo set nuovo**, sempre lo stesso finché resta a quel livello: si sceglie dove rubare anche in base al set che manca.
+- Il Megastore (livello 6) tiene il set che il negozio aveva al livello 5.
+
+**Vecchie edizioni: dove finiscono i set vecchi**
+- Dal livello 2 ogni negozio ha uno scaffale riconoscibile, **"Vecchie edizioni"**, con il **20%** delle sue bustine.
+- Ogni mattina ci mette **un solo set**, a caso tra quelli già usciti dei livelli inferiori al suo: un giorno capita proprio quello che ti manca. Così ogni set resta completabile anche quando nessun negozio lo vende più come nuovo, solo più lentamente.
+- Le bustine hanno il prezzo e il valore del loro set. Chi ruba a mano può ignorarle; aspiratore e granata prendono tutto, e il valore medio della merce scende del 12–17% (da contare nel simulatore, §8.1).
+
+**La Fiera del collezionismo**
+- Un padiglione di bancarelle che apre **un giorno a settimana**, dal livello 6 del retrobottega: il colpo grosso della settimana, con la merce più cara e la sorveglianza più alta (§3.7, §9.4).
+- Vende **un solo set per volta**: i suoi 2 set si alternano, uno a settimana. Svuotandola basta in media una Fiera per completarne uno; tra lo sblocco e la villa ce ne sono circa 5.
+- I suoi set sono esclusivi: non compaiono mai tra le Vecchie edizioni, e la Fiera non ha quello scaffale.
+
+**Le altre città.** Ogni città ha **11 set nuovi** (nomi, temi, colori e carte), con le stesse regole e gli stessi stili per livello. I 66 modelli propri dei set (§7.2) si fanno solo per la prima città; nelle altre accessori e sfondi si rimescolano, quindi i set nuovi non finiscono mai.
+
 ### 7.2 Carta
 - **Nome**: parola inventata da sillabe (uguale in tutte le lingue) + titolo tradotto dal tema del set (es. "Brontolauro il Furibondo" / "Brontolauro the Furious").
 - **Creatura/illustrazione**: modellino 3D low-poly assemblato da parti modulari modellate in Blender, su una pedana con lo sfondo del set.
   - **Parti comuni a tutti i set:** 8 corpi, 8 paia di occhi, 8 bocche, 8 corna/orecchie (32 modelli), più pose delle braccia, motivo sul corpo, sopracciglia e proporzioni variabili.
-  - **Parti proprie di ogni set:** 5 accessori da mettere in testa, 1 sfondo e la palette di colori. Un set nuovo costa quindi 6 modelli.
+  - **Parti proprie di ogni set:** 5 accessori da mettere in testa, 1 sfondo e la palette di colori. Un set della prima città costa quindi 6 modelli (66 in tutto); nelle città successive si rimescolano (§7.1).
   - La rarità **non** cambia la creatura.
+- **Stile grafico:** i 2 set dello stesso livello condividono uno stile e si distinguono per tema, colori e accessori. Lo stile cambia tre cose: il modo in cui è disegnata la creatura, la forma della cornice e la confezione della **bustina**, così il set si riconosce già dallo scaffale.
+
+  | Set del livello | Stile | Come appare |
+  |---|---|---|
+  | 1 | **Classico** | low-poly a colori piatti |
+  | 2 | **Fumetto** | contorni neri, puntini di retino, cornice a vignetta |
+  | 3 | **Pixel** | illustrazione a pixel grossi, cornice a gradini da videogioco |
+  | 4 | **Neon** | fondo scuro, creatura con i bordi luminosi, cornice a tubo al neon |
+  | 5 (e 6) | **Museo** | creatura come statua di marmo e oro, cornice barocca |
+  | Fiera | **Schizzo** | disegno a matita su carta, come le bozze dell'autore |
+
+  - Non cambiano mai il **colore della rarità**, le stelle e la posizione dei dati.
+  - Sono effetti e cornici applicati agli stessi modelli: nessuna creatura in più. L'aspetto va ancora provato in un prototipo.
 - **Tipo/elemento** (inventati e buffi): Fritto, Gommoso, Elettrico, Polveroso, Cosmico, Bagnato…
 - **Statistiche finte**: **Attacco** (stella arancione, a sinistra) e **Difesa** (scudo blu, a destra), solo per gusto: non cambiano il prezzo.
 - **Aspetto** (carta 512×716 px):
-  - tutta la carta ha il **colore della rarità**; in alto nome e icona del tipo, al centro l'illustrazione in una finestra quadrata, sotto Attacco, stelle e Difesa, in fondo sigla del set con numero e titolo;
+  - tutta la carta ha il **colore della rarità**; in alto nome e icona del tipo, al centro l'illustrazione in una finestra quadrata, sotto Attacco, stelle e Difesa, in fondo sigla del set con numero (es. 37/120) e titolo;
   - **da 1 a 6 stelle** ripetono la rarità, così non si legge solo dal colore;
   - colori: Comune grigio, Non comune verde, Rara blu, Ultra rara viola, Segreta rosso, Leggendaria oro.
 - **Come si genera:** tutto parte dal seed della carta, quindi la stessa carta è sempre uguale. La creatura si fotografa con un `SubViewport`, la carta si disegna **una volta sola** e diventa una texture con mipmap, riusata da tutte le sue copie in scena. Nel prototipo: circa 20–45 ms per carta, quindi va fatto in anticipo e poche carte per fotogramma, non al momento dell'apertura. L'inquadratura si adatta all'altezza della creatura, così l'accessorio non finisce sotto il nome.
-- **Rarità** e probabilità (bustina da 5 carte, ultima carta = "slot raro"):
+- **Rarità** e probabilità. Una bustina ha 5 carte: **3 carte normali**, sempre Comuni, **1 jolly** e **1 slot raro**:
 
-| Rarità | Prob. nello slot raro | Valore base (set base) |
-|---|---|---|
-| Comune | — (slot normali) | 0,05 € |
-| Non comune | 60% | 0,25 € |
-| Rara | 28% | 1,50 € |
-| Ultra rara | 9% | 8 € |
-| Segreta | 2,7% | 40 € |
-| **Leggendaria** | 0,3% | 250 € |
+| Rarità | Jolly | Slot raro | Bustina d'oro (ogni carta) | Valore base (set base) |
+|---|---|---|---|---|
+| Comune | 76% | — | — | 0,05 € |
+| Non comune | 20,5% | 60% | — | 0,25 € |
+| Rara | 3% | 28% | — | 1,50 € |
+| Ultra rara | 0,4% | 9% | 75% | 8 € |
+| Segreta | 0,08% | 2,7% | 22,5% | 40 € |
+| **Leggendaria** | 0,02% | 0,3% | 2,5% | 250 € |
 
-- **Varianti** (moltiplicatori, cumulabili):
-  - **Olografica ×2**: riflessi arcobaleno e brillantini che si muovono inclinando la carta, solo sull'illustrazione: il colore della rarità resta sempre leggibile.
-  - **Full art ×3**: **solo Segrete e Leggendarie**. L'illustrazione copre tutta la carta, senza bordo colorato; la rarità si legge dalle stelle, più grandi e del colore della rarità.
-  - **Errore di stampa ×5** (rarissima e divertente): un dato della carta è sbagliato, uno a caso fra nome storpiato, Attacco/Difesa assurdi (es. −7 e 9999) e illustrazione capovolta. **Il gioco non lo segnala**: sta al giocatore accorgersene. Lo smistatore programmabile può riconoscerlo (§6.4).
+  - **Bustina d'oro: 1 su 1.000.** Tutte e 5 le carte sono almeno Ultra rare; nel set base vale in media ~120 €. Da chiusa non si distingue dalle altre; il Radar la vede solo come probabilità alta. Se la apre un macchinario, lo dice il resoconto serale: "Oggi è uscita una Bustina d'oro!".
+  - **Più carte forti insieme:** due Rare o superiori in ~1 bustina su 65, due Ultra rare o superiori in ~1 su 625, due Leggendarie in ~1 su 150.000 (quasi sempre da una Bustina d'oro).
+
+- **Varianti** (moltiplicatori, cumulabili: una Leggendaria Full art olografica vale ×6). Ogni carta le tira a sorte per conto suo, in qualunque slot, senza un massimo per bustina:
+  - **Olografica ×2**, il **4%** di tutte le carte di qualunque rarità (almeno una in ~1 bustina su 5, due o più in ~1 su 70): riflessi arcobaleno e brillantini che si muovono inclinando la carta, solo sull'illustrazione: il colore della rarità resta sempre leggibile.
+  - **Full art ×3**, il **5%** delle **sole Segrete e Leggendarie** (~1 ogni 600 bustine). L'illustrazione copre tutta la carta, senza bordo colorato; la rarità si legge dalle stelle, più grandi e del colore della rarità.
+  - **Errore di stampa ×5**, **1 carta su 1.000** di qualunque rarità (~1 bustina su 200): un dato della carta è sbagliato, uno a caso fra nome storpiato, Attacco/Difesa assurdi (es. −7 e 9999) e illustrazione capovolta. **Il gioco non lo segnala**: sta al giocatore accorgersene. Lo smistatore programmabile può riconoscerlo (§6.4).
 
 ### 7.3 Prezzo di mercato
 `prezzo = valore_base_rarità × moltiplicatore_set × varianti × domanda × (qualità_copia se è una copia)`
@@ -749,7 +797,14 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 
 ### 7.4 Collezione (Album)
 - Le carte mandate al Raccoglitore (o messe a mano) riempiono l'album.
-- **Completare un set** dà un bonus permanente (es. +5% valore di vendita di quel set, +1 slot tasca, −5% sospetto). È la ragione per non vendere tutto.
+- **Una carta messa nell'album ci resta per sempre:** non si può togliere né vendere.
+- **Completare un set** (tutte le 120 carte) **non dà nessun bonus**, solo un **traguardo**. Non ci sono tappe intermedie. L'album è un obiettivo per chi ama collezionare e costa un po': le carte di un set completo valgono ~860 € nel set base, ~80.000 € al livello 5 e ~144.000 € alla Fiera.
+- **Traguardi dei set: 12.** Uno per ognuno degli 11 set della prima città e uno per averli completati tutti. Nelle altre città, dove i set sono generati (§7.1), un set completato riceve solo il timbro nell'album.
+- **Cosa si vede quando completi un set**, a mano o con il Raccoglitore:
+  - un avviso a schermo che non ferma il gioco ("Set completato: Mostri del Condominio!"), anche mentre stai rubando;
+  - una riga nel resoconto serale (§5.5);
+  - un timbro dorato **"COMPLETO"** sulla pagina del set nell'album.
+- Dopo il cambio città l'Album resta come ricordo (§12.5), ma i set vecchi non si trovano più: quelli incompleti restano incompleti.
 
 ---
 
@@ -759,13 +814,13 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 |---|---|
 | Soldi iniziali | 0 € |
 | Prezzo bustina set base | 4 € |
-| Valore medio di una bustina aperta (set base) | ~3,3 € (molto variabile: a volte esce la Leggendaria) |
+| Valore medio di una bustina aperta (set base) | ~4 € (molto variabile: a volte esce la Leggendaria) |
 | Rivendita bustina sigillata (veicolo) | 1,6 € |
 | Prezzo box set base (12 bustine) | 40 € |
 | Rivendita box sigillato (veicolo) | 18 € |
 | Primo sbustatore | 50 € (una tantum), ~150 € con scrivania, baia, cassetta e nastri |
-| Giornata 1 attesa | ~14–20 bustine rubate → ~50–65 € (più la Segreta garantita, §2.2) |
-| Giornate 2–5 attese | ~20–24 bustine → ~70–80 € in media, molto variabili |
+| Giornata 1 attesa | ~14–20 bustine rubate → ~55–80 € (più la Segreta garantita, §2.2) |
+| Giornate 2–5 attese | ~20–24 bustine → ~80–95 € in media, molto variabili |
 | Potenziamento più economico | 35 €, la Giacca (§2.2) |
 
 Curva: costi dei potenziamenti esponenziali (`costo = base × 1,15^livello` per quelli a livelli), tipico degli incrementali. Non ci sono costi continui.
@@ -773,7 +828,7 @@ Curva: costi dei potenziamenti esponenziali (`costo = base × 1,15^livello` per 
 ### 8.1 Bilanciamento: bustine rubate, spacchettamento, duplicatore e villa
 Conti di riferimento per tarare i numeri; vanno verificati giocando.
 
-**Valore di una bustina.** Valore medio di una bustina aperta del set base: ~3,3 € (83% del prezzo). Circa il **77% di quel valore sta nelle carte Ultra rare o superiori**, che escono in ~1 bustina su 8. Per gli altri set si moltiplica per il moltiplicatore del set (§7.1).
+**Valore di una bustina.** Valore medio di una bustina aperta del set base: ~4 €, varianti e Bustine d'oro comprese: in media quanto costa in negozio. Circa il **77% di quel valore sta nelle carte Ultra rare o superiori**, che escono in ~1 bustina su 8. Per gli altri set si moltiplica per il moltiplicatore del set (§7.1).
 
 **I tre limiti al furto.** Quanto si ruba in un giorno dipende sempre dal più stretto di questi tre:
 1. **tempo**: la durata della giornata (§3.2);
@@ -834,6 +889,10 @@ Le bustine rubate non costano niente, quindi ogni copia è guadagno pulito: a fi
 | 5 | 66–100 | ~10 min + ~1–2 min | ~6,5 h |
 
 In tutto **circa 16 ore** per la villa nella prima città.
+
+**Ancora da contare:** il 20% di Vecchie edizioni sugli scaffali (§7.1), che abbassa del 12–17% il valore medio di ciò che prendono aspiratore e granata.
+
+**Da rifare con il simulatore:** le tabelle degli incassi qui sopra e le tappe di §8.2 usano ancora ~3,3 € a bustina. Con jolly, Bustine d'oro e varianti (§7.2) il valore medio è ~4 €, **circa il 20% in più**: il ritmo sarà un po' più veloce, ed è accettato.
 
 **Leve per il bilanciamento** (tutte in risorse di dati, senza toccare il codice): scorte dei negozi, potenziamenti di aspiratore e granata, ritmo della banda, durata della giornata, moltiplicatori dei set, prezzo della villa.
 
@@ -1061,7 +1120,7 @@ Il primo gadget: miri una bustina lontana, tieni premuto **E** come sempre e que
 | **Nuovo negozio** | aggiunge un negozio alla strada (livello 1). Al massimo 2, 4, 6, 8, 14 e 20 negozi ai livelli 1–6 del retrobottega |
 | **Potenzia negozio X** (uno per volta, fino al livello 6 Megastore, **mai oltre il livello del retrobottega**) | +livello: negozio più grande, set più costosi, più bustine e box (§3.7), **più sicurezza** (§4.4) |
 | **Nuova via** | sblocca un quartiere con nuovi lotti e un nuovo tema di negozi (fumetteria, edicola, centro commerciale, fiera del collezionismo). Con 8 negozi la prima strada è piena: le nuove vie arrivano ai livelli 5 e 6 del retrobottega |
-| **Negozio speciale: Fiera** | evento settimanale con set esclusivi e sorveglianza altissima; dal livello 6 del retrobottega |
+| **Negozio speciale: Fiera** | evento settimanale con 2 set esclusivi che si alternano (§7.1) e sorveglianza altissima; dal livello 6 del retrobottega |
 
 ### 9.5 Crew (complici che ti aiutano in strada, una tantum)
 | Complice | Effetto |
@@ -1135,7 +1194,7 @@ Ogni livello chiede un'espansione del retrobottega: il livello 1 si sblocca con 
 ### 9.8 Meta-progressione (prestigio) — per il loop infinito
 - **"Cambia città"**: si sblocca dopo aver comprato l'obiettivo finale della città (§2.1). Ricominci in una nuova città (si azzerano negozi, soldi, magazzino, potenziamenti) guadagnando **Notorietà** in base al valore totale accumulato, con un bonus se hai raggiunto l'obiettivo in pochi giorni.
 - La Notorietà compra bonus permanenti: soldi iniziali, slot tasca extra, sbustatore iniziale gratis, set esclusivi della nuova città, moltiplicatore valore carte.
-- Ogni città ha un tema e set diversi (rinnova la collezione).
+- Ogni città ha un tema e 11 set nuovi (§7.1), che rinnovano la collezione.
 
 #### Difficoltà crescente (con tetto a 3)
 Il **livello di difficoltà** è:
@@ -1246,16 +1305,16 @@ res://
 | `EventBus` | segnali globali (furto riuscito, flagrante, cacciata, tasche svuotate, vendita…) |
 
 ### 12.3 Dati come Resource
-- `CardSetData` (nome, tema, palette, n. carte, prezzo, seed, livello minimo negozio)
+- `CardSetData` (nome, tema, palette, stile grafico, numero di carte per rarità, prezzo, seed, livello del negozio)
 - `UpgradeData` (id, categoria, costo base, crescita, livello max, effetto, livello di retrobottega richiesto per ogni livello, prerequisito)
-- `ShopData` (livello, superficie, scorta di bustine e box, set in vendita, sorveglianza, punti chiave)
+- `ShopData` (livello, superficie, scorta di bustine e box, set in vendita, quota di Vecchie edizioni, sorveglianza, punti chiave)
 - `CustomerType` (aspetto, moltiplicatore prezzo, frequenza, livello del negozio richiesto)
 - `MyShopLevel` (espositori, clienti al minuto, novità, prezzo, scena del locale)
 - `MachineData` (id, ingombro in celle, livello retrobottega richiesto, prezzo, velocità)
 - `VehicleData` (tier, capienza, tempo di viaggio, prezzo, scena)
 - `DifficultyCurve` (moltiplicatori del prestigio)
 
-Le carte **non** si salvano una per una: si salvano `set_id + indice + variante + copia/originale + già duplicata`; tutto il resto è rigenerato dal seed.
+Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti + copia/originale + già duplicata`; tutto il resto è rigenerato dal seed.
 
 ### 12.4 Sistemi chiave
 - **Player**: `CharacterBody3D` prima persona, `RayCast3D` dalla camera per l'interazione.
@@ -1367,6 +1426,12 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Dopo la granata decide il rumore: se qualcuno la sente, sirena e 7 s per uscire prima della saracinesca; se scappi il negozio resta aperto, se non ci riesci chiude fino a domani. Se nessuno la sente non succede niente. Granata silenziosa a 4 livelli (§3.8 B).
 - Giornata da 4 a 10 minuti (Sveglia presto); di giorno solo furti, tutto il resto la sera (§2, §3.2).
 - Scorte dei negozi finite, rifornite ogni mattina (§3.7).
+- 11 set per città da 120 carte, con più Segrete e Leggendarie nei set avanzati; il primo negozio che raggiunge un livello porta un set, il secondo l'altro (§7.1).
+- Set vecchi sul 20% degli scaffali, "Vecchie edizioni": un solo set al giorno per negozio, a caso (§7.1).
+- Fiera: 2 set esclusivi che si alternano, uno a settimana (§7.1).
+- Uno stile grafico per livello: Classico, Fumetto, Pixel, Neon, Museo e, alla Fiera, Schizzo (§7.2).
+- Nelle altre città 11 set nuovi, rimescolando accessori e sfondi della prima (§7.1).
+- Completare un set non dà bonus, solo un traguardo: 11 per i set della prima città più uno per averli tutti. Le carte messe nell'album non si possono togliere (§7.4).
 - Moltiplicatori dei set per livello del negozio (§7.1) e curva di bilanciamento verso la villa (§8.1).
 - Sbustatori comprati una volta, tutti uguali, nessuno stipendio; scala di velocità poi bracci meccanici (§6.5, §9.6).
 - 3 richiami per qualunque negozio, in tutto e non per commesso; anche il controllore ne dà 1 alla volta (§4.3).
@@ -1382,6 +1447,10 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Prestigio con difficoltà crescente, tetto alla 3ª ripartenza (§9.8).
 - Aspetto delle carte: colore della rarità su tutta la carta più stelle, creature 3D low-poly da parti modulari; Full art solo per Segrete e Leggendarie; errori di stampa come dati sbagliati, non segnalati (§7.2).
 - Apertura delle bustine a mano: strappo con il mouse, carte normali distribuite da sole, scalata delle stelle sulla carta dello slot raro; raffica con freno da Ultra rara in su (§6.2).
+- Bustina da 3 Comuni, un jolly che può dare qualunque rarità e uno slot raro; Bustina d'oro 1 su 1.000 con 5 carte almeno Ultra rare (§7.2).
+- Olografiche 4% di tutte le carte, Full art 5% di Segrete e Leggendarie, errori di stampa 1 su 1.000, cumulabili (§7.2).
+- Il jolly Raro o superiore arriva coperto e ha la sua scalata; la Bustina d'oro ne ha 5 in fila (§6.2).
+- Valore medio della bustina salito da ~3,3 a ~4 €, prezzi in negozio invariati: comprare a prezzo pieno è una scommessa che va male 2 box su 3 (§3.5, §8.1).
 - Costruzione nel retrobottega in prima persona, griglia intorno al mirino; pezzi comprati nel menu dei Pezzi da montare, niente area di consegna; curve automatiche, nessun pezzo curva; macchinari con ingresso dietro e uscita davanti tranne la scrivania sbustatore; si ruotano anche da piazzati; i nastri trascinano il giocatore; colli di bottiglia solo a vista (§6.1).
 - Salvataggio solo automatico; chi esce di giorno ricomincia la giornata da quando ha girato il cartello, di sera riprende dal punto esatto. 3 partite separate, nessun ritorno a giorni passati, copie nascoste delle ultime 3 mattine solo per i file rovinati (§12.5).
 - Ordine di sblocco: il livello del retrobottega apre tutti i gruppi di potenziamenti, dentro un gruppo si compra liberamente e per espandere bastano i soldi; si vede solo il prossimo gruppo. Aspiratore → Banda → granata. Un negozio non supera mai il livello del retrobottega (§9.0).
@@ -1389,7 +1458,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - I droni ti seguono per strada e aspettano fuori dai negozi (§9.5.1).
 - Primi 20 giorni: retrobottega 2 verso il giorno 5–6, primo sbustatore al 7, retrobottega 3 al 13–14, aspiratore al 15–16, retrobottega 4 al 22–25; listino completo dei livelli 1–3 (§8.2).
 - Box da 12 bustine: un bonus, non una tappa obbligata (§3.6).
-- Deposito senza limiti e senza penalità: le bustine non aperte restano lì. Il freno è il prezzo delle sigillate, 40% del prezzo in negozio (box 45%): aprire rende il doppio (§5.1, §5.2).
+- Deposito senza limiti e senza penalità: le bustine non aperte restano lì. Il freno è il prezzo delle sigillate, 40% del prezzo in negozio (box 45%): aprire rende in media 2,5 volte tanto (§5.1, §5.2).
 - Chi compra si regge su Parlantina (fino a −30%) e Carrello della spesa da 10 oggetti, dal retrobottega 2 (§3.5).
 - Lingue: IT, EN, ES, FR, DE, PT-BR al lancio (§11).
 

@@ -30,6 +30,18 @@ _Evita_: reset, rinascita
 Una confezione sigillata di 5 **Carte** dello stesso **Set**.
 _Evita_: pacchetto, pacchetto di carte, busta
 
+**Slot raro**:
+L'ultima **Carta** di una **Bustina**, sempre almeno Non comune.
+_Evita_: carta rara, quinta carta
+
+**Jolly**:
+La quarta **Carta** di una **Bustina**, che può avere qualunque **Rarità** ma di solito è Comune.
+_Evita_: slot extra, bonus
+
+**Bustina d'oro**:
+Una **Bustina** rarissima in cui tutte e 5 le **Carte** sono almeno Ultra rare; da chiusa è identica alle altre.
+_Evita_: god pack, bustina fortunata
+
 **Box**:
 Una scatola sigillata che contiene 12 **Bustine** dello stesso **Set**.
 _Evita_: display, cassa, scatola
@@ -39,8 +51,15 @@ Una singola carta collezionabile, con una **Rarità** e un valore di mercato.
 _Evita_: figurina
 
 **Set**:
-Un'espansione di **Carte** con un tema e un nome propri; definisce il valore di **Bustine** e **Box**.
+Un gruppo di 120 **Carte** con un tema, un nome e uno **Stile** propri; definisce il valore di **Bustine** e **Box**.
 _Evita_: espansione, serie, collezione
+
+**Set base**:
+Il primo **Set** della città, l'unico venduto nei **Negozi** di livello 1.
+
+**Stile**:
+L'aspetto grafico condiviso dai **Set** dello stesso livello: Classico, Fumetto, Pixel, Neon, Museo o Schizzo.
+_Evita_: tema (che è il soggetto di un singolo **Set**), variante
 
 **Rarità**:
 La categoria di valore di una **Carta**: Comune, Non comune, Rara, Ultra rara, Segreta, Leggendaria.
@@ -66,11 +85,11 @@ Una **Carta** prodotta dal **Duplicatore** a partire da un originale; vale meno 
 _Evita_: clone, falso
 
 **Album**:
-La collezione personale di **Carte** del giocatore; completare un **Set** nell'album dà un bonus permanente.
+La collezione personale di **Carte** del giocatore; ciò che ci entra non si può più togliere, e completare un **Set** sblocca un **Traguardo**.
 _Evita_: raccoglitore (che è il macchinario che ci mette le carte), collezione
 
 **Scalata**:
-Il momento in cui la **Carta** dello slot raro, ancora coperta, accende una stella alla volta fino alla sua **Rarità**, prima di girarsi.
+Il momento in cui una **Carta** coperta (quella dello **Slot raro**, e il **Jolly** se è Raro o superiore) accende una stella alla volta fino alla sua **Rarità**, prima di girarsi.
 _Evita_: suspense, rivelazione
 
 **Raffica**:
@@ -82,6 +101,14 @@ _Evita_: apertura automatica (che è quella di **Sbustatori** e macchinari), aut
 **Negozio**:
 Uno dei negozi di carte della strada, dove si ruba o si compra; ha un livello e una **Scorta**.
 _Evita_: store, shop
+
+**Vecchie edizioni**:
+Lo scaffale di un **Negozio** con le **Bustine** di un solo **Set** più vecchio, diverso ogni mattina.
+_Evita_: cestone, offerte, usato
+
+**Fiera**:
+Il **Negozio** speciale che apre un giorno a settimana e vende un **Set** esclusivo, ogni volta uno dei suoi due.
+_Evita_: evento, mercato, megastore
 
 **Tuo negozio**:
 Il negozio del giocatore a inizio strada: davanti il locale per i **Clienti**, dietro il **Retrobottega**.
@@ -198,6 +225,10 @@ L'evento raro di fine **Giornata** in cui tre incappucciati si contendono la **C
 _Evita_: asta del sabato
 
 ## Progressione
+
+**Traguardo**:
+Il riconoscimento per aver fatto qualcosa di particolare, come completare un **Set** nell'**Album**; non dà nessun vantaggio.
+_Evita_: achievement, obiettivo (che è l'**Obiettivo finale**), trofeo
 
 **Foglietto**:
 La lista a penna delle cinque cose da fare il primo giorno, che il giocatore tiene in mano finché non le ha completate.
