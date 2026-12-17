@@ -63,7 +63,7 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 - **Indicatore:** davanti al cancello c'è un grande **cartellone a termometro** che si riempie in base a quanti soldi hai rispetto al prezzo (es. "Hai il 12% del prezzo"). Lo stesso indicatore compare piccolo nel menu dei potenziamenti.
 - **Prezzo:** **60.000.000 €** nella prima città (vedi i conti in §8.1: circa 17 ore di gioco). Nelle città successive vale il moltiplicatore dei costi del prestigio (§9.8).
 - **Acquisto:** vai al cancello, parli con l'agente immobiliare, schermata di **conferma** ("Sei sicuro? Spenderai 60.000.000 €"). Comprarla è una scelta: puoi anche continuare ad accumulare prima di farlo.
-- **Finale:** breve scena di festa (entri nella villa, piscina piena di carte, fuochi d'artificio), poi la **schermata delle statistiche**: giorni impiegati, bustine rubate e comprate, volte in cui sei stato cacciato, carta più preziosa trovata, soldi guadagnati in totale. Poi i titoli di coda.
+- **Finale:** breve scena di festa (entri nella villa, piscina piena di carte, fuochi d'artificio), poi la **schermata delle statistiche**: giorni impiegati, bustine rubate e comprate, volte in cui sei stato cacciato, carta più preziosa trovata, soldi guadagnati in totale, e le soglie di giorni del bonus velocità con la Notorietà che prenderesti cambiando città (§9.8). Poi i titoli di coda.
 - **Dopo il finale** il giocatore sceglie (se esce prima, al rientro ritrova statistiche e scelta, §12.5):
   - **Continua in questa città**: gioco libero, nessun limite;
   - **Cambia città**: il prestigio (§9.8), con conferma perché alla città vecchia non si torna. **Si sblocca solo comprando l'obiettivo finale.**
@@ -796,7 +796,8 @@ Simulazione con le probabilità di §7.2, jolly e Bustine d'oro compresi. Nel se
   - **Errore di stampa ×5**, **1 carta su 1.000** di qualunque rarità (~1 bustina su 200): un dato della carta è sbagliato, uno a caso fra nome storpiato, Attacco/Difesa assurdi (es. −7 e 9999) e illustrazione capovolta. **Il gioco non lo segnala**: sta al giocatore accorgersene. Lo smistatore programmabile può riconoscerlo (§6.4).
 
 ### 7.3 Prezzo di mercato
-`prezzo = valore_base_rarità × moltiplicatore_set × varianti × domanda × (qualità_copia se è una copia)`
+`prezzo = valore_base_rarità × moltiplicatore_set × varianti × domanda × moltiplicatore_Notorietà × (qualità_copia se è una copia)`
+- **Moltiplicatore della Notorietà:** ×1 nella prima città, poi fino a ×12 (§9.8). Dopo il cambio città anche i prezzi nei negozi lo seguono.
 - **Domanda**: ogni carta ha un andamento che oscilla giorno per giorno (±30%); **saturazione:** al grossista ogni carta uguale venduta nello stesso giorno (giornata più sera, §6.7) vale l'**1% in meno della prima**, fino a un minimo del **40%** (la 2ª vale il 99%, la 51ª il 50%). Quasi non si sente fino al retrobottega 5; a fine partita toglie circa il 20%. Le compere dei clienti non contano (incentiva lo smistamento e i clienti).
 - Il resoconto serale mostra le "carte in tendenza".
 
@@ -1031,7 +1032,7 @@ Tutti i potenziamenti si comprano **una volta** (o un livello alla volta) e rest
 - **Per espandere bastano i soldi:** non serve aver comprato il resto del gruppo. Chi corre avanti apre poche bustine e se ne accorge da solo.
 - **Cosa si vede:** il menu dei potenziamenti e il catalogo della Ferramenta mostrano i gruppi sbloccati e il **prossimo**, con lucchetto, nome e requisito. Più avanti niente: granata, UFO e linea automatica restano sorprese.
 - **Il prossimo obiettivo:** l'espansione del retrobottega sta **sempre in cima al menu**, con una barra che mostra quanto manca, accanto a quella della villa.
-- **Dopo il cambio città** si riparte dal livello 1 con lo stesso ordine.
+- **Dopo il cambio città** si riparte dal livello 1 con lo stesso ordine; i bonus di Notorietà possono dare in anticipo un singolo pezzo, mai un'espansione (§9.8).
 
 Ogni riga si aggiunge alle precedenti:
 
@@ -1235,9 +1236,10 @@ Ogni livello chiede un'espansione del retrobottega: il livello 1 si sblocca con 
 | 5 | **Boutique** | 12 espositori, 20 clienti al minuto |
 
 ### 9.8 Meta-progressione (prestigio) — per il loop infinito
-- **"Cambia città"**: si sblocca dopo aver comprato l'obiettivo finale della città (§2.1). Ricominci in una nuova città (si azzerano negozi, soldi, magazzino, potenziamenti) guadagnando **Notorietà** in base al valore totale accumulato, con un bonus se hai raggiunto l'obiettivo in pochi giorni.
-- La Notorietà compra bonus permanenti: soldi iniziali, slot tasca extra, sbustatore iniziale gratis, set esclusivi della nuova città, moltiplicatore valore carte.
-- Ogni città ha un tema e 11 set nuovi (§7.1), che rinnovano la collezione.
+- **"Cambia città"**: si sblocca dopo aver comprato l'obiettivo finale della città (§2.1). Ricominci in una nuova città (si azzerano negozi, soldi, magazzino, potenziamenti) guadagnando **Notorietà**.
+- Ogni città ha un tema e 11 set nuovi per tutti (§7.1), che rinnovano la collezione: non sono un bonus da comprare.
+- Si riparte sempre dal retrobottega 1, con lo stesso ordine di sblocco (§9.0). I bonus possono dare in anticipo un singolo pezzo, mai un'espansione.
+- **Ogni città è più dura ma più breve:** circa 17 ore la prima, poi ~10, ~9, ~9 e ~7 dalla 5ª in poi.
 
 #### Difficoltà crescente (con tetto a 3)
 Il **livello di difficoltà** è:
@@ -1248,15 +1250,69 @@ La difficoltà sale alla 1ª, 2ª e 3ª ripartenza; **dalla 4ª in poi resta ugu
 
 | Cosa cambia | Formula | d = 0 (prima città) | d = 1 | d = 2 | d = 3 (massimo) |
 |---|---|---|---|---|---|
-| Costo di tutti i potenziamenti | `× 1,5^d` | ×1 | ×1,5 | ×2,25 | ×3,38 |
+| Costo di tutti i potenziamenti e dell'obiettivo finale | `× 1,5^d` | ×1 | ×1,5 | ×2,25 | ×3,38 |
 | Ricavo di vendita (veicolo e clienti) | `× 0,85^d` | ×1 | ×0,85 | ×0,72 | ×0,61 |
-| Prezzo d'acquisto nei negozi | `× 1,2^d` | ×1 | ×1,2 | ×1,44 | ×1,73 |
 | Velocità di crescita del sospetto | `× (1 + 0,2·d)` | ×1 | ×1,2 | ×1,4 | ×1,6 |
 | Raggio dei coni visivi | `× (1 + 0,1·d)` | ×1 | ×1,1 | ×1,2 | ×1,3 |
 | **Notorietà guadagnata** (ricompensa) | `× (1 + 0,5·d)` | ×1 | ×1,5 | ×2 | ×2,5 |
 
-- I bonus della Notorietà compensano in parte: la ripartenza dev'essere più dura ma **più veloce** nelle prime giornate.
-- Tutti i moltiplicatori stanno in un'unica risorsa di dati (`DifficultyCurve`), così si bilanciano senza toccare il codice.
+Tutti i moltiplicatori stanno in un'unica risorsa di dati (`DifficultyCurve`), così si bilanciano senza toccare il codice.
+
+#### Quanta Notorietà si guadagna
+`Notorietà = 10 × (1 + 0,5·d) × bonus_velocità`, dove `d` è la difficoltà della città **appena finita**.
+
+È una quantità fissa per aver comprato l'obiettivo finale: **restare a fare soldi dopo l'acquisto non dà niente in più**. Il bonus velocità conta il giorno in cui lo compri; chi è lento non perde nulla.
+
+| Città finita | Base | Con +20% | Con +40% | +20% entro il giorno | +40% entro il giorno |
+|---|---|---|---|---|---|
+| 1ª | 10 | 12 | 14 | 100 | 85 |
+| 2ª | 15 | 18 | 21 | 60 | 50 |
+| 3ª | 20 | 24 | 28 | 50 | 40 |
+| 4ª | 25 | 30 | 35 | 50 | 40 |
+| 5ª e successive | 25 | 30 | 35 | 40 | 32 |
+
+Nella prima città le soglie si scoprono solo nella schermata delle statistiche (§2.1); dalla seconda in poi si vedono sempre.
+
+#### Il moltiplicatore delle carte (automatico)
+`valore delle carte × min(12, 1 + 0,15 × Notorietà guadagnata in tutta la partita)`
+
+- **Arriva da solo e spendere non lo abbassa:** conta la Notorietà guadagnata, non quella rimasta. È l'unico bonus che cambia davvero la durata di una città, quindi non deve essere una scelta che si può sbagliare.
+- Senza bonus velocità vale ×2,5 nella 2ª città, ×4,75 nella 3ª, ×7,75 nella 4ª, ×11,5 nella 5ª e poi il massimo, **×12**. Senza tetto, all'8ª città una partita durerebbe circa 3 ore.
+- **I prezzi nei negozi lo seguono:** `prezzo della prima città × 0,85^d × moltiplicatore`. Una bustina da 4 € ne costa circa 8,50 nella 2ª città e 14 nella 3ª. Il grossista paga le sigillate sempre il 40% (box 45%) di quel prezzo, **senza applicare di nuovo lo 0,85**. Così comprare e rivendere chiuso è sempre in perdita, e giocare comprando resta circa il doppio più lungo che rubare, come nella prima città.
+
+#### Cosa compra la Notorietà
+Ogni bonus si compra una volta (o un livello alla volta) e vale **per tutte le città successive, dal primo giorno**. Non esistono bonus sul valore delle carte.
+
+| Bonus | Effetto | Prezzo |
+|---|---|---|
+| **Valigetta** (2 livelli) | parti con 1.000 €, poi 5.000 € | 3, 6 |
+| **Fodera doppia** (2 livelli) | +2 tasche per livello, oltre il massimo della Giacca | 2, 4 |
+| **Sveglia del nonno** (2 livelli) | hai già i primi due livelli di Sveglia presto | 3, 6 |
+| **Aspirapolvere della nonna** | hai già l'Aspiratore di livello 1 | 5 |
+| **Corriere amico d'infanzia** | hai già il Corriere in bicicletta | 4 |
+| **Cugino ladro** | hai già il primo ladro della Banda | 5 |
+| **Dita allenate** | hai già Mani da prestigiatore 2 (raffica) | 4 |
+| **Apprendista fedele** | uno sbustatore con la sua scrivania, appena hai il retrobottega 2 (nella Stanzetta non ci sta) | 2 |
+| **Clienti affezionati** | hai già Apri il bancone | 4 |
+| **Occhiali di famiglia** | hai già gli Occhiali 1 | 2 |
+| **Catalogo in tasca** | hai già il Catalogo online | 2 |
+| **Granata della buonanotte** | hai già la Granata di livello 1, una carica al giorno | 10 |
+| **Statua** (senza limite) | la statuetta d'oro del giocatore davanti al negozio cresce di mezzo metro; non serve a niente | 10 |
+
+- Tutti i bonus utili costano **62** in tutto: dopo il primo cambio se ne comprano 2–4, si hanno tutti verso la 5ª città. Poi resta la Statua.
+- I livelli successivi di un pezzo avuto in anticipo si comprano con i soldi e seguono l'ordine normale (§9.0).
+- La Valigetta si ferma a 5.000 €: con 25.000 € si salterebbe tutto l'inizio, arrivando al retrobottega 4 il primo giorno.
+- **Si spende solo nella schermata del cambio città**, prima di arrivare nella nuova. I punti avanzati restano per il cambio dopo. Niente rimborsi.
+
+#### Durate simulate
+| Città | Lento (nessun bonus velocità) | +20% | +40% |
+|---|---|---|---|
+| 2ª | 10,7 ore, giorno 58 | 10,3 ore, giorno 56 | 8,7 ore, giorno 47 |
+| 3ª | 10,1 ore, giorno 54 | 9 ore, giorno 48 | 7,9 ore, giorno 42 |
+| 4ª | 10 ore, giorno 57 | 8,7 ore, giorno 49 | 7,6 ore, giorno 42 |
+| 5ª e successive | ~6,9 ore, giorno 38–40 | 6,7 ore, giorno 38 | 6,7 ore, giorno 38 |
+
+Chi compra invece di rubare impiega circa 22 ore nella 2ª, 3ª e 4ª città e 15 nella 5ª. Senza nessun bonus la 2ª città durerebbe 33 ore, la 3ª 56 e la 4ª non si finirebbe in 600 giorni. Sono stime del simulatore di §8.1: l'effetto della sorveglianza più severa è un'ipotesi, quindi soglie dei giorni e prezzi vanno rifiniti giocando.
 
 ---
 
@@ -1343,7 +1399,7 @@ res://
 | `DayClock` | timer della giornata, segnali `day_started`, `closing_warning`, `day_ended` |
 | `WarehouseSim` | simulazione a tick fissi (10/s, deterministica) di macchinari, nastri, veicolo e clienti, sempre attiva (giorno e sera) e identica che la scena del retrobottega sia caricata o no (§6.7) |
 | `Sales` | veicolo di vendita (viaggi, Centralina automatica) e clienti del tuo negozio |
-| `Prestige` | città cambiate, Notorietà, moltiplicatori di difficoltà |
+| `Prestige` | città cambiate, Notorietà guadagnata e rimasta, bonus comprati, moltiplicatori di difficoltà e del valore delle carte |
 | `SaveSystem` | salvataggio automatico in JSON, un file per partita (`user://save_1.json` … `save_3.json`) più le copie delle ultime 3 mattine; impostazioni in un file a parte (§12.5) |
 | `EventBus` | segnali globali (furto riuscito, flagrante, cacciata, tasche svuotate, vendita…) |
 
@@ -1487,7 +1543,10 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Il gioco è rubare; giocare comprando è possibile ma molto più difficile e lungo circa il doppio, e il gioco non lo spiega (§3.5).
 - Primo giorno: un Foglietto con cinque cose da fare, staccato dalla Bacheca; il gioco dice cosa fare e con quale tasto, mai come. Orologio fermo fino al primo Scivolo, Segreta garantita solo la prima sera (§2.2).
 - Obiettivo finale: comprare la villa in fondo alla strada (60 M €); sblocca il cambio città; un trofeo diverso per città (§2.1).
-- Prestigio con difficoltà crescente, tetto alla 3ª ripartenza (§9.8).
+- Prestigio con difficoltà crescente, tetto alla 3ª ripartenza; città più dure ma più brevi, da 17 ore a circa 7 (§9.8).
+- Notorietà: quantità fissa per l'obiettivo finale più un bonus velocità a fasce di giorni; niente in più per chi resta a fare soldi (§9.8).
+- Il valore delle carte sale da solo con la Notorietà guadagnata, +15% a punto fino a ×12, e i prezzi dei negozi lo seguono (§9.8).
+- 12 bonus permanenti da 62 punti in tutto, quasi sempre pezzi avuti in anticipo; si spende solo al cambio città, poi resta la Statua (§9.8).
 - Aspetto delle carte: colore della rarità su tutta la carta più stelle, creature 3D low-poly da parti modulari; Full art solo per Segrete e Leggendarie; errori di stampa come dati sbagliati, non segnalati (§7.2).
 - Apertura delle bustine a mano: strappo con il mouse, carte normali distribuite da sole, scalata delle stelle sulla carta dello slot raro; raffica con freno da Ultra rara in su (§6.2).
 - Bustina da 3 Comuni, un jolly che può dare qualunque rarità e uno slot raro; Bustina d'oro 1 su 1.000 con 5 carte almeno Ultra rare (§7.2).

@@ -239,7 +239,7 @@ La lista a penna delle cinque cose da fare il primo giorno, che il giocatore tie
 _Evita_: tutorial, missioni, diario
 
 **Potenziamento**:
-Un miglioramento permanente comprato con i soldi (fino al **Cambio città**).
+Un miglioramento comprato con i soldi, che dura fino al **Cambio città**.
 _Evita_: upgrade, abilità
 
 **Gruppo**:
@@ -267,5 +267,13 @@ Ciò che si attacca a un'**Uscita** per dirle quali **Carte** vuole, per esempio
 _Evita_: regola, condizione, filtro
 
 **Notorietà**:
-La valuta guadagnata col **Cambio città**, che compra bonus permanenti per tutte le città successive.
+Ciò che si guadagna col **Cambio città**, di più se si è stati veloci; alza da sola il valore delle **Carte** e si spende in **Bonus permanenti**.
 _Evita_: prestigio (che è il sistema, non la valuta), fama
+
+**Bonus permanente**:
+Un vantaggio comprato con la **Notorietà** al momento del **Cambio città**, che vale in tutte le città successive.
+_Evita_: potenziamento (che si compra con i soldi e si perde al **Cambio città**), perk
+
+**Statua**:
+La statuetta d'oro del giocatore davanti al **Tuo negozio**, che cresce a ogni acquisto con la **Notorietà** e non serve a niente.
+_Evita_: trofeo, monumento
