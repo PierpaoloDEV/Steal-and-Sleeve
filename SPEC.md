@@ -151,7 +151,7 @@ Il gioco fotografa da solo i momenti importanti e appende le **Polaroid** alla *
 - **A inizio strada c'è il tuo negozio**: davanti il locale (bancone, espositori per i clienti — §5.4), dietro il retrobottega/magazzino (§6).
 - **In fondo alla strada principale c'è la Villa in vendita**, l'obiettivo finale (§2.1).
 - Di fronte al tuo negozio c'è la **Ferramenta Industriale**, il negozio dove si comprano macchinari e nastri per il retrobottega (§6.3). Lì non si ruba: è un fornitore onesto e sorvegliatissimo. È aperta **solo la sera**, quando gli altri negozi sono chiusi.
-- All'inizio ci sono **2 negozi** da svaligiare. Ogni potenziamento "Nuovo negozio" aggiunge un lotto lungo la strada; quando la strada è piena si sblocca una **nuova via** (quartiere), fino a formare una piccola città (§9.4). La prima strada tiene 8 negozi oltre al tuo.
+- All'inizio ci sono **2 negozi** da svaligiare. Ogni potenziamento "Nuovo negozio" aggiunge un lotto lungo la strada; la prima strada tiene 8 negozi oltre al tuo. Con le espansioni ai retrobottega 5 e 6 si apre da sola, gratis, una **nuova via** (quartiere), fino a formare una piccola città (§9.4).
 - Visuale: **prima persona** (serve per "mirare" la bustina e per lo stealth).
 
 ### 3.2 Timer della giornata
@@ -447,7 +447,11 @@ Potenziare un negozio = merce più costosa (set migliori, più box) **ma** più 
 | 6 | Astronave | 40.000 slot | 5 s | 12 M € | decolla dal cortile con conto alla rovescia |
 | 7+ | Astronave +1, +2… | ×1,5 a livello | 5 s | ×3 a livello | per il loop infinito |
 
-Con il potenziamento **Secondo veicolo** puoi averne due: uno parte mentre l'altro è in viaggio.
+**Secondo veicolo** (150.000 €, dal retrobottega 5): un **gemello** di quello che hai, così uno parte mentre l'altro è in viaggio.
+- Resta sempre uguale al primo: comprando il veicolo successivo cambiano tutti e due, senza pagare di nuovo.
+- Si carica **un veicolo alla volta**: quando parte, il Nastro al veicolo riempie l'altro. Se sono in viaggio tutti e due, il nastro aspetta.
+- Le regole della Centralina (§5.3) valgono per entrambi.
+- Costa meno dell'Elicottero, ma conviene comprare prima quello: due Tir portano circa metà della merce di un Elicottero.
 
 ### 5.3 Vendita automatica
 - Si compra alla Ferramenta la **Centralina di spedizione** (§6.3): da quel momento il veicolo parte **da solo**, di giorno e di sera.
@@ -1107,7 +1111,7 @@ Prezzi dei livelli 1–3 del retrobottega, ricavati da una piccola simulazione (
 
 **Retrobottega 4: 15.000 €.** Da qui in poi vale §8.3.
 
-### 8.3 Listino dei livelli 4–6
+### 8.3 Listino dal livello 4 in poi
 Prezzi usati dal simulatore (§8.1), da arrotondare e rifinire giocando. I prezzi di aspiratore, granata, veicoli e macchinari sono nelle loro tabelle (§3.8, §5.2, §6.3). "+15%" vuol dire che ogni acquisto uguale costa il 15% in più del precedente.
 
 **Negozi della strada**
@@ -1147,8 +1151,26 @@ Prezzi usati dal simulatore (§8.1), da arrotondare e rifinire giocando. I prezz
 | Contatti all'ingrosso | 20.000 € | 150.000 € | 1,2 M € |
 | Il tuo negozio: livelli 3, 4, 5 | 15.000 € | 120.000 € | 300.000 € |
 | Tutto lo scaffale (§3.5) | 10.000 € | — | — |
+| Compratore | 4.000 € | — | — |
+| Catalogo online | 5.000 € | — | — |
+| Occhiali 3 | 7.000 € | — | — |
+| Scontrino falso | 8.000 € | — | — |
+| Hacker | 12.000 € | — | — |
+| Radar 3, 4, 5 | 9.000 € | 50.000 € | 500.000 € |
+| Inchiostro olografico | — | 100.000 € | — |
+| Secondo veicolo (§5.2) | — | 150.000 € | — |
 
-**Non simulati:** Hacker, Compratore, Scontrino falso, Radar, Occhiali, Inchiostro olografico, Catalogo online e Secondo veicolo. Il simulatore riserva alle comodità al massimo ~60.000 € in tutto al livello 4, ~400.000 € al 5 e ~3 M € al 6: i loro prezzi devono starci dentro.
+**Le comodità** sono le ultime 8 righe della tabella: in tutto 45.000 € di cose nuove al livello 4, 300.000 € al 5 e 500.000 € al 6. Nel simulatore contano come spesa che non aumenta l'incasso, al massimo il 12% di ogni giornata: quelle del livello 4 si finiscono di comprare in ~11 giorni su ~18 e la villa arriva verso il giorno 94 (tra 90 e 98), come nelle stime di §8.1. Con prezzi doppi arriva al 98, quindi alzarli non cambia la partita. Quanto aiutano davvero non è simulato: va visto giocando.
+
+**Livelli infiniti (retrobottega 7 in poi).** L'espansione al 7 costa 20 M €, quindi riguardano quasi solo chi continua a giocare dopo la villa. Ogni livello costa **×1,5** il precedente; non sono simulati.
+
+| Cosa | Primo livello | Effetto per livello |
+|---|---|---|
+| Scarpe a razzo +1… | 60.000 € | +5% di velocità |
+| Droni +1… | 900.000 € | +1 drone, −10% di tempo |
+| Overclock | 2 M € | +10% di velocità a bracci e linee |
+
+Fanno eccezione Astronave +1 (×3 a livello, §5.2) e Capannone +1 (×5 a livello, §6.1).
 
 ---
 
@@ -1173,8 +1195,8 @@ Ogni riga si aggiunge alle precedenti:
 | **2** Stanza | Guanti calamita 5 m, Scarpe da running, Scarpe silenziose, Occhiali 1, Radar 1, Borsone, Monetina, Parlantina, Carrello della spesa | nastri, baia di carico, scrivania, cassetta carte, sbustatori, Taglierino, Mani da prestigiatore 1 | Furgone, **Apri il bancone** |
 | **3** Piccolo magazzino | **Aspiratore**, **Banda**, **Corriere** (bicicletta e motorino), Palo, Scarpe da corsa professionali, Occhiali 2, Radar 2, Faccia d'angelo, Grimaldello, Soffiata, Travestimento, Saldi del giovedì | splitter e unione, nastri veloci, smistatore per rarità, raccoglitore, Guanti antiscivolo, Corso di formazione, Mani da prestigiatore 2 (raffica) | Camion, Insegna luminosa, Contatti all'ingrosso |
 | **4** Magazzino | **Granata**, **Drone**, Guanti calamita 8 m, Hacker, Compratore, Scarpe con le molle, Occhiali 3, Radar 3, Scontrino falso, Bocchettone largo, Tutto lo scaffale | smistatore programmabile, nastro al veicolo, alimentatore espositori, Centralina, **duplicatore**, Macchinetta del caffè, Mani da prestigiatore 3, Catalogo online | Tir, Scaffale sigillati |
-| **5** Grande magazzino | Sciame di 2 droni, Risucchio potenziato, Scarpe a razzo, Radar 4 | **bracci meccanici** fino a Mk3, nastri express, Inchiostro olografico, Mani da prestigiatore 4 | Elicottero, Secondo veicolo, Arredo di lusso |
-| **6** Capannone | Drone cargo, Capobanda, Radar 5 | **linea di spacchettamento automatica** | UFO, Astronave, Boutique |
+| **5** Grande magazzino (apre una nuova via) | Sciame di 2 droni, Risucchio potenziato, Scarpe a razzo, Radar 4 | **bracci meccanici** fino a Mk3, nastri express, Inchiostro olografico, Mani da prestigiatore 4 | Elicottero, Secondo veicolo, Arredo di lusso |
+| **6** Capannone (apre un'altra nuova via) | Drone cargo, Capobanda, Radar 5 | **linea di spacchettamento automatica** | UFO, Astronave, Boutique |
 | **7+** Capannone +1… | livelli infiniti (Scarpe a razzo +1, droni +1) | Overclock | Astronave +1… |
 
 **Fin dove si potenzia** ciò che ha tanti livelli, a seconda del retrobottega:
@@ -1266,7 +1288,7 @@ Il contenuto di ogni bustina viene deciso nel momento in cui compare sullo scaff
 | 4 | nei negozi | evidenzia la bustina migliore di ogni scaffale |
 | 5 | ovunque | percentuale, errore ±5%, e la rarità più alta probabile ("forse una Segreta!") |
 
-Uso tipico: le bustine con probabilità bassa le vendi sigillate col veicolo, quelle alte le apri. Nei negozi scegli quale bustina rubare o comprare.
+Uso tipico: le bustine con probabilità bassa le vendi sigillate col veicolo, quelle alte le apri. Nei negozi scegli quale bustina rubare o comprare. Con aspiratore e granata conta poco, perché prendi tutto; è **più utile a chi gioca comprando** (§3.5), che paga ogni bustina.
 
 #### 9.1.3 Occhiali speciali
 All'inizio i coni visivi sono invisibili (§4.1). Gli occhiali si attivano/disattivano con un tasto. **Muri e scaffali bloccano i coni anche negli occhiali**: dove l'NPC non vede, non vedi nemmeno il suo cono.
@@ -1294,7 +1316,7 @@ Il primo gadget: miri una bustina lontana, tieni premuto **E** come sempre e que
 | Potenziamento | Effetto |
 |---|---|
 | **Veicolo successivo** (scala a tier, §5.2) | pickup → furgone → camion → tir → elicottero → UFO → astronave |
-| **Secondo veicolo** | puoi far partire un veicolo mentre l'altro è in viaggio |
+| **Secondo veicolo** | un gemello del tuo, che migliora insieme a lui: uno parte mentre l'altro è in viaggio (§5.2) |
 | **Contatti all'ingrosso** (livelli) | +5% sul prezzo del grossista per livello |
 | **Centralina di spedizione** | macchinario della Ferramenta: vendita automatica (§5.3) |
 
@@ -1311,8 +1333,9 @@ Il primo gadget: miri una bustina lontana, tieni premuto **E** come sempre e que
 |---|---|
 | **Nuovo negozio** | aggiunge un negozio alla strada (livello 1). Al massimo 2, 4, 6, 8, 14 e 20 negozi ai livelli 1–6 del retrobottega |
 | **Potenzia negozio X** (uno per volta, fino al livello 6 Megastore, **mai oltre il livello del retrobottega**) | +livello: negozio più grande, set più costosi, più bustine e box (§3.7), **più sicurezza** (§4.4) |
-| **Nuova via** | sblocca un quartiere con nuovi lotti e un nuovo tema di negozi (fumetteria, edicola, centro commerciale, fiera del collezionismo). Con 8 negozi la prima strada è piena: le nuove vie arrivano ai livelli 5 e 6 del retrobottega |
 | **Negozio speciale: Fiera** | evento settimanale con 2 set esclusivi che si alternano (§7.1) e sorveglianza altissima; dal livello 6 del retrobottega |
+
+**Le nuove vie non si comprano.** Con 8 negozi la prima strada è piena: le espansioni ai retrobottega 5 e 6 aprono ciascuna una **nuova via**, gratis e **a sorpresa** (il tablet non la annuncia). È un quartiere con nuovi lotti e un nuovo tema di negozi (fumetteria, edicola, centro commerciale, fiera del collezionismo); si pagano solo i negozi che ci aggiungi.
 
 ### 9.5 Crew (complici che ti aiutano in strada, una tantum)
 | Complice | Effetto |
@@ -1333,7 +1356,7 @@ Servono a non dover tornare al tuo negozio ogni volta che hai le tasche piene. C
 | 3 | **Drone** | ti segue e aspetta fuori dal negozio; quando esci prende il carico **da solo** e vola allo Scivolo | tasche + 1 box | 20 s |
 | 4 | Sciame di 2 droni | due droni a turno: mentre uno torna, l'altro è già disponibile | tasche + 2 box ciascuno | 15 s |
 | 5 | Drone cargo | sollevano anche i box più grossi; 3 droni | tasche + 4 box ciascuno | 10 s |
-| 6+ | +1 drone, +velocità | — | — | −10% a livello |
+| 6+ | +1 drone, +velocità (900.000 €, poi ×1,5 a livello) | — | — | −10% a livello |
 
 ### 9.6 Retrobottega / magazzino
 I **macchinari** si comprano alla Ferramenta (§6.3); qui ci sono i potenziamenti.
@@ -1368,7 +1391,7 @@ I **macchinari** si comprano alla Ferramenta (§6.3); qui ci sono i potenziament
 | Mk2 | Braccio meccanico Mk2 | 40 |
 | Mk3 | Braccio meccanico Mk3 (doppio braccio) | 60 |
 | — | **Linea di spacchettamento automatica** (macchinario a parte, 3×5, §6.5) | 300 |
-| +1… | Overclock | +10% a livello |
+| +1… | Overclock (bracci e linee; 2 M €, poi ×1,5 a livello) | +10% a livello |
 
 ### 9.7 Il tuo negozio (vendita ai clienti)
 Un'unica scala, un livello alla volta; i numeri di ogni livello sono in §5.4.
@@ -1724,6 +1747,10 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Deposito senza limiti e senza penalità: le bustine non aperte restano lì. Il freno è il prezzo delle sigillate, 40% del prezzo in negozio (box 45%): aprire rende in media 2,5 volte tanto (§5.1, §5.2).
 - Chi compra si regge su Parlantina (fino a −30%) e Carrello della spesa da 10 oggetti, dal retrobottega 2, e su Tutto lo scaffale dal 4 (§3.5).
 - Bilanciamento provato con un simulatore: villa a 60 M € verso il giorno 98, ~17 ore; retrobottega 6 a 4 M €; listino dei livelli 4–6 (§8.1, §8.3).
+- Comodità economiche: 45.000 € in tutto al livello 4, 300.000 € al 5, 500.000 € al 6. Non allungano la partita; il Radar serve soprattutto a chi gioca comprando (§8.3, §9.1.2).
+- Secondo veicolo: un gemello che migliora insieme al primo, 150.000 € (§5.2).
+- Le nuove vie si aprono gratis e a sorpresa con i retrobottega 5 e 6 (§9.4).
+- Livelli infiniti dal retrobottega 7: ×1,5 a livello per scarpe, droni e Overclock (§8.3).
 - Nel veicolo 1 carta occupa 1 slot, così la sua capienza conta davvero (§5.2).
 - Saturazione: ogni carta uguale venduta nello stesso giorno vale l'1% in meno della prima, minimo 40% (§7.3).
 - Corriere più lento (75 e 45 s), altrimenti i droni non aggiungono niente (§9.5.1).

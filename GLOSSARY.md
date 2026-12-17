@@ -122,6 +122,10 @@ _Evita_: store, shop
 Lo scaffale di un **Negozio** con le **Bustine** di un solo **Set** più vecchio, diverso ogni mattina.
 _Evita_: cestone, offerte, usato
 
+**Nuova via**:
+Un quartiere con nuovi lotti per i **Negozi**, che si apre da solo con certe espansioni del **Retrobottega**; non si compra.
+_Evita_: nuova strada, zona
+
 **Fiera**:
 Il **Negozio** speciale che apre un giorno a settimana e vende un **Set** esclusivo, ogni volta uno dei suoi due.
 _Evita_: evento, mercato, megastore
@@ -225,6 +229,9 @@ _Evita_: stock, inventario
 **Veicolo di vendita**:
 Il mezzo parcheggiato dietro il **Retrobottega** che porta la merce al grossista; parte dal pickup e arriva all'astronave.
 _Evita_: pickup (che è solo il primo veicolo), furgone
+
+**Secondo veicolo**:
+Il gemello del **Veicolo di vendita**, sempre uguale al primo: uno può partire mentre l'altro è in viaggio.
 
 **Saturazione**:
 Il calo di prezzo che il grossista applica alle **Carte** uguali vendute nello stesso giorno; si azzera ogni mattina.
