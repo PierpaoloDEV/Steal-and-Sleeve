@@ -94,7 +94,7 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 **Aiuti nascosti, mai dichiarati**
 - **Orologio del primo giorno:** fermo sull'ora di apertura finché non svuoti le tasche nello Scivolo per la prima volta, oppure fino alla prima cacciata. Poi parte la giornata intera di 4 minuti, e da lì scorre anche con il Foglietto in mano.
 - **Segreta garantita:** la **prima sera**, una delle prime bustine aperte contiene sempre una Segreta (40 €). Solo quella sera: se torni a mani vuote, la perdi.
-- **Il potenziamento più economico costa al massimo 40 €.** È la **Giacca con tasche interne**; la prima sera si possono permettere anche Scarpe da ginnastica o Mani veloci (§9.0). Senza la Segreta, aprendo 16 bustine si resta sotto i 50 € circa 6 volte su 10 (simulazione, senza varianti); con la Segreta circa 1 volta su 100.
+- **Il potenziamento più economico costa al massimo 40 €.** È la **Giacca con tasche interne** (35 €); la prima sera si possono permettere anche Scarpe da ginnastica o Mani veloci (§9.0). Senza la Segreta, aprendo 16 bustine si resta sotto i 50 € circa 6 volte su 10 (simulazione, senza varianti); con la Segreta circa 1 volta su 100.
 
 **Partite successive:** una partita nuova ripete tutto uguale, senza tasto "salta" perché niente blocca il giocatore. Dopo il **cambio città** non c'è niente di tutto questo: né Foglietto, né orologio fermo, né Segreta garantita.
 
@@ -132,7 +132,11 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 ### 3.5 Due modi di ottenere la merce
 **Il gioco è rubare.** Comprare è un'alternativa secondaria, quasi uno scherzo: il gioco non la spiega mai e chi la scopre sblocca un obiettivo (es. "Cliente onesto"). Deve però essere **possibile giocare comprando**, sapendo che la partita diventa molto più difficile e un po' più lunga. All'inizio hai 0 €, quindi le prime bustine si rubano per forza.
 
-**Da bilanciare:** al prezzo base una bustina comprata a 4 € rende in media ~3,3 € aperta e ~2,8 € sigillata, quindi all'inizio chi compra va in perdita.
+**Quanto rende comprare:** a prezzo pieno una bustina da 4 € rende in media ~3,3 € aperta, quindi all'inizio chi compra va in perdita. Dal retrobottega 2 lo rendono possibile due potenziamenti:
+- **Parlantina**, 3 livelli da −10%: al −20% si guadagna circa +4% sulle bustine e +25% sui box, al −30% circa +19% e +42%;
+- **Carrello della spesa**, 10 oggetti per viaggio al bancone. Senza, un compratore guadagna circa dieci volte meno di chi ruba; con il carrello circa 2–3 volte meno (stima).
+
+Radar e clienti (+30%) aiutano ancora.
 
 #### A) COMPRARE (sicuro, costa)
 1. Afferri la bustina dallo scaffale con **F** (la tieni in mano, visibile). Il tasto **non compare a schermo**: mirando una bustina si legge solo "[E] Ruba".
@@ -151,7 +155,7 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 L'esito dipende da chi ti vede **durante** la barra di furto (vedi §4).
 
 ### 3.6 Box (merce di valore)
-- Un **box** contiene 10–36 bustine dello stesso set e vale di più della somma delle bustine sfuse (+ una "carta promo" garantita).
+- Un **box** contiene **12 bustine** dello stesso set, più una "carta promo" garantita. È un **bonus**, non una tappa obbligata: chi ne ruba circa uno al giorno arriva al retrobottega 3 un paio di giorni prima di chi li ignora, e con l'aspiratore contano sempre meno.
 - I box sono in una **vetrinetta chiusa a chiave** (o dietro al bancone nei negozi potenziati).
 - La **chiave** è nascosta nel negozio, in uno tra 3–5 punti scelti a caso ogni giornata (cassetto, retrobottega, sotto il registratore, giacca del commesso appesa, vaso…). Prenderla è a sua volta un furto (stessa meccanica, ma più lenta).
 - Il box **non entra in tasca**: lo porti in mano, ingombrante (velocità −40%). Se un commesso ti vede col box in mano non pagato → flagrante.
@@ -164,14 +168,14 @@ Ogni negozio ha una **scorta finita** di bustine e box, che si **rifornisce ogni
 | Livello negozio | Superficie | Bustine sugli scaffali | Box | Scorta totale (in bustine) |
 |---|---|---|---|---|
 | 1 | 8×8 m (64 m²) | 40 | 0 | 40 |
-| 2 | 10×10 m (100 m²) | 80 | 1 | 104 |
-| 3 | 14×12 m (168 m²) | 150 | 2 | 198 |
-| 4 | 18×14 m (252 m²) | 400 | 5 | 520 |
-| 5 | 24×18 m (432 m²) | 800 | 10 | 1.040 |
-| 6 — Megastore | 32×24 m (768 m²) | 1.600 | 20 | 2.080 |
-| Fiera (1 giorno a settimana) | 40×30 m (1.200 m²) | 2.500 | 40 | 3.460 |
+| 2 | 10×10 m (100 m²) | 80 | 1 | 92 |
+| 3 | 14×12 m (168 m²) | 150 | 2 | 174 |
+| 4 | 18×14 m (252 m²) | 400 | 5 | 460 |
+| 5 | 24×18 m (432 m²) | 800 | 10 | 920 |
+| 6 — Megastore | 32×24 m (768 m²) | 1.600 | 20 | 1.840 |
+| Fiera (1 giorno a settimana) | 40×30 m (1.200 m²) | 2.500 | 40 | 2.980 |
 
-Le scorte sono il "tetto" di quanto si può rubare in una giornata: a fine partita (20 negozi, quasi tutti di livello 5–6) la città contiene circa **27.000 bustine al giorno**. Gli strumenti qui sotto servono a portarsene via il più possibile.
+Le scorte sono il "tetto" di quanto si può rubare in una giornata: a fine partita (20 negozi, quasi tutti di livello 5–6) la città contiene circa **24.000 bustine al giorno**. Gli strumenti qui sotto servono a portarsene via il più possibile.
 
 ### 3.8 Furti massicci
 Rubando una bustina alla volta si arriva a qualche decina di bustine al giorno. Per arrivare alle migliaia ci sono tre strumenti. Si sbloccano in quest'ordine: **aspiratore** (livello 3 del retrobottega), **Banda** (livello 3, con 2 ladri), **granata** (livello 4); vedi §9.0.
@@ -185,12 +189,12 @@ Rubando una bustina alla volta si arriva a qualche decina di bustine al giorno. 
 
 | Potenziamento | Livelli | Costo indicativo |
 |---|---|---|
-| **Aspiratore** (sblocco: raggio 1,5 m, 2 bustine/s, capienza +10) | — | 3.000 € |
-| **Raggio d'azione** | 1,5 → 2,5 → 4 → 6 → 9 m | 8.000 € → 30.000 € → 150.000 € → 800.000 € |
-| **Potenza** (velocità di aspirazione) | 2 → 4 → 8 → 15 bustine/s | 10.000 € → 60.000 € → 400.000 € |
-| **Sacco più grande** (capienza, si somma alle tasche) | +10 → +25 → +60 → +150 → +400 | 5.000 € → 25.000 € → 120.000 € → 700.000 € |
+| **Aspiratore** (sblocco: raggio 1,5 m, 2 bustine/s, capienza +10) | — | 600 € |
+| **Raggio d'azione** | 1,5 → 2,5 → 4 → 6 → 9 m | 2.500 € → 30.000 € → 150.000 € → 800.000 € |
+| **Potenza** (velocità di aspirazione) | 2 → 4 → 8 → 15 bustine/s | 3.000 € → 60.000 € → 400.000 € |
+| **Sacco più grande** (capienza, si somma alle tasche) | +10 → +25 → +60 → +150 → +400 | 1.200 € → 25.000 € → 120.000 € → 700.000 € |
 | **Silenziatore** (livelli) | il sospetto sale ×3 → ×2 → ×1,5 | 50.000 € → 500.000 € |
-| **Bocchettone largo** | aspira anche i box (un box = 10 posti nel sacco) | 100.000 € |
+| **Bocchettone largo** | aspira anche i box (un box = 5 posti nel sacco) | 100.000 € |
 
 **Formula** (quante bustine porti via con l'aspiratore in una giornata):
 
@@ -248,7 +252,7 @@ Esempio di fine partita: sacco +400 con tasche 20 (420 bustine), 15 bustine/s �
 | **Risucchio potenziato** | una tantum | 250.000 € |
 | **Granata silenziosa** | si sente ovunque → 12 m → 8 m → 4 m → mai | l'ultimo livello 1 M €; i primi tre da fissare con il bilanciamento (§8.1) |
 
-Esempi: raggio 3 m in un negozio di livello 3 → 198 × (28 ÷ 168) ≈ **33 bustine**. Raggio 12 m in un negozio di livello 5 → lo svuota tutto: **1.040 bustine**. Raggio 18 m in un Megastore → lo svuota tutto: **2.080 bustine**.
+Esempi: raggio 3 m in un negozio di livello 3 → 174 × (28 ÷ 168) ≈ **29 bustine**. Raggio 12 m in un negozio di livello 5 → lo svuota tutto: **920 bustine**. Raggio 18 m in un Megastore → lo svuota tutto: **1.840 bustine**.
 
 #### C) La Banda (furti automatici)
 - Assumi dei **ladri** (una tantum, senza stipendio come gli sbustatori), fino a 20.
@@ -260,7 +264,7 @@ Esempi: raggio 3 m in un negozio di livello 3 → 198 × (28 ÷ 168) ≈ **33 bu
 
 | Potenziamento | Effetto |
 |---|---|
-| **Assumi ladro** (ognuno costa di più) | +1 ladro (base: 3 bustine/min, 20% di essere beccato) |
+| **Assumi ladro** (ognuno costa di più: 1.500 €, 2.500 €…) | +1 ladro (base: 3 bustine/min, 20% di essere beccato) |
 | **Banda addestrata** (livelli) | ritmo 3 → 6 → 10 → 15 bustine/min |
 | **Banda furtiva** (livelli) | probabilità di essere beccati 20% → 10% → 5% |
 | **Capobanda** | ogni ladro ha anche una mini-granata al giorno (raggio 3 m) |
@@ -364,6 +368,8 @@ Potenziare un negozio = merce più costosa (set migliori, più box) **ma** più 
 
 ### 5.1 Deposito
 - Tutto quello che butti nello Scivolo (o che ti portano Corriere e Droni) finisce nel **Deposito** del retrobottega: bustine e box non ancora aperti, accumulati di giorno in giorno.
+- **Non ha limiti di spazio** e non si paga nessuna penalità per quello che non apri: la sera continui a spacchettare e vendere finché vuoi, e le bustine rimaste chiuse la mattina dopo sono ancora lì.
+- **Il freno è un altro:** una bustina chiusa non è ancora denaro, e venderla sigillata rende circa la metà che aperta (§5.2). Quando rubi più di quanto riesci ad aprire, conviene comprare un macchinario in più.
 - Dal deposito puoi: spacchettare (§6), caricare bustine/box sul veicolo per venderli sigillati, o mandarli sui nastri.
 
 ### 5.2 Il veicolo di vendita (vendita all'ingrosso)
@@ -375,17 +381,17 @@ Potenziare un negozio = merce più costosa (set migliori, più box) **ma** più 
 | Cosa vendi | Prezzo dal grossista | Spazio occupato |
 |---|---|---|
 | Carta | valore di mercato (§7.3) | 10 carte = 1 slot |
-| Bustina sigillata | ~70% del prezzo in negozio | 1 slot |
-| Box sigillato | ~75% del prezzo in negozio | 10 slot |
+| Bustina sigillata | 40% del prezzo in negozio | 1 slot |
+| Box sigillato | 45% del prezzo in negozio | 5 slot |
 
-- **Scommessa chiave:** vendere sigillato (sicuro) o aprire (rischio)? Il **Radar delle rare** (§9.1.2) serve proprio a decidere questo.
+- **Scommessa chiave:** vendere sigillato (sicuro) o aprire (rischio)? In media aprire rende **il doppio** (set base: ~3,3 € contro 1,6 €), ma una bustina senza carte Ultra rare o superiori vale solo ~0,9 € aperta: quelle conviene venderle chiuse. Il **Radar delle rare** (§9.1.2) serve proprio a riconoscerle.
 
 #### Scala dei veicoli (ognuno sostituisce il precedente)
 | Tier | Veicolo | Capienza | Viaggio | Costo indicativo | Note |
 |---|---|---|---|---|---|
 | 0 | Pickup scassato | 40 slot | 30 s | — | tossisce quando parte |
-| 1 | Furgone | 120 slot | 30 s | 600 € | |
-| 2 | Camion | 400 slot | 40 s | 5.000 € | |
+| 1 | Furgone | 120 slot | 30 s | 400 € | |
+| 2 | Camion | 400 slot | 40 s | 2.500 € | |
 | 3 | Tir | 1.200 slot | 50 s | 30.000 € | il rimorchio sporge dal garage |
 | 4 | Elicottero cargo | 3.000 slot | 20 s | 200.000 € | atterra su un eliporto sul tetto |
 | 5 | UFO | 10.000 slot | 8 s | 1,5 M € | carica la merce con un raggio traente |
@@ -479,8 +485,8 @@ Il retrobottega è una **griglia di celle**. 1 cella = 1,5 m × 1,5 m (abbastanz
 | Livello | Nome | Dimensioni | Celle libere | Cosa si sblocca | Layout tipico che ci sta | Costo espansione |
 |---|---|---|---|---|---|---|
 | 1 | Stanzetta | 4×4 (16) | 0 | niente da comprare: solo il banco da lavoro | banco, deposito, scivolo | — (di partenza) |
-| 2 | Stanza | 6×6 (36) | ~21 | nastri, baia di carico, scrivania sbustatore, cassetta | 1 baia + **1–2 scrivanie** + ~8 nastri + 1 cassetta (~19 celle) | 300 € |
-| 3 | Piccolo magazzino | 10×8 (80) | ~54 | splitter, nastri veloci, smistatore per rarità, raccoglitore | 1 baia + 4 scrivanie + 1 smistatore + 2 cassette + raccoglitore + ~25 nastri (~51) | 2.500 € |
+| 2 | Stanza | 6×6 (36) | ~21 | nastri, baia di carico, scrivania sbustatore, cassetta | 1 baia + **1–2 scrivanie** + ~8 nastri + 1 cassetta (~19 celle) | 100 € |
+| 3 | Piccolo magazzino | 10×8 (80) | ~54 | splitter, nastri veloci, smistatore per rarità, raccoglitore | 1 baia + 4 scrivanie + 1 smistatore + 2 cassette + raccoglitore + ~25 nastri (~51) | 500 € |
 | 4 | Magazzino | 14×11 (154) | ~107 | smistatore programmabile, nastro al veicolo, alimentatore espositori, centralina, **duplicatore** | 2 baie + 7 postazioni + 1 smistatore programmabile + **1 duplicatore** + nastro al veicolo + ~45 nastri (~98) | 15.000 € |
 | 5 | Grande magazzino | 20×15 (300) | ~217 | **bracci meccanici**, nastri express | 2 baie + 12 bracci + 3 smistatori + **2 duplicatori** + ~110 nastri (~198) | 90.000 € |
 | 6 | Capannone | 24×19 (456) | ~334 | **linea di spacchettamento automatica** | 4 linee + 15 bracci + smistatori + **3 duplicatori** (~318) | 750.000 € |
@@ -548,7 +554,7 @@ Il tempo si spende solo quando la carta è buona: una Non comune si vede in meno
 
 Con più bustine insieme le carte normali piovono direttamente nel vassoio e quelle degli slot rari fanno la scalata una accanto all'altra. Da Ultra rara in su la scena va sempre a velocità normale.
 
-Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0, circa 0,9 s in raffica al livello 2, 0,2–0,3 s in raffica al livello 4. **Da bilanciare:** la raffica è molto più veloce dei primi sbustatori (4 bustine al minuto), quindi i livelli di Mani da prestigiatore arrivano uno alla volta insieme al retrobottega: 1 al livello 2, la raffica al 3, poi 3 e 5 bustine insieme al 4 e al 5 (§9.0). I prezzi devono lasciare utili gli sbustatori, che lavorano anche di giorno.
+Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0, circa 0,9 s in raffica al livello 2, 0,2–0,3 s in raffica al livello 4. La raffica è molto più veloce dei primi sbustatori (4 bustine al minuto), quindi i livelli di Mani da prestigiatore arrivano uno alla volta insieme al retrobottega: 1 al livello 2, la raffica al 3, poi 3 e 5 bustine insieme al 4 e al 5 (§9.0). Il livello 1 costa **100 €**, la raffica **2.500 €**: più di un'altra scrivania con sbustatore, così prima conviene ampliare le scrivanie. Gli sbustatori restano utili perché lavorano anche di giorno, mentre rubi.
 
 ### 6.3 La Ferramenta Industriale (negozio dei macchinari)
 - È un negozio vero della strada, di fronte al tuo. Ci entri in prima persona, scegli dal catalogo al bancone e paghi.
@@ -559,14 +565,14 @@ Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0,
 
 | Macchinario | Cosa fa | Ingombro | Livello retrobottega | Prezzo indicativo |
 |---|---|---|---|---|
-| **Nastro trasportatore** | trasporta bustine o carte in una direzione; 1 cella/s, **2 oggetti/s** (§6.7) | 1×1 | 2 | 10 € |
-| **Baia di carico** | prende bustine dal deposito e le mette su un nastro (scegli tu: "manda 20 bustine del set X" o "tutto") | 1×2 | 2 | 100 € |
-| **Scrivania sbustatore** | uno sbustatore apre le bustine: ingresso bustine → uscita carte | 2×2 | 2 | 120 € (+ assumere lo sbustatore, §6.5) |
-| **Cassetta carte** | raccoglie le carte a fine nastro; se è piena il nastro si ferma | 1×1 | 2 | 40 € |
-| **Splitter / Unione** | divide un flusso in 2, un oggetto di qua e uno di là; **se un lato è pieno manda tutto dall'altro** / unisce 2 flussi | 1×1 | 3 | 80 € |
-| **Nastro veloce** | come il nastro, ×2 velocità: **4 oggetti/s** | 1×1 | 3 | 40 € |
-| **Smistatore per rarità** | 2 uscite: carte ≥ rarità scelta da un lato, il resto dall'altro | 2×2 | 3 | 600 € |
-| **Raccoglitore** | mette le carte nell'album (collezione) | 1×2 | 3 | 300 € |
+| **Nastro trasportatore** | trasporta bustine o carte in una direzione; 1 cella/s, **2 oggetti/s** (§6.7) | 1×1 | 2 | 2 € |
+| **Baia di carico** | prende bustine dal deposito e le mette su un nastro (scegli tu: "manda 20 bustine del set X" o "tutto") | 1×2 | 2 | 30 € |
+| **Scrivania sbustatore** | uno sbustatore apre le bustine: ingresso bustine → uscita carte | 2×2 | 2 | 40 € (+ assumere lo sbustatore, §6.5) |
+| **Cassetta carte** | raccoglie le carte a fine nastro; se è piena il nastro si ferma | 1×1 | 2 | 10 € |
+| **Splitter / Unione** | divide un flusso in 2, un oggetto di qua e uno di là; **se un lato è pieno manda tutto dall'altro** / unisce 2 flussi | 1×1 | 3 | 30 € |
+| **Nastro veloce** | come il nastro, ×2 velocità: **4 oggetti/s** | 1×1 | 3 | 10 € |
+| **Smistatore per rarità** | 2 uscite: carte ≥ rarità scelta da un lato, il resto dall'altro | 2×2 | 3 | 400 € |
+| **Raccoglitore** | mette le carte nell'album (collezione) | 1×2 | 3 | 200 € |
 | **Smistatore programmabile** | 3 uscite, a ognuna dici con gli adesivi quali carte vuole (§6.4) | 2×3 | 4 | 4.000 € |
 | **Nastro al veicolo** | porta la merce dentro il veicolo di vendita | 1×2 (a muro, lato garage) | 4 | 1.500 € |
 | **Alimentatore espositori** | porta le carte agli espositori del negozio (serve "Apri il bancone") | 1×2 (a muro, lato negozio) | 4 | 2.500 € |
@@ -622,7 +628,7 @@ Smistatore → (Negozio) → Splitter ─┬→ Alimentatore → espositori
   Così però metà delle carte va al veicolo anche quando in negozio c'è posto. Per fare meglio si alza la soglia dello smistatore, si fa crescere il negozio o si mettono due Splitter in fila.
 
 ### 6.5 Sbustatori e bracci meccanici
-- Gli **sbustatori** sono dipendenti tutti uguali. **Si comprano una volta sola** come un potenziamento ("Assumi sbustatore", ogni nuovo costa di più) e **non hanno stipendio**. Ognuno ha bisogno di una scrivania.
+- Gli **sbustatori** sono dipendenti tutti uguali. **Si comprano una volta sola** come un potenziamento ("Assumi sbustatore", ogni nuovo costa di più: 50, 100, 400, 800 €…) e **non hanno stipendio**. Ognuno ha bisogno di una scrivania.
 - La loro velocità sale con la scala "Velocità sbustatori" (§9.6).
 - I **bracci meccanici** sono macchinari (Ferramenta, livello 5): non servono persone, sono molto più veloci e si potenziano con la scala "Bracci meccanici".
 - La **linea di spacchettamento automatica** è il passo finale: un grosso macchinario industriale, tipo catena di montaggio al contrario. Visivamente è un tunnel lungo con dentro rulli, lame che tagliano le bustine, ventose che separano le carte e una fila di carte che esce dall'altro lato.
@@ -697,15 +703,15 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 - Nuovi set escono man mano che la città cresce (il primo negozio vende solo il set base).
 - Più il negozio è potenziato, più vale il set che vende:
 
-| Livello del negozio | Moltiplicatore del set | Prezzo bustina | Prezzo box (24 bustine) |
+| Livello del negozio | Moltiplicatore del set | Prezzo bustina | Prezzo box (12 bustine) |
 |---|---|---|---|
-| 1 | ×1 | 4 € | 80 € |
-| 2 | ×2,5 | 10 € | 200 € |
-| 3 | ×6 | 24 € | 480 € |
-| 4 | ×15 | 60 € | 1.200 € |
-| 5 | ×40 | 160 € | 3.200 € |
-| 6 — Megastore | ×40 (stesso set, molta più scorta) | 160 € | 3.200 € |
-| Fiera | ×100 | 400 € | 8.000 € |
+| 1 | ×1 | 4 € | 40 € |
+| 2 | ×2,5 | 10 € | 100 € |
+| 3 | ×6 | 24 € | 240 € |
+| 4 | ×15 | 60 € | 600 € |
+| 5 | ×40 | 160 € | 1.600 € |
+| 6 — Megastore | ×40 (stesso set, molta più scorta) | 160 € | 1.600 € |
+| Fiera | ×100 | 400 € | 4.000 € |
 
 ### 7.2 Carta
 - **Nome**: parola inventata da sillabe (uguale in tutte le lingue) + titolo tradotto dal tema del set (es. "Brontolauro il Furibondo" / "Brontolauro the Furious").
@@ -754,12 +760,13 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 | Soldi iniziali | 0 € |
 | Prezzo bustina set base | 4 € |
 | Valore medio di una bustina aperta (set base) | ~3,3 € (molto variabile: a volte esce la Leggendaria) |
-| Rivendita bustina sigillata (veicolo) | ~2,8 € |
-| Prezzo box set base (24 bustine) | 80 € |
-| Rivendita box sigillato (veicolo) | ~60 € |
-| Primo sbustatore | 150 € (una tantum) |
-| Giornata 1 attesa | ~15–25 bustine rubate → ~60 € (più la Segreta garantita, §2.2) |
-| Potenziamento più economico | al massimo 40 € (§2.2) |
+| Rivendita bustina sigillata (veicolo) | 1,6 € |
+| Prezzo box set base (12 bustine) | 40 € |
+| Rivendita box sigillato (veicolo) | 18 € |
+| Primo sbustatore | 50 € (una tantum), ~150 € con scrivania, baia, cassetta e nastri |
+| Giornata 1 attesa | ~14–20 bustine rubate → ~50–65 € (più la Segreta garantita, §2.2) |
+| Giornate 2–5 attese | ~20–24 bustine → ~70–80 € in media, molto variabili |
+| Potenziamento più economico | 35 €, la Giacca (§2.2) |
 
 Curva: costi dei potenziamenti esponenziali (`costo = base × 1,15^livello` per quelli a livelli), tipico degli incrementali. Non ci sono costi continui.
 
@@ -788,13 +795,13 @@ bottino del giorno = min( scorta totale della città ,
 
 | Fase | Durata giornata | Negozi | Scorta della città | Aspiratore / mano | Granate | Banda | **Rubate al giorno** | Il retrobottega ne apre |
 |---|---|---|---|---|---|---|---|---|
-| 1. Inizio | 4 min | 2 (liv. 1) | 80 | ~40 (a mano) | — | — | **~40** | ~30 (banco a mano) |
-| 2. Prime macchine | 5 min | 4–5 (liv. 2–3) | ~700 | ~300 (sacco +25) | — | 2 ladri: ~25 | **~320** | 80–400 (1–4 scrivanie) |
-| 3. Automazione | 6–7 min | 8 (liv. 3–4) | ~2.900 | ~900 (sacco +60) | 1–3, raggio 3–8 m: ~400 | 6 ladri: ~210 | **~1.500** | ~1.000–1.500 (7 postazioni) |
-| 4. Bracci | 8 min | 14 (liv. 4–5) | ~9.800 | ~1.500 | 5, raggio 12 m: ~5.200 | 12 ladri: ~860 | **~7.500** | 3.000–7.200 (12 bracci) |
-| 5. Capannone | 10 min | 20 (liv. 5–6) | ~27.000 | ~3.000 | 12, raggio 18 m: ~20.800 | 20 ladri: ~2.850 | **~26.000** | ~20.000 (linee + bracci) |
+| 1. Inizio | 4–5 min | 2–3 (liv. 1–2) | 80–250 | ~15–40 (a mano) | — | — | **~15–40** | tutte (banco a mano, poi 1 scrivania) |
+| 2. Prime macchine | 5–6 min | 4–6 (liv. 2–3) | ~620 | ~300 (sacco +25) | — | 2 ladri: ~25 | **~120–350** | 80–400 (1–4 scrivanie) |
+| 3. Automazione | 6–7 min | 8 (liv. 3–4) | ~2.600 | ~900 (sacco +60) | 1–3, raggio 3–8 m: ~350 | 6 ladri: ~210 | **~1.450** | ~1.000–1.500 (7 postazioni) |
+| 4. Bracci | 8 min | 14 (liv. 4–5) | ~8.700 | ~1.500 | 5, raggio 12 m: ~4.600 | 12 ladri: ~860 | **~7.000** | 3.000–7.200 (12 bracci) |
+| 5. Capannone | 10 min | 20 (liv. 5–6) | ~24.000 | ~3.000 | 12, raggio 18 m: ~18.400 | 20 ladri: ~2.850 | **~24.000** | ~20.000 (linee + bracci) |
 
-In ogni fase si ruba **un po' più** di quanto il retrobottega riesca ad aprire. È voluto: il deposito si riempie e il collo di bottiglia spinge a comprare il macchinario successivo. Le bustine in eccesso non si perdono: restano nel deposito o si vendono sigillate.
+Dalla fase 2 in poi si ruba **un po' più** di quanto il retrobottega riesca ad aprire. È voluto: il deposito si riempie e il collo di bottiglia spinge a comprare il macchinario successivo. Le bustine in eccesso non si perdono: restano nel deposito, che non ha limiti, o si vendono sigillate a circa metà valore (§5.2).
 
 **Quanto rende il duplicatore.** Se gli mandi solo le carte Ultra rare o superiori, il guadagno extra è circa `probabilità × qualità × 77%` del valore delle carte:
 
@@ -810,9 +817,9 @@ Le bustine rubate non costano niente, quindi ogni copia è guadagno pulito: a fi
 
 | Fase | Giorni | Bustine aperte al giorno | Valore medio a bustina | Incasso al giorno |
 |---|---|---|---|---|
-| 1. Inizio | 1–7 | ~30–40 | 3,3 € (×1) | ~120 € |
-| 2. Prime macchine | 8–20 | ~300 | ~13 € (×4) | ~4.000 € |
-| 3. Automazione | 21–40 | ~1.200 | ~33 € (×10), +6–18% duplicatore | ~45.000 € |
+| 1. Inizio | 1–13 | ~15–40 | 3,3 € (×1), poi ~8 € (×2,5) | da ~70 a ~340 € |
+| 2. Prime macchine | 14–24 | ~40–350 | ~8–20 € (×2,5–6) | da ~360 a ~7.000 € |
+| 3. Automazione | 25–40 | ~1.200 | ~33 € (×10), +6–18% duplicatore | ~45.000 € |
 | 4. Bracci | 41–65 | ~6.000 | ~80 € (×25), +25% duplicatore | ~600.000 € |
 | 5. Capannone | 66–100 | ~20.000 | ~100 € (×30), +40% duplicatore, +15% clienti | ~3,2 M € |
 
@@ -822,13 +829,93 @@ Le bustine rubate non costano niente, quindi ogni copia è guadagno pulito: a fi
 
 | Fase | Giorni | Durata di un ciclo | Totale |
 |---|---|---|---|
-| 1–2 | 1–20 | ~4–5 min di giorno + ~3 min di sera | ~2,5 h |
-| 3–4 | 21–65 | ~6–8 min + ~2 min | ~7 h |
+| 1–2 | 1–24 | ~4–6 min di giorno + ~3 min di sera | ~3 h |
+| 3–4 | 25–65 | ~6–8 min + ~2 min | ~6,5 h |
 | 5 | 66–100 | ~10 min + ~1–2 min | ~6,5 h |
 
 In tutto **circa 16 ore** per la villa nella prima città.
 
 **Leve per il bilanciamento** (tutte in risorse di dati, senza toccare il codice): scorte dei negozi, potenziamenti di aspiratore e granata, ritmo della banda, durata della giornata, moltiplicatori dei set, prezzo della villa.
+
+### 8.2 I primi 20 giorni: tappe e listino
+Prezzi dei livelli 1–3 del retrobottega, ricavati da una piccola simulazione (ritmo di furto del prototipo; tempi di viaggi e box stimati). Vanno ricontrollati con il simulatore completo. Questo listino vale su ogni altro prezzo indicativo dello spec.
+
+**Le tappe** (giocatore tipico; con bravura o fortuna 2–4 giorni prima, chi si fa beccare spesso fino a 6 dopo):
+
+| Tappa | Giorno |
+|---|---|
+| Primo potenziamento | 1 |
+| Guanti calamita | 3–4 |
+| Retrobottega 2 e primo negozio di livello 2 | 5–6 |
+| Primo sbustatore | 7 |
+| Secondo negozio di livello 2 | 8 |
+| Retrobottega 3 | 13–14 |
+| Aspiratore | 15–16 |
+| Primo negozio di livello 3 | 16–17 |
+| Retrobottega 4 | 22–25 |
+
+- **Il tempo per ogni espansione cresce:** circa 40 minuti per il retrobottega 2, poi 1 ora, 1 ora e mezza, 3 ore, 4 ore, e 6 ore e mezza dal 6 alla villa (dal livello 4 in poi sono stime di §8.1).
+- **Cosa fa salire l'incasso** è potenziare i negozi della strada: il primo di livello 2 lo porta da ~80 a ~180–220 € al giorno. Per questo costa meno del primo sbustatore, che fa risparmiare tempo ma quasi non aumenta l'incasso.
+- **Il secondo giorno si guadagna meno del primo** (niente Segreta garantita): è accettato, senza altri aiuti nascosti.
+
+**Retrobottega 1**
+
+| Cosa | Prezzo |
+|---|---|
+| Giacca liv. 1 | 35 € |
+| Mani veloci liv. 1 | 45 € |
+| Scarpe da ginnastica | 50 € |
+| Guanti calamita 3 m | 130 € |
+
+**Retrobottega 2: 100 €**
+
+| Cosa | Prezzo |
+|---|---|
+| Potenziare a liv. 2 un negozio della strada: 1°, 2°, 3°, 4° | 60, 150, 150, 300 € |
+| Nuovo negozio: 3°, 4° | 150, 300 € |
+| Baia di carico, scrivania, cassetta carte, nastro | 30, 40, 10, 2 € |
+| Sbustatore: 1°, 2° | 50, 100 € |
+| Taglierino | 200 € |
+| Giacca liv. 2, 3 | 90, 180 € |
+| Mani veloci liv. 2 | 100 € |
+| Scarpe da running, Scarpe silenziose | 150, 150 € |
+| Guanti calamita 5 m | 350 € |
+| Sveglia presto liv. 1, 2 | 120, 200 € |
+| Mani da prestigiatore liv. 1 | 100 € |
+| Occhiali 1, Radar 1 | 100, 200 € |
+| Borsone | 250 € |
+| Parlantina liv. 1, 2, 3 | 100, 250, 600 € |
+| Carrello della spesa | 150 € |
+| Monetina | 10 € l'una |
+| Apri il bancone, Furgone | 200, 400 € |
+
+**Retrobottega 3: 500 €**
+
+| Cosa | Prezzo |
+|---|---|
+| Aspiratore | 600 € |
+| Aspiratore: raggio 2,5 m, potenza 4/s, sacco +25 | 2.500, 3.000, 1.200 € |
+| Potenziare a liv. 3 un negozio della strada, dal 1° al 6° | 500, 1.000, 1.800, 2.500, 3.500, 5.000 € |
+| Nuovo negozio: 5°, 6° | 800, 1.200 € |
+| Potenziare a liv. 2: 5°, 6° | 400, 500 € |
+| Banda: 1°, 2° ladro | 1.500, 2.500 € |
+| Corriere in bicicletta, in motorino | 1.000, 3.000 € |
+| Sbustatore: 3°, 4° | 400, 800 € |
+| Guanti antiscivolo, Corso di formazione | 800, 2.000 € |
+| Splitter o unione, nastro veloce | 30, 10 € |
+| Smistatore per rarità, raccoglitore | 400, 200 € |
+| Mani da prestigiatore liv. 2 (raffica) | 2.500 € |
+| Giacca liv. 4, 5 | 600, 1.200 € |
+| Mani veloci liv. 3 | 500 € |
+| Scarpe da corsa professionali | 1.500 € |
+| Sveglia presto liv. 3, 4 | 800, 1.200 € |
+| Insegna luminosa, Camion, Contatti all'ingrosso liv. 1 | 1.200, 2.500, 1.000 € |
+| Palo, Occhiali 2, Radar 2 | 1.500, 800, 1.000 € |
+| Faccia d'angelo, Grimaldello | 800, 1.000 € |
+| Soffiata, Saldi del giovedì | 600, 400 € |
+| Travestimento | 50 € l'uno |
+
+**Retrobottega 4: 15.000 €.** Da qui in poi valgono i prezzi indicativi dello spec.
 
 ---
 
@@ -850,8 +937,8 @@ Ogni riga si aggiunge alle precedenti:
 | Retrobottega | Furto | Magazzino | Vendita |
 |---|---|---|---|
 | **1** Stanzetta | Giacca con tasche interne, Scarpe da ginnastica, Mani veloci, **Guanti calamita** (3 m) | — | pickup (di partenza) |
-| **2** Stanza | Guanti calamita 5 m, Scarpe da running, Scarpe silenziose, Occhiali 1, Radar 1, Borsone, Monetina, Parlantina | nastri, baia di carico, scrivania, cassetta carte, sbustatori, Taglierino, Mani da prestigiatore 1, Deposito più grande | Furgone, **Apri il bancone** |
-| **3** Piccolo magazzino | **Aspiratore**, **Banda**, **Corriere** (bicicletta e motorino), Palo, Scarpe da corsa professionali, Occhiali 2, Radar 2, Faccia d'angelo, Grimaldello, Soffiata, Travestimento, Carrello della spesa, Saldi del giovedì | splitter e unione, nastri veloci, smistatore per rarità, raccoglitore, Guanti antiscivolo, Corso di formazione, Mani da prestigiatore 2 (raffica) | Camion, Insegna luminosa, Contatti all'ingrosso |
+| **2** Stanza | Guanti calamita 5 m, Scarpe da running, Scarpe silenziose, Occhiali 1, Radar 1, Borsone, Monetina, Parlantina, Carrello della spesa | nastri, baia di carico, scrivania, cassetta carte, sbustatori, Taglierino, Mani da prestigiatore 1 | Furgone, **Apri il bancone** |
+| **3** Piccolo magazzino | **Aspiratore**, **Banda**, **Corriere** (bicicletta e motorino), Palo, Scarpe da corsa professionali, Occhiali 2, Radar 2, Faccia d'angelo, Grimaldello, Soffiata, Travestimento, Saldi del giovedì | splitter e unione, nastri veloci, smistatore per rarità, raccoglitore, Guanti antiscivolo, Corso di formazione, Mani da prestigiatore 2 (raffica) | Camion, Insegna luminosa, Contatti all'ingrosso |
 | **4** Magazzino | **Granata**, **Drone**, Guanti calamita 8 m, Hacker, Compratore, Scarpe con le molle, Occhiali 3, Radar 3, Scontrino falso, Bocchettone largo | smistatore programmabile, nastro al veicolo, alimentatore espositori, Centralina, **duplicatore**, Macchinetta del caffè, Mani da prestigiatore 3, Catalogo online | Tir, Scaffale sigillati |
 | **5** Grande magazzino | Sciame di 2 droni, Risucchio potenziato, Scarpe a razzo, Radar 4 | **bracci meccanici** fino a Mk3, nastri express, Inchiostro olografico, Mani da prestigiatore 4 | Elicottero, Secondo veicolo, Arredo di lusso |
 | **6** Capannone | Drone cargo, Capobanda, Radar 5 | **linea di spacchettamento automatica** | UFO, Astronave, Boutique |
@@ -864,6 +951,9 @@ Ogni riga si aggiunge alle precedenti:
 | Numero massimo di negozi | 2 | 4 | 6 | 8 | 14 | 20 |
 | Livello massimo di un negozio | 1 | 2 | 3 | 4 | 5 | 6 |
 | Durata della giornata (Sveglia presto) | 4 min | 5 min | 6 min | 7 min | 8 min | 10 min |
+| Giacca con tasche interne (+2 tasche) | liv. 1 | liv. 3 | liv. 5 | liv. 6 | liv. 7 | liv. 8 |
+| Mani veloci (−15% di tempo) | liv. 1 | liv. 2 | liv. 3 | liv. 4 | liv. 5 | liv. 5 |
+| Contatti all'ingrosso (+5%) | — | — | liv. 1 | liv. 2 | liv. 3 | liv. 4 |
 | Aspiratore: raggio | — | — | 2,5 m | 4 m | 6 m | 9 m |
 | Aspiratore: potenza | — | — | 4/s | 8/s | 15/s | 15/s |
 | Aspiratore: sacco | — | — | +25 | +60 | +150 | +400 |
@@ -878,7 +968,7 @@ Ogni riga si aggiunge alle precedenti:
 | Duplicatore: qualità della copia | — | — | — | 60% | 60% | 70% |
 | Duplicatore: velocità | — | — | — | Mk1 | Mk2 | Mk3 |
 
-Giacca, Mani veloci, Deposito più grande e Contatti all'ingrosso crescono di qualche livello a ogni espansione: quanti, e a che prezzo, si fissa con il bilanciamento. I tetti della tabella vengono dalle fasi di §8.1 e vanno verificati con il simulatore.
+Al massimo la Giacca porta a 20 tasche, Mani veloci abbassa il furto da 0,8 a ~0,35 s e i Contatti danno +20% dal grossista. I prezzi dei gruppi 1–3 sono in §8.2. I tetti della tabella vengono dalle fasi di §8.1 e vanno verificati con il simulatore.
 
 ### 9.1 Giocatore
 | Potenziamento | Effetto |
@@ -894,11 +984,11 @@ Giacca, Mani veloci, Deposito più grande e Contatti all'ingrosso crescono di qu
 | **Scarpe silenziose** | il sospetto in periferia sale più lentamente |
 | **Faccia d'angelo** | il sospetto cala più in fretta |
 | **Borsone** | nasconde 1 box (non conta come "in mano") |
-| **Carrello della spesa** | trasporti fino a 4 oggetti fisici (da comprare o box) alla volta |
+| **Carrello della spesa** | trasporti fino a **10** oggetti fisici (da comprare o box) alla volta; è ciò che rende sostenibile giocare comprando (§3.5) |
 | **Monetina** (consumabile) | la lanci: l'osservatore si gira verso il rumore per 3 s |
 | **Travestimento** (consumabile) | rientri in un negozio da cui sei stato cacciato, richiami azzerati (1 volta al giorno) |
 | **Grimaldello** | apri le vetrinette senza chiave (minigioco breve, rumoroso) |
-| **Parlantina** | sconto sugli acquisti al bancone |
+| **Parlantina** (3 livelli) | −10% per livello sugli acquisti al bancone |
 | **Scontrino falso** | se ti beccano in flagrante, 50% di chance di cavartela senza richiamo |
 
 #### 9.1.1 Scarpe (si compra un tier alla volta, ognuno sostituisce il precedente)
@@ -906,7 +996,7 @@ Giacca, Mani veloci, Deposito più grande e Contatti all'ingrosso crescono di qu
 |---|---|---|---|---|
 | 0 | Ciabatte (di partenza) | 100% | — | — |
 | 1 | Scarpe da ginnastica | 115% | 50 € | — |
-| 2 | Scarpe da running | 130% | 300 € | — |
+| 2 | Scarpe da running | 130% | 150 € | — |
 | 3 | Scarpe da corsa professionali | 150% | 1.500 € | scatto più lungo |
 | 4 | Scarpe con le molle | 175% | 8.000 € | piccolo salto extra |
 | 5 | Scarpe a razzo | 200% | 40.000 € | scia di fumo comica; un po' rumorose (+sospetto in periferia) |
@@ -947,7 +1037,7 @@ Il primo gadget: miri una bustina lontana, tieni premuto **E** come sempre e que
 
 - **Una bustina alla volta**, con la stessa durata del furto a mano: Mani veloci vale anche qui.
 - **Silenziosi:** valgono le stesse regole del furto a mano, con coni, grazia e richiami (§4). L'aspiratore prende molto di più ma fa rumore, quindi i guanti restano utili nei negozi sorvegliati.
-- **Prezzo indicativo del primo livello: 120–150 €.** La prima sera si vedono già nel menu ma costano troppo: si comprano la seconda o la terza, dopo aver imparato a rubare da vicino.
+- **Prezzo:** 130 € il primo livello, 350 € il secondo. La prima sera si vedono già nel menu ma costano troppo: si comprano verso il terzo o quarto giorno, dopo aver imparato a rubare da vicino.
 
 ### 9.2 Veicolo di vendita
 | Potenziamento | Effetto |
@@ -1002,7 +1092,6 @@ I **macchinari** si comprano alla Ferramenta (§6.3); qui ci sono i potenziament
 | **Espandi retrobottega** (livelli, §6.1) | più spazio, sblocca nuovi macchinari |
 | **Assumi sbustatore** (ognuno costa di più) | +1 dipendente, senza stipendio (serve una scrivania) |
 | **Mani da prestigiatore** (4 livelli, §6.2) | apri più in fretta al banco; liv. 2 sblocca la raffica, liv. 3 e 4 aprono 3 e 5 bustine insieme |
-| **Deposito più grande** (livelli) | +capacità del deposito |
 | **Velocità sbustatori** (scala qui sotto) | gli sbustatori aprono più bustine al minuto |
 | **Bracci meccanici Mk2, Mk3** | potenziano tutti i bracci già piazzati |
 | **Duplicatore: probabilità** (livelli) | 20% → 70% di probabilità di copia (§6.8) |
@@ -1298,6 +1387,10 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Ordine di sblocco: il livello del retrobottega apre tutti i gruppi di potenziamenti, dentro un gruppo si compra liberamente e per espandere bastano i soldi; si vede solo il prossimo gruppo. Aspiratore → Banda → granata. Un negozio non supera mai il livello del retrobottega (§9.0).
 - Guanti calamita: primo gadget, rubano a distanza una bustina alla volta e in silenzio (§9.1.4).
 - I droni ti seguono per strada e aspettano fuori dai negozi (§9.5.1).
+- Primi 20 giorni: retrobottega 2 verso il giorno 5–6, primo sbustatore al 7, retrobottega 3 al 13–14, aspiratore al 15–16, retrobottega 4 al 22–25; listino completo dei livelli 1–3 (§8.2).
+- Box da 12 bustine: un bonus, non una tappa obbligata (§3.6).
+- Deposito senza limiti e senza penalità: le bustine non aperte restano lì. Il freno è il prezzo delle sigillate, 40% del prezzo in negozio (box 45%): aprire rende il doppio (§5.1, §5.2).
+- Chi compra si regge su Parlantina (fino a −30%) e Carrello della spesa da 10 oggetti, dal retrobottega 2 (§3.5).
 - Lingue: IT, EN, ES, FR, DE, PT-BR al lancio (§11).
 
 **Aperte:**

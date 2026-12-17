@@ -31,7 +31,7 @@ Una confezione sigillata di 5 **Carte** dello stesso **Set**.
 _Evita_: pacchetto, pacchetto di carte, busta
 
 **Box**:
-Una scatola sigillata che contiene più **Bustine** dello stesso **Set**.
+Una scatola sigillata che contiene 12 **Bustine** dello stesso **Set**.
 _Evita_: display, cassa, scatola
 
 **Carta**:
@@ -100,7 +100,7 @@ Il punto all'ingresso del **Tuo negozio** dove si svuotano tasche e sacco; ciò 
 _Evita_: cestino, tubo, pickup
 
 **Deposito**:
-L'area del **Retrobottega** che contiene **Bustine** e **Box** non ancora aperti.
+L'area del **Retrobottega** che contiene **Bustine** e **Box** non ancora aperti; non ha limiti di spazio e ciò che non si apre resta lì per i giorni dopo.
 _Evita_: inventario, magazzino
 
 **Ferramenta Industriale**:
