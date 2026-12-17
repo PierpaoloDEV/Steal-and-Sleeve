@@ -135,7 +135,7 @@ Il negozio di fronte al **Tuo negozio** dove si comprano i macchinari; aperta so
 _Evita_: negozio dei macchinari, shop
 
 **Pezzi da montare**:
-I macchinari e i nastri comprati alla **Ferramenta Industriale** e non ancora piazzati nel **Retrobottega**; si aprono come un menu e non occupano spazio.
+I macchinari e i nastri comprati alla **Ferramenta Industriale** e non ancora piazzati nel **Retrobottega**; si tengono in un tablet che si tira fuori con Tab e non occupano spazio.
 _Evita_: inventario (sono le tasche), area di consegna, bancale
 
 **Obiettivo finale**:

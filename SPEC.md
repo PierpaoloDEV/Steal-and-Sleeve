@@ -502,7 +502,13 @@ Il retrobottega è una **griglia di celle**. 1 cella = 1,5 m × 1,5 m (abbastanz
 L'espansione si compra come potenziamento (§9.6); la stanza si allarga con un'animazione di muri che si spostano, e i macchinari già piazzati restano dove sono.
 
 **Come si costruisce** (dal livello 2, di sera). Sempre in **prima persona**: niente camera dall'alto né modalità a parte, stile factory game moderno molto semplificato.
-- **Pezzi da montare:** i macchinari e i nastri comprati e non ancora piazzati. Si aprono con un tasto (es. Tab) come un menu: scegli un pezzo e ce l'hai in mano. Non occupano spazio nel retrobottega.
+- **Pezzi da montare:** i macchinari e i nastri comprati e non ancora piazzati. Si tengono in un **tablet**: **Tab** lo tira fuori sulla destra dello schermo, il mondo resta visibile e puoi continuare a camminare. Non occupano spazio nel retrobottega.
+Non occupano spazio nel retrobottega.
+  - **Una lista divisa per livello del retrobottega** (Livello 2 · Stanza, Livello 3 · Piccolo magazzino…): ogni riga ha il colore del tipo di macchinario, il nome, l'ingombro e quanti ne hai (×15). I pezzi che hai finito restano in grigio con ×0.
+  - **I livelli futuri** stanno in fondo, con l'intestazione "bloccato" e le righe in grigio: si vede cosa arriverà con la prossima espansione.
+  - **Clic su una riga:** il pezzo ti va in mano e il tablet si abbassa. Tab o Esc lo rimettono via senza scegliere.
+  - **Scheda Ferramenta:** con il Catalogo online (§6.3) accanto a "I miei pezzi" c'è una seconda scheda con prezzi e pulsante Compra; il pezzo comprato finisce subito nella lista. Senza il potenziamento la scheda è grigia ("serve Catalogo online").
+  - Con il tablet in mano il mouse serve a scegliere e la visuale resta ferma; la logistica continua a girare (§6.7).
 - Con un pezzo in mano la **griglia** compare per terra intorno a dove guardi, e sulla cella mirata c'è l'**anteprima** del pezzo: verde se ci sta, rossa se no. Si arriva a circa **7 m**, sempre uguale in ogni livello.
 - **Clic** piazza. Dopo averlo piazzato tieni in mano lo stesso pezzo finché ne hai; poi mani vuote. Un tasto rimette via quello che hai in mano.
 - Con un nastro in mano, **tenendo premuto** e camminando o guardandoti intorno lo stendi cella per cella. **Le curve si fanno da sole** quando cambi direzione: non esiste un pezzo "curva" da comprare (vale anche per nastri veloci ed express).
@@ -570,7 +576,7 @@ Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0,
 - I pezzi comprati finiscono nei **Pezzi da montare** (§6.1), il menu da cui li prendi per piazzarli; nel retrobottega non c'è nessuna area di consegna.
 - Un pezzo smontato torna nei Pezzi da montare; si può rivendere alla Ferramenta al 50%.
 - Il catalogo mostra anche i macchinari del **prossimo** livello di retrobottega, con il lucchetto. Di quelli ancora dopo non si vede niente, come nel menu dei potenziamenti (§9.0).
-- Potenziamento **Catalogo online**: compri direttamente dal menu dei Pezzi da montare senza attraversare la strada.
+- Potenziamento **Catalogo online**: compri direttamente dalla scheda Ferramenta del tablet dei Pezzi da montare (§6.1), senza attraversare la strada.
 
 | Macchinario | Cosa fa | Ingombro | Livello retrobottega | Prezzo indicativo |
 |---|---|---|---|---|
@@ -1333,7 +1339,7 @@ Chi compra invece di rubare impiega circa 22 ore nella 2ª, 3ª e 4ª città e 1
 - Banco da lavoro (strappo, scalata delle stelle, raffica: §6.2)
 - Schermata di conferma partenza del veicolo, e pannello regole della Centralina
 - Catalogo della Ferramenta (al bancone del negozio, o dal Catalogo online)
-- Costruzione nel retrobottega in prima persona (griglia per terra intorno al mirino, anteprima verde/rossa) e menu dei Pezzi da montare
+- Costruzione nel retrobottega in prima persona (griglia per terra intorno al mirino, anteprima verde/rossa) e tablet dei Pezzi da montare (Tab, lista per livello, scheda Ferramenta col Catalogo online)
 - Pannello dello Smistatore programmabile: tre cassette e gli adesivi da trascinarci sopra (§6.4)
 - Album collezione
 - Impostazioni (lingua, audio, sensibilità mouse)
@@ -1554,6 +1560,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Il jolly Raro o superiore arriva coperto e ha la sua scalata; la Bustina d'oro ne ha 5 in fila (§6.2).
 - Valore medio della bustina salito da ~3,3 a ~4 €, prezzi in negozio invariati: comprare a prezzo pieno è una scommessa che va male 2 box su 3 (§3.5, §8.1).
 - Costruzione nel retrobottega in prima persona, griglia intorno al mirino; pezzi comprati nel menu dei Pezzi da montare, niente area di consegna; curve automatiche, nessun pezzo curva; macchinari con ingresso dietro e uscita davanti tranne la scrivania sbustatore; si ruotano anche da piazzati; i nastri trascinano il giocatore; colli di bottiglia solo a vista (§6.1).
+- Pezzi da montare in un tablet tirato fuori con Tab: lista per livello del retrobottega, livelli futuri bloccati in fondo, clic per prenderli in mano; scheda Ferramenta per comprare col Catalogo online (§6.1).
 - Salvataggio solo automatico; chi esce di giorno ricomincia la giornata da quando ha girato il cartello, di sera riprende dal punto esatto. 3 partite separate, nessun ritorno a giorni passati, copie nascoste delle ultime 3 mattine solo per i file rovinati (§12.5).
 - Ordine di sblocco: il livello del retrobottega apre tutti i gruppi di potenziamenti, dentro un gruppo si compra liberamente e per espandere bastano i soldi; si vede solo il prossimo gruppo. Aspiratore → Banda → granata. Un negozio non supera mai il livello del retrobottega (§9.0).
 - Guanti calamita: primo gadget, rubano a distanza una bustina alla volta e in silenzio (§9.1.4).
