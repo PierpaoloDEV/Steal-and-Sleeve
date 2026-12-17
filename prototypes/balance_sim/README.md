@@ -14,3 +14,15 @@ Risponde al ticket [Verificare il bilanciamento fino alla villa con un simulator
 - Ogni prova dura da 1 a 8 minuti.
 - **Stime, non misure:** distanze della strada, tempo perso a guardarsi intorno, quota di tempo in cui si può aspirare (solo il livello 3 viene da un prototipo), quota di spazio usabile nei retrobottega 5 e 6.
 - **Non simulati:** Radar, Occhiali, Palo, Hacker, Compratore, Scontrino falso, Inchiostro olografico, Secondo veicolo.
+
+## Città successive e Notorietà
+
+Risponde al ticket [Quanta Notorietà si guadagna e cosa compra](https://github.com/PierpaoloDEV/Steal-and-Sleeve/issues/18). Ogni prova dura meno di un minuto.
+
+    uv run --python 3.12 city2.py raw       # le 4 difficoltà senza nessun bonus
+    uv run --python 3.12 single_bonus.py    # quanto pesa ogni bonus da solo
+    uv run --python 3.12 notoriety.py       # la proposta decisa, con e senza il tetto a ×12
+    uv run --python 3.12 buyers.py          # chi compra: tre regole per i prezzi dei negozi (decisa la A)
+
+- `city2.py`: ricavi ×0,85 e costi ×1,5 diventano un solo fattore sui costi.
+- **Ipotesi, non misure:** quanto la sorveglianza più severa rallenta il giocatore.

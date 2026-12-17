@@ -4,7 +4,7 @@ Le voci segnate STIMA non sono nello spec: sono ipotesi da sostituire con misure
     python sim.py            -> tutti i profili e le prove
 """
 import math, random, copy, sys
-PI = math.pi
+PI = math.pi; PP = 1.
 
 # ---------------------------------------------------------------- bustine (§7.2)
 BASE = dict(C=.05, U=.25, R=1.5, UR=8., S=40., L=250.)
@@ -174,7 +174,7 @@ def purchase(s, cash):
         best = None
         for x in sh:
             walk = 2*x['d']/speed+2
-            for kind, av, price, packs, pick in (('b', x['b'], 40*x['m']*dq, 12, 5), ('n', x['n'], 4*x['m']*dq, 1, 1.5)):
+            for kind, av, price, packs, pick in (('b', x['b'], 40*PP*x['m']*dq, 12, 5), ('n', x['n'], 4*PP*x['m']*dq, 1, 1.5)):
                 q = min(batch, int(av), int(cash/price))
                 if kind == 'n': q = min(q, s.v('jacket')) if not s.cart else q
                 if not s.shelf: q = min(q, max(1, int(room/packs)))
