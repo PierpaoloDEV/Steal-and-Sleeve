@@ -816,7 +816,7 @@ Simulazione con le probabilità di §7.2, jolly e Bustine d'oro compresi. Nel se
 | Fiera | **Scarabocchi dell'Ultimo Banco** | SCA | aeroplanino, cappello di carta, matita spezzata, mappamondo, mela | lavagna piena di formule sbagliate |
 | Fiera | **Invenzioni Mai Funzionate** | INV | ingranaggio, lampadina spenta, elica, imbuto, molla | officina piena di fumo |
 
-Colori di partenza, da provare con gli stili (al Neon, al Museo e allo Schizzo si vedono meno). I primi 5 sono della creatura, gli ultimi 2 dello sfondo:
+Colori provati con gli stili: i set si riconoscono in tutti e sei, anche se al Museo e allo Schizzo sono più tenui. I primi 5 sono della creatura, gli ultimi 2 dello sfondo:
 
 | Set | Creatura | Sfondo |
 |---|---|---|
@@ -866,26 +866,28 @@ I nomi della prima città sono scritti a mano. Nella tabella i chi sono sempre n
   - **Parti comuni a tutti i set:** 8 corpi, 8 paia di occhi, 8 bocche, 8 corna/orecchie (32 modelli), più pose delle braccia, motivo sul corpo, sopracciglia e proporzioni variabili.
   - **Parti proprie di ogni set:** 5 accessori da mettere in testa, 1 sfondo e la palette di colori. Un set della prima città costa quindi 6 modelli (66 in tutto); nelle città successive si rimescolano (§7.1).
   - La rarità **non** cambia la creatura.
-- **Stile grafico:** i 2 set dello stesso livello condividono uno stile e si distinguono per tema, colori e accessori. Lo stile cambia tre cose: il modo in cui è disegnata la creatura, la forma della cornice e la confezione della **bustina**, così il set si riconosce già dallo scaffale.
+- **Stile grafico:** i 2 set dello stesso livello condividono uno stile e si distinguono per tema, colori e accessori. Lo stile cambia tre cose: il modo in cui è disegnata la creatura, la **cornice dell'illustrazione** e l'intera **confezione della bustina**. Il resto della carta è uguale in tutti gli stili: **la carta dice quanto è rara, la bustina da quale set viene**.
 
-  | Set del livello | Stile | Come appare |
-  |---|---|---|
-  | 1 | **Classico** | low-poly a colori piatti |
-  | 2 | **Fumetto** | contorni neri, puntini di retino, cornice a vignetta |
-  | 3 | **Pixel** | illustrazione a pixel grossi, cornice a gradini da videogioco |
-  | 4 | **Neon** | fondo scuro, creatura con i bordi luminosi, cornice a tubo al neon |
-  | 5 (e 6) | **Museo** | creatura come statua di marmo e oro, cornice barocca |
-  | Fiera | **Schizzo** | disegno a matita su carta, come le bozze dell'autore |
+  | Set del livello | Stile | Illustrazione | Cornice | Bustina |
+  |---|---|---|---|---|
+  | 1 | **Classico** | low-poly a colori piatti | linea scura semplice | pellicola a strisce con saldature in alto e in basso |
+  | 2 | **Fumetto** | contorni neri, puntini di retino | vignetta storta, bordo bianco e nero | copertina di un albo, fascia del titolo obliqua, scoppio "5 CARTE!" |
+  | 3 | **Pixel** | pixel grossi (64 per lato), pochi colori | a gradini, da videogioco | scatola con gli angoli a gradini, scritte a pixel |
+  | 4 | **Neon** | fondo scuro, creatura con gli spigoli luminosi | tubo al neon del colore della rarità, su fascia nera | pellicola nera con il nome come insegna al neon |
+  | 5 (e 6) | **Museo** | statua di marmo, accessori e corna d'oro | dorata, barocca | busta scura decorata, cornice d'oro e ceralacca |
+  | Fiera | **Schizzo** | matita e pastelli su foglio a quadretti | righe a mano, fissata con lo scotch | carta da pacchi con un foglio attaccato, scritta a mano "5 carte (giuro)" |
 
-  - Non cambiano mai il **colore della rarità**, le stelle e la posizione dei dati.
-  - Sono effetti e cornici applicati agli stessi modelli: nessuna creatura in più. L'aspetto va ancora provato in un prototipo.
+  - Non cambiano mai il **colore della rarità** su tutta la carta, le stelle, i caratteri e la posizione dei dati. Scartata la carta tutta nello stile: al Neon la rarità restava solo nel bordo, e a Pixel e Schizzo le scritte piccole si leggevano male.
+  - Il marmo del Museo è **leggermente tinto** con i colori della creatura: tutto bianco, i mostri si somiglierebbero troppo.
+  - **Due set dello stesso livello** si distinguono sulla bustina per colore principale, illustrazione e nome. Al Neon, dove la confezione è sempre nera, i due set devono avere tubi di **colore ben diverso** (nella prima città: Spazio turchese, Abissi magenta).
+  - Sono effetti e cornici applicati agli stessi modelli: nessuna creatura in più. Fumetto, Pixel, Neon e Schizzo sono **un solo filtro** sulla foto della creatura, il Museo cambia solo i materiali.
 - **Tipo/elemento** (inventati e buffi): Fritto, Gommoso, Elettrico, Polveroso, Cosmico, Bagnato…
 - **Statistiche finte**: **Attacco** (stella arancione, a sinistra) e **Difesa** (scudo blu, a destra), solo per gusto: non cambiano il prezzo.
 - **Aspetto** (carta 512×716 px):
   - tutta la carta ha il **colore della rarità**; in alto nome e icona del tipo, al centro l'illustrazione in una finestra quadrata, sotto Attacco, stelle e Difesa, in fondo sigla del set con numero (es. 37/120) e titolo;
   - **da 1 a 6 stelle** ripetono la rarità, così non si legge solo dal colore;
   - colori: Comune grigio, Non comune verde, Rara blu, Ultra rara viola, Segreta rosso, Leggendaria oro.
-- **Come si genera:** tutto parte dal seed della carta, quindi la stessa carta è sempre uguale. La creatura si fotografa con un `SubViewport`, la carta si disegna **una volta sola** e diventa una texture con mipmap, riusata da tutte le sue copie in scena. Nel prototipo: circa 20–45 ms per carta, quindi va fatto in anticipo e poche carte per fotogramma, non al momento dell'apertura. L'inquadratura si adatta all'altezza della creatura, così l'accessorio non finisce sotto il nome.
+- **Come si genera:** tutto parte dal seed della carta, quindi la stessa carta è sempre uguale. La creatura si fotografa con un `SubViewport`, la carta si disegna **una volta sola** e diventa una texture con mipmap, riusata da tutte le sue copie in scena. Nei prototipi: circa 20–45 ms per carta, con ogni stile (30–36 ms in media: la scheda video ne usa 1–2, quasi tutto il resto serve a costruire i modelli), quindi va fatto in anticipo e poche carte per fotogramma, non al momento dell'apertura. L'inquadratura si adatta all'altezza della creatura, così l'accessorio non finisce sotto il nome.
   - **Memoria:** le 1.320 carte di una città occuperebbero ~2,6 GB non compresse (~2 MB l'una), quindi si tengono caricate solo le texture che servono in quel momento e si liberano le altre.
   - I tempi sono misurati su una scheda video potente (RX 6800 XT): vanno provati su PC più deboli. Se servisse, le illustrazioni della prima città, uguali per tutti, si possono preparare prima e includere nel gioco.
 - **Rarità** e probabilità. Una bustina ha 5 carte: **3 carte normali**, sempre Comuni, **1 jolly** e **1 slot raro**:
@@ -903,8 +905,8 @@ I nomi della prima città sono scritti a mano. Nella tabella i chi sono sempre n
   - **Più carte forti insieme:** due Rare o superiori in ~1 bustina su 65, due Ultra rare o superiori in ~1 su 625, due Leggendarie in ~1 su 150.000 (quasi sempre da una Bustina d'oro).
 
 - **Varianti** (moltiplicatori, cumulabili: una Leggendaria Full art olografica vale ×6). Ogni carta le tira a sorte per conto suo, in qualunque slot, senza un massimo per bustina:
-  - **Olografica ×2**, il **4%** di tutte le carte di qualunque rarità (almeno una in ~1 bustina su 5, due o più in ~1 su 70): riflessi arcobaleno e brillantini che si muovono inclinando la carta, solo sull'illustrazione: il colore della rarità resta sempre leggibile.
-  - **Full art ×3**, il **5%** delle **sole Segrete e Leggendarie** (~1 ogni 600 bustine). L'illustrazione copre tutta la carta, senza bordo colorato; la rarità si legge dalle stelle, più grandi e del colore della rarità.
+  - **Olografica ×2**, il **4%** di tutte le carte di qualunque rarità (almeno una in ~1 bustina su 5, due o più in ~1 su 70): riflessi arcobaleno e brillantini che si muovono inclinando la carta, solo sull'illustrazione: il colore della rarità resta sempre leggibile. Sulle zone scure il riflesso aggiunge luce, su quelle chiare le colora, altrimenti sul foglio bianco dello Schizzo non si vedrebbe.
+  - **Full art ×3**, il **5%** delle **sole Segrete e Leggendarie** (~1 ogni 600 bustine). L'illustrazione copre tutta la carta, senza bordo colorato; la rarità si legge dalle stelle, più grandi e del colore della rarità. Non c'è nemmeno la cornice dello stile, che si riconosce dall'illustrazione. Se è anche olografica, i riflessi sfumano prima di stelle, Attacco e Difesa, per non cambiarne il colore.
   - **Errore di stampa**, **1 carta su 1.000** di qualunque rarità (~1 bustina su 200): un dato della carta è sbagliato, e più l'errore è vistoso più vale: **nome storpiato ×3**, **Attacco/Difesa assurdi ×5** (es. −7 e 9999), **illustrazione capovolta ×7**. Uno solo per carta, con la stessa probabilità: in media ×5. **Il gioco non lo segnala**: sta al giocatore accorgersene. L'unico posto dove è scritto è l'Album, dopo che ce l'hai messa (§7.4). Lo smistatore programmabile può riconoscerlo (§6.4).
 
 ### 7.3 Prezzo di mercato
@@ -1677,6 +1679,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Set vecchi sul 20% degli scaffali, "Vecchie edizioni": un solo set al giorno per negozio, a caso (§7.1).
 - Fiera: 2 set esclusivi che si alternano, uno a settimana (§7.1).
 - Uno stile grafico per livello: Classico, Fumetto, Pixel, Neon, Museo e, alla Fiera, Schizzo (§7.2).
+- Sulla carta lo stile cambia solo illustrazione e cornice, il resto ha sempre il colore della rarità; la bustina invece ha una confezione propria per ogni stile (§7.2).
 - Gli 11 set della prima città, con nomi, accessori, sfondi e colori (§7.1).
 - Nelle altre città 11 set nuovi, abbinando un chi (accessori) a un dove (sfondo) diverso: 10 città senza ripetizioni, indipendenti dal tema della città (§7.1).
 - Prima città identica per tutti i giocatori, le altre diverse in ogni partita (§7.1).

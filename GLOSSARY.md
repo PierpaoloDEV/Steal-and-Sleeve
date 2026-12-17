@@ -62,7 +62,7 @@ Le due metà di un **Set**: il chi è il soggetto con i suoi accessori (Verdure)
 _Evita_: prefisso e suffisso, tema della città
 
 **Stile**:
-L'aspetto grafico condiviso dai **Set** dello stesso livello: Classico, Fumetto, Pixel, Neon, Museo o Schizzo.
+L'aspetto grafico condiviso dai **Set** dello stesso livello: Classico, Fumetto, Pixel, Neon, Museo o Schizzo. Si vede nell'illustrazione e nella cornice della **Carta** e in tutta la confezione della **Bustina**.
 _Evita_: tema (che è il soggetto di un singolo **Set**), variante
 
 **Titolo**:
