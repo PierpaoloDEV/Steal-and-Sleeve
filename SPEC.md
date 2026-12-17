@@ -50,7 +50,7 @@ Le carte **non** si ispirano a nessun brand esistente: sono generate proceduralm
 ```
 
 **Regola delle due fasi:**
-- **Giorno = solo furti.** Durante il giorno nel tuo negozio puoi solo svuotare le tasche nello Scivolo, appena entri dalla porta. Banco da lavoro, costruzione nel retrobottega, carico del veicolo, espositori e Ferramenta sono disponibili **solo di sera**.
+- **Giorno = solo furti.** Durante il giorno nel tuo negozio puoi solo svuotare le tasche nello Scivolo, appena entri dalla porta. Banco da lavoro, costruzione nel retrobottega, carico del veicolo, espositori, Ferramenta e ogni acquisto di potenziamenti sono disponibili **solo di sera**. Il tablet si può aprire anche di giorno, ma solo per guardare (§9.0).
 - **Sera = tutto il resto**, senza timer: finisci quando vuoi girando il **cartello** sulla vetrina del tuo negozio da CHIUSO ad APERTO (con conferma, "Apri il negozio e inizia la giornata?"). Il tuo negozio apre come gli altri e parte l'orologio. A fine giornata, quando chiudono i negozi, il cartello torna su CHIUSO da solo.
 - Le cose **automatiche** che hai comprato (macchinari, vendita automatica, clienti col tuo commesso) continuano a lavorare anche di giorno: non richiedono la tua presenza, quindi non ti distraggono dal rubare. All'inizio della partita non ce n'è nessuna e la sera fai tutto a mano.
 
@@ -60,7 +60,7 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 **Lore:** sei partito senza un soldo e vuoi diventare ricchissimo grazie alle carte. Il sogno è la **villa sulla collina** in fondo alla strada.
 
 - **Dove:** in fondo alla strada principale, su una collinetta, c'è la villa con un cartello **"IN VENDITA"**. Si vede già dal primo giorno, uscendo dal tuo negozio: è sempre lì a ricordarti l'obiettivo.
-- **Indicatore:** davanti al cancello c'è un grande **cartellone a termometro** che si riempie in base a quanti soldi hai rispetto al prezzo (es. "Hai il 12% del prezzo"). Lo stesso indicatore compare piccolo nel menu dei potenziamenti.
+- **Indicatore:** davanti al cancello c'è un grande **cartellone a termometro** che si riempie in base a quanti soldi hai rispetto al prezzo (es. "Hai il 12% del prezzo"). Lo stesso indicatore compare piccolo in cima al tablet (§9.0).
 - **Prezzo:** **60.000.000 €** nella prima città (vedi i conti in §8.1: circa 17 ore di gioco). Nelle città successive vale il moltiplicatore dei costi del prestigio (§9.8).
 - **Acquisto:** vai al cancello, parli con l'agente immobiliare, schermata di **conferma** ("Sei sicuro? Spenderai 60.000.000 €"). Comprarla è una scelta: puoi anche continuare ad accumulare prima di farlo.
 - **Finale:** breve scena di festa (entri nella villa, piscina piena di carte, fuochi d'artificio), poi la **schermata delle statistiche**: giorni impiegati, bustine rubate e comprate, volte in cui sei stato cacciato, carta più preziosa trovata, soldi guadagnati in totale, e le soglie di giorni del bonus velocità con la Notorietà che prenderesti cambiando città (§9.8). Poi i titoli di coda.
@@ -546,12 +546,12 @@ Il retrobottega è una **griglia di celle**. 1 cella = 1,5 m × 1,5 m (abbastanz
 L'espansione si compra come potenziamento (§9.6); la stanza si allarga con un'animazione di muri che si spostano, e i macchinari già piazzati restano dove sono.
 
 **Come si costruisce** (dal livello 2, di sera). Sempre in **prima persona**: niente camera dall'alto né modalità a parte, stile factory game moderno molto semplificato.
-- **Pezzi da montare:** i macchinari e i nastri comprati e non ancora piazzati. Si tengono in un **tablet**: **Tab** lo tira fuori sulla destra dello schermo, il mondo resta visibile e puoi continuare a camminare. Non occupano spazio nel retrobottega.
+- **Pezzi da montare:** i macchinari e i nastri comprati e non ancora piazzati. Si tengono nella scheda "I miei pezzi" del **tablet** (§9.0): **Tab** lo tira fuori sulla destra dello schermo, il mondo resta visibile e puoi continuare a camminare. Non occupano spazio nel retrobottega.
 Non occupano spazio nel retrobottega.
   - **Una lista divisa per livello del retrobottega** (Livello 2 · Stanza, Livello 3 · Piccolo magazzino…): ogni riga ha il colore del tipo di macchinario, il nome, l'ingombro e quanti ne hai (×15). I pezzi che hai finito restano in grigio con ×0.
   - **I livelli futuri** stanno in fondo, con l'intestazione "bloccato" e le righe in grigio: si vede cosa arriverà con la prossima espansione.
   - **Clic su una riga:** il pezzo ti va in mano e il tablet si abbassa. Tab o Esc lo rimettono via senza scegliere.
-  - **Scheda Ferramenta:** con il Catalogo online (§6.3) accanto a "I miei pezzi" c'è una seconda scheda con prezzi e pulsante Compra; il pezzo comprato finisce subito nella lista. Senza il potenziamento la scheda è grigia ("serve Catalogo online").
+  - **Scheda Ferramenta:** accanto a "I miei pezzi", con prezzi e pulsante Compra; il pezzo comprato finisce subito nella lista. È attiva al bancone della Ferramenta e, con il Catalogo online (§6.3), ovunque; altrimenti è grigia ("serve Catalogo online").
   - Con il tablet in mano il mouse serve a scegliere e la visuale resta ferma; la logistica continua a girare (§6.7).
 - Con un pezzo in mano la **griglia** compare per terra intorno a dove guardi, e sulla cella mirata c'è l'**anteprima** del pezzo: verde se ci sta, rossa se no. Si arriva a circa **7 m**, sempre uguale in ogni livello.
 - **Clic** piazza. Dopo averlo piazzato tieni in mano lo stesso pezzo finché ne hai; poi mani vuote. Un tasto rimette via quello che hai in mano.
@@ -617,11 +617,12 @@ Con più bustine insieme le carte normali piovono direttamente nel vassoio e que
 Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0, circa 0,9 s in raffica al livello 2, 0,2–0,3 s in raffica al livello 4. La raffica è molto più veloce dei primi sbustatori (4 bustine al minuto), quindi i livelli di Mani da prestigiatore arrivano uno alla volta insieme al retrobottega: 1 al livello 2, la raffica al 3, poi 3 e 5 bustine insieme al 4 e al 5 (§9.0). Il livello 1 costa **100 €**, la raffica **2.500 €**: più di un'altra scrivania con sbustatore, così prima conviene ampliare le scrivanie. Gli sbustatori restano utili perché lavorano anche di giorno, mentre rubi.
 
 ### 6.3 La Ferramenta Industriale (negozio dei macchinari)
-- È un negozio vero della strada, di fronte al tuo. Ci entri in prima persona, scegli dal catalogo al bancone e paghi.
+- È un negozio vero della strada, di fronte al tuo. Ci entri in prima persona e al bancone premi **E**: si apre il **tuo tablet sulla scheda Ferramenta** (§6.1), la stessa schermata del Catalogo online.
+- **Il catalogo** è una lista divisa per livello del retrobottega, come "I miei pezzi": colore del tipo, nome, ingombro, effetto in breve, quanti ne hai e prezzo. I nastri hanno due pulsanti, **×1** e **×10**; gli altri si comprano uno alla volta. I macchinari appena sbloccati hanno l'etichetta NUOVO.
 - I pezzi comprati finiscono nei **Pezzi da montare** (§6.1), il menu da cui li prendi per piazzarli; nel retrobottega non c'è nessuna area di consegna.
 - Un pezzo smontato torna nei Pezzi da montare; si può rivendere alla Ferramenta al 50%.
-- Il catalogo mostra anche i macchinari del **prossimo** livello di retrobottega, con il lucchetto. Di quelli ancora dopo non si vede niente, come nel menu dei potenziamenti (§9.0).
-- Potenziamento **Catalogo online**: compri direttamente dalla scheda Ferramenta del tablet dei Pezzi da montare (§6.1), senza attraversare la strada.
+- Il catalogo mostra anche i macchinari del **prossimo** livello di retrobottega, con il lucchetto. Di quelli ancora dopo non si vede niente, come per i potenziamenti (§9.0).
+- Potenziamento **Catalogo online**: compri direttamente dalla scheda Ferramenta del tablet (§6.1), senza attraversare la strada.
 
 | Macchinario | Cosa fa | Ingombro | Livello retrobottega | Prezzo indicativo |
 |---|---|---|---|---|
@@ -1158,7 +1159,7 @@ Tutti i potenziamenti si comprano **una volta** (o un livello alla volta) e rest
 
 - **Dentro un gruppo si compra nell'ordine che si vuole**, e i gruppi vecchi restano sempre comprabili. Valgono solo i requisiti ovvi: un livello alla volta, e per potenziare una cosa bisogna averla.
 - **Per espandere bastano i soldi:** non serve aver comprato il resto del gruppo. Chi corre avanti apre poche bustine e se ne accorge da solo.
-- **Cosa si vede:** il menu dei potenziamenti e il catalogo della Ferramenta mostrano i gruppi sbloccati e il **prossimo**, con lucchetto, nome e requisito. Più avanti niente: granata, UFO e linea automatica restano sorprese.
+- **Cosa si vede:** le schede Potenziamenti e Ferramenta del tablet mostrano i gruppi sbloccati e il **prossimo**, con lucchetto, nome e requisito. Più avanti niente: granata, UFO e linea automatica restano sorprese.
 - **Il prossimo obiettivo:** l'espansione del retrobottega sta **sempre in cima al menu**, con una barra che mostra quanto manca, accanto a quella della villa.
 - **Dopo il cambio città** si riparte dal livello 1 con lo stesso ordine; i bonus di Notorietà possono dare in anticipo un singolo pezzo, mai un'espansione (§9.8).
 
@@ -1199,6 +1200,23 @@ Ogni riga si aggiunge alle precedenti:
 | Duplicatore: velocità | — | — | — | Mk1 | Mk2 | Mk3 |
 
 Al massimo la Giacca porta a 20 tasche, Mani veloci abbassa il furto da 0,8 a ~0,35 s e i Contatti danno +20% dal grossista. I prezzi dei gruppi 1–3 sono in §8.2. I tetti della tabella sono stati provati con il simulatore (§8.1).
+
+#### Il tablet: dove si compra tutto
+Tutto ciò che si compra la sera passa da un solo oggetto, il **tablet** dei Pezzi da montare: tre schede, **I miei pezzi** (§6.1), **Ferramenta** (§6.3) e **Potenziamenti**. **Tab** lo tira fuori sulla destra dello schermo, il mondo resta visibile e puoi camminare; Tab o Esc lo rimettono via.
+
+- **Si apre in qualsiasi momento, ma di giorno si guarda soltanto:** prezzi, livelli e barre si vedono, in cima c'è "Di giorno si guarda soltanto: si compra la sera" e i prezzi non si possono premere. L'orologio non si ferma. Di sera si compra ovunque ti trovi, anche in strada.
+- **In cima, sempre:** i soldi, la barra della prossima espansione con il pulsante **Espandi** e la barra della villa con la percentuale.
+- **Una lista sola, dal meno caro**, divisa in sezioni:
+  1. **Mai viste prima** (in giallo): solo le cose del tutto nuove portate dall'ultima espansione. Dopo aver chiuso il tablet la sera vanno al loro posto nella lista.
+  2. **Te li puoi permettere**.
+  3. **Ci stai arrivando**: sotto ogni riga una barretta mostra quanta parte del prezzo hai già.
+  4. **Arriva col retrobottega N**: solo i nomi, in grigio, di ciò che porta la prossima espansione.
+  5. **Al massimo**: chiusa, con il numero di voci; si apre con un clic.
+- **I livelli in più di cose già in lista** non vanno tra le "Mai viste prima": stanno al loro posto per prezzo con l'etichetta **NUOVO**, che sparisce insieme a quella sezione.
+- **Filtri:** Tutti, **Tu**, **Gadget**, **Strada**, **Complici**, **Magazzino**, **Vendita**, ognuno con il suo colore.
+- **Ogni riga:** nome, effetto in breve, cosa dà il prossimo livello e prezzo, che è il pulsante per comprare (verde se bastano i soldi, grigio se no). I livelli sono **tacchette**: gialle comprate, grigie comprabili, spente quelle del prossimo retrobottega; oltre 8 tacchette diventano "6 di 12". Niente conferma, tranne per la villa.
+- **Al massimo:** una voce finita dice "Al massimo", una ferma per il retrobottega "Continua col retrobottega N" se riprende col prossimo, altrimenti "Al massimo per ora".
+- **Potenzia un negozio** è una riga sola ("da 14.000 €"): un clic la apre e mostra un pulsante per ogni negozio della strada, con livello e prezzo, e scegli quale.
 
 ### 9.1 Giocatore
 | Potenziamento | Effetto |
@@ -1284,7 +1302,7 @@ Il primo gadget: miri una bustina lontana, tieni premuto **E** come sempre e que
 | **Sveglia presto** (12 livelli) | +30 s alla durata della giornata: da 4 a 10 minuti |
 | **Saldi del giovedì** | un giorno a settimana i prezzi d'acquisto sono −30% |
 | **Soffiata** | a inizio giornata sai dove è nascosta la chiave di un negozio |
-| **Catalogo online** | compri i macchinari della Ferramenta direttamente dal menu dei Pezzi da montare |
+| **Catalogo online** | compri i macchinari della Ferramenta ovunque, dalla scheda Ferramenta del tablet |
 
 ### 9.4 Negozi e città
 | Potenziamento | Effetto |
@@ -1457,11 +1475,11 @@ Chi compra invece di rubare impiega circa 22 ore nella 2ª, 3ª e 4ª città e 1
 
 **Fase sera**
 - Resoconto giornata (tabella animata, contatore che sale — molto "incrementale")
-- Menu potenziamenti a schede (Giocatore / Veicolo / Strada / Città / Crew / Magazzino / Clienti); in cima, sempre, la prossima espansione del retrobottega e la villa con le loro barre; si vedono solo i gruppi sbloccati e il prossimo con il lucchetto (§9.0)
+- Tablet (Tab, consultabile anche di giorno): schede I miei pezzi, Ferramenta e Potenziamenti; in cima, sempre, la prossima espansione del retrobottega e la villa con le loro barre; potenziamenti in una lista sola dal meno caro, con filtri (§9.0)
 - Banco da lavoro (strappo, scalata delle stelle, raffica: §6.2)
 - Schermata di conferma partenza del veicolo, e pannello regole della Centralina
-- Catalogo della Ferramenta (al bancone del negozio, o dal Catalogo online)
-- Costruzione nel retrobottega in prima persona (griglia per terra intorno al mirino, anteprima verde/rossa) e tablet dei Pezzi da montare (Tab, lista per livello, scheda Ferramenta col Catalogo online)
+- Catalogo della Ferramenta: la scheda del tablet, al bancone o ovunque col Catalogo online (§6.3)
+- Costruzione nel retrobottega in prima persona (griglia per terra intorno al mirino, anteprima verde/rossa), con i pezzi presi dal tablet (§6.1)
 - Pannello dello Smistatore programmabile: tre cassette e gli adesivi da trascinarci sopra (§6.4)
 - Album: pagina del set a sinistra, griglia del mazzetto a destra (§7.4)
 - Bacheca in primo piano: 12 Polaroid da guardare, spostare e scambiare con la scatola (§2.3)
@@ -1617,7 +1635,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | **M2** | Stealth | commesso con `VisionCone`, sospetto, flagrante, 3 richiami, cacciata e porta chiusa | si può essere cacciati da un negozio |
 | **M3** | Giornata | strada con il tuo negozio + 2 negozi, scivolo, deposito, timer, chiusura | loop giorno → resoconto → nuovo giorno |
 | **M4** | Carte e vendita | generazione procedurale set/carte, banco da lavoro, pickup con conferma | si aprono bustine e si guadagna |
-| **M5** | Potenziamenti | menu sera, prime categorie (tasche, scarpe, occhiali, radar, espansione retrobottega), salvataggio | il primo loop incrementale è completo e giocabile |
+| **M5** | Potenziamenti | tablet con la scheda Potenziamenti, prime categorie (tasche, scarpe, occhiali, radar, espansione retrobottega), salvataggio | il primo loop incrementale è completo e giocabile |
 | **M6** | Magazzino | Ferramenta, griglia e livelli del retrobottega, costruzione in prima persona, nastri, baia, scrivanie e sbustatori | lo spacchettamento si automatizza |
 | **M7** | Box e chiavi | vetrinette, chiave nascosta, trasporto box, scorte dei negozi | si possono rubare box |
 | **M8** | Sicurezza avanzata | controllori, telecamere, livelli negozio | negozi potenziati più difficili |
@@ -1695,6 +1713,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Pezzi da montare in un tablet tirato fuori con Tab: lista per livello del retrobottega, livelli futuri bloccati in fondo, clic per prenderli in mano; scheda Ferramenta per comprare col Catalogo online (§6.1).
 - Salvataggio solo automatico; chi esce di giorno ricomincia la giornata da quando ha girato il cartello, di sera riprende dal punto esatto. 3 partite separate, nessun ritorno a giorni passati, copie nascoste delle ultime 3 mattine solo per i file rovinati (§12.5).
 - Ordine di sblocco: il livello del retrobottega apre tutti i gruppi di potenziamenti, dentro un gruppo si compra liberamente e per espandere bastano i soldi; si vede solo il prossimo gruppo. Aspiratore → Banda → granata. Un negozio non supera mai il livello del retrobottega (§9.0).
+- Un solo tablet per comprare tutto: I miei pezzi, Ferramenta e Potenziamenti. Si apre sempre, ma di giorno si guarda soltanto; potenziamenti in una lista sola dal meno caro, con le cose mai viste in cima e quelle al massimo chiuse in fondo; al bancone della Ferramenta si usa lo stesso tablet (§6.3, §9.0).
 - Guanti calamita: primo gadget, rubano a distanza una bustina alla volta e in silenzio (§9.1.4).
 - I droni ti seguono per strada e aspettano fuori dai negozi (§9.5.1).
 - Primi 20 giorni: retrobottega 2 verso il giorno 5–6, primo sbustatore al 7, retrobottega 3 al 13–14, aspiratore al 15–16, retrobottega 4 al 22–25; listino completo dei livelli 1–3 (§8.2).

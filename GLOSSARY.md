@@ -155,7 +155,7 @@ Il negozio di fronte al **Tuo negozio** dove si comprano i macchinari; aperta so
 _Evita_: negozio dei macchinari, shop
 
 **Pezzi da montare**:
-I macchinari e i nastri comprati alla **Ferramenta Industriale** e non ancora piazzati nel **Retrobottega**; si tengono in un tablet che si tira fuori con Tab e non occupano spazio.
+I macchinari e i nastri comprati alla **Ferramenta Industriale** e non ancora piazzati nel **Retrobottega**; si tengono nel **Tablet** e non occupano spazio.
 _Evita_: inventario (sono le tasche), area di consegna, bancale
 
 **Obiettivo finale**:
@@ -265,6 +265,10 @@ _Evita_: tutorial, missioni, diario
 **Potenziamento**:
 Un miglioramento comprato con i soldi, che dura fino al **Cambio città**.
 _Evita_: upgrade, abilità
+
+**Tablet**:
+L'oggetto che il giocatore tira fuori con Tab per vedere i **Pezzi da montare** e comprare macchinari e **Potenziamenti**; di **Giornata** si può solo consultare.
+_Evita_: menu dei potenziamenti, computer, telefono
 
 **Gruppo**:
 L'insieme di **Potenziamenti**, macchinari, gadget e complici che un'espansione del **Retrobottega** rende comprabili.
