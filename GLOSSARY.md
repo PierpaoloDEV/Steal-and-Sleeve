@@ -73,7 +73,7 @@ La **Variante** in cui l'illustrazione copre tutta la **Carta**; esiste solo per
 _Evita_: carta intera, alternativa
 
 **Errore di stampa**:
-La **Variante** in cui un dato della **Carta** è sbagliato (nome, **Attacco** e **Difesa**, o illustrazione); il gioco non la segnala.
+La **Variante** in cui un dato della **Carta** è sbagliato (nome, **Attacco** e **Difesa**, o illustrazione), che vale di più quanto più è vistoso; il gioco la segnala solo nell'**Album**.
 _Evita_: carta difettosa, misprint
 
 **Attacco** e **Difesa**:
@@ -85,8 +85,16 @@ Una **Carta** prodotta dal **Duplicatore** a partire da un originale; vale meno 
 _Evita_: clone, falso
 
 **Album**:
-La collezione personale di **Carte** del giocatore; ciò che ci entra non si può più togliere, e completare un **Set** sblocca un **Traguardo**.
+La collezione personale di **Carte** del giocatore, con un posto per ogni numero del **Set** che ne raccoglie anche le **Varianti**; ciò che ci entra non si può più togliere, e completare un **Set** sblocca un **Traguardo**.
 _Evita_: raccoglitore (che è il macchinario che ci mette le carte), collezione
+
+**Doppione**:
+Una **Carta** originale che non porta all'**Album** niente che manchi, né il numero né una **Variante**.
+_Evita_: copia (che è quella del **Duplicatore**), ripetuta
+
+**Mazzetto**:
+Le **Carte** che il giocatore ha in mano, da mettere nell'**Album**, negli **Espositori** o sul **Veicolo di vendita**.
+_Evita_: mazzo, inventario
 
 **Scalata**:
 Il momento in cui una **Carta** coperta (quella dello **Slot raro**, e il **Jolly** se è Raro o superiore) accende una stella alla volta fino alla sua **Rarità**, prima di girarsi.
@@ -261,6 +269,10 @@ _Evita_: dipendente, operaio
 **Duplicatore**:
 Il macchinario che, con una certa probabilità, produce una **Copia** della **Carta** che riceve.
 _Evita_: fotocopiatrice, clonatore
+
+**Raccoglitore**:
+Il macchinario che mette nell'**Album** le **Carte** che mancano e lascia passare le altre.
+_Evita_: album (che è la collezione), cassetta carte
 
 **Smistatore programmabile**:
 Il macchinario che manda ogni **Carta** a una delle sue tre **Uscite**, secondo gli **Adesivi**.

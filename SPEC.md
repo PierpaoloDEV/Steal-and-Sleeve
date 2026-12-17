@@ -487,7 +487,7 @@ Un **guadagno in più**: rispetto a vendere tutto al grossista, +12–19% fino a
 A fine partita: 20 clienti × 2 carte × 10 minuti = **400 carte al giorno**. Con i Contatti all'ingrosso al massimo (+20%) il loro +30% vale meno: a fine partita il guadagno in più è circa +4–8%.
 
 **Riempire gli espositori.** Ognuno tiene **20 carte**; bustine e box vanno solo nello Scaffale sigillati.
-- **A mano, la sera:** E sull'espositore apre le tue carte; clicchi quelle da esporre, oppure **"Riempi con le più care"**.
+- **A mano, la sera:** E sull'espositore apre il tuo **mazzetto** (§7.4); clicchi quelle da esporre, oppure **"Riempi con le più care"**.
 - **In automatico:** l'uscita **Negozio** dello smistatore e l'**Alimentatore espositori** (§6.3, §6.4).
 - Le carte non vendute restano esposte per il giorno dopo.
 
@@ -566,7 +566,8 @@ Non occupano spazio nel retrobottega.
 - I macchinari hanno **ingresso e uscita fissi**, con una regola unica: **dietro entra, davanti esce**. Per collegarli bisogna ruotarli nel verso giusto.
   - Splitter, smistatori e duplicatore hanno le uscite in più sui lati; l'unione ha gli ingressi in più sui lati.
   - La baia di carico ha solo l'uscita (davanti); la linea di spacchettamento automatica pesca dal deposito da sola e ha solo l'uscita, larga quanto lei: **3 aperture affiancate** sul davanti, una per nastro.
-  - Cassetta carte, raccoglitore, nastro al veicolo e alimentatore espositori hanno solo l'ingresso e prendono **da qualunque lato**.
+  - Il **raccoglitore** segue la regola: le carte che l'album non può prendere escono davanti (§7.4).
+  - Cassetta carte, nastro al veicolo e alimentatore espositori hanno solo l'ingresso e prendono **da qualunque lato**.
   - **Come si vedono:** sul modello ci sono le aperture (fessure, scivoli); quando tieni il macchinario in mano o lo guardi da vicino compaiono frecce per terra, verdi dove entra e arancioni dove esce.
 - **Eccezione, la scrivania sbustatore:** nessun lato fisso. Prende le bustine da qualunque nastro che punta dentro e mette le carte su qualunque nastro accanto che va via; con più nastri in uscita le distribuisce a turno.
 
@@ -579,7 +580,7 @@ Al **banco da lavoro** apri le bustine del deposito. È lento ma divertente, ed 
 1. **Lo strappo:** la bustina arriva davanti a te; trascini il mouse verso destra, la pellicola resiste per un attimo, poi cede e si strappa insieme al suono. Un clic secco fa lo strappo da solo.
 2. **Le 3 carte normali e il jolly** (§7.2) si distribuiscono da sole ai lati, già scoperte. Se però il jolly è **Raro o superiore arriva coperto** e ha una sua scalata, prima di quella dello slot raro: due carte coperte sono già il segnale di una bustina buona.
 3. **La scalata:** la carta dello slot raro resta coperta al centro e sopra si accendono le stelle una alla volta, con la nota che sale e la luce che prende il colore della rarità raggiunta. A ogni stella l'attesa si allunga (circa 0,15 s alla prima, 1 s alla sesta). Quando le stelle si fermano, la carta si gira.
-4. Un clic raccoglie tutto nel vassoio e arriva la bustina successiva.
+4. Un clic raccoglie tutto nel vassoio e arriva la bustina successiva. Dal vassoio le carte si prendono in mano come **mazzetto** (§7.4).
 
 Il tempo si spende solo quando la carta è buona: una Non comune si vede in meno di mezzo secondo, una Leggendaria in circa 3,5 secondi.
 
@@ -631,7 +632,7 @@ Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0,
 | **Splitter / Unione** | divide un flusso in 2, un oggetto di qua e uno di là; **se un lato è pieno manda tutto dall'altro** / unisce 2 flussi | 1×1 | 3 | 30 € |
 | **Nastro veloce** | come il nastro, ×2 velocità: **4 oggetti/s** | 1×1 | 3 | 10 € |
 | **Smistatore per rarità** | 2 uscite: carte ≥ rarità scelta da un lato, il resto dall'altro | 2×2 | 3 | 400 € |
-| **Raccoglitore** | mette le carte nell'album (collezione) | 1×2 | 3 | 200 € |
+| **Raccoglitore** | mette nell'album le carte che mancano e **lascia passare le altre** sul nastro davanti (§7.4) | 1×2 | 3 | 200 € |
 | **Smistatore programmabile** | 3 uscite, a ognuna dici con gli adesivi quali carte vuole (§6.4) | 2×3 | 4 | 4.000 € |
 | **Nastro al veicolo** | porta la merce dentro il veicolo di vendita | 1×2 (a muro, lato garage) | 4 | 1.500 € |
 | **Alimentatore espositori** | porta le carte agli espositori del negozio (serve "Apri il bancone") | 1×2 (a muro, lato negozio) | 4 | 2.500 € |
@@ -672,9 +673,10 @@ Tre destinazioni tipiche: **Collezione** (raccoglitore/album), **Negozio** (alim
 - Il macchinario continua a lavorare con il pannello aperto: ogni carta compare in alto e vola nella sua cassetta, dove restano in vista le ultime arrivate.
 
 **Dettagli**
-- **Il nome delle cassette** viene da ciò che c'è in fondo al nastro: Raccoglitore → Collezione, Alimentatore espositori → Negozio, Nastro al veicolo → Ingrosso, ma anche Duplicatore o Cassetta carte. Un'uscita senza nastro è grigia e non si può usare.
+- **Il nome delle cassette** viene da ciò che c'è in fondo al nastro: Raccoglitore → Collezione, Alimentatore espositori → Negozio, Nastro al veicolo → Ingrosso, ma anche Duplicatore o Cassetta carte. Conta il primo macchinario che il nastro incontra, anche se, come Raccoglitore e Duplicatore, poi lascia proseguire le carte. Un'uscita senza nastro è grigia e non si può usare.
 - Le modifiche valgono **subito**, senza "Salva"; le carte che hanno già il vassoio colorato vanno dove erano dirette.
 - Uno smistatore smontato e rimontato **ricorda le regole**.
+- **"Manca nell'album" guarda solo il numero della carta**, come "NUOVA!" (§6.2): un'olografica di una carta che hai già non risulta mancante. Chi vuole collezionare anche le varianti aggiunge l'adesivo "variante", come fa "Tieni i tesori"; quelle che l'album ha già passano oltre il Raccoglitore.
 - **"Manca nell'album" vale una volta per carta:** quando una carta parte per la Collezione il suo posto è prenotato, e la prossima uguale non risulta più mancante.
 - Se il nastro dell'uscita scelta è pieno, lo smistatore **si ferma e aspetta**: non manda la carta altrove.
 - **Vale anche per il Negozio**, che vende più piano del veicolo e la sera non vende affatto: prima o poi gli espositori si riempiono e la linea si blocca. È un collo di bottiglia che risolve il giocatore, e il gioco non lo spiega. Il rimedio è uno **Splitter** prima dell'Alimentatore, con l'altro lato verso il veicolo:
@@ -698,7 +700,7 @@ Smistatore → (Negozio) → Splitter ─┬→ Alimentatore → espositori
 ### 6.6 Flusso tipico (a metà partita)
 ```
 Deposito → Baia di carico → nastro → [Scrivania o Braccio meccanico] → nastro → Smistatore programmabile
-                                                                          ├─ manca nell'album → Raccoglitore
+                                                                          ├─ manca nell'album → Raccoglitore (i doppioni proseguono → Nastro al veicolo)
                                                                           ├─ Ultra rara o più → Duplicatore → originali + copie → Splitter → Alimentatore espositori → clienti (se è pieno → Nastro al veicolo)
                                                                           └─ il resto → Nastro al veicolo → (Centralina) → vendita
 ```
@@ -732,7 +734,7 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 - Ogni carta originale che entra ha una **probabilità** di essere duplicata. Se va bene escono l'originale + una copia; se va male esce solo l'originale (non si perde niente).
 - La copia vale una **percentuale del valore** dell'originale (la "qualità della copia").
 - Sulla copia c'è un grosso timbro rosso e storto **"COPIA"** sull'illustrazione, riconoscibile anche sul nastro, e le varianti (olografica, full art) diventano normali, a meno di comprare l'Inchiostro olografico.
-- Effetto comico: nell'1% dei casi la copia esce stampata male e diventa una variante **Errore di stampa** (×5, §7.2).
+- Effetto comico: nell'1% dei casi la copia esce stampata male e diventa una variante **Errore di stampa** (da ×3 a ×7, §7.2).
 
 **Regole per non rompere l'economia**
 - **Una copia non si può duplicare** e **ogni originale si duplica una sola volta** (dopo il primo passaggio riceve il segno "già fotocopiata"). Senza queste regole basterebbe mettere 10 duplicatori in fila per moltiplicare le carte all'infinito.
@@ -843,7 +845,7 @@ Simulazione con le probabilità di §7.2, jolly e Bustine d'oro compresi. Nel se
 - **Varianti** (moltiplicatori, cumulabili: una Leggendaria Full art olografica vale ×6). Ogni carta le tira a sorte per conto suo, in qualunque slot, senza un massimo per bustina:
   - **Olografica ×2**, il **4%** di tutte le carte di qualunque rarità (almeno una in ~1 bustina su 5, due o più in ~1 su 70): riflessi arcobaleno e brillantini che si muovono inclinando la carta, solo sull'illustrazione: il colore della rarità resta sempre leggibile.
   - **Full art ×3**, il **5%** delle **sole Segrete e Leggendarie** (~1 ogni 600 bustine). L'illustrazione copre tutta la carta, senza bordo colorato; la rarità si legge dalle stelle, più grandi e del colore della rarità.
-  - **Errore di stampa ×5**, **1 carta su 1.000** di qualunque rarità (~1 bustina su 200): un dato della carta è sbagliato, uno a caso fra nome storpiato, Attacco/Difesa assurdi (es. −7 e 9999) e illustrazione capovolta. **Il gioco non lo segnala**: sta al giocatore accorgersene. Lo smistatore programmabile può riconoscerlo (§6.4).
+  - **Errore di stampa**, **1 carta su 1.000** di qualunque rarità (~1 bustina su 200): un dato della carta è sbagliato, e più l'errore è vistoso più vale: **nome storpiato ×3**, **Attacco/Difesa assurdi ×5** (es. −7 e 9999), **illustrazione capovolta ×7**. Uno solo per carta, con la stessa probabilità: in media ×5. **Il gioco non lo segnala**: sta al giocatore accorgersene. L'unico posto dove è scritto è l'Album, dopo che ce l'hai messa (§7.4). Lo smistatore programmabile può riconoscerlo (§6.4).
 
 ### 7.3 Prezzo di mercato
 `prezzo = valore_base_rarità × moltiplicatore_set × varianti × domanda × moltiplicatore_Notorietà × (qualità_copia se è una copia)`
@@ -853,6 +855,22 @@ Simulazione con le probabilità di §7.2, jolly e Bustine d'oro compresi. Nel se
 
 ### 7.4 Collezione (Album)
 - Le carte mandate al Raccoglitore (o messe a mano) riempiono l'album.
+- **Un posto per ogni numero** del set, che raccoglie anche le **varianti** di quella carta. Una carta entra se porta **qualcosa che manca**: il numero oppure una variante.
+  - Si contano le **singole varianti, non le combinazioni**: olografica, Full art (solo Segrete e Leggendarie) ed errore di stampa (uno solo, di qualunque tipo). Una Full art olografica le riempie tutte e due; se le hai già da due carte separate, non entra.
+  - Se hai già l'olografica, la versione normale non porta niente di nuovo e non entra. Le copie non entrano mai (§6.8).
+  - Le varianti non servono a completare il set e non hanno contatori né traguardi.
+- **Cosa si vede in un posto:** la carta più preziosa; un clic sfoglia le altre. Un'errata ha l'etichetta **"ERRORE DI STAMPA"** con il tipo e il valore (es. "nome storpiato ×3"), che compare **solo dopo** averla messa: così a volte scopri di averne una quando non puoi più venderla.
+- **Il Raccoglitore** (§6.3) tiene le carte che possono entrare e lascia passare le altre, doppioni e copie compresi, sul nastro davanti. Se davanti non c'è un nastro, o è pieno, si ferma alla prima carta da far passare. Non ha impostazioni: per scegliere cosa collezionare c'è lo smistatore. In linea da solo si tiene anche le varianti che mancano.
+
+**Mettere le carte a mano**
+- L'Album è un **librone su un leggio a muro**, accanto al banco da lavoro. Non occupa celle.
+- Dal vassoio del banco o da una Cassetta carte prendi in mano il **mazzetto** con **E**: tutte le carte insieme, senza limite. È lo stesso mazzetto che si usa per gli espositori (§5.4) e per il veicolo (§5.2). Le carte che avanzano si rimettono nel vassoio.
+- **E** sull'Album apre il libro: a sinistra la pagina del set, a destra la **griglia del mazzetto**, con le "NUOVA!" in cima e poi le altre dalla più preziosa. Passando il mouse su una carta se ne vede il valore.
+- **Clic** su una carta: vola da sola al suo posto e il libro gira alla pagina giusta. **"Metti tutte le nuove"** mette in un colpo quelle con un numero mancante.
+- Doppioni e copie sono in grigio e non si possono mettere. **Un'errata di una carta che hai già** appare anche lei grigia, e il valore di qualunque errata è mostrato senza l'errore, così la griglia non la svela. Se però te ne accorgi e la clicchi, entra.
+- Niente va nell'album da solo: all'inizio una Segreta può servirti di più venduta.
+
+**Regole della collezione**
 - **Una carta messa nell'album ci resta per sempre:** non si può togliere né vendere.
 - **Completare un set** (tutte le 120 carte) **non dà nessun bonus**, solo un **traguardo**. Non ci sono tappe intermedie. L'album è un obiettivo per chi ama collezionare e costa un po': le carte di un set completo valgono ~860 € nel set base, ~80.000 € al livello 5 e ~144.000 € alla Fiera.
 - **Traguardi dei set: 12.** Uno per ognuno degli 11 set della prima città e uno per averli completati tutti. Nelle altre città, dove i set sono generati (§7.1), un set completato riceve solo il timbro nell'album.
@@ -1385,7 +1403,7 @@ Chi compra invece di rubare impiega circa 22 ore nella 2ª, 3ª e 4ª città e 1
 - Catalogo della Ferramenta (al bancone del negozio, o dal Catalogo online)
 - Costruzione nel retrobottega in prima persona (griglia per terra intorno al mirino, anteprima verde/rossa) e tablet dei Pezzi da montare (Tab, lista per livello, scheda Ferramenta col Catalogo online)
 - Pannello dello Smistatore programmabile: tre cassette e gli adesivi da trascinarci sopra (§6.4)
-- Album collezione
+- Album: pagina del set a sinistra, griglia del mazzetto a destra (§7.4)
 - Bacheca in primo piano: 12 Polaroid da guardare, spostare e scambiare con la scatola (§2.3)
 - Impostazioni (lingua, audio, sensibilità mouse)
 
@@ -1524,7 +1542,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - I sorgenti `.blend` stanno **fuori** da `res://` (per esempio in `blender/` alla radice del repo), altrimenti Godot prova a importarli da solo.
 - L'import funziona anche headless (`godot --headless --path . --import`), quindi la pipeline può girare in CI.
 
-**Lista asset iniziale (MVP):** scaffale, bancone, vetrinetta con anta, specchio antitaccheggio, porta del negozio, facciata negozio (modulare con insegna), il tuo negozio (locale + retrobottega), scivolo, deposito, banco da lavoro, bacheca, polaroid, scatola delle foto, foglietto, strada/marciapiede, pickup, bustina, box, chiave, personaggio commesso.
+**Lista asset iniziale (MVP):** scaffale, bancone, vetrinetta con anta, specchio antitaccheggio, porta del negozio, facciata negozio (modulare con insegna), il tuo negozio (locale + retrobottega), scivolo, deposito, banco da lavoro, album su leggio, bacheca, polaroid, scatola delle foto, foglietto, strada/marciapiede, pickup, bustina, box, chiave, personaggio commesso.
 **Dopo:** Ferramenta Industriale, nastro (dritto e curva), baia di carico, scrivania, braccio meccanico, smistatori, cassetta carte, espositori, clienti, corriere in bici, drone, veicoli (furgone, camion, tir, elicottero, UFO, astronave).
 
 ---
@@ -1582,6 +1600,9 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Uno stile grafico per livello: Classico, Fumetto, Pixel, Neon, Museo e, alla Fiera, Schizzo (§7.2).
 - Nelle altre città 11 set nuovi, rimescolando accessori e sfondi della prima (§7.1).
 - Completare un set non dà bonus, solo un traguardo: 11 per i set della prima città più uno per averli tutti. Le carte messe nell'album non si possono togliere (§7.4).
+- Album con un posto per numero che raccoglie anche le singole varianti; il Raccoglitore tiene ciò che manca e lascia passare doppioni e copie. "Manca nell'album" guarda solo il numero (§6.4, §7.4).
+- A mano: l'Album è un librone su un leggio accanto al banco da lavoro, dove si porta il mazzetto e si sceglie da una griglia (§7.4).
+- Errori di stampa di valore diverso: nome ×3, Attacco/Difesa ×5, illustrazione capovolta ×7; li segnala solo l'Album, a cose fatte (§7.2, §7.4).
 - Moltiplicatori dei set per livello del negozio (§7.1) e curva di bilanciamento verso la villa (§8.1).
 - Sbustatori comprati una volta, tutti uguali, nessuno stipendio; scala di velocità poi bracci meccanici (§6.5, §9.6).
 - 3 richiami per qualunque negozio, in tutto e non per commesso; anche il controllore ne dà 1 alla volta (§4.3).
