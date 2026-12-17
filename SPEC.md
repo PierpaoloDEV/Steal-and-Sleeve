@@ -94,7 +94,7 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 **Aiuti nascosti, mai dichiarati**
 - **Orologio del primo giorno:** fermo sull'ora di apertura finché non svuoti le tasche nello Scivolo per la prima volta, oppure fino alla prima cacciata. Poi parte la giornata intera di 4 minuti, e da lì scorre anche con il Foglietto in mano.
 - **Segreta garantita:** la **prima sera**, una delle prime bustine aperte contiene sempre una Segreta (40 €). Solo quella sera: se torni a mani vuote, la perdi.
-- **Il potenziamento più economico costa al massimo 40 €.** Senza la Segreta, aprendo 16 bustine si resta sotto i 50 € circa 6 volte su 10 (simulazione, senza varianti); con la Segreta circa 1 volta su 100.
+- **Il potenziamento più economico costa al massimo 40 €.** È la **Giacca con tasche interne**; la prima sera si possono permettere anche Scarpe da ginnastica o Mani veloci (§9.0). Senza la Segreta, aprendo 16 bustine si resta sotto i 50 € circa 6 volte su 10 (simulazione, senza varianti); con la Segreta circa 1 volta su 100.
 
 **Partite successive:** una partita nuova ripete tutto uguale, senza tasto "salta" perché niente blocca il giocatore. Dopo il **cambio città** non c'è niente di tutto questo: né Foglietto, né orologio fermo, né Segreta garantita.
 
@@ -107,7 +107,7 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 - **A inizio strada c'è il tuo negozio**: davanti il locale (bancone, espositori per i clienti — §5.4), dietro il retrobottega/magazzino (§6).
 - **In fondo alla strada principale c'è la Villa in vendita**, l'obiettivo finale (§2.1).
 - Di fronte al tuo negozio c'è la **Ferramenta Industriale**, il negozio dove si comprano macchinari e nastri per il retrobottega (§6.3). Lì non si ruba: è un fornitore onesto e sorvegliatissimo. È aperta **solo la sera**, quando gli altri negozi sono chiusi.
-- All'inizio ci sono **2 negozi** da svaligiare. Ogni potenziamento "Nuovo negozio" aggiunge un lotto lungo la strada; quando la strada è piena si sblocca una **nuova via** (quartiere), fino a formare una piccola città (§9.4).
+- All'inizio ci sono **2 negozi** da svaligiare. Ogni potenziamento "Nuovo negozio" aggiunge un lotto lungo la strada; quando la strada è piena si sblocca una **nuova via** (quartiere), fino a formare una piccola città (§9.4). La prima strada tiene 8 negozi oltre al tuo.
 - Visuale: **prima persona** (serve per "mirare" la bustina e per lo stealth).
 
 ### 3.2 Timer della giornata
@@ -174,7 +174,7 @@ Ogni negozio ha una **scorta finita** di bustine e box, che si **rifornisce ogni
 Le scorte sono il "tetto" di quanto si può rubare in una giornata: a fine partita (20 negozi, quasi tutti di livello 5–6) la città contiene circa **27.000 bustine al giorno**. Gli strumenti qui sotto servono a portarsene via il più possibile.
 
 ### 3.8 Furti massicci
-Rubando una bustina alla volta si arriva a qualche decina di bustine al giorno. Per arrivare alle migliaia ci sono tre strumenti, in ordine di sblocco.
+Rubando una bustina alla volta si arriva a qualche decina di bustine al giorno. Per arrivare alle migliaia ci sono tre strumenti. Si sbloccano in quest'ordine: **aspiratore** (livello 3 del retrobottega), **Banda** (livello 3, con 2 ladri), **granata** (livello 4); vedi §9.0.
 
 #### A) Aspiratore (gadget)
 - Un aspirapolvere modificato, portato a spalla. Tieni premuto il tasto destro: aspira le bustine (e più avanti i box) davanti a te, in un **cono** di 60° fino al suo **raggio d'azione**.
@@ -548,13 +548,13 @@ Il tempo si spende solo quando la carta è buona: una Non comune si vede in meno
 
 Con più bustine insieme le carte normali piovono direttamente nel vassoio e quelle degli slot rari fanno la scalata una accanto all'altra. Da Ultra rara in su la scena va sempre a velocità normale.
 
-Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0, circa 0,9 s in raffica al livello 2, 0,2–0,3 s in raffica al livello 4. **Da bilanciare:** la raffica è molto più veloce dei primi sbustatori (4 bustine al minuto), quindi il livello 2 non deve arrivare prima che l'automazione serva a qualcosa.
+Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0, circa 0,9 s in raffica al livello 2, 0,2–0,3 s in raffica al livello 4. **Da bilanciare:** la raffica è molto più veloce dei primi sbustatori (4 bustine al minuto), quindi i livelli di Mani da prestigiatore arrivano uno alla volta insieme al retrobottega: 1 al livello 2, la raffica al 3, poi 3 e 5 bustine insieme al 4 e al 5 (§9.0). I prezzi devono lasciare utili gli sbustatori, che lavorano anche di giorno.
 
 ### 6.3 La Ferramenta Industriale (negozio dei macchinari)
 - È un negozio vero della strada, di fronte al tuo. Ci entri in prima persona, scegli dal catalogo al bancone e paghi.
 - I pezzi comprati finiscono nei **Pezzi da montare** (§6.1), il menu da cui li prendi per piazzarli; nel retrobottega non c'è nessuna area di consegna.
 - Un pezzo smontato torna nei Pezzi da montare; si può rivendere alla Ferramenta al 50%.
-- Il catalogo mostra anche i macchinari dei livelli futuri, con il lucchetto e il livello di retrobottega richiesto.
+- Il catalogo mostra anche i macchinari del **prossimo** livello di retrobottega, con il lucchetto. Di quelli ancora dopo non si vede niente, come nel menu dei potenziamenti (§9.0).
 - Potenziamento **Catalogo online**: compri direttamente dal menu dei Pezzi da montare senza attraversare la strada.
 
 | Macchinario | Cosa fa | Ingombro | Livello retrobottega | Prezzo indicativo |
@@ -836,11 +836,56 @@ In tutto **circa 16 ore** per la villa nella prima città.
 
 Tutti i potenziamenti si comprano **una volta** (o un livello alla volta) e restano per sempre, fino al cambio città (§9.8).
 
+### 9.0 Ordine di sblocco
+**Il livello del retrobottega sblocca tutto**, non solo i macchinari: ogni espansione (§6.1) apre un nuovo **gruppo** di potenziamenti, gadget, veicoli e complici. I livelli seguono le fasi del bilanciamento (§8.1).
+
+- **Dentro un gruppo si compra nell'ordine che si vuole**, e i gruppi vecchi restano sempre comprabili. Valgono solo i requisiti ovvi: un livello alla volta, e per potenziare una cosa bisogna averla.
+- **Per espandere bastano i soldi:** non serve aver comprato il resto del gruppo. Chi corre avanti apre poche bustine e se ne accorge da solo.
+- **Cosa si vede:** il menu dei potenziamenti e il catalogo della Ferramenta mostrano i gruppi sbloccati e il **prossimo**, con lucchetto, nome e requisito. Più avanti niente: granata, UFO e linea automatica restano sorprese.
+- **Il prossimo obiettivo:** l'espansione del retrobottega sta **sempre in cima al menu**, con una barra che mostra quanto manca, accanto a quella della villa.
+- **Dopo il cambio città** si riparte dal livello 1 con lo stesso ordine.
+
+Ogni riga si aggiunge alle precedenti:
+
+| Retrobottega | Furto | Magazzino | Vendita |
+|---|---|---|---|
+| **1** Stanzetta | Giacca con tasche interne, Scarpe da ginnastica, Mani veloci, **Guanti calamita** (3 m) | — | pickup (di partenza) |
+| **2** Stanza | Guanti calamita 5 m, Scarpe da running, Scarpe silenziose, Occhiali 1, Radar 1, Borsone, Monetina, Parlantina | nastri, baia di carico, scrivania, cassetta carte, sbustatori, Taglierino, Mani da prestigiatore 1, Deposito più grande | Furgone, **Apri il bancone** |
+| **3** Piccolo magazzino | **Aspiratore**, **Banda**, **Corriere** (bicicletta e motorino), Palo, Scarpe da corsa professionali, Occhiali 2, Radar 2, Faccia d'angelo, Grimaldello, Soffiata, Travestimento, Carrello della spesa, Saldi del giovedì | splitter e unione, nastri veloci, smistatore per rarità, raccoglitore, Guanti antiscivolo, Corso di formazione, Mani da prestigiatore 2 (raffica) | Camion, Insegna luminosa, Contatti all'ingrosso |
+| **4** Magazzino | **Granata**, **Drone**, Guanti calamita 8 m, Hacker, Compratore, Scarpe con le molle, Occhiali 3, Radar 3, Scontrino falso, Bocchettone largo | smistatore programmabile, nastro al veicolo, alimentatore espositori, Centralina, **duplicatore**, Macchinetta del caffè, Mani da prestigiatore 3, Catalogo online | Tir, Scaffale sigillati |
+| **5** Grande magazzino | Sciame di 2 droni, Risucchio potenziato, Scarpe a razzo, Radar 4 | **bracci meccanici** fino a Mk3, nastri express, Inchiostro olografico, Mani da prestigiatore 4 | Elicottero, Secondo veicolo, Arredo di lusso |
+| **6** Capannone | Drone cargo, Capobanda, Radar 5 | **linea di spacchettamento automatica** | UFO, Astronave, Boutique |
+| **7+** Capannone +1… | livelli infiniti (Scarpe a razzo +1, droni +1) | Overclock | Astronave +1… |
+
+**Fin dove si potenzia** ciò che ha tanti livelli, a seconda del retrobottega:
+
+| | Liv. 1 | Liv. 2 | Liv. 3 | Liv. 4 | Liv. 5 | Liv. 6 |
+|---|---|---|---|---|---|---|
+| Numero massimo di negozi | 2 | 4 | 6 | 8 | 14 | 20 |
+| Livello massimo di un negozio | 1 | 2 | 3 | 4 | 5 | 6 |
+| Durata della giornata (Sveglia presto) | 4 min | 5 min | 6 min | 7 min | 8 min | 10 min |
+| Aspiratore: raggio | — | — | 2,5 m | 4 m | 6 m | 9 m |
+| Aspiratore: potenza | — | — | 4/s | 8/s | 15/s | 15/s |
+| Aspiratore: sacco | — | — | +25 | +60 | +150 | +400 |
+| Aspiratore: silenziatore | — | — | — | ×2 | ×2 | ×1,5 |
+| Banda: ladri | — | — | 2 | 6 | 12 | 20 |
+| Banda: ritmo (bustine/min) | — | — | 3 | 6 | 10 | 15 |
+| Banda: probabilità di essere beccati | — | — | 20% | 10% | 10% | 5% |
+| Granata: raggio | — | — | — | 8 m | 12 m | 18 m |
+| Granata: cariche | — | — | — | 3 | 5 | 12 |
+| Granata silenziosa | — | — | — | liv. 1 | liv. 3 | liv. 4 |
+| Duplicatore: probabilità | — | — | — | 40% | 60% | 70% |
+| Duplicatore: qualità della copia | — | — | — | 60% | 60% | 70% |
+| Duplicatore: velocità | — | — | — | Mk1 | Mk2 | Mk3 |
+
+Giacca, Mani veloci, Deposito più grande e Contatti all'ingrosso crescono di qualche livello a ogni espansione: quanti, e a che prezzo, si fissa con il bilanciamento. I tetti della tabella vengono dalle fasi di §8.1 e vanno verificati con il simulatore.
+
 ### 9.1 Giocatore
 | Potenziamento | Effetto |
 |---|---|
 | **Giacca con tasche interne** (livelli) | +2 slot tasca per livello |
 | **Mani veloci** (livelli) | −15% tempo di furto per livello |
+| **Guanti calamita** (livelli, §9.1.4) | rubi a distanza, una bustina alla volta |
 | **Scarpe** (tier, §9.1.1) | +velocità di camminata e corsa |
 | **Radar delle rare** (livelli, §9.1.2) | probabilità che una bustina contenga una carta di valore |
 | **Occhiali speciali** (livelli, §9.1.3) | vedi i coni visivi |
@@ -891,6 +936,19 @@ All'inizio i coni visivi sono invisibili (§4.1). Gli occhiali si attivano/disat
 | 2 | anche la **periferia** (gialla) dei commessi |
 | 3 | anche i coni di **controllori e telecamere** |
 
+#### 9.1.4 Guanti calamita
+Il primo gadget: miri una bustina lontana, tieni premuto **E** come sempre e quella vola da te, in tasca.
+
+| Livello | Distanza | Retrobottega richiesto |
+|---|---|---|
+| 1 | 3 m | 1 |
+| 2 | 5 m | 2 |
+| 3 | 8 m | 4 |
+
+- **Una bustina alla volta**, con la stessa durata del furto a mano: Mani veloci vale anche qui.
+- **Silenziosi:** valgono le stesse regole del furto a mano, con coni, grazia e richiami (§4). L'aspiratore prende molto di più ma fa rumore, quindi i guanti restano utili nei negozi sorvegliati.
+- **Prezzo indicativo del primo livello: 120–150 €.** La prima sera si vedono già nel menu ma costano troppo: si comprano la seconda o la terza, dopo aver imparato a rubare da vicino.
+
 ### 9.2 Veicolo di vendita
 | Potenziamento | Effetto |
 |---|---|
@@ -910,10 +968,10 @@ All'inizio i coni visivi sono invisibili (§4.1). Gli occhiali si attivano/disat
 ### 9.4 Negozi e città
 | Potenziamento | Effetto |
 |---|---|
-| **Nuovo negozio** | aggiunge un negozio alla strada (livello 1) |
-| **Potenzia negozio X** (uno per volta, fino al livello 6 Megastore) | +livello: negozio più grande, set più costosi, più bustine e box (§3.7), **più sicurezza** (§4.4) |
-| **Nuova via** | sblocca un quartiere con nuovi lotti e un nuovo tema di negozi (fumetteria, edicola, centro commerciale, fiera del collezionismo) |
-| **Negozio speciale: Fiera** | evento settimanale con set esclusivi e sorveglianza altissima |
+| **Nuovo negozio** | aggiunge un negozio alla strada (livello 1). Al massimo 2, 4, 6, 8, 14 e 20 negozi ai livelli 1–6 del retrobottega |
+| **Potenzia negozio X** (uno per volta, fino al livello 6 Megastore, **mai oltre il livello del retrobottega**) | +livello: negozio più grande, set più costosi, più bustine e box (§3.7), **più sicurezza** (§4.4) |
+| **Nuova via** | sblocca un quartiere con nuovi lotti e un nuovo tema di negozi (fumetteria, edicola, centro commerciale, fiera del collezionismo). Con 8 negozi la prima strada è piena: le nuove vie arrivano ai livelli 5 e 6 del retrobottega |
+| **Negozio speciale: Fiera** | evento settimanale con set esclusivi e sorveglianza altissima; dal livello 6 del retrobottega |
 
 ### 9.5 Crew (complici che ti aiutano in strada, una tantum)
 | Complice | Effetto |
@@ -925,13 +983,13 @@ All'inizio i coni visivi sono invisibili (§4.1). Gli occhiali si attivano/disat
 | **Il Compratore** | NPC che compra legalmente per te dai negozi in cui sei stato cacciato |
 
 #### 9.5.1 Corriere e Droni (scala a tier)
-Servono a non dover tornare al tuo negozio ogni volta che hai le tasche piene. Corriere e droni **non entrano nei negozi**: ti aspettano fuori, quindi devi comunque uscire dalla porta.
+Servono a non dover tornare al tuo negozio ogni volta che hai le tasche piene. Corriere e droni **non entrano nei negozi**: il corriere arriva quando lo chiami, i **droni ti seguono per strada** e aspettano fuori dalla porta. Devi comunque uscire per dargli il carico.
 
 | Tier | Nome | Come funziona | Capienza per viaggio | Tempo di andata/ritorno |
 |---|---|---|---|---|
 | 1 | **Corriere** in bicicletta | premi un tasto fuori da un negozio: arriva pedalando, prende le tasche, torna allo Scivolo | tasche + 1 box | 40 s (cooldown) |
 | 2 | Corriere in motorino | come sopra, più veloce | tasche + 2 box | 25 s |
-| 3 | **Drone** | quando esci da un negozio con le tasche piene arriva **da solo**, ti svuota e vola allo Scivolo | tasche + 1 box | 20 s |
+| 3 | **Drone** | ti segue e aspetta fuori dal negozio; quando esci prende il carico **da solo** e vola allo Scivolo | tasche + 1 box | 20 s |
 | 4 | Sciame di 2 droni | due droni a turno: mentre uno torna, l'altro è già disponibile | tasche + 2 box ciascuno | 15 s |
 | 5 | Drone cargo | sollevano anche i box più grossi; 3 droni | tasche + 4 box ciascuno | 10 s |
 | 6+ | +1 drone, +velocità | — | — | −10% a livello |
@@ -974,6 +1032,8 @@ I **macchinari** si comprano alla Ferramenta (§6.3); qui ci sono i potenziament
 
 ### 9.7 Il tuo negozio (vendita ai clienti)
 Un'unica scala, un livello alla volta; i numeri di ogni livello sono in §5.4.
+
+Ogni livello chiede un'espansione del retrobottega: il livello 1 si sblocca con il retrobottega 2, il 5 con il 6 (§9.0).
 
 | Livello | Potenziamento | Effetto |
 |---|---|---|
@@ -1022,7 +1082,7 @@ La difficoltà sale alla 1ª, 2ª e 3ª ripartenza; **dalla 4ª in poi resta ugu
 
 **Fase sera**
 - Resoconto giornata (tabella animata, contatore che sale — molto "incrementale")
-- Menu potenziamenti a schede (Giocatore / Veicolo / Strada / Città / Crew / Magazzino / Clienti)
+- Menu potenziamenti a schede (Giocatore / Veicolo / Strada / Città / Crew / Magazzino / Clienti); in cima, sempre, la prossima espansione del retrobottega e la villa con le loro barre; si vedono solo i gruppi sbloccati e il prossimo con il lucchetto (§9.0)
 - Banco da lavoro (strappo, scalata delle stelle, raffica: §6.2)
 - Schermata di conferma partenza del veicolo, e pannello regole della Centralina
 - Catalogo della Ferramenta (al bancone del negozio, o dal Catalogo online)
@@ -1098,7 +1158,7 @@ res://
 
 ### 12.3 Dati come Resource
 - `CardSetData` (nome, tema, palette, n. carte, prezzo, seed, livello minimo negozio)
-- `UpgradeData` (id, categoria, costo base, crescita, livello max, effetto, prerequisiti)
+- `UpgradeData` (id, categoria, costo base, crescita, livello max, effetto, livello di retrobottega richiesto per ogni livello, prerequisito)
 - `ShopData` (livello, superficie, scorta di bustine e box, set in vendita, sorveglianza, punti chiave)
 - `CustomerType` (aspetto, moltiplicatore prezzo, frequenza, livello del negozio richiesto)
 - `MyShopLevel` (espositori, clienti al minuto, novità, prezzo, scena del locale)
@@ -1235,6 +1295,9 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + variante 
 - Apertura delle bustine a mano: strappo con il mouse, carte normali distribuite da sole, scalata delle stelle sulla carta dello slot raro; raffica con freno da Ultra rara in su (§6.2).
 - Costruzione nel retrobottega in prima persona, griglia intorno al mirino; pezzi comprati nel menu dei Pezzi da montare, niente area di consegna; curve automatiche, nessun pezzo curva; macchinari con ingresso dietro e uscita davanti tranne la scrivania sbustatore; si ruotano anche da piazzati; i nastri trascinano il giocatore; colli di bottiglia solo a vista (§6.1).
 - Salvataggio solo automatico; chi esce di giorno ricomincia la giornata da quando ha girato il cartello, di sera riprende dal punto esatto. 3 partite separate, nessun ritorno a giorni passati, copie nascoste delle ultime 3 mattine solo per i file rovinati (§12.5).
+- Ordine di sblocco: il livello del retrobottega apre tutti i gruppi di potenziamenti, dentro un gruppo si compra liberamente e per espandere bastano i soldi; si vede solo il prossimo gruppo. Aspiratore → Banda → granata. Un negozio non supera mai il livello del retrobottega (§9.0).
+- Guanti calamita: primo gadget, rubano a distanza una bustina alla volta e in silenzio (§9.1.4).
+- I droni ti seguono per strada e aspettano fuori dai negozi (§9.5.1).
 - Lingue: IT, EN, ES, FR, DE, PT-BR al lancio (§11).
 
 **Aperte:**

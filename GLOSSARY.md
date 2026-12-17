@@ -145,6 +145,10 @@ _Evita_: beccato, scoperto
 Ciò che fa scattare una telecamera quando riprende un furto: il commesso più vicino corre verso il giocatore e, se lo raggiunge, gli dà un **Richiamo**.
 _Evita_: allerta, flagrante (che è l'essere visti da una persona)
 
+**Guanti calamita**:
+Il gadget con cui si ruba a distanza una **Bustina** alla volta, in silenzio.
+_Evita_: guanti antiscivolo (che sono un **Potenziamento** degli **Sbustatori**), telecinesi
+
 **Granata risucchiatutto**:
 Il gadget da lanciare in un **Negozio** che apre un **Vortice** e manda allo **Scivolo** le **Bustine** e i **Box** nel suo raggio.
 _Evita_: bomba, granata aspirante
@@ -202,6 +206,10 @@ _Evita_: tutorial, missioni, diario
 **Potenziamento**:
 Un miglioramento permanente comprato con i soldi (fino al **Cambio città**).
 _Evita_: upgrade, abilità
+
+**Gruppo**:
+L'insieme di **Potenziamenti**, macchinari, gadget e complici che un'espansione del **Retrobottega** rende comprabili.
+_Evita_: fase (che è una tappa del bilanciamento), tier, albero
 
 **Sbustatore**:
 Un dipendente che apre **Bustine** a una scrivania del **Retrobottega**; si compra una volta sola.
