@@ -206,6 +206,10 @@ _Evita_: stock, inventario
 Il mezzo parcheggiato dietro il **Retrobottega** che porta la merce al grossista; parte dal pickup e arriva all'astronave.
 _Evita_: pickup (che è solo il primo veicolo), furgone
 
+**Saturazione**:
+Il calo di prezzo che il grossista applica alle **Carte** uguali vendute nello stesso giorno; si azzera ogni mattina.
+_Evita_: inflazione, svalutazione, domanda (che è l'oscillazione giornaliera del prezzo)
+
 **Cliente**:
 Un personaggio che entra nel **Tuo negozio** durante la **Giornata** e compra a caso dagli **Espositori**, pagando più del grossista.
 _Evita_: compratore, acquirente
