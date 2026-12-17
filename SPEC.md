@@ -68,7 +68,7 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
   - **Continua in questa città**: gioco libero, nessun limite;
   - **Cambia città**: il prestigio (§9.8), con conferma perché alla città vecchia non si torna. **Si sblocca solo comprando l'obiettivo finale.**
 
-**Un obiettivo diverso per ogni città** (tutti finiscono in una **Bacheca dei trofei** nel tuo negozio):
+**Un obiettivo diverso per ogni città** (ognuno lascia un **modellino 3D** sulla **Mensola dei trofei**, nel locale davanti del tuo negozio, dove la vedono anche i clienti; non è la Bacheca del banco da lavoro, §2.3):
 
 | Città | Obiettivo finale |
 |---|---|
@@ -97,6 +97,50 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 - **Il potenziamento più economico costa al massimo 40 €.** È la **Giacca con tasche interne** (35 €); la prima sera si possono permettere anche Scarpe da ginnastica o Mani veloci (§9.0). Senza la Segreta, aprendo 16 bustine si resta sotto i 50 € circa 6 volte su 10 (simulazione); con la Segreta quasi mai.
 
 **Partite successive:** una partita nuova ripete tutto uguale, senza tasto "salta" perché niente blocca il giocatore. Dopo il **cambio città** non c'è niente di tutto questo: né Foglietto, né orologio fermo, né Segreta garantita.
+
+### 2.3 Le Polaroid sulla Bacheca
+Il gioco fotografa da solo i momenti importanti e appende le **Polaroid** alla **Bacheca** sopra il banco da lavoro. Sono solo ricordi: nessun vantaggio. Il giocatore non ha una macchina fotografica.
+
+**I 15 momenti**, ognuno fotografato **solo la prima volta nella partita** (non di nuovo in ogni città), tranne l'ultimo:
+
+| # | Momento |
+|---|---|
+| 1 | prima bustina rubata |
+| 2 | prima Segreta (garantita la prima sera, §2.2, se torni con delle bustine) |
+| 3 | prima Leggendaria |
+| 4 | prima Full art |
+| 5 | prima Bustina d'oro |
+| 6 | prima cacciata |
+| 7 | prima fuga riuscita con la sirena che suona |
+| 8 | prima Granata risucchiatutto |
+| 9 | primo macchinario acceso |
+| 10 | primo Sbustatore |
+| 11 | primo Riccone |
+| 12 | prima asta illegale |
+| 13 | primo set completato |
+| 14 | retrobottega all'ultimo livello |
+| 15 | **ogni obiettivo finale** (villa, yacht, castello, isola): uno per città |
+
+- **Gli errori di stampa non hanno una foto:** il gioco non li segnala (§7.2) e la foto li svelerebbe.
+- **Due momenti insieme** (es. la prima Segreta è anche la prima Full art): una sola foto, quella del momento più raro; l'altro resta disponibile per la prossima occasione.
+- **Carte trovate dai macchinari:** valgono anche se non ci sei. In posa c'è chi ha aperto la bustina: lo **Sbustatore con la carta in mano**, tutto fiero, o il macchinario che la regge. Le copie del Duplicatore non valgono.
+
+**Cosa si vede:** una scena in posa **vista da fuori**, preparata per ogni momento, con il tuo personaggio e gli elementi veri della partita (la carta trovata, il negozio giusto). Es. la cacciata è ripresa dalla telecamera del negozio mentre ti trascinano fuori. Sul bordo bianco c'è una scritta a penna con il giorno: "Giorno 6, non volevano farmi uscire".
+
+**Quando compare**
+- **Momento di giorno:** nessun avviso mentre rubi; la trovi già appesa la sera.
+- **Momento di sera:** clic, un lampo leggero, e la foto si appende e si sviluppa in pochi secondi. Non ferma niente.
+- Nessuna riga nel resoconto serale e nessun elenco dei momenti mancanti: si scoprono per caso.
+
+**Posti e scatola**
+- Sulla Bacheca ci sono **12 posti**; il Foglietto ha il suo angolo e non ne occupa.
+- Le foto nuove si appendono da sole nel primo posto libero. Se la Bacheca è piena finiscono nella **scatola** lì accanto: nessuna foto si perde.
+- Con il tasto di interazione la Bacheca va in primo piano: si ingrandisce una foto, la si trascina in un altro posto, la si mette nella scatola o la si scambia con una della scatola. I posti possono restare vuoti.
+- Nessuna esportazione sul PC: chi vuole fa uno screenshot.
+
+**Cambio città:** Bacheca e scatola vengono con te. Alla città vecchia non si torna, quindi le foto sono il ricordo che ne resta.
+
+**Salvataggio:** si salvano solo i dati (momento, giorno, città, carta o negozio, chi è in posa, posto), mai le immagini: le foto si ridisegnano al caricamento, come le carte. Se esci di giorno e la giornata ricomincia, spariscono anche le sue foto e quei momenti tornano disponibili (§12.5).
 
 ---
 
@@ -1342,6 +1386,7 @@ Chi compra invece di rubare impiega circa 22 ore nella 2ª, 3ª e 4ª città e 1
 - Costruzione nel retrobottega in prima persona (griglia per terra intorno al mirino, anteprima verde/rossa) e tablet dei Pezzi da montare (Tab, lista per livello, scheda Ferramenta col Catalogo online)
 - Pannello dello Smistatore programmabile: tre cassette e gli adesivi da trascinarci sopra (§6.4)
 - Album collezione
+- Bacheca in primo piano: 12 Polaroid da guardare, spostare e scambiare con la scatola (§2.3)
 - Impostazioni (lingua, audio, sensibilità mouse)
 
 **Menu principale e pausa**
@@ -1450,7 +1495,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - **Ricaricare non cambia la fortuna:** contenuto delle bustine e stato del generatore casuale sono nel salvataggio (§6.7, §12.4).
 
 **Partite**
-- **3 partite**, del tutto separate: anche Notorietà, trofei e Album sono della singola partita. Una partita nuova parte da zero. In comune ci sono solo le impostazioni (lingua, audio, sensibilità).
+- **3 partite**, del tutto separate: anche Notorietà, trofei, Polaroid e Album sono della singola partita. Una partita nuova parte da zero. In comune ci sono solo le impostazioni (lingua, audio, sensibilità).
 - Il cambio città continua nella stessa partita e alla città vecchia non si torna.
 - Cancellare una partita chiede conferma.
 
@@ -1479,7 +1524,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - I sorgenti `.blend` stanno **fuori** da `res://` (per esempio in `blender/` alla radice del repo), altrimenti Godot prova a importarli da solo.
 - L'import funziona anche headless (`godot --headless --path . --import`), quindi la pipeline può girare in CI.
 
-**Lista asset iniziale (MVP):** scaffale, bancone, vetrinetta con anta, specchio antitaccheggio, porta del negozio, facciata negozio (modulare con insegna), il tuo negozio (locale + retrobottega), scivolo, deposito, banco da lavoro, bacheca, foglietto, strada/marciapiede, pickup, bustina, box, chiave, personaggio commesso.
+**Lista asset iniziale (MVP):** scaffale, bancone, vetrinetta con anta, specchio antitaccheggio, porta del negozio, facciata negozio (modulare con insegna), il tuo negozio (locale + retrobottega), scivolo, deposito, banco da lavoro, bacheca, polaroid, scatola delle foto, foglietto, strada/marciapiede, pickup, bustina, box, chiave, personaggio commesso.
 **Dopo:** Ferramenta Industriale, nastro (dritto e curva), baia di carico, scrivania, braccio meccanico, smistatori, cassetta carte, espositori, clienti, corriere in bici, drone, veicoli (furgone, camion, tir, elicottero, UFO, astronave).
 
 ---
@@ -1548,6 +1593,8 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Coni invisibili all'inizio, visibili con gli Occhiali speciali; i muri li bloccano anche negli occhiali (§9.1.3).
 - Il gioco è rubare; giocare comprando è possibile ma molto più difficile e lungo circa il doppio, e il gioco non lo spiega (§3.5).
 - Primo giorno: un Foglietto con cinque cose da fare, staccato dalla Bacheca; il gioco dice cosa fare e con quale tasto, mai come. Orologio fermo fino al primo Scivolo, Segreta garantita solo la prima sera (§2.2).
+- Bacheca con 12 Polaroid scattate in automatico: 14 momenti la prima volta nella partita più ogni obiettivo finale, in posa e viste da fuori; le altre nella scatola. Nessun vantaggio, seguono il giocatore nel cambio città (§2.3).
+- I trofei delle città stanno sulla Mensola dei trofei, nel locale davanti, separata dalla Bacheca (§2.1).
 - Obiettivo finale: comprare la villa in fondo alla strada (60 M €); sblocca il cambio città; un trofeo diverso per città (§2.1).
 - Prestigio con difficoltà crescente, tetto alla 3ª ripartenza; città più dure ma più brevi, da 17 ore a circa 7 (§9.8).
 - Notorietà: quantità fissa per l'obiettivo finale più un bonus velocità a fasce di giorni; niente in più per chi resta a fare soldi (§9.8).

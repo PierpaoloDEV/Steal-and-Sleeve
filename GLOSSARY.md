@@ -119,8 +119,12 @@ Lo spazio dietro il **Tuo negozio**, a griglia, che cresce di livello fino a div
 _Evita_: magazzino (come nome del luogo), base, fabbrica
 
 **Bacheca**:
-Il pannello appeso sopra il banco da lavoro nel **Retrobottega**, dove sta il **Foglietto**.
-_Evita_: lavagna, bacheca dei trofei (che raccoglie gli **Obiettivi finali** delle città)
+Il pannello appeso sopra il banco da lavoro nel **Retrobottega**, dove stanno il **Foglietto** e le **Polaroid**.
+_Evita_: lavagna, bacheca dei trofei (che è la **Mensola dei trofei**)
+
+**Mensola dei trofei**:
+La mensola nel locale davanti del **Tuo negozio** con un modellino per ogni **Obiettivo finale** comprato.
+_Evita_: bacheca dei trofei, vetrina
 
 **Scivolo**:
 Il punto all'ingresso del **Tuo negozio** dove si svuotano tasche e sacco; ciò che ci entra finisce nel **Deposito**.
@@ -233,6 +237,10 @@ _Evita_: asta del sabato
 **Traguardo**:
 Il riconoscimento per aver fatto qualcosa di particolare, come completare un **Set** nell'**Album**; non dà nessun vantaggio.
 _Evita_: achievement, obiettivo (che è l'**Obiettivo finale**), trofeo
+
+**Polaroid**:
+La foto di un momento importante della **Partita**, scattata in automatico e appesa alla **Bacheca**; è solo un ricordo e segue il giocatore nel **Cambio città**.
+_Evita_: screenshot, trofeo, **Traguardo** (che è un riconoscimento)
 
 **Foglietto**:
 La lista a penna delle cinque cose da fare il primo giorno, che il giocatore tiene in mano finché non le ha completate.
