@@ -15,3 +15,7 @@ Stesso retrobottega (livello 3, 10×8 celle) e stesso modo di piazzare (griglia 
 **Altri tasti:** O Catalogo online sì/no, [ ] livello del retrobottega (per vedere i pezzi che si sbloccano), H nasconde l'aiuto, Esc libera il mouse.
 
 Screenshot automatici: `godot --path prototypes/build_kit_menu -- shot` (salva in `screenshots/`).
+
+## Esito
+
+Scelta la **C · Tablet in mano**: Tab tira fuori il tablet, lista per livello del retrobottega con i livelli futuri bloccati in fondo, scheda Ferramenta per comprare con il Catalogo online. A e B sono rimaste com'erano.
