@@ -760,8 +760,7 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 
 ### 7.1 Set (espansioni)
 - Ogni set ha nome, tema, colori, stile grafico (§7.2), prezzo della bustina e livello di negozio in cui si trova. **Ogni set ha 120 carte.**
-- Esempi di set: *"Mostri del Condominio"*, *"Verdure Arrabbiate"*, *"Leggende del Parcheggio"*, *"Spazio Profondo Low-Cost"*.
-- **11 set per città**: 1 al livello 1 (il set base), 2 per ogni livello dal 2 al 5, 2 della Fiera.
+- **11 set per città**: 1 al livello 1 (il set base), 2 per ogni livello dal 2 al 5, 2 della Fiera. Quelli della prima città sono elencati più sotto.
 - Più il negozio è potenziato, più vale il set che vende:
 
 | Livello del negozio | Moltiplicatore del set | Prezzo bustina | Prezzo box (12 bustine) |
@@ -800,10 +799,68 @@ Simulazione con le probabilità di §7.2, jolly e Bustine d'oro compresi. Nel se
 - Vende **un solo set per volta**: i suoi 2 set si alternano, uno a settimana. Svuotandola basta in media una Fiera per completarne uno; tra lo sblocco e la villa ce ne sono circa 5.
 - I suoi set sono esclusivi: non compaiono mai tra le Vecchie edizioni, e la Fiera non ha quello scaffale.
 
-**Le altre città.** Ogni città ha **11 set nuovi** (nomi, temi, colori e carte), con le stesse regole e gli stessi stili per livello. I 66 modelli propri dei set (§7.2) si fanno solo per la prima città; nelle altre accessori e sfondi si rimescolano, quindi i set nuovi non finiscono mai.
+**Gli 11 set della prima città.** Si parte da casa e ci si allontana sempre di più, con temi adatti allo stile del livello (§7.2):
+
+| Livello | Set | Sigla | 5 accessori in testa | Sfondo |
+|---|---|---|---|---|
+| 1 (base) | **Mostri del Condominio** | CON | antenna TV, vaso di gerani, bigodini, cassetta della posta, zerbino | pianerottolo con porte e ascensore guasto |
+| 2 | **Verdure Arrabbiate** | VER | ciuffo di carota, picciolo di pomodoro, foglia di cavolo, carciofo, peperoncino | orto sotto un temporale |
+| 2 | **Leggende del Parcheggio** | PAR | cono stradale, lampeggiante, volante, semaforo, ruota di scorta | parcheggio con strisce e sbarra |
+| 3 | **Elettrodomestici in Rivolta** | ELE | tostapane con fette, ventilatore, frullatore, asciugacapelli, oblò di lavatrice | cucina sottosopra |
+| 3 | **Impiegati dell'Oltretomba** | OLT | pila di pratiche, cuffie da centralino, candela, timbro, tazza di caffè | ufficio tra le fiamme con la macchinetta dei numeri |
+| 4 | **Spazio Profondo Low-Cost** | SPA | parabola, razzo di cartone, pianeta con anello, valigia legata, casco con lo sconto | pista di lancio scassata tra le stelle |
+| 4 | **Discoteca degli Abissi** | ABI | lanterna da pescatrice, medusa, corallo, conchiglia, palla da discoteca | pista da ballo sul fondo del mare |
+| 5 (e 6) | **Divinità in Pensione** | DIV | corona d'alloro, fulmine, tempietto, berretto da notte, aureola storta | Olimpo con panchina e piccioni |
+| 5 (e 6) | **Nobili al Verde** | NOB | parrucca incipriata, corona col cerotto, cilindro bucato, piume di struzzo, salvadanaio rotto | salone vuoto con i segni dei quadri venduti |
+| Fiera | **Scarabocchi dell'Ultimo Banco** | SCA | aeroplanino, cappello di carta, matita spezzata, mappamondo, mela | lavagna piena di formule sbagliate |
+| Fiera | **Invenzioni Mai Funzionate** | INV | ingranaggio, lampadina spenta, elica, imbuto, molla | officina piena di fumo |
+
+Colori di partenza, da provare con gli stili (al Neon, al Museo e allo Schizzo si vedono meno). I primi 5 sono della creatura, gli ultimi 2 dello sfondo:
+
+| Set | Creatura | Sfondo |
+|---|---|---|
+| CON | `c4563f` mattone, `7a6bb0` viola, `d9a441` ocra, `5f8f86` salvia, `b5657c` malva | `f2c9a0`, `d9906a` pesca |
+| VER | `e0662f` arancio, `c8333a` rosso, `6a9a3a` verde, `7d4a8c` melanzana, `e3c04a` giallo | `dcecae`, `8fbf5a` verde chiaro |
+| PAR | `e2574c` rosso, `3f78b5` blu, `e8b63a` giallo, `50585f` antracite, `58a87a` verde | `c3cbd6`, `7d8aa0` grigio asfalto |
+| ELE | `7fcfb0` menta, `f3e6c4` crema, `d8453e` rosso, `e79a4b` arancio, `5b6770` acciaio | `bfe3f2`, `79b6d6` azzurro |
+| OLT | `7f9183` grigio-verde, `8c2f3f` bordeaux, `e6dcc3` osso, `4d4a57` inchiostro, `c99b3f` ottone | `d9692b`, `7a2d1a` arancio scuro |
+| SPA | `58c9b9` turchese, `e06fa8` rosa, `8fd14f` lime, `f09a3e` arancio, `7fa5f0` azzurro | `4a3f86`, `1f1b46` viola scuro |
+| ABI | `3fd6e8` ciano, `e84fc0` magenta, `f5dc4a` giallo, `7d6cf0` viola, `4fe0a0` verde acqua | `1b3a6b`, `0b1a38` blu notte |
+| DIV | `f1e9d8` avorio, `d9b24a` oro, `9cc9e6` celeste, `c9a9c9` lilla, `a9b88a` ulivo | `d6ecf8`, `93c4e8` azzurro cielo |
+| NOB | `7c2f6b` porpora, `e8c4c4` cipria, `b59a55` oro spento, `4a5a86` blu reale, `9a3d3d` granata | `3f6b54`, `213d30` verde bottiglia |
+| SCA | `2f55b5` blu penna, `d83a3a` rosso correzione, `f2c93a` giallo, `4f9a5a` verde, `6b6b6b` grafite | `fbfaf2`, `c9d8ea` foglio a quadretti |
+| INV | `c0723f` rame, `5fb8a8` verde acqua, `9a4a2a` ruggine, `d8b04a` ottone, `6f7a85` ferro | `3f6fae`, `234678` blu da progetto |
+
+**Le altre città.** Ogni città ha **11 set nuovi** (nomi, colori e carte), con le stesse regole e gli stessi stili per livello. I 66 modelli propri dei set (§7.2) si fanno solo per la prima città; nelle altre si rimescolano così:
+- Ogni set si divide in due metà. Il **chi** porta i 5 accessori, i colori della creatura e 5 titoli; il **dove** porta lo sfondo, i suoi colori e altri 5 titoli. I singoli accessori non si mescolano tra loro, così ogni set ha un tema riconoscibile.
+- Ogni città abbina ciascun chi a un dove diverso; in una città ogni chi e ogni dove compare **una volta sola**. Il nome dice cosa si vede: "Verdure del Condominio" ha gli accessori delle verdure sullo sfondo del condominio.
+- Le coppie della prima città non tornano. Restano 110 set nuovi, cioè **10 città senza ripetizioni** (~77 ore dopo la prima); poi gli abbinamenti ricominciano, ma con carte diverse.
+- **Come si calcola:** con i chi e i dove numerati da 0 a 10 nell'ordine della tabella, il chi `i` va con il dove `(i + s) mod 11`, dove `s` è uno spostamento da 1 a 10 diverso in ogni città. L'ordine degli spostamenti e il livello a cui finisce ogni set vengono dal seed della partita.
+- Lo stile dipende solo dal livello, quindi le verdure possono tornare al neon o in marmo. La sigla del set è quella del suo chi.
+- I set **non dipendono dal tema della città** (§9.8), che riguarda strada e obiettivo finale.
+
+| Prima città | Chi | Dove |
+|---|---|---|
+| Mostri del Condominio | Condòmini | del Condominio |
+| Verdure Arrabbiate | Verdure | dell'Orto |
+| Leggende del Parcheggio | Automobilisti | del Parcheggio |
+| Elettrodomestici in Rivolta | Elettrodomestici | in Rivolta |
+| Impiegati dell'Oltretomba | Impiegati | dell'Oltretomba |
+| Spazio Profondo Low-Cost | Alieni | in Orbita Low-Cost |
+| Discoteca degli Abissi | Pesci | in Discoteca |
+| Divinità in Pensione | Divinità | in Pensione |
+| Nobili al Verde | Nobili | al Verde |
+| Scarabocchi dell'Ultimo Banco | Scolari | dell'Ultimo Banco |
+| Invenzioni Mai Funzionate | Inventori | da Collaudare |
+
+I nomi della prima città sono scritti a mano. Nella tabella i chi sono sempre nomi plurali e i dove sempre complementi che non cambiano, così ogni coppia è corretta in tutte le lingue con soli 22 pezzi da tradurre. Altri esempi: "Divinità del Parcheggio", "Pesci in Pensione", "Alieni dell'Ultimo Banco".
+
+**Uguali per tutti o no.** Le carte della prima città sono **identiche in ogni partita e per ogni giocatore** (seed fisso): due amici possono parlare della stessa Leggendaria. Dalla seconda città abbinamenti e carte cambiano da partita a partita.
 
 ### 7.2 Carta
-- **Nome**: parola inventata da sillabe (uguale in tutte le lingue) + titolo tradotto dal tema del set (es. "Brontolauro il Furibondo" / "Brontolauro the Furious").
+- **Nome**: parola inventata da sillabe (uguale in tutte le lingue) + titolo tradotto dal tema del set (es. "Brontolauro il Furibondo" / "Brontolauro the Furious"). Dentro un set nessun nome inventato si ripete.
+- **Titoli: 10 per set**, 5 legati al chi ("Mai Lessato") e 5 al dove ("senza Ascensore"), così si rimescolano anche loro nelle altre città (§7.1). Sono 110 in tutto; ognuno torna su circa 12 carte del set.
+- **Frasi buffe:** solo le **Segrete e Leggendarie della prima città** (122 carte) hanno una frase comica scritta a mano, che si legge nell'Album (§7.4) e non sulla carta, dove non c'è spazio. Nessuna carta ha effetti o mosse: nel gioco non si combatte.
 - **Creatura/illustrazione**: modellino 3D low-poly assemblato da parti modulari modellate in Blender, su una pedana con lo sfondo del set.
   - **Parti comuni a tutti i set:** 8 corpi, 8 paia di occhi, 8 bocche, 8 corna/orecchie (32 modelli), più pose delle braccia, motivo sul corpo, sopracciglia e proporzioni variabili.
   - **Parti proprie di ogni set:** 5 accessori da mettere in testa, 1 sfondo e la palette di colori. Un set della prima città costa quindi 6 modelli (66 in tutto); nelle città successive si rimescolano (§7.1).
@@ -828,6 +885,8 @@ Simulazione con le probabilità di §7.2, jolly e Bustine d'oro compresi. Nel se
   - **da 1 a 6 stelle** ripetono la rarità, così non si legge solo dal colore;
   - colori: Comune grigio, Non comune verde, Rara blu, Ultra rara viola, Segreta rosso, Leggendaria oro.
 - **Come si genera:** tutto parte dal seed della carta, quindi la stessa carta è sempre uguale. La creatura si fotografa con un `SubViewport`, la carta si disegna **una volta sola** e diventa una texture con mipmap, riusata da tutte le sue copie in scena. Nel prototipo: circa 20–45 ms per carta, quindi va fatto in anticipo e poche carte per fotogramma, non al momento dell'apertura. L'inquadratura si adatta all'altezza della creatura, così l'accessorio non finisce sotto il nome.
+  - **Memoria:** le 1.320 carte di una città occuperebbero ~2,6 GB non compresse (~2 MB l'una), quindi si tengono caricate solo le texture che servono in quel momento e si liberano le altre.
+  - I tempi sono misurati su una scheda video potente (RX 6800 XT): vanno provati su PC più deboli. Se servisse, le illustrazioni della prima città, uguali per tutti, si possono preparare prima e includere nel gioco.
 - **Rarità** e probabilità. Una bustina ha 5 carte: **3 carte normali**, sempre Comuni, **1 jolly** e **1 slot raro**:
 
 | Rarità | Jolly | Slot raro | Bustina d'oro (ogni carta) | Valore base (set base) |
@@ -860,6 +919,7 @@ Simulazione con le probabilità di §7.2, jolly e Bustine d'oro compresi. Nel se
   - Se hai già l'olografica, la versione normale non porta niente di nuovo e non entra. Le copie non entrano mai (§6.8).
   - Le varianti non servono a completare il set e non hanno contatori né traguardi.
 - **Cosa si vede in un posto:** la carta più preziosa; un clic sfoglia le altre. Un'errata ha l'etichetta **"ERRORE DI STAMPA"** con il tipo e il valore (es. "nome storpiato ×3"), che compare **solo dopo** averla messa: così a volte scopri di averne una quando non puoi più venderla.
+- **Frase buffa:** le Segrete e le Leggendarie della prima città ne mostrano una sotto la carta, solo quando il loro posto è riempito (§7.2).
 - **Il Raccoglitore** (§6.3) tiene le carte che possono entrare e lascia passare le altre, doppioni e copie compresi, sul nastro davanti. Se davanti non c'è un nastro, o è pieno, si ferma alla prima carta da far passare. Non ha impostazioni: per scegliere cosa collezionare c'è lo smistatore. In linea da solo si tiene anche le varianti che mancano.
 
 **Mettere le carte a mano**
@@ -1305,7 +1365,7 @@ Ogni livello chiede un'espansione del retrobottega: il livello 1 si sblocca con 
 
 ### 9.8 Meta-progressione (prestigio) — per il loop infinito
 - **"Cambia città"**: si sblocca dopo aver comprato l'obiettivo finale della città (§2.1). Ricominci in una nuova città (si azzerano negozi, soldi, magazzino, potenziamenti) guadagnando **Notorietà**.
-- Ogni città ha un tema e 11 set nuovi per tutti (§7.1), che rinnovano la collezione: non sono un bonus da comprare.
+- Ogni città ha un tema e 11 set nuovi (§7.1), indipendenti dal tema, che rinnovano la collezione: non sono un bonus da comprare.
 - Si riparte sempre dal retrobottega 1, con lo stesso ordine di sblocco (§9.0). I bonus possono dare in anticipo un singolo pezzo, mai un'espansione.
 - **Ogni città è più dura ma più breve:** circa 17 ore la prima, poi ~10, ~9, ~9 e ~7 dalla 5ª in poi.
 
@@ -1425,7 +1485,7 @@ Chi compra invece di rubare impiega circa 22 ore nella 2ª, 3ª e 4ª città e 1
 **Come si fa in Godot:**
 - Tutti i testi dell'interfaccia passano da `tr()` fin dal primo giorno; traduzioni in un file CSV (una colonna per lingua) importato da Godot.
 - Lingua scelta automaticamente da quella del sistema, modificabile nelle impostazioni.
-- I nomi delle carte sono parole inventate (uguali in ogni lingua); si traducono solo titoli, tipi, nomi dei set e descrizioni.
+- I nomi delle carte sono parole inventate (uguali in ogni lingua); si traducono solo i 110 titoli, i tipi, i nomi dei set (11 della prima città più 22 pezzi per le altre, §7.1) e le 122 frasi buffe dell'Album (§7.2).
 - Lasciare spazio nei layout: tedesco e francese sono in media 30% più lunghi dell'italiano.
 
 ---
@@ -1473,7 +1533,8 @@ res://
 | `EventBus` | segnali globali (furto riuscito, flagrante, cacciata, tasche svuotate, vendita…) |
 
 ### 12.3 Dati come Resource
-- `CardSetData` (nome, tema, palette, stile grafico, numero di carte per rarità, prezzo, seed, livello del negozio)
+- `CardSetData` (nome, chi, dove, sigla, stile grafico, numero di carte per rarità, prezzo, seed, livello del negozio)
+- `SetSubject` (il chi: nome plurale, 5 accessori, 5 colori, 5 titoli) e `SetPlace` (il dove: complemento, sfondo, 2 colori, 5 titoli)
 - `UpgradeData` (id, categoria, costo base, crescita, livello max, effetto, livello di retrobottega richiesto per ogni livello, prerequisito)
 - `ShopData` (livello, superficie, scorta di bustine e box, set in vendita, quota di Vecchie edizioni, sorveglianza, punti chiave)
 - `CustomerType` (aspetto, moltiplicatore prezzo, frequenza, livello del negozio richiesto)
@@ -1482,7 +1543,7 @@ res://
 - `VehicleData` (tier, capienza, tempo di viaggio, prezzo, scena)
 - `DifficultyCurve` (moltiplicatori del prestigio)
 
-Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti + copia/originale + già duplicata`; tutto il resto è rigenerato dal seed.
+Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti + copia/originale + già duplicata`; tutto il resto è rigenerato dal seed: fisso per la prima città, per le altre ricavato dal seed della partita (salvato) e dal numero della città.
 
 ### 12.4 Sistemi chiave
 - **Player**: `CharacterBody3D` prima persona, `RayCast3D` dalla camera per l'interazione.
@@ -1598,7 +1659,10 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Set vecchi sul 20% degli scaffali, "Vecchie edizioni": un solo set al giorno per negozio, a caso (§7.1).
 - Fiera: 2 set esclusivi che si alternano, uno a settimana (§7.1).
 - Uno stile grafico per livello: Classico, Fumetto, Pixel, Neon, Museo e, alla Fiera, Schizzo (§7.2).
-- Nelle altre città 11 set nuovi, rimescolando accessori e sfondi della prima (§7.1).
+- Gli 11 set della prima città, con nomi, accessori, sfondi e colori (§7.1).
+- Nelle altre città 11 set nuovi, abbinando un chi (accessori) a un dove (sfondo) diverso: 10 città senza ripetizioni, indipendenti dal tema della città (§7.1).
+- Prima città identica per tutti i giocatori, le altre diverse in ogni partita (§7.1).
+- 10 titoli per set; frasi buffe solo per le 122 Segrete e Leggendarie della prima città, nell'Album; nessun effetto sulle carte (§7.2).
 - Completare un set non dà bonus, solo un traguardo: 11 per i set della prima città più uno per averli tutti. Le carte messe nell'album non si possono togliere (§7.4).
 - Album con un posto per numero che raccoglie anche le singole varianti; il Raccoglitore tiene ciò che manca e lascia passare doppioni e copie. "Manca nell'album" guarda solo il numero (§6.4, §7.4).
 - A mano: l'Album è un librone su un leggio accanto al banco da lavoro, dove si porta il mazzetto e si sceglie da una griglia (§7.4).

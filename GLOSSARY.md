@@ -57,9 +57,17 @@ _Evita_: espansione, serie, collezione
 **Set base**:
 Il primo **Set** della città, l'unico venduto nei **Negozi** di livello 1.
 
+**Chi** e **Dove**:
+Le due metà di un **Set**: il chi è il soggetto con i suoi accessori (Verdure), il dove è il luogo dello sfondo (del Condominio). Dopo il **Cambio città** si abbinano in modo nuovo.
+_Evita_: prefisso e suffisso, tema della città
+
 **Stile**:
 L'aspetto grafico condiviso dai **Set** dello stesso livello: Classico, Fumetto, Pixel, Neon, Museo o Schizzo.
 _Evita_: tema (che è il soggetto di un singolo **Set**), variante
+
+**Titolo**:
+Le parole dopo il nome inventato di una **Carta** ("il Furibondo"), che vengono dal **Chi** o dal **Dove** del suo **Set**; a differenza del nome, si traduce.
+_Evita_: cognome, soprannome
 
 **Rarità**:
 La categoria di valore di una **Carta**: Comune, Non comune, Rara, Ultra rara, Segreta, Leggendaria.
