@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/ui/interaction_prompt.gd" id="2_prompt"]
+[ext_resource type="Script" path="res://scripts/ui/pockets_hud.gd" id="3_pockets"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.35
@@ -23,6 +24,7 @@ fov = 75.0
 
 [node name="InteractRay" type="RayCast3D" parent="Head/Camera"]
 target_position = Vector3(0, 0, -2.5)
+collision_mask = 3
 
 [node name="Hud" type="CanvasLayer" parent="."]
 
@@ -35,3 +37,13 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_prompt")
+
+[node name="PocketsHud" type="Control" parent="Hud"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_pockets")

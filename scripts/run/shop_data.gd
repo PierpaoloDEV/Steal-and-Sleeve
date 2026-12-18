@@ -1,0 +1,21 @@
+class_name ShopData
+extends Resource
+## Un livello di negozio nei dati (SPEC §3.7, §12.3): da qui la scena `shop.tscn` costruisce
+## pavimento, muri e scaffali, e il Run sa quante bustine ci sono sugli scaffali.
+## Set in vendita, Vecchie edizioni, sorveglianza e punti chiave arriveranno coi loro ticket.
+
+## Quante bustine sta su uno scaffale piccolo: 4 ripiani da 2.
+const PACKS_PER_SHELF := 8
+
+@export var level := 1
+## Facciata × profondità, in metri.
+@export var size := Vector2(8, 8)
+## Bustine sugli scaffali alla mattina.
+@export var packs := 40
+## Box nella vetrinetta alla mattina.
+@export var boxes := 0
+
+
+## Quanti scaffali servono per esporre tutte le bustine.
+func shelf_count() -> int:
+	return ceili(float(packs) / PACKS_PER_SHELF)

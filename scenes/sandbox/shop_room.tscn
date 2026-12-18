@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/sandbox/shop_room.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://scenes/city/shop.tscn" id="2_shop"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+
+[sub_resource type="StandardMaterial3D" id="Material_street"]
+albedo_color = Color(0.5, 0.5, 0.53, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_street"]
+material = SubResource("Material_street")
+size = Vector3(30, 0.2, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_street"]
+size = Vector3(30, 0.2, 30)
+
+[sub_resource type="Environment" id="Environment_room"]
+background_mode = 1
+background_color = Color(0.55, 0.7, 0.85, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.5
+
+[node name="ShopRoom" type="Node3D"]
+script = ExtResource("1_room")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_room")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 6, 0)
+shadow_enabled = true
+
+[node name="Street" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Street"]
+mesh = SubResource("BoxMesh_street")
+
+[node name="Shape" type="CollisionShape3D" parent="Street"]
+shape = SubResource("BoxShape3D_street")
+
+[node name="Shop" parent="." instance=ExtResource("2_shop")]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, 6)

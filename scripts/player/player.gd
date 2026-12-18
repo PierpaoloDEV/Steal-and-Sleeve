@@ -2,10 +2,13 @@ class_name Player
 extends CharacterBody3D
 ## Il giocatore in prima persona (SPEC §10.1, §12.4): cammina, si guarda intorno, scatta,
 ## salta e si accovaccia, sempre dalle azioni dell'Input Map, mai da tasti scritti qui.
-## Il raggio dalla camera trova l'`Interactable` mirato e l'azione `interact` lo usa.
+## Il raggio dalla camera trova l'`Interactable` mirato e la sua azione lo usa: premendola,
+## o tenendola premuta finché la barra si riempie se l'oggetto ha `hold_seconds`.
 
 ## Cambia l'oggetto mirato (null quando non miri niente).
 signal focus_changed(interactable: Interactable)
+## Cambia la barra dell'azione da tenere premuta, da 0 (vuota o nascosta) a 1.
+signal hold_changed(fraction: float)
 
 const WALK_SPEED := 4.0
 const SPRINT_SPEED := 7.0
@@ -28,6 +31,8 @@ var is_crouching := false
 var is_sprinting := false
 var stamina := SprintStamina.new()
 var focused: Interactable = null
+var hold := HoldProgress.new()
+var _hold_shown := 0.0
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -39,6 +44,7 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 func _ready() -> void:
 	_ray.add_exception(self)
 	focus_changed.connect($Hud/InteractionPrompt.show_for)
+	hold_changed.connect($Hud/InteractionPrompt.show_progress)
 	# Ogni giocatore ha la sua capsula: accovacciarsi la cambia.
 	_collision.shape = _collision.shape.duplicate()
 	_set_body_height(STAND_HEIGHT)
@@ -87,8 +93,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	_update_focus()
-	if focused != null and Input.is_action_just_pressed("interact"):
-		focused.interact(self)
+	_update_use(delta)
 
 
 func _update_crouch(delta: float) -> void:
@@ -119,4 +124,28 @@ func _update_focus() -> void:
 	var hit: Interactable = Interactable.find_on(_ray.get_collider()) if _ray.is_colliding() else null
 	if hit != focused:
 		focused = hit
+		hold.reset()
 		focus_changed.emit(focused)
+
+
+func _update_use(delta: float) -> void:
+	var action := StringName(focused.input_action) if focused != null else &"interact"
+	var held := Input.is_action_pressed(action)
+	if focused == null or focused.hold_seconds <= 0.0:
+		# Mollare conta anche senza mirare una barra: la prossima riparte da capo.
+		if not held:
+			hold.update(delta, false, 1.0)
+		_show_hold(0.0)
+		if focused != null and Input.is_action_just_pressed(action):
+			focused.interact(self)
+		return
+	var done := hold.update(delta, held, focused.hold_seconds)
+	_show_hold(hold.fraction(focused.hold_seconds))
+	if done:
+		focused.interact(self)
+
+
+func _show_hold(fraction: float) -> void:
+	if fraction != _hold_shown:
+		_hold_shown = fraction
+		hold_changed.emit(fraction)
