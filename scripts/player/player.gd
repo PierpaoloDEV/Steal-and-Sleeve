@@ -1,0 +1,122 @@
+class_name Player
+extends CharacterBody3D
+## Il giocatore in prima persona (SPEC §10.1, §12.4): cammina, si guarda intorno, scatta,
+## salta e si accovaccia, sempre dalle azioni dell'Input Map, mai da tasti scritti qui.
+## Il raggio dalla camera trova l'`Interactable` mirato e l'azione `interact` lo usa.
+
+## Cambia l'oggetto mirato (null quando non miri niente).
+signal focus_changed(interactable: Interactable)
+
+const WALK_SPEED := 4.0
+const SPRINT_SPEED := 7.0
+## Accovacciati si va a metà della camminata (§10.1).
+const CROUCH_SPEED_FACTOR := 0.5
+## Piccolo: le Scarpe con le molle lo alzeranno (§9.1.1).
+const JUMP_VELOCITY := 4.2
+const STAND_HEIGHT := 1.8
+const CROUCH_HEIGHT := 1.0
+const STAND_EYES := 1.6
+const CROUCH_EYES := 0.85
+## Quanto in fretta la camera scende e risale.
+const EYES_SPEED := 8.0
+## m/s²: si parte e ci si ferma quasi subito, ma senza scatti.
+const ACCELERATION := 40.0
+## Radianti per pixel di mouse.
+@export var mouse_sensitivity := 0.0025
+
+var is_crouching := false
+var is_sprinting := false
+var stamina := SprintStamina.new()
+var focused: Interactable = null
+
+var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+
+@onready var _collision: CollisionShape3D = $Collision
+@onready var _head: Node3D = $Head
+@onready var _ray: RayCast3D = $Head/Camera/InteractRay
+
+
+func _ready() -> void:
+	_ray.add_exception(self)
+	focus_changed.connect($Hud/InteractionPrompt.show_for)
+	# Ogni giocatore ha la sua capsula: accovacciarsi la cambia.
+	_collision.shape = _collision.shape.duplicate()
+	_set_body_height(STAND_HEIGHT)
+	if DisplayServer.get_name() != "headless":
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		look(event.screen_relative)
+	elif event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event is InputEventMouseButton and event.pressed:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+## Gira il corpo a destra/sinistra e la testa su/giù di uno spostamento del mouse in pixel.
+func look(relative: Vector2) -> void:
+	rotate_y(-relative.x * mouse_sensitivity)
+	_head.rotation.x = clampf(_head.rotation.x - relative.y * mouse_sensitivity, -PI / 2 + 0.05, PI / 2 - 0.05)
+
+
+## La velocità a terra in questo istante, in m/s.
+func current_speed() -> float:
+	if is_crouching:
+		return WALK_SPEED * CROUCH_SPEED_FACTOR
+	return SPRINT_SPEED if is_sprinting else WALK_SPEED
+
+
+func _physics_process(delta: float) -> void:
+	_update_crouch(delta)
+
+	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var wants_sprint := Input.is_action_pressed("sprint") and not is_crouching and input != Vector2.ZERO
+	is_sprinting = stamina.update(delta, wants_sprint)
+
+	if not is_on_floor():
+		velocity.y -= _gravity * delta
+	elif Input.is_action_just_pressed("jump") and not is_crouching:
+		velocity.y = JUMP_VELOCITY
+
+	var direction := (transform.basis * Vector3(input.x, 0.0, input.y)).normalized()
+	var target := direction * current_speed()
+	velocity.x = move_toward(velocity.x, target.x, ACCELERATION * delta)
+	velocity.z = move_toward(velocity.z, target.z, ACCELERATION * delta)
+	move_and_slide()
+
+	_update_focus()
+	if focused != null and Input.is_action_just_pressed("interact"):
+		focused.interact(self)
+
+
+func _update_crouch(delta: float) -> void:
+	if Input.is_action_pressed("crouch"):
+		if not is_crouching:
+			is_crouching = true
+			_set_body_height(CROUCH_HEIGHT)
+	elif is_crouching and _can_stand_up():
+		is_crouching = false
+		_set_body_height(STAND_HEIGHT)
+	var eyes := CROUCH_EYES if is_crouching else STAND_EYES
+	_head.position.y = move_toward(_head.position.y, eyes, EYES_SPEED * delta)
+
+
+## Sotto un ripiano basso si resta giù anche lasciando il tasto.
+func _can_stand_up() -> bool:
+	return not test_move(global_transform, Vector3.UP * (STAND_HEIGHT - CROUCH_HEIGHT))
+
+
+func _set_body_height(height: float) -> void:
+	var capsule := _collision.shape as CapsuleShape3D
+	capsule.height = height
+	_collision.position.y = height / 2.0
+
+
+func _update_focus() -> void:
+	_ray.force_raycast_update()
+	var hit: Interactable = Interactable.find_on(_ray.get_collider()) if _ray.is_colliding() else null
+	if hit != focused:
+		focused = hit
+		focus_changed.emit(focused)
