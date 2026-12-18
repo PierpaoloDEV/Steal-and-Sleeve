@@ -747,7 +747,7 @@ Deposito → Baia di carico → nastro → [Scrivania o Braccio meccanico] → n
 Colli di bottiglia visibili solo a vista, senza indicatori (nastri che si intasano, sbustatori fermi, cassette piene, veicolo pieno) = gli obiettivi naturali dei potenziamenti.
 
 ### 6.7 Simulazione
-**Una sola simulazione, sempre vera.** `WarehouseSim` fa girare a tick fissi (**10 tick/s**, staccati dagli fps) tutto quello che lavora da solo: macchinari, nastri, veicolo di vendita e clienti. Gira allo stesso modo ovunque sia il giocatore: in strada, nel negozio, nel retrobottega. Non esiste una "resa media" calcolata a parte quando non guardi. La scena del retrobottega è solo una **vista**: quando ci sei legge lo stato della simulazione e interpola le posizioni tra un tick e l'altro; quando non ci sei non si disegna niente, ma la logica è la stessa. Così quello che trovi al rientro (nastri intasati, cassette piene) è esattamente quello che avresti visto restando lì.
+**Una sola simulazione, sempre vera.** La simulazione della partita (dentro il `Run`, §12.2) fa girare a tick fissi (**10 tick/s**, staccati dagli fps) tutto quello che lavora da solo: macchinari, nastri, veicolo di vendita e clienti. Gira allo stesso modo ovunque sia il giocatore: in strada, nel negozio, nel retrobottega. Non esiste una "resa media" calcolata a parte quando non guardi. La scena del retrobottega è solo una **vista**: quando ci sei legge lo stato della simulazione e interpola le posizioni tra un tick e l'altro; quando non ci sei non si disegna niente, ma la logica è la stessa. Così quello che trovi al rientro (nastri intasati, cassette piene) è esattamente quello che avresti visto restando lì.
 
 - **Perché si può:** la logistica non crea valore dal nulla (a parte il duplicatore), trasforma solo il deposito. A fine partita sui nastri ci sono al massimo qualche migliaio di oggetti, fatti solo di dati e non di nodi: un carico leggero.
 - **Gli oggetti:** ogni **carta** sui nastri è un oggetto a sé, con la sua identità (set, indice, variante, copia/originale, già duplicata), perché lo smistatore decide carta per carta. Il **deposito** è una lista di bustine e box con il contenuto già generato (§12.4).
@@ -927,7 +927,7 @@ I nomi della prima città sono scritti a mano. Nella tabella i chi sono sempre n
   - **da 1 a 6 stelle** ripetono la rarità, così non si legge solo dal colore;
   - colori: Comune grigio, Non comune verde, Rara blu, Ultra rara viola, Segreta rosso, Leggendaria oro.
 - **Come si genera:** tutto parte dal seed della carta, quindi la stessa carta è sempre uguale. La creatura si fotografa con un `SubViewport`, la carta si disegna **una volta sola** e diventa una texture con mipmap, riusata da tutte le sue copie in scena. Nei prototipi: circa 20–45 ms per carta, con ogni stile (30–36 ms in media: la scheda video ne usa 1–2, quasi tutto il resto serve a costruire i modelli), quindi va fatto in anticipo e poche carte per fotogramma, non al momento dell'apertura. L'inquadratura si adatta all'altezza della creatura, così l'accessorio non finisce sotto il nome.
-  - **Memoria:** le 1.320 carte di una città occuperebbero ~2,6 GB non compresse (~2 MB l'una), quindi si tengono caricate solo le texture che servono in quel momento e si liberano le altre.
+  - **Memoria:** le 1.320 carte di una città occuperebbero ~2,6 GB non compresse (~2 MB l'una), quindi le grandi sono al massimo 64 alla volta e le altre carte usano una versione piccola da ~120 KB (§12.4).
   - I tempi sono misurati su una scheda video potente (RX 6800 XT): vanno provati su PC più deboli. Se servisse, le illustrazioni della prima città, uguali per tutti, si possono preparare prima e includere nel gioco.
 - **Rarità** e probabilità. Una bustina ha 5 carte: **3 carte normali**, sempre Comuni, **1 jolly** e **1 slot raro**:
 
@@ -1645,34 +1645,47 @@ res://
 ├─ data/             # Resource .tres: set di carte, potenziamenti, negozi, clienti, DifficultyCurve
 ├─ localization/     # translations.csv
 ├─ scenes/
-│  ├─ main.tscn      # bootstrap: carica menu / giorno / sera
-│  ├─ day/           # street.tscn, shop.tscn, player.tscn, vacuum.tscn, grenade.tscn
+│  ├─ main.tscn      # bootstrap: carica il menu oppure la città
+│  ├─ city/          # city.tscn (strada, traverse, villa, Fiera: un unico spazio), shop.tscn, player.tscn, vacuum.tscn, grenade.tscn
 │  ├─ home/          # my_shop.tscn (locale + retrobottega), chute.tscn, vehicle_*.tscn, workbench.tscn
 │  ├─ hardware/      # hardware_store.tscn (Ferramenta Industriale)
 │  ├─ npc/           # clerk.tscn, guard.tscn, camera.tscn, customer.tscn, my_clerk.tscn, courier.tscn, drone.tscn, thief.tscn
 │  ├─ warehouse/     # grid.tscn, belt.tscn, desk.tscn, robot_arm.tscn, sorter.tscn, prog_sorter.tscn…
 │  └─ ui/            # hud.tscn, day_report.tscn, upgrades.tscn, vehicle_confirm.tscn, catalog.tscn, sorter_rules.tscn, album.tscn…
 └─ scripts/
-   ├─ autoload/      # GameState, Economy, CardDB, DayClock, WarehouseSim, Prestige, SaveSystem, EventBus
-   ├─ day/
+   ├─ autoload/      # Game, SaveSystem, EventBus, Settings, CardArt
+   ├─ run/           # Run e le sue regole: simulazione, economia, carte, prestigio (niente nodi)
+   ├─ city/
    ├─ home/
    ├─ npc/
    ├─ warehouse/
    └─ ui/
 ```
 
-### 12.2 Autoload (singleton)
+### 12.2 Dati della partita e autoload
+**Tutta la partita sta in un solo oggetto di dati, il `Run`** (`RefCounted`, non un nodo): soldi, giorno, tasche, deposito, oggetti sui nastri, macchinari, potenziamenti, negozi, Notorietà, generatore casuale. Le regole che lo cambiano (simulazione a tick, economia, generazione delle carte, prestigio) sono **classi normali senza nodi**, in `scripts/run/`. Così girano anche senza scene: nei test gdUnit4 e nel simulatore di bilanciamento, che usa lo stesso codice accelerato.
+
+- **Perché così:** la guida di Godot sconsiglia lo stato globale sparso in tanti autoload e consiglia classi leggere per i dati puri (un `Node` pesa circa tre volte un `RefCounted`, prima ancora dei dati). Salvare vuol dire scrivere un oggetto solo; "la giornata ricomincia dal cartello" vuol dire rimettere la copia del `Run` presa in quel momento.
+- **Gli autoload sono pochi e sottili:**
+
 | Nome | Responsabilità |
 |---|---|
-| `GameState` | soldi, giorno corrente, tasche, deposito, livelli potenziamenti, stato città |
-| `Economy` | prezzi di mercato, domanda giornaliera, prezzi grossista e clienti |
-| `CardDB` | generazione deterministica dei set e delle carte (seed per set) |
-| `DayClock` | timer della giornata, segnali `day_started`, `closing_warning`, `day_ended` |
-| `WarehouseSim` | simulazione a tick fissi (10/s, deterministica) di macchinari, nastri, veicolo e clienti, sempre attiva (giorno e sera) e identica che la scena del retrobottega sia caricata o no (§6.7) |
-| `Sales` | veicolo di vendita (viaggi, Centralina automatica) e clienti del tuo negozio |
-| `Prestige` | città cambiate, Notorietà guadagnata e rimasta, bonus comprati, moltiplicatori di difficoltà e del valore delle carte |
-| `SaveSystem` | salvataggio automatico in JSON, un file per partita (`user://save_1.json` … `save_3.json`) più le copie delle ultime 3 mattine; impostazioni in un file a parte (§12.5) |
-| `EventBus` | segnali globali (furto riuscito, flagrante, cacciata, tasche svuotate, vendita…) |
+| `Game` | tiene il `Run` in corso e lo fa avanzare a 10 tick/s, staccati dagli fps; lo ferma col menu di pausa (§6.7). Tiene anche la copia della mattina |
+| `SaveSystem` | salvataggio automatico in JSON, un file per partita (`user://save_1.json` … `save_3.json`) più le copie delle ultime 3 mattine (§12.5) |
+| `EventBus` | segnali dei fatti avvenuti (furto riuscito, flagrante, cacciata, tasche svuotate, vendita, carta nell'album…) |
+| `Settings` | impostazioni comuni alle 3 partite (lingua, audio, sensibilità, comandi, accessibilità), in un file a parte |
+| `CardArt` | prepara e tiene in memoria le immagini delle carte (§12.4) |
+
+Il timer della giornata, l'economia, la vendita (veicolo, Centralina, clienti, asta) e il prestigio non sono autoload: sono parti del `Run`, e vendite e clienti girano dentro il tick.
+
+**Come si parlano scene e dati**
+- Le scene **non cambiano mai i dati da sole**: chiedono un'azione al `Run` (`buy_upgrade(id)`, `empty_pockets(...)`, `place_machine(...)`), che controlla se si può fare.
+- Lo **stato** si legge direttamente quando serve (il retrobottega a ogni fotogramma, interpolando tra un tick e l'altro).
+- I **fatti** partono come segnali sull'`EventBus` e li ascolta chi è interessato: Polaroid, Foglietto, sottotitoli, audio, HUD.
+
+**Cosa vive solo nelle scene:** commessi, controllori, telecamere, coni visivi e inseguimenti. Di giorno non si salva niente (§12.5), quindi non entrano nel `Run`: gli arrivano solo i risultati (bustine in tasca, richiami, negozio chiuso dalla granata). La Banda è un timer dentro il tick; i ladri che si vedono recitano un furto già deciso, come i clienti.
+
+**Pronto per un futuro coop (non nella prima versione):** con un solo `Run`, le azioni come unico modo di cambiarlo e la simulazione deterministica, chi ospita può tenere il `Run` e ricevere le azioni degli altri in rete. Andranno adattati gli NPC (comandati da chi ospita, attivi vicino a ogni giocatore) e decise le regole (pausa, giornata che ricomincia, soldi).
 
 ### 12.3 Dati come Resource
 - `CardSetData` (nome, chi, dove, sigla, stile grafico, numero di carte per rarità, prezzo, seed, livello del negozio)
@@ -1693,7 +1706,11 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - **Visione NPC**: componente `VisionCone` riutilizzabile da commessi, controllori e telecamere: test angolo + distanza + raycast di occlusione; espone `can_see_directly(target)` e `in_peripheral(target)`. Il disegno a terra è nascosto e si accende solo con gli Occhiali speciali.
 - **NPC**: macchina a stati (§4.2) + `NavigationAgent3D` su `NavigationRegion3D` del negozio.
 - **Negozio**: scena unica parametrica (`shop.tscn` + `ShopData`) che piazza scaffali, bancone, vetrinette, punti chiave e sorveglianza in base al livello.
-- **Strada**: il tuo negozio sempre al lotto 0, poi i lotti dei negozi posseduti in `GameState`.
+- **Città**: un'unica scena `city.tscn` con strada, traverse, villa, Ferramenta e Fiera, senza caricamenti (§3.1); il tuo negozio sempre al lotto 0, retrobottega compreso, poi i lotti dei negozi posseduti nel `Run`, ognuno un'istanza di `shop.tscn`. Commessi e controllori ragionano solo nel negozio dove sei e in quelli accanto; negli altri stanno fermi al loro posto. `main.tscn` carica soltanto il menu oppure la città.
+- **Immagini delle carte** (`CardArt`, §7.2): ogni carta ha l'illustrazione anche da piccola.
+  - **Piccole** (128×178 px, sui nastri, nei vassoi, nelle cassette, nei mazzetti): una sola pila di texture (`Texture2DArray`) con tutte le carte della città già viste, ~120 KB l'una, ~160 MB in tutto; le carte sui nastri si disegnano insieme con un `MultiMesh`. Le copie della stessa carta usano la stessa immagine, quindi anche la linea a 24 carte/s pesca quasi sempre carte pronte.
+  - **Grandi** (512×716 px, in mano, nell'Album, negli espositori, all'asta): una cache di **64 carte** (~128 MB) che butta quella usata meno di recente. Le 5 carte di una bustina si preparano quando la prendi in mano al banco da lavoro (il contenuto è noto da quando è comparsa sullo scaffale); Album ed espositori quando ti avvicini.
+  - **Preparazione:** una carta ogni 2 fotogrammi al massimo, in sottofondo. Finché non è pronta la carta mostra una **faccia semplificata** (colore della rarità, stelle e cornice dello stile, condivisa). Dopo un caricamento le immagini si rifanno in sottofondo (~45 s nel caso peggiore), senza salvarle su disco.
 - **Bustine**: il contenuto viene generato (con seed) quando la bustina compare sullo scaffale, non quando la apri. Serve al Radar e rende le aperture riproducibili per il debug.
 
 ### 12.5 Salvataggio
@@ -1754,7 +1771,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 
 | # | Milestone | Contenuto | "Fatto" quando… |
 |---|---|---|---|
-| **M0** | Base del progetto | struttura cartelle, autoload vuoti, `tr()` e CSV lingue, player in prima persona in una stanza grigia | ci si muove e si interagisce con un cubo |
+| **M0** | Base del progetto | struttura cartelle, autoload (`Game`, `SaveSystem`, `EventBus`, `Settings`, `CardArt`) e `Run` vuoti, `tr()` e CSV lingue, player in prima persona in una stanza grigia | ci si muove e si interagisce con un cubo |
 | **M1** | Furto e acquisto | negozio singolo, scaffali con bustine, ruba/prendi/paga, tasche | si possono rubare e comprare bustine |
 | **M2** | Stealth | commesso con `VisionCone`, sospetto, flagrante, 3 richiami, cacciata e porta chiusa | si può essere cacciati da un negozio |
 | **M3** | Giornata | strada con il tuo negozio + 2 negozi, scivolo, deposito, timer, chiusura | loop giorno → resoconto → nuovo giorno |
@@ -1860,6 +1877,10 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Comandi: WASD, Shift scatto, Spazio salto, C/Ctrl accovacciarsi, Q rimette via il pezzo, V occhiali; tutto rimappabile, niente controller nella prima versione (§10.1).
 - Accovacciarsi: lento, nasconde dietro le cose basse, zittisce le scarpe a razzo; il Curioso si insospettisce se ti vede accovacciato (§10.1).
 - Accessibilità: mai un'informazione solo col colore; sottotitoli dei suoni con direzione, opzione "premi una volta" per ogni azione da tenere premuta, comfort (oscillazione, scuotimento, lampi, testo); niente rallentamento del tempo (§10.2).
+- Architettura: tutta la partita in un solo `Run` di dati senza nodi, pochi autoload sottili (`Game`, `SaveSystem`, `EventBus`, `Settings`, `CardArt`); vendite e clienti dentro il tick; le scene chiedono azioni, leggono lo stato e ascoltano i fatti; NPC solo nelle scene (§12.2).
+- Un'unica scena per tutta la città, NPC attivi solo vicino al giocatore (§12.4).
+- Illustrazione su tutte le carte: piccole tutte in memoria (~160 MB), grandi al massimo 64 (~128 MB), preparate in sottofondo con una faccia semplificata nell'attesa (§12.4).
+- Coop fino a 4 giocatori fuori dalla prima versione, ma l'architettura resta adatta (§12.2).
 
 **Aperte:**
 - Nessuna al momento.
