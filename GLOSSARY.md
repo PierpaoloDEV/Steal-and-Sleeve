@@ -200,6 +200,14 @@ _Evita_: allerta, flagrante (che è l'essere visti da una persona)
 Il gadget con cui si ruba a distanza una **Bustina** alla volta, in silenzio.
 _Evita_: guanti antiscivolo (che sono un **Potenziamento** degli **Sbustatori**), telecinesi
 
+**Banda**:
+I ladri assunti dal giocatore che rubano da soli nei **Negozi** aperti durante la **Giornata**; si potenzia, ma non si chiama né si comanda.
+_Evita_: crew, complici
+
+**Corriere**:
+Chi segue il giocatore per strada, aspetta fuori dai **Negozi** e porta allo **Scivolo** il carico che gli viene dato; salendo di livello diventa un drone, poi più droni.
+_Evita_: fattorino, complice
+
 **Granata risucchiatutto**:
 Il gadget da lanciare in un **Negozio** che apre un **Vortice** e manda allo **Scivolo** le **Bustine** e i **Box** nel suo raggio.
 _Evita_: bomba, granata aspirante

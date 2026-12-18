@@ -1104,7 +1104,7 @@ Prezzi dei livelli 1–3 del retrobottega, ricavati da una piccola simulazione (
 | Scarpe da corsa professionali | 1.500 € |
 | Sveglia presto liv. 3, 4 | 800, 1.200 € |
 | Insegna luminosa, Camion, Contatti all'ingrosso liv. 1 | 1.200, 2.500, 1.000 € |
-| Palo, Occhiali 2, Radar 2 | 1.500, 800, 1.000 € |
+| Occhiali 2, Radar 2 | 800, 1.000 € |
 | Faccia d'angelo, Grimaldello | 800, 1.000 € |
 | Soffiata, Saldi del giovedì | 600, 400 € |
 | Travestimento | 50 € l'uno |
@@ -1151,16 +1151,14 @@ Prezzi usati dal simulatore (§8.1), da arrotondare e rifinire giocando. I prezz
 | Contatti all'ingrosso | 20.000 € | 150.000 € | 1,2 M € |
 | Il tuo negozio: livelli 3, 4, 5 | 15.000 € | 120.000 € | 300.000 € |
 | Tutto lo scaffale (§3.5) | 10.000 € | — | — |
-| Compratore | 4.000 € | — | — |
 | Catalogo online | 5.000 € | — | — |
 | Occhiali 3 | 7.000 € | — | — |
 | Scontrino falso | 8.000 € | — | — |
-| Hacker | 12.000 € | — | — |
 | Radar 3, 4, 5 | 9.000 € | 50.000 € | 500.000 € |
 | Inchiostro olografico | — | 100.000 € | — |
 | Secondo veicolo (§5.2) | — | 150.000 € | — |
 
-**Le comodità** sono le ultime 8 righe della tabella: in tutto 45.000 € di cose nuove al livello 4, 300.000 € al 5 e 500.000 € al 6. Nel simulatore contano come spesa che non aumenta l'incasso, al massimo il 12% di ogni giornata: quelle del livello 4 si finiscono di comprare in ~11 giorni su ~18 e la villa arriva verso il giorno 94 (tra 90 e 98), come nelle stime di §8.1. Con prezzi doppi arriva al 98, quindi alzarli non cambia la partita. Quanto aiutano davvero non è simulato: va visto giocando.
+**Le comodità** sono le ultime 6 righe della tabella: in tutto 29.000 € di cose nuove al livello 4, 300.000 € al 5 e 500.000 € al 6. Nel simulatore contano come spesa che non aumenta l'incasso, al massimo il 12% di ogni giornata: quelle del livello 4 si finiscono di comprare in ~11 giorni su ~18 e la villa arriva verso il giorno 94 (tra 90 e 98), come nelle stime di §8.1. Con prezzi doppi arriva al 98, quindi alzarli non cambia la partita. Quanto aiutano davvero non è simulato: va visto giocando.
 
 **Livelli infiniti (retrobottega 7 in poi).** L'espansione al 7 costa 20 M €, quindi riguardano quasi solo chi continua a giocare dopo la villa. Ogni livello costa **×1,5** il precedente; non sono simulati.
 
@@ -1179,7 +1177,7 @@ Fanno eccezione Astronave +1 (×3 a livello, §5.2) e Capannone +1 (×5 a livell
 Tutti i potenziamenti si comprano **una volta** (o un livello alla volta) e restano per sempre, fino al cambio città (§9.8).
 
 ### 9.0 Ordine di sblocco
-**Il livello del retrobottega sblocca tutto**, non solo i macchinari: ogni espansione (§6.1) apre un nuovo **gruppo** di potenziamenti, gadget, veicoli e complici. I livelli seguono le fasi del bilanciamento (§8.1).
+**Il livello del retrobottega sblocca tutto**, non solo i macchinari: ogni espansione (§6.1) apre un nuovo **gruppo** di potenziamenti, gadget, veicoli e aiuti in strada (Banda, Corriere e Droni). I livelli seguono le fasi del bilanciamento (§8.1).
 
 - **Dentro un gruppo si compra nell'ordine che si vuole**, e i gruppi vecchi restano sempre comprabili. Valgono solo i requisiti ovvi: un livello alla volta, e per potenziare una cosa bisogna averla.
 - **Per espandere bastano i soldi:** non serve aver comprato il resto del gruppo. Chi corre avanti apre poche bustine e se ne accorge da solo.
@@ -1193,8 +1191,8 @@ Ogni riga si aggiunge alle precedenti:
 |---|---|---|---|
 | **1** Stanzetta | Giacca con tasche interne, Scarpe da ginnastica, Mani veloci, **Guanti calamita** (3 m) | — | pickup (di partenza) |
 | **2** Stanza | Guanti calamita 5 m, Scarpe da running, Scarpe silenziose, Occhiali 1, Radar 1, Borsone, Monetina, Parlantina, Carrello della spesa | nastri, baia di carico, scrivania, cassetta carte, sbustatori, Taglierino, Mani da prestigiatore 1 | Furgone, **Apri il bancone** |
-| **3** Piccolo magazzino | **Aspiratore**, **Banda**, **Corriere** (bicicletta e motorino), Palo, Scarpe da corsa professionali, Occhiali 2, Radar 2, Faccia d'angelo, Grimaldello, Soffiata, Travestimento, Saldi del giovedì | splitter e unione, nastri veloci, smistatore per rarità, raccoglitore, Guanti antiscivolo, Corso di formazione, Mani da prestigiatore 2 (raffica) | Camion, Insegna luminosa, Contatti all'ingrosso |
-| **4** Magazzino | **Granata**, **Drone**, Guanti calamita 8 m, Hacker, Compratore, Scarpe con le molle, Occhiali 3, Radar 3, Scontrino falso, Bocchettone largo, Tutto lo scaffale | smistatore programmabile, nastro al veicolo, alimentatore espositori, Centralina, **duplicatore**, Macchinetta del caffè, Mani da prestigiatore 3, Catalogo online | Tir, Scaffale sigillati |
+| **3** Piccolo magazzino | **Aspiratore**, **Banda**, **Corriere** (bicicletta e motorino), Scarpe da corsa professionali, Occhiali 2, Radar 2, Faccia d'angelo, Grimaldello, Soffiata, Travestimento, Saldi del giovedì | splitter e unione, nastri veloci, smistatore per rarità, raccoglitore, Guanti antiscivolo, Corso di formazione, Mani da prestigiatore 2 (raffica) | Camion, Insegna luminosa, Contatti all'ingrosso |
+| **4** Magazzino | **Granata**, **Drone**, Guanti calamita 8 m, Scarpe con le molle, Occhiali 3, Radar 3, Scontrino falso, Bocchettone largo, Tutto lo scaffale | smistatore programmabile, nastro al veicolo, alimentatore espositori, Centralina, **duplicatore**, Macchinetta del caffè, Mani da prestigiatore 3, Catalogo online | Tir, Scaffale sigillati |
 | **5** Grande magazzino (apre una nuova via) | Sciame di 2 droni, Risucchio potenziato, Scarpe a razzo, Radar 4 | **bracci meccanici** fino a Mk3, nastri express, Inchiostro olografico, Mani da prestigiatore 4 | Elicottero, Secondo veicolo, Arredo di lusso |
 | **6** Capannone (apre un'altra nuova via) | Drone cargo, Capobanda, Radar 5 | **linea di spacchettamento automatica** | UFO, Astronave, Boutique |
 | **7+** Capannone +1… | livelli infiniti (Scarpe a razzo +1, droni +1) | Overclock | Astronave +1… |
@@ -1237,7 +1235,7 @@ Tutto ciò che si compra la sera passa da un solo oggetto, il **tablet** dei Pez
   4. **Arriva col retrobottega N**: solo i nomi, in grigio, di ciò che porta la prossima espansione.
   5. **Al massimo**: chiusa, con il numero di voci; si apre con un clic.
 - **I livelli in più di cose già in lista** non vanno tra le "Mai viste prima": stanno al loro posto per prezzo con l'etichetta **NUOVO**, che sparisce insieme a quella sezione.
-- **Filtri:** Tutti, **Tu**, **Gadget**, **Strada**, **Complici**, **Magazzino**, **Vendita**, ognuno con il suo colore.
+- **Filtri:** Tutti, **Tu**, **Gadget**, **Strada**, **Banda**, **Magazzino**, **Vendita**, ognuno con il suo colore.
 - **Ogni riga:** nome, effetto in breve, cosa dà il prossimo livello e prezzo, che è il pulsante per comprare (verde se bastano i soldi, grigio se no). I livelli sono **tacchette**: gialle comprate, grigie comprabili, spente quelle del prossimo retrobottega; oltre 8 tacchette diventano "6 di 12". Niente conferma, tranne per la villa.
 - **Al massimo:** una voce finita dice "Al massimo", una ferma per il retrobottega "Continua col retrobottega N" se riprende col prossimo, altrimenti "Al massimo per ora".
 - **Potenzia un negozio** è una riga sola ("da 14.000 €"): un clic la apre e mostra un pulsante per ogni negozio della strada, con livello e prezzo, e scegli quale.
@@ -1337,23 +1335,24 @@ Il primo gadget: miri una bustina lontana, tieni premuto **E** come sempre e que
 
 **Le nuove vie non si comprano.** Con 8 negozi la prima strada è piena: le espansioni ai retrobottega 5 e 6 aprono ciascuna una **nuova via**, gratis e **a sorpresa** (il tablet non la annuncia). È un quartiere con nuovi lotti e un nuovo tema di negozi (fumetteria, edicola, centro commerciale, fiera del collezionismo); si pagano solo i negozi che ci aggiungi.
 
-### 9.5 Crew (complici che ti aiutano in strada, una tantum)
-| Complice | Effetto |
+### 9.5 Banda e trasporto (aiuti in strada, una tantum)
+Due cose separate, che lavorano da sole senza che tu le chiami; nel tablet stanno nel filtro **Banda**.
+
+| Aiuto | Effetto |
 |---|---|
-| **Il Palo** | entra con te e distrae un commesso parlando (gli gira il cono) per X secondi |
-| **La Banda** | ladri che rubano da soli nei negozi aperti (§3.8 C) |
-| **Corriere → Droni** | ti svuotano le tasche e portano tutto allo Scivolo (§9.5.1) |
-| **L'Hacker** | spegne le telecamere di un negozio per 60 s |
-| **Il Compratore** | NPC che compra legalmente per te dai negozi in cui sei stato cacciato |
+| **La Banda** | **ladri** che rubano da soli nei negozi aperti; si potenzia con Assumi ladro, Banda addestrata, Banda furtiva e Capobanda (§3.8 C) |
+| **Corriere → Droni** | una sola scala di trasporto: ti aspettano fuori dal negozio, prendono tasche e sacco e li portano allo Scivolo (§9.5.1) |
+
+Non ci sono complici da chiamare: Palo, Hacker e Compratore sono stati tolti (forse ritorneranno dopo la prima versione).
 
 #### 9.5.1 Corriere e Droni (scala a tier)
-Servono a non dover tornare al tuo negozio ogni volta che hai le tasche piene. Corriere e droni **non entrano nei negozi**: il corriere arriva quando lo chiami, i **droni ti seguono per strada** e aspettano fuori dalla porta. Devi comunque uscire per dargli il carico.
+Servono a non dover tornare al tuo negozio ogni volta che hai le tasche piene. Corriere e droni sono **una sola scala**: salendo di tier portano più roba e fanno prima. Tutti **ti seguono per strada e aspettano fuori dalla porta**; nessuno si chiama con un tasto e nessuno **entra nei negozi**. Esci, e prendono il carico da soli.
 
 | Tier | Nome | Come funziona | Capienza per viaggio | Tempo di andata/ritorno |
 |---|---|---|---|---|
-| 1 | **Corriere** in bicicletta | premi un tasto fuori da un negozio: arriva pedalando, prende le tasche, torna allo Scivolo | tasche + 1 box | 75 s (cooldown) |
+| 1 | **Corriere** in bicicletta | ti segue pedalando e aspetta fuori; quando esci prende tasche e sacco e torna allo Scivolo | tasche + 1 box | 75 s (cooldown) |
 | 2 | Corriere in motorino | come sopra, più veloce | tasche + 2 box | 45 s |
-| 3 | **Drone** | ti segue e aspetta fuori dal negozio; quando esci prende il carico **da solo** e vola allo Scivolo | tasche + 1 box | 20 s |
+| 3 | **Drone** | come sopra, ma vola allo Scivolo | tasche + 1 box | 20 s |
 | 4 | Sciame di 2 droni | due droni a turno: mentre uno torna, l'altro è già disponibile | tasche + 2 box ciascuno | 15 s |
 | 5 | Drone cargo | sollevano anche i box più grossi; 3 droni | tasche + 4 box ciascuno | 10 s |
 | 6+ | +1 drone, +velocità (900.000 €, poi ×1,5 a livello) | — | — | −10% a livello |
@@ -1550,7 +1549,7 @@ res://
 │  ├─ day/           # street.tscn, shop.tscn, player.tscn, vacuum.tscn, grenade.tscn
 │  ├─ home/          # my_shop.tscn (locale + retrobottega), chute.tscn, vehicle_*.tscn, workbench.tscn
 │  ├─ hardware/      # hardware_store.tscn (Ferramenta Industriale)
-│  ├─ npc/           # clerk.tscn, guard.tscn, camera.tscn, customer.tscn, my_clerk.tscn, courier.tscn, drone.tscn, crew_*.tscn
+│  ├─ npc/           # clerk.tscn, guard.tscn, camera.tscn, customer.tscn, my_clerk.tscn, courier.tscn, drone.tscn, thief.tscn
 │  ├─ warehouse/     # grid.tscn, belt.tscn, desk.tscn, robot_arm.tscn, sorter.tscn, prog_sorter.tscn…
 │  └─ ui/            # hud.tscn, day_report.tscn, upgrades.tscn, vehicle_confirm.tscn, catalog.tscn, sorter_rules.tscn, album.tscn…
 └─ scripts/
@@ -1666,7 +1665,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | **M8** | Sicurezza avanzata | controllori, telecamere, livelli negozio | negozi potenziati più difficili |
 | **M9** | Vendita avanzata | scala dei veicoli, smistatori (anche programmabile), nastro al veicolo, Centralina, bancone con il tuo commesso e clienti, duplicatore | il negozio guadagna anche mentre sei fuori |
 | **M9a** | Furti massicci | aspiratore, granata risucchiatutto, Banda | si rubano migliaia di bustine al giorno |
-| **M9b** | Città e crew | nuove vie, complici, corriere e droni, bracci meccanici, set multipli, album | progressione a medio termine |
+| **M9b** | Città e Banda | nuove vie, corriere e droni, bracci meccanici, set multipli, album | progressione a medio termine |
 | **M10** | Finale, prestigio e rifinitura | villa e cartellone a termometro, scena finale e statistiche, cambia città, Notorietà, difficoltà, trofei, bilanciamento, audio, lingue extra | loop infinito |
 
 **MVP giocabile = M0–M5.**
@@ -1741,13 +1740,14 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Ordine di sblocco: il livello del retrobottega apre tutti i gruppi di potenziamenti, dentro un gruppo si compra liberamente e per espandere bastano i soldi; si vede solo il prossimo gruppo. Aspiratore → Banda → granata. Un negozio non supera mai il livello del retrobottega (§9.0).
 - Un solo tablet per comprare tutto: I miei pezzi, Ferramenta e Potenziamenti. Si apre sempre, ma di giorno si guarda soltanto; potenziamenti in una lista sola dal meno caro, con le cose mai viste in cima e quelle al massimo chiuse in fondo; al bancone della Ferramenta si usa lo stesso tablet (§6.3, §9.0).
 - Guanti calamita: primo gadget, rubano a distanza una bustina alla volta e in silenzio (§9.1.4).
-- I droni ti seguono per strada e aspettano fuori dai negozi (§9.5.1).
+- Corriere e droni sono una sola scala di trasporto: ti seguono e aspettano fuori dai negozi, senza tasto per chiamarli; Sciame e Drone cargo restano comodità (§9.5.1).
+- Niente complici: Palo, Hacker e Compratore tolti per ora. La Banda resta un'automazione a parte, con ladri, Banda addestrata, Banda furtiva e Capobanda (§9.5).
 - Primi 20 giorni: retrobottega 2 verso il giorno 5–6, primo sbustatore al 7, retrobottega 3 al 13–14, aspiratore al 15–16, retrobottega 4 al 22–25; listino completo dei livelli 1–3 (§8.2).
 - Box da 12 bustine: un bonus, non una tappa obbligata (§3.6).
 - Deposito senza limiti e senza penalità: le bustine non aperte restano lì. Il freno è il prezzo delle sigillate, 40% del prezzo in negozio (box 45%): aprire rende in media 2,5 volte tanto (§5.1, §5.2).
 - Chi compra si regge su Parlantina (fino a −30%) e Carrello della spesa da 10 oggetti, dal retrobottega 2, e su Tutto lo scaffale dal 4 (§3.5).
 - Bilanciamento provato con un simulatore: villa a 60 M € verso il giorno 98, ~17 ore; retrobottega 6 a 4 M €; listino dei livelli 4–6 (§8.1, §8.3).
-- Comodità economiche: 45.000 € in tutto al livello 4, 300.000 € al 5, 500.000 € al 6. Non allungano la partita; il Radar serve soprattutto a chi gioca comprando (§8.3, §9.1.2).
+- Comodità economiche: 29.000 € in tutto al livello 4, 300.000 € al 5, 500.000 € al 6. Non allungano la partita; il Radar serve soprattutto a chi gioca comprando (§8.3, §9.1.2).
 - Secondo veicolo: un gemello che migliora insieme al primo, 150.000 € (§5.2).
 - Le nuove vie si aprono gratis e a sorpresa con i retrobottega 5 e 6 (§9.4).
 - Livelli infiniti dal retrobottega 7: ×1,5 a livello per scarpe, droni e Overclock (§8.3).
