@@ -167,8 +167,16 @@ I macchinari e i nastri comprati alla **Ferramenta Industriale** e non ancora pi
 _Evita_: inventario (sono le tasche), area di consegna, bancale
 
 **Obiettivo finale**:
-Il bene costosissimo da comprare per finire una città (la villa nella prima città).
+Il bene costosissimo da comprare per finire una città (la villa nella prima città, poi yacht, castello e isola).
 _Evita_: fine del gioco, trofeo
+
+**Cancello**:
+Il punto in fondo alla strada principale dove l'agente immobiliare vende l'**Obiettivo finale**; in ogni città ha una forma diversa (cancello, passerella, ponte levatoio, pontile).
+_Evita_: ingresso, entrata della villa
+
+**Tema della città**:
+L'aspetto esterno di una città, legato al suo **Obiettivo finale**: facciate, arredo urbano, cielo e suoni della strada. Non cambia la pianta né le regole.
+_Evita_: bioma, ambientazione, tema del set
 
 **Radio del negozio**:
 La musichetta da supermercato che esce dall'altoparlante di un **Negozio** e si sente solo lì dentro.

@@ -71,12 +71,14 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 
 **Un obiettivo diverso per ogni città** (ognuno lascia un **modellino 3D** sulla **Mensola dei trofei**, nel locale davanti del tuo negozio, dove la vedono anche i clienti; non è la Bacheca del banco da lavoro, §2.3):
 
-| Città | Obiettivo finale |
-|---|---|
-| 1ª | Villa sulla collina |
-| 2ª | Yacht di lusso (ormeggiato al porto in fondo alla strada) |
-| 3ª | Castello |
-| 4ª e successive | Isola privata (stesso prezzo della 3ª, come la difficoltà) |
+| Città | Obiettivo finale | Tema della città (§3.1) |
+|---|---|---|
+| 1ª | Villa sulla collina | Città di provincia |
+| 2ª | Yacht di lusso (ormeggiato al porto in fondo alla strada) | Città di mare |
+| 3ª | Castello | Borgo di montagna |
+| 4ª e successive | Isola privata (stesso prezzo della 3ª, come la difficoltà) | Città tropicale |
+
+**I modellini della Mensola dei trofei** sono low-poly, con il materiale condiviso come tutto il resto (§13), su una basetta di legno con una **targhetta**: nome della città e giorno dell'acquisto. Quando la mensola è piena si aggiunge un ripiano. Dalla 4ª città le isole sono tutte uguali: le distingue solo la targhetta.
 
 ### 2.2 Il primo giorno: il Foglietto
 **Regola:** il gioco dice **cosa** fare e con **quale tasto**, mai come farlo bene. Nessun suggerimento su commessi, richiami, specchi, acquisti, Album o Radar: il giocatore li scopre da solo, e i richiami valgono da subito.
@@ -173,6 +175,19 @@ Il gioco fotografa da solo i momenti importanti e appende le **Polaroid** alla *
 - **Niente Scivolo nelle nuove vie:** quando si aprono hai già Corriere e droni (retrobottega 3 e 4), che ti svuotano le tasche fuori da ogni negozio (§9.5.1).
 
 **La piazza della Fiera**, in fondo alla Galleria, si apre con la Galleria. Il giorno della Fiera ci sta un grande tendone (40×30 m, §3.7); gli altri giorni la piazza è vuota, con un manifesto "Prossima Fiera: <giorno>". Il potenziamento "Negozio speciale: Fiera" (§9.4) è ciò che ci monta il tendone.
+
+**Le città dopo la prima.** Ogni città ha la **stessa pianta** della prima: strada dritta da 8 lotti, Ferramenta di fronte, le due traverse con gli stessi nomi (Via delle fumetterie, Galleria, piazza della Fiera) e l'obiettivo finale in fondo, alle stesse distanze (così le durate di §9.8 restano valide). Cambia solo il **tema della città**, uno per obiettivo finale, che riguarda **solo l'esterno**: facciate, insegne, arredo urbano, cielo e luce, rumori di fondo e il brano della strada di giorno (§10.3). Interni dei negozi, Tuo negozio, retrobottega e Ferramenta sono uguali in ogni città.
+
+| Tema | Città | Aspetto | In fondo alla strada (il **cancello**) |
+|---|---|---|---|
+| **Città di provincia** | 1ª | com'è descritta sopra | cancello ai piedi della collinetta con la villa |
+| **Città di mare** | 2ª | lungomare, gabbiani; il fondo strada scende al porto | passerella chiusa sul molo, lo yacht ormeggiato si vede dalla tua porta |
+| **Borgo di montagna** | 3ª | pietra e tetti spioventi; al posto della collinetta una rocca | ponte levatoio alzato ai piedi della rocca col castello |
+| **Città tropicale** | 4ª e successive | palme e colori accesi; la strada finisce sul mare | pontile con un motoscafo legato, l'isola all'orizzonte |
+
+- Il **cancello** è sempre a ~110 m dalla tua porta, con l'**agente immobiliare** e il **cartellone a termometro**: si compra lì di persona, e chi ha continuato a giocare cambia città lì di sera (§9.8). Oltre il cancello si va solo nella scena del finale.
+- **Il nome della città** è inventato con sillabe, come i nomi delle carte, e uguale in tutte le lingue (niente da tradurre). Quello della prima città è fisso, gli altri vengono dal seed della partita.
+- I set non dipendono dal tema (§7.1).
 
 **Distanze dalla tua porta** (in linea con le stime del simulatore, §8.1, che quindi non va rilanciato):
 
@@ -1527,7 +1542,7 @@ Ogni bonus si compra una volta (o un livello alla volta) e vale **per tutte le c
 - **Da dove si apre:** dalla scelta "Cambia città" dopo le statistiche del finale (§2.1). Chi ha scelto "Continua in questa città" cambia più tardi parlando di nuovo con l'**agente immobiliare al cancello**, **solo di sera** (di giorno non si salva, §12.5).
 - **Aprirla non impegna a niente:** quattro fogli in stile Cartoleria, uno dopo l'altro, con un tasto per tornare indietro su ognuno e per chiudere tutto. Il **punto di non ritorno è solo il tasto "Parti"**, nell'ultimo foglio; fino a lì i bonus scelti si possono togliere. "Niente rimborsi" vale dopo la partenza.
 - **1. Notorietà guadagnata:** stampata riga per riga come lo scontrino serale (§5.5): base 10, difficoltà (es. ×1,5), bonus velocità (es. "+20%: comprata al giorno 54, entro il 60"), totale. Sotto: punti avanzati dal cambio precedente, **punti da spendere**, e il nuovo moltiplicatore delle carte ("Le tue carte varranno ×2,5"), che arriva da solo.
-- **2. Anteprima della nuova città:** nome e tema della città (§7.1), modellino dell'obiettivo finale con il suo prezzo, la difficoltà detta a parole ("Potenziamenti più cari ×1,5 · si vende a ×0,85 · commessi più svegli · coni visivi più lunghi") e le soglie del bonus velocità. **La città non si sceglie:** la prossima è una sola. Dalla 4ª in poi c'è scritto "Difficoltà massima: uguale alla città prima".
+- **2. Anteprima della nuova città:** nome e tema della città (§3.1), modellino dell'obiettivo finale con il suo prezzo, la difficoltà detta a parole ("Potenziamenti più cari ×1,5 · si vende a ×0,85 · commessi più svegli · coni visivi più lunghi") e le soglie del bonus velocità. **La città non si sceglie:** la prossima è una sola. Dalla 4ª in poi c'è scritto "Difficoltà massima: uguale alla città prima".
 - **3. Bonus:** la stessa lista del menu dei potenziamenti (§9.0): dal meno caro, quelli già al massimo chiusi in fondo, la **Statua sempre per ultima**. Non si è obbligati a spendere e non ci sono avvisi per i punti avanzati.
 - **4. Riepilogo e "Parti":** cosa perdi (negozi, soldi, magazzino, potenziamenti, macchinari) e cosa tieni (Notorietà e bonus, Bacheca e Polaroid, Album, Mensola dei trofei, Statua). Il tasto "Parti" è la conferma.
 - **Il viaggio:** dopo "Parti", una cartina in stile Cartoleria con una linea tratteggiata da una città all'altra (~3 s, Spazio salta). Poi ci si sveglia la prima mattina nel nuovo negozio, retrobottega 1, con Bacheca, Album e Mensola dei trofei già al loro posto.
@@ -1658,7 +1673,7 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 
 | Dove | Musica |
 |---|---|
-| Strada, di giorno | allegra e leggera |
+| Strada, di giorno | allegra e leggera, un brano per ogni tema della città (§3.1) |
 | Dentro i negozi | la **radio del negozio**: musichetta da supermercato che esce da un altoparlante nel negozio; una per livello del negozio, una propria per la Fiera |
 | Retrobottega, di sera | lenta e rilassata (lo-fi) |
 | Banco da lavoro | la musica si abbassa e lascia spazio a strappo, tre note e fanfara (§6.2) |
@@ -1674,7 +1689,7 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 4. Musica, che scende quasi a zero durante allarme e sirena.
 
 **Rumori di fondo**
-- **Strada:** traffico leggero e uccellini, un po' diversi in ogni città.
+- **Strada:** traffico leggero e uccellini, diversi per tema della città (gabbiani al mare, campanacci in montagna, §3.1).
 - **Negozi:** brusio dei clienti, che cresce col livello del negozio.
 - **Retrobottega:** ogni macchinario ha il suo rumore (ronzio dei nastri, clac dello smistatore, fruscio dello sbustatore) e lo senti da dove si trova; più la fabbrica cresce, più si sente lavorare. Oltre un certo numero di copie dello stesso suono le più lontane tacciono, così cento nastri non diventano un frastuono.
 
@@ -1954,6 +1969,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Coop fino a 4 giocatori fuori dalla prima versione, ma l'architettura resta adatta (§12.2).
 - Menu e HUD nello stile Cartoleria: carta, post-it e nastro adesivo, scritto a mano con segni e timbri rossi; i pezzi cadono storti e si raddrizzano, i numeri si riscrivono con un tremolio (§10).
 - Resoconto serale: uno scontrino unico stampato riga per riga (bottino, incassi e totale, notizie, eventi speciali, in tendenza), circa 8 s; timbro "RECORD!" con il record di prima; Spazio stampa tutto, poi strappa lo scontrino e si passa alla sera (§5.5).
+- Città dopo la prima: stessa pianta e distanze, cambia solo l'esterno secondo un tema legato all'obiettivo (provincia, mare, montagna, tropicale dalla 4ª); in fondo alla strada sempre un cancello con agente e termometro; nomi inventati uguali in tutte le lingue; un brano della strada per tema; modellini low-poly con targhetta sulla Mensola dei trofei, isole uguali dalla 4ª (§2.1, §3.1).
 
 **Aperte:**
 - Nessuna al momento.
