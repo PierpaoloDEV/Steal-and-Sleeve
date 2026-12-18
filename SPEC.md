@@ -60,14 +60,21 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 **Lore:** sei partito senza un soldo e vuoi diventare ricchissimo grazie alle carte. Il sogno è la **villa sulla collina** in fondo alla strada.
 
 - **Dove:** in fondo alla strada principale, su una collinetta, c'è la villa con un cartello **"IN VENDITA"**. Si vede già dal primo giorno, uscendo dal tuo negozio: è sempre lì a ricordarti l'obiettivo.
-- **Il cancello** è chiuso, ai piedi della collinetta. Oltre il cancello un vialetto a curve di ~40 m sale alla villa, ma si percorre solo nella scena del finale, dopo l'acquisto (§3.1).
+- **Il cancello** è chiuso, ai piedi della collinetta. Oltre il cancello un vialetto a curve di ~40 m sale alla villa: la prima volta si percorre nella scena del finale, poi resta aperto (§3.1).
 - **Indicatore:** davanti al cancello c'è un grande **cartellone a termometro** che si riempie in base a quanti soldi hai rispetto al prezzo (es. "Hai il 12% del prezzo"). Lo stesso indicatore compare piccolo in cima al tablet (§9.0).
 - **Prezzo:** **60.000.000 €** nella prima città (vedi i conti in §8.1: circa 17 ore di gioco). Nelle città successive vale il moltiplicatore dei costi del prestigio (§9.8).
-- **Acquisto:** vai al cancello, parli con l'agente immobiliare, schermata di **conferma** ("Sei sicuro? Spenderai 60.000.000 €"). Comprarla è una scelta: puoi anche continuare ad accumulare prima di farlo.
-- **Finale:** breve scena di festa (entri nella villa, piscina piena di carte, fuochi d'artificio), poi la **schermata delle statistiche**: giorni impiegati, bustine rubate e comprate, volte in cui sei stato cacciato, carta più preziosa trovata, soldi guadagnati in totale, e le soglie di giorni del bonus velocità con la Notorietà che prenderesti cambiando città (§9.8). Poi i titoli di coda.
-- **Dopo il finale** il giocatore sceglie (se esce prima, al rientro ritrova statistiche e scelta, §12.5):
-  - **Continua in questa città**: gioco libero, nessun limite;
-  - **Cambia città**: il prestigio (§9.8), con conferma perché alla città vecchia non si torna. **Si sblocca solo comprando l'obiettivo finale.** Chi ha scelto di continuare può cambiare città più tardi parlando di sera con l'agente immobiliare al cancello (§9.8).
+- **Acquisto:** vai al cancello, parli con l'agente immobiliare, schermata di **conferma** ("Sei sicuro? Spenderai 60.000.000 €"). Comprarla è una scelta: puoi anche continuare ad accumulare prima di farlo. **Si compra solo di sera**, dopo il resoconto: di giorno l'agente c'è ma borbotta e indica il cartello "Torno stasera", perché l'acquisto salva subito e di giorno non si salva (§12.5).
+
+#### Il finale
+- **La festa (~45–60 s, Spazio tenuto premuto la salta, anche la prima volta):** dopo la conferma il cancello si apre e **sali a piedi il vialetto** in prima persona (~40 m, 15–20 s), con coriandoli e fuochi già in cielo. Ai lati, **cartonati dei personaggi incontrati** nella partita (il commesso Curioso, il controllore, il Riccone…) che applaudono con il loro borbottio (§10.3); il **termometro** del cancello trabocca e scoppia al 100%; davanti alla villa è parcheggiato **il tuo veicolo di vendita** di adesso. Entri, sbuchi in giardino e salti nella **piscina piena di carte**: lì il controllo si ferma e la camera si alza a guardare la villa con i fuochi.
+- **La Polaroid** dell'obiettivo finale (§2.3) è il tuffo visto da fuori: tu a mezz'aria sopra la piscina, la villa e i fuochi dietro ("Giorno 98, è tutta mia"). Si sviluppa mentre sei via: la trovi appesa la mattina dopo.
+- **Il rogito (le statistiche):** un foglio Cartoleria intestato "Atto di acquisto", stampato riga per riga come lo scontrino serale (§5.5), ~10 s, Spazio stampa tutto: giorni impiegati, **ore di gioco**, bustine rubate e comprate, volte in cui sei stato cacciato, carta più preziosa trovata, **giornata più ricca**, soldi guadagnati in totale. In fondo il timbro rosso **"VENDUTO"** e la tua firma a scarabocchio. Accanto, su un post-it, le soglie di giorni del bonus velocità con la tua fascia cerchiata e la Notorietà che prenderesti cambiando città (§9.8). Dalla 2ª città il rogito conta **quella città**, con una riga in fondo per tutta la partita ("In tutta la partita: 210 giorni, 34 ore, 41.000 bustine rubate").
+- **I titoli di coda:** solo **la prima volta** (dopo la villa), ~60 s: nomi scritti a mano su strisce di nastro adesivo che scorrono sopra la piscina vista dall'alto, con **le tue Polaroid** che passano di lato e la musica della villa; Spazio tenuto premuto li accelera. Dalle città successive non partono da soli: c'è un tasto "Titoli di coda" sul rogito.
+- **Il rogito si conserva:** finisce **incorniciato sulla Mensola dei trofei**, accanto al modellino della sua città; con il tasto di interazione va in primo piano e si rilegge. Viene con te nel cambio città, come il modellino.
+- **Le altre città** hanno la stessa scena, con la stessa struttura e la stessa durata, adattata al tema (§3.1): **yacht**, si sale dalla passerella e ci si tuffa nella piscina sul ponte; **castello**, si passa il ponte levatoio e ci si tuffa in un mucchio di carte nella sala del tesoro; **isola**, si arriva dal pontile e ci si tuffa in una laguna di carte.
+- **Dopo il finale** il giocatore sceglie con **due post-it** attaccati sotto il rogito (se esce prima, al rientro ritrova rogito e post-it, §12.5):
+  - **Continua in questa città**: gioco libero, nessun limite. Ti svegli **la mattina dopo** nel tuo negozio, come un giorno normale. Il cartello sulla villa diventa **"VENDUTO"**, il termometro sparisce, il cancello resta aperto e vialetto e villa si visitano a piedi, senza nessun uso. Resta l'agente al cancello, di sera, per il cambio città;
+  - **Cambia città**: il prestigio (§9.8); apre i quattro fogli del cambio città, senza altra conferma, perché il punto di non ritorno resta "Parti". **Si sblocca solo comprando l'obiettivo finale.** Chi ha scelto di continuare può cambiare città più tardi parlando di sera con l'agente immobiliare al cancello (§9.8).
 
 **Un obiettivo diverso per ogni città** (ognuno lascia un **modellino 3D** sulla **Mensola dei trofei**, nel locale davanti del tuo negozio, dove la vedono anche i clienti; non è la Bacheca del banco da lavoro, §2.3):
 
@@ -185,7 +192,7 @@ Il gioco fotografa da solo i momenti importanti e appende le **Polaroid** alla *
 | **Borgo di montagna** | 3ª | pietra e tetti spioventi; al posto della collinetta una rocca | ponte levatoio alzato ai piedi della rocca col castello |
 | **Città tropicale** | 4ª e successive | palme e colori accesi; la strada finisce sul mare | pontile con un motoscafo legato, l'isola all'orizzonte |
 
-- Il **cancello** è sempre a ~110 m dalla tua porta, con l'**agente immobiliare** e il **cartellone a termometro**: si compra lì di persona, e chi ha continuato a giocare cambia città lì di sera (§9.8). Oltre il cancello si va solo nella scena del finale.
+- Il **cancello** è sempre a ~110 m dalla tua porta, con l'**agente immobiliare** e il **cartellone a termometro**: si compra lì di persona, di sera, e chi ha continuato a giocare cambia città lì di sera (§9.8). Oltre il cancello si va la prima volta nella scena del finale; dopo resta aperto e l'obiettivo si visita a piedi (§2.1).
 - **Il nome della città** è inventato con sillabe, come i nomi delle carte, e uguale in tutte le lingue (niente da tradurre). Quello della prima città è fisso, gli altri vengono dal seed della partita.
 - I set non dipendono dal tema (§7.1).
 
@@ -1814,7 +1821,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - **Uscita di sera:** tutto com'era, compresi la tua posizione, ogni oggetto sui nastri, il lavoro a metà dei macchinari e il viaggio del veicolo. I clienti non si salvano mai, perché ci sono solo di giorno.
 - **Bustina che stavi aprendo:** se lo strappo non era finito torna chiusa; se era finito le carte sono già nel vassoio, senza rivedere la scalata delle stelle.
 - **Resoconto serale e asta illegale:** il resoconto ricompare finché non lo chiudi; un'asta interrotta riparte e finisce allo stesso modo (§5.4).
-- **Finale:** l'acquisto resta; salti la festa e ritrovi le statistiche e la scelta tra continuare e cambiare città.
+- **Finale:** l'acquisto resta; salti la festa e ritrovi il rogito con le statistiche e i due post-it per continuare o cambiare città. Chi continua si sveglia la mattina dopo.
 - **Ricaricare non cambia la fortuna:** contenuto delle bustine e stato del generatore casuale sono nel salvataggio (§6.7, §12.4).
 
 **Partite**
@@ -1926,6 +1933,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Bacheca con 12 Polaroid scattate in automatico: 14 momenti la prima volta nella partita più ogni obiettivo finale, in posa e viste da fuori; le altre nella scatola. Nessun vantaggio, seguono il giocatore nel cambio città (§2.3).
 - I trofei delle città stanno sulla Mensola dei trofei, nel locale davanti, separata dalla Bacheca (§2.1).
 - Obiettivo finale: comprare la villa in fondo alla strada (60 M €); sblocca il cambio città; un trofeo diverso per città (§2.1).
+- Finale: si compra solo di sera; si sale a piedi il vialetto tra i cartonati dei personaggi che applaudono e ci si tuffa nella piscina di carte (~45–60 s, saltabile); statistiche sul rogito "Atto di acquisto" con timbro "VENDUTO", poi incorniciato sulla Mensola dei trofei; titoli di coda solo la prima volta; scelta con due post-it; chi continua si sveglia la mattina dopo e può visitare la villa. Stessa scena per yacht, castello e isola, con il rogito della città più una riga per tutta la partita (§2.1).
 - Prestigio con difficoltà crescente, tetto alla 3ª ripartenza; città più dure ma più brevi, da 17 ore a circa 7 (§9.8).
 - Notorietà: quantità fissa per l'obiettivo finale più un bonus velocità a fasce di giorni; niente in più per chi resta a fare soldi (§9.8).
 - Il valore delle carte sale da solo con la Notorietà guadagnata, +15% a punto fino a ×12, e i prezzi dei negozi lo seguono (§9.8).

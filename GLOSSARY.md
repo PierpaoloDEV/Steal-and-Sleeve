@@ -147,8 +147,12 @@ Il pannello appeso sopra il banco da lavoro nel **Retrobottega**, dove stanno il
 _Evita_: lavagna, bacheca dei trofei (che è la **Mensola dei trofei**)
 
 **Mensola dei trofei**:
-La mensola nel locale davanti del **Tuo negozio** con un modellino per ogni **Obiettivo finale** comprato.
+La mensola nel locale davanti del **Tuo negozio** con un modellino e un **Rogito** per ogni **Obiettivo finale** comprato.
 _Evita_: bacheca dei trofei, vetrina
+
+**Rogito**:
+Il foglio "Atto di acquisto" con le statistiche di una città, stampato quando si compra il suo **Obiettivo finale** e poi incorniciato sulla **Mensola dei trofei**.
+_Evita_: schermata delle statistiche, riepilogo, resoconto (che è quello serale)
 
 **Scivolo**:
 Il punto all'ingresso del **Tuo negozio** dove si svuotano tasche e sacco; ciò che ci entra finisce nel **Deposito**.
