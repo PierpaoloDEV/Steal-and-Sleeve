@@ -5,3 +5,9 @@
 
 # Scratch
 .scratch/
+
+# Traduzioni generate da Godot dal CSV
+*.translation
+
+# Report dei test
+reports/

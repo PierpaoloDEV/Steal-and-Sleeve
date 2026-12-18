@@ -1,0 +1,36 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gdunit4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GODOT_VERSION: 4.8-stable
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scarica Godot ${{ env.GODOT_VERSION }}
+        run: |
+          curl -sSLo godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip -d "$RUNNER_TEMP/godot"
+          echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
+
+      - name: Importa il progetto
+        run: timeout 300 "$GODOT_BIN" --headless --path . --import || true
+
+      - name: Lancia i test gdUnit4
+        run: |
+          "$GODOT_BIN" --headless --path . -s -d --remote-debug tcp://127.0.0.1:0 \
+            res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://test --ignoreHeadlessMode -c
+
+      - name: Carica il report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-test
+          path: reports/
+          if-no-files-found: ignore
