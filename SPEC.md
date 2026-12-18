@@ -550,6 +550,20 @@ A metà partita è un colpo che si sente; a fine partita vale meno dell'1% dell'
 ### 5.5 Resoconto serale
 A inizio sera compare il resoconto della giornata: bustine e box portati a casa, incassi (veicolo + clienti + eventuale asta illegale, §5.4), negozi da cui sei stato cacciato, record personali, Bustine d'oro aperte dai macchinari (§7.2) e set completati nell'album (§7.4) dopo l'ultimo resoconto. Se esci dal gioco prima di chiuderlo, lo ritrovi al rientro.
 
+**Com'è fatto: uno scontrino unico.** Al centro dello schermo, sopra il negozio scurito, esce uno scontrino da cassa (carattere da scontrino, §10) che si stampa **riga per riga** e si allunga mentre stampa. Prototipo: branch `prototype/evening-report`, cartella `prototypes/evening_report`.
+
+- **Ordine delle righe**, a gruppi con un titoletto:
+  1. **BOTTINO:** bustine portate a casa; box, solo se ce ne sono.
+  2. **INCASSI:** veicolo, clienti, asta illegale (solo se c'è stata); se hai comprato al bancone, **"Speso al bancone"** con il meno davanti (§3.5). Poi una riga doppia e il **TOTALE** della giornata, più grande.
+  3. **NOTIZIE:** "Cacciato da" con il nome del negozio, una riga per negozio; il gruppo c'è solo se sei stato cacciato.
+  4. **Eventi speciali**, ognuno in un riquadro con le stelle: "★ BUSTINA D'ORO! ★" con la carta migliore e la sua rarità, "★ SET COMPLETATO ★" con il nome del set. Solo se sono successi.
+  5. **IN TENDENZA:** le 3 carte che cambiano di più per domani, con ▲/▼ e la percentuale (§7.3).
+  6. In fondo, "grazie e a domani".
+- **Tempi:** ogni riga compare in circa 0,3 s e il suo numero sale da 0 nello stesso tempo; il TOTALE sale in circa 1 s. Una giornata ricca dura circa 8 s, una normale circa 5 s. I gruppi vuoti non stampano niente.
+- **Record personali:** un timbro rosso **"RECORD!"** sbatte sulla riga battuta (bustine portate a casa, totale della giornata), con sotto a mano il record di prima ("prima: 128").
+- **Saltare:** Spazio (o clic) stampa subito tutto lo scontrino.
+- **Passare alla sera:** a scontrino finito, Spazio lo **strappa**: vola via e sei nel negozio, di sera, libero di muoverti.
+
 ---
 
 ## 6. Il retrobottega che diventa magazzino (logistica)
@@ -1543,7 +1557,7 @@ Tutte le schermate (HUD, tablet, resoconto serale, menu, pausa, impostazioni) ha
 - Minimappa della strada con negozi aperti/chiusi
 
 **Fase sera**
-- Resoconto giornata (tabella animata, contatore che sale — molto "incrementale")
+- Resoconto giornata: uno scontrino che si stampa riga per riga con i numeri che salgono; Spazio stampa tutto, poi lo strappa (§5.5)
 - Tablet (Tab, consultabile anche di giorno): schede I miei pezzi, Ferramenta e Potenziamenti; in cima, sempre, la prossima espansione del retrobottega e la villa con le loro barre; potenziamenti in una lista sola dal meno caro, con filtri (§9.0)
 - Banco da lavoro (strappo, scalata delle stelle, raffica: §6.2)
 - Schermata di conferma partenza del veicolo, e pannello regole della Centralina
@@ -1892,6 +1906,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Illustrazione su tutte le carte: piccole tutte in memoria (~160 MB), grandi al massimo 64 (~128 MB), preparate in sottofondo con una faccia semplificata nell'attesa (§12.4).
 - Coop fino a 4 giocatori fuori dalla prima versione, ma l'architettura resta adatta (§12.2).
 - Menu e HUD nello stile Cartoleria: carta, post-it e nastro adesivo, scritto a mano con segni e timbri rossi; i pezzi cadono storti e si raddrizzano, i numeri si riscrivono con un tremolio (§10).
+- Resoconto serale: uno scontrino unico stampato riga per riga (bottino, incassi e totale, notizie, eventi speciali, in tendenza), circa 8 s; timbro "RECORD!" con il record di prima; Spazio stampa tutto, poi strappa lo scontrino e si passa alla sera (§5.5).
 
 **Aperte:**
 - Nessuna al momento.
