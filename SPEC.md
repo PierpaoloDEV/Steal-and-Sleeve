@@ -210,6 +210,11 @@ Il gioco fotografa da solo i momenti importanti e appende le **Polaroid** alla *
 - **Parlantina**, 3 livelli da −10%: in media, al −20% si guadagna circa +24% sulle bustine e +49% sui box, al −30% circa +42% e +70%;
 - **Carrello della spesa**, 10 oggetti per viaggio al bancone. Senza, un compratore guadagna circa dieci volte meno di chi ruba; con il carrello circa 2–3 volte meno (stima);
 - **Tutto lo scaffale** (10.000 €, dal retrobottega 4): al bancone scegli quante bustine e box comprare tra quelli esposti, anche tutti, e paghi in un colpo solo; il commesso li fa arrivare allo Scivolo. Serve perché prendere le bustine una per una ha un limite: senza, chi compra si ferma al retrobottega 5 e incassa ~20 volte meno di un ladro.
+  - **Si sceglie quante, non quali:** la schermata ha un cursore per ogni set esposto (Vecchie edizioni comprese) e uno per i box; il commesso prende le bustine che vuole. Chi compra all'ingrosso ottiene quindi la resa media del set (~+42% con la Parlantina al −30%): sicura, ma senza colpi di fortuna scelti.
+  - **Niente Radar nella schermata:** il Radar aiuta solo sulle bustine che prendi in mano. Il giro tipico di chi compra è riempire prima il Carrello con le bustine migliori segnalate dal Radar (rende di più, ma 10 per viaggio) e poi, se conviene, prendere il resto con Tutto lo scaffale (veloce, ma solo la media).
+  - **Prezzo:** vale lo sconto della Parlantina; i cursori si fermano a quanto puoi pagare e il totale scontato si vede prima di confermare. Niente debiti.
+  - **Consegna:** la merce entra subito nel Deposito, come col Corriere, senza attese e senza tornare al tuo negozio; il resoconto serale riporta quanto hai speso.
+  - **Scorte:** ciò che compri esce dalla scorta del negozio come ciò che rubi; lo scaffale svuotato si riempie solo la mattina dopo (§3.7), quindi non si compra tutto e poi si ruba ancora lì lo stesso giorno.
 
 Radar e clienti (+30%) aiutano ancora.
 
@@ -1316,7 +1321,7 @@ Il contenuto di ogni bustina viene deciso nel momento in cui compare sullo scaff
 | 4 | nei negozi | evidenzia la bustina migliore di ogni scaffale |
 | 5 | ovunque | percentuale, errore ±5%, e la rarità più alta probabile ("forse una Segreta!") |
 
-Uso tipico: le bustine con probabilità bassa le vendi sigillate col veicolo, quelle alte le apri. Nei negozi scegli quale bustina rubare o comprare. Con aspiratore e granata conta poco, perché prendi tutto; è **più utile a chi gioca comprando** (§3.5), che paga ogni bustina.
+Uso tipico: le bustine con probabilità bassa le vendi sigillate col veicolo, quelle alte le apri. Nei negozi scegli quale bustina rubare o comprare. Con aspiratore e granata conta poco, perché prendi tutto; è **più utile a chi gioca comprando** (§3.5), che paga ogni bustina: gli serve per scegliere quelle da mettere nel Carrello. La schermata di Tutto lo scaffale non mostra nulla del Radar, perché lì si sceglie solo quante bustine prendere, non quali.
 
 #### 9.1.3 Occhiali speciali
 All'inizio i coni visivi sono invisibili (§4.1). Gli occhiali si attivano/disattivano con **V**. **Muri e scaffali bloccano i coni anche negli occhiali**: dove l'NPC non vede, non vedi nemmeno il suo cono.
@@ -1841,6 +1846,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Box da 12 bustine: un bonus, non una tappa obbligata (§3.6).
 - Deposito senza limiti e senza penalità: le bustine non aperte restano lì. Il freno è il prezzo delle sigillate, 40% del prezzo in negozio (box 45%): aprire rende in media 2,5 volte tanto (§5.1, §5.2).
 - Chi compra si regge su Parlantina (fino a −30%) e Carrello della spesa da 10 oggetti, dal retrobottega 2, e su Tutto lo scaffale dal 4 (§3.5).
+- Tutto lo scaffale: si sceglie quante bustine per set, non quali; niente Radar nella schermata, consegna subito nel Deposito, scorte del negozio consumate fino al mattino dopo (§3.5).
 - Bilanciamento provato con un simulatore: villa a 60 M € verso il giorno 98, ~17 ore; retrobottega 6 a 4 M €; listino dei livelli 4–6 (§8.1, §8.3).
 - Comodità economiche: 29.000 € in tutto al livello 4, 300.000 € al 5, 500.000 € al 6. Non allungano la partita; il Radar serve soprattutto a chi gioca comprando (§8.3, §9.1.2).
 - Secondo veicolo: un gemello che migliora insieme al primo, 150.000 € (§5.2).

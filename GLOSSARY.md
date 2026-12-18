@@ -293,6 +293,10 @@ _Evita_: upgrade, abilità
 L'oggetto che il giocatore tira fuori con Tab per vedere i **Pezzi da montare** e comprare macchinari e **Potenziamenti**; di **Giornata** si può solo consultare.
 _Evita_: menu dei potenziamenti, computer, telefono
 
+**Tutto lo scaffale**:
+Il **Potenziamento** con cui si compra al bancone di un **Negozio** quante **Bustine** e box si vuole in un colpo solo, scegliendo quante per **Set** ma non quali.
+_Evita_: acquisto all'ingrosso, compra tutto
+
 **Gruppo**:
 L'insieme di **Potenziamenti**, macchinari, gadget e complici che un'espansione del **Retrobottega** rende comprabili.
 _Evita_: fase (che è una tappa del bilanciamento), tier, albero
