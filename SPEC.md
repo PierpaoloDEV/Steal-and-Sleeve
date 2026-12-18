@@ -1523,6 +1523,16 @@ Chi compra invece di rubare impiega circa 22 ore nella 2ª, 3ª e 4ª città e 1
 
 ## 10. HUD e interfaccia
 
+### Aspetto: la Cartoleria
+Tutte le schermate (HUD, tablet, resoconto serale, menu, pausa, impostazioni) hanno lo stesso aspetto, la **Cartoleria**: sembrano cose di carta del tuo negozio, attaccate con il nastro adesivo e scritte a mano. Prototipo: branch `prototype/ui-style`, cartella `prototypes/ui_style`.
+
+- **Materiali:** carta color crema, post-it gialli, schede bianche, strisce di nastro adesivo semitrasparente; ogni pezzo è un po' storto e ha una piccola ombra. Il tablet resta un oggetto vero (§9.0), ma il suo schermo è un foglio a righe con il margine rosso.
+- **Scrittura:** inchiostro scuro scritto a mano per quasi tutto; in rosso solo segni e timbri (croci, cerchi, sottolineature, "COMPRATO", "RECORD!"). Il resoconto serale usa un carattere da scontrino. I caratteri veri vanno scelti con licenza libera e con tutte le lettere delle 6 lingue (§11).
+- **HUD di giorno:** orologio e soldi su un post-it in alto a sinistra; richiami come tre caselle barrate in rosso, con scritto "1 su 3"; minimappa disegnata a mano su una striscia di carta, negozi chiusi barrati; tasche come bustine di carta in basso; suggerimenti su un foglietto sotto il mirino con il tasto in un quadratino.
+- **Comparsa:** quando si apre una schermata i pezzi cadono uno dopo l'altro, un po' storti, e si raddrizzano.
+- **Numeri che cambiano:** il numero viene riscritto con un piccolo tremolio e accanto sale una scritta a mano ("+350 €" in verde, "−2.400 €" in rosso). Un acquisto mette un timbro rosso "COMPRATO" sulla riga; un record un timbro "RECORD!".
+- **Mai un'informazione solo col colore** (§10.2): le croci, le parole e i timbri dicono la stessa cosa del rosso e del verde.
+
 **Fase giorno**
 - Orologio della giornata e soldi (in alto)
 - Slot tasche (in basso), oggetto in mano
@@ -1881,6 +1891,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Un'unica scena per tutta la città, NPC attivi solo vicino al giocatore (§12.4).
 - Illustrazione su tutte le carte: piccole tutte in memoria (~160 MB), grandi al massimo 64 (~128 MB), preparate in sottofondo con una faccia semplificata nell'attesa (§12.4).
 - Coop fino a 4 giocatori fuori dalla prima versione, ma l'architettura resta adatta (§12.2).
+- Menu e HUD nello stile Cartoleria: carta, post-it e nastro adesivo, scritto a mano con segni e timbri rossi; i pezzi cadono storti e si raddrizzano, i numeri si riscrivono con un tremolio (§10).
 
 **Aperte:**
 - Nessuna al momento.
