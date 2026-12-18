@@ -122,9 +122,13 @@ _Evita_: store, shop
 Lo scaffale di un **Negozio** con le **Bustine** di un solo **Set** più vecchio, diverso ogni mattina.
 _Evita_: cestone, offerte, usato
 
+**Lotto**:
+Il posto lungo una via dove sta o starà un **Negozio**; ha una larghezza fissa e il **Negozio** cresce al suo interno.
+_Evita_: slot, terreno, parcella
+
 **Nuova via**:
-Un quartiere con nuovi lotti per i **Negozi**, che si apre da solo con certe espansioni del **Retrobottega**; non si compra.
-_Evita_: nuova strada, zona
+Una traversa con nuovi **Lotti** per i **Negozi**, che si apre da sola con certe espansioni del **Retrobottega**; non si compra. Sono due: la Via delle fumetterie e la Galleria.
+_Evita_: nuova strada, zona, quartiere
 
 **Fiera**:
 Il **Negozio** speciale che apre un giorno a settimana e vende un **Set** esclusivo, ogni volta uno dei suoi due.

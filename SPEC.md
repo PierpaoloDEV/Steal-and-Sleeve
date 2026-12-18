@@ -60,6 +60,7 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 **Lore:** sei partito senza un soldo e vuoi diventare ricchissimo grazie alle carte. Il sogno è la **villa sulla collina** in fondo alla strada.
 
 - **Dove:** in fondo alla strada principale, su una collinetta, c'è la villa con un cartello **"IN VENDITA"**. Si vede già dal primo giorno, uscendo dal tuo negozio: è sempre lì a ricordarti l'obiettivo.
+- **Il cancello** è chiuso, ai piedi della collinetta. Oltre il cancello un vialetto a curve di ~40 m sale alla villa, ma si percorre solo nella scena del finale, dopo l'acquisto (§3.1).
 - **Indicatore:** davanti al cancello c'è un grande **cartellone a termometro** che si riempie in base a quanti soldi hai rispetto al prezzo (es. "Hai il 12% del prezzo"). Lo stesso indicatore compare piccolo in cima al tablet (§9.0).
 - **Prezzo:** **60.000.000 €** nella prima città (vedi i conti in §8.1: circa 17 ore di gioco). Nelle città successive vale il moltiplicatore dei costi del prestigio (§9.8).
 - **Acquisto:** vai al cancello, parli con l'agente immobiliare, schermata di **conferma** ("Sei sicuro? Spenderai 60.000.000 €"). Comprarla è una scelta: puoi anche continuare ad accumulare prima di farlo.
@@ -148,11 +149,40 @@ Il gioco fotografa da solo i momenti importanti e appende le **Polaroid** alla *
 
 ### 3.1 Layout
 - Una **strada centrale** con negozi ai due lati.
-- **A inizio strada c'è il tuo negozio**: davanti il locale (bancone, espositori per i clienti — §5.4), dietro il retrobottega/magazzino (§6).
-- **In fondo alla strada principale c'è la Villa in vendita**, l'obiettivo finale (§2.1).
-- Di fronte al tuo negozio c'è la **Ferramenta Industriale**, il negozio dove si comprano macchinari e nastri per il retrobottega (§6.3). Lì non si ruba: è un fornitore onesto e sorvegliatissimo. È aperta **solo la sera**, quando gli altri negozi sono chiusi.
-- All'inizio ci sono **2 negozi** da svaligiare. Ogni potenziamento "Nuovo negozio" aggiunge un lotto lungo la strada; la prima strada tiene 8 negozi oltre al tuo. Con le espansioni ai retrobottega 5 e 6 si apre da sola, gratis, una **nuova via** (quartiere), fino a formare una piccola città (§9.4).
+- **A inizio strada c'è il tuo negozio** (lotto 0): davanti il locale (bancone, espositori per i clienti — §5.4), dietro il retrobottega/magazzino (§6). Garage ed eliporto stanno dietro e sopra il tuo negozio, non sulla strada.
+- **In fondo alla strada principale c'è la Villa in vendita**, l'obiettivo finale (§2.1), su una collinetta alta ~8 m che si vede sopra i tetti già dalla tua porta.
+- Di fronte al tuo negozio, a ~15 m di strada da attraversare, c'è la **Ferramenta Industriale**, il negozio dove si comprano macchinari e nastri per il retrobottega (§6.3). Lì non si ruba: è un fornitore onesto e sorvegliatissimo. È aperta **solo la sera**, quando gli altri negozi sono chiusi: è l'unica con le luci accese.
+- All'inizio ci sono **2 negozi** da svaligiare. Ogni potenziamento "Nuovo negozio" occupa il **lotto libero più vicino** a te; la prima strada tiene 8 negozi oltre al tuo. Con le espansioni ai retrobottega 5 e 6 si apre da sola, gratis, una **nuova via**, fino a formare una piccola città (§9.4).
+- La città è chiusa da edifici e dalla collina, senza muri invisibili a vista.
 - Visuale: **prima persona** (serve per "mirare" la bustina e per lo stealth).
+
+**Lotti.** La strada principale è dritta, con **8 lotti**, 4 per lato in alternanza. Ogni lotto è largo **20 m** e profondo ~40 m, con un **vicoletto da 2 m** tra un lotto e l'altro. I lotti ancora vuoti hanno un cartello **"Affittasi"**, così si vede dove arriveranno i prossimi negozi.
+- **Il negozio è lo stesso spazio dentro e fuori**: si entra dalla porta senza caricamenti, e da fuori si vede grande com'è dentro.
+- **Cresce soprattutto in profondità**, verso il retro che dalla strada non si vede (superfici in §3.7). Un negozio piccolo sta al centro del lotto, con ai lati un po' di spazio libero (parcheggetto, dehors con i tavolini, aiuola) che salendo di livello si riempie, finché il Megastore occupa tutto il lotto: i negozi piccoli "respirano", quelli grandi si stringono l'uno all'altro. Il vicoletto resta come stacco tra le facciate.
+
+**Le nuove vie** sono due **traverse** che incrociano la strada principale; ognuna ha **6 lotti**, 3 per lato, uguali a quelli della strada principale.
+
+| Via | Si apre con | Dove | Tema (solo estetico) |
+|---|---|---|---|
+| **Via delle fumetterie** | retrobottega 5 | a metà della strada principale | fumetterie ed edicole, facciate piccole e colorate |
+| **Galleria** | retrobottega 6 | vicino alla collina della villa | un passaggio coperto da centro commerciale; in fondo la **piazza della Fiera** |
+
+- Prima di aprirsi, l'imbocco di ogni traversa è chiuso da una recinzione **"Lavori in corso"** sull'incrocio: si capisce dove finisce la mappa, senza annunciare niente.
+- **Come si apre:** la mattina dopo l'espansione la recinzione non c'è più; al suo posto c'è un **nastro da inaugurazione con palloncini** che si spezza quando ci passi la prima volta. Nessun avviso, niente nel tablet né nel resoconto, nessuna Polaroid.
+- Il tema cambia solo facciate, insegne e arredo urbano: i negozi hanno le stesse regole, livelli e set di quelli della strada principale. Nelle nuove vie "Nuovo negozio" occupa il lotto libero più vicino all'incrocio.
+- **Niente Scivolo nelle nuove vie:** quando si aprono hai già Corriere e droni (retrobottega 3 e 4), che ti svuotano le tasche fuori da ogni negozio (§9.5.1).
+
+**La piazza della Fiera**, in fondo alla Galleria, si apre con la Galleria. Il giorno della Fiera ci sta un grande tendone (40×30 m, §3.7); gli altri giorni la piazza è vuota, con un manifesto "Prossima Fiera: <giorno>". Il potenziamento "Negozio speciale: Fiera" (§9.4) è ciò che ci monta il tendone.
+
+**Distanze dalla tua porta** (in linea con le stime del simulatore, §8.1, che quindi non va rilanciato):
+
+| Dove | Distanza |
+|---|---|
+| Ferramenta | ~15 m |
+| Negozi della strada principale | 25, 47, 69, 91 m |
+| Via delle fumetterie (incrocio a ~50 m) | 75–120 m |
+| Galleria (incrocio a ~95 m) | 120–165 m |
+| Cancello della villa | ~110 m, ai piedi della collina |
 
 ### 3.2 Timer della giornata
 - Il primo giorno l'orologio parte solo al primo Scivolo o alla prima cacciata (§2.2).
@@ -210,14 +240,14 @@ L'esito dipende da chi ti vede **durante** la barra di furto (vedi §4).
 ### 3.7 Scorte dei negozi
 Ogni negozio ha una **scorta finita** di bustine e box, che si **rifornisce ogni mattina**. Potenziare un negozio lo rende più grande, con più scaffali, più merce e set più costosi (§7.1):
 
-| Livello negozio | Superficie | Bustine sugli scaffali | Box | Scorta totale (in bustine) |
+| Livello negozio | Superficie (facciata × profondità, §3.1) | Bustine sugli scaffali | Box | Scorta totale (in bustine) |
 |---|---|---|---|---|
 | 1 | 8×8 m (64 m²) | 40 | 0 | 40 |
 | 2 | 10×10 m (100 m²) | 80 | 1 | 92 |
-| 3 | 14×12 m (168 m²) | 150 | 2 | 174 |
-| 4 | 18×14 m (252 m²) | 400 | 5 | 460 |
-| 5 | 24×18 m (432 m²) | 800 | 10 | 920 |
-| 6 — Megastore | 32×24 m (768 m²) | 1.600 | 20 | 1.840 |
+| 3 | 12×14 m (168 m²) | 150 | 2 | 174 |
+| 4 | 14×18 m (252 m²) | 400 | 5 | 460 |
+| 5 | 18×24 m (432 m²) | 800 | 10 | 920 |
+| 6 — Megastore | 20×38 m (760 m²) | 1.600 | 20 | 1.840 |
 | Fiera (1 giorno a settimana) | 40×30 m (1.200 m²) | 2.500 | 40 | 2.980 |
 
 Dal livello 2, il **20% delle bustine sugli scaffali** è di un set più vecchio, sullo scaffale **"Vecchie edizioni"** (§7.1). I box sono sempre del set nuovo.
@@ -1333,7 +1363,7 @@ Il primo gadget: miri una bustina lontana, tieni premuto **E** come sempre e que
 | **Potenzia negozio X** (uno per volta, fino al livello 6 Megastore, **mai oltre il livello del retrobottega**) | +livello: negozio più grande, set più costosi, più bustine e box (§3.7), **più sicurezza** (§4.4) |
 | **Negozio speciale: Fiera** | evento settimanale con 2 set esclusivi che si alternano (§7.1) e sorveglianza altissima; dal livello 6 del retrobottega |
 
-**Le nuove vie non si comprano.** Con 8 negozi la prima strada è piena: le espansioni ai retrobottega 5 e 6 aprono ciascuna una **nuova via**, gratis e **a sorpresa** (il tablet non la annuncia). È un quartiere con nuovi lotti e un nuovo tema di negozi (fumetteria, edicola, centro commerciale, fiera del collezionismo); si pagano solo i negozi che ci aggiungi.
+**Le nuove vie non si comprano.** Con 8 negozi la prima strada è piena: le espansioni ai retrobottega 5 e 6 aprono ciascuna una **nuova via**, gratis e **a sorpresa** (il tablet non la annuncia). Sono due traverse con 6 lotti ciascuna e un tema solo estetico: la **Via delle fumetterie** (retrobottega 5) e la **Galleria** (retrobottega 6), con in fondo la piazza della Fiera (§3.1). Si pagano solo i negozi che ci aggiungi.
 
 ### 9.5 Banda e trasporto (aiuti in strada, una tantum)
 Due cose separate, che lavorano da sole senza che tu le chiami; nel tablet stanno nel filtro **Banda**.
@@ -1750,6 +1780,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Comodità economiche: 29.000 € in tutto al livello 4, 300.000 € al 5, 500.000 € al 6. Non allungano la partita; il Radar serve soprattutto a chi gioca comprando (§8.3, §9.1.2).
 - Secondo veicolo: un gemello che migliora insieme al primo, 150.000 € (§5.2).
 - Le nuove vie si aprono gratis e a sorpresa con i retrobottega 5 e 6 (§9.4).
+- Città: strada dritta con il tuo negozio all'inizio e la villa su una collinetta in fondo, cancello chiuso ai piedi; 8 lotti da 20 m con vicoletti da 2 m; negozi uguali dentro e fuori, che crescono soprattutto in profondità occupando lo spazio ai lati. Due traverse da 6 lotti, Via delle fumetterie e Galleria, chiuse da "Lavori in corso" fino all'apertura; la Fiera in una piazza in fondo alla Galleria. Nessuno Scivolo nelle nuove vie (§3.1).
 - Livelli infiniti dal retrobottega 7: ×1,5 a livello per scarpe, droni e Overclock (§8.3).
 - Nel veicolo 1 carta occupa 1 slot, così la sua capienza conta davvero (§5.2).
 - Saturazione: ogni carta uguale venduta nello stesso giorno vale l'1% in meno della prima, minimo 40% (§7.3).
