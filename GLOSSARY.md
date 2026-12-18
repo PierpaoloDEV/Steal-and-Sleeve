@@ -144,11 +144,15 @@ _Evita_: magazzino (come nome del luogo), base, fabbrica
 
 **Bacheca**:
 Il pannello appeso sopra il banco da lavoro nel **Retrobottega**, dove stanno il **Foglietto** e le **Polaroid**.
-_Evita_: lavagna, bacheca dei trofei (che è la **Mensola dei trofei**)
+_Evita_: lavagna (che è la **Lavagnetta dei traguardi**), bacheca dei trofei (che è la **Mensola dei trofei**)
 
 **Mensola dei trofei**:
 La mensola nel locale davanti del **Tuo negozio** con un modellino e un **Rogito** per ogni **Obiettivo finale** comprato.
 _Evita_: bacheca dei trofei, vetrina
+
+**Lavagnetta dei traguardi**:
+La lavagnetta a gessetto nel locale davanti del **Tuo negozio**, accanto alla **Mensola dei trofei**, dove sono elencati tutti i **Traguardi** della **Partita**, quelli ancora da sbloccare come "???".
+_Evita_: bacheca, lavagna dei trofei, lista degli achievement
 
 **Rogito**:
 Il foglio "Atto di acquisto" con le statistiche di una città, stampato quando si compra il suo **Obiettivo finale** e poi incorniciato sulla **Mensola dei trofei**.
@@ -294,7 +298,7 @@ _Evita_: asta del sabato
 ## Progressione
 
 **Traguardo**:
-Il riconoscimento per aver fatto qualcosa di particolare, come completare un **Set** nell'**Album**; non dà nessun vantaggio.
+Il riconoscimento per aver fatto qualcosa di particolare, come completare un **Set** nell'**Album** o comprare la prima bustina; si ottiene una volta sola per **Partita**, si vede sulla **Lavagnetta dei traguardi** e non dà nessun vantaggio.
 _Evita_: achievement, obiettivo (che è l'**Obiettivo finale**), trofeo
 
 **Polaroid**:

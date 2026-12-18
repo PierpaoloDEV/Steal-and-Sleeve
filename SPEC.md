@@ -152,6 +152,46 @@ Il gioco fotografa da solo i momenti importanti e appende le **Polaroid** alla *
 
 **Salvataggio:** si salvano solo i dati (momento, giorno, città, carta o negozio, chi è in posa, posto), mai le immagini: le foto si ridisegnano al caricamento, come le carte. Se esci di giorno e la giornata ricomincia, spariscono anche le sue foto e quei momenti tornano disponibili (§12.5).
 
+### 2.4 I traguardi e la Lavagnetta
+Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di particolare. **Non dà nessun vantaggio** (niente soldi, Notorietà né oggetti).
+
+**Quali sono: 32**, scritti a mano, uno per cosa, senza scalini né contatori:
+- i **12 dei set** (§7.4): uno per ognuno degli 11 set della prima città e uno per averli tutti;
+- **20 scherzosi:**
+
+| # | Traguardo | Come si sblocca |
+|---|---|---|
+| 1 | **Cliente onesto** | comprare la prima bustina al bancone |
+| 2 | **Ho cambiato vita** | comprare la villa senza rubare niente dopo il primo giorno |
+| 3 | **Mani di velluto** | una giornata con almeno 50 bustine rubate e nessun flagrante |
+| 4 | **Per un pelo** | farla franca durante la grazia di 0,4 s del commesso (§4.2) |
+| 5 | **Faccia nota** | farsi cacciare 25 volte |
+| 6 | **Tutto d'oro** | trovare una Bustina d'oro |
+| 7 | **Ma è sbagliata!** | trovare un errore di stampa |
+| 8 | **Pulizie di primavera** | svuotare un intero scaffale con l'aspiratore in un colpo solo |
+| 9 | **Sette secondi** | uscire in tempo dopo una granata sentita (§3.8) |
+| 10 | **Chiuso per granata** | far chiudere un negozio fino a domani |
+| 11 | **Mercato nero** | vendere all'asta illegale (§5.4) |
+| 12 | **Pesce grosso** | vendere al Riccone |
+| 13 | **Virale** | vendere all'Influencer |
+| 14 | **Ingorgo** | il negozio pieno ferma la linea |
+| 15 | **Fabbrica di doppioni** | 50 copie della stessa carta nel Deposito |
+| 16 | **Ego smisurato** | la Statua al massimo (§9.8) |
+| 17 | **Lupo solitario** | arrivare alla villa senza la Banda |
+| 18 | **Fulmine** | villa nella fascia più alta del bonus velocità (§9.8) |
+| 19 | **Turista** | visitare tutte e due le traverse il giorno in cui aprono (§3.1) |
+| 20 | **Insonne** | giocare 100 giorni nella stessa partita |
+
+- **Una volta sola per partita:** un traguardo sbloccato resta per sempre e non torna disponibile dopo il cambio città. Una partita nuova riparte da zero (§12.5). Niente traguardi di piattaforma (Steam).
+- **Si possono sovrapporre alle Polaroid:** un momento può dare sia una Polaroid (§2.3) sia un traguardo.
+
+**La Lavagnetta dei traguardi.** Una lavagnetta da bar in ardesia, scritta a gessetto, appesa nel **locale davanti** del tuo negozio accanto alla **Mensola dei trofei** (§2.1). È un'eccezione voluta alla Cartoleria (§10), ma resta un oggetto disegnato a mano.
+- **Da vicino:** con il tasto di interazione la telecamera si avvicina e la lavagnetta riempie lo schermo. Si scorre con la rotella o W/S e si esce con E o Esc. In cima c'è il conteggio ("7 / 32").
+- **Ogni riga** ha il nome a gessetto, sotto una frase buffa più piccola e una spunta a cerchio. Ci sono tutti i 32, anche quelli dei set: il timbro "COMPLETO" nell'Album resta, ma l'elenco completo sta solo qui.
+- **Quelli da sbloccare** sono una riga di **"???"** sbiadita, senza nome né indizio: si sa quanti ne mancano, ma non quali (così "Cliente onesto" non rivela che si può comprare, §3.5).
+- **Quando ne sblocchi uno**, ovunque tu sia, un post-it si appiccica storto in un angolo dello schermo ("Traguardo: Cliente onesto") con il suono del timbro e se ne va da solo, senza fermare il gioco. La riga nuova sulla lavagnetta ha un **gessetto colorato** finché non la guardi da vicino.
+- **Cambio città:** la Lavagnetta viene con te, come la Mensola dei trofei.
+
 ---
 
 ## 3. Fase GIORNO — la strada
@@ -226,7 +266,7 @@ Il gioco fotografa da solo i momenti importanti e appende le **Polaroid** alla *
 - È un viaggio avanti e indietro: i potenziamenti (tasche più grandi, scarpe, e soprattutto **Corriere e Droni**, §9.5.1) servono a ridurlo.
 
 ### 3.5 Due modi di ottenere la merce
-**Il gioco è rubare.** Comprare è un'alternativa secondaria, quasi uno scherzo: il gioco non la spiega mai e chi la scopre sblocca un **traguardo** (es. "Cliente onesto"). Deve però essere **possibile giocare comprando**, sapendo che la partita diventa molto più difficile e dura circa il doppio (villa verso il giorno 190–200, ~32 ore, §8.1). All'inizio hai 0 €, quindi le prime bustine si rubano per forza.
+**Il gioco è rubare.** Comprare è un'alternativa secondaria, quasi uno scherzo: il gioco non la spiega mai e chi la scopre sblocca un **traguardo** ("Cliente onesto", §2.4). Deve però essere **possibile giocare comprando**, sapendo che la partita diventa molto più difficile e dura circa il doppio (villa verso il giorno 190–200, ~32 ore, §8.1). All'inizio hai 0 €, quindi le prime bustine si rubano per forza.
 
 **Quanto rende comprare:** a prezzo pieno è una **scommessa che di solito va male**. Una bustina da 4 € rende in media ~4 €, cioè quanto costa. Un box da 40 € rende in media ~48 €, ma quello tipico (mediana) solo ~25 €, e **2 box su 3 sono in perdita**: la media la fanno i pochi box con una Segreta o una Leggendaria. Si guadagna solo sui grandi numeri (dopo 50 box si è ancora in perdita 1 volta su 4), e all'inizio si porta un solo oggetto per volta. Dal retrobottega 2 lo rendono praticabile questi potenziamenti:
 - **Parlantina**, 3 livelli da −10%: in media, al −20% si guadagna circa +24% sulle bustine e +49% sui box, al −30% circa +42% e +70%;
@@ -1011,7 +1051,7 @@ I nomi della prima città sono scritti a mano. Nella tabella i chi sono sempre n
 **Regole della collezione**
 - **Una carta messa nell'album ci resta per sempre:** non si può togliere né vendere.
 - **Completare un set** (tutte le 120 carte) **non dà nessun bonus**, solo un **traguardo**. Non ci sono tappe intermedie. L'album è un obiettivo per chi ama collezionare e costa un po': le carte di un set completo valgono ~860 € nel set base, ~80.000 € al livello 5 e ~144.000 € alla Fiera.
-- **Traguardi dei set: 12.** Uno per ognuno degli 11 set della prima città e uno per averli completati tutti. Nelle altre città, dove i set sono generati (§7.1), un set completato riceve solo il timbro nell'album.
+- **Traguardi dei set: 12.** Uno per ognuno degli 11 set della prima città e uno per averli completati tutti; stanno sulla Lavagnetta dei traguardi con gli altri (§2.4). Nelle altre città, dove i set sono generati (§7.1), un set completato riceve solo il timbro nell'album.
 - **Cosa si vede quando completi un set**, a mano o con il Raccoglitore:
   - un avviso a schermo che non ferma il gioco ("Set completato: Mostri del Condominio!"), anche mentre stai rubando;
   - una riga nel resoconto serale (§5.5);
@@ -1551,8 +1591,8 @@ Ogni bonus si compra una volta (o un livello alla volta) e vale **per tutte le c
 - **1. Notorietà guadagnata:** stampata riga per riga come lo scontrino serale (§5.5): base 10, difficoltà (es. ×1,5), bonus velocità (es. "+20%: comprata al giorno 54, entro il 60"), totale. Sotto: punti avanzati dal cambio precedente, **punti da spendere**, e il nuovo moltiplicatore delle carte ("Le tue carte varranno ×2,5"), che arriva da solo.
 - **2. Anteprima della nuova città:** nome e tema della città (§3.1), modellino dell'obiettivo finale con il suo prezzo, la difficoltà detta a parole ("Potenziamenti più cari ×1,5 · si vende a ×0,85 · commessi più svegli · coni visivi più lunghi") e le soglie del bonus velocità. **La città non si sceglie:** la prossima è una sola. Dalla 4ª in poi c'è scritto "Difficoltà massima: uguale alla città prima".
 - **3. Bonus:** la stessa lista del menu dei potenziamenti (§9.0): dal meno caro, quelli già al massimo chiusi in fondo, la **Statua sempre per ultima**. Non si è obbligati a spendere e non ci sono avvisi per i punti avanzati.
-- **4. Riepilogo e "Parti":** cosa perdi (negozi, soldi, magazzino, potenziamenti, macchinari) e cosa tieni (Notorietà e bonus, Bacheca e Polaroid, Album, Mensola dei trofei, Statua). Il tasto "Parti" è la conferma.
-- **Il viaggio:** dopo "Parti", una cartina in stile Cartoleria con una linea tratteggiata da una città all'altra (~3 s, Spazio salta). Poi ci si sveglia la prima mattina nel nuovo negozio, retrobottega 1, con Bacheca, Album e Mensola dei trofei già al loro posto.
+- **4. Riepilogo e "Parti":** cosa perdi (negozi, soldi, magazzino, potenziamenti, macchinari) e cosa tieni (Notorietà e bonus, Bacheca e Polaroid, Album, Mensola dei trofei, Lavagnetta dei traguardi, Statua). Il tasto "Parti" è la conferma.
+- **Il viaggio:** dopo "Parti", una cartina in stile Cartoleria con una linea tratteggiata da una città all'altra (~3 s, Spazio salta). Poi ci si sveglia la prima mattina nel nuovo negozio, retrobottega 1, con Bacheca, Album, Mensola dei trofei e Lavagnetta dei traguardi già al loro posto.
 - **Se si esce a metà:** prima di "Parti" non è successo niente: al rientro sei dov'eri (statistiche del finale, o di sera in città) e le scelte dei bonus sono perse. A "Parti" si salva; chi esce durante il viaggio riprende dalla prima mattina della nuova città (§12.5).
 
 #### Durate simulate
@@ -1825,7 +1865,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - **Ricaricare non cambia la fortuna:** contenuto delle bustine e stato del generatore casuale sono nel salvataggio (§6.7, §12.4).
 
 **Partite**
-- **3 partite**, del tutto separate: anche Notorietà, trofei, Polaroid e Album sono della singola partita. Una partita nuova parte da zero. In comune ci sono solo le impostazioni (lingua, audio, sensibilità).
+- **3 partite**, del tutto separate: anche Notorietà, trofei, traguardi, Polaroid e Album sono della singola partita. Una partita nuova parte da zero. In comune ci sono solo le impostazioni (lingua, audio, sensibilità).
 - Il cambio città continua nella stessa partita e alla città vecchia non si torna.
 - Cancellare una partita chiede conferma.
 
@@ -1875,7 +1915,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | **M9** | Vendita avanzata | scala dei veicoli, smistatori (anche programmabile), nastro al veicolo, Centralina, bancone con il tuo commesso e clienti, duplicatore | il negozio guadagna anche mentre sei fuori |
 | **M9a** | Furti massicci | aspiratore, granata risucchiatutto, Banda | si rubano migliaia di bustine al giorno |
 | **M9b** | Città e Banda | nuove vie, corriere e droni, bracci meccanici, set multipli, album | progressione a medio termine |
-| **M10** | Finale, prestigio e rifinitura | villa e cartellone a termometro, scena finale e statistiche, cambia città, Notorietà, difficoltà, trofei, bilanciamento, audio, lingue extra | loop infinito |
+| **M10** | Finale, prestigio e rifinitura | villa e cartellone a termometro, scena finale e statistiche, cambia città, Notorietà, difficoltà, trofei e traguardi, bilanciamento, audio, lingue extra | loop infinito |
 
 **MVP giocabile = M0–M5.**
 
@@ -1916,6 +1956,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Prima città identica per tutti i giocatori, le altre diverse in ogni partita (§7.1).
 - 10 titoli per set; frasi buffe solo per le 122 Segrete e Leggendarie della prima città, nell'Album; nessun effetto sulle carte (§7.2).
 - Completare un set non dà bonus, solo un traguardo: 11 per i set della prima città più uno per averli tutti. Le carte messe nell'album non si possono togliere (§7.4).
+- Traguardi: 32 senza vantaggi (12 dei set e 20 scherzosi), una volta per partita, anche sovrapposti alle Polaroid; sulla Lavagnetta dei traguardi a gessetto nel locale davanti, accanto alla Mensola, da vicino con E e da scorrere; quelli da sbloccare sono "???" con il conteggio in cima; un post-it storto quando se ne sblocca uno (§2.4).
 - Album con un posto per numero che raccoglie anche le singole varianti; il Raccoglitore tiene ciò che manca e lascia passare doppioni e copie. "Manca nell'album" guarda solo il numero (§6.4, §7.4).
 - A mano: l'Album è un librone su un leggio accanto al banco da lavoro, dove si porta il mazzetto e si sceglie da una griglia (§7.4).
 - Errori di stampa di valore diverso: nome ×3, Attacco/Difesa ×5, illustrazione capovolta ×7; li segnala solo l'Album, a cose fatte (§7.2, §7.4).
