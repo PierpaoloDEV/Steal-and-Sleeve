@@ -5,7 +5,7 @@
 - **Engine:** Godot 4.8 (Forward+), GDScript
 - **Asset 3D:** Blender → export glTF (`.glb`) → Godot
 - **Stile grafico:** low-poly, colori piatti, poche texture (palette), leggibilità prima di tutto
-- **Piattaforma:** PC (mouse + tastiera), 1280×720 base, scalabile
+- **Piattaforma:** PC (mouse + tastiera), 1280×720 base, scalabile. Niente controller nella prima versione (§10.1)
 - **Lingue:** vedi §11
 - **Stato attuale della cartella:** progetto Godot vuoto con una scena di esempio (`scenes/main.tscn`, cubo cliccabile). Verrà sostituita.
 
@@ -363,7 +363,7 @@ Ogni "osservatore" ha due zone:
 
 - **Attimo di grazia:** quando un commesso ti vede direttamente mentre rubi fa un "Ah!" che si sente anche di spalle. Se molli il tasto entro 0,4 s non c'è flagrante, ma il sospetto è salito.
 - Il cono segue la **testa**, che si gira prima del corpo. Se il commesso guarda in basso (telefono, cassa) vede solo al 30% della distanza.
-- Il cono è bloccato dagli scaffali (raycast di linea di vista).
+- Il cono è bloccato dagli scaffali (raycast di linea di vista verso la testa del giocatore). **Accovacciato** (§10.1) sei coperto anche dalle cose basse: bancone, espositori, ceste.
 - **All'inizio i coni sono invisibili.** Il giocatore capisce chi lo guarda da:
   - la direzione della testa degli NPC (visiera e nasone la rendono leggibile da lontano);
   - l'icona sopra la testa: "?" gialla sospettoso, "?" arancione indaga, "!" rossa flagrante;
@@ -397,7 +397,7 @@ I commessi hanno tre **caratteri**, con gli stessi coni e la stessa macchina a s
 | Carattere | Dove sta | Cosa fa da tranquillo | Come si batte |
 |---|---|---|---|
 | **Distratto** | al bancone | abitudini fisse: telefono (5–7,5 s) → sospiro → occhiata larga (3,2 s) → cassa (3,5–5,5 s) → occhiata | impari il ritmo |
-| **Curioso** | al bancone | alterna la cassa (3–5 s) a occhiate dirette a te (1,5–2 s). Il sospetto sale anche se corri davanti a lui (+25%/s) o sparisci dietro uno scaffale per più di 7 s (+9%/s); cala di 20%/s se guardi le bustine senza rubare | fai il cliente |
+| **Curioso** | al bancone | alterna la cassa (3–5 s) a occhiate dirette a te (1,5–2 s). Il sospetto sale anche se corri davanti a lui (+25%/s) o sparisci dietro uno scaffale per più di 7 s (+9%/s); sale allo stesso modo se ti vede accovacciato; cala di 20%/s se guardi le bustine senza rubare | fai il cliente |
 | **Girovago** | tra gli scaffali | giro fisso a 1,25 m/s con pause di 2–3,5 s per sistemare; ogni tanto torna indietro ("Ah, già…") | ascolti i passi e tieni lo scaffale in mezzo |
 
 Più il negozio cresce, più commessi ci sono, mescolati:
@@ -588,7 +588,7 @@ Non occupano spazio nel retrobottega.
   - **Scheda Ferramenta:** accanto a "I miei pezzi", con prezzi e pulsante Compra; il pezzo comprato finisce subito nella lista. È attiva al bancone della Ferramenta e, con il Catalogo online (§6.3), ovunque; altrimenti è grigia ("serve Catalogo online").
   - Con il tablet in mano il mouse serve a scegliere e la visuale resta ferma; la logistica continua a girare (§6.7).
 - Con un pezzo in mano la **griglia** compare per terra intorno a dove guardi, e sulla cella mirata c'è l'**anteprima** del pezzo: verde se ci sta, rossa se no. Si arriva a circa **7 m**, sempre uguale in ogni livello.
-- **Clic** piazza. Dopo averlo piazzato tieni in mano lo stesso pezzo finché ne hai; poi mani vuote. Un tasto rimette via quello che hai in mano.
+- **Clic** piazza. Dopo averlo piazzato tieni in mano lo stesso pezzo finché ne hai; poi mani vuote. **Q** rimette via quello che hai in mano.
 - Con un nastro in mano, **tenendo premuto** e camminando o guardandoti intorno lo stendi cella per cella. **Le curve si fanno da sole** quando cambi direzione: non esiste un pezzo "curva" da comprare (vale anche per nastri veloci ed express).
 - **R** ruota di 90°: il pezzo piazzato che guardi, se ne guardi uno (anche con un altro pezzo in mano), altrimenti l'anteprima di quello in mano. Un pezzo piazzato ruota sul posto con la merce che ha dentro; se dopo la rotazione non ci sta, non ruota e lampeggia rosso.
 - **Clic destro** su un pezzo piazzato lo smonta e lo rimette nei Pezzi da montare.
@@ -1303,7 +1303,7 @@ Tutto ciò che si compra la sera passa da un solo oggetto, il **tablet** dei Pez
 | 5 | Scarpe a razzo | 200% | 40.000 € | scia di fumo comica; un po' rumorose (+sospetto in periferia) |
 | 6+ | Scarpe a razzo +1, +2… | +5% a livello | ×1,5 ogni livello | per il loop infinito |
 
-Le **Scarpe silenziose** si combinano con tutti i tier (e compensano il rumore di quelle a razzo).
+Le **Scarpe silenziose** si combinano con tutti i tier (e compensano il rumore di quelle a razzo). Anche **accovacciarsi** spegne il rumore delle scarpe a razzo, finché si resta giù (§10.1).
 
 #### 9.1.2 Radar delle rare
 Il contenuto di ogni bustina viene deciso nel momento in cui compare sullo scaffale (con un seed). Il radar "legge" quel contenuto e mostra una **probabilità**, non una certezza (c'è sempre un margine d'errore, così resta un azzardo).
@@ -1319,7 +1319,7 @@ Il contenuto di ogni bustina viene deciso nel momento in cui compare sullo scaff
 Uso tipico: le bustine con probabilità bassa le vendi sigillate col veicolo, quelle alte le apri. Nei negozi scegli quale bustina rubare o comprare. Con aspiratore e granata conta poco, perché prendi tutto; è **più utile a chi gioca comprando** (§3.5), che paga ogni bustina.
 
 #### 9.1.3 Occhiali speciali
-All'inizio i coni visivi sono invisibili (§4.1). Gli occhiali si attivano/disattivano con un tasto. **Muri e scaffali bloccano i coni anche negli occhiali**: dove l'NPC non vede, non vedi nemmeno il suo cono.
+All'inizio i coni visivi sono invisibili (§4.1). Gli occhiali si attivano/disattivano con **V**. **Muri e scaffali bloccano i coni anche negli occhiali**: dove l'NPC non vede, non vedi nemmeno il suo cono.
 
 | Livello | Cosa vedi |
 |---|---|
@@ -1537,11 +1537,76 @@ Chi compra invece di rubare impiega circa 22 ore nella 2ª, 3ª e 4ª città e 1
 - Pannello dello Smistatore programmabile: tre cassette e gli adesivi da trascinarci sopra (§6.4)
 - Album: pagina del set a sinistra, griglia del mazzetto a destra (§7.4)
 - Bacheca in primo piano: 12 Polaroid da guardare, spostare e scambiare con la scatola (§2.3)
-- Impostazioni (lingua, audio, sensibilità mouse)
+- Impostazioni: Generale, Audio, Video, Controlli, Accessibilità (§10.2)
 
 **Menu principale e pausa**
 - Scelta della partita: 3 partite, ognuna con città, giorno, soldi, percentuale della villa e tempo di gioco (§12.5)
 - Menu di pausa (Esc): "Ultimo salvataggio: 20 secondi fa", nessun tasto "Salva"; uscendo di giorno avvisa che la giornata ricomincerà da capo
+
+### 10.1 Comandi
+Tutti i comandi passano dalle azioni dell'**Input Map** di Godot, mai da tasti scritti nel codice: così si rimappano, e un controller si potrà aggiungere dopo la prima versione senza riscrivere niente.
+
+| Azione | Tasto di default | Note |
+|---|---|---|
+| Camminare | WASD | |
+| Guardarsi intorno | mouse | |
+| Scatto | Shift (tieni premuto) | dura poco e si ricarica; le Scarpe da corsa professionali lo allungano (§9.1.1) |
+| Salto | Spazio | piccolo; più alto con le Scarpe con le molle |
+| Accovacciarsi | C oppure Ctrl (tieni premuto) | vedi sotto |
+| Interagire / Rubare | E (rubare: tieni premuto) | "[E] Ruba", "[E] Paga", "[E] Svuota tasche" (§3.5) |
+| Afferrare per comprare | F | non compare mai a schermo (§3.5) |
+| Aspiratore | clic destro (tieni premuto) | §3.8 |
+| Granata risucchiatutto | G | §3.8 |
+| Occhiali speciali | V | accesi/spenti (§9.1.3) |
+| Tablet | Tab | §9.0 |
+| Foglietto | J | solo finché non è finito (§2.2) |
+| Piazzare / stendere nastri | clic (nastri: tieni premuto) | §6.1 |
+| Ruotare | R | §6.1 |
+| Rimettere via il pezzo in mano | Q | §6.1 |
+| Smontare / staccare un adesivo | clic destro | §6.1, §6.4 |
+| Raffica al banco da lavoro | Spazio (tieni premuto) | §6.2; al banco non si cammina, quindi non si scontra col salto |
+| Pausa | Esc | §12.5 |
+
+**Accovacciarsi**
+- Velocità al **50%**, niente scatto né salto.
+- I coni cercano la testa del giocatore: da accovacciato sei nascosto anche dietro le cose basse (bancone, espositori, ceste), che in piedi non ti coprono (§4.1).
+- Spegne il rumore delle **Scarpe a razzo** finché resti giù.
+- Si può rubare anche da accovacciati.
+- Il **Curioso** si insospettisce se ti vede accovacciato (+25%/s, come quando corri): un cliente vero non gira a carponi. Gli altri osservatori non ci fanno caso (§4.4).
+- Non è nel Foglietto: come gli altri comandi di movimento, si scopre da soli.
+
+**Rimappatura:** dalle opzioni si cambia ogni tasto. Se due azioni finiscono sullo stesso tasto il gioco lo segnala, tranne quando non si usano mai insieme (salto in strada e raffica al banco). I prompt a schermo e il Foglietto mostrano sempre il tasto attuale.
+
+### 10.2 Opzioni e accessibilità
+Le opzioni sono comuni alle 3 partite (§12.5).
+
+| Scheda | Cosa contiene |
+|---|---|
+| **Generale** | lingua (§11) |
+| **Audio** | volume generale, musica, effetti, voci |
+| **Video** | finestra / schermo intero, risoluzione, vsync, limite fps, qualità (bassa/media/alta), campo visivo 70–100 |
+| **Controlli** | sensibilità del mouse, asse Y invertito, rimappatura (§10.1) |
+| **Accessibilità** | vedi sotto |
+
+**Mai solo colore** (regola fissa, non un'opzione): ogni informazione data da un colore ha anche una forma, così non serve una modalità per daltonici.
+- Rarità: le stelle sulla carta (§7.2).
+- Icone sopra gli NPC: "?" e "!" hanno forme diverse (§4.1).
+- Coni degli Occhiali: periferia **tratteggiata**, cono diretto **pieno**.
+- Anteprima di costruzione: ✓ o ✗ oltre a verde e rosso (§6.1).
+- Ingresso e uscita dei macchinari: frecce di forma diversa oltre al colore.
+- Cassette dello smistatore: un numero 1, 2, 3 oltre al colore dell'uscita (§6.4).
+
+**Opzioni di accessibilità**
+- **Sottotitoli dei suoni** (spenti di default): una riga breve con la direzione, es. "◀ passi", "▲ Ah!", solo per i suoni che servono a giocare: passi, "Ah!" della grazia, ronzio delle telecamere, chiavi del controllore, "bip bip" e allarme, sirena. Non è un indicatore "ti vedono": dice solo quello che sentiresti.
+- **Sottotitoli delle voci**, opzione separata.
+- **Premi una volta invece di tenere premuto**, per ognuna di queste azioni: rubare, aspiratore, raffica, stendere nastri, scatto, accovacciarsi. Nel furto, con l'opzione attiva, la grazia di 0,4 s (§4.1) si sfrutta premendo di nuovo per fermarsi.
+- Oscillazione della testa camminando: sì/no.
+- Scuotimento della camera (vortice, granata, cacciata): sì/no.
+- **Riduci i lampi**: flash delle Polaroid, chiusura a cerchio della cacciata, neon.
+- Dimensione di testo e interfaccia: 100–150%.
+- Mirino sempre visibile.
+
+**Niente opzione per rallentare il tempo:** la giornata da 4 minuti è il bilanciamento del gioco.
 
 ---
 
@@ -1786,6 +1851,9 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Saturazione: ogni carta uguale venduta nello stesso giorno vale l'1% in meno della prima, minimo 40% (§7.3).
 - Corriere più lento (75 e 45 s), altrimenti i droni non aggiungono niente (§9.5.1).
 - Lingue: IT, EN, ES, FR, DE, PT-BR al lancio (§11).
+- Comandi: WASD, Shift scatto, Spazio salto, C/Ctrl accovacciarsi, Q rimette via il pezzo, V occhiali; tutto rimappabile, niente controller nella prima versione (§10.1).
+- Accovacciarsi: lento, nasconde dietro le cose basse, zittisce le scarpe a razzo; il Curioso si insospettisce se ti vede accovacciato (§10.1).
+- Accessibilità: mai un'informazione solo col colore; sottotitoli dei suoni con direzione, opzione "premi una volta" per ogni azione da tenere premuta, comfort (oscillazione, scuotimento, lampi, testo); niente rallentamento del tempo (§10.2).
 
 **Aperte:**
 - Nessuna al momento.

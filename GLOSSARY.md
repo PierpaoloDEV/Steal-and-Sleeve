@@ -188,6 +188,10 @@ _Evita_: tipo, personalità, IA
 Lo specchio tondo sopra gli scaffali di un **Negozio**, in cui il giocatore vede dove sono gli **Osservatori** mentre dà loro le spalle.
 _Evita_: specchio convesso, retrovisore
 
+**Accovacciarsi**:
+Abbassarsi camminando piano, per nascondersi agli **Osservatori** dietro le cose basse di un **Negozio**.
+_Evita_: chinarsi, stealth mode
+
 **Sospetto**:
 Quanto un **Osservatore** dubita del giocatore; quando è pieno l'osservatore viene a controllare.
 _Evita_: allerta, aggro
