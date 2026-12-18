@@ -170,6 +170,10 @@ _Evita_: inventario (sono le tasche), area di consegna, bancale
 Il bene costosissimo da comprare per finire una città (la villa nella prima città).
 _Evita_: fine del gioco, trofeo
 
+**Radio del negozio**:
+La musichetta da supermercato che esce dall'altoparlante di un **Negozio** e si sente solo lì dentro.
+_Evita_: colonna sonora, musica di sottofondo
+
 ## Furto e sorveglianza
 
 **Osservatore**:
@@ -183,6 +187,10 @@ _Evita_: guardia, vigilante
 **Carattere**:
 Il modo di comportarsi di un commesso: **Distratto** (abitudini fisse al bancone), **Curioso** (ti studia dal bancone) o **Girovago** (gira tra gli scaffali).
 _Evita_: tipo, personalità, IA
+
+**Borbottio**:
+Il modo di parlare di commessi, controllori e clienti: sillabe inventate uguali in ogni lingua, con un timbro proprio per ciascuno, più poche interiezioni ("Ah!", "Mh?", "EHI!").
+_Evita_: voce, doppiaggio, dialogo
 
 **Specchio antitaccheggio**:
 Lo specchio tondo sopra gli scaffali di un **Negozio**, in cui il giocatore vede dove sono gli **Osservatori** mentre dà loro le spalle.

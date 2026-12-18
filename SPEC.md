@@ -1636,7 +1636,7 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 - Cassette dello smistatore: un numero 1, 2, 3 oltre al colore dell'uscita (§6.4).
 
 **Opzioni di accessibilità**
-- **Sottotitoli dei suoni** (spenti di default): una riga breve con la direzione, es. "◀ passi", "▲ Ah!", solo per i suoni che servono a giocare: passi, "Ah!" della grazia, ronzio delle telecamere, chiavi del controllore, "bip bip" e allarme, sirena. Non è un indicatore "ti vedono": dice solo quello che sentiresti.
+- **Sottotitoli dei suoni** (spenti di default): una riga breve con la direzione, es. "◀ passi", "▲ Ah!", solo per i suoni che servono a giocare: passi, "Ah!" della grazia, ronzio delle telecamere, chiavi del controllore, "bip bip" e allarme, sirena, arrivo del Riccone e dell'Influencer. Non è un indicatore "ti vedono": dice solo quello che sentiresti.
 - **Sottotitoli delle voci**, opzione separata.
 - **Premi una volta invece di tenere premuto**, per ognuna di queste azioni: rubare, aspiratore, raffica, stendere nastri, scatto, accovacciarsi. Nel furto, con l'opzione attiva, la grazia di 0,4 s (§4.1) si sfrutta premendo di nuovo per fermarsi.
 - Oscillazione della testa camminando: sì/no.
@@ -1646,6 +1646,41 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 - Mirino sempre visibile.
 
 **Niente opzione per rallentare il tempo:** la giornata da 4 minuti è il bilanciamento del gioco.
+
+### 10.3 Suoni, musica e voci
+
+**Voci: il borbottio.** Commessi, controllori e clienti non dicono parole vere: parlano con un **borbottio** di sillabe inventate, uguale in tutte le lingue, e con **interiezioni universali** ("Ah!", "Mh?", "EHI!"). Niente doppiaggio, quindi niente da tradurre a voce nelle 6 lingue (§11).
+- Ogni carattere del commesso (Distratto, Curioso, Girovago, §4.4), il controllore e i clienti speciali hanno un **timbro proprio**, riconoscibile a orecchio.
+- Le poche frasi che contano (es. "Si chiude tra un minuto!", §2) compaiono anche scritte, tradotte con `tr()`; con i sottotitoli delle voci (§10.2) compare una riga anche per il borbottio.
+- **Riccone** e **Influencer** (§5.4) si annunciano entrando con un suono loro (un "oh-ho!" da riccone, il clic di un selfie), così sai che sono arrivati anche senza vederli.
+
+**Musica: legata ai luoghi, non alle azioni.**
+
+| Dove | Musica |
+|---|---|
+| Strada, di giorno | allegra e leggera |
+| Dentro i negozi | la **radio del negozio**: musichetta da supermercato che esce da un altoparlante nel negozio; una per livello del negozio, una propria per la Fiera |
+| Retrobottega, di sera | lenta e rilassata (lo-fi) |
+| Banco da lavoro | la musica si abbassa e lascia spazio a strappo, tre note e fanfara (§6.2) |
+| Villa e finale | un tema proprio |
+
+- Niente musica di tensione quando ti scoprono: la tensione la fanno i suoni del gioco.
+- **Musica royalty-free** con licenza commerciale nella prima versione; l'elenco dei brani e di dove si usano sta in un file a parte, così si possono sostituire senza toccare il gioco.
+
+**Chi si sente sopra chi** (dall'alto in basso):
+1. **Suoni che servono a giocare**, tutti in 3D dalla loro posizione: passi, "Ah!" della grazia, ronzio e "bip bip" delle telecamere, chiavi del controllore, allarme, sirena. Quando suonano, il resto si abbassa.
+2. Aspiratore (§3.8), sempre sotto le telecamere.
+3. Rumori di fondo.
+4. Musica, che scende quasi a zero durante allarme e sirena.
+
+**Rumori di fondo**
+- **Strada:** traffico leggero e uccellini, un po' diversi in ogni città.
+- **Negozi:** brusio dei clienti, che cresce col livello del negozio.
+- **Retrobottega:** ogni macchinario ha il suo rumore (ronzio dei nastri, clac dello smistatore, fruscio dello sbustatore) e lo senti da dove si trova; più la fabbrica cresce, più si sente lavorare. Oltre un certo numero di copie dello stesso suono le più lontane tacciono, così cento nastri non diventano un frastuono.
+
+**Suoni dell'interfaccia: la Cartoleria (§10).** Tutti i suoni di menu e HUD sono di carta e cancelleria, niente "bip" elettronici: fruscio dei fogli, penna che scrive quando un numero si aggiorna, timbro per "RECORD!" e "COMPRATO", nastro adesivo, stampante a scontrini e strappo dello scontrino per il resoconto serale (§5.5).
+
+**Da dove vengono gli effetti:** librerie libere da licenza (CC0, es. Kenney e Freesound CC0) più registrazioni proprie per i suoni importanti, come lo strappo della bustina (§6.2).
 
 ---
 
@@ -1909,6 +1944,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Saturazione: ogni carta uguale venduta nello stesso giorno vale l'1% in meno della prima, minimo 40% (§7.3).
 - Corriere più lento (75 e 45 s), altrimenti i droni non aggiungono niente (§9.5.1).
 - Lingue: IT, EN, ES, FR, DE, PT-BR al lancio (§11).
+- Audio: NPC che borbottano sillabe inventate con interiezioni universali ("Ah!", "Mh?", "EHI!"), niente doppiaggio; musica legata ai luoghi con la radio del negozio, nessuna musica di tensione; i suoni che servono a giocare sono in 3D e stanno sopra tutto; interfaccia con suoni di carta; musica royalty-free ed effetti CC0 (§10.3).
 - Comandi: WASD, Shift scatto, Spazio salto, C/Ctrl accovacciarsi, Q rimette via il pezzo, V occhiali; tutto rimappabile, niente controller nella prima versione (§10.1).
 - Accovacciarsi: lento, nasconde dietro le cose basse, zittisce le scarpe a razzo; il Curioso si insospettisce se ti vede accovacciato (§10.1).
 - Accessibilità: mai un'informazione solo col colore; sottotitoli dei suoni con direzione, opzione "premi una volta" per ogni azione da tenere premuta, comfort (oscillazione, scuotimento, lampi, testo); niente rallentamento del tempo (§10.2).
