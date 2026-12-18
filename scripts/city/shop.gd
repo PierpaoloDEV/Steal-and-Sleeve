@@ -3,8 +3,8 @@ extends Node3D
 ## Un negozio della città costruito dai dati (SPEC §3.7, §12.4): pavimento, muri con la porta
 ## e gli scaffali con le bustine vengono da `ShopData`, niente è piazzato a mano.
 ## L'origine è al centro del pavimento e la facciata con la porta guarda +Z.
-## La scena non tocca i dati: mirando una bustina e tenendo premuto E chiede il furto al
-## Run, poi rimette gli scaffali com'è la scorta nel Run.
+## La scena non tocca i dati: mirando una bustina e tenendo premuto il tasto d'interazione
+## chiede il furto al Run, e rimette gli scaffali come dice la scorta nel Run.
 
 const SHELF_SCENE := preload("res://assets/models/shelf_small.glb")
 const WALL_HEIGHT := 3.0
@@ -42,6 +42,7 @@ var data: ShopData
 
 var _packs: Array[StaticBody3D] = []
 var _pockets_were_full := false
+var _stock_shown := -1
 var _mesh_cache: BoxMesh
 var _material_cache: Array[StandardMaterial3D] = []
 
@@ -57,7 +58,8 @@ func setup(p_run: Run, shop_index: int) -> void:
 
 
 func _process(_delta: float) -> void:
-	if run != null and run.pockets_full() != _pockets_were_full:
+	# Lo stato si legge dal Run: la scorta può cambiare anche senza passare da qui.
+	if run != null and (run.pockets_full() != _pockets_were_full or run.shops[index].stock() != _stock_shown):
 		_sync()
 
 
@@ -109,6 +111,7 @@ static func shelf_transforms(size: Vector2, count: int) -> Array[Transform3D]:
 
 func _sync() -> void:
 	_pockets_were_full = run.pockets_full()
+	_stock_shown = run.shops[index].stock()
 	var shop := run.shops[index]
 	for spot in _packs.size():
 		var present := shop.has_pack(spot)

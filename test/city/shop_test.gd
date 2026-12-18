@@ -86,7 +86,8 @@ func test_aiming_a_pack_shows_steal() -> void:
 
 
 func test_holding_e_steals_the_pack() -> void:
-	var stolen := monitor_signals(EventBus)
+	# false: EventBus è un autoload, il test non deve liberarlo alla fine.
+	var stolen := monitor_signals(EventBus, false)
 	await _aim_at(SPOT)
 	await _hold_interact(Shop.STEAL_SECONDS + 0.1)
 	assert_int(_run().pockets.size()).is_equal(1)
@@ -123,3 +124,23 @@ func test_full_pockets_stop_stealing() -> void:
 	assert_int(_run().pockets.size()).is_equal(4)
 	assert_int(_run().shops[_shop.index].stock()).is_equal(36)
 	assert_bool(_shop.pack_body(SPOT).visible).is_true()
+
+
+func test_sweeping_onto_a_pack_with_the_key_down_does_not_steal() -> void:
+	_runner.simulate_action_press("interact")
+	await _physics_frames(2)
+	await _aim_at(SPOT)
+	await _physics_frames(int(1.2 * Engine.physics_ticks_per_second))
+	assert_float(_prompt().shown_progress()).is_equal(0.0)
+	assert_int(_run().pockets.size()).is_equal(0)
+	_runner.simulate_action_release("interact")
+	await _physics_frames(2)
+	await _hold_interact(Shop.STEAL_SECONDS + 0.1)
+	assert_int(_run().pockets.size()).is_equal(1)
+
+
+func test_shelves_follow_the_stock_in_the_run() -> void:
+	_run().steal_pack(_shop.index, SPOT)
+	await _runner.simulate_frames(2)
+	assert_bool(_shop.pack_body(SPOT).visible).is_false()
+	assert_int(_shop.visible_packs()).is_equal(39)

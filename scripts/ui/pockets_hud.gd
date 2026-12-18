@@ -5,10 +5,7 @@ extends Control
 ## rosso che dice di tornare al tuo negozio (§3.4): la scritta dice la stessa cosa del colore.
 ## Legge lo stato dal Run in corso; senza un Run è nascosto.
 
-const PAPER := Color(0.96, 0.93, 0.85)
 const KRAFT := Color(0.78, 0.64, 0.45)
-const INK := Color(0.2, 0.17, 0.14)
-const STAMP_RED := Color(0.75, 0.12, 0.1)
 const SLOT_SIZE := Vector2(44, 56)
 
 var _slots: HBoxContainer
@@ -69,22 +66,13 @@ func _build() -> void:
 	_full_note.name = "FullNote"
 	_full_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_full_note.rotation_degrees = 2.0
-	var paper := StyleBoxFlat.new()
-	paper.bg_color = PAPER
-	paper.border_color = STAMP_RED
+	var paper := Cartoleria.paper(Vector2(10, 6))
+	paper.border_color = Cartoleria.STAMP_RED
 	paper.set_border_width_all(2)
-	paper.set_content_margin_all(6)
-	paper.content_margin_left = 10
-	paper.content_margin_right = 10
-	paper.shadow_color = Color(0, 0, 0, 0.35)
-	paper.shadow_size = 3
-	paper.shadow_offset = Vector2(2, 3)
 	_full_note.add_theme_stylebox_override("panel", paper)
-	var text := Label.new()
+	var text := Cartoleria.ink_label(20, Cartoleria.STAMP_RED)
 	text.name = "Text"
 	text.text = "POCKETS_FULL"
-	text.add_theme_color_override("font_color", STAMP_RED)
-	text.add_theme_font_size_override("font_size", 20)
 	_full_note.add_child(text)
 	add_child(_full_note)
 
@@ -95,7 +83,7 @@ func _slot(filled: bool) -> Control:
 	bag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var style := StyleBoxFlat.new()
 	style.bg_color = KRAFT if filled else Color(KRAFT, 0.45)
-	style.border_color = INK
+	style.border_color = Cartoleria.INK
 	style.set_border_width_all(2)
 	style.corner_radius_bottom_left = 4
 	style.corner_radius_bottom_right = 4

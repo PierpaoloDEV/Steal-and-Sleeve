@@ -5,8 +5,6 @@ extends Control
 ## accanto. Sotto il verbo, la barra delle azioni da tenere premute (il furto, §3.5 B).
 ## Segue i segnali `focus_changed` e `hold_changed` del giocatore.
 
-const PAPER := Color(0.96, 0.93, 0.85)
-const INK := Color(0.2, 0.17, 0.14)
 const TILT_DEGREES := -2.5
 
 var _note: PanelContainer
@@ -67,14 +65,7 @@ func _build_note() -> void:
 	_note.name = "Note"
 	_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_note.rotation_degrees = TILT_DEGREES
-	var paper := StyleBoxFlat.new()
-	paper.bg_color = PAPER
-	paper.set_content_margin_all(8)
-	paper.content_margin_left = 12
-	paper.content_margin_right = 14
-	paper.shadow_color = Color(0, 0, 0, 0.35)
-	paper.shadow_size = 3
-	paper.shadow_offset = Vector2(2, 3)
+	var paper := Cartoleria.paper(Vector2(13, 8))
 	_note.add_theme_stylebox_override("panel", paper)
 	add_child(_note)
 
@@ -95,18 +86,18 @@ func _build_note() -> void:
 	_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var track := StyleBoxFlat.new()
 	track.bg_color = Color(1, 1, 1, 0.5)
-	track.border_color = INK
+	track.border_color = Cartoleria.INK
 	track.set_border_width_all(1)
 	_bar.add_theme_stylebox_override("background", track)
 	var ink := StyleBoxFlat.new()
-	ink.bg_color = INK
+	ink.bg_color = Cartoleria.INK
 	_bar.add_theme_stylebox_override("fill", ink)
 	column.add_child(_bar)
 
 	var key_box := PanelContainer.new()
 	var square := StyleBoxFlat.new()
 	square.bg_color = Color(1, 1, 1, 0.6)
-	square.border_color = INK
+	square.border_color = Cartoleria.INK
 	square.set_border_width_all(2)
 	square.set_corner_radius_all(3)
 	square.content_margin_left = 7
@@ -114,20 +105,12 @@ func _build_note() -> void:
 	key_box.add_theme_stylebox_override("panel", square)
 	row.add_child(key_box)
 
-	_key = _ink_label(20)
+	_key = Cartoleria.ink_label(20)
 	_key.name = "Key"
 	key_box.add_child(_key)
-	_verb = _ink_label(22)
+	_verb = Cartoleria.ink_label(22)
 	_verb.name = "Verb"
 	row.add_child(_verb)
-
-
-func _ink_label(font_size: int) -> Label:
-	var label := Label.new()
-	label.add_theme_color_override("font_color", INK)
-	label.add_theme_font_size_override("font_size", font_size)
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	return label
 
 
 ## Centrato sotto il mirino.

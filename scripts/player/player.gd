@@ -124,17 +124,22 @@ func _update_focus() -> void:
 	var hit: Interactable = Interactable.find_on(_ray.get_collider()) if _ray.is_colliding() else null
 	if hit != focused:
 		focused = hit
-		hold.reset()
+		hold.retarget(Input.is_action_pressed(_use_action()))
 		focus_changed.emit(focused)
 
 
+## L'azione che usa l'oggetto mirato; senza un oggetto, quella d'interazione.
+func _use_action() -> StringName:
+	return StringName(focused.input_action) if focused != null else &"interact"
+
+
 func _update_use(delta: float) -> void:
-	var action := StringName(focused.input_action) if focused != null else &"interact"
+	var action := _use_action()
 	var held := Input.is_action_pressed(action)
 	if focused == null or focused.hold_seconds <= 0.0:
 		# Mollare conta anche senza mirare una barra: la prossima riparte da capo.
 		if not held:
-			hold.update(delta, false, 1.0)
+			hold.release()
 		_show_hold(0.0)
 		if focused != null and Input.is_action_just_pressed(action):
 			focused.interact(self)

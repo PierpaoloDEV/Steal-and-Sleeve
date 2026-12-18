@@ -1,8 +1,9 @@
 class_name HoldProgress
 extends RefCounted
 ## Una barra che si riempie tenendo premuto un tasto, come quella del furto (SPEC §3.5 B).
-## Mollando prima si azzera e non succede niente; quando si completa, per la prossima
-## bisogna mollare e ripremere, così non si ruba a raffica tenendo giù il tasto.
+## Mollando prima si azzera e non succede niente. Per cominciare una barra il tasto va
+## premuto da capo: dopo un furto, o se era già giù quando si è cominciato a mirare,
+## bisogna prima mollarlo. Così non si ruba a raffica né spazzando gli scaffali col tasto giù.
 
 var _elapsed := 0.0
 var _armed := true
@@ -11,8 +12,7 @@ var _armed := true
 ## Avanza di `delta` secondi. Restituisce true nell'istante in cui la barra si completa.
 func update(delta: float, held: bool, duration: float) -> bool:
 	if not held:
-		_elapsed = 0.0
-		_armed = true
+		release()
 		return false
 	if not _armed:
 		return false
@@ -24,11 +24,19 @@ func update(delta: float, held: bool, duration: float) -> bool:
 	return true
 
 
+## Il tasto è su: la barra si svuota e la prossima pressione ne comincia una nuova.
+func release() -> void:
+	_elapsed = 0.0
+	_armed = true
+
+
 ## Da 0 a 1, quanto è piena la barra.
 func fraction(duration: float) -> float:
 	return clampf(_elapsed / duration, 0.0, 1.0) if duration > 0.0 else 0.0
 
 
-## Ricomincia da zero, per esempio quando si mira un'altra cosa.
-func reset() -> void:
+## Si mira un'altra cosa: la barra si svuota e, se il tasto è ancora giù, va mollato
+## prima di cominciarne un'altra.
+func retarget(held: bool) -> void:
 	_elapsed = 0.0
+	_armed = not held

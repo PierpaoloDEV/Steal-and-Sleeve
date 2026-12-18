@@ -36,9 +36,17 @@ func test_must_release_before_the_next_one() -> void:
 	assert_bool(_hold(progress, 0.85, true)).is_true()
 
 
-func test_reset_starts_the_bar_over() -> void:
+func test_aiming_elsewhere_with_the_key_down_needs_a_new_press() -> void:
 	var progress := HoldProgress.new()
 	_hold(progress, 0.6, true)
-	progress.reset()
+	progress.retarget(true)
 	assert_float(progress.fraction(0.8)).is_equal(0.0)
-	assert_bool(_hold(progress, 0.6, true)).is_false()
+	assert_bool(_hold(progress, 1.0, true)).is_false()
+	progress.release()
+	assert_bool(_hold(progress, 0.85, true)).is_true()
+
+
+func test_aiming_elsewhere_with_the_key_up_is_ready() -> void:
+	var progress := HoldProgress.new()
+	progress.retarget(false)
+	assert_bool(_hold(progress, 0.85, true)).is_true()
