@@ -67,7 +67,7 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 - **Finale:** breve scena di festa (entri nella villa, piscina piena di carte, fuochi d'artificio), poi la **schermata delle statistiche**: giorni impiegati, bustine rubate e comprate, volte in cui sei stato cacciato, carta più preziosa trovata, soldi guadagnati in totale, e le soglie di giorni del bonus velocità con la Notorietà che prenderesti cambiando città (§9.8). Poi i titoli di coda.
 - **Dopo il finale** il giocatore sceglie (se esce prima, al rientro ritrova statistiche e scelta, §12.5):
   - **Continua in questa città**: gioco libero, nessun limite;
-  - **Cambia città**: il prestigio (§9.8), con conferma perché alla città vecchia non si torna. **Si sblocca solo comprando l'obiettivo finale.**
+  - **Cambia città**: il prestigio (§9.8), con conferma perché alla città vecchia non si torna. **Si sblocca solo comprando l'obiettivo finale.** Chi ha scelto di continuare può cambiare città più tardi parlando di sera con l'agente immobiliare al cancello (§9.8).
 
 **Un obiettivo diverso per ogni città** (ognuno lascia un **modellino 3D** sulla **Mensola dei trofei**, nel locale davanti del tuo negozio, dove la vedono anche i clienti; non è la Bacheca del banco da lavoro, §2.3):
 
@@ -1523,6 +1523,16 @@ Ogni bonus si compra una volta (o un livello alla volta) e vale **per tutte le c
 - La Valigetta si ferma a 5.000 €: con 25.000 € si salterebbe tutto l'inizio, arrivando al retrobottega 4 il primo giorno.
 - **Si spende solo nella schermata del cambio città**, prima di arrivare nella nuova. I punti avanzati restano per il cambio dopo. Niente rimborsi.
 
+#### La schermata del cambio città
+- **Da dove si apre:** dalla scelta "Cambia città" dopo le statistiche del finale (§2.1). Chi ha scelto "Continua in questa città" cambia più tardi parlando di nuovo con l'**agente immobiliare al cancello**, **solo di sera** (di giorno non si salva, §12.5).
+- **Aprirla non impegna a niente:** quattro fogli in stile Cartoleria, uno dopo l'altro, con un tasto per tornare indietro su ognuno e per chiudere tutto. Il **punto di non ritorno è solo il tasto "Parti"**, nell'ultimo foglio; fino a lì i bonus scelti si possono togliere. "Niente rimborsi" vale dopo la partenza.
+- **1. Notorietà guadagnata:** stampata riga per riga come lo scontrino serale (§5.5): base 10, difficoltà (es. ×1,5), bonus velocità (es. "+20%: comprata al giorno 54, entro il 60"), totale. Sotto: punti avanzati dal cambio precedente, **punti da spendere**, e il nuovo moltiplicatore delle carte ("Le tue carte varranno ×2,5"), che arriva da solo.
+- **2. Anteprima della nuova città:** nome e tema della città (§7.1), modellino dell'obiettivo finale con il suo prezzo, la difficoltà detta a parole ("Potenziamenti più cari ×1,5 · si vende a ×0,85 · commessi più svegli · coni visivi più lunghi") e le soglie del bonus velocità. **La città non si sceglie:** la prossima è una sola. Dalla 4ª in poi c'è scritto "Difficoltà massima: uguale alla città prima".
+- **3. Bonus:** la stessa lista del menu dei potenziamenti (§9.0): dal meno caro, quelli già al massimo chiusi in fondo, la **Statua sempre per ultima**. Non si è obbligati a spendere e non ci sono avvisi per i punti avanzati.
+- **4. Riepilogo e "Parti":** cosa perdi (negozi, soldi, magazzino, potenziamenti, macchinari) e cosa tieni (Notorietà e bonus, Bacheca e Polaroid, Album, Mensola dei trofei, Statua). Il tasto "Parti" è la conferma.
+- **Il viaggio:** dopo "Parti", una cartina in stile Cartoleria con una linea tratteggiata da una città all'altra (~3 s, Spazio salta). Poi ci si sveglia la prima mattina nel nuovo negozio, retrobottega 1, con Bacheca, Album e Mensola dei trofei già al loro posto.
+- **Se si esce a metà:** prima di "Parti" non è successo niente: al rientro sei dov'eri (statistiche del finale, o di sera in città) e le scelte dei bonus sono perse. A "Parti" si salva; chi esce durante il viaggio riprende dalla prima mattina della nuova città (§12.5).
+
 #### Durate simulate
 | Città | Lento (nessun bonus velocità) | +20% | +40% |
 |---|---|---|---|
@@ -1747,6 +1757,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | Inizio sera | si salva il risultato della giornata, prima dell'eventuale asta illegale e del resoconto |
 | Durante la sera | ogni minuto, dopo ogni acquisto o vendita e quando esci |
 | Compri l'obiettivo finale | si salva subito, prima della scena di festa |
+| Premi "Parti" nel cambio città | si salva la nuova città alla prima mattina, con i bonus comprati; prima di "Parti" non si salva niente (§9.8) |
 
 **Cosa ritrovi**
 - **Uscita o crash di giorno:** la giornata **ricomincia da quando hai girato il cartello**, con le stesse scorte, l'orologio pieno e i richiami a zero. Anche macchinari, incassi e deposito tornano a quel momento. Chi esce dal menu viene avvisato: "La giornata di oggi ricomincerà da capo". Chi vuole può usarlo per rifare una giornata andata male: è accettato.

@@ -21,7 +21,7 @@ Il cartello APERTO/CHIUSO sulla vetrina del **Tuo negozio**; girarlo su APERTO f
 _Evita_: saracinesca, pulsante "nuova giornata"
 
 **Cambio città**:
-Il ricominciare da capo in una nuova città dopo aver comprato l'**Obiettivo finale**, guadagnando **Notorietà**.
+Il ricominciare da capo in una nuova città dopo aver comprato l'**Obiettivo finale**, guadagnando **Notorietà**; diventa definitivo solo quando si parte.
 _Evita_: reset, rinascita
 
 ## Merce
