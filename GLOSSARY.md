@@ -131,7 +131,7 @@ Una traversa con nuovi **Lotti** per i **Negozi**, che si apre da sola con certe
 _Evita_: nuova strada, zona, quartiere
 
 **Fiera**:
-Il **Negozio** speciale che apre un giorno a settimana e vende un **Set** esclusivo, ogni volta uno dei suoi due.
+Il **Negozio** speciale che apre la domenica e vende un **Set** esclusivo, ogni volta uno dei suoi due.
 _Evita_: evento, mercato, megastore
 
 **Tuo negozio**:
@@ -362,5 +362,5 @@ Un vantaggio comprato con la **Notorietà** al momento del **Cambio città**, ch
 _Evita_: potenziamento (che si compra con i soldi e si perde al **Cambio città**), perk
 
 **Statua**:
-La statuetta d'oro del giocatore davanti al **Tuo negozio**, che cresce a ogni acquisto con la **Notorietà** e non serve a niente.
+La statua d'oro del giocatore, che cresce senza limite a ogni acquisto con la **Notorietà** e non serve a niente: prima nel **Tuo negozio**, poi davanti alla porta, infine monumento a inizio strada.
 _Evita_: trofeo, monumento

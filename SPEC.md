@@ -162,8 +162,8 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 | # | Traguardo | Come si sblocca |
 |---|---|---|
 | 1 | **Cliente onesto** | comprare la prima bustina al bancone |
-| 2 | **Ho cambiato vita** | comprare la villa senza rubare niente dopo il primo giorno |
-| 3 | **Mani di velluto** | una giornata con almeno 50 bustine rubate e nessun flagrante |
+| 2 | **Ho cambiato vita** | comprare un obiettivo finale con almeno il **70%** dell'incasso della città venuto da merce comprata (§3.5) |
+| 3 | **Mani di velluto** | una giornata con almeno 50 bustine rubate da te (mano, guanti, aspiratore, granata; la Banda non conta) e nessun richiamo |
 | 4 | **Per un pelo** | farla franca durante la grazia di 0,4 s del commesso (§4.2) |
 | 5 | **Faccia nota** | farsi cacciare 25 volte |
 | 6 | **Tutto d'oro** | trovare una Bustina d'oro |
@@ -175,10 +175,10 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 | 12 | **Pesce grosso** | vendere al Riccone |
 | 13 | **Virale** | vendere all'Influencer |
 | 14 | **Ingorgo** | il negozio pieno ferma la linea |
-| 15 | **Fabbrica di doppioni** | 50 copie della stessa carta nel Deposito |
-| 16 | **Ego smisurato** | la Statua al massimo (§9.8) |
+| 15 | **Fabbrica di doppioni** | vendere in un solo giorno 50 copie del Duplicatore della stessa carta (§6.8) |
+| 16 | **Ego smisurato** | la tua Statua diventa un monumento (§9.8) |
 | 17 | **Lupo solitario** | arrivare alla villa senza la Banda |
-| 18 | **Fulmine** | villa nella fascia più alta del bonus velocità (§9.8) |
+| 18 | **Fulmine** | comprare un obiettivo finale qualsiasi nella fascia +40% del bonus velocità (§9.8) |
 | 19 | **Turista** | visitare tutte e due le traverse il giorno in cui aprono (§3.1) |
 | 20 | **Insonne** | giocare 100 giorni nella stessa partita |
 
@@ -221,7 +221,7 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 - Il tema cambia solo facciate, insegne e arredo urbano: i negozi hanno le stesse regole, livelli e set di quelli della strada principale. Nelle nuove vie "Nuovo negozio" occupa il lotto libero più vicino all'incrocio.
 - **Niente Scivolo nelle nuove vie:** quando si aprono hai già Corriere e droni (retrobottega 3 e 4), che ti svuotano le tasche fuori da ogni negozio (§9.5.1).
 
-**La piazza della Fiera**, in fondo alla Galleria, si apre con la Galleria. Il giorno della Fiera ci sta un grande tendone (40×30 m, §3.7); gli altri giorni la piazza è vuota, con un manifesto "Prossima Fiera: <giorno>". Il potenziamento "Negozio speciale: Fiera" (§9.4) è ciò che ci monta il tendone.
+**La piazza della Fiera**, in fondo alla Galleria, si apre con la Galleria. Il giorno della Fiera ci sta un grande tendone (40×30 m, §3.7); gli altri giorni la piazza è vuota, con un manifesto "Prossima Fiera: domenica". Il potenziamento "Negozio speciale: Fiera" (§9.4) è ciò che ci monta il tendone.
 
 **Le città dopo la prima.** Ogni città ha la **stessa pianta** della prima: strada dritta da 8 lotti, Ferramenta di fronte, le due traverse con gli stessi nomi (Via delle fumetterie, Galleria, piazza della Fiera) e l'obiettivo finale in fondo, alle stesse distanze (così le durate di §9.8 restano valide). Cambia solo il **tema della città**, uno per obiettivo finale, che riguarda **solo l'esterno**: facciate, insegne, arredo urbano, cielo e luce, rumori di fondo e il brano della strada di giorno (§10.3). Interni dei negozi, Tuo negozio, retrobottega e Ferramenta sono uguali in ogni città.
 
@@ -250,7 +250,8 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 - Il primo giorno l'orologio parte solo al primo Scivolo o alla prima cacciata (§2.2).
 - Durata base: **4 minuti reali**; con "Sveglia presto" (12 livelli da +30 s) arriva a **10 minuti**.
 - Perché cresce: all'inizio ci sono 2 negozi e bastano pochi giri; a fine partita servono ~8–10 minuti per usare tutte le cariche di granata e l'aspiratore in 20 negozi (vedi §8.1).
-- Orologio in HUD (es. 09:00 → 19:00 in-game).
+- Orologio in HUD (es. 09:00 → 19:00 in-game), con il giorno della settimana e il numero del giorno ("Lun · Giorno 6").
+- **Giorni della settimana:** la partita (e ogni nuova città) parte di **lunedì**. La **Fiera** apre la **domenica** (§7.1), i **Saldi del giovedì** valgono il giovedì (§9.3).
 - A **−60 s** suona la campanella dei negozi: "Si chiude tra un minuto!".
 - A tempo scaduto i negozi chiudono e hai **30 s** per rientrare nel tuo negozio. Ciò che hai ancora in tasca se non rientri in tempo **va perso** (incentivo a non fare l'ingordo all'ultimo secondo).
 
@@ -266,7 +267,9 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 - È un viaggio avanti e indietro: i potenziamenti (tasche più grandi, scarpe, e soprattutto **Corriere e Droni**, §9.5.1) servono a ridurlo.
 
 ### 3.5 Due modi di ottenere la merce
-**Il gioco è rubare.** Comprare è un'alternativa secondaria, quasi uno scherzo: il gioco non la spiega mai e chi la scopre sblocca un **traguardo** ("Cliente onesto", §2.4). Deve però essere **possibile giocare comprando**, sapendo che la partita diventa molto più difficile e dura circa il doppio (villa verso il giorno 190–200, ~32 ore, §8.1). All'inizio hai 0 €, quindi le prime bustine si rubano per forza.
+**Il gioco è rubare.** Comprare è un'alternativa secondaria, quasi uno scherzo: il gioco non la spiega mai e chi la scopre sblocca un **traguardo** ("Cliente onesto", §2.4). Deve però essere **possibile giocare comprando**, sapendo che la partita diventa molto più difficile e dura circa il doppio (villa verso il giorno 180–270, ~32 ore, §8.1).
+
+**Il segno "comprata":** ogni bustina e ogni box pagati al bancone (a mano, col Carrello o con Tutto lo scaffale) portano un segno invisibile, che passa alle carte che ne escono e alle loro copie del Duplicatore. Serve solo a contare quanto dell'incasso viene da merce comprata, per il traguardo "Ho cambiato vita" (§2.4); i prezzi non cambiano. All'inizio hai 0 €, quindi le prime bustine si rubano per forza.
 
 **Quanto rende comprare:** a prezzo pieno è una **scommessa che di solito va male**. Una bustina da 4 € rende in media ~4 €, cioè quanto costa. Un box da 40 € rende in media ~48 €, ma quello tipico (mediana) solo ~25 €, e **2 box su 3 sono in perdita**: la media la fanno i pochi box con una Segreta o una Leggendaria. Si guadagna solo sui grandi numeri (dopo 50 box si è ancora in perdita 1 volta su 4), e all'inizio si porta un solo oggetto per volta. Dal retrobottega 2 lo rendono praticabile questi potenziamenti:
 - **Parlantina**, 3 livelli da −10%: in media, al −20% si guadagna circa +24% sulle bustine e +49% sui box, al −30% circa +42% e +70%;
@@ -662,7 +665,6 @@ L'espansione si compra come potenziamento (§9.6); la stanza si allarga con un'a
 
 **Come si costruisce** (dal livello 2, di sera). Sempre in **prima persona**: niente camera dall'alto né modalità a parte, stile factory game moderno molto semplificato.
 - **Pezzi da montare:** i macchinari e i nastri comprati e non ancora piazzati. Si tengono nella scheda "I miei pezzi" del **tablet** (§9.0): **Tab** lo tira fuori sulla destra dello schermo, il mondo resta visibile e puoi continuare a camminare. Non occupano spazio nel retrobottega.
-Non occupano spazio nel retrobottega.
   - **Una lista divisa per livello del retrobottega** (Livello 2 · Stanza, Livello 3 · Piccolo magazzino…): ogni riga ha il colore del tipo di macchinario, il nome, l'ingombro e quanti ne hai (×15). I pezzi che hai finito restano in grigio con ×0.
   - **I livelli futuri** stanno in fondo, con l'intestazione "bloccato" e le righe in grigio: si vede cosa arriverà con la prossima espansione.
   - **Clic su una riga:** il pezzo ti va in mano e il tablet si abbassa. Tab o Esc lo rimettono via senza scegliere.
@@ -911,7 +913,7 @@ Simulazione con le probabilità di §7.2, jolly e Bustine d'oro compresi. Nel se
 - Le bustine hanno il prezzo e il valore del loro set. Chi ruba a mano può ignorarle; aspiratore e granata prendono tutto, e il valore medio della merce scende del 12–17% (già contato in §8.1).
 
 **La Fiera del collezionismo**
-- Un padiglione di bancarelle che apre **un giorno a settimana**, dal livello 6 del retrobottega: il colpo grosso della settimana, con la merce più cara e la sorveglianza più alta (§3.7, §9.4).
+- Un padiglione di bancarelle che apre **la domenica** (§3.2), dal livello 6 del retrobottega: il colpo grosso della settimana, con la merce più cara e la sorveglianza più alta (§3.7, §9.4).
 - Vende **un solo set per volta**: i suoi 2 set si alternano, uno a settimana. Svuotandola basta in media una Fiera per completarne uno; tra lo sblocco e la villa ce ne sono circa 5.
 - I suoi set sono esclusivi: non compaiono mai tra le Vecchie edizioni, e la Fiera non ha quello scaffale.
 
@@ -1269,7 +1271,7 @@ Prezzi usati dal simulatore (§8.1), da arrotondare e rifinire giocando. I prezz
 | Inchiostro olografico | — | 100.000 € | — |
 | Secondo veicolo (§5.2) | — | 150.000 € | — |
 
-**Le comodità** sono le ultime 6 righe della tabella: in tutto 29.000 € di cose nuove al livello 4, 300.000 € al 5 e 500.000 € al 6. Nel simulatore contano come spesa che non aumenta l'incasso, al massimo il 12% di ogni giornata: quelle del livello 4 si finiscono di comprare in ~11 giorni su ~18 e la villa arriva verso il giorno 94 (tra 90 e 98), come nelle stime di §8.1. Con prezzi doppi arriva al 98, quindi alzarli non cambia la partita. Quanto aiutano davvero non è simulato: va visto giocando.
+**Le comodità** sono le ultime 6 righe della tabella: in tutto 29.000 € di cose nuove al livello 4, 300.000 € al 5 e 500.000 € al 6. Nel simulatore contano come spesa che non aumenta l'incasso, al massimo il 12% di ogni giornata: quelle del livello 4 si finiscono di comprare in ~11 giorni su ~18 e la villa arriva verso il giorno 94 (tra 90 e 98), come nelle stime di §8.1. Con prezzi doppi arriva al 98, quindi alzarli non cambia la partita. Il giorno 98 che lo spec usa come riferimento (§8.1) e questo 94 sono la stessa partita, dentro la forbice 91–100. Quanto aiutano davvero non è simulato: va visto giocando.
 
 **Livelli infiniti (retrobottega 7 in poi).** L'espansione al 7 costa 20 M €, quindi riguardano quasi solo chi continua a giocare dopo la villa. Ogni livello costa **×1,5** il precedente; non sono simulati.
 
@@ -1433,7 +1435,7 @@ Il primo gadget: miri una bustina lontana, tieni premuto **E** come sempre e que
 | Potenziamento | Effetto |
 |---|---|
 | **Sveglia presto** (12 livelli) | +30 s alla durata della giornata: da 4 a 10 minuti |
-| **Saldi del giovedì** | un giorno a settimana i prezzi d'acquisto sono −30% |
+| **Saldi del giovedì** | il giovedì (§3.2) i prezzi d'acquisto al bancone sono −30%; si somma alla Parlantina (fino a −60%) |
 | **Soffiata** | a inizio giornata sai dove è nascosta la chiave di un negozio |
 | **Catalogo online** | compri i macchinari della Ferramenta ovunque, dalla scheda Ferramenta del tablet |
 
@@ -1578,8 +1580,14 @@ Ogni bonus si compra una volta (o un livello alla volta) e vale **per tutte le c
 | **Occhiali di famiglia** | hai già gli Occhiali 1 | 2 |
 | **Catalogo in tasca** | hai già il Catalogo online | 2 |
 | **Granata della buonanotte** | hai già la Granata di livello 1, una carica al giorno | 10 |
-| **Statua** (senza limite) | la statuetta d'oro del giocatore davanti al negozio cresce di mezzo metro; non serve a niente | 10 |
+| **Statua** (senza limite) | la statuetta d'oro del giocatore cresce di mezzo metro a ogni acquisto; non serve a niente | 10 |
 
+- **Dove sta la Statua**, a seconda di quante volte l'hai comprata:
+  1. **1–3 acquisti (fino a 1,5 m):** statuetta nel locale davanti del tuo negozio, accanto alla Mensola dei trofei;
+  2. **4–7 acquisti (fino a 3,5 m):** sul marciapiede davanti alla porta del tuo negozio;
+  3. **dall'8° acquisto:** diventa un **monumento** su una rotatoria a inizio strada, tra il tuo negozio e la Ferramenta, con piedistallo e targa. Da lì **cresce senza limite**, mezzo metro ad acquisto. Diventare monumento sblocca il traguardo "Ego smisurato" (§2.4).
+
+  È un bonus di Notorietà, quindi c'è in ogni città successiva, già della sua altezza.
 - Tutti i bonus utili costano **62** in tutto: dopo il primo cambio se ne comprano 2–4, si hanno tutti verso la 5ª città. Poi resta la Statua.
 - I livelli successivi di un pezzo avuto in anticipo si comprano con i soldi e seguono l'ordine normale (§9.0).
 - La Valigetta si ferma a 5.000 €: con 25.000 € si salterebbe tutto l'inizio, arrivando al retrobottega 4 il primo giorno.
@@ -1624,7 +1632,7 @@ Tutte le schermate (HUD, tablet, resoconto serale, menu, pausa, impostazioni) ha
 - Slot tasche (in basso), oggetto in mano
 - Prompt contestuali al centro: "[E] Ruba", "[E] Paga", "[E] Svuota tasche" ("[F] Prendi" resta nascosto, §3.5)
 - Foglietto del primo giorno, in mano con J (§2.2)
-- Pallini dei richiami (0/3) del negozio in cui ti trovi
+- Richiami del negozio in cui ti trovi: tre caselle barrate in rosso ("1 su 3")
 - Icona occhiali (attivi/disattivi) se posseduti
 - Minimappa della strada con negozi aperti/chiusi
 
@@ -1638,6 +1646,7 @@ Tutte le schermate (HUD, tablet, resoconto serale, menu, pausa, impostazioni) ha
 - Pannello dello Smistatore programmabile: tre cassette e gli adesivi da trascinarci sopra (§6.4)
 - Album: pagina del set a sinistra, griglia del mazzetto a destra (§7.4)
 - Bacheca in primo piano: 12 Polaroid da guardare, spostare e scambiare con la scatola (§2.3)
+- Lavagnetta dei traguardi in primo piano, da scorrere (§2.4; si guarda anche di giorno)
 - Impostazioni: Generale, Audio, Video, Controlli, Accessibilità (§10.2)
 
 **Menu principale e pausa**
@@ -1829,7 +1838,7 @@ Il timer della giornata, l'economia, la vendita (veicolo, Centralina, clienti, a
 - `VehicleData` (tier, capienza, tempo di viaggio, prezzo, scena)
 - `DifficultyCurve` (moltiplicatori del prestigio)
 
-Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti + copia/originale + già duplicata`; tutto il resto è rigenerato dal seed: fisso per la prima città, per le altre ricavato dal seed della partita (salvato) e dal numero della città.
+Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti + copia/originale + già duplicata + comprata`; tutto il resto è rigenerato dal seed: fisso per la prima città, per le altre ricavato dal seed della partita (salvato) e dal numero della città.
 
 ### 12.4 Sistemi chiave
 - **Player**: `CharacterBody3D` prima persona, `RayCast3D` dalla camera per l'interazione.
@@ -1894,7 +1903,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - I sorgenti `.blend` stanno **fuori** da `res://` (per esempio in `blender/` alla radice del repo), altrimenti Godot prova a importarli da solo.
 - L'import funziona anche headless (`godot --headless --path . --import`), quindi la pipeline può girare in CI.
 
-**Lista asset iniziale (MVP):** scaffale, bancone, vetrinetta con anta, specchio antitaccheggio, porta del negozio, facciata negozio (modulare con insegna), il tuo negozio (locale + retrobottega), scivolo, deposito, banco da lavoro, album su leggio, bacheca, polaroid, scatola delle foto, foglietto, strada/marciapiede, pickup, bustina, box, chiave, personaggio commesso.
+**Lista asset iniziale (MVP):** scaffale, bancone, vetrinetta con anta, specchio antitaccheggio, porta del negozio, facciata negozio (modulare con insegna), il tuo negozio (locale + retrobottega), scivolo, deposito, banco da lavoro, album su leggio, bacheca, polaroid, scatola delle foto, foglietto, lavagnetta dei traguardi, strada/marciapiede, pickup, bustina, box, chiave, personaggio commesso.
 **Dopo:** Ferramenta Industriale, nastro (dritto e curva), baia di carico, scrivania, braccio meccanico, smistatori, cassetta carte, espositori, clienti, corriere in bici, drone, veicoli (furgone, camion, tir, elicottero, UFO, astronave).
 
 ---
@@ -1956,6 +1965,9 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Prima città identica per tutti i giocatori, le altre diverse in ogni partita (§7.1).
 - 10 titoli per set; frasi buffe solo per le 122 Segrete e Leggendarie della prima città, nell'Album; nessun effetto sulle carte (§7.2).
 - Completare un set non dà bonus, solo un traguardo: 11 per i set della prima città più uno per averli tutti. Le carte messe nell'album non si possono togliere (§7.4).
+- Giorni della settimana: si parte di lunedì; Fiera la domenica, Saldi del giovedì il giovedì, sommati alla Parlantina; l'HUD mostra "Lun · Giorno 6" (§3.2).
+- La Statua cresce senza limite: statuetta in negozio, poi davanti alla porta, dall'8° acquisto monumento su una rotatoria a inizio strada (§9.8).
+- Merce comprata al bancone con un segno "comprata" che passa a carte e copie, per contare l'incasso da compravendita (§3.5).
 - Traguardi: 32 senza vantaggi (12 dei set e 20 scherzosi), una volta per partita, anche sovrapposti alle Polaroid; sulla Lavagnetta dei traguardi a gessetto nel locale davanti, accanto alla Mensola, da vicino con E e da scorrere; quelli da sbloccare sono "???" con il conteggio in cima; un post-it storto quando se ne sblocca uno (§2.4).
 - Album con un posto per numero che raccoglie anche le singole varianti; il Raccoglitore tiene ciò che manca e lascia passare doppioni e copie. "Manca nell'album" guarda solo il numero (§6.4, §7.4).
 - A mano: l'Album è un librone su un leggio accanto al banco da lavoro, dove si porta il mazzetto e si sceglie da una griglia (§7.4).
