@@ -1902,6 +1902,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - In Blender il materiale si chiama `palette` e la texture usa l'interpolazione *Closest*; le UV di ogni faccia puntano al centro di un quadratino della palette.
 - I sorgenti `.blend` stanno **fuori** da `res://` (per esempio in `blender/` alla radice del repo), altrimenti Godot prova a importarli da solo.
 - L'import funziona anche headless (`godot --headless --path . --import`), quindi la pipeline può girare in CI.
+- Nel progetto: gli script in `blender/` (vedi `blender/README.md`) rifanno palette e modelli; i test in `test/import/` controllano materiale condiviso, suffissi, assi e scala.
 
 **Lista asset iniziale (MVP):** scaffale, bancone, vetrinetta con anta, specchio antitaccheggio, porta del negozio, facciata negozio (modulare con insegna), il tuo negozio (locale + retrobottega), scivolo, deposito, banco da lavoro, album su leggio, bacheca, polaroid, scatola delle foto, foglietto, lavagnetta dei traguardi, strada/marciapiede, pickup, bustina, box, chiave, personaggio commesso.
 **Dopo:** Ferramenta Industriale, nastro (dritto e curva), baia di carico, scrivania, braccio meccanico, smistatori, cassetta carte, espositori, clienti, corriere in bici, drone, veicoli (furgone, camion, tir, elicottero, UFO, astronave).

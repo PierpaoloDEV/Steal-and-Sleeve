@@ -32,6 +32,12 @@ window/size/viewport_height=720
 enabled=PackedStringArray("res://addons/funplay_mcp/plugin.cfg", "res://addons/gdUnit4/plugin.cfg")
 
 
+[importer_defaults]
+
+scene={
+"import_script/path": "res://scripts/import/palette_post_import.gd"
+}
+
 [input]
 
 move_forward={

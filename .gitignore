@@ -11,3 +11,7 @@
 
 # Report dei test
 reports/
+
+# Copie di sicurezza di Blender
+*.blend1
+__pycache__/
