@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "plaster_warm"
+albedo_color = Color(0.949, 0.8902, 0.7961, 1)
+roughness = 0.95

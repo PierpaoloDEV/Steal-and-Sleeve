@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "plastic_cream"
+albedo_color = Color(0.9569, 0.9176, 0.8235, 1)
+roughness = 0.35

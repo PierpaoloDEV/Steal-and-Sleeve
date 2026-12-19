@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "fabric_shirt"
+albedo_color = Color(0.9255, 0.902, 0.8392, 1)
+roughness = 0.9

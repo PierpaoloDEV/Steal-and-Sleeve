@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "plastic_glossy_yellow"
+albedo_color = Color(1, 0.8235, 0.2471, 1)
+roughness = 0.3
+clearcoat_enabled = true
+clearcoat = 0.3

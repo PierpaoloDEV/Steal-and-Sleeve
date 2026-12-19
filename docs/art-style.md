@@ -79,7 +79,7 @@ Le espressioni e quando si usano (stati di §4.2 dello SPEC):
 
 ## 3. Materiali condivisi
 
-Al posto della palette 256×256 c'è una **libreria di materiali condivisi** in `res://assets/materials/` (la costruisce #92). In Blender ogni parte usa un materiale **chiamato come uno della libreria**; all'import Godot lo sostituisce con quello condiviso, così non nascono copie. Un nome sconosciuto dà un avviso.
+Al posto della palette 256×256 c'è una **libreria di materiali condivisi** in `res://assets/materials/` (elenco dei nomi in `blender/README.md`). In Blender ogni parte usa un materiale **chiamato come uno della libreria**; all'import Godot lo sostituisce con quello condiviso, così non nascono copie. Un nome sconosciuto dà un avviso.
 
 | Famiglia | Ruvidità | Metallo | Altro | Esempi |
 |---|---|---|---|---|
