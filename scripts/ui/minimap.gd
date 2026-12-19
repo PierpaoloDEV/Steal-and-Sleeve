@@ -30,6 +30,8 @@ func setup(city: City) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pivot_offset = CARD / 2.0
 	rotation_degrees = TILT_DEGREES
+	if not draw.is_connected(_draw_tape):
+		draw.connect(_draw_tape)
 	_sketch()
 	queue_redraw()
 
@@ -52,6 +54,13 @@ func _draw() -> void:
 	for stroke in _strokes:
 		draw_polyline(stroke[0], stroke[1], stroke[2], true)
 	_draw_player()
+
+
+## Il nastro adesivo che tiene il foglietto, sopra a tutto.
+func _draw_tape() -> void:
+	draw_set_transform(Vector2(CARD.x / 2.0, 0.0), deg_to_rad(-4.0))
+	draw_rect(Rect2(-36, -10, 72, 20), Cartoleria.TAPE)
+	draw_set_transform(Vector2.ZERO)
 
 
 func _draw_player() -> void:

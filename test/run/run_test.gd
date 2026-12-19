@@ -31,3 +31,17 @@ func test_shops_always_get_the_same_names_in_order() -> void:
 	# Dopo l'ultimo nome della lista si ricomincia dal primo.
 	assert_str(RunShop.name_for(RunShop.NAMES.size())).is_equal("Il Mazzo")
 	assert_str(RunShop.name_for(RunShop.NAMES.size() + 1)).is_equal("Carte & Co.")
+
+
+func test_the_game_card_numbers() -> void:
+	# Quello che il menu scrive sulla scheda di una partita (§10, §12.5).
+	var run := Run.new_game(3)
+	assert_int(run.city).is_equal(1)
+	assert_float(run.villa_fraction()).is_equal(0.0)
+	run.money = Run.VILLA_PRICE / 200
+	assert_float(run.villa_fraction()).is_equal_approx(0.005, 0.000001)
+	run.money = Run.VILLA_PRICE * 2
+	assert_float(run.villa_fraction()).is_equal(1.0)
+	for i in 125 * TickClock.TICKS_PER_SECOND:
+		run.advance_tick()
+	assert_int(run.play_seconds()).is_equal(125)

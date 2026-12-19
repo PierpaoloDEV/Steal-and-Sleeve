@@ -96,3 +96,56 @@ func _head(key: String) -> Dictionary:
 func _row(key: String, value: int, value_kind: Value, record_before := NO_RECORD) -> Dictionary:
 	return {"kind": Kind.ROW, "text": key, "arg": "", "value": value, "value_kind": value_kind,
 			"record_before": record_before}
+
+
+## Il resoconto come dati semplici per il salvataggio (§12.5): la sera si salva, e uno
+## scontrino ancora da strappare deve ricomparire uguale, record compresi.
+func to_dict() -> Dictionary:
+	return {
+		"day": day,
+		"packs_home": packs_home,
+		"boxes_home": boxes_home,
+		"vehicle_income": vehicle_income,
+		"customers_income": customers_income,
+		"auction_income": auction_income,
+		"spent_at_counter": spent_at_counter,
+		"ejected_from": ejected_from.duplicate(),
+		"gold_packs": gold_packs.map(func(g: Dictionary) -> Dictionary:
+				return {"card": str(g.get("card", "")), "rarity": str(g.get("rarity", ""))}),
+		"sets_completed": sets_completed.duplicate(),
+		"trends": trends.map(func(t: Dictionary) -> Dictionary:
+				return {"card": str(t.get("card", "")), "percent": int(t.get("percent", 0))}),
+		"packs_record_before": packs_record_before,
+		"total_record_before": total_record_before,
+	}
+
+
+## Il resoconto di `to_dict`, riletto dal salvataggio. I dati sbagliati segnano `saved`.
+static func from_reader(saved: SaveReader) -> DayReport:
+	var out := DayReport.new()
+	out.day = saved.integer("day")
+	out.packs_home = saved.integer("packs_home")
+	out.boxes_home = saved.integer("boxes_home")
+	out.vehicle_income = saved.integer("vehicle_income")
+	out.customers_income = saved.integer("customers_income")
+	out.auction_income = saved.integer("auction_income")
+	out.spent_at_counter = saved.integer("spent_at_counter")
+	out.packs_record_before = saved.integer("packs_record_before")
+	out.total_record_before = saved.integer("total_record_before")
+	for item: Variant in saved.list("ejected_from"):
+		if item is String:
+			out.ejected_from.append(item)
+		else:
+			saved.fail()
+	for item: Variant in saved.list("sets_completed"):
+		if item is String:
+			out.sets_completed.append(item)
+		else:
+			saved.fail()
+	for item: Variant in saved.list("gold_packs"):
+		var gold := saved.child(item)
+		out.gold_packs.append({"card": gold.text("card"), "rarity": gold.text("rarity")})
+	for item: Variant in saved.list("trends"):
+		var trend := saved.child(item)
+		out.trends.append({"card": trend.text("card"), "percent": trend.integer("percent")})
+	return out

@@ -1,0 +1,106 @@
+class_name Market
+extends RefCounted
+## Il prezzo di mercato delle carte (SPEC §7.3):
+## `valore_base_rarità × moltiplicatore_set × varianti × domanda`, in centesimi.
+## La Notorietà (§9.8) e la qualità delle copie (§6.8) entreranno coi loro ticket.
+## La domanda di ogni carta oscilla giorno per giorno entro ±30%: viene dal seed della
+## partita, quindi non si salva. Al grossista ogni copia uguale venduta nello stesso giorno
+## vale l'1% in meno della prima, fino al 40%: quelle sì si contano e si salvano.
+
+## Il valore base di ogni rarità nel set base, in centesimi (§7.2).
+const BASE_VALUES: Array[int] = [5, 25, 150, 800, 4_000, 25_000]
+## Di quanto può salire o scendere la domanda di una carta (§7.3).
+const DEMAND_SWING := 0.3
+## Ogni quanti giorni la domanda di una carta cambia direzione; in mezzo sfuma.
+const DEMAND_DAYS := 4
+## La saturazione al grossista (§7.3): -1% a copia uguale, non sotto il 40%.
+const SATURATION_STEP := 0.01
+const SATURATION_FLOOR := 0.4
+
+## Il seed della partita, da cui viene la domanda.
+var game_seed := 0
+## Il giorno della partita, da 1.
+var day := 1
+## Copie vendute oggi al grossista, per carta ("CON:37").
+var sold_today := {}
+
+
+func _init(p_game_seed := 0) -> void:
+	game_seed = p_game_seed
+
+
+## Comincia un giorno nuovo: la domanda cambia e la saturazione riparte da zero.
+func begin_day(p_day: int) -> void:
+	day = p_day
+	sold_today.clear()
+
+
+## Quanto vale la carta oggi, in centesimi, senza la saturazione.
+func price(card: Card) -> int:
+	return roundi(base_price(card) * demand(card))
+
+
+## Quanto vale la carta con la domanda nella media, in centesimi non arrotondati.
+static func base_price(card: Card) -> float:
+	return BASE_VALUES[card.rarity()] * card.card_set.multiplier() * card.variant_multiplier()
+
+
+## Quanto paga il grossista per la carta adesso, contando le copie uguali già vendute oggi.
+func wholesale_price(card: Card) -> int:
+	return roundi(price(card) * saturation(sold_today.get(_key(card), 0)))
+
+
+## Una carta venduta al grossista: le copie uguali che seguono valgono un po' meno (§7.3).
+## Le compere dei clienti non contano.
+func record_wholesale(card: Card) -> void:
+	var key := _key(card)
+	sold_today[key] = sold_today.get(key, 0) + 1
+
+
+## Quanto vale la prossima copia dopo averne vendute `sold` uguali oggi: la 2ª il 99%, la
+## 51ª il 50%, mai sotto il 40%.
+static func saturation(sold: int) -> float:
+	return maxf(SATURATION_FLOOR, 1.0 - SATURATION_STEP * sold)
+
+
+## La domanda della carta oggi, tra 0,7 e 1,3: un andamento che sfuma tra un valore a caso
+## ogni `DEMAND_DAYS` giorni e il successivo.
+func demand(card: Card) -> float:
+	@warning_ignore("integer_division")
+	var step := (day - 1) / DEMAND_DAYS
+	var along := float((day - 1) % DEMAND_DAYS) / DEMAND_DAYS
+	var eased := along * along * (3.0 - 2.0 * along)
+	return 1.0 + DEMAND_SWING * lerpf(_knot(card, step), _knot(card, step + 1), eased)
+
+
+## Un valore a caso tra -1 e 1, sempre uguale per questa carta e questo passo.
+func _knot(card: Card, step: int) -> float:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([game_seed, card.card_set.id, card.index, step])
+	return rng.randf_range(-1.0, 1.0)
+
+
+static func _key(card: Card) -> String:
+	return "%s:%d" % [card.card_set.id, card.index]
+
+
+func to_dict() -> Dictionary:
+	return {"sold_today": sold_today.duplicate()}
+
+
+## Il mercato di `to_dict`, per la partita col seed `p_game_seed` al giorno `p_day`.
+static func from_reader(data: SaveReader, p_game_seed: int, p_day: int) -> Market:
+	var market := Market.new(p_game_seed)
+	market.day = p_day
+	var sold: Variant = data.optional("sold_today")
+	if not sold is Dictionary:
+		data.fail()
+		return market
+	for key: Variant in sold:
+		var count: Variant = sold[key]
+		if not key is String or not ((count is float and count == floorf(count) and count >= 0) \
+				or (count is int and count >= 0)):
+			data.fail()
+			continue
+		market.sold_today[key] = int(count)
+	return market

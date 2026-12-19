@@ -59,6 +59,8 @@ func _ready() -> void:
 	# Ogni giocatore ha la sua capsula: accovacciarsi la cambia.
 	_collision.shape = _collision.shape.duplicate()
 	_set_body_height(STAND_HEIGHT)
+	Settings.changed.connect(_on_setting_changed)
+	_on_setting_changed("fov")
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -66,16 +68,22 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not locked:
 		look(event.screen_relative)
-	elif event.is_action_pressed("ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
-## Gira il corpo a destra/sinistra e la testa su/giù di uno spostamento del mouse in pixel.
+## Gira il corpo a destra/sinistra e la testa su/giù di uno spostamento del mouse in pixel,
+## con la sensibilità e l'asse Y delle impostazioni (§10.2).
 func look(relative: Vector2) -> void:
-	rotate_y(-relative.x * mouse_sensitivity)
-	_head.rotation.x = clampf(_head.rotation.x - relative.y * mouse_sensitivity, -PI / 2 + 0.05, PI / 2 - 0.05)
+	var speed := Settings.mouse_radians_per_pixel(mouse_sensitivity)
+	var vertical := -relative.y if Settings.get_value("invert_y") else relative.y
+	rotate_y(-relative.x * speed)
+	_head.rotation.x = clampf(_head.rotation.x - vertical * speed, -PI / 2 + 0.05, PI / 2 - 0.05)
+
+
+func _on_setting_changed(key: String) -> void:
+	if key == "fov":
+		($Head/Camera as Camera3D).fov = Settings.get_value("fov")
 
 
 ## Dove sono gli occhi adesso: i coni dei commessi cercano la testa (§4.1), più bassa

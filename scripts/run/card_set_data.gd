@@ -1,0 +1,133 @@
+class_name CardSetData
+extends Resource
+## Un set di carte nei dati (SPEC §7.1, §12.3): 120 carte, divise per rarità secondo il
+## livello del negozio che lo vende. Da `card_seed` vengono nome inventato, titolo, tipo,
+## Attacco e Difesa di ogni carta: lo stesso seed dà sempre le stesse carte, e quello dei
+## set della prima città è scritto nei dati, così sono uguali in ogni partita.
+## Chi e dove, accessori, colori, stile e titoli tradotti arriveranno con gli 11 set (#59).
+
+## Ogni set ha 120 carte (§7.1).
+const CARD_COUNT := 120
+## Le rarità (§7.2), dalla più comune alla più rara.
+enum Rarity { COMMON, UNCOMMON, RARE, ULTRA_RARE, SECRET, LEGENDARY }
+## Il livello dei set della Fiera, che non è un livello di negozio (§7.1).
+const FAIR_LEVEL := 7
+## Quante carte di ogni rarità ha un set, per livello (§7.1): salendo ci sono più Segrete e
+## Leggendarie al posto di qualche Comune.
+const RARITY_COUNTS := {
+	1: [48, 32, 22, 10, 6, 2],
+	2: [48, 32, 22, 10, 6, 2],
+	3: [47, 32, 22, 10, 6, 3],
+	4: [44, 32, 22, 10, 8, 4],
+	5: [40, 32, 22, 10, 10, 6],
+	FAIR_LEVEL: [44, 32, 22, 10, 8, 4],
+}
+## Quanto vale il set rispetto al set base, per livello (§7.1).
+const MULTIPLIERS := {1: 1.0, 2: 2.5, 3: 6.0, 4: 15.0, 5: 40.0, FAIR_LEVEL: 100.0}
+## I tipi inventati (§7.2): solo per gusto, come Attacco e Difesa.
+enum Element { FRITTO, GOMMOSO, ELETTRICO, POLVEROSO, COSMICO, BAGNATO }
+## Titoli per set (§7.2): i primi 5 vengono dal chi, gli altri 5 dal dove.
+const TITLE_COUNT := 10
+
+## Le sillabe dei nomi inventati, uguali in tutte le lingue (§7.2).
+const _SYLLABLES_START := ["Bron", "Gru", "Zum", "Pat", "Sgra", "Mor", "Cic", "Fro", "Bla", "Tru",
+		"Gno", "Spe", "Ta", "Bu", "Ri", "Plo"]
+const _SYLLABLES_MIDDLE := ["to", "bi", "la", "fo", "cco", "ga", "ru", "zzi", "mba", "ne", ""]
+const _SYLLABLES_END := ["lauro", "zilla", "pone", "gnac", "tto", "dorso", "mino", "brax",
+		"nocchio", "ldo", "ffo", "rello"]
+
+## La sigla, che fa anche da id del set nei salvataggi (es. "CON").
+@export var id := ""
+@export var display_name := ""
+## Il livello del negozio che lo vende, da 1 a 5, o `FAIR_LEVEL` per la Fiera.
+@export var level := 1
+## Il seed delle sue carte.
+@export var card_seed := 0
+
+var _cards: Array[CardInfo] = []
+
+
+## Quante carte di rarità `rarity` ha il set.
+func rarity_count(rarity: Rarity) -> int:
+	return RARITY_COUNTS[level][rarity]
+
+
+## Quanto vale il set rispetto al set base (§7.1).
+func multiplier() -> float:
+	return MULTIPLIERS[level]
+
+
+## La rarità della carta numero `index` (da 0): i numeri vanno dalle Comuni alle Leggendarie.
+func rarity_of(index: int) -> Rarity:
+	var first := 0
+	for rarity in Rarity.values():
+		first += rarity_count(rarity)
+		if index < first:
+			return rarity
+	return Rarity.LEGENDARY
+
+
+## Il primo indice delle carte di rarità `rarity`.
+func first_index(rarity: Rarity) -> int:
+	var first := 0
+	for r in rarity:
+		first += rarity_count(r)
+	return first
+
+
+## Cosa c'è stampato sulla carta numero `index`, da 0 a `CARD_COUNT - 1`.
+func card(index: int) -> CardInfo:
+	if _cards.is_empty():
+		_cards = _make_cards()
+	return _cards[index]
+
+
+## Tutte le carte del set, dal seed: nomi inventati che non si ripetono, ogni titolo su 12
+## carte, tipo e statistiche finte che crescono un po' con la rarità.
+func _make_cards() -> Array[CardInfo]:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = card_seed
+	var titles: Array[int] = []
+	for i in CARD_COUNT:
+		titles.append(i % TITLE_COUNT)
+	_shuffle(titles, rng)
+	var used := {}
+	var cards: Array[CardInfo] = []
+	for index in CARD_COUNT:
+		var info := CardInfo.new()
+		info.name = _pick(rng, _SYLLABLES_START) + _pick(rng, _SYLLABLES_MIDDLE) + _pick(rng, _SYLLABLES_END)
+		while used.has(info.name):
+			info.name = _pick(rng, _SYLLABLES_START) + _pick(rng, _SYLLABLES_MIDDLE) + _pick(rng, _SYLLABLES_END)
+		used[info.name] = true
+		var rarity := rarity_of(index)
+		info.title = titles[index]
+		info.element = rng.randi_range(0, Element.size() - 1) as Element
+		info.attack = (1 + rarity + rng.randi_range(0, 3)) * 10
+		info.defense = (3 + rarity * 2 + rng.randi_range(0, 3)) * 10
+		cards.append(info)
+	return cards
+
+
+static func _pick(rng: RandomNumberGenerator, from: Array) -> String:
+	return from[rng.randi_range(0, from.size() - 1)]
+
+
+## Mescola col generatore dato, non con quello globale: così l'ordine dipende dal seed.
+static func _shuffle(items: Array, rng: RandomNumberGenerator) -> void:
+	for i in range(items.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var swap: Variant = items[i]
+		items[i] = items[j]
+		items[j] = swap
+
+
+## Cosa c'è stampato su una carta del set (§7.2): uguale per tutte le sue copie.
+class CardInfo:
+	extends RefCounted
+	## Il nome inventato, uguale in tutte le lingue; unico nel set.
+	var name := ""
+	## Quale dei 10 titoli del set: da 0 a 4 dal chi, da 5 a 9 dal dove.
+	var title := 0
+	var element := Element.FRITTO
+	var attack := 0
+	var defense := 0

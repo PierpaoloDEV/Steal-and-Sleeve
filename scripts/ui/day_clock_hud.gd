@@ -1,10 +1,12 @@
 class_name DayClockHud
 extends Control
-## L'orologio della giornata in alto al centro (SPEC §3.2, §10, Cartoleria): un foglietto con
-## il giorno della settimana e il numero del giorno ("Lun · Giorno 6") e sotto l'ora, dalle
-## 9:00 alle 19:00. A negozi chiusi dice quanti secondi restano per rientrare; la sera dice
-## "Sera". Sotto, per qualche secondo, gli avvisi della giornata: la campanella, la chiusura
-## e le bustine perse. Legge lo stato dal Run in corso; senza un Run è nascosto.
+## Orologio e soldi su un post-it in alto a sinistra (SPEC §3.2, §10, Cartoleria): il giorno
+## della settimana e il numero del giorno ("Lun · Giorno 6"), sotto l'ora, dalle 9:00 alle
+## 19:00, e i soldi. A negozi chiusi dice quanti secondi restano per rientrare; la sera dice
+## "Sera". Quando i soldi cambiano il numero si riscrive con un tremolio e accanto sale la
+## differenza ("+350 €" in verde, "−2.400 €" in rosso). In alto al centro, per qualche
+## secondo, gli avvisi della giornata: la campanella, la chiusura e le bustine perse.
+## Legge lo stato dal Run in corso; senza un Run è nascosto.
 
 ## Per quanto resta a schermo un avviso.
 const NOTICE_SECONDS := 4.0
@@ -16,6 +18,11 @@ const WEEKDAYS: Array[String] = [
 var _note: PanelContainer
 var _day: Label
 var _time: Label
+var _money: Label
+## I soldi già scritti e di quale Run: cambiando Run (partita caricata) si scrive senza
+## tremolio.
+var _shown_money := 0
+var _shown_run: Run
 var _notice: PanelContainer
 var _notice_text: Label
 var _notice_left := 0.0
@@ -49,7 +56,26 @@ func show_run(run: Run) -> void:
 	_time.text = time_text(run)
 	var urgent := run.phase == Run.Phase.CLOSING or (run.phase == Run.Phase.DAY and run.bell_rung)
 	_time.add_theme_color_override("font_color", Cartoleria.STAMP_RED if urgent else Cartoleria.INK)
-	_place.call_deferred()
+	_show_money(run)
+
+
+## I soldi che si leggono sul post-it.
+func shown_money() -> String:
+	return _money.text if _note.visible else ""
+
+
+func _show_money(run: Run) -> void:
+	if run == _shown_run and run.money == _shown_money:
+		return
+	var change := run.money - _shown_money
+	var same_run := run == _shown_run
+	_shown_run = run
+	_shown_money = run.money
+	if not same_run:
+		_money.text = MoneyText.text(run.money)
+		return
+	Cartoleria.rewrite(_money, MoneyText.text(run.money))
+	Cartoleria.float_text(_money, MoneyText.delta(change), change > 0)
 
 
 ## "Lun · Giorno 6", nella lingua del gioco.
@@ -101,23 +127,24 @@ func _on_day_started(_day_number: int) -> void:
 
 
 func _build() -> void:
-	_note = PanelContainer.new()
+	# Il post-it giallo, un po' storto e attaccato col nastro, come nel prototipo.
+	_note = Cartoleria.sheet(Vector2(18, 8), Cartoleria.POST_IT, -2.5)
 	_note.name = "ClockNote"
-	_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_note.rotation_degrees = -1.0
-	_note.add_theme_stylebox_override("panel", Cartoleria.paper(Vector2(14, 6)))
+	_note.custom_minimum_size = Vector2(190, 0)
+	_note.position = Vector2(24, 22)
 	var column := VBoxContainer.new()
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_theme_constant_override("separation", 0)
+	column.add_theme_constant_override("separation", -4)
 	_note.add_child(column)
-	_day = Cartoleria.ink_label(18)
+	_day = Cartoleria.ink_label(17)
 	_day.name = "Day"
-	_day.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(_day)
-	_time = Cartoleria.ink_label(28)
+	_time = Cartoleria.ink_label(34)
 	_time.name = "Time"
-	_time.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(_time)
+	_money = Cartoleria.ink_label(24)
+	_money.name = "Money"
+	column.add_child(_money)
 	add_child(_note)
 
 	_notice = PanelContainer.new()
@@ -128,6 +155,7 @@ func _build() -> void:
 	paper.border_color = Cartoleria.STAMP_RED
 	paper.set_border_width_all(2)
 	_notice.add_theme_stylebox_override("panel", paper)
+	Cartoleria.tape(_notice)
 	_notice_text = Cartoleria.ink_label(22, Cartoleria.STAMP_RED)
 	_notice_text.name = "Text"
 	_notice.add_child(_notice_text)
@@ -135,11 +163,8 @@ func _build() -> void:
 	add_child(_notice)
 
 
-## In alto al centro, con l'avviso appena sotto.
+## L'avviso in alto al centro.
 func _place() -> void:
-	_note.reset_size()
-	_note.pivot_offset = _note.size / 2.0
-	_note.position = Vector2((size.x - _note.size.x) / 2.0, 16.0)
 	_notice.reset_size()
 	_notice.pivot_offset = _notice.size / 2.0
-	_notice.position = Vector2((size.x - _notice.size.x) / 2.0, _note.position.y + _note.size.y + 12.0)
+	_notice.position = Vector2((size.x - _notice.size.x) / 2.0, 22.0)

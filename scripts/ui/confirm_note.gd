@@ -21,9 +21,11 @@ func _ready() -> void:
 	visible = false
 
 
-## Fa la domanda con la chiave di traduzione `key`.
-func ask(key: String) -> void:
+## Fa la domanda con la chiave di traduzione `key`; `yes_key` e `no_key` sono le due risposte.
+func ask(key: String, yes_key := "CONFIRM_YES", no_key := "CONFIRM_NO") -> void:
 	_question.text = key
+	_yes.text = yes_key
+	_no.text = no_key
 	visible = true
 	_mouse_before = Input.mouse_mode
 	if DisplayServer.get_name() != "headless":
@@ -71,6 +73,8 @@ func _build() -> void:
 	var note := PanelContainer.new()
 	note.name = "Note"
 	note.rotation_degrees = -1.5
+	note.resized.connect(func() -> void: note.pivot_offset = note.size / 2.0)
+	Cartoleria.tape(note)
 	note.add_theme_stylebox_override("panel", Cartoleria.paper(Vector2(28, 20)))
 	center.add_child(note)
 	var column := VBoxContainer.new()
@@ -79,6 +83,9 @@ func _build() -> void:
 	_question = Cartoleria.ink_label(28)
 	_question.name = "Question"
 	_question.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# Le domande lunghe ("La giornata di oggi ricomincerà da capo…") vanno a capo.
+	_question.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_question.custom_minimum_size = Vector2(460, 0)
 	column.add_child(_question)
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -97,6 +104,7 @@ func _build() -> void:
 func _button(key: String, color: Color) -> Button:
 	var button := Button.new()
 	button.text = key
+	button.add_theme_font_override("font", Cartoleria.hand_font())
 	button.add_theme_font_size_override("font_size", 24)
 	button.add_theme_color_override("font_color", color)
 	button.add_theme_color_override("font_hover_color", color)
