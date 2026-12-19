@@ -57,11 +57,27 @@ var bell_rung := false
 ## le leggerà il resoconto serale (§5.5).
 var packs_home_today := 0
 var packs_lost_today := 0
+## Il seed della partita e il generatore casuale che ne viene (§12.2, §12.4): tutta la
+## casualità passa da `rng`, così ricaricare non cambia la fortuna.
+var game_seed := 0
+var rng := RandomNumberGenerator.new()
+## Dove stava il giocatore all'ultimo salvataggio (nel mondo) e dove guardava: ricaricando
+## riprendi da lì (§12.5). Lo scrive la città con `remember_player`, prima di salvare.
+var has_player_spot := false
+var player_position := Vector3.ZERO
+var player_yaw := 0.0
 
 
-## Una partita nuova (§3.1): niente soldi e i negozi di partenza in città.
-static func new_game() -> Run:
+## Una partita nuova (§3.1): niente soldi e i negozi di partenza in città. Senza `p_seed`
+## il seed è a caso.
+static func new_game(p_seed := -1) -> Run:
 	var run := Run.new()
+	if p_seed < 0:
+		var dice := RandomNumberGenerator.new()
+		dice.randomize()
+		p_seed = ((dice.randi() << 31) ^ dice.randi()) & 0x7FFFFFFFFFFFFFFF
+	run.game_seed = p_seed
+	run.rng.seed = p_seed
 	for i in STARTING_SHOPS:
 		run.add_shop(STARTING_SHOP_DATA)
 	# Il primo lunedì comincia subito, coi negozi già aperti (§2.2).
@@ -262,6 +278,81 @@ func catch_red_handed(shop: int) -> bool:
 ## Se oggi sei stato cacciato dal negozio `shop`.
 func is_banned(shop: int) -> bool:
 	return shop >= 0 and shop < shops.size() and shops[shop].banned
+
+
+## Ricorda dove sta il giocatore, per ritrovarlo lì ricaricando.
+func remember_player(at: Vector3, yaw: float) -> void:
+	has_player_spot = true
+	player_position = at
+	player_yaw = yaw
+
+
+## Il Run come dati semplici, pronti per il JSON del salvataggio (§12.5). I numeri che non
+## stanno in un double (seed e stato del generatore) vanno come testo.
+func to_dict() -> Dictionary:
+	return {
+		"tick_count": tick_count,
+		"money": money,
+		"pockets": pockets.map(func(p: Pack) -> Dictionary: return p.to_dict()),
+		"pocket_slots": pocket_slots,
+		"shops": shops.map(func(s: RunShop) -> Dictionary: return s.to_dict()),
+		"held": held.to_dict() if held != null else null,
+		"held_shop": held_shop,
+		"held_spot": held_spot,
+		"ejections_today": ejections_today,
+		"deposit": deposit.map(func(p: Pack) -> Dictionary: return p.to_dict()),
+		"day": day,
+		"phase": Phase.keys()[phase],
+		"day_ticks": day_ticks,
+		"ticks_left": ticks_left,
+		"bell_rung": bell_rung,
+		"packs_home_today": packs_home_today,
+		"packs_lost_today": packs_lost_today,
+		"seed": str(game_seed),
+		"rng_state": str(rng.state),
+		"player": {
+			"position": [player_position.x, player_position.y, player_position.z],
+			"yaw": player_yaw,
+		} if has_player_spot else null,
+	}
+
+
+## Il Run di `to_dict`, riletto dal JSON. Null se i dati sono rovinati o mancano pezzi.
+static func from_dict(source: Variant) -> Run:
+	var data := SaveReader.new(source)
+	var run := Run.new()
+	run.tick_count = data.integer("tick_count")
+	run.money = data.integer("money")
+	run.pocket_slots = data.integer("pocket_slots")
+	run.held_shop = data.integer("held_shop")
+	run.held_spot = data.integer("held_spot")
+	run.ejections_today = data.integer("ejections_today")
+	run.day = data.integer("day")
+	run.day_ticks = data.integer("day_ticks")
+	run.ticks_left = data.integer("ticks_left")
+	run.bell_rung = data.boolean("bell_rung")
+	run.packs_home_today = data.integer("packs_home_today")
+	run.packs_lost_today = data.integer("packs_lost_today")
+	run.game_seed = data.big_integer("seed")
+	run.rng.seed = run.game_seed
+	run.rng.state = data.big_integer("rng_state")
+	run.phase = data.choice("phase", Phase)
+	for item in data.list("pockets"):
+		run.pockets.append(Pack.from_reader(data.child(item)))
+	for item in data.list("deposit"):
+		run.deposit.append(Pack.from_reader(data.child(item)))
+	for item in data.list("shops"):
+		run.shops.append(RunShop.from_reader(data.child(item)))
+	if data.optional("held") != null:
+		run.held = Pack.from_reader(data.child(data.optional("held")))
+	if data.optional("player") != null:
+		var player := data.child(data.optional("player"))
+		run.remember_player(player.vector3("position"), player.number("yaw"))
+	if data.broken or run.day < 1 or run.money < 0 or run.pocket_slots < 0:
+		return null
+	if run.held != null and (run.held_shop < 0 or run.held_shop >= run.shops.size()):
+		return null
+	return run
 
 
 func _hands_free_for(shop: int, spot: int) -> bool:

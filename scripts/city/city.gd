@@ -100,8 +100,27 @@ func setup(p_run: Run) -> void:
 	_build_lots()
 	_build_minimap()
 	_build_day_cycle()
+	_place_player()
 	_update_clerks()
 	_watch_day()
+	SaveSystem.about_to_save.connect(_remember_player)
+
+
+## Ricaricando, il giocatore ritorna dove stava all'ultimo salvataggio (§12.5).
+func _place_player() -> void:
+	var player := _find_player()
+	if player == null or not run.has_player_spot:
+		return
+	player.global_position = run.player_position
+	player.rotation.y = run.player_yaw
+	player.velocity = Vector3.ZERO
+
+
+## Prima di salvare: dove sei e dove guardi.
+func _remember_player() -> void:
+	var player := _find_player()
+	if player != null:
+		run.remember_player(player.global_position, player.rotation.y)
 
 
 func _physics_process(_delta: float) -> void:
@@ -200,6 +219,8 @@ func _bring_home(player: Player) -> void:
 	tween.tween_interval(0.3)
 	tween.tween_property(_fade, "color:a", 0.0, 0.5)
 	tween.tween_callback(player.unlock)
+	# Il salvataggio di inizio sera ti trovava ancora in strada: ora sei a casa.
+	tween.tween_callback(SaveSystem.save_now)
 
 
 func _ring_bell() -> void:

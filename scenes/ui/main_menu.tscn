@@ -46,8 +46,20 @@ theme_override_font_sizes/font_size = 24
 text = "MENU_PLACEHOLDER"
 horizontal_alignment = 1
 
-[node name="NewGame" type="Button" parent="Column"]
+[node name="Slot1" type="Button" parent="Column"]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 28
-text = "NEW_GAME"
+text = "SLOT_EMPTY"
+
+[node name="Slot2" type="Button" parent="Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 28
+text = "SLOT_EMPTY"
+
+[node name="Slot3" type="Button" parent="Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 28
+text = "SLOT_EMPTY"

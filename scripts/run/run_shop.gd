@@ -60,3 +60,37 @@ func restock() -> void:
 func reset_strikes() -> void:
 	strikes = 0
 	banned = false
+
+
+## Il negozio come dati semplici per il salvataggio: il livello si scrive col percorso della
+## sua risorsa, gli scaffali come una riga di 0 e 1.
+func to_dict() -> Dictionary:
+	return {
+		"data": data.resource_path,
+		"strikes": strikes,
+		"banned": banned,
+		"on_shelf": "".join(Array(_on_shelf).map(func(b: int) -> String: return str(b))),
+	}
+
+
+## Il negozio di `to_dict`, riletto dal salvataggio. Se i dati non tornano, segna `data`
+## come rovinato e restituisce comunque un negozio, che il Run scarterà.
+static func from_reader(saved: SaveReader) -> RunShop:
+	var path := saved.text("data")
+	var shop_data: ShopData = null
+	if path.begins_with("res://") and ResourceLoader.exists(path):
+		shop_data = load(path) as ShopData
+	if shop_data == null:
+		saved.fail()
+		shop_data = ShopData.new()
+	var shop := RunShop.new(shop_data)
+	shop.strikes = saved.integer("strikes")
+	shop.banned = saved.boolean("banned")
+	var shelf := saved.text("on_shelf")
+	if shelf.length() != shop._on_shelf.size() or not shelf.replace("0", "").replace("1", "").is_empty() \
+			or shop.strikes < 0 or shop.strikes > MAX_STRIKES:
+		saved.fail()
+	else:
+		for i in shelf.length():
+			shop._on_shelf[i] = 1 if shelf[i] == "1" else 0
+	return shop
