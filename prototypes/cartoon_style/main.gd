@@ -4,7 +4,6 @@
 extends Node3D
 
 const FOIL := [Color("e2453c"), Color("3c7de2"), Color("e8b437"), Color("9b4ce2"), Color("3cc27a"), Color("ff7fb0")]
-const EYES := [Color(0.45, 0.95, 1.0), Color(1.0, 0.82, 0.2), Color(1.0, 0.28, 0.2)]
 const VIEWS := {
 	"1_angolo": [Vector3(3.3, 1.75, 2.6), Vector3(-0.6, 1.0, -2.2), 62.0],
 	"2_espressioni": [Vector3(0.0, 1.35, 4.6), Vector3(0.0, 0.95, 1.2), 36.0],
@@ -128,18 +127,21 @@ func _add(model: String, pos: Vector3, rot_y: float) -> Node3D:
 
 func _add_clerk(pos: Vector3, rot_y: float, expression: int) -> Node3D:
 	var c := _add("clerk", pos, rot_y)
-	var visor := c.find_child("visor", true, false) as MeshInstance3D
+	# niente visiera: la faccia è dipinta sulla pelle della testa
+	(c.find_child("visor", true, false) as Node3D).visible = false
+	var head := _head(c) as MeshInstance3D
 	var m := ShaderMaterial.new()
-	m.shader = load("res://visor.gdshader")
-	visor.material_override = m
+	m.shader = load("res://face.gdshader")
+	for s in head.mesh.get_surface_count():
+		if head.mesh.surface_get_material(s).resource_name == "skin":
+			head.set_surface_override_material(s, m)
+	c.set_meta("face", m)
 	_expression(c, expression)
 	return c
 
 
 func _expression(c: Node3D, e: int) -> void:
-	var m := (c.find_child("visor", true, false) as MeshInstance3D).material_override as ShaderMaterial
-	m.set_shader_parameter("expression", e)
-	m.set_shader_parameter("eye_color", EYES[e])
+	(c.get_meta("face") as ShaderMaterial).set_shader_parameter("expression", e)
 
 
 func _head(c: Node3D) -> Node3D:

@@ -1,13 +1,13 @@
 # PROTOTIPO usa e getta: stile cartoon 3D (#90)
 
-Domanda: il gioco può passare dal low-poly a colori piatti (§1, §13) a un **cartoon 3D curato**, con forme smussate, materiali che si distinguono, ombre morbide, occlusione ambientale e occhi luminosi sulla visiera?
+Domanda: il gioco può passare dal low-poly a colori piatti (§1, §13) a un **cartoon 3D curato**, con forme smussate, materiali che si distinguono, ombre morbide, occlusione ambientale e una faccia cartoon espressiva?
 
 Avvio: `Godot_v4.8 --path prototypes/cartoon_style`. Tasti 1-4 = inquadrature, E = effetti on/off.
 Schermate: `-- --shots <cartella>`. Tempi: `-- --bench`.
 Modelli: `blender -b -P prototypes/cartoon_style/blender/build.py` (rifà i `.glb` in `models/`).
 
 ## Cosa c'è
-- **Commesso**: corpo a fagiolo, grembiule con pettorina e striscia, targhetta, cappellino con visiera, nasone. Al posto degli occhi, una **visiera scura e lucida** con gli occhi disegnati da uno shader (SDF, nessuna texture): tranquillo (azzurro, tondi), sospettoso (giallo, palpebre basse, uno più chiuso), arrabbiato (rosso, a V). Lo shader ha già `blink` e `look` per sbattere le palpebre e muovere lo sguardo.
+- **Commesso**: corpo a fagiolo, grembiule con pettorina e striscia, targhetta, cappellino con visiera, nasone. La **faccia è dipinta sulla pelle** da uno shader (SDF, nessuna texture, nessuna UV: usa le coordinate della testa): occhi bianchi con pupille e riflesso, palpebre, sopracciglia e bocca. Tre espressioni: tranquillo (occhi aperti, sorriso), sospettoso (palpebre basse, un sopracciglio alzato, sguardo di lato, bocca storta), arrabbiato (sopracciglia a V, palpebre inclinate, broncio). Lo shader ha già `blink` e `look` per sbattere le palpebre e muovere lo sguardo. (Prima versione con visiera nera e occhi luminosi: scartata dall'utente.)
 - **Scaffale** in legno smussato con pannello forato, insegna e bustine di stagnola metallizzata con l'etichetta.
 - **Bancone** con registratore di cassa (schermo luminoso), campanello dorato.
 - **Angolo di negozio**: pavimento a scacchi (shader), boiserie, finestra con il sole, due lampade a sospensione.
@@ -42,8 +42,8 @@ Texture: **nessuna**. I colori stanno nei materiali condivisi (plastica lucida, 
 
 **Animare il commesso**:
 - Rig semplice: radice, bacino, busto, testa, 2 braccia (spalla, gomito, mano), 2 gambe (anca, ginocchio, piede): ~15 ossa. Corpo a fagiolo = skinning facile, niente dita.
-- La **testa** è già un nodo separato con il perno al collo (`head`), e la visiera è sua figlia: il cono visivo può seguirla come oggi.
-- Le espressioni non chiedono blend shape: sono parametri dello shader (`expression`, `blink`, `look`, colore), guidati dallo stato del commesso (tranquillo, sospettoso, indaga, flagrante).
+- La **testa** è già un nodo separato con il perno al collo (`head`): il cono visivo può seguirla come oggi.
+- Le espressioni non chiedono blend shape: sono parametri dello shader (`expression`, `blink`, `look`), guidati dallo stato del commesso (tranquillo, sospettoso, indaga, flagrante).
 - Animazioni di §13: idle, walk, point/"EHI!", push-out, unpack al banco. In Godot con un `AnimationTree` (blend tra idle e walk + one-shot per le altre).
 
 ## Cosa non è deciso qui
