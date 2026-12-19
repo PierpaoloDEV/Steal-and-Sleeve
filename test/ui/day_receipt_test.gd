@@ -151,3 +151,14 @@ func test_a_second_report_starts_fresh() -> void:
 	assert_int(_receipt.state).is_equal(DayReceipt.State.PRINTING)
 	_receipt.print_all()
 	assert_int(_receipt.shown_lines().size()).is_equal(6)
+
+
+func test_the_receipt_font_has_every_letter_and_symbol_it_prints() -> void:
+	# Le lettere delle 6 lingue (§11) e i simboli dello scontrino, senza contare sui
+	# caratteri installati nel computer di chi gioca.
+	var font := DayReceipt.receipt_font() as FontVariation
+	var fonts: Array[Font] = [font.base_font]
+	fonts.append_array(font.fallbacks)
+	for c in "àèéìòùÀÈÉñÑ¿¡çÇœêâîôûëïüäöüÄÖÜßãõáíóú€·°★▲▼%&":
+		var found := fonts.any(func(f: Font) -> bool: return f.has_char(c.unicode_at(0)))
+		assert_bool(found).override_failure_message("manca %s" % c).is_true()

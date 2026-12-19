@@ -26,6 +26,7 @@ const WIDTH := 440.0
 ## Carta bianca da scontrino, un po' più fredda della carta crema dei foglietti.
 const RECEIPT_PAPER := Color(0.985, 0.98, 0.96)
 const SHADE := Color(0.05, 0.04, 0.03, 0.5)
+const RECEIPT_FONT := preload("res://assets/fonts/receipt.tres")
 
 enum State { HIDDEN, PRINTING, DONE, TEARING }
 
@@ -46,7 +47,6 @@ var _t := 0.0
 var _end := 0.0
 var _tear: Tween
 
-static var _receipt_font: SystemFont
 
 
 func _ready() -> void:
@@ -340,14 +340,10 @@ func _text(text: String, font_size: int, color := Cartoleria.INK) -> Label:
 	return label
 
 
-## Il carattere da scontrino (§10): per ora un monospazio di sistema, finché non arriva
-## quello vero con licenza libera.
-static func receipt_font() -> SystemFont:
-	if _receipt_font == null:
-		_receipt_font = SystemFont.new()
-		_receipt_font.font_names = PackedStringArray(
-				["Consolas", "Courier New", "DejaVu Sans Mono", "Liberation Mono", "monospace"])
-	return _receipt_font
+## Il carattere da scontrino (§10): Courier Prime, con i simboli ★ ▲ ▼ da Noto Sans
+## Symbols 2 (`assets/fonts/README.md`).
+static func receipt_font() -> Font:
+	return RECEIPT_FONT
 
 
 func _build() -> void:
