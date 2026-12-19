@@ -72,6 +72,8 @@ var minimap: Minimap
 var your_shop: YourShop
 ## La domanda "Apri il negozio e inizia la giornata?", aperta quando giri il Cartello.
 var confirm: ConfirmNote
+## La luce dei preset (`res://assets/environments/`), secondo l'ora e dove sei.
+var lighting: CityLighting
 
 var _player: Player
 ## La fase del Run e la campanella all'ultimo controllo: quando cambiano lo si dice
@@ -108,6 +110,7 @@ func _physics_process(_delta: float) -> void:
 
 func _process(_delta: float) -> void:
 	_watch_day()
+	_update_place()
 
 
 ## Il ciclo della giornata visto dalla città (§2, §3.2): rientrando nel tuo negozio dopo la
@@ -144,16 +147,26 @@ func _watch_day() -> void:
 		EventBus.closing_bell.emit()
 
 
-## Di sera la strada è al buio e i negozi spenti; di giorno c'è il sole.
+## Di sera vale il preset della strada di sera (lampioni accesi, negozi spenti); di giorno
+## quello col sole. `CityLighting` ci arriva piano, senza scatti.
 func _apply_light() -> void:
-	var day := run.phase != Run.Phase.EVENING
-	var sun := get_node_or_null("Sun") as DirectionalLight3D
-	if sun != null:
-		sun.light_energy = 1.0 if day else 0.12
-	var world := get_node_or_null("Environment") as WorldEnvironment
-	if world != null and world.environment != null:
-		world.environment.ambient_light_energy = 0.6 if day else 0.2
-		world.environment.background_energy_multiplier = 1.0 if day else 0.25
+	lighting.evening = run.phase == Run.Phase.EVENING
+
+
+## Dove sei decide l'ambiente: strada, un negozio o il tuo negozio.
+func _update_place() -> void:
+	if lighting == null:
+		return
+	var player := _find_player()
+	if player == null:
+		return
+	var at := player.global_position
+	if your_shop.contains(at):
+		lighting.place = CityLighting.Place.YOUR_SHOP
+	elif shop_with_player() != null:
+		lighting.place = CityLighting.Place.SHOP
+	else:
+		lighting.place = CityLighting.Place.STREET
 
 
 ## Girato il Cartello (§2): prima di aprire si chiede conferma.
@@ -196,10 +209,13 @@ func _ring_bell() -> void:
 
 ## La conferma del Cartello, il nero del rientro a casa e la campanella dei negozi.
 func _build_day_cycle() -> void:
-	# La luce cambia tra giorno e sera: l'ambiente è di questa città, non della scena salvata.
-	var world := get_node_or_null("Environment") as WorldEnvironment
-	if world != null and world.environment != null:
-		world.environment = world.environment.duplicate()
+	# La luce viene dai preset (guida di stile §6) e cambia con l'ora e il posto.
+	lighting = CityLighting.new()
+	lighting.name = "Lighting"
+	add_child(lighting)
+	lighting.evening = run.phase == Run.Phase.EVENING
+	_update_place()
+	lighting.setup($Environment as WorldEnvironment, $Sun as DirectionalLight3D)
 	var hud := CanvasLayer.new()
 	hud.name = "DayHud"
 	hud.layer = 10

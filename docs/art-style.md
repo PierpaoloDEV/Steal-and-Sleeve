@@ -128,7 +128,7 @@ Ogni negozio ha **un colore principale** che sta su divisa del commesso, insegna
 
 ## 6. Luce
 
-Effetti del prototipo (Forward+): **ombre morbide**, **SSAO**, **SSIL**, **bagliore**, tonemapping **AgX**, MSAA 4×. Le ombre morbide in qualità Ultra costano ~4,8 ms: nel gioco qualità **Media o Alta**, ombre solo sulle luci principali. SSAO + SSIL + bagliore insieme costano meno di 1 ms. I preset li costruisce #93 in `res://assets/environments/`.
+Effetti del prototipo (Forward+): **ombre morbide**, **SSAO**, **SSIL**, **bagliore**, tonemapping **AgX**, MSAA 4×. Le ombre morbide in qualità Ultra costano ~4,8 ms: nel gioco qualità **Media o Alta**, ombre solo sulle luci principali. SSAO + SSIL + bagliore insieme costano meno di 1 ms. I preset sono in `res://assets/environments/` (#93): ognuno è un `Environment` più le lampade che accende; li mescola `CityLighting` (SPEC §13). Niente SDFGI né lightmap: il rimbalzo della luce lo fa SSIL.
 
 | Preset | Cielo e ambiente | Luce principale | Note |
 |---|---|---|---|
@@ -138,7 +138,9 @@ Effetti del prototipo (Forward+): **ombre morbide**, **SSAO**, **SSIL**, **bagli
 | **Tuo negozio e retrobottega** | ambiente neutro | lampade calde nel locale, neon freddi nel retrobottega | il retrobottega diventa magazzino: luce da capannone ai livelli alti |
 
 - **Tonemapping sempre AgX**: tiene i colori saturi senza bruciarli.
-- **Il passaggio giorno→sera** interpola tra i due preset della strada, senza scatti.
+- **Il passaggio giorno→sera** interpola tra i due preset della strada, senza scatti. Entrando da una porta l'ambiente passa a quello dell'interno nello stesso modo; dalla vetrina si vede sempre il cielo dell'ora.
+- **I negozi hanno il soffitto:** dentro la luce viene dalla lampada (con ombre morbide), non dal sole.
+- **Lampioni** lungo i marciapiedi (`street_lamp.tscn`), spenti di giorno e accesi dal preset della sera.
 - **Qualità "Bassa"** spegne SSAO, SSIL, bagliore e ombre morbide: la scena deve restare leggibile (vedi lo screenshot senza effetti).
 
 ## 7. Creature delle carte
