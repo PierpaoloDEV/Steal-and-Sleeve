@@ -11,7 +11,8 @@ extends Node3D
 ## Tutto attorno edifici, siepi e la collina chiudono la città senza muri invisibili.
 ## Commessi attivi solo nel negozio dove sei e in quelli accanto (`ACTIVE_SPAN`).
 ## Segue il ciclo della giornata del Run (§2, §3.2): campanella, chiusura, rientro nel tuo
-## negozio o ritorno a casa a tempo scaduto, luce del giorno e della sera, conferma del Cartello.
+## negozio o ritorno a casa a tempo scaduto, resoconto serale, luce del giorno e della sera,
+## conferma del Cartello.
 ##
 ## Le distanze di §3.1 non stanno tutte insieme sulla pianta (con lotti da 20 m e vicoletti
 ## da 2 m le traverse a 50 e 95 m cadrebbero dentro i lotti): restano esatti i negozi di
@@ -72,6 +73,8 @@ var minimap: Minimap
 var your_shop: YourShop
 ## La domanda "Apri il negozio e inizia la giornata?", aperta quando giri il Cartello.
 var confirm: ConfirmNote
+## Lo scontrino del resoconto serale (§5.5), stampato a inizio sera.
+var receipt: DayReceipt
 ## La luce dei preset (`res://assets/environments/`), secondo l'ora e dove sei.
 var lighting: CityLighting
 
@@ -149,6 +152,9 @@ func _watch_day() -> void:
 		_seen_bell = run.bell_rung
 		_apply_light()
 		if first:
+			# Un resoconto lasciato a metà si ritrova al rientro (§5.5).
+			if run.phase == Run.Phase.EVENING:
+				_show_report()
 			return
 		match run.phase:
 			Run.Phase.DAY:
@@ -160,6 +166,8 @@ func _watch_day() -> void:
 				if was != Run.Phase.EVENING and player != null \
 						and not your_shop.contains(player.global_position):
 					_bring_home(player)
+				else:
+					_show_report()
 	elif run.bell_rung and not _seen_bell:
 		_seen_bell = true
 		_ring_bell()
@@ -191,7 +199,7 @@ func _update_place() -> void:
 ## Girato il Cartello (§2): prima di aprire si chiede conferma.
 func _ask_to_open() -> void:
 	var player := _find_player()
-	if confirm.visible or player == null:
+	if confirm.visible or receipt.visible or player == null:
 		return
 	player.lock()
 	confirm.ask("OPEN_SHOP_CONFIRM")
@@ -217,10 +225,34 @@ func _bring_home(player: Player) -> void:
 		player.velocity = Vector3.ZERO
 		player.face(spot + Vector3(0, Player.STAND_EYES, -1.0)))
 	tween.tween_interval(0.3)
+	tween.tween_callback(_show_report)
 	tween.tween_property(_fade, "color:a", 0.0, 0.5)
-	tween.tween_callback(player.unlock)
+	tween.tween_callback(func() -> void:
+		if not receipt.visible:
+			player.unlock())
 	# Il salvataggio di inizio sera ti trovava ancora in strada: ora sei a casa.
 	tween.tween_callback(SaveSystem.save_now)
+
+
+## A inizio sera lo scontrino del resoconto (§5.5): il giocatore resta fermo finché non lo
+## strappa. Senza un resoconto da leggere non fa niente.
+func _show_report() -> void:
+	if run.report == null or receipt.visible:
+		return
+	var player := _find_player()
+	if player != null:
+		player.lock()
+	receipt.show_report(run.report)
+
+
+## Lo scontrino è strappato: il resoconto è letto e sei libero di muoverti, di sera.
+func _on_receipt_torn() -> void:
+	run.close_report()
+	var player := _find_player()
+	if player != null:
+		player.unlock()
+	# Salvato subito, così ricaricando lo scontrino strappato non ricompare.
+	SaveSystem.save_now()
 
 
 func _ring_bell() -> void:
@@ -247,6 +279,10 @@ func _build_day_cycle() -> void:
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hud.add_child(_fade)
+	receipt = DayReceipt.new()
+	receipt.name = "Receipt"
+	hud.add_child(receipt)
+	receipt.torn.connect(_on_receipt_torn)
 	confirm = ConfirmNote.new()
 	confirm.name = "Confirm"
 	hud.add_child(confirm)

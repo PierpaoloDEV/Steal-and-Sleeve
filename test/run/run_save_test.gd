@@ -129,3 +129,30 @@ func test_the_city_comes_back_and_old_files_are_in_the_first() -> void:
 	var back := SaveFiles.parse(JSON.stringify({"version": 1, "saved_at": 0, "run": old}))
 	assert_object(back).is_not_null()
 	assert_int(back.city).is_equal(1)
+
+
+func test_the_evening_receipt_and_records_come_back() -> void:
+	# La sera si salva (§12.5): lo scontrino ancora da strappare ricompare uguale.
+	var run := _busy_run()
+	run.best_packs_home = 1
+	run.best_day_total = 50
+	var back := _through_json(run)
+	assert_object(back.report).is_not_null()
+	assert_array(back.report.lines()).is_equal(run.report.lines())
+	assert_array(back.ejected_today).is_equal(run.ejected_today)
+	assert_int(back.spent_at_counter_today).is_equal(run.spent_at_counter_today)
+	assert_int(back.best_packs_home).is_equal(1)
+	assert_int(back.best_day_total).is_equal(50)
+	assert_str(back.shops[1].shop_name).is_equal(RunShop.name_for(1))
+	run.close_report()
+	assert_object(_through_json(run).report).is_null()
+
+
+func test_a_version_3_save_starts_without_records() -> void:
+	var old := Run.new_game(9).to_dict()
+	for key in ["spent_at_counter_today", "ejected_today", "best_packs_home", "best_day_total", "report"]:
+		old.erase(key)
+	var back := SaveFiles.parse(JSON.stringify({"version": 3, "saved_at": 0, "run": old}))
+	assert_object(back).is_not_null()
+	assert_int(back.best_day_total).is_equal(0)
+	assert_object(back.report).is_null()

@@ -34,6 +34,8 @@ func test_reloading_puts_the_player_back_where_they_were() -> void:
 	var run := Run.new_game(1)
 	run.close_shops()
 	run.arrive_home()
+	# Scontrino già strappato: quello ancora da strappare ricompare (lo prova day_cycle_test).
+	run.close_report()
 	var spot := Vector3(20, 0, 2)
 	run.remember_player(spot, 1.2)
 	Game.start(run)

@@ -9,7 +9,7 @@ static func text(cents: int) -> String:
 	var minus := "-" if cents < 0 else ""
 	var whole := absi(cents) / 100
 	var rest := absi(cents) % 100
-	var euros := _thousands(whole)
+	var euros := thousands(whole)
 	if rest == 0:
 		return "%s%s €" % [minus, euros]
 	return "%s%s,%02d €" % [minus, euros, rest]
@@ -21,7 +21,10 @@ static func delta(cents: int) -> String:
 	return ("+" if cents >= 0 else "−") + text(absi(cents))
 
 
-static func _thousands(value: int) -> String:
+## Un numero intero coi punti delle migliaia: "1.000", "-12.500".
+static func thousands(value: int) -> String:
+	if value < 0:
+		return "-" + thousands(-value)
 	var digits := str(value)
 	var out := ""
 	while digits.length() > 3:

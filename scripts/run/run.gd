@@ -62,6 +62,16 @@ var bell_rung := false
 ## le leggerà il resoconto serale (§5.5).
 var packs_home_today := 0
 var packs_lost_today := 0
+## Quanto hai pagato oggi al bancone, in centesimi: "Speso al bancone" nel resoconto (§5.5).
+var spent_at_counter_today := 0
+## I negozi da cui sei stato cacciato oggi, come indici in `shops`, nell'ordine delle cacciate.
+var ejected_today: Array[int] = []
+## I record personali (§5.5): più bustine portate a casa in un giorno e totale più ricco.
+var best_packs_home := 0
+var best_day_total := 0
+## Il resoconto della giornata appena finita, dall'inizio della sera finché lo scontrino non
+## viene strappato (`close_report`); null se non ce n'è uno da leggere.
+var report: DayReport = null
 ## Il seed della partita e il generatore casuale che ne viene (§12.2, §12.4): tutta la
 ## casualità passa da `rng`, così ricaricare non cambia la fortuna.
 var game_seed := 0
@@ -105,6 +115,9 @@ func begin_day() -> void:
 	ejections_today = 0
 	packs_home_today = 0
 	packs_lost_today = 0
+	spent_at_counter_today = 0
+	ejected_today.clear()
+	report = null
 	bell_rung = false
 	ticks_left = day_ticks
 	phase = Phase.DAY
@@ -207,7 +220,7 @@ func empty_pockets() -> int:
 
 ## Apre un negozio con la scorta piena e ne restituisce l'indice in `shops`.
 func add_shop(data: ShopData) -> int:
-	shops.append(RunShop.new(data, rng.randi()))
+	shops.append(RunShop.new(data, RunShop.name_for(shops.size()), rng.randi()))
 	return shops.size() - 1
 
 
@@ -271,6 +284,7 @@ func pay_held(shop: int) -> bool:
 	if not can_pay(shop):
 		return false
 	money -= held_price()
+	spent_at_counter_today += held_price()
 	held.paid = true
 	pockets.append(held)
 	_empty_hands()
@@ -288,6 +302,7 @@ func catch_red_handed(shop: int) -> bool:
 	if shops[shop].strikes >= RunShop.MAX_STRIKES:
 		shops[shop].banned = true
 		ejections_today += 1
+		ejected_today.append(shop)
 		if held != null and held_shop == shop:
 			put_back_held()
 	return true
@@ -327,6 +342,11 @@ func to_dict() -> Dictionary:
 		"bell_rung": bell_rung,
 		"packs_home_today": packs_home_today,
 		"packs_lost_today": packs_lost_today,
+		"spent_at_counter_today": spent_at_counter_today,
+		"ejected_today": ejected_today.duplicate(),
+		"best_packs_home": best_packs_home,
+		"best_day_total": best_day_total,
+		"report": report.to_dict() if report != null else null,
 		"seed": str(game_seed),
 		"rng_state": str(rng.state),
 		"market": market.to_dict(),
@@ -354,6 +374,18 @@ static func from_dict(source: Variant) -> Run:
 	run.bell_rung = data.boolean("bell_rung")
 	run.packs_home_today = data.integer("packs_home_today")
 	run.packs_lost_today = data.integer("packs_lost_today")
+	run.spent_at_counter_today = data.integer("spent_at_counter_today")
+	run.best_packs_home = data.integer("best_packs_home")
+	run.best_day_total = data.integer("best_day_total")
+	for item: Variant in data.list("ejected_today"):
+		if item is float and item == floorf(item):
+			run.ejected_today.append(int(item))
+		elif item is int:
+			run.ejected_today.append(item)
+		else:
+			data.fail()
+	if data.optional("report") != null:
+		run.report = DayReport.from_reader(data.child(data.optional("report")))
 	run.game_seed = data.big_integer("seed")
 	run.rng.seed = run.game_seed
 	run.rng.state = data.big_integer("rng_state")
@@ -364,7 +396,10 @@ static func from_dict(source: Variant) -> Run:
 	for item in data.list("deposit"):
 		run.deposit.append(Pack.from_reader(data.child(item)))
 	for item in data.list("shops"):
-		run.shops.append(RunShop.from_reader(data.child(item)))
+		var shop := RunShop.from_reader(data.child(item))
+		# Il nome non si salva: è sempre quello della lista, dal posto in città (§9.4).
+		shop.shop_name = RunShop.name_for(run.shops.size())
+		run.shops.append(shop)
 	if data.optional("held") != null:
 		run.held = Pack.from_reader(data.child(data.optional("held")))
 	if data.optional("player") != null:
@@ -373,6 +408,8 @@ static func from_dict(source: Variant) -> Run:
 	if data.broken or run.day < 1 or run.city < 1 or run.money < 0 or run.pocket_slots < 0:
 		return null
 	if run.held != null and (run.held_shop < 0 or run.held_shop >= run.shops.size()):
+		return null
+	if run.ejected_today.any(func(i: int) -> bool: return i < 0 or i >= run.shops.size()):
 		return null
 	return run
 
@@ -392,6 +429,30 @@ func _stranded() -> void:
 func _begin_evening() -> void:
 	ticks_left = 0
 	phase = Phase.EVENING
+	report = _make_report()
+
+
+## Lo scontrino è stato strappato: il resoconto è letto e non ricompare più.
+func close_report() -> void:
+	report = null
+
+
+## Il resoconto della giornata finita (§5.5), con i record battuti; i record si aggiornano
+## qui, una volta sola per giornata. Un record conta solo se ce n'era già uno da battere.
+func _make_report() -> DayReport:
+	var out := DayReport.new()
+	out.day = day
+	out.packs_home = packs_home_today
+	out.spent_at_counter = spent_at_counter_today
+	for shop in ejected_today:
+		out.ejected_from.append(shops[shop].shop_name)
+	if best_packs_home > 0 and out.packs_home > best_packs_home:
+		out.packs_record_before = best_packs_home
+	best_packs_home = maxi(best_packs_home, out.packs_home)
+	if best_day_total > 0 and out.total() > best_day_total:
+		out.total_record_before = best_day_total
+	best_day_total = maxi(best_day_total, out.total())
+	return out
 
 
 func _empty_hands() -> void:

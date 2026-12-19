@@ -8,8 +8,16 @@ extends RefCounted
 
 ## I richiami sono sempre 3, qualunque sia il livello del negozio (§4.3).
 const MAX_STRIKES := 3
+## I nomi dei negozi, sempre questi e in quest'ordine: il negozio `i` del Run si chiama
+## `NAMES[i]`, e dopo l'ultimo si ricomincia dal primo. Sono nomi propri: non si traducono.
+const NAMES: Array[String] = [
+	"Il Mazzo", "Carte & Co.", "Pianeta Carte", "Jolly Carte", "Il Collezionista",
+	"Mondo Figurine", "Carta Vincente", "Asso Pigliatutto", "Il Doppione", "Bottega delle Carte",
+]
 
 var data: ShopData
+## Il nome del negozio, da `NAMES`: lo leggono resoconto serale e insegne.
+var shop_name := ""
 ## Richiami presi oggi in questo negozio, da 0 a `MAX_STRIKES`.
 var strikes := 0
 ## Cacciato oggi (§4.2): il negozio resta chiuso per te fino a fine giornata.
@@ -20,10 +28,16 @@ var stock_seed := 0
 var _on_shelf := PackedByteArray()
 
 
-func _init(shop_data: ShopData, p_stock_seed := 0) -> void:
+func _init(shop_data: ShopData, p_name := "", p_stock_seed := 0) -> void:
 	data = shop_data
+	shop_name = p_name
 	_on_shelf.resize(data.packs)
 	restock(p_stock_seed)
+
+
+## Il nome del negozio `index` del Run: sempre lo stesso, dalla lista `NAMES`.
+static func name_for(index: int) -> String:
+	return NAMES[posmod(index, NAMES.size())]
 
 
 ## Bustine ancora sugli scaffali.
@@ -97,7 +111,7 @@ static func from_reader(saved: SaveReader) -> RunShop:
 	if shop_data == null:
 		saved.fail()
 		shop_data = ShopData.new()
-	var shop := RunShop.new(shop_data, saved.big_integer("stock_seed"))
+	var shop := RunShop.new(shop_data, "", saved.big_integer("stock_seed"))
 	shop.strikes = saved.integer("strikes")
 	shop.banned = saved.boolean("banned")
 	var shelf := saved.text("on_shelf")

@@ -24,6 +24,15 @@ func test_new_game_starts_broke_with_the_starting_shops() -> void:
 		assert_int(shop.stock()).is_equal(shop.data.packs)
 
 
+func test_shops_always_get_the_same_names_in_order() -> void:
+	var run := Run.new_game()
+	assert_str(run.shops[0].shop_name).is_equal("Il Mazzo")
+	assert_str(run.shops[1].shop_name).is_equal("Carte & Co.")
+	# Dopo l'ultimo nome della lista si ricomincia dal primo.
+	assert_str(RunShop.name_for(RunShop.NAMES.size())).is_equal("Il Mazzo")
+	assert_str(RunShop.name_for(RunShop.NAMES.size() + 1)).is_equal("Carte & Co.")
+
+
 func test_the_game_card_numbers() -> void:
 	# Quello che il menu scrive sulla scheda di una partita (§10, §12.5).
 	var run := Run.new_game(3)

@@ -7,7 +7,7 @@ extends RefCounted
 
 ## La versione del formato. Quando il formato cambia sale di uno, e `_upgrade` porta i file
 ## vecchi a quella nuova.
-const VERSION := 3
+const VERSION := 4
 const SLOT_COUNT := 3
 const MORNING_COPIES := 3
 
@@ -111,6 +111,8 @@ static func parse(text: String) -> Run:
 ## - 1 → 2: il Run ha la città in cui sei; i salvataggi di prima erano tutti nella prima.
 ## - 2 → 3: le bustine hanno set e seed, i negozi il seed della scorta e il Run il mercato
 ##   (§7). Le bustine di prima diventano del set base, ognuna con un seed diverso.
+## - 3 → 4: il Run ha i record, lo speso al bancone e le cacciate del giorno e lo scontrino
+##   della sera (§5.5). I record partono da zero; uno scontrino di prima non c'era.
 static func _upgrade(doc: Dictionary, from: int) -> Dictionary:
 	if not doc.get("run") is Dictionary:
 		return doc
@@ -132,6 +134,12 @@ static func _upgrade(doc: Dictionary, from: int) -> Dictionary:
 				if run.shops[i] is Dictionary:
 					run.shops[i]["stock_seed"] = str(i)
 		run["market"] = {"sold_today": {}}
+	if from < 4:
+		run["spent_at_counter_today"] = 0
+		run["ejected_today"] = []
+		run["best_packs_home"] = 0
+		run["best_day_total"] = 0
+		run["report"] = null
 	return doc
 
 
