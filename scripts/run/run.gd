@@ -9,6 +9,21 @@ const BASE_POCKET_SLOTS := 4
 const STARTING_SHOPS := 2
 const STARTING_SHOP_DATA := preload("res://data/shops/shop_level_1.tres")
 
+## Le fasi della giornata (§2): di giorno i negozi sono aperti e l'orologio corre; a tempo
+## scaduto chiudono e hai `HOMECOMING_TICKS` per rientrare; la sera non ha timer.
+enum Phase { DAY, CLOSING, EVENING }
+
+## La giornata base dura 4 minuti reali (§3.2); "Sveglia presto" la allungherà.
+const BASE_DAY_TICKS := 4 * 60 * TickClock.TICKS_PER_SECOND
+## La campanella dei negozi suona un minuto prima della chiusura (§3.2).
+const BELL_TICKS := 60 * TickClock.TICKS_PER_SECOND
+## Dopo la chiusura hai 30 s per rientrare nel tuo negozio, o perdi le tasche (§3.2).
+const HOMECOMING_TICKS := 30 * TickClock.TICKS_PER_SECOND
+## L'orologio in HUD va dalle 9:00 alle 19:00 di gioco (§3.2), in minuti dalla mezzanotte.
+const OPENING_MINUTE := 9 * 60
+const CLOSING_MINUTE := 19 * 60
+const DAYS_PER_WEEK := 7
+
 ## Tick eseguiti dall'inizio della partita.
 var tick_count := 0
 ## I soldi, in centesimi di euro: all'inizio 0 (SPEC §8). Mai sotto zero: niente debiti.
@@ -27,6 +42,21 @@ var held_spot := -1
 ## Quante volte oggi sei stato cacciato da un negozio: la prima cacciata della giornata ha la
 ## scena completa, le altre quella lampo (§4.2).
 var ejections_today := 0
+## Il Deposito del retrobottega (§5.1): bustine arrivate dallo Scivolo, senza limiti di spazio.
+var deposit: Array[Pack] = []
+## Il numero della giornata, da 1; la partita comincia di lunedì (§3.2).
+var day := 1
+var phase := Phase.DAY
+## Quanto dura una giornata, in tick; "Sveglia presto" la allungherà.
+var day_ticks := BASE_DAY_TICKS
+## Tick rimasti prima che i negozi chiudano (di giorno) o per rientrare (alla chiusura).
+var ticks_left := BASE_DAY_TICKS
+## Oggi è suonata la campanella.
+var bell_rung := false
+## Bustine buttate oggi nello Scivolo e bustine perse oggi per non essere rientrato in tempo:
+## le leggerà il resoconto serale (§5.5).
+var packs_home_today := 0
+var packs_lost_today := 0
 
 
 ## Una partita nuova (§3.1): niente soldi e i negozi di partenza in città.
@@ -34,20 +64,109 @@ static func new_game() -> Run:
 	var run := Run.new()
 	for i in STARTING_SHOPS:
 		run.add_shop(STARTING_SHOP_DATA)
+	# Il primo lunedì comincia subito, coi negozi già aperti (§2.2).
+	run.begin_day()
 	return run
 
 
-## Una giornata nuova: i richiami si azzerano e i negozi da cui eri stato cacciato
-## riaprono anche per te (§4.3).
+## Una giornata nuova: i negozi aprono con le scorte piene (§3.7), l'orologio riparte, i
+## richiami si azzerano e i negozi da cui eri stato cacciato riaprono anche per te (§4.3).
+## La chiama `open_shop` girando il Cartello; la partita nuova la chiama per il primo giorno.
 func begin_day() -> void:
 	for shop in shops:
 		shop.reset_strikes()
+		shop.restock()
 	ejections_today = 0
+	packs_home_today = 0
+	packs_lost_today = 0
+	bell_rung = false
+	ticks_left = day_ticks
+	phase = Phase.DAY
 
 
-## Fa avanzare la simulazione di un tick (1/10 di secondo di gioco).
+## Fa avanzare la simulazione di un tick (1/10 di secondo di gioco): di giorno corre
+## l'orologio, alla chiusura il tempo per rientrare. La sera il tempo non conta.
 func advance_tick() -> void:
 	tick_count += 1
+	match phase:
+		Phase.DAY:
+			ticks_left -= 1
+			if ticks_left <= BELL_TICKS:
+				bell_rung = true
+			if ticks_left <= 0:
+				close_shops()
+		Phase.CLOSING:
+			ticks_left -= 1
+			if ticks_left <= 0:
+				_stranded()
+
+
+## Il giorno della settimana, da 0 (lunedì) a 6 (domenica).
+func weekday() -> int:
+	return (day - 1) % DAYS_PER_WEEK
+
+
+## L'ora sull'orologio della giornata, in minuti dalla mezzanotte: dalle 9:00 all'apertura
+## alle 19:00 alla chiusura; ferma alle 19:00 dopo, e la sera.
+func clock_minute() -> int:
+	if phase != Phase.DAY:
+		return CLOSING_MINUTE
+	var done := 1.0 - float(ticks_left) / day_ticks
+	return OPENING_MINUTE + floori(done * (CLOSING_MINUTE - OPENING_MINUTE))
+
+
+## Se i negozi della strada sono aperti: solo di giorno.
+func shops_open() -> bool:
+	return phase == Phase.DAY
+
+
+## Se è sera: nel tuo negozio si fa tutto il resto (§2), e si può girare il Cartello.
+func is_evening() -> bool:
+	return phase == Phase.EVENING
+
+
+## A tempo scaduto i negozi chiudono (§3.2): la bustina in mano torna sullo scaffale e
+## parte il tempo per rientrare.
+func close_shops() -> void:
+	if phase != Phase.DAY:
+		return
+	if held != null:
+		put_back_held()
+	bell_rung = true
+	ticks_left = HOMECOMING_TICKS
+	phase = Phase.CLOSING
+
+
+## Sei rientrato nel tuo negozio: dopo la chiusura comincia la sera, e le tasche sono salve.
+## Di giorno non cambia niente.
+func arrive_home() -> void:
+	if phase == Phase.CLOSING:
+		_begin_evening()
+
+
+## Girare il Cartello su APERTO (§2): finisce la sera e comincia la giornata dopo.
+## False, senza cambiare niente, se non è sera.
+func open_shop() -> bool:
+	if phase != Phase.EVENING:
+		return false
+	day += 1
+	begin_day()
+	return true
+
+
+## Se lo Scivolo ha qualcosa da svuotare: le tasche non sono vuote.
+func can_empty_pockets() -> bool:
+	return not pockets.is_empty()
+
+
+## "Svuota tasche" allo Scivolo (§3.4): tutte le bustine in tasca vanno nel Deposito.
+## Restituisce quante ne sono scese.
+func empty_pockets() -> int:
+	var count := pockets.size()
+	deposit.append_array(pockets)
+	pockets.clear()
+	packs_home_today += count
+	return count
 
 
 ## Apre un negozio con la scorta piena e ne restituisce l'indice in `shops`.
@@ -147,7 +266,19 @@ func is_banned(shop: int) -> bool:
 
 func _hands_free_for(shop: int, spot: int) -> bool:
 	return held == null and shop >= 0 and shop < shops.size() and shops[shop].has_pack(spot) \
-			and not pockets_full() and not shops[shop].banned
+			and not pockets_full() and not shops[shop].banned and shops_open()
+
+
+## Non sei rientrato in tempo (§3.2): ciò che hai in tasca è perso e comincia la sera.
+func _stranded() -> void:
+	packs_lost_today += pockets.size()
+	pockets.clear()
+	_begin_evening()
+
+
+func _begin_evening() -> void:
+	ticks_left = 0
+	phase = Phase.EVENING
 
 
 func _empty_hands() -> void:

@@ -9,7 +9,8 @@ extends Node3D
 ## tasto d'interazione), l'acquisto (afferrandola con F e pagandola al bancone) e rimette
 ## gli scaffali come dice la scorta nel Run. Quando un commesso ti coglie in flagrante chiede
 ## al Run il richiamo e rimanda la bustina sullo scaffale; al terzo richiamo parte la cacciata
-## (`Ejection`) e la porta resta chiusa per te finché il Run dice che sei cacciato.
+## (`Ejection`) e la porta resta chiusa per te finché il Run dice che sei cacciato, e a
+## negozi chiusi (§3.2): chi è dentro esce, poi la porta si chiude col cartello e la luce si spegne.
 
 const SHELF_SCENE := preload("res://assets/models/shelf_small.glb")
 const WALL_HEIGHT := 3.0
@@ -214,7 +215,13 @@ static func counter_position(size: Vector2) -> Vector3:
 
 func _run_state() -> Array:
 	return [run.pockets_full(), run.shops[index].stock(), run.held != null, run.held_shop, run.money,
-			run.is_banned(index)]
+			run.is_banned(index), run.shops_open(), _player_inside]
+
+
+## Se la porta va tenuta chiusa per te: cacciato (§4.2), o a negozi chiusi (§3.2). Chi è
+## dentro quando i negozi chiudono può ancora uscire: la porta si chiude alle sue spalle.
+func _shut_for_player() -> bool:
+	return run.is_banned(index) or (not run.shops_open() and not _player_inside)
 
 
 func _sync() -> void:
@@ -228,9 +235,11 @@ func _sync() -> void:
 		(body.get_node("Interactable") as Interactable).enabled = run.can_steal(index, spot)
 		(body.get_node("Grab") as Interactable).enabled = run.can_grab(index, spot)
 
-	# Chiuso per te finché sei cacciato (§4.2); durante la cacciata la porta la sbatte la scena.
-	if ejection == null and run.is_banned(index) != is_door_closed():
-		set_door_closed(run.is_banned(index))
+	# Chiuso per te finché sei cacciato (§4.2) e a negozi chiusi (§3.2); durante la cacciata
+	# la porta la sbatte la scena.
+	if ejection == null and _shut_for_player() != is_door_closed():
+		set_door_closed(_shut_for_player())
+	(get_node("Lamp") as OmniLight3D).visible = run.shops_open()
 
 	var pay := _counter.get_node("Interactable") as Interactable
 	pay.enabled = run.held != null and run.held_shop == index

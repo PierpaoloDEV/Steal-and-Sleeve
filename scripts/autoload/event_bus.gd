@@ -24,3 +24,19 @@ signal caught_red_handed(shop: int, strikes: int)
 ## `escorted` se è la scena accompagnata (la prima della giornata), false per quella lampo.
 @warning_ignore("unused_signal")
 signal ejected(shop: int, escorted: bool)
+## "[E] Svuota tasche" allo Scivolo (§3.4): `count` bustine sono scese nel Deposito.
+@warning_ignore("unused_signal")
+signal pockets_emptied(count: int)
+## Girato il Cartello su APERTO, o cominciata la partita: è iniziata la giornata `day`.
+@warning_ignore("unused_signal")
+signal day_started(day: int)
+## La campanella dei negozi: "Si chiude tra un minuto!" (§3.2).
+@warning_ignore("unused_signal")
+signal closing_bell
+## Tempo scaduto: i negozi hanno chiuso e c'è poco tempo per rientrare (§3.2).
+@warning_ignore("unused_signal")
+signal shops_closed
+## È cominciata la sera. `lost` sono le bustine perse in tasca per non essere rientrati in
+## tempo: 0 se sei rientrato.
+@warning_ignore("unused_signal")
+signal evening_started(lost: int)

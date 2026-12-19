@@ -50,6 +50,12 @@ func add_strike() -> bool:
 	return true
 
 
+## La mattina il negozio si rifornisce (§3.7): ogni posto degli scaffali ha di nuovo la sua
+## bustina.
+func restock() -> void:
+	_on_shelf.fill(1)
+
+
 ## I richiami si azzerano ogni giornata (§4.3), e il negozio riapre anche per te.
 func reset_strikes() -> void:
 	strikes = 0

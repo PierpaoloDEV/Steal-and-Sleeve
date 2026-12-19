@@ -10,6 +10,8 @@ extends Node3D
 ## corso"; in fondo alla strada il cancello, ai piedi della collinetta con la villa.
 ## Tutto attorno edifici, siepi e la collina chiudono la città senza muri invisibili.
 ## Commessi attivi solo nel negozio dove sei e in quelli accanto (`ACTIVE_SPAN`).
+## Segue il ciclo della giornata del Run (§2, §3.2): campanella, chiusura, rientro nel tuo
+## negozio o ritorno a casa a tempo scaduto, luce del giorno e della sera, conferma del Cartello.
 ##
 ## Le distanze di §3.1 non stanno tutte insieme sulla pianta (con lotti da 20 m e vicoletti
 ## da 2 m le traverse a 50 e 95 m cadrebbero dentro i lotti): restano esatti i negozi di
@@ -80,9 +82,19 @@ var shops: Array[Shop] = []
 var villa: StaticBody3D
 var gate: Node3D
 var minimap: Minimap
+var your_shop: YourShop
+## La domanda "Apri il negozio e inizia la giornata?", aperta quando giri il Cartello.
+var confirm: ConfirmNote
 
 var _player: Player
 var _materials := {}
+## La fase del Run e la campanella all'ultimo controllo: quando cambiano lo si dice
+## sull'EventBus e la città si rimette in pari (luce, rientro a casa).
+var _seen_phase := -1
+var _seen_bell := false
+var _seen_day := 0
+var _bell: AudioStreamPlayer
+var _fade: ColorRect
 
 
 func _ready() -> void:
@@ -104,11 +116,147 @@ func setup(p_run: Run) -> void:
 	_build_edges()
 	_build_hill()
 	_build_minimap()
+	_build_day_cycle()
 	_update_clerks()
+	_watch_day()
 
 
 func _physics_process(_delta: float) -> void:
 	_update_clerks()
+
+
+func _process(_delta: float) -> void:
+	_watch_day()
+
+
+## Il ciclo della giornata visto dalla città (§2, §3.2): rientrando nel tuo negozio dopo la
+## chiusura comincia la sera; ogni cambio di fase si annuncia sull'EventBus, cambia la luce
+## e, se la sera ti trova fuori, ti riporta a casa.
+func _watch_day() -> void:
+	if run == null:
+		return
+	var player := _find_player()
+	if run.phase == Run.Phase.CLOSING and player != null and your_shop.contains(player.global_position):
+		run.arrive_home()
+	if run.phase != _seen_phase or run.day != _seen_day:
+		var first := _seen_phase == -1
+		var was := _seen_phase
+		_seen_phase = run.phase
+		_seen_day = run.day
+		_seen_bell = run.bell_rung
+		_apply_light()
+		if first:
+			return
+		match run.phase:
+			Run.Phase.DAY:
+				EventBus.day_started.emit(run.day)
+			Run.Phase.CLOSING:
+				EventBus.shops_closed.emit()
+			Run.Phase.EVENING:
+				EventBus.evening_started.emit(run.packs_lost_today)
+				if was != Run.Phase.EVENING and player != null \
+						and not your_shop.contains(player.global_position):
+					_bring_home(player)
+	elif run.bell_rung and not _seen_bell:
+		_seen_bell = true
+		_ring_bell()
+		EventBus.closing_bell.emit()
+
+
+## Di sera la strada è al buio e i negozi spenti; di giorno c'è il sole.
+func _apply_light() -> void:
+	var day := run.phase != Run.Phase.EVENING
+	var sun := get_node_or_null("Sun") as DirectionalLight3D
+	if sun != null:
+		sun.light_energy = 1.0 if day else 0.12
+	var world := get_node_or_null("Environment") as WorldEnvironment
+	if world != null and world.environment != null:
+		world.environment.ambient_light_energy = 0.6 if day else 0.2
+		world.environment.background_energy_multiplier = 1.0 if day else 0.25
+
+
+## Girato il Cartello (§2): prima di aprire si chiede conferma.
+func _ask_to_open() -> void:
+	var player := _find_player()
+	if confirm.visible or player == null:
+		return
+	player.lock()
+	confirm.ask("OPEN_SHOP_CONFIRM")
+
+
+func _on_confirm_answered(yes: bool) -> void:
+	var player := _find_player()
+	if player != null:
+		player.unlock()
+	if yes:
+		run.open_shop()
+		_watch_day()
+
+
+## La sera ti ha trovato fuori (§3.2): lo schermo si fa nero e sei di nuovo nel tuo negozio.
+func _bring_home(player: Player) -> void:
+	player.lock()
+	var tween := create_tween()
+	tween.tween_property(_fade, "color:a", 1.0, 0.4)
+	tween.tween_callback(func() -> void:
+		var spot := your_shop.home_spot()
+		player.global_position = Vector3(spot.x, player.global_position.y, spot.z)
+		player.velocity = Vector3.ZERO
+		player.face(spot + Vector3(0, Player.STAND_EYES, -1.0)))
+	tween.tween_interval(0.3)
+	tween.tween_property(_fade, "color:a", 0.0, 0.5)
+	tween.tween_callback(player.unlock)
+
+
+func _ring_bell() -> void:
+	if _bell.stream != null:
+		_bell.play()
+
+
+## La conferma del Cartello, il nero del rientro a casa e la campanella dei negozi.
+func _build_day_cycle() -> void:
+	# La luce cambia tra giorno e sera: l'ambiente è di questa città, non della scena salvata.
+	var world := get_node_or_null("Environment") as WorldEnvironment
+	if world != null and world.environment != null:
+		world.environment = world.environment.duplicate()
+	var hud := CanvasLayer.new()
+	hud.name = "DayHud"
+	hud.layer = 10
+	add_child(hud)
+	_fade = ColorRect.new()
+	_fade.name = "Fade"
+	_fade.color = Color(0, 0, 0, 0)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	hud.add_child(_fade)
+	confirm = ConfirmNote.new()
+	confirm.name = "Confirm"
+	hud.add_child(confirm)
+	confirm.answered.connect(_on_confirm_answered)
+	_bell = AudioStreamPlayer.new()
+	_bell.name = "Bell"
+	_bell.stream = _bell_sound()
+	add_child(_bell)
+
+
+## Il "drin" della campanella dei negozi: fatto qui finché non arrivano i suoni veri.
+static func _bell_sound() -> AudioStreamWAV:
+	var rate := 22050
+	var samples := int(rate * 1.6)
+	var data := PackedByteArray()
+	data.resize(samples * 2)
+	for i in samples:
+		var t := float(i) / rate
+		# Due colpi di campanello, uno dopo l'altro.
+		var hit := fmod(t, 0.4)
+		var ring := sin(TAU * 1320.0 * t) * 0.6 + sin(TAU * 1980.0 * t) * 0.3
+		var value := ring * exp(-hit * 9.0) if t < 1.2 else ring * exp(-(t - 0.8) * 9.0)
+		data.encode_s16(i * 2, int(clampf(value, -1.0, 1.0) * 20000.0))
+	var sound := AudioStreamWAV.new()
+	sound.format = AudioStreamWAV.FORMAT_16_BITS
+	sound.mix_rate = rate
+	sound.data = data
+	return sound
 
 
 ## Il centro della facciata del lotto `lot` (1–8) sul marciapiede.
@@ -216,11 +364,11 @@ func _build_ground() -> void:
 				Vector3(length, 0.04, 2.0), SIDEWALK, false)
 
 
-## Il tuo negozio (§3.1): il locale con la porta sulla strada, sempre aperta, e dietro il
-## retrobottega, collegato da un passaggio. Arredi, Cartello, Scivolo e magazzino arrivano
+## Il tuo negozio (§3.1, `YourShop`): il locale con la porta sulla strada, sempre aperta, e dietro il
+## retrobottega, collegato da un passaggio; dentro lo Scivolo e il Cartello. Arredi e magazzino arrivano
 ## coi loro ticket.
 func _build_your_shop() -> void:
-	var home := Node3D.new()
+	var home := YourShop.new()
 	home.name = "YourShop"
 	add_child(home)
 	var w := YOUR_SHOP_WIDTH
@@ -254,6 +402,9 @@ func _build_your_shop() -> void:
 	back_lamp.omni_range = 10.0
 	back_lamp.light_energy = 0.6
 	home.add_child(back_lamp)
+	home.setup(run, w, front + t / 2.0, back - t / 2.0)
+	home.open_requested.connect(_ask_to_open)
+	your_shop = home
 
 
 ## La Ferramenta Industriale (§6.3), di fronte al tuo negozio: aprirà la sera con un altro

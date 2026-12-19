@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/ui/pockets_hud.gd" id="3_pockets"]
 [ext_resource type="Script" path="res://scripts/player/held_pack.gd" id="4_held"]
 [ext_resource type="Script" path="res://scripts/ui/strikes_hud.gd" id="5_strikes"]
+[ext_resource type="Script" path="res://scripts/ui/day_clock_hud.gd" id="6_clock"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.35
@@ -64,3 +65,13 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("5_strikes")
+
+[node name="DayClockHud" type="Control" parent="Hud"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_clock")
