@@ -1,31 +1,58 @@
 extends Node
-## Impostazioni comuni alle 3 partite, in un file a parte (SPEC §12.2).
-## Per ora solo la lingua: quella del sistema, se è tra quelle del gioco, altrimenti l'inglese.
+## Impostazioni comuni alle 3 partite, in un file a parte (SPEC §10.2, §12.5): le tiene un
+## `GameSettings` e qui si applicano al gioco (lingua, volumi dei bus audio, finestra, fps,
+## qualità, scala dell'interfaccia). Campo visivo e mouse li legge il giocatore, che ascolta
+## `changed`. La lingua di partenza è quella del sistema, se è tra quelle del gioco, altrimenti
+## l'inglese.
 
-const PATH := "user://settings.cfg"
-const LANGUAGES: PackedStringArray = ["it", "en", "es", "fr", "de", "pt_BR"]
+## È cambiata la voce `key`.
+signal changed(key: String)
+
+const LANGUAGES := GameSettings.LANGUAGES
 const FALLBACK_LANGUAGE := "en"
+## I bus audio di ogni volume (`default_bus_layout.tres`).
+const BUSES := {
+	"master_volume": "Master", "music_volume": "Music", "effects_volume": "Effects",
+	"voices_volume": "Voices",
+}
+## Per qualità bassa, media e alta: quanto è fine l'immagine 3D e l'antialiasing.
+const QUALITY_SCALE: Array[float] = [0.7, 0.85, 1.0]
+const QUALITY_MSAA: Array[int] = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X]
 
-var language := ""
+## Il file; i test lo cambiano per non toccare quello vero.
+var path := "user://settings.cfg"
+var values := GameSettings.new()
+## La lingua in uso, sempre una di `LANGUAGES`.
+var language: String:
+	get:
+		return values.get_value("language")
 
 
 func _ready() -> void:
-	var cfg := ConfigFile.new()
-	if cfg.load(PATH) == OK:
-		language = cfg.get_value("general", "language", "")
-	if language.is_empty():
-		language = pick_language(OS.get_locale())
-	TranslationServer.set_locale(language)
+	values.load(path)
+	if (values.get_value("language") as String).is_empty():
+		values.set_value("language", pick_language(OS.get_locale()))
+	for key: String in GameSettings.FIELDS:
+		_apply(key)
+
+
+func get_value(key: String) -> Variant:
+	return values.get_value(key)
+
+
+## Cambia una voce, la applica subito e la ricorda. False se il valore non va bene.
+func set_value(key: String, value: Variant) -> bool:
+	if not values.set_value(key, value):
+		return false
+	_apply(key)
+	values.save(path)
+	changed.emit(key)
+	return true
 
 
 ## Cambia lingua subito e la ricorda.
 func set_language(code: String) -> void:
-	language = code if code in LANGUAGES else FALLBACK_LANGUAGE
-	TranslationServer.set_locale(language)
-	var cfg := ConfigFile.new()
-	cfg.load(PATH)
-	cfg.set_value("general", "language", language)
-	cfg.save(PATH)
+	set_value("language", code if code in LANGUAGES else FALLBACK_LANGUAGE)
 
 
 ## Sceglie la lingua del gioco a partire da quella del sistema ("pt_BR", "it_IT", "de"…).
@@ -36,3 +63,62 @@ static func pick_language(system_locale: String) -> String:
 		return "pt_BR"
 	var base := system_locale.get_slice("_", 0)
 	return base if base in LANGUAGES else FALLBACK_LANGUAGE
+
+
+## La sensibilità del mouse del giocatore, in radianti per pixel.
+func mouse_radians_per_pixel(base: float) -> float:
+	return base * float(values.get_value("mouse_sensitivity"))
+
+
+func _apply(key: String) -> void:
+	var value: Variant = values.get_value(key)
+	if BUSES.has(key):
+		_set_bus_volume(BUSES[key], value)
+		return
+	match key:
+		"language":
+			TranslationServer.set_locale(value)
+		"max_fps":
+			Engine.max_fps = value
+		"quality":
+			get_tree().root.scaling_3d_scale = QUALITY_SCALE[value]
+			get_tree().root.msaa_3d = QUALITY_MSAA[value] as Viewport.MSAA
+		"ui_scale":
+			get_tree().root.content_scale_factor = value
+		"fullscreen", "resolution":
+			_apply_window()
+		"vsync":
+			if _has_window():
+				DisplayServer.window_set_vsync_mode(
+						DisplayServer.VSYNC_ENABLED if value else DisplayServer.VSYNC_DISABLED)
+
+
+func _apply_window() -> void:
+	if not _has_window():
+		return
+	if values.get_value("fullscreen"):
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		return
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	var parts := (values.get_value("resolution") as String).split("x")
+	var wanted := Vector2i(int(parts[0]), int(parts[1]))
+	var screen := DisplayServer.screen_get_usable_rect().size
+	var window := Vector2i(mini(wanted.x, screen.x), mini(wanted.y, screen.y))
+	DisplayServer.window_set_size(window)
+	DisplayServer.window_set_position(DisplayServer.screen_get_usable_rect().position + (screen - window) / 2)
+
+
+## Nei test (headless) e dentro l'editor non si tocca la finestra.
+func _has_window() -> bool:
+	return DisplayServer.get_name() != "headless" and not Engine.is_embedded_in_editor()
+
+
+func _set_bus_volume(bus_name: String, linear: float) -> void:
+	var bus := AudioServer.get_bus_index(bus_name)
+	if bus < 0:
+		bus = AudioServer.bus_count
+		AudioServer.add_bus(bus)
+		AudioServer.set_bus_name(bus, bus_name)
+		AudioServer.set_bus_send(bus, "Master")
+	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(linear, 0.0001)))
+	AudioServer.set_bus_mute(bus, linear <= 0.0)

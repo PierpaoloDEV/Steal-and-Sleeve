@@ -117,3 +117,15 @@ func test_a_damaged_shelf_gives_no_run() -> void:
 	var strikes := good.duplicate(true)
 	strikes.shops[0].strikes = 4
 	assert_object(Run.from_dict(strikes)).is_null()
+
+
+func test_the_city_comes_back_and_old_files_are_in_the_first() -> void:
+	var run := Run.new_game(7)
+	run.city = 2
+	assert_int(_through_json(run).city).is_equal(2)
+	# Un file della versione 1, di prima della città: era la prima.
+	var old := run.to_dict()
+	old.erase("city")
+	var back := SaveFiles.parse(JSON.stringify({"version": 1, "saved_at": 0, "run": old}))
+	assert_object(back).is_not_null()
+	assert_int(back.city).is_equal(1)

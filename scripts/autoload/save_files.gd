@@ -7,7 +7,7 @@ extends RefCounted
 
 ## La versione del formato. Quando il formato cambia sale di uno, e `_upgrade` porta i file
 ## vecchi a quella nuova.
-const VERSION := 1
+const VERSION := 2
 const SLOT_COUNT := 3
 const MORNING_COPIES := 3
 
@@ -72,6 +72,16 @@ func read(slot: int) -> Dictionary:
 	return {}
 
 
+## Quando è stata salvata l'ultima volta la partita `slot` (secondi Unix); 0 se non si sa.
+## Il menu la usa per "Continua", che riprende la partita giocata per ultima.
+func saved_at(slot: int) -> int:
+	var json := JSON.new()
+	if json.parse(_text(path(slot))) != OK or not json.data is Dictionary:
+		return 0
+	var when: Variant = json.data.get("saved_at")
+	return int(when) if when is float or when is int else 0
+
+
 ## Cancella la partita `slot` con tutte le sue copie.
 func erase(slot: int) -> void:
 	DirAccess.remove_absolute(path(slot))
@@ -97,8 +107,11 @@ static func parse(text: String) -> Run:
 	return Run.from_dict(_upgrade(doc, int(version)).get("run"))
 
 
-## Porta un salvataggio della versione `from` a quella attuale. Per ora c'è solo la 1.
-static func _upgrade(doc: Dictionary, _from: int) -> Dictionary:
+## Porta un salvataggio della versione `from` a quella attuale.
+## - 1 → 2: il Run ha la città in cui sei; i salvataggi di prima erano tutti nella prima.
+static func _upgrade(doc: Dictionary, from: int) -> Dictionary:
+	if from < 2 and doc.get("run") is Dictionary:
+		doc.run["city"] = 1
 	return doc
 
 

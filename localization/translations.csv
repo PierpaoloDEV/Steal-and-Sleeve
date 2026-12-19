@@ -32,5 +32,54 @@ CLOSING_BELL,Si chiude tra un minuto!,Closing in one minute!,¡Cerramos en un mi
 SHOPS_CLOSED_GO_HOME,I negozi hanno chiuso: torna al tuo negozio!,The shops are closed: go back to your shop!,Las tiendas han cerrado: ¡vuelve a tu tienda!,Les boutiques ont fermé : retourne à ta boutique !,Die Läden haben zu: zurück zu deinem Laden!,As lojas fecharam: volte para a sua loja!
 PACKS_LOST,Non sei rientrato in tempo: %d bustine perse,You didn't make it back: %d packs lost,No volviste a tiempo: %d sobres perdidos,Pas rentré à temps : %d boosters perdus,Nicht rechtzeitig zurück: %d Booster verloren,Não voltou a tempo: %d pacotes perdidos
 SLOT_EMPTY,Partita %d — vuota,Game %d — empty,Partida %d — vacía,Partie %d — vide,Spielstand %d — leer,Jogo %d — vazio
-SLOT_SAVED,"Partita %d — giorno %d, %s","Game %d — day %d, %s","Partida %d — día %d, %s","Partie %d — jour %d, %s","Spielstand %d — Tag %d, %s","Jogo %d — dia %d, %s"
 SAVE_RECOVERED,"Il salvataggio è danneggiato, riprendo dal giorno %d","The save is damaged, resuming from day %d","La partida guardada está dañada, sigo desde el día %d","La sauvegarde est endommagée, reprise au jour %d","Der Spielstand ist beschädigt, weiter ab Tag %d","O jogo salvo está danificado, retomando do dia %d"
+SLOT_TITLE,"Partita %d — Città %d, giorno %d","Game %d — City %d, day %d","Partida %d — Ciudad %d, día %d","Partie %d — Ville %d, jour %d","Spielstand %d — Stadt %d, Tag %d","Jogo %d — Cidade %d, dia %d"
+SLOT_DETAILS,%s · villa %s,%s · villa %s,%s · villa %s,%s · villa %s,%s · Villa %s,%s · mansão %s
+SLOT_PLAYED_MINUTES,giocato %d min,played %d min,jugado %d min,joué %d min,gespielt %d Min.,jogado %d min
+SLOT_PLAYED_HOURS,giocato %d h %d min,played %d h %d min,jugado %d h %d min,joué %d h %d min,gespielt %d Std. %d Min.,jogado %d h %d min
+SLOT_EMPTY_HINT,comincia qui,start here,empieza aquí,commence ici,hier anfangen,comece aqui
+SLOT_ERASE,Cancella,Delete,Borrar,Effacer,Löschen,Apagar
+SLOT_ERASE_CONFIRM,Cancellare la partita %d? Non si torna indietro.,Delete game %d? There is no going back.,¿Borrar la partida %d? No hay vuelta atrás.,Effacer la partie %d ? Impossible de revenir en arrière.,Spielstand %d löschen? Das lässt sich nicht rückgängig machen.,Apagar o jogo %d? Não dá para voltar atrás.
+CONFIRM_KEEP,Tienila,Keep it,Conservarla,La garder,Behalten,Manter
+CONFIRM_STAY,Resta,Stay,Quedarse,Rester,Bleiben,Ficar
+MENU_CONTINUE,Continua,Continue,Continuar,Continuer,Fortsetzen,Continuar
+MENU_NEW_GAME,Nuova partita,New game,Nueva partida,Nouvelle partie,Neues Spiel,Novo jogo
+MENU_SETTINGS,Impostazioni,Settings,Ajustes,Paramètres,Einstellungen,Configurações
+MENU_QUIT,Esci,Quit,Salir,Quitter,Beenden,Sair
+PAUSE_TITLE,Pausa,Paused,Pausa,Pause,Pause,Pausa
+PAUSE_RESUME,Riprendi,Resume,Continuar,Reprendre,Weiter,Continuar
+PAUSE_TO_MENU,Esci al menu,Quit to menu,Salir al menú,Retour au menu,Zum Hauptmenü,Sair para o menu
+PAUSE_QUIT_GAME,Esci dal gioco,Quit game,Salir del juego,Quitter le jeu,Spiel beenden,Sair do jogo
+PAUSE_LAST_SAVE,Ultimo salvataggio: %s,Last save: %s,Último guardado: %s,Dernière sauvegarde : %s,Letzte Speicherung: %s,Último salvamento: %s
+PAUSE_DAY_WARNING,La giornata di oggi ricomincerà da capo. Uscire lo stesso?,Today will start over from the morning. Leave anyway?,El día de hoy volverá a empezar desde el principio. ¿Salir igualmente?,La journée d'aujourd'hui recommencera depuis le début. Quitter quand même ?,Der heutige Tag beginnt dann von vorn. Trotzdem beenden?,O dia de hoje vai recomeçar do início. Sair mesmo assim?
+SAVE_NEVER,non ancora,not yet,todavía no,pas encore,noch nicht,ainda não
+SAVE_AGO_NOW,adesso,just now,ahora mismo,à l'instant,gerade eben,agora mesmo
+SAVE_AGO_SECONDS,%d secondi fa,%d seconds ago,hace %d segundos,il y a %d secondes,vor %d Sekunden,há %d segundos
+SAVE_AGO_MINUTE,un minuto fa,a minute ago,hace un minuto,il y a une minute,vor einer Minute,há um minuto
+SAVE_AGO_MINUTES,%d minuti fa,%d minutes ago,hace %d minutos,il y a %d minutes,vor %d Minuten,há %d minutos
+SAVE_AGO_HOURS,più di un'ora fa,over an hour ago,hace más de una hora,il y a plus d'une heure,vor über einer Stunde,há mais de uma hora
+TAB_GENERAL,Generale,General,General,Général,Allgemein,Geral
+TAB_AUDIO,Audio,Audio,Audio,Audio,Audio,Áudio
+TAB_VIDEO,Video,Video,Vídeo,Vidéo,Video,Vídeo
+TAB_CONTROLS,Controlli,Controls,Controles,Commandes,Steuerung,Controles
+TAB_ACCESSIBILITY,Accessibilità,Accessibility,Accesibilidad,Accessibilité,Barrierefreiheit,Acessibilidade
+SETTING_LANGUAGE,Lingua,Language,Idioma,Langue,Sprache,Idioma
+SETTING_MASTER_VOLUME,Volume generale,Master volume,Volumen general,Volume général,Gesamtlautstärke,Volume geral
+SETTING_MUSIC_VOLUME,Musica,Music,Música,Musique,Musik,Música
+SETTING_EFFECTS_VOLUME,Effetti,Effects,Efectos,Effets,Effekte,Efeitos
+SETTING_VOICES_VOLUME,Voci,Voices,Voces,Voix,Stimmen,Vozes
+SETTING_FULLSCREEN,Schermo intero,Fullscreen,Pantalla completa,Plein écran,Vollbild,Tela cheia
+SETTING_RESOLUTION,Risoluzione,Resolution,Resolución,Résolution,Auflösung,Resolução
+SETTING_VSYNC,Sincronia verticale,V-Sync,Sincronización vertical,Synchro verticale,V-Sync,Sincronização vertical
+SETTING_MAX_FPS,Limite fps,FPS limit,Límite de fps,Limite d'IPS,FPS-Limit,Limite de fps
+SETTING_QUALITY,Qualità,Quality,Calidad,Qualité,Qualität,Qualidade
+SETTING_FOV,Campo visivo,Field of view,Campo de visión,Champ de vision,Sichtfeld,Campo de visão
+SETTING_MOUSE_SENSITIVITY,Sensibilità del mouse,Mouse sensitivity,Sensibilidad del ratón,Sensibilité de la souris,Mausempfindlichkeit,Sensibilidade do mouse
+SETTING_INVERT_Y,Asse Y invertito,Invert Y axis,Invertir eje Y,Inverser l'axe Y,Y-Achse invertieren,Inverter eixo Y
+SETTING_UI_SCALE,Dimensione di testo e interfaccia,Text and interface size,Tamaño de texto e interfaz,Taille du texte et de l'interface,Text- und Oberflächengröße,Tamanho do texto e da interface
+FPS_UNLIMITED,senza limite,unlimited,sin límite,illimité,unbegrenzt,sem limite
+QUALITY_LOW,bassa,low,baja,basse,niedrig,baixa
+QUALITY_MEDIUM,media,medium,media,moyenne,mittel,média
+QUALITY_HIGH,alta,high,alta,haute,hoch,alta
+SETTINGS_BACK,Indietro,Back,Volver,Retour,Zurück,Voltar
+ACCESSIBILITY_COLOR_NOTE,"Nessuna informazione è data solo dal colore: ci sono sempre anche croci, parole e timbri.","No information is given by colour alone: there are always crosses, words and stamps too.","Ninguna información se da solo con el color: siempre hay también cruces, palabras y sellos.","Aucune information n'est donnée par la seule couleur : il y a toujours des croix, des mots et des tampons.","Keine Information wird nur durch Farbe gezeigt: Es gibt immer auch Kreuze, Wörter und Stempel.","Nenhuma informação é dada só pela cor: sempre há também cruzes, palavras e carimbos."

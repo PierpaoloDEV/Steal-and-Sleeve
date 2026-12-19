@@ -1633,6 +1633,8 @@ Tutte le schermate (HUD, tablet, resoconto serale, menu, pausa, impostazioni) ha
 - **Comparsa:** quando si apre una schermata i pezzi cadono uno dopo l'altro, un po' storti, e si raddrizzano.
 - **Numeri che cambiano:** il numero viene riscritto con un piccolo tremolio e accanto sale una scritta a mano ("+350 €" in verde, "−2.400 €" in rosso). Un acquisto mette un timbro rosso "COMPRATO" sulla riga; un record un timbro "RECORD!".
 - **Mai un'informazione solo col colore** (§10.2): le croci, le parole e i timbri dicono la stessa cosa del rosso e del verde.
+- **Caratteri, per ora:** finché non arrivano quelli veri (§11) si usa un carattere scritto a mano già presente nel sistema (Segoe Print, poi Comic Sans MS), tutto da `Cartoleria`.
+- **Disposizione dell'HUD:** il post-it con giorno, ora e soldi in alto a sinistra; in alto a destra la minimappa e sotto il foglietto dei richiami; tasche in basso al centro.
 
 **Fase giorno**
 - Orologio della giornata e soldi (in alto)
@@ -1659,6 +1661,8 @@ Tutte le schermate (HUD, tablet, resoconto serale, menu, pausa, impostazioni) ha
 **Menu principale e pausa**
 - Scelta della partita: 3 partite, ognuna con città, giorno, soldi, percentuale della villa e tempo di gioco (§12.5)
 - Menu di pausa (Esc): "Ultimo salvataggio: 20 secondi fa", nessun tasto "Salva"; uscendo di giorno avvisa che la giornata ricomincerà da capo
+- Menu principale: un quaderno a righe (Continua, Nuova partita, Impostazioni, Esci) e una scheda per partita. Una partita piena si continua o si cancella (con conferma); una vuota ha solo "Nuova partita". "Continua" prende la partita giocata per ultima, "Nuova partita" il primo posto libero.
+- Il tempo di gioco è quello passato nella partita (i tick del `Run`, pausa esclusa); la percentuale della villa sono i soldi sul suo prezzo (60 milioni di €, §8.1).
 
 ### 10.1 Comandi
 Tutti i comandi passano dalle azioni dell'**Input Map** di Godot, mai da tasti scritti nel codice: così si rimappano, e un controller si potrà aggiungere dopo la prima versione senza riscrivere niente.
@@ -1704,6 +1708,8 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 | **Video** | finestra / schermo intero, risoluzione, vsync, limite fps, qualità (bassa/media/alta), campo visivo 70–100 |
 | **Controlli** | sensibilità del mouse, asse Y invertito, rimappatura (§10.1) |
 | **Accessibilità** | vedi sotto |
+
+**Dove stanno:** un solo file `user://settings.cfg`, una sezione per scheda. Valori di partenza: volumi 80% / 70% / 100% / 100%, finestra 1280 × 720, vsync acceso, fps senza limite, qualità alta, campo visivo 75°, sensibilità ×1, interfaccia 100%; la lingua è quella del sistema finché non la scegli. Un valore rovinato nel file torna al suo valore di partenza senza toccare gli altri. La rimappatura dei tasti e le opzioni di accessibilità qui sotto (tranne la dimensione dell'interfaccia) arrivano più avanti.
 
 **Mai solo colore** (regola fissa, non un'opzione): ogni informazione data da un colore ha anche una forma, così non serve una modalità per daltonici.
 - Rarità: le stelle sulla carta (§7.2).
@@ -1884,13 +1890,13 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - **Ricaricare non cambia la fortuna:** contenuto delle bustine e stato del generatore casuale sono nel salvataggio (§6.7, §12.4).
 
 **Partite**
-- **3 partite**, del tutto separate: anche Notorietà, trofei, traguardi, Polaroid e Album sono della singola partita. Una partita nuova parte da zero. In comune ci sono solo le impostazioni (lingua, audio, sensibilità).
+- **3 partite**, del tutto separate: anche Notorietà, trofei, traguardi, Polaroid e Album sono della singola partita. Una partita nuova parte da zero. In comune ci sono solo le impostazioni (§10.2).
 - Il cambio città continua nella stessa partita e alla città vecchia non si torna.
 - Cancellare una partita chiede conferma.
 
 **Se il file si rovina:** il gioco tiene di nascosto le copie delle **ultime 3 mattine** e le usa solo in questo caso, avvisando: "Il salvataggio è danneggiato, riprendo dal giorno 12".
 
-**Formato:** ogni file ha un numero di versione, per aggiornare i salvataggi vecchi quando il gioco cambia. Si scrive prima su un file temporaneo e poi si sostituisce quello buono, così un crash durante la scrittura non lo rovina. I seed si scrivono come testo, perché i numeri interi grandi perdono precisione in JSON.
+**Formato:** ogni file ha un numero di versione, per aggiornare i salvataggi vecchi quando il gioco cambia (versione 2: il `Run` ricorda la città; i file della 1 erano tutti nella prima). Si scrive prima su un file temporaneo e poi si sostituisce quello buono, così un crash durante la scrittura non lo rovina. I seed si scrivono come testo, perché i numeri interi grandi perdono precisione in JSON.
 
 ### 12.6 Scene visive: la grafica separata dal codice
 **Regola:** il codice non disegna niente. L'aspetto di ogni oggetto sta in una **scena visiva** (`.tscn`, in `scenes/<area>/visual/`): mesh, materiali, scritte fisse, luci decorative e le collisioni della sua forma. Il codice istanzia la scena, ci aggiunge il comportamento (`Interactable`, segnali, animazioni) e trova i punti che gli servono tramite **nodi `Marker3D` con un nome fisso**, mai con misure scritte nel codice. Negli script di gioco non si crea nessuna `BoxMesh`, `CapsuleMesh`, `CylinderMesh`, `StandardMaterial3D` o simili (le stanze di prova in `sandbox/` possono farlo).

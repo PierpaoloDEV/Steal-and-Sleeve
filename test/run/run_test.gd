@@ -22,3 +22,17 @@ func test_new_game_starts_broke_with_the_starting_shops() -> void:
 	for shop in run.shops:
 		assert_int(shop.data.level).is_equal(1)
 		assert_int(shop.stock()).is_equal(shop.data.packs)
+
+
+func test_the_game_card_numbers() -> void:
+	# Quello che il menu scrive sulla scheda di una partita (§10, §12.5).
+	var run := Run.new_game(3)
+	assert_int(run.city).is_equal(1)
+	assert_float(run.villa_fraction()).is_equal(0.0)
+	run.money = Run.VILLA_PRICE / 200
+	assert_float(run.villa_fraction()).is_equal_approx(0.005, 0.000001)
+	run.money = Run.VILLA_PRICE * 2
+	assert_float(run.villa_fraction()).is_equal(1.0)
+	for i in 125 * TickClock.TICKS_PER_SECOND:
+		run.advance_tick()
+	assert_int(run.play_seconds()).is_equal(125)

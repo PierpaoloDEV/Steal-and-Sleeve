@@ -23,9 +23,14 @@ const HOMECOMING_TICKS := 30 * TickClock.TICKS_PER_SECOND
 const OPENING_MINUTE := 9 * 60
 const CLOSING_MINUTE := 19 * 60
 const DAYS_PER_WEEK := 7
+## Il prezzo della villa, l'obiettivo finale della prima città (§2.1, §8.1), in centesimi.
+const VILLA_PRICE := 60_000_000 * 100
 
-## Tick eseguiti dall'inizio della partita.
+## Tick eseguiti dall'inizio della partita: sono anche il tempo di gioco, perché la pausa li
+## ferma. Ricaricando di giorno si torna alla mattina anche con questi.
 var tick_count := 0
+## In quale città sei, da 1: il cambio città (§9.8) la fa salire.
+var city := 1
 ## I soldi, in centesimi di euro: all'inizio 0 (SPEC §8). Mai sotto zero: niente debiti.
 var money := 0
 ## Le bustine in tasca, rubate o comprate.
@@ -115,6 +120,16 @@ func advance_tick() -> void:
 			ticks_left -= 1
 			if ticks_left <= 0:
 				_stranded()
+
+
+## Il tempo giocato in questa partita, in secondi.
+func play_seconds() -> int:
+	return tick_count / TickClock.TICKS_PER_SECOND
+
+
+## Quanto manca alla villa, da 0 a 1: i soldi che hai sul suo prezzo (§9.0).
+func villa_fraction() -> float:
+	return clampf(float(money) / VILLA_PRICE, 0.0, 1.0)
 
 
 ## Il giorno della settimana, da 0 (lunedì) a 6 (domenica).
@@ -292,6 +307,7 @@ func remember_player(at: Vector3, yaw: float) -> void:
 func to_dict() -> Dictionary:
 	return {
 		"tick_count": tick_count,
+		"city": city,
 		"money": money,
 		"pockets": pockets.map(func(p: Pack) -> Dictionary: return p.to_dict()),
 		"pocket_slots": pocket_slots,
@@ -322,6 +338,7 @@ static func from_dict(source: Variant) -> Run:
 	var data := SaveReader.new(source)
 	var run := Run.new()
 	run.tick_count = data.integer("tick_count")
+	run.city = data.integer("city")
 	run.money = data.integer("money")
 	run.pocket_slots = data.integer("pocket_slots")
 	run.held_shop = data.integer("held_shop")
@@ -348,7 +365,7 @@ static func from_dict(source: Variant) -> Run:
 	if data.optional("player") != null:
 		var player := data.child(data.optional("player"))
 		run.remember_player(player.vector3("position"), player.number("yaw"))
-	if data.broken or run.day < 1 or run.money < 0 or run.pocket_slots < 0:
+	if data.broken or run.day < 1 or run.city < 1 or run.money < 0 or run.pocket_slots < 0:
 		return null
 	if run.held != null and (run.held_shop < 0 or run.held_shop >= run.shops.size()):
 		return null

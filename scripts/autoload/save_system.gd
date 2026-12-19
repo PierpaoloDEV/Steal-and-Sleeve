@@ -52,6 +52,16 @@ func load_game(p_slot: int) -> Dictionary:
 	return found
 
 
+## Esci dalla partita (al menu o dal gioco): di sera si salva il punto esatto; di giorno
+## non si salva niente e la giornata ripartirà dalla mattina (§12.5).
+func close_game() -> void:
+	save_now()
+	slot = 0
+	Game.run = null
+	Game.paused = false
+	_saved_at_msec = -1
+
+
 ## Salva adesso, se si può: solo di sera (di giorno vale la mattina, §12.5).
 func save_now() -> bool:
 	if slot == 0 or Game.run == null or not Game.run.is_evening():
@@ -67,10 +77,14 @@ func save_morning() -> bool:
 
 
 ## Secondi dall'ultimo salvataggio (per il menu di pausa); -1 se non si è ancora salvato.
+## Per una partita appena caricata vale l'ora scritta nel file.
 func seconds_since_save() -> float:
-	if _saved_at_msec < 0:
+	if _saved_at_msec >= 0:
+		return (Time.get_ticks_msec() - _saved_at_msec) / 1000.0
+	var saved_at := files.saved_at(slot) if slot > 0 else 0
+	if saved_at <= 0:
 		return -1.0
-	return (Time.get_ticks_msec() - _saved_at_msec) / 1000.0
+	return maxf(Time.get_unix_time_from_system() - saved_at, 0.0)
 
 
 func _process(delta: float) -> void:
@@ -91,6 +105,7 @@ func _notification(what: int) -> void:
 
 func _begin(p_slot: int, run: Run) -> void:
 	slot = p_slot
+	_saved_at_msec = -1
 	Game.start(run)
 
 

@@ -15,6 +15,12 @@ static func text(cents: int) -> String:
 	return "%s%s,%02d €" % [minus, euros, rest]
 
 
+## Una differenza di soldi col suo segno, per la scritta che sale: "+350 €", "−2.400 €".
+## Il meno è quello tipografico (−), più leggibile a mano del trattino.
+static func delta(cents: int) -> String:
+	return ("+" if cents >= 0 else "−") + text(absi(cents))
+
+
 static func _thousands(value: int) -> String:
 	var digits := str(value)
 	var out := ""

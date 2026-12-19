@@ -65,7 +65,8 @@ func _build() -> void:
 	_note.name = "StrikesNote"
 	_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_note.rotation_degrees = TILT_DEGREES
-	_note.add_theme_stylebox_override("panel", Cartoleria.paper(Vector2(10, 6)))
+	_note.add_theme_stylebox_override("panel", Cartoleria.paper(Vector2(14, 10)))
+	Cartoleria.tape(_note)
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 10)
@@ -93,8 +94,8 @@ func _draw_boxes() -> void:
 					Cartoleria.STAMP_RED, 3.0)
 
 
-## In alto a sinistra, dove l'HUD tiene le cose del negozio.
+## In alto a destra, sotto la minimappa (a sinistra c'è il post-it di orologio e soldi).
 func _place() -> void:
 	_note.reset_size()
 	_note.pivot_offset = _note.size / 2.0
-	_note.position = Vector2(24, 24)
+	_note.position = Vector2(size.x - _note.size.x - 28.0, 24.0 + Minimap.CARD.y + 22.0)

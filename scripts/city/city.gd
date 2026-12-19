@@ -254,6 +254,7 @@ func _build_day_cycle() -> void:
 	_bell = AudioStreamPlayer.new()
 	_bell.name = "Bell"
 	_bell.stream = _bell_sound()
+	_bell.bus = &"Effects"
 	add_child(_bell)
 
 
