@@ -104,6 +104,10 @@ func test_stealing_while_he_is_on_the_phone_goes_unnoticed() -> void:
 	assert_int(_run().pockets.size()).is_equal(1)
 	assert_int(_run().shops[_shop.index].strikes).is_equal(0)
 	assert_int(_clerk().brain.state).is_equal(ClerkBrain.State.CALM)
+	# Al telefono, tranquillo, col telefono in mano.
+	var look := _clerk().get_node("Visual") as CharacterModel
+	assert_int(look.motion).is_equal(CharacterModel.Motion.PHONE)
+	assert_int(look.mood).is_equal(CharacterModel.Mood.CALM)
 
 
 func test_caught_red_handed_the_pack_goes_back_and_the_shop_gets_a_strike() -> void:
@@ -115,6 +119,8 @@ func test_caught_red_handed_the_pack_goes_back_and_the_shop_gets_a_strike() -> v
 	await _physics_frames(30)
 	assert_int(clerk.brain.state).is_equal(ClerkBrain.State.INVESTIGATING)
 	assert_bool(clerk.brain.is_watching()).is_true()
+	var look := clerk.get_node("Visual") as CharacterModel
+	assert_int(look.mood).is_equal(CharacterModel.Mood.SUSPICIOUS)
 
 	await _hold_interact(Shop.STEAL_SECONDS + 0.1)
 	assert_int(_run().shops[_shop.index].strikes).is_equal(1)
@@ -124,6 +130,10 @@ func test_caught_red_handed_the_pack_goes_back_and_the_shop_gets_a_strike() -> v
 	assert_int(_run().shops[_shop.index].stock()).is_equal(40)
 	assert_str(clerk.mark_text()).is_equal("!")
 	assert_str(clerk.bubble_text()).is_equal("EHI!")
+	# La faccia arrabbiata arriva in un attimo, non di colpo.
+	assert_int(look.mood).is_equal(CharacterModel.Mood.ANGRY)
+	await _physics_frames(int(CharacterModel.EXPRESSION_SECONDS * Engine.physics_ticks_per_second) + 10)
+	assert_float(look.expression_now()).is_equal_approx(2.0, 0.01)
 	var hud := _runner.find_child("StrikesHud") as StrikesHud
 	await _physics_frames(2)
 	assert_str(hud.shown_text()).is_equal("1 su 3")

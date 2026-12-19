@@ -29,8 +29,7 @@ const NAMED := {
 	MIRROR: ["Glass"],
 	FOR_RENT: ["Words"],
 	SCENERY: ["Hill/Villa", "Edges/Gate"],
-	CLERK: ["LegLeft", "LegRight", "ArmRight", "ArmRight/Phone", "Head", "Head/BrowLeft",
-			"Head/BrowRight", "Head/Eyes", "Hand", "MarkSpot", "BubbleSpot"],
+	CLERK: ["Model", "AnimationTree", "Head", "Head/Eyes", "Hand", "MarkSpot", "BubbleSpot"],
 	CHUTE: [],
 	SIGN: ["Inside", "Outside"],
 	BUILDING: ["ChuteSpot", "SignSpot", "HomeSpot", "InteriorMin", "InteriorMax"],
@@ -178,7 +177,8 @@ func test_clerk_model_stands_in_its_envelope() -> void:
 	var box := _aabb(clerk)
 	assert_float(box.position.y).is_equal_approx(0.0, EPS)
 	assert_float(box.size.y).is_between(1.7, 1.95)
-	assert_float(box.size.x).is_less(0.8)
+	# Il corpo a fagiolo è largo ~0,6 m, con le braccia lungo i fianchi ~0,85 (guida di stile §2).
+	assert_float(box.size.x).is_less(0.95)
 	assert_float(box.size.z).is_less(0.8)
 	# Gli occhi sono dove guarda il cono visivo; icona e battuta stanno sopra la testa.
 	assert_float(_point(clerk, "Head/Eyes").y).is_equal_approx(Clerk.EYES_HEIGHT, EPS)
@@ -188,6 +188,41 @@ func test_clerk_model_stands_in_its_envelope() -> void:
 	var hand := _point(clerk, "Hand")
 	assert_float(hand.z).is_less(0.0)
 	assert_float(hand.y).is_between(0.9, 1.3)
+
+
+func test_clerk_model_has_the_shared_skeleton_and_animations() -> void:
+	var clerk := _instance(CLERK)
+	var skeleton := clerk.find_child("Skeleton3D", true, false) as Skeleton3D
+	assert_object(skeleton).is_not_null()
+	# Lo scheletro condiviso di blender/README.md.
+	for bone in ["root", "hips", "spine", "head", "upper_arm_l", "forearm_l", "hand_l",
+			"upper_arm_r", "forearm_r", "hand_r", "thigh_l", "shin_l", "foot_l",
+			"thigh_r", "shin_r", "foot_r"]:
+		assert_int(skeleton.find_bone(bone)).override_failure_message("manca l'osso " + bone) \
+				.is_greater_equal(0)
+	var player := clerk.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	for name in CharacterModel.MOTIONS:
+		assert_bool(player.has_animation(name)).override_failure_message("manca " + name).is_true()
+		assert_int(player.get_animation(name).loop_mode) \
+				.override_failure_message(name + " non va in loop").is_equal(Animation.LOOP_LINEAR)
+	for name in [CharacterModel.SURPRISE, CharacterModel.SHOUT]:
+		assert_bool(player.has_animation(name)).override_failure_message("manca " + name).is_true()
+	# Il telefono è in mano destra e la testa la gira il codice sopra l'animazione.
+	assert_object(skeleton.find_child("Phone", true, false)).is_not_null()
+	assert_object((skeleton.find_child("HeadTurn", false, false) as HeadTurn).head) \
+			.is_same(clerk.get_node("Head"))
+
+
+func test_clerk_face_is_the_shared_skin_shader() -> void:
+	var clerk := _instance(CLERK)
+	var face := CharacterModel._find_skin(clerk)
+	assert_object(face).is_not_null()
+	# Il materiale è quello della libreria: le espressioni sono parametri d'istanza.
+	var found := false
+	for surface in face.mesh.get_surface_count():
+		if face.mesh.surface_get_material(surface) == load("res://assets/materials/skin.tres"):
+			found = true
+	assert_bool(found).is_true()
 
 
 func test_chute_and_sign_fit_their_footprint() -> void:

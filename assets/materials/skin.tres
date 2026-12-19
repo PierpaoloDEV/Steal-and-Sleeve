@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/skin.gdshader" id="1_skin"]
+
+[resource]
+resource_name = "skin"
+shader = ExtResource("1_skin")
+metadata/preview_color = Color(0.949, 0.761, 0.608, 1)

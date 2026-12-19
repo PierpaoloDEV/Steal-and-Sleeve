@@ -10,7 +10,8 @@ blender -b -P blender/models/shelf_small.py
 
 Lo script salva il `.blend` accanto a sé e il `.glb` in `assets/models/`. Al prossimo avvio, o con `godot --headless --path . --import`, Godot lo importa e sostituisce ogni materiale con quello condiviso dello stesso nome in `assets/materials/`.
 
-- `pipeline.py`: scatole smussate (`rbox`, con bevel e *Shade smooth by angle*), `join` per unire le parti, `material(nome)` per prendere un materiale della libreria e l'export con i parametri giusti. Stampa i triangoli del modello.
+- `pipeline.py`: scatole smussate (`rbox`, con bevel e *Shade smooth by angle*), forme lisce per i personaggi (`ball`, `capsule`, `shell` per grembiuli e cupole, `cut` per i bordi netti), `join` per unire le parti, `material(nome)` per prendere un materiale della libreria e l'export con i parametri giusti. Stampa i triangoli del modello.
+- `character.py`: scheletro condiviso, pesi, animazioni comuni ed export dei personaggi (sotto, "Personaggi").
 - `models/`: uno script per modello.
 - `fixtures/import_check.py`: il modello di prova usato dai test in `test/import/`.
 
@@ -33,11 +34,82 @@ Negli script usa `pipeline.material("wood_light")` (o passa il nome a `rbox`): c
 | Gomma | `rubber_dark` |
 | Emissivo | `emissive_warm` (lampadine), `emissive_screen` (schermi) |
 | Intonaco | `plaster_warm` (muri), `plaster_ceiling` (soffitti) |
+| Pelle | `skin` (uno `ShaderMaterial` che dipinge anche la faccia, vedi "Pelle e faccia") |
 | **Colore del negozio** | `paint_shop`, `fabric_shop`, `plastic_shop` |
 
 - **Il colore del negozio** va sulle parti che lo prendono (fascia dello scaffale, grembiule, insegna): i tre materiali `*_shop` sono verde acqua, il colore del livello 1; il negozio li ridipinge per il suo livello (guida di stile §5).
 - **Serve un materiale nuovo?** Aggiungi `assets/materials/<nome>.tres` (uno `StandardMaterial3D` con `resource_name` uguale al nome del file), con il prefisso della famiglia. Poi usalo in Blender con lo stesso nome.
 - **Nomi sconosciuti:** all'import Godot lascia il materiale com'è e scrive un avviso `il materiale "…" non è nella libreria`. Il suffisso `.001` dei doppioni di Blender viene ignorato.
+
+## Personaggi
+
+Tutti i personaggi (guida di stile §2) usano **lo stesso scheletro e le stesse animazioni**, scritti una volta sola in `character.py`. Uno script di personaggio (il primo è `models/clerk.py`) fa solo le forme: costruisce le parti, dice a quale osso appartiene ogni parte, chiama `character.armature`, `character.add_animations` e `character.export`.
+
+```
+blender -b -P blender/models/clerk.py
+```
+
+Esce `assets/models/clerk.glb` con mesh pesata, scheletro e animazioni, più `blender/models/clerk.blend` per guardarlo.
+
+### Scheletro condiviso
+
+16 ossa, con questi nomi (il lato sinistro `_l` è a +X, il personaggio guarda −Y):
+
+| Osso | Genitore | Cosa muove |
+|---|---|---|
+| `root` | — | tutto; non deforma, porta il molleggio |
+| `hips` | `root` | bacino e pancia |
+| `spine` | `hips` | busto, spalle |
+| `head` | `spine` | testa, nasone, cappellino; perno al collo |
+| `upper_arm_l/_r` | `spine` | braccio dalla spalla al gomito |
+| `forearm_l/_r` | `upper_arm_*` | avambraccio |
+| `hand_l/_r` | `forearm_*` | mano a pallina (il telefono è attaccato a `hand_r`) |
+| `thigh_l/_r` | `hips` | coscia dall'anca al ginocchio |
+| `shin_l/_r` | `thigh_*` | gamba |
+| `foot_l/_r` | `shin_*` | scarpa |
+
+- Le giunture sono in `character.BONES`, misurate sul personaggio di riferimento alto 1,67 m. `character.armature(scale)` le scala: il commesso è scalato di 1,11 perché gli occhi stiano a 1,62 m (`Clerk.EYES_HEIGHT`, l'altezza del cono visivo), quindi è alto 1,86 m. Clienti più alti o più bassi (±15%) cambiano solo `scale`.
+- I pesi si danno con `character.bind(parte, regola)`: il nome di un osso (parte rigida: mani, scarpe, testa) o una funzione che sfuma tra due ossa (`character.limb` per gomiti, ginocchia e vita).
+- Un oggetto rigido in mano (telefono, chiavi) va su un osso con `character.attach_to_bone`: in Godot diventa un `BoneAttachment3D` con dentro la mesh, col nome dell'oggetto.
+
+### Animazioni
+
+Nomi fissi: il codice li usa (`CharacterModel.MOTIONS`, `SURPRISE`, `SHOUT`). A 30 fps, ognuna parte dal fotogramma 0.
+
+| Nome | Loop | Cosa fa | Quando (commesso) |
+|---|---|---|---|
+| `idle` | sì | fermo, respira | fermo, sospettoso, indaga |
+| `walk` | sì | cammina; un ciclo di 1 s sono due passi, 1,5 m | quando si muove; il passo segue la velocità |
+| `phone` | sì | telefono in mano davanti al petto | Distratto al telefono |
+| `work` | sì | mani avanti in basso | alla cassa, il Girovago che sistema lo scaffale |
+| `grab` | sì | braccio teso che tiene per il colletto | cacciata |
+| `surprise` | no | saltello indietro, braccia in su | si accorge di te ("Ah!") |
+| `shout` | no | si sporge e punta il dito | richiamo ("EHI!", "FUORI!") |
+
+- **La testa non è nelle animazioni:** dove guarda (girarsi, guardare in basso il telefono o la cassa) lo decide il codice, che gira il nodo `Head` della scena visiva; il modificatore `HeadTurn` copia la rotazione sull'osso `head` sopra l'animazione. Così il cono visivo e la testa che si vede vanno sempre insieme, e la testa gira prima del corpo (SPEC §4).
+- Le pose si scrivono come rotazioni in gradi attorno agli assi del mondo, relative al padre (vedi il commento in `character.py`). Ogni animazione finisce in una traccia NLA col suo nome e l'export le porta tutte (`export_animation_mode="NLA_TRACKS"`).
+- **Il loop si mette all'import**, in `clerk.glb.import` (`_subresources` → `animations` → `settings/loop_mode = 1`): un personaggio nuovo copia quel blocco.
+- Un'animazione nuova: aggiungila in `character.add_animations` (vale per tutti), riesporta i personaggi e collegala nell'`AnimationTree` della scena visiva.
+
+### Pelle e faccia
+
+La pelle (testa, mani, naso) usa il materiale `skin` della libreria: uno `ShaderMaterial` (`assets/shaders/skin.gdshader`) che dipinge la faccia (guida di stile §2.1). Non ci sono texture: lo shader legge la posizione dalle UV, che lo script calcola (`face_uv` in `models/clerk.py`):
+
+- **UV** = (x, altezza sopra il collo) del vertice **a riposo**, in metri del personaggio di riferimento: la faccia resta ferma sulla testa anche quando lo scheletro si muove. Gli occhi stanno a 0,255 m sopra il collo, a ±0,078 m.
+- **UV2** = (profondità verso il davanti, 1 sul naso): la faccia si disegna solo davanti, il naso prende un tono più rosa della pelle.
+
+Tono, espressione, battito delle palpebre e sguardo sono **parametri d'istanza** dello shader (`skin`, `expression`, `blink`, `look`): il materiale resta uno solo per tutti i personaggi. Li imposta `CharacterModel`.
+
+### In Godot
+
+La scena visiva di un personaggio (es. `scenes/npc/visual/clerk_model.tscn`, SPEC §12.6) ha lo script `CharacterModel` e:
+
+- `Model`: il `.glb`, girato di 180° perché il personaggio guardi −Z;
+- `AnimationTree`: un `BlendTree` con `motion` (una `Transition` tra `idle`, `walk`, `phone`, `work`, `grab`; `walk` passa da `walk_speed`) e sopra due `OneShot`, `surprise` e `shout`;
+- `Model/armature/Skeleton3D/HeadTurn`: il modificatore che gira la testa come `Head`;
+- `Head` (perno al collo) con `Eyes`, e i `Marker3D` che il codice cerca (`Hand`, `MarkSpot`, `BubbleSpot`).
+
+Il codice del personaggio non tocca né ossa né animazioni: chiama `set_motion`, `react`, `show_phone`, `set_skin` e imposta `mood` e `look`.
 
 ## Se modelli a mano
 

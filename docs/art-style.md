@@ -47,21 +47,21 @@ Senza effetti, per confronto (la forma deve reggere anche così, è la qualità 
 Tutti i personaggi (commessi, controllori, clienti, Banda, agente immobiliare, il ladro nelle Polaroid) seguono le stesse regole; cambiano proporzioni, vestiti e colori.
 
 - **Corpo a fagiolo:** busto a capsula schiacciata, gambe e braccia a capsula, **niente dita** (mano a pallina), scarpe a scatola smussata. Si deforma bene con uno scheletro semplice.
-- **Proporzioni:** alto ~1,65 m, testa grande (~0,44 m, circa **1 testa ogni 3,8**). Il commesso è il riferimento; i clienti variano altezza (±15%) e pancia, la Banda è più bassa e magra, il controllore più alto e squadrato.
+- **Proporzioni:** testa grande (circa **1 testa ogni 3,8**). Il commesso è alto 1,86 m con gli occhi a 1,62 m, l'altezza del cono visivo (le forme del prototipo, alto 1,67 m, scalate di 1,11). Il commesso è il riferimento; i clienti variano altezza (±15%) e pancia, la Banda è più bassa e magra, il controllore più alto e squadrato.
 - **Testa come nodo separato** con il perno al collo: il cono visivo la segue (§4 dello SPEC), e gira prima del corpo.
 - **Cappellino con visiera** e **nasone**: servono a leggere **da lontano dove guarda**, anche di spalle. Ogni personaggio che sorveglia li ha; i clienti possono avere altri copricapi, ma sempre uno che punta in avanti.
 - **Divisa del colore del negozio:** grembiule (o gilet), cappellino e targhetta riprendono il colore del negozio (§5). Camicia crema, pantaloni blu scuro, scarpe scure: la base è sempre neutra, il colore del negozio spicca.
-- **Scheletro condiviso** da ~15 ossa: radice, bacino, busto, testa, 2 × (spalla, gomito, mano), 2 × (anca, ginocchio, piede). I nomi delle ossa e delle animazioni sono fissati in #95 e scritti in `blender/README.md`.
+- **Scheletro condiviso** da 16 ossa: radice, bacino, busto, testa, 2 × (braccio, avambraccio, mano), 2 × (coscia, gamba, piede). Nomi delle ossa e delle animazioni, pesi ed export sono in `blender/README.md` ("Personaggi"), fissati dal commesso (#95).
 
 ### 2.1 La faccia
 
-**Niente visiera nera né occhi luminosi** (scartati dall'utente). La faccia è **dipinta sulla pelle della testa da uno shader** (forme a distanza, nessuna texture, nessuna UV): occhi bianchi con pupille e un riflesso, palpebre, sopracciglia e bocca. Lo shader del prototipo è `prototypes/cartoon_style/face.gdshader` sul branch del prototipo.
+**Niente visiera nera né occhi luminosi** (scartati dall'utente). La faccia è **dipinta sulla pelle della testa da uno shader** (forme a distanza, nessuna texture): occhi bianchi con pupille e un riflesso, palpebre, sopracciglia e bocca. È il materiale `skin` della libreria, con lo shader `assets/shaders/skin.gdshader`; la posizione la leggono le UV del modello (`blender/README.md`, "Pelle e faccia").
 
 Parametri dello shader, guidati dal codice:
 
 | Parametro | Valori | Cosa fa |
 |---|---|---|
-| `expression` | 0 tranquillo, 1 sospettoso, 2 arrabbiato | forma di palpebre, sopracciglia e bocca |
+| `expression` | 0 tranquillo, 1 sospettoso, 2 arrabbiato (i valori in mezzo sfumano) | forma di palpebre, sopracciglia e bocca |
 | `blink` | 0–1 | chiude le palpebre (sbattere ogni 3–6 s, a caso) |
 | `look` | vec2 in metri | sposta le pupille verso dove guarda |
 | `skin` | colore | tono della pelle |
@@ -159,8 +159,8 @@ Gli stili Fumetto, Pixel, Neon e Schizzo restano **filtri** sulla foto della cre
 Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visiva** (§12.6 dello SPEC): stessi nomi dei `Marker3D`, stesso ingombro, logica e test non si toccano. ✅ = c'è già un modello o una scena segnaposto da rifare nel nuovo stile.
 
 **Personaggi** (scheletro condiviso, faccia a shader)
-- commesso ✅ (#95, il primo, fissa la pipeline), controllore, clienti (3–4 corpi × colori), membri della Banda, agente immobiliare, il tuo commesso, il corriere in bici
-- animazioni comuni: fermo, cammina, gira la testa, guarda telefono/cassa, sorpresa, richiamo ("EHI!"), prende per il colletto, spinge fuori, spacchetta al banco
+- commesso ✅ (#95, animato, fissa la pipeline), controllore, clienti (3–4 corpi × colori), membri della Banda, agente immobiliare, il tuo commesso, il corriere in bici
+- animazioni comuni fatte in #95: `idle`, `walk`, `phone`, `work` (cassa, scaffale), `surprise`, `shout` ("EHI!"), `grab` (colletto); la testa la gira il codice. Da aggiungere quando servono: spinge fuori, spacchetta al banco
 
 **Negozi da svaligiare** (un kit per livello, 6 livelli)
 - interno `shop_interior_l<n>` ✅ e facciata `shop_facade_l<n>` ✅ per ogni livello, porta del negozio ✅

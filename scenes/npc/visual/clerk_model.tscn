@@ -1,249 +1,134 @@
 [gd_scene format=3]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t8kuv"]
-albedo_color = Color(0.22, 0.25, 0.31, 1)
+[ext_resource type="Script" path="res://scripts/npc/character_model.gd" id="1_ggy3x"]
+[ext_resource type="Script" path="res://scripts/npc/head_turn.gd" id="3_head"]
+[ext_resource type="PackedScene" path="res://assets/models/clerk.glb" id="2_nqe0s"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_1owy4"]
-material = SubResource("StandardMaterial3D_t8kuv")
-size = Vector3(0.15, 0.72, 0.17)
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xxp10"]
+animation = &"grab"
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ggy3x"]
-albedo_color = Color(0.09, 0.09, 0.11, 1)
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rr67r"]
+animation = &"idle"
 
-[sub_resource type="BoxMesh" id="BoxMesh_nqe0s"]
-material = SubResource("StandardMaterial3D_ggy3x")
-size = Vector3(0.16, 0.1, 0.3)
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_111op"]
+xfade_time = 0.2
+input_0/name = "idle"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "walk"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "phone"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+input_3/name = "work"
+input_3/auto_advance = false
+input_3/break_loop_at_end = false
+input_3/reset = true
+input_4/name = "grab"
+input_4/auto_advance = false
+input_4/break_loop_at_end = false
+input_4/reset = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_xxp10"]
-material = SubResource("StandardMaterial3D_t8kuv")
-size = Vector3(0.15, 0.72, 0.17)
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fo5ff"]
+animation = &"phone"
 
-[sub_resource type="BoxMesh" id="BoxMesh_rr67r"]
-material = SubResource("StandardMaterial3D_ggy3x")
-size = Vector3(0.16, 0.1, 0.3)
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_ymivi"]
+fadein_time = 0.1
+fadeout_time = 0.25
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_111op"]
-albedo_color = Color(0.29, 0.44, 0.71, 1)
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_v66xr"]
+animation = &"shout"
 
-[sub_resource type="BoxMesh" id="BoxMesh_fo5ff"]
-material = SubResource("StandardMaterial3D_111op")
-size = Vector3(0.46, 0.62, 0.28)
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_28q21"]
+fadein_time = 0.1
+fadeout_time = 0.25
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ymivi"]
-albedo_color = Color(0.83, 0.33, 0.27, 1)
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7401x"]
+animation = &"surprise"
 
-[sub_resource type="BoxMesh" id="BoxMesh_v66xr"]
-material = SubResource("StandardMaterial3D_ymivi")
-size = Vector3(0.38, 0.6, 0.02)
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1lr53"]
+animation = &"walk"
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_28q21"]
-albedo_color = Color(1, 0.96, 0.87, 1)
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_5qsla"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_7401x"]
-material = SubResource("StandardMaterial3D_28q21")
-size = Vector3(0.12, 0.05, 0.01)
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4ruwf"]
+animation = &"work"
 
-[sub_resource type="BoxMesh" id="BoxMesh_1lr53"]
-material = SubResource("StandardMaterial3D_111op")
-size = Vector3(0.12, 0.5, 0.14)
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_lp1s2"]
+nodes/output/position = Vector2(1150, 100)
+nodes/motion/node = SubResource("AnimationNodeTransition_111op")
+nodes/motion/position = Vector2(400, 100)
+nodes/idle/node = SubResource("AnimationNodeAnimation_rr67r")
+nodes/idle/position = Vector2(-100, 0)
+nodes/walk/node = SubResource("AnimationNodeAnimation_1lr53")
+nodes/walk/position = Vector2(-100, 120)
+nodes/phone/node = SubResource("AnimationNodeAnimation_fo5ff")
+nodes/phone/position = Vector2(-100, 240)
+nodes/work/node = SubResource("AnimationNodeAnimation_4ruwf")
+nodes/work/position = Vector2(-100, 360)
+nodes/grab/node = SubResource("AnimationNodeAnimation_xxp10")
+nodes/grab/position = Vector2(-100, 480)
+nodes/walk_speed/node = SubResource("AnimationNodeTimeScale_5qsla")
+nodes/walk_speed/position = Vector2(150, 120)
+nodes/surprise/node = SubResource("AnimationNodeOneShot_28q21")
+nodes/surprise/position = Vector2(650, 100)
+nodes/surprise_animation/node = SubResource("AnimationNodeAnimation_7401x")
+nodes/surprise_animation/position = Vector2(450, 400)
+nodes/shout/node = SubResource("AnimationNodeOneShot_ymivi")
+nodes/shout/position = Vector2(900, 100)
+nodes/shout_animation/node = SubResource("AnimationNodeAnimation_v66xr")
+nodes/shout_animation/position = Vector2(700, 400)
+node_connections = [&"output", 0, &"shout", &"motion", 0, &"idle", &"motion", 1, &"walk_speed", &"motion", 2, &"phone", &"motion", 3, &"work", &"motion", 4, &"grab", &"walk_speed", 0, &"walk", &"surprise", 0, &"motion", &"surprise", 1, &"surprise_animation", &"shout", 0, &"surprise", &"shout", 1, &"shout_animation"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5qsla"]
-albedo_color = Color(0.94, 0.73, 0.55, 1)
+[node name="ClerkModel" type="Node3D" unique_id=2051584484]
+editor_description = "Il commesso, a terra, guarda verso -Z. Il modello animato viene da blender/models/clerk.py; la testa la gira il codice (Head)."
+script = ExtResource("1_ggy3x")
 
-[sub_resource type="BoxMesh" id="BoxMesh_4ruwf"]
-material = SubResource("StandardMaterial3D_5qsla")
-size = Vector3(0.11, 0.14, 0.12)
+[node name="Model" parent="." unique_id=961413507 instance=ExtResource("2_nqe0s")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 
-[sub_resource type="BoxMesh" id="BoxMesh_lp1s2"]
-material = SubResource("StandardMaterial3D_111op")
-size = Vector3(0.12, 0.5, 0.14)
+[node name="HeadTurn" type="SkeletonModifier3D" parent="Model/armature/Skeleton3D" node_paths=PackedStringArray("head")]
+script = ExtResource("3_head")
+head = NodePath("../../../../Head")
 
-[sub_resource type="BoxMesh" id="BoxMesh_i5i8f"]
-material = SubResource("StandardMaterial3D_5qsla")
-size = Vector3(0.11, 0.14, 0.12)
+[node name="Head" type="Node3D" parent="." unique_id=1166267452]
+editor_description = "La testa: il perno è al collo. Il codice la gira, HeadTurn copia la rotazione sull'osso."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3360825, 0)
 
-[sub_resource type="BoxMesh" id="BoxMesh_qfryi"]
-material = SubResource("StandardMaterial3D_ggy3x")
-size = Vector3(0.09, 0.02, 0.17)
-
-[sub_resource type="BoxMesh" id="BoxMesh_50xoc"]
-material = SubResource("StandardMaterial3D_5qsla")
-size = Vector3(0.36, 0.38, 0.34)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d7shn"]
-albedo_color = Color(0.9, 0.6, 0.45, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_4q6v2"]
-material = SubResource("StandardMaterial3D_d7shn")
-size = Vector3(0.09, 0.1, 0.14)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qmk7n"]
-albedo_color = Color(0.35, 0.23, 0.13, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_vptco"]
-material = SubResource("StandardMaterial3D_qmk7n")
-size = Vector3(0.22, 0.05, 0.04)
-
-[sub_resource type="BoxMesh" id="BoxMesh_axups"]
-material = SubResource("StandardMaterial3D_ymivi")
-size = Vector3(0.39, 0.09, 0.37)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vu8bv"]
-albedo_color = Color(0.664, 0.26400003, 0.216, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_q0mk7"]
-material = SubResource("StandardMaterial3D_vu8bv")
-size = Vector3(0.34, 0.03, 0.22)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vqwqj"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_sprra"]
-material = SubResource("StandardMaterial3D_vqwqj")
-size = Vector3(0.11, 0.11, 0.02)
-
-[sub_resource type="BoxMesh" id="BoxMesh_pxylu"]
-material = SubResource("StandardMaterial3D_ggy3x")
-size = Vector3(0.045, 0.06, 0.01)
-
-[sub_resource type="BoxMesh" id="BoxMesh_eh3bi"]
-material = SubResource("StandardMaterial3D_ggy3x")
-size = Vector3(0.13, 0.035, 0.02)
-
-[sub_resource type="BoxMesh" id="BoxMesh_n3mu0"]
-material = SubResource("StandardMaterial3D_vqwqj")
-size = Vector3(0.11, 0.11, 0.02)
-
-[sub_resource type="BoxMesh" id="BoxMesh_0xa4p"]
-material = SubResource("StandardMaterial3D_ggy3x")
-size = Vector3(0.045, 0.06, 0.01)
-
-[sub_resource type="BoxMesh" id="BoxMesh_32gsy"]
-material = SubResource("StandardMaterial3D_ggy3x")
-size = Vector3(0.13, 0.035, 0.02)
-
-[node name="ClerkModel" type="Node3D" unique_id=452698301]
-editor_description = "Il commesso, a terra, guarda verso -Z. Gambe, braccia e testa sono perni animati dal codice."
-
-[node name="LegLeft" type="Node3D" parent="." unique_id=1730543313]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.75, 0)
-
-[node name="Leg" type="MeshInstance3D" parent="LegLeft" unique_id=99240365]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36, 0)
-mesh = SubResource("BoxMesh_1owy4")
-
-[node name="Shoe" type="MeshInstance3D" parent="LegLeft" unique_id=1177905159]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, -0.05)
-mesh = SubResource("BoxMesh_nqe0s")
-
-[node name="LegRight" type="Node3D" parent="." unique_id=220457703]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.75, 0)
-
-[node name="Leg" type="MeshInstance3D" parent="LegRight" unique_id=2105905422]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36, 0)
-mesh = SubResource("BoxMesh_xxp10")
-
-[node name="Shoe" type="MeshInstance3D" parent="LegRight" unique_id=1927798573]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, -0.05)
-mesh = SubResource("BoxMesh_rr67r")
-
-[node name="Torso" type="MeshInstance3D" parent="." unique_id=1585936898]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
-mesh = SubResource("BoxMesh_fo5ff")
-
-[node name="Apron" type="MeshInstance3D" parent="." unique_id=1145358350]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, -0.145)
-mesh = SubResource("BoxMesh_v66xr")
-
-[node name="NameTag" type="MeshInstance3D" parent="." unique_id=1416293496]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.18, -0.16)
-mesh = SubResource("BoxMesh_7401x")
-
-[node name="ArmLeft" type="Node3D" parent="." unique_id=1238103438]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29, 1.3, 0)
-
-[node name="Sleeve" type="MeshInstance3D" parent="ArmLeft" unique_id=1284242729]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
-mesh = SubResource("BoxMesh_1lr53")
-
-[node name="Hand" type="MeshInstance3D" parent="ArmLeft" unique_id=1173842353]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.52, 0)
-mesh = SubResource("BoxMesh_4ruwf")
-
-[node name="ArmRight" type="Node3D" parent="." unique_id=190415191]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29, 1.3, 0)
-
-[node name="Sleeve" type="MeshInstance3D" parent="ArmRight" unique_id=899219823]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
-mesh = SubResource("BoxMesh_lp1s2")
-
-[node name="Hand" type="MeshInstance3D" parent="ArmRight" unique_id=1234912029]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.52, 0)
-mesh = SubResource("BoxMesh_i5i8f")
-
-[node name="Phone" type="MeshInstance3D" parent="ArmRight" unique_id=685505440]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, -0.6, -0.06)
-mesh = SubResource("BoxMesh_qfryi")
-
-[node name="Head" type="Node3D" parent="." unique_id=1836942741]
-editor_description = "La testa: il perno è al collo."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.42, 0)
-
-[node name="Face" type="MeshInstance3D" parent="Head" unique_id=1875328109]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-mesh = SubResource("BoxMesh_50xoc")
-
-[node name="Nose" type="MeshInstance3D" parent="Head" unique_id=802964028]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -0.22)
-mesh = SubResource("BoxMesh_4q6v2")
-
-[node name="Moustache" type="MeshInstance3D" parent="Head" unique_id=844242729]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, -0.185)
-mesh = SubResource("BoxMesh_vptco")
-
-[node name="Cap" type="MeshInstance3D" parent="Head" unique_id=1119797611]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0.01)
-mesh = SubResource("BoxMesh_axups")
-
-[node name="Visor" type="MeshInstance3D" parent="Head" unique_id=1916491544]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, -0.27)
-mesh = SubResource("BoxMesh_q0mk7")
-
-[node name="EyeLeft" type="MeshInstance3D" parent="Head" unique_id=981245101]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.25, -0.172)
-mesh = SubResource("BoxMesh_sprra")
-
-[node name="PupilLeft" type="MeshInstance3D" parent="Head" unique_id=639834458]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.085, 0.245, -0.185)
-mesh = SubResource("BoxMesh_pxylu")
-
-[node name="BrowLeft" type="MeshInstance3D" parent="Head" unique_id=929518118]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.33, -0.18)
-mesh = SubResource("BoxMesh_eh3bi")
-
-[node name="EyeRight" type="MeshInstance3D" parent="Head" unique_id=1234081609]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.25, -0.172)
-mesh = SubResource("BoxMesh_n3mu0")
-
-[node name="PupilRight" type="MeshInstance3D" parent="Head" unique_id=390052915]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.085, 0.245, -0.185)
-mesh = SubResource("BoxMesh_0xa4p")
-
-[node name="BrowRight" type="MeshInstance3D" parent="Head" unique_id=302878940]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.33, -0.18)
-mesh = SubResource("BoxMesh_32gsy")
-
-[node name="Eyes" type="Marker3D" parent="Head" unique_id=1976360635]
+[node name="Eyes" type="Marker3D" parent="Head" unique_id=2040771494]
 editor_description = "Gli occhi: da qui parte il cono visivo e guarda verso -Z."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28391755, 0)
 
-[node name="Hand" type="Marker3D" parent="." unique_id=1611800002]
+[node name="Hand" type="Marker3D" parent="." unique_id=1898895879]
 editor_description = "Dove ha la mano che riprende la bustina."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.35)
 
-[node name="MarkSpot" type="Marker3D" parent="." unique_id=1271007330]
+[node name="MarkSpot" type="Marker3D" parent="." unique_id=1288634107]
 editor_description = "Dove compare l'icona ? / ! sopra la testa."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
 
-[node name="BubbleSpot" type="Marker3D" parent="." unique_id=131302601]
+[node name="BubbleSpot" type="Marker3D" parent="." unique_id=1876015752]
 editor_description = "Dove compare la battuta sopra la testa."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1405701751]
+root_node = NodePath("../Model")
+tree_root = SubResource("AnimationNodeBlendTree_lp1s2")
+anim_player = NodePath("../Model/AnimationPlayer")
+parameters/motion/current_state = ""
+parameters/motion/transition_request = ""
+parameters/motion/current_index = -1
+parameters/motion/observer = null
+parameters/walk_speed/scale = 1.0
+parameters/surprise/active = false
+parameters/surprise/internal_active = false
+parameters/surprise/request = 0
+parameters/surprise/observer = null
+parameters/shout/active = false
+parameters/shout/internal_active = false
+parameters/shout/request = 0
+parameters/shout/observer = null

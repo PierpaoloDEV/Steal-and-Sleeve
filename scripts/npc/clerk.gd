@@ -43,9 +43,12 @@ const OUT := "FUORI!"
 ## Il Girovago che torna indietro perché si è dimenticato qualcosa.
 const OOPS := "Oh!"
 
-## L'aspetto (SPEC §12.6): gambe, braccia e testa sono perni animati da qui; occhi, mano e i
-## posti dell'icona e della battuta sono `Marker3D` della scena.
+## L'aspetto (SPEC §12.6): un `CharacterModel` a cui si dice cosa fa il corpo e che faccia ha;
+## la testa (`Head`, perno al collo) la gira da qui. Occhi, mano e i posti dell'icona e della
+## battuta sono `Marker3D` della scena.
 const MODEL_SCENE := preload("res://scenes/npc/visual/clerk_model.tscn")
+## Sotto questo `look_down`, fermo al bancone e senza telefono, sta lavorando alla cassa.
+const WORK_DOWN := 0.7
 const MARK_SUSPICIOUS := Color(1.0, 0.82, 0.24)
 const MARK_INVESTIGATING := Color(1.0, 0.54, 0.12)
 const MARK_ALARMED := Color(1.0, 0.25, 0.19)
@@ -79,15 +82,10 @@ var _bubble_left := 0.0
 var _stepping := false
 var _collar := false
 
-var _visual: Node3D
+var _visual: CharacterModel
 var _head: Node3D
-var _legs: Array[Node3D] = []
-var _arm_right: Node3D
-var _brows: Array[Node3D] = []
-## L'altezza delle sopracciglia a riposo, come le ha messe la scena.
-var _brow_rest: Array[float] = []
 var _hand: Node3D
-var _phone: Node3D
+var _last_position := Vector3.INF
 var _mark: Label3D
 var _bubble: Label3D
 var _body: AnimatableBody3D
@@ -124,7 +122,11 @@ func setup(shop: Shop, post: Transform3D, p_kind := ShopData.ClerkKind.DISTRACTE
 	look_down = routine.look_down if routine != null else 0.0
 	_target_down = look_down
 	_build()
+	# Il tono della pelle viene dal seed e dal posto, senza consumare numeri del generatore.
+	var tones := CharacterModel.SKIN_TONES
+	_visual.set_skin(tones[absi(hash([rng.seed if rng != null else 0, _post])) % tones.size()])
 	global_position = _post
+	brain.gasped.connect(_visual.react.bind(CharacterModel.SURPRISE))
 	brain.gasped.connect(_say.bind(GASP))
 	brain.became_suspicious.connect(_say.bind(HM))
 	brain.caught.connect(_on_caught)
@@ -177,6 +179,7 @@ func pose(at: Vector3, toward: Vector3, grab: bool) -> void:
 ## Un'interiezione sopra la testa, detta dalla scena.
 func shout(interjection: String) -> void:
 	_say(interjection)
+	_visual.react(CharacterModel.SHOUT)
 
 
 ## Fine della scena: torna tranquillo, senza sospetti. Con `at_post` è già dietro il bancone
@@ -328,6 +331,7 @@ func _say(interjection: String) -> void:
 
 func _on_caught() -> void:
 	_say(HEY)
+	_visual.react(CharacterModel.SHOUT)
 	caught.emit(self)
 
 
@@ -357,26 +361,17 @@ func _animate(delta: float) -> void:
 		_steps.play()
 		stepped.emit()
 	_last_step = foot
-	var swing := sin(_walk_phase) * 0.5 if moving else 0.0
-	_legs[0].rotation.x = swing
-	_legs[1].rotation.x = -swing
-	var on_phone := not escorting and brain.state == ClerkBrain.State.CALM \
-			and routine != null and routine.on_phone() \
-			and not moving
-	_phone.visible = on_phone
-	var arm := -swing * 0.7
-	if on_phone:
-		arm = 1.25
-	if brain.state == ClerkBrain.State.CAUGHT or _collar:
-		arm = 1.5
-	_arm_right.rotation.x = lerp_angle(_arm_right.rotation.x, arm, minf(1.0, delta * 14.0))
+	var speed := 0.0
+	if delta > 0.0 and _last_position.is_finite():
+		speed = Vector2(global_position.x - _last_position.x, global_position.z - _last_position.z).length() / delta
+	_last_position = global_position
+	_visual.set_motion(_motion(moving), speed)
+	_visual.show_phone(_visual.motion == CharacterModel.Motion.PHONE)
+	_visual.mood = _mood()
+	# Gli occhi anticipano la testa: guardano già dove si sta girando, e in basso col telefono.
+	_visual.look = Vector2(clampf(angle_difference(head_yaw, _target_yaw) * 0.015, -0.012, 0.012),
+			-0.01 * look_down)
 
-	# Flagrante e cacciata: sopracciglia aggrottate, la faccia arrabbiata (§4.2).
-	var angry := 1.0 if brain.is_alarmed() or escorting else 0.0
-	for i in _brows.size():
-		var side := -1.0 if i == 0 else 1.0
-		_brows[i].rotation.z = lerpf(_brows[i].rotation.z, side * 0.5 * angry, minf(1.0, delta * 12.0))
-		_brows[i].position.y = lerpf(_brows[i].position.y, _brow_rest[i] - 0.03 * angry, minf(1.0, delta * 12.0))
 	var alarmed := brain.is_alarmed()
 	_mark.visible = alarmed or brain.state == ClerkBrain.State.SUSPICIOUS \
 			or brain.state == ClerkBrain.State.INVESTIGATING
@@ -392,19 +387,45 @@ func _animate(delta: float) -> void:
 		_bubble.visible = false
 
 
+## Cosa fa il corpo (§4): cammina, tiene per il colletto nella cacciata, al bancone sta al
+## telefono o lavora alla cassa, il Girovago sistema lo scaffale; altrimenti è fermo.
+func _motion(moving: bool) -> CharacterModel.Motion:
+	if escorting:
+		if _collar:
+			return CharacterModel.Motion.GRAB
+		return CharacterModel.Motion.WALK if moving else CharacterModel.Motion.IDLE
+	if moving:
+		return CharacterModel.Motion.WALK
+	if brain.state != ClerkBrain.State.CALM:
+		return CharacterModel.Motion.IDLE
+	if patrol != null:
+		if patrol.step == WandererPatrol.Step.TIDY:
+			return CharacterModel.Motion.WORK
+	elif is_at_post():
+		if routine.on_phone():
+			return CharacterModel.Motion.PHONE
+		if routine.look_down >= WORK_DOWN:
+			return CharacterModel.Motion.WORK
+	return CharacterModel.Motion.IDLE
+
+
+## La faccia (guida di stile §2.1): arrabbiato nel flagrante e nella cacciata, sospettoso
+## mentre il sospetto sale o indaga (e il Curioso che ti squadra), altrimenti tranquillo.
+func _mood() -> CharacterModel.Mood:
+	if brain.is_alarmed() or escorting:
+		return CharacterModel.Mood.ANGRY
+	if brain.state == ClerkBrain.State.SUSPICIOUS or brain.state == ClerkBrain.State.INVESTIGATING \
+			or brain.glare > 0.0:
+		return CharacterModel.Mood.SUSPICIOUS
+	return CharacterModel.Mood.CALM
+
+
 func _build() -> void:
 	_visual = MODEL_SCENE.instantiate()
 	_visual.name = "Visual"
 	add_child(_visual)
-	_legs = [_visual.get_node("LegLeft"), _visual.get_node("LegRight")]
-	_arm_right = _visual.get_node("ArmRight")
-	_phone = _arm_right.get_node("Phone")
 	_head = _visual.get_node("Head")
 	_hand = _visual.get_node("Hand")
-	for brow in ["BrowLeft", "BrowRight"]:
-		var node := _head.get_node(brow) as Node3D
-		_brows.append(node)
-		_brow_rest.append(node.position.y)
 
 	# Il cono visivo parte dagli occhi e segue la testa.
 	cone = VisionCone.new()

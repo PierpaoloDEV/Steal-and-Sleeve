@@ -114,6 +114,7 @@ func test_while_walked_out_you_stay_in_front_of_the_clerk() -> void:
 	await _third_strike()
 	var closest := 99.0
 	var farthest := 0.0
+	var grabbed := false
 	while _shop.ejection != null and _shop.ejection.phase != Ejection.Phase.STEP_BACK:
 		await get_tree().physics_frame
 		if _shop.ejection != null and _shop.ejection.phase == Ejection.Phase.DRAG:
@@ -121,8 +122,12 @@ func test_while_walked_out_you_stay_in_front_of_the_clerk() -> void:
 			d.y = 0.0
 			closest = minf(closest, d.length())
 			farthest = maxf(farthest, d.length())
+			var look := _clerk().get_node("Visual") as CharacterModel
+			grabbed = grabbed or look.motion == CharacterModel.Motion.GRAB
 	assert_float(closest).is_greater(Ejection.COLLAR_DISTANCE - 0.1)
 	assert_float(farthest).is_less(Ejection.COLLAR_DISTANCE + 0.1)
+	# Ti tiene per il colletto, arrabbiato.
+	assert_bool(grabbed).is_true()
 
 
 func test_the_door_stays_shut_for_you() -> void:

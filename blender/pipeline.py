@@ -42,7 +42,7 @@ def _read_tres(name):
     values = {}
     with open(file, encoding="utf-8") as f:
         for line in f:
-            match = re.match(r"(\w+) = (.+)", line.strip())
+            match = re.match(r"([\w/]+) = (.+)", line.strip())
             if match:
                 values[match.group(1)] = match.group(2)
 
@@ -51,8 +51,10 @@ def _read_tres(name):
             return default
         return tuple(float(x) for x in re.findall(r"[-\d.]+", values[key]))
 
+    # Un ShaderMaterial (la pelle) dice il colore da mostrare in Blender in `metadata/preview_color`.
+    albedo = color("albedo_color", color("metadata/preview_color", (1, 1, 1, 1)))
     return {
-        "albedo": color("albedo_color", (1, 1, 1, 1)),
+        "albedo": albedo + (1,) * (4 - len(albedo)),
         "roughness": float(values.get("roughness", 1)),
         "metallic": float(values.get("metallic", 0)),
         "clearcoat": float(values.get("clearcoat", 0)) if "clearcoat_enabled" in values else 0,
@@ -97,17 +99,17 @@ def _activate(obj):
     obj.select_set(True)
 
 
-def rbox(size, center, bevel, mat, segments=3):
+def rbox(size, center, bevel, mat, segments=3, rot=(0, 0, 0)):
     """Scatola smussata di lato `size` centrata in `center`, con il materiale `mat` (un nome).
 
     `bevel` è il raggio dello smusso (tabella della guida di stile §1); 0 per uno spigolo
-    vivo, solo per le scatole di collisione. Il bevel non cambia l'ingombro.
+    vivo, solo per le scatole di collisione. Il bevel non cambia l'ingombro. `rot` la gira
+    (gradi) attorno al suo centro.
     """
     bpy.ops.mesh.primitive_cube_add(size=1)
     obj = bpy.context.active_object
     obj.scale = size
-    obj.location = center
-    bpy.ops.object.transform_apply(location=True, scale=True)
+    bpy.ops.object.transform_apply(scale=True)
     if bevel > 0:
         mod = obj.modifiers.new("bevel", "BEVEL")
         mod.width = bevel
@@ -116,6 +118,93 @@ def rbox(size, center, bevel, mat, segments=3):
         bpy.ops.object.modifier_apply(modifier=mod.name)
         bpy.ops.object.shade_smooth_by_angle(angle=math.radians(35))
     obj.data.materials.append(material(mat))
+    _place(obj, center, rot)
+    return obj
+
+
+def _place(obj, location, rot=(0, 0, 0)):
+    obj.rotation_euler = [math.radians(a) for a in rot]
+    obj.location = location
+    _activate(obj)
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+
+
+def ball(radii, center, mat, segments=32, rings=16, rot=(0, 0, 0)):
+    """Ellissoide liscio di semiassi `radii` (teste, mani, nasi)."""
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=rings, radius=1)
+    obj = bpy.context.active_object
+    obj.scale = radii
+    bpy.ops.object.transform_apply(scale=True)
+    obj.data.materials.append(material(mat))
+    obj.data.shade_smooth()
+    _place(obj, center, rot)
+    return obj
+
+
+def capsule(radius, length, center, mat, rot=(0, 0, 0), squash_y=1.0, segments=24, rings=12):
+    """Capsula liscia lungo Z (braccia, gambe, busto a fagiolo): `length` è il tratto dritto
+    tra le due semisfere, `squash_y` la schiaccia davanti-dietro."""
+    import bmesh
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=rings, radius=radius)
+    obj = bpy.context.active_object
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    for v in bm.verts:
+        if v.co.z > 1e-4:
+            v.co.z += length / 2
+        elif v.co.z < -1e-4:
+            v.co.z -= length / 2
+        v.co.y *= squash_y
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.materials.append(material(mat))
+    obj.data.shade_smooth()
+    _place(obj, center, rot)
+    return obj
+
+
+def cut(obj, axis, values):
+    """Taglia la mesh con piani perpendicolari all'asse `axis` (0 X, 1 Y, 2 Z) alle quote
+    `values`: servono bordi netti dove finisce un grembiule o una fascia."""
+    import bmesh
+    from mathutils import Vector
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    normal = Vector([1.0 if i == axis else 0.0 for i in range(3)])
+    for value in values:
+        co = Vector((0, 0, 0))
+        co[axis] = value
+        geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=co, plane_no=normal)
+    bm.to_mesh(obj.data)
+    bm.free()
+
+
+def shell(src, grow, keep, mat, thickness=0.01):
+    """Una pelle sopra `src`: copia ingrandita di `grow`, solo le facce dove `keep(centro)` è
+    vero, con spessore (grembiuli, fasce, cupole dei cappellini)."""
+    import bmesh
+    from mathutils import Vector
+    obj = src.copy()
+    obj.data = src.data.copy()
+    obj.data.materials.clear()
+    obj.data.materials.append(material(mat))
+    bpy.context.collection.objects.link(obj)
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    center = sum((v.co for v in bm.verts), Vector()) / len(bm.verts)
+    for v in bm.verts:
+        v.co = center + (v.co - center) * grow
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if not keep(f.calc_center_median())], context="FACES")
+    bm.to_mesh(obj.data)
+    bm.free()
+    if thickness:
+        mod = obj.modifiers.new("solid", "SOLIDIFY")
+        mod.thickness = thickness
+        mod.offset = 1
+        _activate(obj)
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+        bpy.ops.object.shade_smooth_by_angle(angle=math.radians(60))
     return obj
 
 
