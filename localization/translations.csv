@@ -4,3 +4,5 @@ MENU_PLACEHOLDER,Il gioco è in costruzione,The game is under construction,El ju
 INTERACT_GENERIC,Interagisci,Interact,Interactuar,Interagir,Benutzen,Interagir
 STEAL,Ruba,Steal,Robar,Voler,Klauen,Roubar
 POCKETS_FULL,Tasche piene: torna al tuo negozio,Pockets full: go back to your shop,Bolsillos llenos: vuelve a tu tienda,Poches pleines : retourne à ta boutique,Taschen voll: zurück zu deinem Laden,Bolsos cheios: volte para a sua loja
+PAY,Paga %s,Pay %s,Pagar %s,Payer %s,Bezahlen: %s,Pagar %s
+PAY_NOT_ENOUGH,Paga %s (hai solo %s),Pay %s (you only have %s),Pagar %s (solo tienes %s),Payer %s (tu n'as que %s),Bezahlen: %s (du hast nur %s),Pagar %s (você só tem %s)

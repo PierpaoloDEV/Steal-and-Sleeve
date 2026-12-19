@@ -4,6 +4,9 @@ extends CharacterBody3D
 ## salta e si accovaccia, sempre dalle azioni dell'Input Map, mai da tasti scritti qui.
 ## Il raggio dalla camera trova l'`Interactable` mirato e la sua azione lo usa: premendola,
 ## o tenendola premuta finché la barra si riempie se l'oggetto ha `hold_seconds`.
+## Gli `Interactable` nascosti dell'oggetto mirato (afferrare con F, §3.5 A) si usano col
+## loro tasto senza prompt. Premendo F senza niente da afferrare, la bustina in mano torna
+## sullo scaffale: si chiede al Run.
 
 ## Cambia l'oggetto mirato (null quando non miri niente).
 signal focus_changed(interactable: Interactable)
@@ -32,7 +35,9 @@ var is_sprinting := false
 var stamina := SprintStamina.new()
 var focused: Interactable = null
 var hold := HoldProgress.new()
+var _hidden: Array[Interactable] = []
 var _hold_shown := 0.0
+var _prompt_shown := ""
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -121,10 +126,21 @@ func _set_body_height(height: float) -> void:
 
 func _update_focus() -> void:
 	_ray.force_raycast_update()
-	var hit: Interactable = Interactable.find_on(_ray.get_collider()) if _ray.is_colliding() else null
+	var collider: Object = _ray.get_collider() if _ray.is_colliding() else null
+	var hit := Interactable.find_on(collider)
+	_hidden.clear()
+	for interactable in Interactable.all_on(collider):
+		if not interactable.show_prompt:
+			_hidden.append(interactable)
+	var prompt := hit.prompt_text() if hit != null else ""
 	if hit != focused:
 		focused = hit
+		_prompt_shown = prompt
 		hold.retarget(Input.is_action_pressed(_use_action()))
+		focus_changed.emit(focused)
+	elif prompt != _prompt_shown:
+		# Stesso oggetto, verbo cambiato (il prezzo, i soldi che hai): si riscrive il foglietto.
+		_prompt_shown = prompt
 		focus_changed.emit(focused)
 
 
@@ -134,6 +150,7 @@ func _use_action() -> StringName:
 
 
 func _update_use(delta: float) -> void:
+	_update_hidden_use()
 	var action := _use_action()
 	var held := Input.is_action_pressed(action)
 	if focused == null or focused.hold_seconds <= 0.0:
@@ -148,6 +165,17 @@ func _update_use(delta: float) -> void:
 	_show_hold(hold.fraction(focused.hold_seconds))
 	if done:
 		focused.interact(self)
+
+
+## Le azioni senza prompt si usano premendo il loro tasto. F a vuoto rimette giù la bustina
+## in mano: con una bustina in mano non se ne afferrano altre, quindi F non fa le due cose.
+func _update_hidden_use() -> void:
+	for target in _hidden:
+		if target.hold_seconds <= 0.0 and Input.is_action_just_pressed(target.input_action):
+			target.interact(self)
+			return
+	if Input.is_action_just_pressed("grab") and Game.run != null:
+		Game.run.put_back_held()
 
 
 func _show_hold(fraction: float) -> void:

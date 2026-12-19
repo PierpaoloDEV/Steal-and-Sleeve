@@ -14,6 +14,8 @@ const PACKS_PER_SHELF := 8
 @export var packs := 40
 ## Box nella vetrinetta alla mattina.
 @export var boxes := 0
+## Prezzo di una bustina al bancone, in centesimi (SPEC §7.1: 4 € al livello 1).
+@export var pack_price := 400
 
 
 ## Quanti scaffali servono per esporre tutte le bustine.

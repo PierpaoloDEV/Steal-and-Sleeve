@@ -3,8 +3,9 @@ extends Node3D
 ## Un negozio della città costruito dai dati (SPEC §3.7, §12.4): pavimento, muri con la porta
 ## e gli scaffali con le bustine vengono da `ShopData`, niente è piazzato a mano.
 ## L'origine è al centro del pavimento e la facciata con la porta guarda +Z.
-## La scena non tocca i dati: mirando una bustina e tenendo premuto il tasto d'interazione
-## chiede il furto al Run, e rimette gli scaffali come dice la scorta nel Run.
+## La scena non tocca i dati: chiede al Run il furto (mirando una bustina e tenendo premuto il
+## tasto d'interazione), l'acquisto (afferrandola con F e pagandola al bancone) e rimette
+## gli scaffali come dice la scorta nel Run.
 
 const SHELF_SCENE := preload("res://assets/models/shelf_small.glb")
 const WALL_HEIGHT := 3.0
@@ -35,14 +36,20 @@ const PACK_HITBOX := Vector3(0.17, 0.24, 0.14)
 const PACK_COLORS: Array[Color] = [
 	Color(0.25, 0.45, 0.85), Color(0.85, 0.3, 0.25), Color(0.95, 0.75, 0.2),
 ]
+## Il bancone sta nell'ingresso, a sinistra entrando, lontano dalla porta e dagli scaffali:
+## lungo la facciata, col lato del commesso verso la vetrina e quello dei clienti verso il fondo.
+const COUNTER_SIZE := Vector3(2.0, 1.0, 0.6)
+const COUNTER_WALL_GAP := 0.2
+const COUNTER_FRONT_GAP := 0.7
 
 var run: Run
 var index := -1
 var data: ShopData
 
 var _packs: Array[StaticBody3D] = []
-var _pockets_were_full := false
-var _stock_shown := -1
+var _counter: StaticBody3D
+## Quello che del Run si vedeva all'ultimo `_sync`: se cambia, si rimette in pari la scena.
+var _shown_state := []
 var _mesh_cache: BoxMesh
 var _material_cache: Array[StandardMaterial3D] = []
 
@@ -59,7 +66,7 @@ func setup(p_run: Run, shop_index: int) -> void:
 
 func _process(_delta: float) -> void:
 	# Lo stato si legge dal Run: la scorta può cambiare anche senza passare da qui.
-	if run != null and (run.pockets_full() != _pockets_were_full or run.shops[index].stock() != _stock_shown):
+	if run != null and _run_state() != _shown_state:
 		_sync()
 
 
@@ -109,16 +116,41 @@ static func shelf_transforms(size: Vector2, count: int) -> Array[Transform3D]:
 	return spots.slice(0, count)
 
 
+## Il bancone, dove si paga la bustina afferrata.
+func counter_body() -> StaticBody3D:
+	return _counter
+
+
+## Dove sta il bancone in un negozio di `size` metri: il centro della sua scatola.
+static func counter_position(size: Vector2) -> Vector3:
+	var half := size / 2.0
+	return Vector3(-half.x + COUNTER_WALL_GAP + COUNTER_SIZE.x / 2.0, COUNTER_SIZE.y / 2.0,
+			half.y - COUNTER_FRONT_GAP - COUNTER_SIZE.z / 2.0)
+
+
+func _run_state() -> Array:
+	return [run.pockets_full(), run.shops[index].stock(), run.held != null, run.held_shop, run.money]
+
+
 func _sync() -> void:
-	_pockets_were_full = run.pockets_full()
-	_stock_shown = run.shops[index].stock()
+	_shown_state = _run_state()
 	var shop := run.shops[index]
 	for spot in _packs.size():
 		var present := shop.has_pack(spot)
 		var body := _packs[spot]
 		body.visible = present
 		body.collision_layer = PACK_LAYER if present else 0
-		(body.get_node("Interactable") as Interactable).enabled = present and not _pockets_were_full
+		(body.get_node("Interactable") as Interactable).enabled = run.can_steal(index, spot)
+		(body.get_node("Grab") as Interactable).enabled = run.can_grab(index, spot)
+
+	var pay := _counter.get_node("Interactable") as Interactable
+	pay.enabled = run.held != null and run.held_shop == index
+	if run.money >= run.held_price():
+		pay.prompt_key = "PAY"
+		pay.prompt_args = [MoneyText.text(run.held_price())]
+	else:
+		pay.prompt_key = "PAY_NOT_ENOUGH"
+		pay.prompt_args = [MoneyText.text(run.held_price()), MoneyText.text(run.money)]
 
 
 func _on_pack_used(_by: Node, spot: int) -> void:
@@ -127,8 +159,21 @@ func _on_pack_used(_by: Node, spot: int) -> void:
 	_sync()
 
 
+func _on_pack_grabbed(_by: Node, spot: int) -> void:
+	run.grab_pack(index, spot)
+	_sync()
+
+
+func _on_counter_used(_by: Node) -> void:
+	var spot := run.held_spot
+	if run.pay_held(index):
+		EventBus.pack_bought.emit(index, spot)
+	_sync()
+
+
 func _build() -> void:
 	_build_room()
+	_build_counter()
 	var shelves := Node3D.new()
 	shelves.name = "Shelves"
 	add_child(shelves)
@@ -171,8 +216,41 @@ func _pack(spot: int, at: Vector3) -> StaticBody3D:
 	interactable.interacted.connect(_on_pack_used.bind(spot))
 	body.add_child(interactable)
 
+	# Comprare non si spiega mai (§3.5): F afferra la bustina ma non compare a schermo.
+	var grab := Interactable.new()
+	grab.name = "Grab"
+	grab.input_action = "grab"
+	grab.show_prompt = false
+	grab.interacted.connect(_on_pack_grabbed.bind(spot))
+	body.add_child(grab)
+
 	_packs.append(body)
 	return body
+
+
+func _build_counter() -> void:
+	_counter = StaticBody3D.new()
+	_counter.name = "Counter"
+	_counter.position = counter_position(data.size)
+	var mesh := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = COUNTER_SIZE
+	box.material = _flat(Color(0.55, 0.35, 0.22))
+	mesh.mesh = box
+	_counter.add_child(mesh)
+	var shape := CollisionShape3D.new()
+	var box_shape := BoxShape3D.new()
+	box_shape.size = COUNTER_SIZE
+	shape.shape = box_shape
+	_counter.add_child(shape)
+	# Il commesso non c'è ancora: si paga direttamente al bancone.
+	var pay := Interactable.new()
+	pay.name = "Interactable"
+	pay.prompt_key = "PAY"
+	pay.enabled = false
+	pay.interacted.connect(_on_counter_used)
+	_counter.add_child(pay)
+	add_child(_counter)
 
 
 func _pack_mesh() -> BoxMesh:

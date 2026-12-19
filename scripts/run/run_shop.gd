@@ -27,3 +27,8 @@ func has_pack(spot: int) -> bool:
 ## Toglie la bustina dal posto `spot`. Chi chiama ha già controllato `has_pack`.
 func take(spot: int) -> void:
 	_on_shelf[spot] = 0
+
+
+## Rimette la bustina al posto `spot`, rimasto vuoto quando è stata afferrata.
+func put_back(spot: int) -> void:
+	_on_shelf[spot] = 1
