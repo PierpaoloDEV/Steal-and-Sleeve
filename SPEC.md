@@ -4,7 +4,7 @@
 
 - **Engine:** Godot 4.8 (Forward+), GDScript
 - **Asset 3D:** Blender → export glTF (`.glb`) → Godot
-- **Stile grafico:** low-poly, colori piatti, poche texture (palette), leggibilità prima di tutto
+- **Stile grafico:** cartoon 3D curato, forme morbide e smussate, materiali condivisi al posto delle texture, leggibilità prima di tutto (§1, guida di stile in `docs/art-style.md`)
 - **Piattaforma:** PC (mouse + tastiera), 1280×720 base, scalabile. Niente controller nella prima versione (§10.1)
 - **Lingue:** vedi §11
 - **Stato attuale della cartella:** progetto Godot vuoto con una scena di esempio (`scenes/main.tscn`, cubo cliccabile). Verrà sostituita.
@@ -16,6 +16,13 @@
 Il giocatore ha un piccolo negozio all'inizio di una strada piena di negozi di carte collezionabili, e zero soldi. Il tono è leggero e comico: commessi impiccioni, carte dai nomi assurdi, un pickup scassato, clienti strambi. Nessuna violenza: se vieni scoperto ti cacciano e ti chiudono la porta in faccia, niente di più.
 
 Le carte **non** si ispirano a nessun brand esistente: sono generate proceduralmente (nomi, creature, rarità, valori) — vedi §7.
+
+**Stile grafico** (approvato sul prototipo di #90; le regole complete, con le immagini, sono nella **guida di stile** [`docs/art-style.md`](docs/art-style.md)):
+- **Cartoon 3D curato:** forme morbide, ogni spigolo smussato, proporzioni un po' esagerate (le cose che si usano sono più grandi del vero), silhouette chiare. Leggibilità prima di tutto: da 5 m capisci cos'è un oggetto e dove guarda un commesso.
+- **Materiali che si distinguono** (plastica, tessuto, legno, vernice, metallo, stagnola, vetro, carta), presi da una libreria condivisa; niente texture dipinte su mobili e personaggi (§13).
+- **Personaggi a fagiolo** con testa grande, cappellino con visiera e nasone per leggere dove guardano. La **faccia è dipinta sulla pelle da uno shader**: occhi con pupille, palpebre, sopracciglia e bocca, con tre espressioni (tranquillo, sospettoso, arrabbiato) guidate dallo stato del commesso (§4.2). Niente visiere nere né occhi luminosi.
+- **Ogni negozio ha il colore del suo livello** su divisa, insegna e parti verniciate, e si arricchisce salendo (dal legno chiaro della bottega al metallo e neon del Megastore).
+- **Luce calda d'interno** con ombre morbide, occlusione ambientale, illuminazione indiretta, bagliore e tonemapping AgX; la qualità "Bassa" li spegne e la scena resta leggibile.
 
 ---
 
@@ -85,7 +92,7 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 | 3ª | Castello | Borgo di montagna |
 | 4ª e successive | Isola privata (stesso prezzo della 3ª, come la difficoltà) | Città tropicale |
 
-**I modellini della Mensola dei trofei** sono low-poly, con il materiale condiviso come tutto il resto (§13), su una basetta di legno con una **targhetta**: nome della città e giorno dell'acquisto. Quando la mensola è piena si aggiunge un ripiano. Dalla 4ª città le isole sono tutte uguali: le distingue solo la targhetta.
+**I modellini della Mensola dei trofei** sono nello stile del resto del gioco, con i materiali condivisi (§13), su una basetta di legno con una **targhetta**: nome della città e giorno dell'acquisto. Quando la mensola è piena si aggiunge un ripiano. Dalla 4ª città le isole sono tutte uguali: le distingue solo la targhetta.
 
 ### 2.2 Il primo giorno: il Foglietto
 **Regola:** il gioco dice **cosa** fare e con **quale tasto**, mai come farlo bene. Nessun suggerimento su commessi, richiami, specchi, acquisti, Album o Radar: il giocatore li scopre da solo, e i richiami valgono da subito.
@@ -979,7 +986,7 @@ I nomi della prima città sono scritti a mano. Nella tabella i chi sono sempre n
 - **Nome**: parola inventata da sillabe (uguale in tutte le lingue) + titolo tradotto dal tema del set (es. "Brontolauro il Furibondo" / "Brontolauro the Furious"). Dentro un set nessun nome inventato si ripete.
 - **Titoli: 10 per set**, 5 legati al chi ("Mai Lessato") e 5 al dove ("senza Ascensore"), così si rimescolano anche loro nelle altre città (§7.1). Sono 110 in tutto; ognuno torna su circa 12 carte del set.
 - **Frasi buffe:** solo le **Segrete e Leggendarie della prima città** (122 carte) hanno una frase comica scritta a mano, che si legge nell'Album (§7.4) e non sulla carta, dove non c'è spazio. Nessuna carta ha effetti o mosse: nel gioco non si combatte.
-- **Creatura/illustrazione**: modellino 3D low-poly assemblato da parti modulari modellate in Blender, su una pedana con lo sfondo del set.
+- **Creatura/illustrazione**: modellino 3D assemblato da parti modulari modellate in Blender, su una pedana con lo sfondo del set. **Segue il cartoon del resto del gioco** (decisione con l'utente, #91): parti smussate, materiali condivisi colorati con la palette del set, al massimo ~3.000 triangoli per creatura così la foto resta nei tempi qui sotto; occhi e bocche possono essere modelli o la faccia a shader dei personaggi con un'espressione fissa (guida di stile §7). Scartato il low-poly a colori piatti: le creature sarebbero sembrate di un altro gioco.
   - **Parti comuni a tutti i set:** 8 corpi, 8 paia di occhi, 8 bocche, 8 corna/orecchie (32 modelli), più pose delle braccia, motivo sul corpo, sopracciglia e proporzioni variabili.
   - **Parti proprie di ogni set:** 5 accessori da mettere in testa, 1 sfondo e la palette di colori. Un set della prima città costa quindi 6 modelli (66 in tutto); nelle città successive si rimescolano (§7.1).
   - La rarità **non** cambia la creatura.
@@ -987,7 +994,7 @@ I nomi della prima città sono scritti a mano. Nella tabella i chi sono sempre n
 
   | Set del livello | Stile | Illustrazione | Cornice | Bustina |
   |---|---|---|---|---|
-  | 1 | **Classico** | low-poly a colori piatti | linea scura semplice | pellicola a strisce con saldature in alto e in basso |
+  | 1 | **Classico** | cartoon a colori pieni, come il mondo | linea scura semplice | pellicola a strisce con saldature in alto e in basso |
   | 2 | **Fumetto** | contorni neri, puntini di retino | vignetta storta, bordo bianco e nero | copertina di un albo, fascia del titolo obliqua, scoppio "5 CARTE!" |
   | 3 | **Pixel** | pixel grossi (64 per lato), pochi colori | a gradini, da videogioco | scatola con gli angoli a gradini, scritte a pixel |
   | 4 | **Neon** | fondo scuro, creatura con gli spigoli luminosi | tubo al neon del colore della rarità, su fascia nera | pellicola nera con il nome come insegna al neon |
@@ -1779,7 +1786,9 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 res://
 ├─ assets/
 │  ├─ models/        # .glb da Blender (negozi, scaffali, pickup, personaggi, nastri…)
-│  ├─ textures/      # palette, icone
+│  ├─ materials/     # libreria dei materiali condivisi (§13)
+│  ├─ environments/  # preset di luce: strada di giorno e di sera, interni
+│  ├─ textures/      # decalcomanie, icone
 │  ├─ audio/
 │  └─ fonts/
 ├─ data/             # Resource .tres: set di carte, potenziamenti, negozi, clienti, DifficultyCurve
@@ -1910,26 +1919,30 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 
 ## 13. Pipeline Blender → Godot
 
-- Modellazione **low-poly**, materiali a tinta unita o con una **texture palette** condivisa (un'unica immagine 256×256 di colori, UV mappate sui quadratini).
+Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nella guida di stile [`docs/art-style.md`](docs/art-style.md); qui c'è come un modello arriva nel gioco.
+
+- **Modellazione cartoon smussata:** bevel su ogni spigolo e *Shade smooth by angle*, nel budget di triangoli della guida di stile (§1 della guida).
+- **Materiali condivisi, niente texture per gli oggetti.** In Blender ogni parte usa un materiale **chiamato come uno della libreria** `res://assets/materials/` (plastica, plastica lucida, tessuto, legno, vernice, metallo, stagnola, vetro, carta, gomma, emissivo, intonaco, più i 2–3 materiali del colore del negozio). All'import uno script (`EditorScenePostImport`, predefinito per tutte le scene in `[importer_defaults]` di `project.godot`) **sostituisce ogni materiale con quello condiviso dello stesso nome**, così nessun modello si porta dietro copie; un nome sconosciuto dà un avviso. Per ridipingere un negozio si cambiano 2–3 materiali, non i modelli. La libreria la costruisce #92.
+- **Texture solo per decalcomanie e dettagli** che uno shader non sa fare. Piastrelle, scacchi e facce sono shader (`res://assets/shaders/`); le scritte sono `Label3D`, così si traducono.
 - Scala: 1 unità Blender = 1 m; asse forward coerente; origine alla base dell'oggetto.
 - Export **glTF binario (`.glb`)** in `res://assets/models/` → Godot importa automaticamente.
 - Usare i **suffissi di import di Godot** per le collisioni: `-col` (mesh + collisione), `-colonly` (solo collisione), `-convcol` (convessa).
 - Nomi oggetti in inglese snake_case (`shelf_small`, `counter`, `display_case`, `pickup_truck`).
-- Personaggi: corpo a "fagiolo"/capsula stilizzato con poche animazioni (idle, walk, point/"EHI!", push-out, unpack al banco).
+- **Personaggi:** corpo a fagiolo con **scheletro condiviso** (~15 ossa: radice, bacino, busto, testa, braccia e gambe a tre ossa, niente dita), testa con il perno al collo, faccia dipinta dallo shader della faccia (parametri `expression`, `blink`, `look`, niente blend shape). Animazioni esportate nel `.glb` con nomi fissi (fermo, cammina, gira la testa, guarda il telefono/la cassa, sorpresa, richiamo "EHI!", prende per il colletto, spinge fuori, spacchetta al banco) e guidate in Godot da un `AnimationTree`. La pipeline la fissa il commesso (#95).
 - Il retrobottega va modellato a **moduli** (pareti, pavimento a piastrelle della griglia) così si allarga a ogni livello senza rifare il modello.
+- **Luce:** preset riusabili (`Environment` + luci) in `res://assets/environments/` per strada di giorno, strada di sera, interni dei negozi, tuo negozio e retrobottega (#93); tonemapping AgX, ombre morbide in qualità Media/Alta.
 
 **Verificato con una prova reale (Blender 5.3.1 → Godot 4.8):**
-- Export: `export_format='GLB'`, `export_yup=True`, `export_apply=True` (modificatori applicati), `export_image_format='NONE'` (la palette **non** va dentro i `.glb`).
+- Export: `export_format='GLB'`, `export_yup=True`, `export_apply=True` (modificatori applicati), `export_image_format='NONE'` (nessuna immagine dentro i `.glb`: Godot ne estrarrebbe una copia per ogni modello).
 - Scala 1:1 e origine alla base arrivano intatte. Assi: Blender (x, y, z) → Godot (x, z, −y); il lato che in Blender guarda verso −Y (vista frontale) in Godot guarda verso +Z, cioè il "fronte" dei modelli di Godot.
 - Suffissi: `-col` → mesh + `StaticBody3D` con forma concava; `-colonly` → solo `StaticBody3D` concavo (anche figlio di un'altra mesh); `-convcol` → mesh + forma convessa. Il suffisso sparisce dal nome del nodo (`shelf_small-col` → `shelf_small`).
-- **Palette unica:** se la texture è incorporata nel `.glb`, Godot ne estrae una copia per ogni modello. Quindi: una sola `res://assets/textures/palette.png`, un solo materiale `res://assets/materials/palette.tres` (filtro *Nearest*), e uno script di import (`res://scripts/import/palette_post_import.gd`, un `EditorScenePostImport`) che sostituisce ogni materiale chiamato `palette` con quello condiviso. Lo script è impostato come predefinito per tutte le scene importate (`[importer_defaults]` in `project.godot`), così vale per ogni nuovo `.glb` senza toccarlo a mano.
-- In Blender il materiale si chiama `palette` e la texture usa l'interpolazione *Closest*; le UV di ogni faccia puntano al centro di un quadratino della palette.
+- **Sostituzione dei materiali per nome all'import:** provata con un solo materiale condiviso (`res://scripts/import/palette_post_import.gd`, la prima prova della pipeline di #44); #92 la estende a tutta la libreria e toglie la vecchia palette di prova.
 - I sorgenti `.blend` stanno **fuori** da `res://` (per esempio in `blender/` alla radice del repo), altrimenti Godot prova a importarli da solo.
 - L'import funziona anche headless (`godot --headless --path . --import`), quindi la pipeline può girare in CI.
-- Nel progetto: gli script in `blender/` (vedi `blender/README.md`) rifanno palette e modelli; i test in `test/import/` controllano materiale condiviso, suffissi, assi e scala.
+- Nel progetto: gli script in `blender/` (vedi `blender/README.md`) rifanno i modelli; i test in `test/import/` controllano materiali condivisi, suffissi, assi e scala.
+- **Prestazioni** (prototipo di #90, 1080p, RX 6800 XT): 5,5–7,6 ms di GPU con tutti gli effetti, ~1 ms senza; quasi tutto è delle ombre morbide in qualità Ultra (~4,8 ms), SSAO + SSIL + bagliore insieme < 1 ms.
 
-**Lista asset iniziale (MVP):** scaffale, bancone, vetrinetta con anta, specchio antitaccheggio, porta del negozio, facciata negozio (modulare con insegna), il tuo negozio (locale + retrobottega), scivolo, deposito, banco da lavoro, album su leggio, bacheca, polaroid, scatola delle foto, foglietto, lavagnetta dei traguardi, strada/marciapiede, pickup, bustina, box, chiave, personaggio commesso.
-**Dopo:** Ferramenta Industriale, nastro (dritto e curva), baia di carico, scrivania, braccio meccanico, smistatori, cassetta carte, espositori, clienti, corriere in bici, drone, veicoli (furgone, camion, tir, elicottero, UFO, astronave).
+**Asset da produrre:** l'elenco completo, per personaggi, negozi per livello, città, tuo negozio, retrobottega e carte, è nella guida di stile (§8). Ogni asset arriva con la sua scena visiva (§12.6).
 
 ---
 
@@ -1959,6 +1972,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 
 **Decise:**
 - Prima persona.
+- Stile grafico cartoon 3D curato, approvato sul prototipo di #90: forme smussate, materiali condivisi al posto della palette, faccia dei personaggi dipinta da shader con tre espressioni, colore del negozio per livello, luce d'interno con ombre morbide e AgX. Anche le creature delle carte seguono il cartoon (parti modulari smussate, ≤ 3.000 triangoli). Regole nella guida di stile `docs/art-style.md` (§1, §7.2, §13).
 - Il tuo negozio a inizio strada; tasche svuotate nello Scivolo, o consegnate a Corriere e Droni (§3.4, §9.5.1). Niente scivoli a metà strada.
 - Veicolo di vendita nel retrobottega: vendita manuale con conferma in qualunque momento; vendita automatica con la Centralina (§5.2, §5.3).
 - Scala dei veicoli: pickup → furgone → camion → tir → elicottero → UFO → astronave (§5.2).
@@ -2016,7 +2030,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Notorietà: quantità fissa per l'obiettivo finale più un bonus velocità a fasce di giorni; niente in più per chi resta a fare soldi (§9.8).
 - Il valore delle carte sale da solo con la Notorietà guadagnata, +15% a punto fino a ×12, e i prezzi dei negozi lo seguono (§9.8).
 - 12 bonus permanenti da 62 punti in tutto, quasi sempre pezzi avuti in anticipo; si spende solo al cambio città, poi resta la Statua (§9.8).
-- Aspetto delle carte: colore della rarità su tutta la carta più stelle, creature 3D low-poly da parti modulari; Full art solo per Segrete e Leggendarie; errori di stampa come dati sbagliati, non segnalati (§7.2).
+- Aspetto delle carte: colore della rarità su tutta la carta più stelle, creature 3D cartoon da parti modulari, smussate e con i materiali condivisi; Full art solo per Segrete e Leggendarie; errori di stampa come dati sbagliati, non segnalati (§7.2).
 - Apertura delle bustine a mano: strappo con il mouse, carte normali distribuite da sole, scalata delle stelle sulla carta dello slot raro; raffica con freno da Ultra rara in su (§6.2).
 - Bustina da 3 Comuni, un jolly che può dare qualunque rarità e uno slot raro; Bustina d'oro 1 su 1.000 con 5 carte almeno Ultra rare (§7.2).
 - Olografiche 4% di tutte le carte, Full art 5% di Segrete e Leggendarie, errori di stampa 1 su 1.000, cumulabili (§7.2).
@@ -2055,7 +2069,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - Coop fino a 4 giocatori fuori dalla prima versione, ma l'architettura resta adatta (§12.2).
 - Menu e HUD nello stile Cartoleria: carta, post-it e nastro adesivo, scritto a mano con segni e timbri rossi; i pezzi cadono storti e si raddrizzano, i numeri si riscrivono con un tremolio (§10).
 - Resoconto serale: uno scontrino unico stampato riga per riga (bottino, incassi e totale, notizie, eventi speciali, in tendenza), circa 8 s; timbro "RECORD!" con il record di prima; Spazio stampa tutto, poi strappa lo scontrino e si passa alla sera (§5.5).
-- Città dopo la prima: stessa pianta e distanze, cambia solo l'esterno secondo un tema legato all'obiettivo (provincia, mare, montagna, tropicale dalla 4ª); in fondo alla strada sempre un cancello con agente e termometro; nomi inventati uguali in tutte le lingue; un brano della strada per tema; modellini low-poly con targhetta sulla Mensola dei trofei, isole uguali dalla 4ª (§2.1, §3.1).
+- Città dopo la prima: stessa pianta e distanze, cambia solo l'esterno secondo un tema legato all'obiettivo (provincia, mare, montagna, tropicale dalla 4ª); in fondo alla strada sempre un cancello con agente e termometro; nomi inventati uguali in tutte le lingue; un brano della strada per tema; modellini con targhetta sulla Mensola dei trofei, isole uguali dalla 4ª (§2.1, §3.1).
 
 **Aperte:**
 - Nessuna al momento.

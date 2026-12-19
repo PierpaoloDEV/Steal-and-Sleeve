@@ -1,0 +1,185 @@
+# Guida di stile — Steal&Sleeve
+
+> Direzione approvata dall'utente il 2026-12-19 (#90) sul prototipo `prototype/cartoon-style` (commit 3b79d9e). Questa guida vale per **tutto** quello che si vede nel gioco: mondo, personaggi, negozi, retrobottega e creature delle carte. Lo SPEC rimanda qui (§1, §7.2, §13).
+
+**In una riga:** cartoon 3D curato, forme morbide e smussate, materiali che si distinguono al tatto (plastica, tessuto, legno, metallo, vernice), luce d'interno calda con ombre morbide. Niente texture dipinte per gli oggetti, niente palette unica. **La leggibilità viene prima di tutto:** da 5 m devi capire cos'è un oggetto e dove guarda un commesso.
+
+| | |
+|---|---|
+| ![Angolo di negozio](art-style/1_angolo.png) | ![Espressioni del commesso](art-style/2_espressioni.png) |
+| L'angolo di negozio con tutti gli effetti | Tranquillo, sospettoso, arrabbiato |
+| ![Scaffale](art-style/3_scaffale.png) | ![Bancone](art-style/4_bancone.png) |
+| Scaffale con le bustine di stagnola | Bancone con cassa e campanello |
+
+Senza effetti, per confronto (la forma deve reggere anche così, è la qualità grafica "Bassa"):
+
+![Senza effetti](art-style/1_angolo_senza_effetti.png)
+
+---
+
+## 1. Forme
+
+- **Niente spigoli vivi.** Ogni scatola ha un **bevel** (modificatore *Bevel*, `segments = 3`, *Clamp overlap* attivo) e lo *Shade smooth by angle* a 35° (40° per i cilindri). Raggio del bevel in proporzione alla grandezza:
+
+  | Oggetto | Esempi | Raggio del bevel |
+  |---|---|---|
+  | Piccolo (< 20 cm) | bustina, targhetta, chiave, campanello | 0,5–1 cm |
+  | Medio (20 cm – 1 m) | cassa, ripiani, box, scarpe | 1–2 cm |
+  | Grande (> 1 m) | scaffale, bancone, macchinari, veicoli | 2–4 cm |
+  | Architettura | muri, cornici, marciapiedi | 1–2 cm solo sugli spigoli che si vedono |
+
+- **Proporzioni un po' esagerate**, mai realistiche: le cose che si usano (maniglie, pulsanti, campanello, chiavi) sono **più grandi del vero di circa 1,5 volte**, così si vedono e si mirano.
+- **Silhouette prima dei dettagli:** un oggetto si riconosce dalla sagoma nera. Pochi dettagli grossi, non tanti piccoli.
+- **Budget di triangoli** (misurato nel prototipo, regge decine di personaggi a schermo):
+
+  | Cosa | Triangoli |
+  |---|---|
+  | Personaggio | ≤ 12.000 (LOD ~3.000 per la folla della Fiera) |
+  | Mobile grande (scaffale, bancone, macchinario) | ≤ 4.000 |
+  | Oggetto piccolo (bustina, box, chiave) | ≤ 600 |
+  | Kit di pareti di un angolo di negozio | ≤ 10.000 |
+  | Creatura di una carta (corpo + parti) | ≤ 3.000 |
+
+- Le cose ripetute tante volte (bustine sugli scaffali, carte a terra) vanno in `MultiMeshInstance3D` con il colore per istanza.
+
+## 2. Personaggi
+
+Tutti i personaggi (commessi, controllori, clienti, Banda, agente immobiliare, il ladro nelle Polaroid) seguono le stesse regole; cambiano proporzioni, vestiti e colori.
+
+- **Corpo a fagiolo:** busto a capsula schiacciata, gambe e braccia a capsula, **niente dita** (mano a pallina), scarpe a scatola smussata. Si deforma bene con uno scheletro semplice.
+- **Proporzioni:** alto ~1,65 m, testa grande (~0,44 m, circa **1 testa ogni 3,8**). Il commesso è il riferimento; i clienti variano altezza (±15%) e pancia, la Banda è più bassa e magra, il controllore più alto e squadrato.
+- **Testa come nodo separato** con il perno al collo: il cono visivo la segue (§4 dello SPEC), e gira prima del corpo.
+- **Cappellino con visiera** e **nasone**: servono a leggere **da lontano dove guarda**, anche di spalle. Ogni personaggio che sorveglia li ha; i clienti possono avere altri copricapi, ma sempre uno che punta in avanti.
+- **Divisa del colore del negozio:** grembiule (o gilet), cappellino e targhetta riprendono il colore del negozio (§5). Camicia crema, pantaloni blu scuro, scarpe scure: la base è sempre neutra, il colore del negozio spicca.
+- **Scheletro condiviso** da ~15 ossa: radice, bacino, busto, testa, 2 × (spalla, gomito, mano), 2 × (anca, ginocchio, piede). I nomi delle ossa e delle animazioni sono fissati in #95 e scritti in `blender/README.md`.
+
+### 2.1 La faccia
+
+**Niente visiera nera né occhi luminosi** (scartati dall'utente). La faccia è **dipinta sulla pelle della testa da uno shader** (forme a distanza, nessuna texture, nessuna UV): occhi bianchi con pupille e un riflesso, palpebre, sopracciglia e bocca. Lo shader del prototipo è `prototypes/cartoon_style/face.gdshader` sul branch del prototipo.
+
+Parametri dello shader, guidati dal codice:
+
+| Parametro | Valori | Cosa fa |
+|---|---|---|
+| `expression` | 0 tranquillo, 1 sospettoso, 2 arrabbiato | forma di palpebre, sopracciglia e bocca |
+| `blink` | 0–1 | chiude le palpebre (sbattere ogni 3–6 s, a caso) |
+| `look` | vec2 in metri | sposta le pupille verso dove guarda |
+| `skin` | colore | tono della pelle |
+
+Le espressioni e quando si usano (stati di §4.2 dello SPEC):
+
+| Espressione | Com'è | Stato del commesso |
+|---|---|---|
+| **Tranquillo** | occhi aperti, sorriso | Distratto, Girovago, al telefono o alla cassa |
+| **Sospettoso** | palpebre basse, un sopracciglio alzato, sguardo di lato, bocca storta | Curioso, sospetto che sale, indaga |
+| **Arrabbiato** | sopracciglia a V, palpebre inclinate, broncio | flagrante, richiamo, cacciata |
+
+- Le espressioni **non** usano blend shape: cambiano solo i parametri dello shader. Il cambio dura ~0,15 s (interpolato), così non scatta.
+- **Toni della pelle:** almeno 6, dal chiaro allo scuro, scelti dal seed del personaggio; nessun tono è legato a un ruolo.
+
+## 3. Materiali condivisi
+
+Al posto della palette 256×256 c'è una **libreria di materiali condivisi** in `res://assets/materials/` (la costruisce #92). In Blender ogni parte usa un materiale **chiamato come uno della libreria**; all'import Godot lo sostituisce con quello condiviso, così non nascono copie. Un nome sconosciuto dà un avviso.
+
+| Famiglia | Ruvidità | Metallo | Altro | Esempi |
+|---|---|---|---|---|
+| **Plastica** | 0,3–0,4 | 0 | clearcoat 0,3 per la plastica lucida | cassa, pulsanti, box, targhette, giocattoli |
+| **Tessuto** | 0,8–0,9 | 0 | — | vestiti, cappellini, tende, tendoni |
+| **Legno** | 0,45–0,55 | 0 | clearcoat 0,4 per il legno scuro verniciato | scaffali, bancone, pavimenti, casse |
+| **Vernice** | 0,45 | 0 | — | parti dipinte del colore del negozio, insegne |
+| **Metallo** | 0,25–0,3 | 1 | acciaio, oro, ottone, rame | gambe dei mobili, campanello, macchinari, chiavi |
+| **Stagnola** | 0,28 | 0,85 | colore per istanza | la pellicola delle bustine |
+| **Vetro** | 0,05 | 0 | trasparente o leggermente emissivo | vetrine, finestre, lampade |
+| **Carta** | 0,6 | 0 | — | etichette, cartelli, Foglietto, Polaroid |
+| **Gomma** | 0,7 | 0 | — | scarpe, ruote, nastri trasportatori |
+| **Emissivo** | — | — | energia 1,5–6 | schermi, lampadine, insegne al neon |
+| **Intonaco** | 0,95 | 0 | — | muri, soffitti |
+
+- **Colori della base** (dal prototipo): pelle `#f2c29b`, camicia `#ece6d6`, pantaloni `#3d4a6e`, scarpe `#33303b`, legno chiaro `#d8a06a`, legno scuro `#8a5a3b`, plastica crema `#f4ead2`, plastica scura `#3a3644`, acciaio `#c8ccd4`, oro `#e6c069`, intonaco `#f2e3cb`, boiserie `#5e8f7c`, cornici `#fbf3e1`.
+- **Il colore del negozio** (§5) sta in **2–3 materiali** per negozio: `paint_shop`, `fabric_shop`, `plastic_shop`. Per ridipingere un negozio si cambiano solo quelli.
+- **Texture solo dove servono davvero:** decalcomanie (§4) e dettagli che lo shader non sa fare. Piastrelle, scacchi, faccia: shader. Nessuna texture dipinta su mobili o personaggi.
+
+## 4. Insegne, scritte e decalcomanie
+
+- **Le scritte sono `Label3D`** (o `Label` nella UI), mai dipinte in una texture: così si traducono (§11 dello SPEC) e restano nitide. Font del gioco, contorno scuro sottile se lo sfondo è chiaro.
+- **Le scritte nel mondo sono poche e grandi:** un'insegna ha al massimo 2 righe; da 10 m si legge.
+- **Insegne dei negozi:** pannello di vernice del colore del negozio con cornice smussata crema, nome del negozio in `Label3D`. Dal livello 4 l'insegna è luminosa (emissivo), al Megastore è al neon.
+- **Decalcomanie** (`Decal` di Godot) per: loghi inventati sui poster, adesivi degli smistatori (§6.4), sporco leggero sui marciapiedi, crepe. Mai brand esistenti.
+- **Le bustine** sono stagnola del colore del set con un'etichetta di carta crema; il nome del set è una `Label3D` solo quando la bustina è grande (in mano, sul banco), sugli scaffali basta il colore.
+
+## 5. Colori per negozio e per livello
+
+Ogni negozio ha **un colore principale** che sta su divisa del commesso, insegna, parti verniciate degli scaffali e tende. Il colore dipende dal **livello** del negozio, così si riconosce da fuori quanto è sorvegliato. Il livello cambia anche **i materiali**: più sale, più il negozio è ricco.
+
+| Livello | Colore principale | Materiali e arredo |
+|---|---|---|
+| 1 | verde acqua `#2f9c8c` | legno chiaro, intonaco, una lampada; bottega di quartiere |
+| 2 | arancio `#e07a3a` | legno chiaro e qualche plastica, vetrina più grande |
+| 3 | lampone `#c8507e` | legno scuro verniciato, pavimento a scacchi, specchio antitaccheggio |
+| 4 | blu petrolio `#2b5f86` | plastica lucida e metallo, insegna luminosa, vetrine dei box |
+| 5 | bordeaux `#8c2f4a` con rifiniture in oro | legno scuro, ottone, moquette; negozio di lusso |
+| 6 — Megastore | giallo `#f2c230` su nero `#22202a` | metallo, vetro e neon; scaffali alti, luce fredda da centro commerciale |
+
+- **Mai usare come colore principale di un negozio i colori puri delle rarità** (grigio, verde, blu, viola, rosso, oro delle carte, §7.2 dello SPEC): sulla strada il colore dice il livello, sulla carta la rarità, e non si devono confondere.
+- **Due negozi vicini dello stesso livello** si distinguono per insegna, tende e arredo esterno (dehors, aiuola, parcheggetto), non per colore.
+- **Ferramenta Industriale:** grigio e giallo da cantiere, metallo e lamiera, l'unica con le luci accese la sera.
+- **Il tuo negozio:** crema e legno, colore d'accento **rosso pomodoro** `#d9483b` (cartello APERTO/CHIUSO, grembiule del tuo commesso). Cresce con il retrobottega ma resta riconoscibile.
+- **Temi delle città** (§3.1 dello SPEC) cambiano solo l'esterno: provincia (intonaci caldi, tegole), mare (bianco e azzurro, legno sbiancato), montagna (pietra grigia, legno scuro, tetti spioventi), tropicale (colori accesi, legno chiaro, palme).
+
+## 6. Luce
+
+Effetti del prototipo (Forward+): **ombre morbide**, **SSAO**, **SSIL**, **bagliore**, tonemapping **AgX**, MSAA 4×. Le ombre morbide in qualità Ultra costano ~4,8 ms: nel gioco qualità **Media o Alta**, ombre solo sulle luci principali. SSAO + SSIL + bagliore insieme costano meno di 1 ms. I preset li costruisce #93 in `res://assets/environments/`.
+
+| Preset | Cielo e ambiente | Luce principale | Note |
+|---|---|---|---|
+| **Strada di giorno** | cielo azzurro chiaro, ambiente freddo leggero | sole caldo (`#ffebcc`, ~2,4) con ombre morbide | nebbia leggerissima in fondo alla strada, la villa si staglia |
+| **Strada di sera** | cielo blu scuro con l'ultimo arancio all'orizzonte | lampioni caldi; solo Ferramenta e tuo negozio illuminati da dentro | finestre dei negozi chiusi spente; bagliore più forte su insegne e lampioni |
+| **Interno dei negozi** | ambiente `#c7d1f2` a 0,38, esposizione 1,05 | lampade a sospensione calde (`#ffdba8`, ~1,6) con ombre; sole dalla vetrina | è il preset del prototipo; al Megastore luce più fredda e uniforme |
+| **Tuo negozio e retrobottega** | ambiente neutro | lampade calde nel locale, neon freddi nel retrobottega | il retrobottega diventa magazzino: luce da capannone ai livelli alti |
+
+- **Tonemapping sempre AgX**: tiene i colori saturi senza bruciarli.
+- **Il passaggio giorno→sera** interpola tra i due preset della strada, senza scatti.
+- **Qualità "Bassa"** spegne SSAO, SSIL, bagliore e ombre morbide: la scena deve restare leggibile (vedi lo screenshot senza effetti).
+
+## 7. Creature delle carte
+
+**Decisione (con l'utente, 2026-12-19):** le creature seguono il **cartoon leggero**. Restano le **stesse parti modulari** di §7.2 dello SPEC (8 corpi, 8 paia di occhi, 8 bocche, 8 corna/orecchie, 5 accessori per set), ma:
+
+- **smussate** come il resto del mondo (bevel e smooth, raggi della tabella del §1);
+- con i **materiali condivisi** (plastica, tessuto, metallo…) colorati con la **palette del set** invece di colori piatti;
+- **occhi e bocche** possono essere modelli o la faccia dipinta dallo shader dei personaggi (§2.1), con un'espressione fissa scelta dal seed;
+- **≤ 3.000 triangoli** per creatura, così la foto della carta resta nei tempi di §7.2 (20–45 ms).
+
+Gli stili Fumetto, Pixel, Neon e Schizzo restano **filtri** sulla foto della creatura; il Museo cambia solo i materiali (marmo tinto, oro). Lo stile **Classico** diventa "cartoon a colori pieni" invece di "low-poly a colori piatti".
+
+## 8. Asset del mondo da produrre
+
+Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visiva** (§12.6 dello SPEC): stessi nomi dei `Marker3D`, stesso ingombro, logica e test non si toccano. ✅ = c'è già un modello o una scena segnaposto da rifare nel nuovo stile.
+
+**Personaggi** (scheletro condiviso, faccia a shader)
+- commesso ✅ (#95, il primo, fissa la pipeline), controllore, clienti (3–4 corpi × colori), membri della Banda, agente immobiliare, il tuo commesso, il corriere in bici
+- animazioni comuni: fermo, cammina, gira la testa, guarda telefono/cassa, sorpresa, richiamo ("EHI!"), prende per il colletto, spinge fuori, spacchetta al banco
+
+**Negozi da svaligiare** (un kit per livello, 6 livelli)
+- interno `shop_interior_l<n>` ✅ e facciata `shop_facade_l<n>` ✅ per ogni livello, porta del negozio ✅
+- scaffale piccolo ✅, scaffale grande, bancone con cassa ✅, vetrinetta con anta e serratura, specchio antitaccheggio ✅, telecamera, bustina ✅, box, chiave
+- arredo esterno: dehors con tavolini, aiuola, parcheggetto, tende, insegne (normale, luminosa, neon)
+- Fiera: tendone, bancarelle, manifesto "Prossima Fiera"
+
+**Città** (un set di esterni per tema: provincia, mare, montagna, tropicale)
+- strada, marciapiedi, lampioni, vicoletti, cartello Affittasi ✅, recinzione "Lavori in corso", nastro con palloncini
+- edifici di bordo, collinetta e villa ✅ (e yacht, castello, isola per gli altri temi), cancello con agente e cartellone a termometro
+- Ferramenta Industriale, Via delle fumetterie (facciate piccole e colorate), Galleria coperta, piazza della Fiera
+- veicoli: pickup, furgone, camion, tir, elicottero, UFO, astronave; drone
+
+**Il tuo negozio** ✅ (locale e retrobottega, da rifare)
+- Scivolo ✅, Cartello APERTO/CHIUSO ✅, bancone con il tuo commesso, espositori per i clienti, Deposito
+- banco da lavoro, album su leggio, Bacheca con Polaroid e scatola delle foto, Foglietto, Lavagnetta dei traguardi, Mensola dei trofei con i modellini, tablet
+
+**Retrobottega / magazzino** (a moduli, cresce fino al capannone)
+- kit di pareti e pavimento a piastrelle della griglia per ogni livello, porte, baia di carico
+- nastro (dritto e curva), scrivania, sbustatore, braccio meccanico, splitter, smistatori (per rarità, programmabile con adesivi), Raccoglitore, cassetta delle carte, Duplicatore, Centralina di spedizione
+- garage ed eliporto
+
+**Carte**
+- 32 parti comuni delle creature + 5 accessori e 1 sfondo per ognuno degli 11 set della prima città (§7.2 dello SPEC)
