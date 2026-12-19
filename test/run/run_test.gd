@@ -22,3 +22,12 @@ func test_new_game_starts_broke_with_the_starting_shops() -> void:
 	for shop in run.shops:
 		assert_int(shop.data.level).is_equal(1)
 		assert_int(shop.stock()).is_equal(shop.data.packs)
+
+
+func test_shops_always_get_the_same_names_in_order() -> void:
+	var run := Run.new_game()
+	assert_str(run.shops[0].shop_name).is_equal("Il Mazzo")
+	assert_str(run.shops[1].shop_name).is_equal("Carte & Co.")
+	# Dopo l'ultimo nome della lista si ricomincia dal primo.
+	assert_str(RunShop.name_for(RunShop.NAMES.size())).is_equal("Il Mazzo")
+	assert_str(RunShop.name_for(RunShop.NAMES.size() + 1)).is_equal("Carte & Co.")

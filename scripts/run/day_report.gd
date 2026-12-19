@@ -10,9 +10,9 @@ extends RefCounted
 ## riquadro a stelle degli eventi speciali, saluto in fondo.
 enum Kind { HEAD, ROW, RULE, TOTAL, STAR, FOOTER }
 ## Come si legge il numero di una riga: un conteggio ("143"), soldi ("34,20 €"), soldi spesi
-## ("-8 €"), una percentuale con la freccia ("▲ +28%"), il negozio col suo indice nel Run
-## ("Negozio 2", finché i negozi non avranno un nome).
-enum Value { COUNT, MONEY, SPENT, TREND, SHOP }
+## ("-8 €"), una percentuale con la freccia ("▲ +28%"); TEXT è una scritta già pronta in
+## `value_text`, come il nome del negozio.
+enum Value { COUNT, MONEY, SPENT, TREND, TEXT }
 
 ## Nessun record battuto su questa riga.
 const NO_RECORD := -1
@@ -27,8 +27,8 @@ var vehicle_income := 0
 var customers_income := 0
 var auction_income := 0
 var spent_at_counter := 0
-## NOTIZIE: i negozi da cui sei stato cacciato oggi, come indici nel Run.
-var ejected_from: Array[int] = []
+## NOTIZIE: i nomi dei negozi da cui sei stato cacciato oggi, nell'ordine delle cacciate.
+var ejected_from: Array[String] = []
 ## Eventi speciali dopo l'ultimo resoconto: la carta migliore di ogni Bustina d'oro
 ## ({"card": nome, "rarity": chiave di traduzione}) e i set completati nell'album.
 var gold_packs: Array[Dictionary] = []
@@ -47,7 +47,7 @@ func total() -> int:
 
 ## Le righe dello scontrino, nell'ordine di stampa (§5.5). Ogni riga è un dizionario con
 ## `kind` (Kind), `text` (chiave di traduzione), `arg` (il nome della carta in tendenza),
-## `value` e `value_kind` (Value), `detail` (seconda riga dei riquadri a stelle: `[nome,
+## `value` e `value_kind` (Value), `value_text` (per TEXT), `detail` (seconda riga dei riquadri a stelle: `[nome,
 ## chiave della rarità]` per la Bustina d'oro, `[nome del set, ""]`) e `record_before`.
 func lines() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
@@ -71,7 +71,9 @@ func lines() -> Array[Dictionary]:
 	if not ejected_from.is_empty():
 		out.append(_head("REPORT_NEWS"))
 		for shop in ejected_from:
-			out.append(_row("REPORT_EJECTED_FROM", shop, Value.SHOP))
+			var line_shop := _row("REPORT_EJECTED_FROM", 0, Value.TEXT)
+			line_shop.value_text = shop
+			out.append(line_shop)
 	for gold in gold_packs:
 		out.append({"kind": Kind.STAR, "text": "REPORT_GOLD_PACK",
 				"detail": [gold.get("card", ""), gold.get("rarity", "")]})

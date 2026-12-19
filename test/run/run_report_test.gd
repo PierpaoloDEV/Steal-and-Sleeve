@@ -71,7 +71,7 @@ func test_ejections_go_in_the_news_one_per_shop() -> void:
 	for i in RunShop.MAX_STRIKES:
 		run.catch_red_handed(0)
 	_end_day_at_home(run)
-	assert_array(run.report.ejected_from).contains_exactly([1, 0])
+	assert_array(run.report.ejected_from).contains_exactly(["Carte & Co.", "Il Mazzo"])
 
 
 func test_closing_the_report_leaves_the_evening_as_it_is() -> void:

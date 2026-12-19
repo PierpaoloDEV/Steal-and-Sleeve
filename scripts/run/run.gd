@@ -184,7 +184,7 @@ func empty_pockets() -> int:
 
 ## Apre un negozio con la scorta piena e ne restituisce l'indice in `shops`.
 func add_shop(data: ShopData) -> int:
-	shops.append(RunShop.new(data))
+	shops.append(RunShop.new(data, RunShop.name_for(shops.size())))
 	return shops.size() - 1
 
 
@@ -309,7 +309,8 @@ func _make_report() -> DayReport:
 	out.day = day
 	out.packs_home = packs_home_today
 	out.spent_at_counter = spent_at_counter_today
-	out.ejected_from = ejected_today.duplicate()
+	for shop in ejected_today:
+		out.ejected_from.append(shops[shop].shop_name)
 	if best_packs_home > 0 and out.packs_home > best_packs_home:
 		out.packs_record_before = best_packs_home
 	best_packs_home = maxi(best_packs_home, out.packs_home)

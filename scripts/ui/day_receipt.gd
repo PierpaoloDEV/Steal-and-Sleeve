@@ -39,7 +39,7 @@ var _lines: VBoxContainer
 var _hint_box: PanelContainer
 var _hint: Label
 ## Le righe stampate, nell'ordine: `node`, `start`, `count` (quanto sale il numero),
-## `value_label`, `value`, `value_kind`, `stamp` (nodo del timbro o null), `stamp_at`.
+## `value_label`, `value`, `value_kind`, `text` (la scritta delle righe TEXT), `stamp` (nodo del timbro o null), `stamp_at`.
 var _printed: Array[Dictionary] = []
 ## Il tempo di stampa trascorso e quando lo scontrino è finito.
 var _t := 0.0
@@ -157,7 +157,9 @@ func _refresh() -> void:
 	for line in _printed:
 		var node: Control = line.node
 		node.visible = _t >= line.start
-		if line.value_label != null:
+		if line.value_kind == DayReport.Value.TEXT:
+			(line.value_label as Label).text = line.text
+		elif line.value_label != null:
 			var done := 1.0 if line.count <= 0.0 else clampf((_t - line.start) / line.count, 0.0, 1.0)
 			var eased := 1.0 - (1.0 - done) * (1.0 - done)
 			var shown: int = line.value if done >= 1.0 else roundi(line.value * eased)
@@ -215,7 +217,7 @@ func _fill() -> void:
 ## Il nodo di una riga e quanto ci mette a stamparsi.
 func _line(line: Dictionary) -> Dictionary:
 	var entry := {"node": null, "start": 0.0, "step": ROW_SECONDS, "count": 0.0,
-			"value_label": null, "value": 0, "value_kind": DayReport.Value.COUNT,
+			"value_label": null, "value": 0, "value_kind": DayReport.Value.COUNT, "text": "",
 			"stamp": null, "stamp_at": 0.0}
 	match line.kind:
 		DayReport.Kind.HEAD:
@@ -249,8 +251,9 @@ func _line(line: Dictionary) -> Dictionary:
 			entry.value = line.value
 			entry.value_kind = line.value_kind
 			entry.value_label = right
-			if line.value_kind == DayReport.Value.SHOP:
+			if line.value_kind == DayReport.Value.TEXT:
 				entry.count = 0.0
+				entry.text = line.get("value_text", "")
 			else:
 				entry.count = TOTAL_SECONDS if total else ROW_SECONDS
 			entry.step = TOTAL_SECONDS if total else ROW_SECONDS
@@ -269,8 +272,6 @@ func _value_text(value: int, kind: DayReport.Value) -> String:
 			return MoneyText.text(-value)
 		DayReport.Value.TREND:
 			return ("▲ +%d%%" if value >= 0 else "▼ %d%%") % value
-		DayReport.Value.SHOP:
-			return tr("SHOP_NUMBER") % (value + 1)
 	return MoneyText.thousands(value)
 
 

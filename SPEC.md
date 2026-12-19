@@ -1455,6 +1455,8 @@ Il primo gadget: miri una bustina lontana, tieni premuto **E** come sempre e que
 
 **Le nuove vie non si comprano.** Con 8 negozi la prima strada è piena: le espansioni ai retrobottega 5 e 6 aprono ciascuna una **nuova via**, gratis e **a sorpresa** (il tablet non la annuncia). Sono due traverse con 6 lotti ciascuna e un tema solo estetico: la **Via delle fumetterie** (retrobottega 5) e la **Galleria** (retrobottega 6), con in fondo la piazza della Fiera (§3.1). Si pagano solo i negozi che ci aggiungi.
 
+**I nomi dei negozi.** Ogni negozio ha un nome fisso, preso in ordine da una lista di 10, sempre la stessa: Il Mazzo, Carte & Co., Pianeta Carte, Jolly Carte, Il Collezionista, Mondo Figurine, Carta Vincente, Asso Pigliatutto, Il Doppione, Bottega delle Carte. L'11° negozio riprende dal primo nome: con più di 10 negozi i nomi si ripetono, e va bene così. Sono nomi propri e non si traducono. Li usa il resoconto serale ("Cacciato da Il Mazzo", §5.5).
+
 ### 9.5 Banda e trasporto (aiuti in strada, una tantum)
 Due cose separate, che lavorano da sole senza che tu le chiami; nel tablet stanno nel filtro **Banda**.
 

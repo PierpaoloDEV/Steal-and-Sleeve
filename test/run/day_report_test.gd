@@ -30,7 +30,7 @@ func test_a_rich_day_prints_every_group_in_order() -> void:
 	report.customers_income = 61200
 	report.auction_income = 185000
 	report.spent_at_counter = 800
-	report.ejected_from = [1, 0]
+	report.ejected_from = ["Carte & Co.", "Il Mazzo"]
 	report.gold_packs = [{"card": "Il Portinaio Supremo", "rarity": "RARITY_LEGENDARY"}]
 	report.sets_completed = ["Il Condominio"]
 	report.trends = [{"card": "Gatto del 3° piano", "percent": 28},
@@ -46,9 +46,9 @@ func test_a_rich_day_prints_every_group_in_order() -> void:
 	])
 	var lines := report.lines()
 	# Un negozio per riga, nell'ordine delle cacciate.
-	assert_int(lines[11].value).is_equal(1)
-	assert_int(lines[12].value).is_equal(0)
-	assert_int(lines[11].value_kind).is_equal(DayReport.Value.SHOP)
+	assert_str(lines[11].value_text).is_equal("Carte & Co.")
+	assert_str(lines[12].value_text).is_equal("Il Mazzo")
+	assert_int(lines[11].value_kind).is_equal(DayReport.Value.TEXT)
 	assert_array(lines[13].detail).contains_exactly(["Il Portinaio Supremo", "RARITY_LEGENDARY"])
 	assert_str(lines[16].arg).is_equal("Gatto del 3° piano")
 	assert_int(lines[17].value).is_equal(-24)
