@@ -13,6 +13,8 @@ signal focus_changed(interactable: Interactable)
 ## Cambia la barra dell'azione da tenere premuta, da 0 (vuota o nascosta) a 1.
 signal hold_changed(fraction: float)
 
+## Il gruppo in cui si trova il giocatore.
+const GROUP := &"player"
 const WALK_SPEED := 4.0
 const SPRINT_SPEED := 7.0
 ## Accovacciati si va a metà della camminata (§10.1).
@@ -47,6 +49,8 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 
 func _ready() -> void:
+	# I commessi lo trovano così, per guardarlo.
+	add_to_group(GROUP)
 	_ray.add_exception(self)
 	focus_changed.connect($Hud/InteractionPrompt.show_for)
 	hold_changed.connect($Hud/InteractionPrompt.show_progress)
@@ -70,6 +74,24 @@ func _unhandled_input(event: InputEvent) -> void:
 func look(relative: Vector2) -> void:
 	rotate_y(-relative.x * mouse_sensitivity)
 	_head.rotation.x = clampf(_head.rotation.x - relative.y * mouse_sensitivity, -PI / 2 + 0.05, PI / 2 - 0.05)
+
+
+## Dove sono gli occhi adesso: i coni dei commessi cercano la testa (§4.1), più bassa
+## da accovacciati.
+func eyes() -> Vector3:
+	return _head.global_position
+
+
+## Se sta rubando: la barra del furto sulla bustina mirata si sta riempiendo.
+func is_stealing() -> bool:
+	return focused != null and focused.is_theft and hold.fraction(focused.hold_seconds) > 0.0
+
+
+## La bustina gli scappa di mano (flagrante, §4.2): la barra si svuota e per rubare
+## ancora il tasto va mollato e ripremuto.
+func cancel_steal() -> void:
+	hold.retarget(true)
+	_show_hold(0.0)
 
 
 ## La velocità a terra in questo istante, in m/s.
@@ -109,8 +131,8 @@ func _update_crouch(delta: float) -> void:
 	elif is_crouching and _can_stand_up():
 		is_crouching = false
 		_set_body_height(STAND_HEIGHT)
-	var eyes := CROUCH_EYES if is_crouching else STAND_EYES
-	_head.position.y = move_toward(_head.position.y, eyes, EYES_SPEED * delta)
+	var eyes_height := CROUCH_EYES if is_crouching else STAND_EYES
+	_head.position.y = move_toward(_head.position.y, eyes_height, EYES_SPEED * delta)
 
 
 ## Sotto un ripiano basso si resta giù anche lasciando il tasto.

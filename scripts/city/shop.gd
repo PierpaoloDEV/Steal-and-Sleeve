@@ -3,9 +3,12 @@ extends Node3D
 ## Un negozio della città costruito dai dati (SPEC §3.7, §12.4): pavimento, muri con la porta
 ## e gli scaffali con le bustine vengono da `ShopData`, niente è piazzato a mano.
 ## L'origine è al centro del pavimento e la facciata con la porta guarda +Z.
+## Ci mette anche i commessi (§4.4), gli specchi antitaccheggio (§4.1) e la griglia su cui i
+## commessi trovano la strada tra scaffali e bancone.
 ## La scena non tocca i dati: chiede al Run il furto (mirando una bustina e tenendo premuto il
 ## tasto d'interazione), l'acquisto (afferrandola con F e pagandola al bancone) e rimette
-## gli scaffali come dice la scorta nel Run.
+## gli scaffali come dice la scorta nel Run. Quando un commesso ti coglie in flagrante chiede
+## al Run il richiamo e rimanda la bustina sullo scaffale.
 
 const SHELF_SCENE := preload("res://assets/models/shelf_small.glb")
 const WALL_HEIGHT := 3.0
@@ -41,13 +44,28 @@ const PACK_COLORS: Array[Color] = [
 const COUNTER_SIZE := Vector3(2.0, 1.0, 0.6)
 const COUNTER_WALL_GAP := 0.2
 const COUNTER_FRONT_GAP := 0.7
+## Il commesso sta tra il bancone e la vetrina, a questa distanza dal bancone.
+const CLERK_COUNTER_GAP := 0.35
+## La griglia dei percorsi: lato di una cella e spazio da lasciare attorno agli ostacoli.
+const PATH_CELL := 0.25
+const PATH_CLEARANCE := 0.3
+## Gli specchi: uno sopra uno scaffale ogni tre, a quest'altezza, inclinati verso il basso.
+const MIRROR_EVERY := 3
+const MIRROR_HEIGHT := 2.45
+const MIRROR_TILT := deg_to_rad(25.0)
+## La bustina del flagrante vola dalla tua mano al commesso e poi sullo scaffale.
+const FLY_TO_CLERK := 0.35
+const FLY_TO_SHELF := 0.5
 
 var run: Run
 var index := -1
 var data: ShopData
+var clerks: Array[Clerk] = []
 
 var _packs: Array[StaticBody3D] = []
 var _counter: StaticBody3D
+var _grid := AStarGrid2D.new()
+var _player_inside := false
 ## Quello che del Run si vedeva all'ultimo `_sync`: se cambia, si rimette in pari la scena.
 var _shown_state := []
 var _mesh_cache: BoxMesh
@@ -68,6 +86,42 @@ func _process(_delta: float) -> void:
 	# Lo stato si legge dal Run: la scorta può cambiare anche senza passare da qui.
 	if run != null and _run_state() != _shown_state:
 		_sync()
+	_track_player()
+
+
+## Se `point` (nel mondo) è dentro il negozio, tra i suoi muri.
+func contains(point: Vector3) -> bool:
+	var local := to_local(point)
+	var half := data.size / 2.0
+	return absf(local.x) < half.x and absf(local.z) < half.y
+
+
+## La strada a terra da `from` a `to` (nel mondo) che gira attorno a scaffali e bancone:
+## i punti da raggiungere uno dopo l'altro, l'ultimo il più vicino possibile a `to`.
+func path(from: Vector3, to: Vector3) -> PackedVector3Array:
+	var points := PackedVector3Array()
+	var start := _nearest_free(_cell_of(to_local(from)))
+	var goal := _nearest_free(_cell_of(to_local(to)))
+	if start == Vector2i(-1, -1) or goal == Vector2i(-1, -1):
+		return points
+	var cells := _grid.get_id_path(start, goal, true)
+	for i in range(1, cells.size()):
+		points.append(to_global(_cell_center(cells[i])))
+	var end := to_local(to)
+	end.y = 0.0
+	if not _grid.is_point_solid(_cell_of(end)):
+		# L'ultima cella porta proprio dove si voleva andare.
+		if not points.is_empty():
+			points.remove_at(points.size() - 1)
+		points.append(to_global(end))
+	return points
+
+
+## Dove sta il commesso al bancone: dietro il bancone, guardando verso il negozio (-Z).
+func clerk_post() -> Transform3D:
+	var counter := counter_position(data.size)
+	return Transform3D(Basis.IDENTITY,
+			Vector3(counter.x, 0, counter.z + COUNTER_SIZE.z / 2.0 + CLERK_COUNTER_GAP))
 
 
 ## Il corpo della bustina al posto `spot`.
@@ -178,7 +232,8 @@ func _build() -> void:
 	shelves.name = "Shelves"
 	add_child(shelves)
 	var spot := 0
-	for t in shelf_transforms(data.size, data.shelf_count()):
+	var placed := shelf_transforms(data.size, data.shelf_count())
+	for t in placed:
 		var shelf: Node3D = SHELF_SCENE.instantiate()
 		shelf.transform = t
 		shelves.add_child(shelf)
@@ -187,6 +242,162 @@ func _build() -> void:
 				if spot < data.packs:
 					shelf.add_child(_pack(spot, Vector3(x, y, PACK_Z)))
 				spot += 1
+	_build_paths(placed)
+	_build_mirrors(placed)
+	_build_clerks()
+
+
+## Dove vanno gli specchi: sopra uno scaffale ogni `MIRROR_EVERY`, contando dal secondo, alti
+## e inclinati verso la corsia. Ogni trasformazione guarda col suo +Z verso il negozio.
+static func mirror_transforms(shelves: Array[Transform3D]) -> Array[Transform3D]:
+	var spots: Array[Transform3D] = []
+	for i in shelves.size():
+		if i % MIRROR_EVERY != 1 and not (shelves.size() == 1 and i == 0):
+			continue
+		var shelf := shelves[i]
+		var tilted := shelf.basis * Basis(Vector3.RIGHT, MIRROR_TILT)
+		spots.append(Transform3D(tilted, shelf.origin + Vector3(0, MIRROR_HEIGHT, 0)))
+	return spots
+
+
+func _build_mirrors(shelves: Array[Transform3D]) -> void:
+	var mirrors := Node3D.new()
+	mirrors.name = "Mirrors"
+	add_child(mirrors)
+	for t in mirror_transforms(shelves):
+		var mirror := AntiTheftMirror.new()
+		mirror.transform = t
+		mirrors.add_child(mirror)
+
+
+func _build_clerks() -> void:
+	for kind in data.clerks:
+		var clerk := Clerk.new()
+		clerk.name = "Clerk%d" % clerks.size()
+		add_child(clerk)
+		clerk.setup(self, clerk_post())
+		clerk.caught.connect(_on_clerk_caught)
+		clerks.append(clerk)
+
+
+## La griglia dei percorsi: pavimento a celle, con scaffali, bancone e muri allargati di
+## `PATH_CLEARANCE` perché il commesso non ci strusci contro.
+func _build_paths(shelves: Array[Transform3D]) -> void:
+	var cells := Vector2i(floori(data.size.x / PATH_CELL), floori(data.size.y / PATH_CELL))
+	_grid.region = Rect2i(Vector2i.ZERO, cells)
+	_grid.cell_size = Vector2.ONE * PATH_CELL
+	_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	_grid.update()
+	var obstacles: Array[Rect2] = []
+	for t in shelves:
+		obstacles.append(_footprint(t, Vector2(1.2, SHELF_DEPTH)))
+	var counter := counter_position(data.size)
+	obstacles.append(_footprint(Transform3D(Basis.IDENTITY, counter), Vector2(COUNTER_SIZE.x, COUNTER_SIZE.z)))
+	var half := data.size / 2.0
+	for x in cells.x:
+		for y in cells.y:
+			var center := _cell_center(Vector2i(x, y))
+			var p := Vector2(center.x, center.z)
+			var solid := absf(p.x) > half.x - PATH_CLEARANCE or absf(p.y) > half.y - PATH_CLEARANCE
+			for rect in obstacles:
+				if rect.grow(PATH_CLEARANCE).has_point(p):
+					solid = true
+					break
+			_grid.set_point_solid(Vector2i(x, y), solid)
+
+
+## L'ingombro a terra (x, z) di una scatola larga `size` messa con la trasformazione `t`.
+static func _footprint(t: Transform3D, size: Vector2) -> Rect2:
+	var rect := Rect2()
+	var first := true
+	for corner in [Vector3(-1, 0, -1), Vector3(1, 0, -1), Vector3(-1, 0, 1), Vector3(1, 0, 1)]:
+		var p: Vector3 = t * (corner * Vector3(size.x, 0, size.y) / 2.0)
+		if first:
+			rect = Rect2(Vector2(p.x, p.z), Vector2.ZERO)
+			first = false
+		else:
+			rect = rect.expand(Vector2(p.x, p.z))
+	return rect
+
+
+func _cell_of(local: Vector3) -> Vector2i:
+	var half := data.size / 2.0
+	return Vector2i(floori((local.x + half.x) / PATH_CELL), floori((local.z + half.y) / PATH_CELL))
+
+
+func _cell_center(cell: Vector2i) -> Vector3:
+	var half := data.size / 2.0
+	return Vector3((cell.x + 0.5) * PATH_CELL - half.x, 0, (cell.y + 0.5) * PATH_CELL - half.y)
+
+
+## La cella libera più vicina a `cell`; (-1, -1) se non ce n'è.
+func _nearest_free(cell: Vector2i) -> Vector2i:
+	var region := _grid.region
+	cell = cell.clamp(region.position, region.end - Vector2i.ONE)
+	for radius in maxi(region.size.x, region.size.y):
+		var best := Vector2i(-1, -1)
+		var best_distance := INF
+		for dx in range(-radius, radius + 1):
+			for dy in range(-radius, radius + 1):
+				if maxi(absi(dx), absi(dy)) != radius:
+					continue
+				var c := cell + Vector2i(dx, dy)
+				if region.has_point(c) and not _grid.is_point_solid(c):
+					var d := Vector2(dx, dy).length()
+					if d < best_distance:
+						best = c
+						best_distance = d
+		if best != Vector2i(-1, -1):
+			return best
+	return Vector2i(-1, -1)
+
+
+## Entrando e uscendo dal negozio lo si dice sull'EventBus: l'HUD mostra i suoi richiami.
+func _track_player() -> void:
+	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
+	var inside := player != null and data != null and contains(player.global_position)
+	if inside == _player_inside:
+		return
+	_player_inside = inside
+	if inside:
+		EventBus.shop_entered.emit(index)
+	else:
+		EventBus.shop_left.emit(index)
+
+
+## Flagrante (§4.2): la bustina che stavi rubando ti scappa di mano, vola al commesso e torna
+## sullo scaffale; il negozio prende un richiamo. Le bustine in tasca restano tue.
+func _on_clerk_caught(clerk: Clerk) -> void:
+	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
+	if player == null:
+		return
+	var spot := _packs.find(player.focused.get_parent()) if player.focused != null else -1
+	player.cancel_steal()
+	if run.catch_red_handed(index):
+		EventBus.caught_red_handed.emit(index, run.shops[index].strikes)
+	if spot >= 0:
+		_fly_back(spot, player, clerk)
+
+
+func _fly_back(spot: int, player: Player, clerk: Clerk) -> void:
+	var real := _packs[spot].get_child(0) as MeshInstance3D
+	var ghost := MeshInstance3D.new()
+	ghost.name = "FlyingPack"
+	ghost.mesh = real.mesh
+	ghost.material_override = real.material_override
+	ghost.top_level = true
+	add_child(ghost)
+	var look := -player.global_basis.z
+	ghost.global_position = player.eyes() + look * 0.45 + Vector3(0, -0.15, 0)
+	real.visible = false
+	var tween := create_tween()
+	tween.tween_property(ghost, "global_position", clerk.hand_position(), FLY_TO_CLERK) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(ghost, "global_position", real.global_position, FLY_TO_SHELF) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_callback(func() -> void:
+		real.visible = true
+		ghost.queue_free())
 
 
 func _pack(spot: int, at: Vector3) -> StaticBody3D:
@@ -213,6 +424,7 @@ func _pack(spot: int, at: Vector3) -> StaticBody3D:
 	interactable.name = "Interactable"
 	interactable.prompt_key = "STEAL"
 	interactable.hold_seconds = STEAL_SECONDS
+	interactable.is_theft = true
 	interactable.interacted.connect(_on_pack_used.bind(spot))
 	body.add_child(interactable)
 
@@ -243,7 +455,16 @@ func _build_counter() -> void:
 	box_shape.size = COUNTER_SIZE
 	shape.shape = box_shape
 	_counter.add_child(shape)
-	# Il commesso non c'è ancora: si paga direttamente al bancone.
+	# La cassa, a sinistra del commesso: ci guarda quando batte gli scontrini (§4.4).
+	var register := MeshInstance3D.new()
+	register.name = "Register"
+	var register_box := BoxMesh.new()
+	register_box.size = Vector3(0.4, 0.25, 0.35)
+	register_box.material = _flat(Color(0.3, 0.32, 0.36))
+	register.mesh = register_box
+	register.position = Vector3(-COUNTER_SIZE.x / 2.0 + 0.35, COUNTER_SIZE.y / 2.0 + 0.125, 0)
+	_counter.add_child(register)
+	# Si paga al bancone, mirandolo.
 	var pay := Interactable.new()
 	pay.name = "Interactable"
 	pay.prompt_key = "PAY"

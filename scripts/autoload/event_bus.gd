@@ -10,3 +10,13 @@ signal pack_stolen(shop: int, spot: int)
 ## in tasca come "comprata". Comprare non è un furto: niente sospetto né `pack_stolen`.
 @warning_ignore("unused_signal")
 signal pack_bought(shop: int, spot: int)
+## Il giocatore è entrato nel negozio `shop` (l'HUD mostra i richiami di quel negozio).
+@warning_ignore("unused_signal")
+signal shop_entered(shop: int)
+## Il giocatore è uscito dal negozio `shop`.
+@warning_ignore("unused_signal")
+signal shop_left(shop: int)
+## Colto in flagrante nel negozio `shop`: "EHI!", la bustina torna sullo scaffale e il
+## negozio ha `strikes` richiami su 3. Le bustine in tasca restano tue.
+@warning_ignore("unused_signal")
+signal caught_red_handed(shop: int, strikes: int)

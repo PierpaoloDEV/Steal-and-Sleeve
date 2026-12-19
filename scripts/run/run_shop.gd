@@ -2,8 +2,14 @@ class_name RunShop
 extends RefCounted
 ## Un negozio della città nel Run: il suo livello e quali posti degli scaffali hanno ancora
 ## la bustina (SPEC §3.7). Il posto `i` è lo stesso che la scena mette sullo scaffale.
+## Tiene anche i richiami presi lì (§4.3): sono del negozio, non del singolo commesso.
+
+## I richiami sono sempre 3, qualunque sia il livello del negozio (§4.3).
+const MAX_STRIKES := 3
 
 var data: ShopData
+## Richiami presi oggi in questo negozio, da 0 a `MAX_STRIKES`.
+var strikes := 0
 
 var _on_shelf := PackedByteArray()
 
@@ -32,3 +38,16 @@ func take(spot: int) -> void:
 ## Rimette la bustina al posto `spot`, rimasto vuoto quando è stata afferrata.
 func put_back(spot: int) -> void:
 	_on_shelf[spot] = 1
+
+
+## Un richiamo in più (flagrante). False, senza cambiare niente, se sono già tutti presi.
+func add_strike() -> bool:
+	if strikes >= MAX_STRIKES:
+		return false
+	strikes += 1
+	return true
+
+
+## I richiami si azzerano ogni giornata (§4.3).
+func reset_strikes() -> void:
+	strikes = 0

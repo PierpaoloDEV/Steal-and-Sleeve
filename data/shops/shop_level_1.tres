@@ -9,3 +9,4 @@ size = Vector2(8, 8)
 packs = 40
 boxes = 0
 pack_price = 400
+clerks = Array[int]([0])

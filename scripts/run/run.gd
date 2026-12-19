@@ -102,6 +102,15 @@ func pay_held(shop: int) -> bool:
 	return true
 
 
+## Colto in flagrante nel negozio `shop` (SPEC §4.2, §4.3): +1 richiamo del negozio.
+## Le bustine in tasca restano tue; quella che stavi rubando non ha mai lasciato lo
+## scaffale. Restituisce false, senza cambiare niente, se i richiami sono già tutti presi.
+func catch_red_handed(shop: int) -> bool:
+	if shop < 0 or shop >= shops.size():
+		return false
+	return shops[shop].add_strike()
+
+
 func _hands_free_for(shop: int, spot: int) -> bool:
 	return held == null and shop >= 0 and shop < shops.size() and shops[shop].has_pack(spot) \
 			and not pockets_full()

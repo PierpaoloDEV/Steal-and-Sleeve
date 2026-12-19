@@ -24,6 +24,9 @@ var prompt_args: Array = []
 @export var enabled := true
 ## Spento, l'azione funziona ma non compare a schermo.
 @export var show_prompt := true
+## Acceso, usarlo è un furto: mentre la barra si riempie i commessi possono coglierti sul
+## fatto (§4.1).
+@export var is_theft := false
 
 
 ## Il tasto attuale dell'azione, "E" con i comandi di default.
