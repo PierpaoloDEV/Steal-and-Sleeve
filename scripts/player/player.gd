@@ -68,7 +68,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not locked:
 		look(event.screen_relative)
-	elif event is InputEventMouseButton and event.pressed:
+	elif event is InputEventMouseButton and event.pressed and not locked:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 

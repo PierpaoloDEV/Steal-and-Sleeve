@@ -113,3 +113,22 @@ CARD_TITLE_CON_6,dell'Assemblea,of the Meeting,de la Junta,de l'Assemblée,der V
 CARD_TITLE_CON_7,del Sottoscala,under the Stairs,de Bajo la Escalera,sous l'Escalier,unter der Treppe,de Baixo da Escada
 CARD_TITLE_CON_8,del Pianerottolo,of the Landing,del Rellano,du Palier,vom Treppenabsatz,do Corredor
 CARD_TITLE_CON_9,col Citofono Rotto,with the Broken Intercom,del Telefonillo Roto,à l'Interphone Cassé,mit Kaputter Sprechanlage,do Interfone Quebrado
+RARITY_COMMON,Comune,Common,Común,Commune,Gewöhnlich,Comum
+RARITY_UNCOMMON,Non comune,Uncommon,Poco común,Peu commune,Ungewöhnlich,Incomum
+RARITY_RARE,Rara,Rare,Rara,Rare,Selten,Rara
+RARITY_ULTRA_RARE,Ultra rara,Ultra rare,Ultrarrara,Ultra rare,Ultraselten,Ultrarrara
+RARITY_SECRET,Segreta,Secret,Secreta,Secrète,Geheim,Secreta
+RARITY_LEGENDARY,Leggendaria,Legendary,Legendaria,Légendaire,Legendär,Lendária
+SETTING_BURST_STOP,La raffica al banco si ferma da,Burst opening at the bench stops at,La ráfaga en el banco se detiene desde,La rafale à l'établi s'arrête à partir de,Die Serie an der Werkbank stoppt ab,A rajada na bancada para a partir de
+OPEN_PACKS,Apri le bustine,Open packs,Abrir sobres,Ouvrir les boosters,Packs öffnen,Abrir pacotes
+TAKE_BUNDLE,Prendi il mazzetto,Take the bundle,Coger el montón,Prendre la pile,Stapel nehmen,Pegar o maço
+PUT_BACK_BUNDLE,Rimetti il mazzetto nel vassoio,Put the bundle back in the tray,Devolver el montón a la bandeja,Remettre la pile dans le plateau,Stapel zurück in die Ablage,Devolver o maço à bandeja
+BENCH_TEAR,Trascina il mouse verso destra per strappare (o fai clic),Drag the mouse to the right to tear (or click),Arrastra el ratón a la derecha para rasgar (o haz clic),Glisse la souris vers la droite pour déchirer (ou clique),Zieh die Maus nach rechts zum Aufreißen (oder klick),Arraste o mouse para a direita para rasgar (ou clique)
+BENCH_COLLECT,Clic: tutto nel vassoio,Click: everything into the tray,Clic: todo a la bandeja,Clic : tout dans le plateau,Klick: alles in die Ablage,Clique: tudo na bandeja
+BENCH_BURST,[%s] tieni premuto: raffica,[%s] hold: burst,[%s] mantén pulsado: ráfaga,[%s] maintiens : rafale,[%s] gedrückt halten: Serie,[%s] segure: rajada
+BENCH_BURST_STOPPED,Raffica fermata: lascia e ripremi [%s],Burst stopped: release and press [%s] again,Ráfaga detenida: suelta y vuelve a pulsar [%s],Rafale arrêtée : relâche et réappuie sur [%s],Serie gestoppt: loslassen und [%s] erneut drücken,Rajada parada: solte e aperte [%s] de novo
+BENCH_LEAVE,[%s] Alzati,[%s] Stand up,[%s] Levántate,[%s] Se lever,[%s] Aufstehen,[%s] Levantar
+BENCH_EMPTY,Il deposito è vuoto,The storage is empty,El depósito está vacío,Le dépôt est vide,Das Lager ist leer,O depósito está vazio
+BENCH_LEFT,Bustine nel deposito: %d,Packs in storage: %d,Sobres en el depósito: %d,Boosters dans le dépôt : %d,Packs im Lager: %d,Pacotes no depósito: %d
+NEW_CARD,NUOVA!,NEW!,¡NUEVA!,NOUVELLE !,NEU!,NOVA!
+HOLO_CARD,olografica,holo,holográfica,holographique,holografisch,holográfica

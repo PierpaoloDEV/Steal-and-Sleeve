@@ -5,6 +5,8 @@ extends Node3D
 ## verso -Z. Qui ci sono le cose che si usano e quello che dice se sei a casa.
 ## - Lo **Scivolo** (§3.4), appena dentro la porta: "[E] Svuota tasche" manda le bustine
 ##   nel Deposito del retrobottega. Si usa sempre, di giorno e di sera.
+## - Il **banco da lavoro** (§6.2, `Workbench`), nel retrobottega: di sera ci si siede ad
+##   aprire le bustine del Deposito, e dal suo vassoio si prende il mazzetto.
 ## - Il **Cartello** sulla vetrina (§2): dice APERTO di giorno e CHIUSO dalla chiusura in poi.
 ##   Di sera lo si gira su APERTO, dopo una conferma che chiede la città (`open_requested`).
 ## Di giorno nel tuo negozio si può usare solo lo Scivolo; tutto il resto è della sera e
@@ -25,6 +27,7 @@ const OPEN_GREEN := Color(0.15, 0.5, 0.2)
 var run: Run
 var chute: StaticBody3D
 var open_sign: StaticBody3D
+var workbench: Workbench
 
 var _building: Node3D
 ## Gli angoli opposti dello spazio dentro i muri, nello spazio di questo nodo.
@@ -33,7 +36,7 @@ var _inside_max := Vector3.ZERO
 var _sign_words: Array[Label3D] = []
 
 
-## Alza l'edificio e ci mette Scivolo e Cartello.
+## Alza l'edificio e ci mette Scivolo, Cartello e banco da lavoro.
 func setup(p_run: Run) -> void:
 	run = p_run
 	_building = BUILDING_SCENE.instantiate()
@@ -45,6 +48,7 @@ func setup(p_run: Run) -> void:
 	_inside_max = a.max(b)
 	_build_chute()
 	_build_sign()
+	_build_workbench()
 	_sync()
 
 
@@ -117,6 +121,14 @@ func _build_sign() -> void:
 	use.prompt_key = "FLIP_SIGN"
 	use.interacted.connect(_on_sign_used)
 	open_sign.add_child(use)
+
+
+func _build_workbench() -> void:
+	workbench = Workbench.new()
+	workbench.name = "Workbench"
+	workbench.transform = _marker("WorkbenchSpot").transform
+	add_child(workbench)
+	workbench.setup(run)
 
 
 ## Un segnaposto dell'edificio, nello spazio di questo nodo (l'edificio sta nell'origine).

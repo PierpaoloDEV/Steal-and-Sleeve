@@ -38,6 +38,10 @@ func test_a_choice_outside_the_list_is_refused() -> void:
 	assert_int(settings.get_value("max_fps")).is_equal(0)
 	assert_bool(settings.set_value("max_fps", 60)).is_true()
 	assert_int(settings.get_value("max_fps")).is_equal(60)
+	# La soglia della raffica al banco: da Ultra rara in su se non la cambi (§6.2).
+	assert_int(settings.get_value("burst_stop")).is_equal(CardSetData.Rarity.ULTRA_RARE)
+	assert_bool(settings.set_value("burst_stop", CardSetData.Rarity.COMMON)).is_false()
+	assert_bool(settings.set_value("burst_stop", CardSetData.Rarity.SECRET)).is_true()
 
 
 func test_an_unknown_setting_is_refused() -> void:
