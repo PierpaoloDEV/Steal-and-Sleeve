@@ -10,3 +10,5 @@ packs = 40
 boxes = 0
 pack_price = 400
 clerks = Array[int]([0])
+interior_scene = "res://scenes/city/visual/shop_interior_l1.tscn"
+facade_scene = "res://scenes/city/visual/shop_facade_l1.tscn"

@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6weof"]
+albedo_color = Color(0.36, 0.5, 0.42, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stxc6"]
+material = SubResource("StandardMaterial3D_6weof")
+size = Vector3(1.2, 2.2, 0.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4iaif"]
+size = Vector3(1.2, 2.2, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pn1vd"]
+albedo_color = Color(0.96, 0.93, 0.84, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fcb0r"]
+material = SubResource("StandardMaterial3D_pn1vd")
+size = Vector3(0.5, 0.2, 0.015)
+
+[node name="Door" type="Node3D" unique_id=1557571969]
+editor_description = "Il battente della porta del negozio. L'origine è il cardine, a terra; chiuso, il battente va verso -X."
+
+[node name="Panel" type="StaticBody3D" parent="." unique_id=2112462112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Panel" unique_id=328142426]
+mesh = SubResource("BoxMesh_stxc6")
+
+[node name="Shape" type="CollisionShape3D" parent="Panel" unique_id=1003730187]
+shape = SubResource("BoxShape3D_4iaif")
+
+[node name="ClosedSign" type="Node3D" parent="Panel" unique_id=1147131556]
+editor_description = "Il cartello CHIUSO: dondola attorno alla sua origine, il chiodo."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.04)
+visible = false
+
+[node name="Board" type="MeshInstance3D" parent="Panel/ClosedSign" unique_id=1520951963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+mesh = SubResource("BoxMesh_fcb0r")
+
+[node name="Words" type="Label3D" parent="Panel/ClosedSign" unique_id=1781399829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0.009)
+pixel_size = 0.0025
+modulate = Color(0.78, 0.13, 0.11, 1)
+text = "SHOP_CLOSED"
+font_size = 40
+outline_size = 0

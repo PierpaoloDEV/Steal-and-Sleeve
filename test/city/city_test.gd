@@ -106,7 +106,7 @@ func test_shop_sits_in_its_lot_with_the_facade_on_the_sidewalk() -> void:
 func test_shops_are_as_big_inside_as_outside() -> void:
 	await _load(Run.new_game())
 	for shop in _city.shops:
-		var floor_mesh := shop.get_node("Floor").get_child(0) as MeshInstance3D
+		var floor_mesh := shop.get_node("Interior/Floor").get_child(0) as MeshInstance3D
 		var box := shop.global_transform * floor_mesh.get_aabb()
 		var size := shop.data.size
 		# Il pavimento, cioè lo spazio dentro i muri, è grande quanto dicono i dati.

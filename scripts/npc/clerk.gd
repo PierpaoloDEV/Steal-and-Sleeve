@@ -43,11 +43,9 @@ const OUT := "FUORI!"
 ## Il Girovago che torna indietro perché si è dimenticato qualcosa.
 const OOPS := "Oh!"
 
-const SKIN := Color(0.94, 0.73, 0.55)
-const SHIRT := Color(0.29, 0.44, 0.71)
-const APRON := Color(0.83, 0.33, 0.27)
-const CAP := Color(0.83, 0.33, 0.27)
-const DARK := Color(0.09, 0.09, 0.11)
+## L'aspetto (SPEC §12.6): gambe, braccia e testa sono perni animati da qui; occhi, mano e i
+## posti dell'icona e della battuta sono `Marker3D` della scena.
+const MODEL_SCENE := preload("res://scenes/npc/visual/clerk_model.tscn")
 const MARK_SUSPICIOUS := Color(1.0, 0.82, 0.24)
 const MARK_INVESTIGATING := Color(1.0, 0.54, 0.12)
 const MARK_ALARMED := Color(1.0, 0.25, 0.19)
@@ -85,7 +83,10 @@ var _visual: Node3D
 var _head: Node3D
 var _legs: Array[Node3D] = []
 var _arm_right: Node3D
-var _brows: Array[MeshInstance3D] = []
+var _brows: Array[Node3D] = []
+## L'altezza delle sopracciglia a riposo, come le ha messe la scena.
+var _brow_rest: Array[float] = []
+var _hand: Node3D
 var _phone: Node3D
 var _mark: Label3D
 var _bubble: Label3D
@@ -137,9 +138,9 @@ func is_at_post() -> bool:
 	return d.length() <= POST_TOLERANCE
 
 
-## Dove ha la mano che riprende la bustina.
+## Dove ha la mano che riprende la bustina: il segnaposto `Hand`, che gira col corpo.
 func hand_position() -> Vector3:
-	return global_position + Vector3(0, 1.1, 0) + _facing(body_yaw) * 0.35
+	return global_position + Basis(Vector3.UP, body_yaw) * _hand.position
 
 
 ## La battuta che si legge sopra la testa adesso; vuota se non parla.
@@ -375,7 +376,7 @@ func _animate(delta: float) -> void:
 	for i in _brows.size():
 		var side := -1.0 if i == 0 else 1.0
 		_brows[i].rotation.z = lerpf(_brows[i].rotation.z, side * 0.5 * angry, minf(1.0, delta * 12.0))
-		_brows[i].position.y = lerpf(_brows[i].position.y, 0.33 - 0.03 * angry, minf(1.0, delta * 12.0))
+		_brows[i].position.y = lerpf(_brows[i].position.y, _brow_rest[i] - 0.03 * angry, minf(1.0, delta * 12.0))
 	var alarmed := brain.is_alarmed()
 	_mark.visible = alarmed or brain.state == ClerkBrain.State.SUSPICIOUS \
 			or brain.state == ClerkBrain.State.INVESTIGATING
@@ -392,55 +393,29 @@ func _animate(delta: float) -> void:
 
 
 func _build() -> void:
-	_visual = Node3D.new()
+	_visual = MODEL_SCENE.instantiate()
 	_visual.name = "Visual"
 	add_child(_visual)
-	for side: float in [-1.0, 1.0]:
-		var leg := Node3D.new()
-		leg.position = Vector3(side * 0.11, 0.75, 0)
-		_visual.add_child(leg)
-		_box(leg, Vector3(0, -0.36, 0), Vector3(0.15, 0.72, 0.17), Color(0.22, 0.25, 0.31))
-		_box(leg, Vector3(0, -0.7, -0.05), Vector3(0.16, 0.1, 0.3), DARK)
-		_legs.append(leg)
-	_box(_visual, Vector3(0, 1.05, 0), Vector3(0.46, 0.62, 0.28), SHIRT)
-	_box(_visual, Vector3(0, 0.93, -0.145), Vector3(0.38, 0.6, 0.02), APRON)
-	_box(_visual, Vector3(0.1, 1.18, -0.16), Vector3(0.12, 0.05, 0.01), Color(1, 0.96, 0.87))
-	for side: float in [-1.0, 1.0]:
-		var arm := Node3D.new()
-		arm.position = Vector3(side * 0.29, 1.3, 0)
-		_visual.add_child(arm)
-		_box(arm, Vector3(0, -0.22, 0), Vector3(0.12, 0.5, 0.14), SHIRT)
-		_box(arm, Vector3(0, -0.52, 0), Vector3(0.11, 0.14, 0.12), SKIN)
-		if side > 0.0:
-			_arm_right = arm
-	_phone = _box(_arm_right, Vector3(-0.06, -0.6, -0.06), Vector3(0.09, 0.02, 0.17), DARK)
+	_legs = [_visual.get_node("LegLeft"), _visual.get_node("LegRight")]
+	_arm_right = _visual.get_node("ArmRight")
+	_phone = _arm_right.get_node("Phone")
+	_head = _visual.get_node("Head")
+	_hand = _visual.get_node("Hand")
+	for brow in ["BrowLeft", "BrowRight"]:
+		var node := _head.get_node(brow) as Node3D
+		_brows.append(node)
+		_brow_rest.append(node.position.y)
 
-	_head = Node3D.new()
-	_head.name = "Head"
-	_head.position = Vector3(0, 1.42, 0)
-	_head.rotation_order = EULER_ORDER_YXZ
-	_visual.add_child(_head)
-	_box(_head, Vector3(0, 0.2, 0), Vector3(0.36, 0.38, 0.34), SKIN)
-	# Il nasone e la visiera: si capisce da lontano dove guarda.
-	_box(_head, Vector3(0, 0.15, -0.22), Vector3(0.09, 0.1, 0.14), Color(0.9, 0.6, 0.45))
-	_box(_head, Vector3(0, 0.075, -0.185), Vector3(0.22, 0.05, 0.04), Color(0.35, 0.23, 0.13))
-	_box(_head, Vector3(0, 0.41, 0.01), Vector3(0.39, 0.09, 0.37), CAP)
-	_box(_head, Vector3(0, 0.38, -0.27), Vector3(0.34, 0.03, 0.22), CAP.darkened(0.2))
-	for side: float in [-1.0, 1.0]:
-		_box(_head, Vector3(side * 0.09, 0.25, -0.172), Vector3(0.11, 0.11, 0.02), Color.WHITE)
-		_box(_head, Vector3(side * 0.085, 0.245, -0.185), Vector3(0.045, 0.06, 0.01), DARK)
-		# Le sopracciglia: si aggrottano quando è arrabbiato.
-		_brows.append(_box(_head, Vector3(side * 0.09, 0.33, -0.18), Vector3(0.13, 0.035, 0.02), DARK))
-
+	# Il cono visivo parte dagli occhi e segue la testa.
 	cone = VisionCone.new()
 	cone.name = "VisionCone"
-	cone.position = Vector3(0, EYES_HEIGHT - _head.position.y, 0)
+	cone.position = (_head.get_node("Eyes") as Node3D).position
 	_head.add_child(cone)
 
-	_mark = _label(150, Vector3(0, 2.15, 0))
+	_mark = _label(150, (_visual.get_node("MarkSpot") as Node3D).position)
 	_mark.name = "Mark"
 	_mark.visible = false
-	_bubble = _label(56, Vector3(0, 2.45, 0))
+	_bubble = _label(56, (_visual.get_node("BubbleSpot") as Node3D).position)
 	_bubble.name = "Bubble"
 	_bubble.visible = false
 
@@ -472,19 +447,6 @@ func _label(font_size: int, at: Vector3) -> Label3D:
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	add_child(label)
 	return label
-
-
-static func _box(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInstance3D:
-	var mesh := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = size
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	box.material = material
-	mesh.mesh = box
-	mesh.position = at
-	parent.add_child(mesh)
-	return mesh
 
 
 ## Il rumore di un passo: un tonfo breve e sordo, fatto qui finché non arrivano i suoni veri.

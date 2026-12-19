@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pklg7"]
+albedo_color = Color(0.72, 0.54, 0.36, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6p1dd"]
+material = SubResource("StandardMaterial3D_pklg7")
+size = Vector3(10, 0.2, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u3pm2"]
+size = Vector3(10, 0.2, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jp3ab"]
+albedo_color = Color(0.91, 0.85, 0.71, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ymqtc"]
+material = SubResource("StandardMaterial3D_jp3ab")
+size = Vector3(10.4, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x7pxx"]
+size = Vector3(10.4, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lml03"]
+material = SubResource("StandardMaterial3D_jp3ab")
+size = Vector3(0.2, 3, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ug53"]
+size = Vector3(0.2, 3, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5ceyu"]
+material = SubResource("StandardMaterial3D_jp3ab")
+size = Vector3(0.2, 3, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4w4m0"]
+size = Vector3(0.2, 3, 10)
+
+[node name="ShopInterior" type="Node3D" unique_id=547363768]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1955592852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor" unique_id=1910337929]
+mesh = SubResource("BoxMesh_6p1dd")
+
+[node name="Shape" type="CollisionShape3D" parent="Floor" unique_id=1436582325]
+shape = SubResource("BoxShape3D_u3pm2")
+
+[node name="BackWall" type="StaticBody3D" parent="." unique_id=541125297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="BackWall" unique_id=1214487212]
+mesh = SubResource("BoxMesh_ymqtc")
+
+[node name="Shape" type="CollisionShape3D" parent="BackWall" unique_id=1578166865]
+shape = SubResource("BoxShape3D_x7pxx")
+
+[node name="LeftWall" type="StaticBody3D" parent="." unique_id=1167631171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftWall" unique_id=236829878]
+mesh = SubResource("BoxMesh_lml03")
+
+[node name="Shape" type="CollisionShape3D" parent="LeftWall" unique_id=910254977]
+shape = SubResource("BoxShape3D_8ug53")
+
+[node name="RightWall" type="StaticBody3D" parent="." unique_id=635465689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightWall" unique_id=251118566]
+mesh = SubResource("BoxMesh_5ceyu")
+
+[node name="Shape" type="CollisionShape3D" parent="RightWall" unique_id=1768309829]
+shape = SubResource("BoxShape3D_4w4m0")
+
+[node name="Lamp" type="OmniLight3D" parent="." unique_id=1251012611]
+editor_description = "La luce del negozio: la scena la spegne a negozi chiusi."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+light_energy = 0.8
+omni_range = 14.142136

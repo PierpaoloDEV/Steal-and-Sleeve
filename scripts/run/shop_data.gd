@@ -33,6 +33,10 @@ const CLERKS_BY_LEVEL := {
 @export var pack_price := 400
 ## I commessi del negozio, uno per carattere elencato: di solito quelli di `CLERKS_BY_LEVEL`.
 @export var clerks: Array[ClerkKind] = [ClerkKind.DISTRACTED]
+## Le scene visive del negozio (SPEC §12.6): dentro (pavimento, muri, luce) e facciata (muro
+## con la porta). Grandi quanto `size`: lo controlla un test.
+@export_file("*.tscn") var interior_scene := "res://scenes/city/visual/shop_interior_l1.tscn"
+@export_file("*.tscn") var facade_scene := "res://scenes/city/visual/shop_facade_l1.tscn"
 
 
 ## Quanti scaffali servono per esporre tutte le bustine.

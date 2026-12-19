@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/pack_blue.tres" id="1_wyr6r"]
+[ext_resource type="BoxMesh" path="res://assets/meshes/pack.tres" id="2_dygeu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ff3l5"]
+size = Vector3(0.17, 0.24, 0.14)
+
+[node name="Pack" type="StaticBody3D" unique_id=785159263]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=921485488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+material_override = ExtResource("1_wyr6r")
+mesh = ExtResource("2_dygeu")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1800343370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0.045)
+shape = SubResource("BoxShape3D_ff3l5")

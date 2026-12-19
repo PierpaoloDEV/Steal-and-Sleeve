@@ -1,48 +1,48 @@
 class_name YourShop
 extends Node3D
-## Il tuo negozio (SPEC §3.1): il locale sulla strada e il retrobottega dietro. I muri li
-## alza la città; qui ci sono le cose che si usano e quello che dice se sei a casa.
+## Il tuo negozio (SPEC §3.1): il locale sulla strada e il retrobottega dietro. L'origine è a
+## terra al centro della porta, sul lato strada, e il fronte guarda +Z: il negozio si allunga
+## verso -Z. Qui ci sono le cose che si usano e quello che dice se sei a casa.
 ## - Lo **Scivolo** (§3.4), appena dentro la porta: "[E] Svuota tasche" manda le bustine
 ##   nel Deposito del retrobottega. Si usa sempre, di giorno e di sera.
 ## - Il **Cartello** sulla vetrina (§2): dice APERTO di giorno e CHIUSO dalla chiusura in poi.
 ##   Di sera lo si gira su APERTO, dopo una conferma che chiede la città (`open_requested`).
 ## Di giorno nel tuo negozio si può usare solo lo Scivolo; tutto il resto è della sera e
 ## arriverà coi suoi ticket, acceso solo quando `Run.is_evening()`.
+## L'aspetto sta nelle scene visive (§12.6): l'edificio coi suoi segnaposto (dove vanno
+## Scivolo e Cartello, dove ti ritrovi la sera, gli angoli dello spazio dentro i muri), lo
+## Scivolo e il Cartello.
 ## La scena non tocca i dati: chiede le azioni al Run e si rimette in pari leggendolo.
 
 ## Il giocatore ha girato il Cartello: la città chiede conferma prima di aprire.
 signal open_requested
 
-## Lo Scivolo: un cestone con un tubo che scende nel retrobottega, a destra della porta.
-const CHUTE_OFFSET := Vector3(1.7, 0, 0.9)
-const CHUTE_RADIUS := 0.4
-const CHUTE_HEIGHT := 1.0
-## Il Cartello appeso alla vetrina, a sinistra della porta, all'altezza degli occhi.
-const SIGN_OFFSET := Vector3(-1.9, 1.6, 0)
-const SIGN_SIZE := Vector3(0.8, 0.32, 0.03)
-## Dove ti ritrovi rientrando a fine giornata: nel locale, davanti alla porta.
-const HOME_SPOT_DEPTH := 3.0
-
-const CHUTE_COLOR := Color(0.45, 0.5, 0.55)
+const BUILDING_SCENE := preload("res://scenes/home/visual/your_shop_building.tscn")
+const CHUTE_SCENE := preload("res://scenes/home/visual/chute.tscn")
+const SIGN_SCENE := preload("res://scenes/home/visual/sign.tscn")
 const OPEN_GREEN := Color(0.15, 0.5, 0.2)
 
 var run: Run
 var chute: StaticBody3D
 var open_sign: StaticBody3D
 
-var _width := 0.0
-var _front := 0.0
-var _back := 0.0
+var _building: Node3D
+## Gli angoli opposti dello spazio dentro i muri, nello spazio di questo nodo.
+var _inside_min := Vector3.ZERO
+var _inside_max := Vector3.ZERO
 var _sign_words: Array[Label3D] = []
 
 
-## Mette Scivolo e Cartello in un negozio largo `width` con la vetrina (il suo lato interno)
-## a z = `front` e il muro di fondo a z = `back`, tutto nello spazio di questo nodo.
-func setup(p_run: Run, width: float, front: float, back: float) -> void:
+## Alza l'edificio e ci mette Scivolo e Cartello.
+func setup(p_run: Run) -> void:
 	run = p_run
-	_width = width
-	_front = front
-	_back = back
+	_building = BUILDING_SCENE.instantiate()
+	_building.name = "Building"
+	add_child(_building)
+	var a := _marker("InteriorMin").position
+	var b := _marker("InteriorMax").position
+	_inside_min = a.min(b)
+	_inside_max = a.max(b)
 	_build_chute()
 	_build_sign()
 	_sync()
@@ -56,12 +56,13 @@ func _process(_delta: float) -> void:
 ## Se `point` (nel mondo) è dentro il tuo negozio, locale o retrobottega.
 func contains(point: Vector3) -> bool:
 	var local := to_local(point)
-	return absf(local.x) < _width / 2.0 and local.z > _front and local.z < _back
+	return local.x > _inside_min.x and local.x < _inside_max.x \
+			and local.z > _inside_min.z and local.z < _inside_max.z
 
 
-## Dove ti ritrovi quando a fine giornata torni a casa (nel mondo).
+## Dove ti ritrovi quando a fine giornata torni a casa (nel mondo): `HomeSpot`.
 func home_spot() -> Vector3:
-	return to_global(Vector3(0, 0, _front + HOME_SPOT_DEPTH))
+	return _marker("HomeSpot").global_position
 
 
 ## Quello che dice il Cartello adesso, come chiave di traduzione.
@@ -92,38 +93,10 @@ func _on_sign_used(_by: Node) -> void:
 
 
 func _build_chute() -> void:
-	chute = StaticBody3D.new()
+	chute = CHUTE_SCENE.instantiate()
 	chute.name = "Chute"
-	chute.position = Vector3(CHUTE_OFFSET.x, 0, _front + CHUTE_OFFSET.z)
+	chute.transform = _marker("ChuteSpot").transform
 	add_child(chute)
-	var basket := MeshInstance3D.new()
-	basket.name = "Basket"
-	var cone := CylinderMesh.new()
-	cone.top_radius = CHUTE_RADIUS
-	cone.bottom_radius = CHUTE_RADIUS * 0.55
-	cone.height = CHUTE_HEIGHT
-	cone.material = _flat(CHUTE_COLOR)
-	basket.mesh = cone
-	basket.position.y = CHUTE_HEIGHT / 2.0
-	chute.add_child(basket)
-	# La bocca scura del tubo, vista dall'alto.
-	var mouth := MeshInstance3D.new()
-	mouth.name = "Mouth"
-	var hole := CylinderMesh.new()
-	hole.top_radius = CHUTE_RADIUS * 0.85
-	hole.bottom_radius = CHUTE_RADIUS * 0.85
-	hole.height = 0.02
-	hole.material = _flat(Color(0.08, 0.08, 0.1))
-	mouth.mesh = hole
-	mouth.position.y = CHUTE_HEIGHT + 0.005
-	chute.add_child(mouth)
-	var shape := CollisionShape3D.new()
-	var cylinder := CylinderShape3D.new()
-	cylinder.radius = CHUTE_RADIUS
-	cylinder.height = CHUTE_HEIGHT
-	shape.shape = cylinder
-	shape.position.y = CHUTE_HEIGHT / 2.0
-	chute.add_child(shape)
 	var use := Interactable.new()
 	use.name = "Interactable"
 	use.prompt_key = "EMPTY_POCKETS"
@@ -132,40 +105,13 @@ func _build_chute() -> void:
 
 
 func _build_sign() -> void:
-	open_sign = StaticBody3D.new()
+	open_sign = SIGN_SCENE.instantiate()
 	open_sign.name = "Sign"
-	open_sign.position = Vector3(SIGN_OFFSET.x, SIGN_OFFSET.y, _front + SIGN_SIZE.z / 2.0 + 0.01)
+	open_sign.transform = _marker("SignSpot").transform
 	add_child(open_sign)
-	var board := MeshInstance3D.new()
-	board.name = "Board"
-	var box := BoxMesh.new()
-	box.size = SIGN_SIZE
-	box.material = _flat(Cartoleria.PAPER)
-	board.mesh = box
-	open_sign.add_child(board)
-	var shape := CollisionShape3D.new()
-	var box_shape := BoxShape3D.new()
-	box_shape.size = SIGN_SIZE
-	shape.shape = box_shape
-	open_sign.add_child(shape)
 	# La faccia verso il locale e, sull'altro lato della vetrina, quella verso la strada.
-	var through := SIGN_SIZE.z + 0.01 + Shop.WALL_THICKNESS
-	var outside := MeshInstance3D.new()
-	outside.name = "OutsideBoard"
-	outside.mesh = box
-	outside.position.z = -through - 0.005
-	open_sign.add_child(outside)
-	for side: float in [1.0, -1.0]:
-		var words := Label3D.new()
-		words.name = "Inside" if side > 0 else "Outside"
-		words.font_size = 56
-		words.pixel_size = 0.004
-		words.outline_size = 0
-		words.position.z = SIGN_SIZE.z / 2.0 + 0.003 if side > 0 else -through - SIGN_SIZE.z - 0.008
-		words.rotation.y = 0.0 if side > 0 else PI
-		words.double_sided = false
-		open_sign.add_child(words)
-		_sign_words.append(words)
+	for words_name in ["Inside", "Outside"]:
+		_sign_words.append(open_sign.get_node(words_name) as Label3D)
 	var use := Interactable.new()
 	use.name = "Interactable"
 	use.prompt_key = "FLIP_SIGN"
@@ -173,7 +119,6 @@ func _build_sign() -> void:
 	open_sign.add_child(use)
 
 
-func _flat(color: Color) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = color
-	return m
+## Un segnaposto dell'edificio, nello spazio di questo nodo (l'edificio sta nell'origine).
+func _marker(marker_name: String) -> Marker3D:
+	return _building.get_node(marker_name) as Marker3D

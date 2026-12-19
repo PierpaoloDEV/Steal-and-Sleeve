@@ -11,12 +11,22 @@ extends Node3D
 ## al Run il richiamo e rimanda la bustina sullo scaffale; al terzo richiamo parte la cacciata
 ## (`Ejection`) e la porta resta chiusa per te finché il Run dice che sei cacciato, e a
 ## negozi chiusi (§3.2): chi è dentro esce, poi la porta si chiude col cartello e la luce si spegne.
+## L'aspetto sta nelle scene visive (§12.6): dentro e facciata indicate da `ShopData`, bancone,
+## scaffale, bustina e specchio. Porta, posti delle bustine e del commesso si trovano coi loro
+## `Marker3D`; qui restano solo le misure che servono alle regole (ingombri e disposizione).
 
-const SHELF_SCENE := preload("res://assets/models/shelf_small.glb")
-const WALL_HEIGHT := 3.0
+const SHELF_SCENE := preload("res://scenes/city/visual/shelf.tscn")
+const PACK_SCENE := preload("res://scenes/city/visual/pack.tscn")
+const COUNTER_SCENE := preload("res://scenes/city/visual/counter.tscn")
+const MIRROR_SCENE := preload("res://scenes/city/anti_theft_mirror.tscn")
+## I colori delle bustine sugli scaffali, a giro.
+const PACK_MATERIALS: Array[Material] = [
+	preload("res://assets/materials/pack_blue.tres"),
+	preload("res://assets/materials/pack_red.tres"),
+	preload("res://assets/materials/pack_yellow.tres"),
+]
+## Lo spessore dei muri: la facciata sta a filo del lotto (`City.lot_transform`).
 const WALL_THICKNESS := 0.2
-const DOOR_WIDTH := 1.2
-const DOOR_HEIGHT := 2.2
 ## Dalla porta in là lungo i muri laterali non si mettono scaffali: resta l'ingresso.
 const ENTRANCE_DEPTH := 1.5
 ## Distanza tra i centri di due scaffali affiancati (larghi 1,2 m).
@@ -30,24 +40,14 @@ const ISLAND_SIDE_AISLE := 1.6
 const PACK_LAYER := 2
 ## La barra di furto di base (§3.5 B); "Mani veloci" la accorcerà.
 const STEAL_SECONDS := 0.8
-## Altezze dei 4 ripiani dello scaffale piccolo e posti per ripiano.
-const SHELF_LEVELS: Array[float] = [1.3, 0.9, 0.5, 0.1]
-const PACK_X: Array[float] = [-0.27, 0.27]
+## Quanto è grande una bustina (l'ingombro di `pack.tscn`, controllato da un test).
 const PACK_SIZE := Vector3(0.15, 0.22, 0.025)
-## La bustina sta sul bordo del ripiano; il suo corpo sporge di qualche centimetro oltre il
-## fronte dello scaffale, così il raggio la colpisce prima della scatola dello scaffale.
-const PACK_Z := SHELF_DEPTH / 2.0 - 0.04
-const PACK_HITBOX := Vector3(0.17, 0.24, 0.14)
-const PACK_COLORS: Array[Color] = [
-	Color(0.25, 0.45, 0.85), Color(0.85, 0.3, 0.25), Color(0.95, 0.75, 0.2),
-]
 ## Il bancone sta nell'ingresso, a sinistra entrando, lontano dalla porta e dagli scaffali:
 ## lungo la facciata, col lato del commesso verso la vetrina e quello dei clienti verso il fondo.
+## Il suo ingombro (quello di `counter.tscn`) tiene libera la strada dei commessi.
 const COUNTER_SIZE := Vector3(2.0, 1.0, 0.6)
 const COUNTER_WALL_GAP := 0.2
 const COUNTER_FRONT_GAP := 0.7
-## Il commesso sta tra il bancone e la vetrina, a questa distanza dal bancone.
-const CLERK_COUNTER_GAP := 0.35
 ## Più commessi allo stesso bancone stanno a questa distanza l'uno dall'altro.
 const COUNTER_CLERK_SPACING := 0.8
 ## Il Girovago si ferma a sistemare a questa distanza dal fronte dello scaffale.
@@ -63,10 +63,7 @@ const MIRROR_TILT := deg_to_rad(25.0)
 const FLY_TO_CLERK := 0.35
 const FLY_TO_SHELF := 0.5
 ## La porta: un battente che si apre verso fuori, cardini sul lato destro.
-const DOOR_THICKNESS := 0.06
 const DOOR_OPEN := PI / 2.0
-## Cacciato, ti ritrovi sul marciapiede a questa distanza dalla porta (§4.2).
-const SIDEWALK_DISTANCE := 1.6
 
 var run: Run
 var index := -1
@@ -86,13 +83,13 @@ var _closed_sign: Node3D
 var ejection: Ejection
 ## Quello che del Run si vedeva all'ultimo `_sync`: se cambia, si rimette in pari la scena.
 var _shown_state := []
-var _mesh_cache: BoxMesh
-var _material_cache: Array[StandardMaterial3D] = []
+## Le scene visive del dentro e della facciata.
+var _interior: Node3D
+var _facade: Node3D
 
 
 ## Costruisce il negozio numero `shop_index` del Run e lo tiene allineato alla sua scorta.
 func setup(p_run: Run, shop_index: int) -> void:
-	assert(SHELF_LEVELS.size() * PACK_X.size() == ShopData.PACKS_PER_SHELF)
 	run = p_run
 	index = shop_index
 	data = run.shops[index].data
@@ -136,11 +133,10 @@ func path(from: Vector3, to: Vector3) -> PackedVector3Array:
 	return points
 
 
-## Dove sta il commesso al bancone: dietro il bancone, guardando verso il negozio (-Z).
+## Dove sta il commesso al bancone: dietro il bancone, guardando verso il negozio (-Z). Lo
+## dice il segnaposto `ClerkSpot` della scena del bancone.
 func clerk_post() -> Transform3D:
-	var counter := counter_position(data.size)
-	return Transform3D(Basis.IDENTITY,
-			Vector3(counter.x, 0, counter.z + COUNTER_SIZE.z / 2.0 + CLERK_COUNTER_GAP))
+	return _counter.transform * (_counter.get_node("ClerkSpot") as Node3D).transform
 
 
 ## Il corpo della bustina al posto `spot`.
@@ -206,10 +202,10 @@ func counter_body() -> StaticBody3D:
 	return _counter
 
 
-## Dove sta il bancone in un negozio di `size` metri: il centro della sua scatola.
+## Dove sta il bancone in un negozio di `size` metri: il centro della sua base, a terra.
 static func counter_position(size: Vector2) -> Vector3:
 	var half := size / 2.0
-	return Vector3(-half.x + COUNTER_WALL_GAP + COUNTER_SIZE.x / 2.0, COUNTER_SIZE.y / 2.0,
+	return Vector3(-half.x + COUNTER_WALL_GAP + COUNTER_SIZE.x / 2.0, 0,
 			half.y - COUNTER_FRONT_GAP - COUNTER_SIZE.z / 2.0)
 
 
@@ -239,7 +235,7 @@ func _sync() -> void:
 	# la porta la sbatte la scena.
 	if ejection == null and _shut_for_player() != is_door_closed():
 		set_door_closed(_shut_for_player())
-	(get_node("Lamp") as OmniLight3D).visible = run.shops_open()
+	(_interior.get_node("Lamp") as OmniLight3D).visible = run.shops_open()
 
 	var pay := _counter.get_node("Interactable") as Interactable
 	pay.enabled = run.held != null and run.held_shop == index
@@ -282,11 +278,12 @@ func _build() -> void:
 		var shelf: Node3D = SHELF_SCENE.instantiate()
 		shelf.transform = t
 		shelves.add_child(shelf)
-		for y in SHELF_LEVELS:
-			for x in PACK_X:
-				if spot < data.packs:
-					shelf.add_child(_pack(spot, Vector3(x, y, PACK_Z)))
-				spot += 1
+		# Le bustine vanno sui posti `PackSpot0`…`PackSpot7` della scena dello scaffale.
+		for i in ShopData.PACKS_PER_SHELF:
+			if spot < data.packs:
+				var at := shelf.get_node("PackSpot%d" % i) as Node3D
+				shelf.add_child(_pack(spot, at.position))
+			spot += 1
 	_build_paths(placed)
 	_build_mirrors(placed)
 	_build_clerks()
@@ -310,7 +307,7 @@ func _build_mirrors(shelves: Array[Transform3D]) -> void:
 	mirrors.name = "Mirrors"
 	add_child(mirrors)
 	for t in mirror_transforms(shelves):
-		var mirror := AntiTheftMirror.new()
+		var mirror: AntiTheftMirror = MIRROR_SCENE.instantiate()
 		mirror.transform = t
 		mirrors.add_child(mirror)
 
@@ -477,19 +474,23 @@ func _eject(player: Player, clerk: Clerk) -> void:
 	ejection.start(self, clerk, player, escorted)
 
 
-## Un punto appena dentro la porta, a terra (nel mondo).
+## Un punto appena dentro la porta, a terra (nel mondo): il segnaposto `DoorInside`.
 func door_inside() -> Vector3:
-	return to_global(Vector3(_door_center_x(), 0, data.size.y / 2.0 - 0.5))
+	return _facade_point("DoorInside")
 
 
-## Il marciapiede davanti alla porta, dove finisci cacciato (nel mondo).
+## Il marciapiede davanti alla porta, dove finisci cacciato (nel mondo): `Sidewalk`.
 func sidewalk() -> Vector3:
-	return to_global(Vector3(_door_center_x(), 0, data.size.y / 2.0 + SIDEWALK_DISTANCE))
+	return _facade_point("Sidewalk")
 
 
-## Il centro della porta, all'altezza del cartello (nel mondo).
+## Il centro della porta, all'altezza del cartello (nel mondo): `DoorSign`.
 func door_point() -> Vector3:
-	return to_global(Vector3(_door_center_x(), DOOR_HEIGHT * 0.6, data.size.y / 2.0 + WALL_THICKNESS / 2.0))
+	return _facade_point("DoorSign")
+
+
+func _facade_point(marker: String) -> Vector3:
+	return (_facade.get_node(marker) as Node3D).global_position
 
 
 func is_door_closed() -> bool:
@@ -518,16 +519,10 @@ func set_door_closed(closed: bool, seconds := 0.0) -> void:
 		swing.tween_property(_closed_sign, "rotation:z", 0.0, 0.3).set_trans(Tween.TRANS_SINE)
 
 
-func _door_center_x() -> float:
-	return data.size.x / 2.0 - 1.4
-
-
 func _fly_back(spot: int, player: Player, clerk: Clerk) -> void:
-	var real := _packs[spot].get_child(0) as MeshInstance3D
-	var ghost := MeshInstance3D.new()
+	var real := _packs[spot].get_node("Mesh") as MeshInstance3D
+	var ghost := real.duplicate() as MeshInstance3D
 	ghost.name = "FlyingPack"
-	ghost.mesh = real.mesh
-	ghost.material_override = real.material_override
 	ghost.top_level = true
 	add_child(ghost)
 	var look := -player.global_basis.z
@@ -543,25 +538,14 @@ func _fly_back(spot: int, player: Player, clerk: Clerk) -> void:
 		ghost.queue_free())
 
 
+## La bustina al posto `spot`, con la base in `at` (nello spazio dello scaffale): la scena
+## `pack.tscn` col colore del suo posto, più le azioni per rubarla e afferrarla.
 func _pack(spot: int, at: Vector3) -> StaticBody3D:
-	var body := StaticBody3D.new()
+	var body: StaticBody3D = PACK_SCENE.instantiate()
 	body.name = "Pack%d" % spot
 	body.position = at
 	body.collision_layer = PACK_LAYER
-	body.collision_mask = 0
-
-	var mesh := MeshInstance3D.new()
-	mesh.mesh = _pack_mesh()
-	mesh.material_override = _pack_material(spot % PACK_COLORS.size())
-	mesh.position.y = PACK_SIZE.y / 2.0
-	body.add_child(mesh)
-
-	var shape := CollisionShape3D.new()
-	var box := BoxShape3D.new()
-	box.size = PACK_HITBOX
-	shape.shape = box
-	shape.position = Vector3(0, PACK_SIZE.y / 2.0, PACK_HITBOX.z / 2.0 - PACK_SIZE.z)
-	body.add_child(shape)
+	(body.get_node("Mesh") as MeshInstance3D).material_override = PACK_MATERIALS[spot % PACK_MATERIALS.size()]
 
 	var interactable := Interactable.new()
 	interactable.name = "Interactable"
@@ -583,31 +567,12 @@ func _pack(spot: int, at: Vector3) -> StaticBody3D:
 	return body
 
 
+## Il bancone (`counter.tscn`), con la cassa a sinistra del commesso: ci guarda quando batte
+## gli scontrini (§4.4). Si paga mirandolo.
 func _build_counter() -> void:
-	_counter = StaticBody3D.new()
+	_counter = COUNTER_SCENE.instantiate()
 	_counter.name = "Counter"
 	_counter.position = counter_position(data.size)
-	var mesh := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = COUNTER_SIZE
-	box.material = _flat(Color(0.55, 0.35, 0.22))
-	mesh.mesh = box
-	_counter.add_child(mesh)
-	var shape := CollisionShape3D.new()
-	var box_shape := BoxShape3D.new()
-	box_shape.size = COUNTER_SIZE
-	shape.shape = box_shape
-	_counter.add_child(shape)
-	# La cassa, a sinistra del commesso: ci guarda quando batte gli scontrini (§4.4).
-	var register := MeshInstance3D.new()
-	register.name = "Register"
-	var register_box := BoxMesh.new()
-	register_box.size = Vector3(0.4, 0.25, 0.35)
-	register_box.material = _flat(Color(0.3, 0.32, 0.36))
-	register.mesh = register_box
-	register.position = Vector3(-COUNTER_SIZE.x / 2.0 + 0.35, COUNTER_SIZE.y / 2.0 + 0.125, 0)
-	_counter.add_child(register)
-	# Si paga al bancone, mirandolo.
 	var pay := Interactable.new()
 	pay.name = "Interactable"
 	pay.prompt_key = "PAY"
@@ -617,126 +582,16 @@ func _build_counter() -> void:
 	add_child(_counter)
 
 
-func _pack_mesh() -> BoxMesh:
-	if _mesh_cache == null:
-		_mesh_cache = BoxMesh.new()
-		_mesh_cache.size = PACK_SIZE
-	return _mesh_cache
-
-
-func _pack_material(i: int) -> StandardMaterial3D:
-	if _material_cache.is_empty():
-		for c in PACK_COLORS:
-			var m := StandardMaterial3D.new()
-			m.albedo_color = c
-			m.roughness = 0.4
-			_material_cache.append(m)
-	return _material_cache[i]
-
-
+## Il dentro (pavimento, muri, luce) e la facciata con la porta, dalle scene del livello.
+## La porta parte aperta; il cartello "CHIUSO" è appeso al battente, nascosto.
 func _build_room() -> void:
-	var half := data.size / 2.0
-	var t := WALL_THICKNESS
-	var floor_material := _flat(Color(0.72, 0.54, 0.36))
-	var wall_material := _flat(Color(0.91, 0.85, 0.71))
-	_block("Floor", Vector3(0, -0.1, 0), Vector3(data.size.x, 0.2, data.size.y), floor_material)
-	_block("BackWall", Vector3(0, WALL_HEIGHT / 2.0, -half.y - t / 2.0),
-			Vector3(data.size.x + 2.0 * t, WALL_HEIGHT, t), wall_material)
-	_block("LeftWall", Vector3(-half.x - t / 2.0, WALL_HEIGHT / 2.0, 0),
-			Vector3(t, WALL_HEIGHT, data.size.y), wall_material)
-	_block("RightWall", Vector3(half.x + t / 2.0, WALL_HEIGHT / 2.0, 0),
-			Vector3(t, WALL_HEIGHT, data.size.y), wall_material)
-
-	# Facciata: la porta sta a destra guardando il negozio da fuori.
-	var door_center := _door_center_x()
-	var door_left := door_center - DOOR_WIDTH / 2.0
-	var door_right := door_center + DOOR_WIDTH / 2.0
-	var front_z := half.y + t / 2.0
-	var left_width := door_left + half.x + t
-	_block("FrontWall", Vector3(-half.x - t + left_width / 2.0, WALL_HEIGHT / 2.0, front_z),
-			Vector3(left_width, WALL_HEIGHT, t), wall_material)
-	var right_width := half.x + t - door_right
-	_block("FrontWallRight", Vector3(door_right + right_width / 2.0, WALL_HEIGHT / 2.0, front_z),
-			Vector3(right_width, WALL_HEIGHT, t), wall_material)
-	_block("Lintel", Vector3(door_center, (DOOR_HEIGHT + WALL_HEIGHT) / 2.0, front_z),
-			Vector3(DOOR_WIDTH, WALL_HEIGHT - DOOR_HEIGHT, t), wall_material)
-	_build_door(Vector3(door_right, 0, front_z))
-
-	var lamp := OmniLight3D.new()
-	lamp.name = "Lamp"
-	lamp.position = Vector3(0, WALL_HEIGHT - 0.3, 0)
-	lamp.omni_range = data.size.length()
-	lamp.light_energy = 0.8
-	add_child(lamp)
-
-
-## Il battente gira sui cardini in `hinge`: chiuso riempie la porta, aperto sta di taglio
-## verso il marciapiede. Fuori ha il cartello "CHIUSO", appeso solo quando sei cacciato.
-func _build_door(hinge: Vector3) -> void:
-	_door = Node3D.new()
-	_door.name = "Door"
-	_door.position = hinge
+	_interior = (load(data.interior_scene) as PackedScene).instantiate()
+	_interior.name = "Interior"
+	add_child(_interior)
+	_facade = (load(data.facade_scene) as PackedScene).instantiate()
+	_facade.name = "Facade"
+	add_child(_facade)
+	_door = _facade.get_node("Door")
 	_door.rotation.y = DOOR_OPEN
-	add_child(_door)
-	var panel := StaticBody3D.new()
-	panel.name = "Panel"
-	panel.position = Vector3(-DOOR_WIDTH / 2.0, DOOR_HEIGHT / 2.0, 0)
-	var mesh := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = Vector3(DOOR_WIDTH, DOOR_HEIGHT, DOOR_THICKNESS)
-	box.material = _flat(Color(0.36, 0.5, 0.42))
-	mesh.mesh = box
-	panel.add_child(mesh)
-	var shape := CollisionShape3D.new()
-	var box_shape := BoxShape3D.new()
-	box_shape.size = box.size
-	shape.shape = box_shape
-	panel.add_child(shape)
-	_door.add_child(panel)
-
-	# Il cartello pende da un chiodo in alto: dondola attorno a quello.
-	_closed_sign = Node3D.new()
-	_closed_sign.name = "ClosedSign"
-	_closed_sign.position = Vector3(0, DOOR_HEIGHT * 0.25, DOOR_THICKNESS / 2.0 + 0.01)
+	_closed_sign = _door.get_node("Panel/ClosedSign")
 	_closed_sign.visible = false
-	panel.add_child(_closed_sign)
-	var board := MeshInstance3D.new()
-	var board_box := BoxMesh.new()
-	board_box.size = Vector3(0.5, 0.2, 0.015)
-	board_box.material = _flat(Color(0.96, 0.93, 0.84))
-	board.mesh = board_box
-	board.position = Vector3(0, -0.15, 0)
-	_closed_sign.add_child(board)
-	var words := Label3D.new()
-	words.name = "Words"
-	words.text = "SHOP_CLOSED"
-	words.font_size = 40
-	words.pixel_size = 0.0025
-	words.modulate = Color(0.78, 0.13, 0.11)
-	words.outline_size = 0
-	words.position = Vector3(0, -0.15, 0.009)
-	_closed_sign.add_child(words)
-
-
-func _block(block_name: String, at: Vector3, size: Vector3, material: Material) -> void:
-	var body := StaticBody3D.new()
-	body.name = block_name
-	body.position = at
-	var mesh := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = size
-	box.material = material
-	mesh.mesh = box
-	body.add_child(mesh)
-	var shape := CollisionShape3D.new()
-	var box_shape := BoxShape3D.new()
-	box_shape.size = size
-	shape.shape = box_shape
-	body.add_child(shape)
-	add_child(body)
-
-
-func _flat(color: Color) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = color
-	return m

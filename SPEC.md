@@ -1792,6 +1792,7 @@ res://
 │  ├─ npc/           # clerk.tscn, guard.tscn, camera.tscn, customer.tscn, my_clerk.tscn, courier.tscn, drone.tscn, thief.tscn
 │  ├─ warehouse/     # grid.tscn, belt.tscn, desk.tscn, robot_arm.tscn, sorter.tscn, prog_sorter.tscn…
 │  └─ ui/            # hud.tscn, day_report.tscn, upgrades.tscn, vehicle_confirm.tscn, catalog.tscn, sorter_rules.tscn, album.tscn…
+│                    # ogni cartella ha la sua visual/ con le scene visive degli oggetti (§12.6)
 └─ scripts/
    ├─ autoload/      # Game, SaveSystem, EventBus, Settings, CardArt
    ├─ run/           # Run e le sue regole: simulazione, economia, carte, prestigio (niente nodi)
@@ -1881,6 +1882,29 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 **Se il file si rovina:** il gioco tiene di nascosto le copie delle **ultime 3 mattine** e le usa solo in questo caso, avvisando: "Il salvataggio è danneggiato, riprendo dal giorno 12".
 
 **Formato:** ogni file ha un numero di versione, per aggiornare i salvataggi vecchi quando il gioco cambia. Si scrive prima su un file temporaneo e poi si sostituisce quello buono, così un crash durante la scrittura non lo rovina. I seed si scrivono come testo, perché i numeri interi grandi perdono precisione in JSON.
+
+### 12.6 Scene visive: la grafica separata dal codice
+**Regola:** il codice non disegna niente. L'aspetto di ogni oggetto sta in una **scena visiva** (`.tscn`, in `scenes/<area>/visual/`): mesh, materiali, scritte fisse, luci decorative e le collisioni della sua forma. Il codice istanzia la scena, ci aggiunge il comportamento (`Interactable`, segnali, animazioni) e trova i punti che gli servono tramite **nodi `Marker3D` con un nome fisso**, mai con misure scritte nel codice. Negli script di gioco non si crea nessuna `BoxMesh`, `CapsuleMesh`, `CylinderMesh`, `StandardMaterial3D` o simili (le stanze di prova in `sandbox/` possono farlo).
+- **Per le issue future:** ogni oggetto nuovo arriva già con la sua scena visiva, anche se è solo un segnaposto. Rifare un oggetto in Blender (§13) vuol dire cambiare solo la sua scena: stessi nomi, stessi segnaposto, stesso ingombro. Logica e test non si toccano.
+- **Ogni `Marker3D` spiega cos'è** nella sua descrizione dell'editor (`editor_description`); l'elenco sotto è quello che il codice cerca.
+- **Origine a terra, fronte verso +Z** come i modelli (§13); dove no, la scena lo dice nella descrizione della radice.
+- **Ingombri fissi:** le misure che servono alle regole restano nel codice come costanti (bancone, bustina, profondità degli scaffali, altezza degli occhi, pianta della città, grandezza dei negozi nei dati) e `test/visual/visual_scenes_test.gd` controlla che ogni scena le rispetti e abbia tutti i suoi segnaposto.
+
+| Scena | Cosa c'è | Nodi col nome fisso |
+|---|---|---|
+| `city/visual/shop_interior_l<n>.tscn` | pavimento, muri di fondo e laterali, luce; grande quanto `ShopData.size` (la indica `ShopData.interior_scene`) | `Floor`; `Lamp`, spenta a negozi chiusi |
+| `city/visual/shop_facade_l<n>.tscn` | muro di facciata col vano porta e la porta (`ShopData.facade_scene`) | `Door` (istanza di `shop_door.tscn`); `DoorInside` a terra appena dentro la porta; `Sidewalk` il marciapiede dove finisci cacciato; `DoorSign` il centro della porta all'altezza del cartello |
+| `city/visual/shop_door.tscn` | il battente; origine sul cardine | `Panel` (il corpo che gira); `Panel/ClosedSign` il cartello CHIUSO, dondola attorno alla sua origine (il chiodo); `Panel/ClosedSign/Words` |
+| `city/visual/counter.tscn` | bancone e cassa, con la sua collisione; ingombro `Shop.COUNTER_SIZE` | `ClerkSpot` dove sta il commesso, a terra, guardando -Z |
+| `city/visual/shelf.tscn` | lo scaffale piccolo (`shelf_small.glb`), 1,2 × `Shop.SHELF_DEPTH` | `PackSpot0`…`PackSpot7` la base di ogni bustina, dall'alto a sinistra |
+| `city/visual/pack.tscn` | la bustina e il suo corpo per il raggio; ingombro `Shop.PACK_SIZE`. I colori sono materiali in `assets/materials/pack_*.tres`; la bustina in mano usa la stessa `assets/meshes/pack.tres` | `Mesh` |
+| `city/anti_theft_mirror.tscn` | vetro e cornice dello specchio (shader in `assets/shaders/`) | `Glass`, il cui materiale riceve l'immagine della camera |
+| `city/visual/for_rent_sign.tscn` | il cartello Affittasi dei lotti vuoti | `Words` |
+| `city/visual/city_scenery.tscn` | il fondale fisso della città, nelle sue coordinate: terreno, strada, Ferramenta, traverse chiuse, edifici ai bordi, cancello, collinetta e villa; segue la pianta di `City` | `Hill/Villa` (il corpo che si vede dalla tua porta); `Edges/Gate` |
+| `npc/visual/clerk_model.tscn` | il commesso; guarda -Z | perni animati `LegLeft`, `LegRight`, `ArmRight` (con `Phone`), `Head` (perno al collo, con `BrowLeft`/`BrowRight`); `Head/Eyes` gli occhi, da cui parte il cono visivo (a `Clerk.EYES_HEIGHT`); `Hand` la mano che riprende la bustina; `MarkSpot` l'icona ?/!; `BubbleSpot` la battuta |
+| `home/visual/your_shop_building.tscn` | locale e retrobottega; origine al centro della porta sul lato strada, il negozio si allunga verso -Z | `ChuteSpot`, `SignSpot` (il suo +Z guarda il locale), `HomeSpot` dove ti ritrovi la sera; `InteriorMin`/`InteriorMax` gli angoli dello spazio dentro i muri |
+| `home/visual/chute.tscn` | lo Scivolo con la sua collisione | — |
+| `home/visual/sign.tscn` | il Cartello APERTO/CHIUSO, con le due facce ai lati della vetrina | `Inside`, `Outside` (le scritte che cambia il codice) |
 
 ---
 

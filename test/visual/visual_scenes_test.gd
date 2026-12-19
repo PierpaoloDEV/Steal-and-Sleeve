@@ -1,0 +1,235 @@
+extends GdUnitTestSuite
+## Le scene visive (SPEC §12.6): ognuna ha i suoi segnaposto `Marker3D` col nome fisso che
+## il codice cerca, ciascuno spiegato nella sua descrizione, e sta nel suo ingombro. Chi
+## rifà un oggetto in Blender cambia solo la scena: se questi test passano, il gioco non se
+## ne accorge.
+
+const DOOR := "res://scenes/city/visual/shop_door.tscn"
+const COUNTER := "res://scenes/city/visual/counter.tscn"
+const SHELF := "res://scenes/city/visual/shelf.tscn"
+const PACK := "res://scenes/city/visual/pack.tscn"
+const MIRROR := "res://scenes/city/anti_theft_mirror.tscn"
+const FOR_RENT := "res://scenes/city/visual/for_rent_sign.tscn"
+const SCENERY := "res://scenes/city/visual/city_scenery.tscn"
+const CLERK := "res://scenes/npc/visual/clerk_model.tscn"
+const CHUTE := "res://scenes/home/visual/chute.tscn"
+const SIGN := "res://scenes/home/visual/sign.tscn"
+const BUILDING := "res://scenes/home/visual/your_shop_building.tscn"
+const SHOP_LEVELS: Array[String] = [
+	"res://data/shops/shop_level_1.tres", "res://data/shops/shop_level_2.tres",
+]
+
+## I segnaposto (e i nodi col nome fisso) che il codice cerca in ogni scena.
+const NAMED := {
+	DOOR: ["Panel", "Panel/ClosedSign", "Panel/ClosedSign/Words"],
+	COUNTER: ["ClerkSpot"],
+	SHELF: ["PackSpot0", "PackSpot1", "PackSpot2", "PackSpot3", "PackSpot4", "PackSpot5",
+			"PackSpot6", "PackSpot7"],
+	PACK: ["Mesh"],
+	MIRROR: ["Glass"],
+	FOR_RENT: ["Words"],
+	SCENERY: ["Hill/Villa", "Edges/Gate"],
+	CLERK: ["LegLeft", "LegRight", "ArmRight", "ArmRight/Phone", "Head", "Head/BrowLeft",
+			"Head/BrowRight", "Head/Eyes", "Hand", "MarkSpot", "BubbleSpot"],
+	CHUTE: [],
+	SIGN: ["Inside", "Outside"],
+	BUILDING: ["ChuteSpot", "SignSpot", "HomeSpot", "InteriorMin", "InteriorMax"],
+}
+const SHOP_NAMED := {
+	"interior_scene": ["Floor", "Lamp"],
+	"facade_scene": ["Door", "DoorInside", "Sidewalk", "DoorSign"],
+}
+const EPS := 0.01
+
+
+func _instance(path: String) -> Node3D:
+	return auto_free((load(path) as PackedScene).instantiate())
+
+
+## L'ingombro di tutte le mesh della scena, nello spazio della sua radice.
+func _aabb(root: Node3D) -> AABB:
+	var boxes: Array[AABB] = []
+	_collect(root, Transform3D.IDENTITY, boxes)
+	var total := boxes[0]
+	for box in boxes:
+		total = total.merge(box)
+	return total
+
+
+func _collect(node: Node, to_root: Transform3D, boxes: Array[AABB]) -> void:
+	for child in node.get_children():
+		var t := to_root
+		if child is Node3D:
+			t = to_root * (child as Node3D).transform
+		if child is MeshInstance3D and (child as MeshInstance3D).mesh != null:
+			boxes.append(t * (child as MeshInstance3D).get_aabb())
+		_collect(child, t, boxes)
+
+
+## Dove sta il nodo `path`, nello spazio della radice (la scena non è nell'albero).
+func _point(root: Node3D, path: String) -> Vector3:
+	var t := Transform3D.IDENTITY
+	var at: Node = root.get_node(path)
+	while at != root:
+		if at is Node3D:
+			t = (at as Node3D).transform * t
+		at = at.get_parent()
+	return t.origin
+
+
+func _assert_size(actual: Vector3, expected: Vector3) -> void:
+	assert_vector(actual).is_equal_approx(expected, Vector3.ONE * EPS)
+
+
+func test_every_visual_scene_has_its_named_nodes_and_explains_its_markers() -> void:
+	var scenes := NAMED.duplicate()
+	for path in SHOP_LEVELS:
+		var data: ShopData = load(path)
+		scenes[data.interior_scene] = SHOP_NAMED["interior_scene"]
+		scenes[data.facade_scene] = SHOP_NAMED["facade_scene"]
+	for scene: String in scenes:
+		var root := _instance(scene)
+		for node_path: String in scenes[scene]:
+			assert_object(root.get_node_or_null(node_path)) \
+					.override_failure_message("%s: manca %s" % [scene, node_path]).is_not_null()
+		for marker in root.find_children("*", "Marker3D", true, false):
+			assert_str(marker.editor_description) \
+					.override_failure_message("%s: %s senza spiegazione" % [scene, marker.name]) \
+					.is_not_empty()
+
+
+func test_shop_rooms_are_as_big_as_their_data() -> void:
+	for path in SHOP_LEVELS:
+		var data: ShopData = load(path)
+		var half := data.size / 2.0
+		var t := Shop.WALL_THICKNESS
+		var interior := _instance(data.interior_scene)
+		var floor_box := _aabb(interior.get_node("Floor") as Node3D)
+		assert_float(floor_box.size.x).is_equal_approx(data.size.x, EPS)
+		assert_float(floor_box.size.z).is_equal_approx(data.size.y, EPS)
+		var walls := _aabb(interior)
+		assert_float(walls.size.x).is_equal_approx(data.size.x + 2.0 * t, EPS)
+		assert_float(walls.position.z).is_equal_approx(-half.y - t, EPS)
+		# La facciata sta a filo del lotto: il suo lato strada è a metà profondità più il muro.
+		var facade := _instance(data.facade_scene)
+		var front := _aabb(facade)
+		assert_float(front.end.z).is_equal_approx(half.y + t, 0.05)
+		assert_float(front.size.x).is_equal_approx(data.size.x + 2.0 * t, EPS)
+		var inside := _point(facade, "DoorInside")
+		var outside := _point(facade, "Sidewalk")
+		assert_float(absf(inside.x)).is_less(half.x)
+		assert_float(inside.z).is_between(0.0, half.y)
+		assert_float(outside.z).is_greater(half.y + t)
+		assert_float(_point(facade, "DoorSign").y).is_between(1.0, 2.0)
+
+
+func test_door_hinges_at_its_origin() -> void:
+	var door := _instance(DOOR)
+	var box := _aabb(door)
+	assert_float(box.position.y).is_equal_approx(0.0, EPS)
+	assert_float(box.end.x).is_equal_approx(0.0, EPS)
+	assert_float(box.size.x).is_between(1.0, 1.4)
+
+
+func test_counter_fits_its_footprint() -> void:
+	var counter := _instance(COUNTER)
+	var box := _aabb(counter)
+	assert_float(box.size.x).is_equal_approx(Shop.COUNTER_SIZE.x, EPS)
+	assert_float(box.size.z).is_equal_approx(Shop.COUNTER_SIZE.z, EPS)
+	assert_float(box.position.y).is_equal_approx(0.0, EPS)
+	assert_float(box.size.y).is_between(Shop.COUNTER_SIZE.y, Shop.COUNTER_SIZE.y + 0.4)
+	var shape := (counter.get_node("Shape") as CollisionShape3D).shape as BoxShape3D
+	_assert_size(shape.size, Shop.COUNTER_SIZE)
+	# Il commesso sta a terra dietro il bancone, dal lato della vetrina (+Z).
+	var post := _point(counter, "ClerkSpot")
+	assert_float(post.y).is_equal_approx(0.0, EPS)
+	assert_float(post.z).is_greater(Shop.COUNTER_SIZE.z / 2.0)
+
+
+func test_shelf_and_packs_fit_their_footprint() -> void:
+	var shelf := _instance(SHELF)
+	var box := _aabb(shelf)
+	assert_float(box.size.x).is_equal_approx(1.2, EPS)
+	assert_float(box.size.z).is_equal_approx(Shop.SHELF_DEPTH, EPS)
+	assert_float(box.position.y).is_equal_approx(0.0, EPS)
+	for i in ShopData.PACKS_PER_SHELF:
+		var spot := _point(shelf, "PackSpot%d" % i)
+		# Ogni posto è sul fronte, dentro lo scaffale, e la bustina ci sta sotto il ripiano sopra.
+		assert_float(absf(spot.x) + Shop.PACK_SIZE.x / 2.0).is_less(box.size.x / 2.0)
+		assert_float(spot.z).is_between(0.0, Shop.SHELF_DEPTH / 2.0)
+		assert_float(spot.y + Shop.PACK_SIZE.y).is_less(box.end.y)
+	var pack := _instance(PACK)
+	var pack_box := _aabb(pack)
+	_assert_size(pack_box.size, Shop.PACK_SIZE)
+	assert_float(pack_box.position.y).is_equal_approx(0.0, EPS)
+
+
+func test_mirror_glass_is_its_own() -> void:
+	var glass := _instance(MIRROR).get_node("Glass") as MeshInstance3D
+	var material := glass.material_override as ShaderMaterial
+	assert_object(material).is_not_null()
+	# Ogni specchio mostra la sua camera: il materiale non è condiviso tra le istanze.
+	assert_bool(material.resource_local_to_scene).is_true()
+	assert_float(_aabb(_instance(MIRROR)).size.x).is_between(0.5, 0.8)
+
+
+func test_clerk_model_stands_in_its_envelope() -> void:
+	var clerk := _instance(CLERK)
+	var box := _aabb(clerk)
+	assert_float(box.position.y).is_equal_approx(0.0, EPS)
+	assert_float(box.size.y).is_between(1.7, 1.95)
+	assert_float(box.size.x).is_less(0.8)
+	assert_float(box.size.z).is_less(0.8)
+	# Gli occhi sono dove guarda il cono visivo; icona e battuta stanno sopra la testa.
+	assert_float(_point(clerk, "Head/Eyes").y).is_equal_approx(Clerk.EYES_HEIGHT, EPS)
+	assert_float(_point(clerk, "MarkSpot").y).is_greater(box.end.y)
+	assert_float(_point(clerk, "BubbleSpot").y).is_greater(_point(clerk, "MarkSpot").y)
+	# La mano è davanti al corpo (-Z), all'altezza del bancone.
+	var hand := _point(clerk, "Hand")
+	assert_float(hand.z).is_less(0.0)
+	assert_float(hand.y).is_between(0.9, 1.3)
+
+
+func test_chute_and_sign_fit_their_footprint() -> void:
+	var chute := _aabb(_instance(CHUTE))
+	assert_float(chute.position.y).is_equal_approx(0.0, EPS)
+	assert_float(chute.size.x).is_equal_approx(0.8, EPS)
+	assert_float(chute.size.z).is_equal_approx(0.8, EPS)
+	assert_float(chute.size.y).is_between(1.0, 1.05)
+	var sign := _instance(SIGN)
+	var board := _aabb(sign)
+	assert_float(board.size.x).is_equal_approx(0.8, EPS)
+	assert_float(board.size.y).is_equal_approx(0.32, EPS)
+	# Le due facce stanno ai due lati della vetrina.
+	assert_float(board.size.z).is_between(Shop.WALL_THICKNESS, Shop.WALL_THICKNESS + 0.1)
+
+
+func test_your_shop_is_as_wide_as_the_map_says() -> void:
+	var building := _instance(BUILDING)
+	var a := _point(building, "InteriorMin")
+	var b := _point(building, "InteriorMax")
+	assert_float(absf(b.x - a.x)).is_equal_approx(City.YOUR_SHOP_WIDTH, EPS)
+	# Il fronte è a filo della strada (z = 0) e il negozio si allunga verso -Z.
+	assert_float(maxf(a.z, b.z)).is_equal_approx(-Shop.WALL_THICKNESS, EPS)
+	assert_float(_aabb(building).end.z).is_less(0.4)
+	for spot in ["ChuteSpot", "SignSpot", "HomeSpot"]:
+		var p := _point(building, spot)
+		assert_float(p.z).is_between(minf(a.z, b.z), maxf(a.z, b.z) + 0.05)
+		assert_float(absf(p.x)).is_less(City.YOUR_SHOP_WIDTH / 2.0)
+
+
+func test_city_scenery_follows_the_map() -> void:
+	var scenery := _instance(SCENERY)
+	assert_vector(_point(scenery, "Edges/Gate")).is_equal_approx(City.gate_position(), Vector3.ONE * EPS)
+	var villa := scenery.get_node("Hill/Villa") as Node3D
+	assert_float(villa.position.x).is_equal_approx(City.VILLA_X, EPS)
+	assert_float(villa.position.y - City.VILLA_SIZE.y / 2.0).is_equal_approx(City.HILL_HEIGHT, EPS)
+	var store := _aabb(scenery.get_node("HardwareStore") as Node3D)
+	assert_float(store.size.x).is_equal_approx(City.HARDWARE_SIZE.x, EPS)
+	assert_float(store.end.z).is_between(-City.STREET_HALF - EPS, -City.STREET_HALF + 0.2)
+	for x in [City.COMICS_STREET_X, City.GALLERY_X]:
+		var site := scenery.get_node("CrossStreet%d" % roundi(x)) as Node3D
+		assert_float(_aabb(site).get_center().x).is_equal_approx(x, EPS)
+	var sign := _aabb(_instance(FOR_RENT))
+	assert_float(sign.position.y).is_equal_approx(0.0, EPS)
+	assert_float(sign.size.y).is_less(2.5)

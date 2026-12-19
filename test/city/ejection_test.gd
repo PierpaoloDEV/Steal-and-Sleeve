@@ -100,7 +100,7 @@ func test_the_first_ejection_of_the_day_walks_you_out() -> void:
 	assert_float(_player.global_position.distance_to(_shop.sidewalk())).is_less(0.2)
 	assert_bool(_player.locked).is_false()
 	assert_bool(_shop.is_door_closed()).is_true()
-	assert_bool((_shop.get_node("Door/Panel/ClosedSign") as Node3D).visible).is_true()
+	assert_bool((_shop.get_node("Facade/Door/Panel/ClosedSign") as Node3D).visible).is_true()
 	# Le bustine in tasca restano tue.
 	assert_int(_run().pockets.size()).is_equal(1)
 	# Il commesso torna al suo posto da solo, tranquillo.
@@ -164,10 +164,10 @@ func test_a_new_day_opens_the_door_again() -> void:
 	_run().begin_day()
 	await _physics_frames(2)
 	assert_bool(_shop.is_door_closed()).is_false()
-	assert_bool((_shop.get_node("Door/Panel/ClosedSign") as Node3D).visible).is_false()
+	assert_bool((_shop.get_node("Facade/Door/Panel/ClosedSign") as Node3D).visible).is_false()
 	assert_bool(_run().can_steal(_shop.index, SPOT)).is_true()
 
 
 func test_the_closed_sign_reads_closed() -> void:
-	var words := _shop.get_node("Door/Panel/ClosedSign/Words") as Label3D
+	var words := _shop.get_node("Facade/Door/Panel/ClosedSign/Words") as Label3D
 	assert_str(tr(words.text)).is_equal("CHIUSO")
