@@ -13,7 +13,8 @@ var _note: PanelContainer
 var _boxes: Control
 var _count: Label
 var _shop := -1
-var _shown := -1
+## Parte diverso da ogni valore, così il primo `show_strikes` disegna (o nasconde) davvero.
+var _shown := -2
 
 
 func _ready() -> void:

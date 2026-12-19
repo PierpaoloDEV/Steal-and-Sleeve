@@ -147,6 +147,18 @@ func pack_body(spot: int) -> StaticBody3D:
 	return _packs[spot]
 
 
+## Commessi al lavoro o fermi al loro posto (§12.4): la città li fa ragionare solo nel
+## negozio dove sei e in quelli accanto.
+func set_clerks_active(active: bool) -> void:
+	for clerk in clerks:
+		clerk.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+
+
+## Se i commessi stanno ragionando (vero anche in un negozio senza commessi).
+func clerks_active() -> bool:
+	return clerks.all(func(c: Clerk) -> bool: return c.process_mode != Node.PROCESS_MODE_DISABLED)
+
+
 ## Quante bustine si vedono sugli scaffali.
 func visible_packs() -> int:
 	return _packs.filter(func(p: StaticBody3D) -> bool: return p.visible).size()

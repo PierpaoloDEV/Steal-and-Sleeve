@@ -5,6 +5,9 @@ extends RefCounted
 
 ## Posti nelle tasche all'inizio (SPEC §3.3); giacca, cappotto e borsone li alzeranno.
 const BASE_POCKET_SLOTS := 4
+## I negozi da svaligiare all'inizio della partita (§3.1), di livello 1 (§9.4).
+const STARTING_SHOPS := 2
+const STARTING_SHOP_DATA := preload("res://data/shops/shop_level_1.tres")
 
 ## Tick eseguiti dall'inizio della partita.
 var tick_count := 0
@@ -24,6 +27,14 @@ var held_spot := -1
 ## Quante volte oggi sei stato cacciato da un negozio: la prima cacciata della giornata ha la
 ## scena completa, le altre quella lampo (§4.2).
 var ejections_today := 0
+
+
+## Una partita nuova (§3.1): niente soldi e i negozi di partenza in città.
+static func new_game() -> Run:
+	var run := Run.new()
+	for i in STARTING_SHOPS:
+		run.add_shop(STARTING_SHOP_DATA)
+	return run
 
 
 ## Una giornata nuova: i richiami si azzerano e i negozi da cui eri stato cacciato

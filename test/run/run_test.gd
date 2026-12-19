@@ -13,3 +13,12 @@ func test_run_advances_one_tick_at_a_time() -> void:
 	for i in 25:
 		run.advance_tick()
 	assert_int(run.tick_count).is_equal(25)
+
+
+func test_new_game_starts_broke_with_the_starting_shops() -> void:
+	var run := Run.new_game()
+	assert_int(run.money).is_equal(0)
+	assert_int(run.shops.size()).is_equal(Run.STARTING_SHOPS)
+	for shop in run.shops:
+		assert_int(shop.data.level).is_equal(1)
+		assert_int(shop.stock()).is_equal(shop.data.packs)
