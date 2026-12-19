@@ -27,6 +27,8 @@ const RARITY_COUNTS := {
 }
 ## Quanto vale il set rispetto al set base, per livello (§7.1).
 const MULTIPLIERS := {1: 1.0, 2: 2.5, 3: 6.0, 4: 15.0, 5: 40.0, FAIR_LEVEL: 100.0}
+## Il prezzo di una bustina in negozio, per livello, in centesimi (§7.1).
+const PACK_PRICES := {1: 400, 2: 1_000, 3: 2_400, 4: 6_000, 5: 16_000, FAIR_LEVEL: 40_000}
 ## I tipi inventati (§7.2): solo per gusto, come Attacco e Difesa.
 enum Element { FRITTO, GOMMOSO, ELETTRICO, POLVEROSO, COSMICO, BAGNATO }
 ## Titoli per set (§7.2): i primi 5 vengono dal chi, gli altri 5 dal dove.
@@ -62,6 +64,11 @@ func rarity_count(rarity: Rarity) -> int:
 ## Quanto vale il set rispetto al set base (§7.1).
 func multiplier() -> float:
 	return MULTIPLIERS[level]
+
+
+## Quanto costa una sua bustina in negozio, in centesimi (§7.1).
+func pack_price() -> int:
+	return PACK_PRICES[level]
 
 
 ## La rarità della carta numero `index` (da 0): i numeri vanno dalle Comuni alle Leggendarie.

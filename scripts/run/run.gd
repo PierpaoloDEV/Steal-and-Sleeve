@@ -55,6 +55,11 @@ var tray: Array[Card] = []
 var bundle: Array[Card] = []
 ## L'Album (§7.4): per ora solo i numeri messi, per "NUOVA!" al banco.
 var album := Album.new()
+## Il veicolo di vendita nel garage (§5.2): per ora il pickup scassato.
+var vehicle := Vehicle.new()
+## Quanto ha incassato il veicolo dall'ultimo resoconto, in centesimi: si vende di sera, quindi
+## l'incasso entra nel resoconto della sera dopo (§5.5).
+var vehicle_income_since_report := 0
 ## Il livello di Mani da prestigiatore (§6.2), da 0 (nessuno) a 4.
 var sleight_level := 0
 ## Il numero della giornata, da 1; la partita comincia di lunedì (§3.2).
@@ -135,6 +140,7 @@ func begin_day() -> void:
 ## l'orologio, alla chiusura il tempo per rientrare. La sera il tempo non conta.
 func advance_tick() -> void:
 	tick_count += 1
+	vehicle.advance_tick()
 	match phase:
 		Phase.DAY:
 			ticks_left -= 1
@@ -270,6 +276,47 @@ func put_back_bundle() -> bool:
 	return true
 
 
+## Se adesso si può caricare il veicolo: di sera (§2), in garage e con posto libero (§5.2).
+func can_load_vehicle() -> bool:
+	return is_evening() and not vehicle.is_away() and vehicle.free_slots() > 0
+
+
+## Carica sul veicolo le carte del mazzetto (§7.4), quante ne entrano: le altre restano in
+## mano. Restituisce quante ne sono salite.
+func load_bundle() -> int:
+	if not can_load_vehicle():
+		return 0
+	var count := mini(bundle.size(), vehicle.free_slots())
+	vehicle.cards.append_array(bundle.slice(0, count))
+	bundle = bundle.slice(count)
+	return count
+
+
+## Carica sul veicolo la prima bustina del Deposito, da vendere sigillata (§5.1).
+## False, senza cambiare niente, se non si può o il Deposito è vuoto.
+func load_deposit_pack() -> bool:
+	if not can_load_vehicle() or deposit.is_empty():
+		return false
+	vehicle.packs.append(deposit.pop_front())
+	return true
+
+
+## Se si può partire a vendere a mano: di sera, col veicolo in garage e qualcosa a bordo (§5.2).
+func can_depart() -> bool:
+	return is_evening() and not vehicle.is_away() and not vehicle.is_empty()
+
+
+## "Parti a vendere" confermato (§5.2): il veicolo vende tutto, l'incasso arriva subito e
+## finirà nel prossimo resoconto. Restituisce l'incasso in centesimi; 0 se non si può.
+func depart_vehicle() -> int:
+	if not can_depart():
+		return 0
+	var earned := vehicle.depart(market)
+	money += earned
+	vehicle_income_since_report += earned
+	return earned
+
+
 ## Apre un negozio con la scorta piena e ne restituisce l'indice in `shops`.
 func add_shop(data: ShopData) -> int:
 	shops.append(RunShop.new(data, RunShop.name_for(shops.size()), rng.randi()))
@@ -391,6 +438,8 @@ func to_dict() -> Dictionary:
 		"bundle": bundle.map(func(c: Card) -> Dictionary: return c.to_dict()),
 		"album": album.to_dict(),
 		"sleight_level": sleight_level,
+		"vehicle": vehicle.to_dict(),
+		"vehicle_income_since_report": vehicle_income_since_report,
 		"day": day,
 		"phase": Phase.keys()[phase],
 		"day_ticks": day_ticks,
@@ -461,6 +510,10 @@ static func from_dict(source: Variant) -> Run:
 		run.album = Album.from_reader(data.child(data.optional("album")))
 	if data.optional("sleight_level") != null:
 		run.sleight_level = data.integer("sleight_level")
+	# Il veicolo è arrivato dopo: i salvataggi di prima hanno il pickup vuoto in garage.
+	if data.optional("vehicle") != null:
+		run.vehicle = Vehicle.from_reader(data.child(data.optional("vehicle")))
+		run.vehicle_income_since_report = data.integer("vehicle_income_since_report")
 	for item in data.list("shops"):
 		var shop := RunShop.from_reader(data.child(item))
 		# Il nome non si salva: è sempre quello della lista, dal posto in città (§9.4).
@@ -473,7 +526,8 @@ static func from_dict(source: Variant) -> Run:
 		run.remember_player(player.vector3("position"), player.number("yaw"))
 	if run.sleight_level < 0 or run.sleight_level > PackOpening.MAX_SLEIGHT_LEVEL:
 		return null
-	if data.broken or run.day < 1 or run.city < 1 or run.money < 0 or run.pocket_slots < 0:
+	if data.broken or run.day < 1 or run.city < 1 or run.money < 0 or run.pocket_slots < 0 \
+			or run.vehicle_income_since_report < 0:
 		return null
 	if run.held != null and (run.held_shop < 0 or run.held_shop >= run.shops.size()):
 		return null
@@ -518,6 +572,8 @@ func _make_report() -> DayReport:
 	out.day = day
 	out.packs_home = packs_home_today
 	out.spent_at_counter = spent_at_counter_today
+	out.vehicle_income = vehicle_income_since_report
+	vehicle_income_since_report = 0
 	for shop in ejected_today:
 		out.ejected_from.append(shops[shop].shop_name)
 	if best_packs_home > 0 and out.packs_home > best_packs_home:

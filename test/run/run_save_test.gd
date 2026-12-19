@@ -87,8 +87,10 @@ func test_damaged_data_gives_no_run() -> void:
 	assert_object(Run.from_dict(null)).is_null()
 	assert_object(Run.from_dict("run")).is_null()
 	# Vassoio, mazzetto, Album e Mani da prestigiatore possono mancare: i salvataggi di prima
-	# del banco da lavoro non li hanno (run_bench_test).
-	var optional := ["tray", "bundle", "album", "sleight_level"]
+	# del banco da lavoro non li hanno (run_bench_test). Lo stesso per il veicolo
+	# (run_vehicle_test).
+	var optional := ["tray", "bundle", "album", "sleight_level", "vehicle",
+			"vehicle_income_since_report"]
 	for key in good.keys():
 		if good[key] == null or key in optional:
 			continue

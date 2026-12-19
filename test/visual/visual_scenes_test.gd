@@ -16,6 +16,7 @@ const CHUTE := "res://scenes/home/visual/chute.tscn"
 const SIGN := "res://scenes/home/visual/sign.tscn"
 const BUILDING := "res://scenes/home/visual/your_shop_building.tscn"
 const WORKBENCH := "res://scenes/home/visual/workbench.tscn"
+const PICKUP := "res://scenes/home/visual/pickup.tscn"
 const STUDIO := "res://scenes/ui/visual/creature_studio.tscn"
 const SHOP_LEVELS: Array[String] = [
 	"res://data/shops/shop_level_1.tres", "res://data/shops/shop_level_2.tres",
@@ -35,7 +36,8 @@ const NAMED := {
 	CHUTE: [],
 	SIGN: ["Inside", "Outside"],
 	BUILDING: ["ChuteSpot", "SignSpot", "HomeSpot", "InteriorMin", "InteriorMax",
-			"WorkbenchSpot"],
+			"WorkbenchSpot", "GarageSpot", "GarageMin", "GarageMax"],
+	PICKUP: ["Bed", "Bed/Cargo", "Cab"],
 	WORKBENCH: ["Table", "Tray", "CrateSpot", "TraySpot", "ViewSpot", "LookSpot", "StandSpot"],
 	STUDIO: ["Parts", "Creature", "Camera", "WorldEnvironment"],
 }
@@ -256,6 +258,24 @@ func test_your_shop_is_as_wide_as_the_map_says() -> void:
 		var p := _point(building, spot)
 		assert_float(p.z).is_between(minf(a.z, b.z), maxf(a.z, b.z) + 0.05)
 		assert_float(absf(p.x)).is_less(City.YOUR_SHOP_WIDTH / 2.0)
+
+
+func test_pickup_fits_in_the_garage_behind_the_backroom() -> void:
+	var building := _instance(BUILDING)
+	var low := _point(building, "GarageMin").min(_point(building, "GarageMax"))
+	var high := _point(building, "GarageMin").max(_point(building, "GarageMax"))
+	# Il garage sta dietro il retrobottega, oltre il muro di fondo.
+	var back := minf(_point(building, "InteriorMin").z, _point(building, "InteriorMax").z)
+	assert_float(high.z).is_between(back - 0.05, back + 0.05)
+	var pickup := _aabb(_instance(PICKUP))
+	assert_float(pickup.position.y).is_equal_approx(0.0, 0.05)
+	var spot := _point(building, "GarageSpot")
+	var room := AABB(low, high - low)
+	var placed := AABB(spot + pickup.position, pickup.size)
+	assert_bool(room.encloses(AABB(Vector3(placed.position.x, low.y, placed.position.z),
+			Vector3(placed.size.x, 0.1, placed.size.z)))).is_true()
+	# Tra il cassone e il varco resta il posto per caricarlo in piedi.
+	assert_float(high.z - placed.end.z).is_greater(0.8)
 
 
 func test_city_scenery_follows_the_map() -> void:

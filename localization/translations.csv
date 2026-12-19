@@ -132,3 +132,9 @@ BENCH_EMPTY,Il deposito è vuoto,The storage is empty,El depósito está vacío,
 BENCH_LEFT,Bustine nel deposito: %d,Packs in storage: %d,Sobres en el depósito: %d,Boosters dans le dépôt : %d,Packs im Lager: %d,Pacotes no depósito: %d
 NEW_CARD,NUOVA!,NEW!,¡NUEVA!,NOUVELLE !,NEU!,NOVA!
 HOLO_CARD,olografica,holo,holográfica,holographique,holografisch,holográfica
+LOAD_BUNDLE,Carica il mazzetto,Load the bundle,Cargar el mazo,Charger la pile,Stapel aufladen,Carregar o maço
+LOAD_PACK,Carica una bustina dal deposito,Load a pack from storage,Cargar un sobre del depósito,Charger un booster du dépôt,Ein Pack aus dem Lager aufladen,Carregar um pacote do depósito
+DEPART_TO_SELL,Parti a vendere,Go and sell,Ir a vender,Partir vendre,Losfahren und verkaufen,Partir para vender
+DEPART_CONFIRM,"A bordo: %d carte, %d bustine sigillate. Valore stimato: %s. Partire a vendere?","On board: %d cards, %d sealed packs. Estimated value: %s. Go and sell?","A bordo: %d cartas, %d sobres cerrados. Valor estimado: %s. ¿Ir a vender?","À bord : %d cartes, %d boosters scellés. Valeur estimée : %s. Partir vendre ?","An Bord: %d Karten, %d versiegelte Packs. Geschätzter Wert: %s. Losfahren und verkaufen?","A bordo: %d cartas, %d pacotes lacrados. Valor estimado: %s. Partir para vender?"
+DEPART_YES,Parti!,Go!,¡Vamos!,En route !,Los!,Partiu!
+VEHICLE_AWAY,In viaggio: %d s,On the road: %d s,De viaje: %d s,En route : %d s,Unterwegs: %d s,Na estrada: %d s
