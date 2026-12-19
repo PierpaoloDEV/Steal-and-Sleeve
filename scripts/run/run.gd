@@ -21,6 +21,17 @@ var held: Pack = null
 ## Da quale negozio e da quale posto viene la bustina in mano: lì si paga e lì torna.
 var held_shop := -1
 var held_spot := -1
+## Quante volte oggi sei stato cacciato da un negozio: la prima cacciata della giornata ha la
+## scena completa, le altre quella lampo (§4.2).
+var ejections_today := 0
+
+
+## Una giornata nuova: i richiami si azzerano e i negozi da cui eri stato cacciato
+## riaprono anche per te (§4.3).
+func begin_day() -> void:
+	for shop in shops:
+		shop.reset_strikes()
+	ejections_today = 0
 
 
 ## Fa avanzare la simulazione di un tick (1/10 di secondo di gioco).
@@ -104,16 +115,28 @@ func pay_held(shop: int) -> bool:
 
 ## Colto in flagrante nel negozio `shop` (SPEC §4.2, §4.3): +1 richiamo del negozio.
 ## Le bustine in tasca restano tue; quella che stavi rubando non ha mai lasciato lo
-## scaffale. Restituisce false, senza cambiare niente, se i richiami sono già tutti presi.
+## scaffale. Al terzo richiamo sei cacciato: il negozio resta chiuso per te fino a fine
+## giornata, né rubare né comprare, e la bustina afferrata per comprarla torna sullo scaffale.
+## Restituisce false, senza cambiare niente, se i richiami sono già tutti presi.
 func catch_red_handed(shop: int) -> bool:
-	if shop < 0 or shop >= shops.size():
+	if shop < 0 or shop >= shops.size() or not shops[shop].add_strike():
 		return false
-	return shops[shop].add_strike()
+	if shops[shop].strikes >= RunShop.MAX_STRIKES:
+		shops[shop].banned = true
+		ejections_today += 1
+		if held != null and held_shop == shop:
+			put_back_held()
+	return true
+
+
+## Se oggi sei stato cacciato dal negozio `shop`.
+func is_banned(shop: int) -> bool:
+	return shop >= 0 and shop < shops.size() and shops[shop].banned
 
 
 func _hands_free_for(shop: int, spot: int) -> bool:
 	return held == null and shop >= 0 and shop < shops.size() and shops[shop].has_pack(spot) \
-			and not pockets_full()
+			and not pockets_full() and not shops[shop].banned
 
 
 func _empty_hands() -> void:

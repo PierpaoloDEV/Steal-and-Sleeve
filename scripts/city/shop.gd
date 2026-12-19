@@ -8,7 +8,8 @@ extends Node3D
 ## La scena non tocca i dati: chiede al Run il furto (mirando una bustina e tenendo premuto il
 ## tasto d'interazione), l'acquisto (afferrandola con F e pagandola al bancone) e rimette
 ## gli scaffali come dice la scorta nel Run. Quando un commesso ti coglie in flagrante chiede
-## al Run il richiamo e rimanda la bustina sullo scaffale.
+## al Run il richiamo e rimanda la bustina sullo scaffale; al terzo richiamo parte la cacciata
+## (`Ejection`) e la porta resta chiusa per te finché il Run dice che sei cacciato.
 
 const SHELF_SCENE := preload("res://assets/models/shelf_small.glb")
 const WALL_HEIGHT := 3.0
@@ -56,6 +57,11 @@ const MIRROR_TILT := deg_to_rad(25.0)
 ## La bustina del flagrante vola dalla tua mano al commesso e poi sullo scaffale.
 const FLY_TO_CLERK := 0.35
 const FLY_TO_SHELF := 0.5
+## La porta: un battente che si apre verso fuori, cardini sul lato destro.
+const DOOR_THICKNESS := 0.06
+const DOOR_OPEN := PI / 2.0
+## Cacciato, ti ritrovi sul marciapiede a questa distanza dalla porta (§4.2).
+const SIDEWALK_DISTANCE := 1.6
 
 var run: Run
 var index := -1
@@ -66,6 +72,10 @@ var _packs: Array[StaticBody3D] = []
 var _counter: StaticBody3D
 var _grid := AStarGrid2D.new()
 var _player_inside := false
+var _door: Node3D
+var _closed_sign: Node3D
+## La cacciata in corso, se ce n'è una.
+var ejection: Ejection
 ## Quello che del Run si vedeva all'ultimo `_sync`: se cambia, si rimette in pari la scena.
 var _shown_state := []
 var _mesh_cache: BoxMesh
@@ -183,7 +193,8 @@ static func counter_position(size: Vector2) -> Vector3:
 
 
 func _run_state() -> Array:
-	return [run.pockets_full(), run.shops[index].stock(), run.held != null, run.held_shop, run.money]
+	return [run.pockets_full(), run.shops[index].stock(), run.held != null, run.held_shop, run.money,
+			run.is_banned(index)]
 
 
 func _sync() -> void:
@@ -196,6 +207,10 @@ func _sync() -> void:
 		body.collision_layer = PACK_LAYER if present else 0
 		(body.get_node("Interactable") as Interactable).enabled = run.can_steal(index, spot)
 		(body.get_node("Grab") as Interactable).enabled = run.can_grab(index, spot)
+
+	# Chiuso per te finché sei cacciato (§4.2); durante la cacciata la porta la sbatte la scena.
+	if ejection == null and run.is_banned(index) != is_door_closed():
+		set_door_closed(run.is_banned(index))
 
 	var pay := _counter.get_node("Interactable") as Interactable
 	pay.enabled = run.held != null and run.held_shop == index
@@ -377,6 +392,68 @@ func _on_clerk_caught(clerk: Clerk) -> void:
 		EventBus.caught_red_handed.emit(index, run.shops[index].strikes)
 	if spot >= 0:
 		_fly_back(spot, player, clerk)
+	if run.is_banned(index) and ejection == null and contains(player.global_position):
+		_eject(player, clerk)
+
+
+## Cacciata (§4.2): al terzo richiamo il commesso ti porta fuori. La prima della giornata è
+## la scena accompagnata, le altre quella lampo.
+func _eject(player: Player, clerk: Clerk) -> void:
+	var escorted := run.ejections_today <= 1
+	EventBus.ejected.emit(index, escorted)
+	ejection = Ejection.new()
+	ejection.name = "Ejection"
+	add_child(ejection)
+	ejection.finished.connect(func() -> void:
+		ejection.queue_free()
+		ejection = null
+		_sync())
+	ejection.start(self, clerk, player, escorted)
+
+
+## Un punto appena dentro la porta, a terra (nel mondo).
+func door_inside() -> Vector3:
+	return to_global(Vector3(_door_center_x(), 0, data.size.y / 2.0 - 0.5))
+
+
+## Il marciapiede davanti alla porta, dove finisci cacciato (nel mondo).
+func sidewalk() -> Vector3:
+	return to_global(Vector3(_door_center_x(), 0, data.size.y / 2.0 + SIDEWALK_DISTANCE))
+
+
+## Il centro della porta, all'altezza del cartello (nel mondo).
+func door_point() -> Vector3:
+	return to_global(Vector3(_door_center_x(), DOOR_HEIGHT * 0.6, data.size.y / 2.0 + WALL_THICKNESS / 2.0))
+
+
+func is_door_closed() -> bool:
+	return is_equal_approx(_door.rotation.y, 0.0)
+
+
+## Chiude o apre la porta; in `seconds` se non è subito. Chiudendola appende il cartello
+## "CHIUSO", che dondola se la porta sbatte.
+func set_door_closed(closed: bool, seconds := 0.0) -> void:
+	var angle := 0.0 if closed else DOOR_OPEN
+	_closed_sign.visible = closed
+	if seconds <= 0.0:
+		_door.rotation.y = angle
+		return
+	var tween := create_tween()
+	tween.tween_property(_door, "rotation:y", angle, seconds).set_trans(Tween.TRANS_QUAD) \
+			.set_ease(Tween.EASE_IN)
+	if closed:
+		_closed_sign.rotation.z = 0.5
+		var swing := create_tween()
+		swing.tween_interval(seconds)
+		for i in 4:
+			var side := -1.0 if i % 2 == 0 else 1.0
+			swing.tween_property(_closed_sign, "rotation:z", side * 0.4 / (i + 1), 0.35) \
+					.set_trans(Tween.TRANS_SINE)
+		swing.tween_property(_closed_sign, "rotation:z", 0.0, 0.3).set_trans(Tween.TRANS_SINE)
+
+
+func _door_center_x() -> float:
+	return data.size.x / 2.0 - 1.4
 
 
 func _fly_back(spot: int, player: Player, clerk: Clerk) -> void:
@@ -505,7 +582,7 @@ func _build_room() -> void:
 			Vector3(t, WALL_HEIGHT, data.size.y), wall_material)
 
 	# Facciata: la porta sta a destra guardando il negozio da fuori.
-	var door_center := half.x - 1.4
+	var door_center := _door_center_x()
 	var door_left := door_center - DOOR_WIDTH / 2.0
 	var door_right := door_center + DOOR_WIDTH / 2.0
 	var front_z := half.y + t / 2.0
@@ -517,6 +594,7 @@ func _build_room() -> void:
 			Vector3(right_width, WALL_HEIGHT, t), wall_material)
 	_block("Lintel", Vector3(door_center, (DOOR_HEIGHT + WALL_HEIGHT) / 2.0, front_z),
 			Vector3(DOOR_WIDTH, WALL_HEIGHT - DOOR_HEIGHT, t), wall_material)
+	_build_door(Vector3(door_right, 0, front_z))
 
 	var lamp := OmniLight3D.new()
 	lamp.name = "Lamp"
@@ -524,6 +602,54 @@ func _build_room() -> void:
 	lamp.omni_range = data.size.length()
 	lamp.light_energy = 0.8
 	add_child(lamp)
+
+
+## Il battente gira sui cardini in `hinge`: chiuso riempie la porta, aperto sta di taglio
+## verso il marciapiede. Fuori ha il cartello "CHIUSO", appeso solo quando sei cacciato.
+func _build_door(hinge: Vector3) -> void:
+	_door = Node3D.new()
+	_door.name = "Door"
+	_door.position = hinge
+	_door.rotation.y = DOOR_OPEN
+	add_child(_door)
+	var panel := StaticBody3D.new()
+	panel.name = "Panel"
+	panel.position = Vector3(-DOOR_WIDTH / 2.0, DOOR_HEIGHT / 2.0, 0)
+	var mesh := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(DOOR_WIDTH, DOOR_HEIGHT, DOOR_THICKNESS)
+	box.material = _flat(Color(0.36, 0.5, 0.42))
+	mesh.mesh = box
+	panel.add_child(mesh)
+	var shape := CollisionShape3D.new()
+	var box_shape := BoxShape3D.new()
+	box_shape.size = box.size
+	shape.shape = box_shape
+	panel.add_child(shape)
+	_door.add_child(panel)
+
+	# Il cartello pende da un chiodo in alto: dondola attorno a quello.
+	_closed_sign = Node3D.new()
+	_closed_sign.name = "ClosedSign"
+	_closed_sign.position = Vector3(0, DOOR_HEIGHT * 0.25, DOOR_THICKNESS / 2.0 + 0.01)
+	_closed_sign.visible = false
+	panel.add_child(_closed_sign)
+	var board := MeshInstance3D.new()
+	var board_box := BoxMesh.new()
+	board_box.size = Vector3(0.5, 0.2, 0.015)
+	board_box.material = _flat(Color(0.96, 0.93, 0.84))
+	board.mesh = board_box
+	board.position = Vector3(0, -0.15, 0)
+	_closed_sign.add_child(board)
+	var words := Label3D.new()
+	words.name = "Words"
+	words.text = "SHOP_CLOSED"
+	words.font_size = 40
+	words.pixel_size = 0.0025
+	words.modulate = Color(0.78, 0.13, 0.11)
+	words.outline_size = 0
+	words.position = Vector3(0, -0.15, 0.009)
+	_closed_sign.add_child(words)
 
 
 func _block(block_name: String, at: Vector3, size: Vector3, material: Material) -> void:

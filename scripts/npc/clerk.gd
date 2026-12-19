@@ -31,6 +31,8 @@ const BUBBLE_SECONDS := 1.6
 const GASP := "Ah!"
 const HM := "Mh?"
 const HEY := "EHI!"
+## La cacciata lampo (§4.2).
+const OUT := "FUORI!"
 
 const SKIN := Color(0.94, 0.73, 0.55)
 const SHIRT := Color(0.29, 0.44, 0.71)
@@ -48,6 +50,8 @@ var cone: VisionCone
 var head_yaw := 0.0
 var body_yaw := 0.0
 var look_down := 0.0
+## Durante la cacciata lo muove la scena (`pose`), non il suo cervello.
+var escorting := false
 
 var _shop: Shop
 var _player: Player
@@ -59,11 +63,14 @@ var _path := PackedVector3Array()
 var _path_goal := Vector3.INF
 var _walk_phase := 0.0
 var _bubble_left := 0.0
+var _stepping := false
+var _collar := false
 
 var _visual: Node3D
 var _head: Node3D
 var _legs: Array[Node3D] = []
 var _arm_right: Node3D
+var _brows: Array[MeshInstance3D] = []
 var _phone: Node3D
 var _mark: Label3D
 var _bubble: Label3D
@@ -115,8 +122,54 @@ func mark_text() -> String:
 	return _mark.text if _mark.visible else ""
 
 
+## La cacciata (§4.2): da qui la muove la scena, che lo porta dove serve. Il commesso non
+## guarda più coi coni e lascia le sue abitudini.
+func begin_escort() -> void:
+	escorting = true
+	_path.clear()
+	_path_goal = Vector3.INF
+
+
+## Un passo della scena: il commesso si mette in `at` e si gira verso `toward`; con `grab`
+## tiene il braccio teso, la mano sul tuo colletto.
+func pose(at: Vector3, toward: Vector3, grab: bool) -> void:
+	var moved := at - global_position
+	moved.y = 0.0
+	_stepping = moved.length() > 1e-4
+	_walk_phase += moved.length() * 4.2
+	global_position = at
+	_look_at(toward)
+	body_yaw = rotate_toward(body_yaw, _target_yaw, 0.25)
+	_collar = grab
+
+
+## Un'interiezione sopra la testa, detta dalla scena.
+func shout(interjection: String) -> void:
+	_say(interjection)
+
+
+## Fine della scena: torna tranquillo, senza sospetti. Con `at_post` è già dietro il bancone
+## (la cacciata lampo, che non si vede), altrimenti ci torna a piedi.
+func end_escort(at_post: bool) -> void:
+	escorting = false
+	_collar = false
+	_stepping = false
+	brain.reset()
+	routine.restart()
+	if at_post:
+		global_position = _post
+		head_yaw = _post_yaw
+		body_yaw = _post_yaw
+		_target_yaw = _post_yaw
+
+
 func _physics_process(delta: float) -> void:
 	if _shop == null:
+		return
+	if escorting:
+		_turn(delta)
+		_animate(delta)
+		_stepping = false
 		return
 	if _player == null or not is_instance_valid(_player):
 		_player = get_tree().get_first_node_in_group(Player.GROUP) as Player
@@ -197,7 +250,7 @@ func _look_at(point: Vector3) -> void:
 
 func _turn(delta: float) -> void:
 	var speed := TURN_CALM
-	if brain.state == ClerkBrain.State.CAUGHT:
+	if brain.state == ClerkBrain.State.CAUGHT or _collar:
 		speed = TURN_CAUGHT
 	elif brain.state != ClerkBrain.State.CALM:
 		speed = TURN_ALERT
@@ -240,20 +293,27 @@ static func _facing(yaw: float) -> Vector3:
 func _animate(delta: float) -> void:
 	_visual.rotation.y = body_yaw
 	_head.rotation = Vector3(-look_down * 0.65, angle_difference(body_yaw, head_yaw), 0.0)
-	var moving := not _path.is_empty()
+	var moving := not _path.is_empty() or _stepping
 	var swing := sin(_walk_phase) * 0.5 if moving else 0.0
 	_legs[0].rotation.x = swing
 	_legs[1].rotation.x = -swing
-	var on_phone := brain.state == ClerkBrain.State.CALM and routine.habit == DistractedRoutine.Habit.PHONE \
+	var on_phone := not escorting and brain.state == ClerkBrain.State.CALM \
+			and routine.habit == DistractedRoutine.Habit.PHONE \
 			and not moving
 	_phone.visible = on_phone
 	var arm := -swing * 0.7
 	if on_phone:
 		arm = 1.25
-	if brain.state == ClerkBrain.State.CAUGHT:
+	if brain.state == ClerkBrain.State.CAUGHT or _collar:
 		arm = 1.5
 	_arm_right.rotation.x = lerp_angle(_arm_right.rotation.x, arm, minf(1.0, delta * 14.0))
 
+	# Flagrante e cacciata: sopracciglia aggrottate, la faccia arrabbiata (§4.2).
+	var angry := 1.0 if brain.is_alarmed() or escorting else 0.0
+	for i in _brows.size():
+		var side := -1.0 if i == 0 else 1.0
+		_brows[i].rotation.z = lerpf(_brows[i].rotation.z, side * 0.5 * angry, minf(1.0, delta * 12.0))
+		_brows[i].position.y = lerpf(_brows[i].position.y, 0.33 - 0.03 * angry, minf(1.0, delta * 12.0))
 	var alarmed := brain.is_alarmed()
 	_mark.visible = alarmed or brain.state == ClerkBrain.State.SUSPICIOUS \
 			or brain.state == ClerkBrain.State.INVESTIGATING
@@ -307,6 +367,8 @@ func _build() -> void:
 	for side: float in [-1.0, 1.0]:
 		_box(_head, Vector3(side * 0.09, 0.25, -0.172), Vector3(0.11, 0.11, 0.02), Color.WHITE)
 		_box(_head, Vector3(side * 0.085, 0.245, -0.185), Vector3(0.045, 0.06, 0.01), DARK)
+		# Le sopracciglia: si aggrottano quando è arrabbiato.
+		_brows.append(_box(_head, Vector3(side * 0.09, 0.33, -0.18), Vector3(0.13, 0.035, 0.02), DARK))
 
 	cone = VisionCone.new()
 	cone.name = "VisionCone"

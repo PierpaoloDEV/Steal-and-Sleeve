@@ -104,6 +104,19 @@ func investigate() -> void:
 	_start_investigation()
 
 
+## Torna tranquillo come a inizio giornata, senza sospetto: dopo averti cacciato (§4.2)
+## non c'è più nessuno da controllare.
+func reset() -> void:
+	state = State.CALM
+	suspicion = 0.0
+	glare = 0.0
+	_grace = 0.0
+	_timer = 0.0
+	_slow = 0.0
+	_watching = false
+	_warned = false
+
+
 ## Se in questo momento ti sta guardando male: grazia in corso o flagrante.
 func is_alarmed() -> bool:
 	return state == State.CAUGHT or _grace > 0.0

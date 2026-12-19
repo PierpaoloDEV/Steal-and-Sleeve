@@ -34,6 +34,8 @@ const ACCELERATION := 40.0
 
 var is_crouching := false
 var is_sprinting := false
+## Mentre una scena lo muove (la cacciata, §4.2): niente passi, sguardo né interazioni.
+var locked := false
 var stamina := SprintStamina.new()
 var focused: Interactable = null
 var hold := HoldProgress.new()
@@ -62,7 +64,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not locked:
 		look(event.screen_relative)
 	elif event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -101,7 +103,46 @@ func current_speed() -> float:
 	return SPRINT_SPEED if is_sprinting else WALK_SPEED
 
 
+## Passa i comandi a una scena: niente passi, sguardo né interazioni, e niente mirato.
+func lock() -> void:
+	locked = true
+	velocity = Vector3.ZERO
+	is_sprinting = false
+	cancel_steal()
+	_hidden.clear()
+	if focused != null:
+		focused = null
+		_prompt_shown = ""
+		focus_changed.emit(null)
+
+
+## Ridà i comandi al giocatore.
+func unlock() -> void:
+	locked = false
+	hold.retarget(true)
+
+
+## Gira corpo e testa verso `point` (nel mondo); con `weight` sotto 1 solo un pezzo di strada.
+func face(point: Vector3, weight := 1.0) -> void:
+	var to := point - eyes()
+	var flat := Vector2(to.x, to.z).length()
+	if flat < 1e-3:
+		return
+	rotation.y = lerp_angle(rotation.y, atan2(-to.x, -to.z), weight)
+	_head.rotation.x = lerpf(_head.rotation.x, clampf(atan2(to.y, flat), -1.2, 1.2), weight)
+
+
+## Giù a terra, seduto sul marciapiede (la cacciata lampo, §4.2): resta accovacciato finché
+## non torna ad alzarsi da solo.
+func sit() -> void:
+	is_crouching = true
+	_set_body_height(CROUCH_HEIGHT)
+	_head.position.y = CROUCH_EYES
+
+
 func _physics_process(delta: float) -> void:
+	if locked:
+		return
 	_update_crouch(delta)
 
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")

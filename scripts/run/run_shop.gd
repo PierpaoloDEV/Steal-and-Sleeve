@@ -10,6 +10,8 @@ const MAX_STRIKES := 3
 var data: ShopData
 ## Richiami presi oggi in questo negozio, da 0 a `MAX_STRIKES`.
 var strikes := 0
+## Cacciato oggi (§4.2): il negozio resta chiuso per te fino a fine giornata.
+var banned := false
 
 var _on_shelf := PackedByteArray()
 
@@ -48,6 +50,7 @@ func add_strike() -> bool:
 	return true
 
 
-## I richiami si azzerano ogni giornata (§4.3).
+## I richiami si azzerano ogni giornata (§4.3), e il negozio riapre anche per te.
 func reset_strikes() -> void:
 	strikes = 0
+	banned = false
