@@ -1,0 +1,96 @@
+class_name DayReport
+extends RefCounted
+## Il resoconto di una giornata (SPEC §5.5), fatto dal Run quando comincia la sera e tenuto
+## finché lo scontrino non viene strappato: se esci prima, lo ritrovi al rientro.
+## Sa quali righe stampare e in che ordine (`lines`); come si stampano lo decide lo scontrino.
+## I gruppi che dipendono da sistemi non ancora fatti (veicolo, clienti, asta, Bustine d'oro,
+## album, tendenze) restano vuoti finché nessuno li riempie, e i gruppi vuoti non si stampano.
+
+## Che riga è: titoletto del gruppo, riga normale, riga doppia sopra il totale, TOTALE,
+## riquadro a stelle degli eventi speciali, saluto in fondo.
+enum Kind { HEAD, ROW, RULE, TOTAL, STAR, FOOTER }
+## Come si legge il numero di una riga: un conteggio ("143"), soldi ("34,20 €"), soldi spesi
+## ("-8 €"), una percentuale con la freccia ("▲ +28%"), il negozio col suo indice nel Run
+## ("Negozio 2", finché i negozi non avranno un nome).
+enum Value { COUNT, MONEY, SPENT, TREND, SHOP }
+
+## Nessun record battuto su questa riga.
+const NO_RECORD := -1
+
+## Il numero della giornata finita.
+var day := 1
+## BOTTINO: bustine buttate nello Scivolo oggi; box, quando arriveranno.
+var packs_home := 0
+var boxes_home := 0
+## INCASSI, in centesimi: veicolo, clienti, asta illegale (§5.4); speso al bancone (§3.5).
+var vehicle_income := 0
+var customers_income := 0
+var auction_income := 0
+var spent_at_counter := 0
+## NOTIZIE: i negozi da cui sei stato cacciato oggi, come indici nel Run.
+var ejected_from: Array[int] = []
+## Eventi speciali dopo l'ultimo resoconto: la carta migliore di ogni Bustina d'oro
+## ({"card": nome, "rarity": chiave di traduzione}) e i set completati nell'album.
+var gold_packs: Array[Dictionary] = []
+var sets_completed: Array[String] = []
+## IN TENDENZA: le carte che cambiano di più per domani ({"card": nome, "percent": +28}).
+var trends: Array[Dictionary] = []
+## Il record di prima, se oggi è stato battuto; `NO_RECORD` se no.
+var packs_record_before := NO_RECORD
+var total_record_before := NO_RECORD
+
+
+## Il TOTALE della giornata, in centesimi: gli incassi meno quello che hai speso al bancone.
+func total() -> int:
+	return vehicle_income + customers_income + auction_income - spent_at_counter
+
+
+## Le righe dello scontrino, nell'ordine di stampa (§5.5). Ogni riga è un dizionario con
+## `kind` (Kind), `text` (chiave di traduzione), `arg` (il nome della carta in tendenza),
+## `value` e `value_kind` (Value), `detail` (seconda riga dei riquadri a stelle: `[nome,
+## chiave della rarità]` per la Bustina d'oro, `[nome del set, ""]`) e `record_before`.
+func lines() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	out.append(_head("REPORT_LOOT"))
+	out.append(_row("REPORT_PACKS_HOME", packs_home, Value.COUNT, packs_record_before))
+	if boxes_home > 0:
+		out.append(_row("REPORT_BOXES", boxes_home, Value.COUNT))
+	out.append(_head("REPORT_INCOME"))
+	if vehicle_income > 0:
+		out.append(_row("REPORT_VEHICLE", vehicle_income, Value.MONEY))
+	if customers_income > 0:
+		out.append(_row("REPORT_CUSTOMERS", customers_income, Value.MONEY))
+	if auction_income > 0:
+		out.append(_row("REPORT_AUCTION", auction_income, Value.MONEY))
+	if spent_at_counter > 0:
+		out.append(_row("REPORT_SPENT_AT_COUNTER", spent_at_counter, Value.SPENT))
+	out.append({"kind": Kind.RULE})
+	var line := _row("REPORT_TOTAL", total(), Value.MONEY, total_record_before)
+	line.kind = Kind.TOTAL
+	out.append(line)
+	if not ejected_from.is_empty():
+		out.append(_head("REPORT_NEWS"))
+		for shop in ejected_from:
+			out.append(_row("REPORT_EJECTED_FROM", shop, Value.SHOP))
+	for gold in gold_packs:
+		out.append({"kind": Kind.STAR, "text": "REPORT_GOLD_PACK",
+				"detail": [gold.get("card", ""), gold.get("rarity", "")]})
+	for set_name in sets_completed:
+		out.append({"kind": Kind.STAR, "text": "REPORT_SET_COMPLETED", "detail": [set_name, ""]})
+	if not trends.is_empty():
+		out.append(_head("REPORT_TRENDING"))
+		for trend in trends:
+			line = _row("", int(trend.get("percent", 0)), Value.TREND)
+			line.arg = trend.get("card", "")
+			out.append(line)
+	out.append({"kind": Kind.FOOTER, "text": "REPORT_THANKS"})
+	return out
+
+
+func _head(key: String) -> Dictionary:
+	return {"kind": Kind.HEAD, "text": key}
+
+
+func _row(key: String, value: int, value_kind: Value, record_before := NO_RECORD) -> Dictionary:
+	return {"kind": Kind.ROW, "text": key, "arg": "", "value": value, "value_kind": value_kind,
+			"record_before": record_before}

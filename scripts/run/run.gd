@@ -57,6 +57,16 @@ var bell_rung := false
 ## le leggerà il resoconto serale (§5.5).
 var packs_home_today := 0
 var packs_lost_today := 0
+## Quanto hai pagato oggi al bancone, in centesimi: "Speso al bancone" nel resoconto (§5.5).
+var spent_at_counter_today := 0
+## I negozi da cui sei stato cacciato oggi, come indici in `shops`, nell'ordine delle cacciate.
+var ejected_today: Array[int] = []
+## I record personali (§5.5): più bustine portate a casa in un giorno e totale più ricco.
+var best_packs_home := 0
+var best_day_total := 0
+## Il resoconto della giornata appena finita, dall'inizio della sera finché lo scontrino non
+## viene strappato (`close_report`); null se non ce n'è uno da leggere.
+var report: DayReport = null
 
 
 ## Una partita nuova (§3.1): niente soldi e i negozi di partenza in città.
@@ -79,6 +89,9 @@ func begin_day() -> void:
 	ejections_today = 0
 	packs_home_today = 0
 	packs_lost_today = 0
+	spent_at_counter_today = 0
+	ejected_today.clear()
+	report = null
 	bell_rung = false
 	ticks_left = day_ticks
 	phase = Phase.DAY
@@ -237,6 +250,7 @@ func pay_held(shop: int) -> bool:
 	if not can_pay(shop):
 		return false
 	money -= held_price()
+	spent_at_counter_today += held_price()
 	held.paid = true
 	pockets.append(held)
 	_empty_hands()
@@ -254,6 +268,7 @@ func catch_red_handed(shop: int) -> bool:
 	if shops[shop].strikes >= RunShop.MAX_STRIKES:
 		shops[shop].banned = true
 		ejections_today += 1
+		ejected_today.append(shop)
 		if held != null and held_shop == shop:
 			put_back_held()
 	return true
@@ -279,6 +294,29 @@ func _stranded() -> void:
 func _begin_evening() -> void:
 	ticks_left = 0
 	phase = Phase.EVENING
+	report = _make_report()
+
+
+## Lo scontrino è stato strappato: il resoconto è letto e non ricompare più.
+func close_report() -> void:
+	report = null
+
+
+## Il resoconto della giornata finita (§5.5), con i record battuti; i record si aggiornano
+## qui, una volta sola per giornata. Un record conta solo se ce n'era già uno da battere.
+func _make_report() -> DayReport:
+	var out := DayReport.new()
+	out.day = day
+	out.packs_home = packs_home_today
+	out.spent_at_counter = spent_at_counter_today
+	out.ejected_from = ejected_today.duplicate()
+	if best_packs_home > 0 and out.packs_home > best_packs_home:
+		out.packs_record_before = best_packs_home
+	best_packs_home = maxi(best_packs_home, out.packs_home)
+	if best_day_total > 0 and out.total() > best_day_total:
+		out.total_record_before = best_day_total
+	best_day_total = maxi(best_day_total, out.total())
+	return out
 
 
 func _empty_hands() -> void:

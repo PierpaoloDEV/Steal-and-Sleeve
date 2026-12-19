@@ -36,6 +36,13 @@ func _put_player(at: Vector3) -> void:
 	await _frames(3)
 
 
+## Stampa tutto lo scontrino del resoconto e lo strappa, come con due colpi di Spazio.
+func _tear_receipt() -> void:
+	_city.receipt.press()
+	_city.receipt.press()
+	await await_millis(int(DayReceipt.TEAR_SECONDS * 1000) + 200)
+
+
 func _interactable(body: Node) -> Interactable:
 	return body.get_node("Interactable") as Interactable
 
@@ -81,6 +88,7 @@ func test_flipping_the_sign_asks_and_starts_the_next_day() -> void:
 	_run.close_shops()
 	_run.arrive_home()
 	await _frames(2)
+	await _tear_receipt()
 	var sign := _interactable(_city.your_shop.open_sign)
 	assert_bool(sign.enabled).is_true()
 	assert_str(_city.your_shop.sign_key()).is_equal("SHOP_CLOSED")
@@ -160,10 +168,50 @@ func test_too_late_loses_the_pockets_and_brings_you_home() -> void:
 	assert_bool(_run.is_evening()).is_true()
 	assert_array(_run.pockets).is_empty()
 	assert_array(lost).contains_exactly([2])
-	# Lo schermo si fa nero e sei a casa.
+	# Lo schermo si fa nero e sei a casa, davanti allo scontrino del resoconto.
 	await await_millis(1500)
 	assert_bool(_city.your_shop.contains(_player.global_position)).is_true()
+	assert_bool(_city.receipt.visible).is_true()
+	assert_bool(_player.locked).is_true()
+	await _tear_receipt()
 	assert_bool(_player.locked).is_false()
+
+
+func test_the_evening_opens_with_the_receipt_and_tearing_it_frees_you() -> void:
+	await _load()
+	for spot in 2:
+		_run.steal_pack(0, spot)
+	_run.empty_pockets()
+	_run.close_shops()
+	await _frames(2)
+	assert_bool(_run.is_evening()).is_true()
+	assert_bool(_city.receipt.visible).is_true()
+	assert_bool(_player.locked).is_true()
+	assert_object(_run.report).is_not_null()
+	# Col resoconto aperto il Cartello non chiede niente.
+	_interactable(_city.your_shop.open_sign).interact(_player)
+	assert_bool(_city.confirm.visible).is_false()
+	TranslationServer.set_locale("it")
+	_city.receipt.print_all()
+	assert_array(_city.receipt.shown_lines()).contains(["Bustine portate a casa  2"])
+	await _tear_receipt()
+	assert_bool(_city.receipt.visible).is_false()
+	assert_bool(_player.locked).is_false()
+	assert_object(_run.report).is_null()
+	assert_bool(_run.is_evening()).is_true()
+
+
+func test_a_report_left_open_is_there_again_on_return() -> void:
+	_run = Run.new_game()
+	_run.close_shops()
+	_run.arrive_home()
+	Game.start(_run)
+	_runner = scene_runner(CITY)
+	_city = _runner.scene() as City
+	_player = _runner.find_child("Player") as Player
+	await _frames(3)
+	assert_bool(_city.receipt.visible).is_true()
+	assert_bool(_player.locked).is_true()
 
 
 func test_bell_rings_a_minute_before_closing() -> void:

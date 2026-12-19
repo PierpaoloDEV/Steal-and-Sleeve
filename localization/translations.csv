@@ -31,3 +31,24 @@ GO_HOME_SECONDS,Rientra! %d s,Get back! %d s,¡Vuelve! %d s,Rentre ! %d s,Zurüc
 CLOSING_BELL,Si chiude tra un minuto!,Closing in one minute!,¡Cerramos en un minuto!,On ferme dans une minute !,In einer Minute wird geschlossen!,Fechamos em um minuto!
 SHOPS_CLOSED_GO_HOME,I negozi hanno chiuso: torna al tuo negozio!,The shops are closed: go back to your shop!,Las tiendas han cerrado: ¡vuelve a tu tienda!,Les boutiques ont fermé : retourne à ta boutique !,Die Läden haben zu: zurück zu deinem Laden!,As lojas fecharam: volte para a sua loja!
 PACKS_LOST,Non sei rientrato in tempo: %d bustine perse,You didn't make it back: %d packs lost,No volviste a tiempo: %d sobres perdidos,Pas rentré à temps : %d boosters perdus,Nicht rechtzeitig zurück: %d Booster verloren,Não voltou a tempo: %d pacotes perdidos
+REPORT_TITLE,resoconto del giorno %d,report for day %d,resumen del día %d,compte rendu du jour %d,Bericht für Tag %d,resumo do dia %d
+REPORT_LOOT,BOTTINO,LOOT,BOTÍN,BUTIN,BEUTE,ESPÓLIO
+REPORT_PACKS_HOME,Bustine portate a casa,Packs brought home,Sobres llevados a casa,Boosters rapportés,Booster heimgebracht,Pacotes levados para casa
+REPORT_BOXES,Box,Boxes,Cajas,Boîtes,Displays,Caixas
+REPORT_INCOME,INCASSI,TAKINGS,INGRESOS,RECETTES,EINNAHMEN,RECEITAS
+REPORT_VEHICLE,Veicolo,Vehicle,Vehículo,Véhicule,Fahrzeug,Veículo
+REPORT_CUSTOMERS,Clienti,Customers,Clientes,Clients,Kunden,Clientes
+REPORT_AUCTION,Asta illegale,Illegal auction,Subasta ilegal,Enchère illégale,Illegale Auktion,Leilão ilegal
+REPORT_SPENT_AT_COUNTER,Speso al bancone,Spent at the counter,Gastado en el mostrador,Dépensé au comptoir,An der Kasse ausgegeben,Gasto no balcão
+REPORT_TOTAL,TOTALE,TOTAL,TOTAL,TOTAL,GESAMT,TOTAL
+REPORT_NEWS,NOTIZIE,NEWS,NOTICIAS,NOUVELLES,NEUIGKEITEN,NOTÍCIAS
+REPORT_EJECTED_FROM,Cacciato da,Thrown out of,Expulsado de,Chassé de,Rausgeworfen aus,Expulso de
+SHOP_NUMBER,Negozio %d,Shop %d,Tienda %d,Boutique %d,Laden %d,Loja %d
+REPORT_GOLD_PACK,BUSTINA D'ORO!,GOLDEN PACK!,¡SOBRE DE ORO!,BOOSTER EN OR !,GOLDENER BOOSTER!,PACOTE DE OURO!
+REPORT_SET_COMPLETED,SET COMPLETATO,SET COMPLETED,SET COMPLETADO,SET COMPLÉTÉ,SET KOMPLETT,SET COMPLETO
+REPORT_TRENDING,IN TENDENZA,TRENDING,EN TENDENCIA,TENDANCES,IM TREND,EM ALTA
+REPORT_THANKS,grazie e a domani,thanks and see you tomorrow,gracias y hasta mañana,merci et à demain,danke und bis morgen,obrigado e até amanhã
+REPORT_RECORD,RECORD!,RECORD!,¡RÉCORD!,RECORD !,REKORD!,RECORDE!
+REPORT_BEFORE,prima: %s,before: %s,antes: %s,avant : %s,vorher: %s,antes: %s
+REPORT_PRINT_ALL,[%s] stampa tutto,[%s] print it all,[%s] imprimir todo,[%s] tout imprimer,[%s] alles drucken,[%s] imprimir tudo
+REPORT_TEAR,[%s] strappa lo scontrino,[%s] tear off the receipt,[%s] arrancar el tique,[%s] arracher le ticket,[%s] Bon abreißen,[%s] destacar o recibo
