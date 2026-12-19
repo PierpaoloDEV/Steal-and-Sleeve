@@ -10,6 +10,9 @@ extends Resource
 const CARD_COUNT := 120
 ## Le rarità (§7.2), dalla più comune alla più rara.
 enum Rarity { COMMON, UNCOMMON, RARE, ULTRA_RARE, SECRET, LEGENDARY }
+## Il nome di ogni rarità, come chiave di traduzione.
+const RARITY_KEYS: Array[String] = ["RARITY_COMMON", "RARITY_UNCOMMON", "RARITY_RARE",
+		"RARITY_ULTRA_RARE", "RARITY_SECRET", "RARITY_LEGENDARY"]
 ## Il livello dei set della Fiera, che non è un livello di negozio (§7.1).
 const FAIR_LEVEL := 7
 ## Quante carte di ogni rarità ha un set, per livello (§7.1): salendo ci sono più Segrete e

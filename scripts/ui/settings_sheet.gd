@@ -150,6 +150,8 @@ func _choice_text(key: String, choice: Variant) -> String:
 			return tr("FPS_UNLIMITED") if choice == 0 else str(choice)
 		"quality":
 			return tr(QUALITY_KEYS[choice])
+		"burst_stop":
+			return tr(CardSetData.RARITY_KEYS[choice])
 		"resolution":
 			return (choice as String).replace("x", " × ")
 	return str(choice)

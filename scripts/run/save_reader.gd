@@ -103,6 +103,11 @@ func vector3(key: String) -> Vector3:
 	return Vector3(v[0], v[1], v[2])
 
 
+## Le chiavi di questo pezzo, per i dizionari con chiavi libere (i set dell'Album).
+func keys() -> Array:
+	return _data.keys()
+
+
 ## Un valore che può mancare o essere null: lo restituisce così com'è.
 func optional(key: String) -> Variant:
 	return _data.get(key)

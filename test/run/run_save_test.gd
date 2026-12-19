@@ -86,8 +86,11 @@ func test_damaged_data_gives_no_run() -> void:
 	var good := Run.new_game(5).to_dict()
 	assert_object(Run.from_dict(null)).is_null()
 	assert_object(Run.from_dict("run")).is_null()
+	# Vassoio, mazzetto, Album e Mani da prestigiatore possono mancare: i salvataggi di prima
+	# del banco da lavoro non li hanno (run_bench_test).
+	var optional := ["tray", "bundle", "album", "sleight_level"]
 	for key in good.keys():
-		if good[key] == null:
+		if good[key] == null or key in optional:
 			continue
 		var missing := good.duplicate(true)
 		missing.erase(key)

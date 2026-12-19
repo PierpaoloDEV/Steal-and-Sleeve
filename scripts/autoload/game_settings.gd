@@ -12,11 +12,17 @@ const RESOLUTIONS: PackedStringArray = ["1280x720", "1600x900", "1920x1080", "25
 const FPS_LIMITS: Array[int] = [0, 30, 60, 120, 144, 240]
 ## Bassa, media, alta.
 const QUALITIES: Array[int] = [0, 1, 2]
+## Le rarità dove può fermarsi la raffica: Rara, Ultra rara, Segreta, Leggendaria.
+const BURST_STOPS: Array[int] = [2, 3, 4, 5]
 
 ## Ogni voce: scheda, valore di partenza e, per i numeri, i limiti e il passo; per le scelte,
 ## la lista. L'ordine è quello in cui si vedono nella scheda.
 const FIELDS := {
 	"language": {"tab": "general", "default": "", "choices": LANGUAGES},
+	# La raffica al banco da lavoro si ferma da questa rarità in su (§6.2): da Rara a
+	# Leggendaria, all'inizio Ultra rara. È un `CardSetData.Rarity`.
+	"burst_stop": {"tab": "general", "default": PackOpening.DEFAULT_BURST_STOP,
+			"choices": BURST_STOPS},
 	"master_volume": {"tab": "audio", "default": 0.8, "min": 0.0, "max": 1.0, "step": 0.05},
 	"music_volume": {"tab": "audio", "default": 0.7, "min": 0.0, "max": 1.0, "step": 0.05},
 	"effects_volume": {"tab": "audio", "default": 1.0, "min": 0.0, "max": 1.0, "step": 0.05},

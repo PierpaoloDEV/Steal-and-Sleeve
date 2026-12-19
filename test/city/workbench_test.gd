@@ -1,0 +1,252 @@
+extends GdUnitTestSuite
+## Il banco da lavoro nel retrobottega (SPEC §6.2): di sera ci si siede, si strappano le
+## bustine trascinando o con un clic, le carte vanno nel vassoio, E prende il mazzetto, la
+## raffica si ferma sulle carte rare e E fa alzare.
+
+const CITY := "res://scenes/city/city.tscn"
+const R := CardSetData.Rarity
+
+var _runner: GdUnitSceneRunner
+var _city: City
+var _player: Player
+var _run: Run
+var _bench: Workbench
+var _old_path := ""
+var _old_stop := 0
+
+
+func before_test() -> void:
+	_old_path = Settings.path
+	_old_stop = Settings.get_value("burst_stop")
+	Settings.path = "user://test_settings/workbench.cfg"
+
+
+## La città di sera, resoconto già strappato, con `count` bustine nel Deposito.
+func _load(count := 2, sleight := 0) -> void:
+	_run = Run.new_game(4321)
+	for spot in count:
+		_run.steal_pack(0, spot)
+	_run.empty_pockets()
+	_run.close_shops()
+	_run.arrive_home()
+	_run.report = null
+	_run.sleight_level = sleight
+	Game.start(_run)
+	_runner = scene_runner(CITY)
+	_city = _runner.scene() as City
+	_player = _runner.find_child("Player") as Player
+	_bench = _city.your_shop.workbench
+	await _frames(3)
+
+
+func after_test() -> void:
+	Settings.set_value("burst_stop", _old_stop)
+	Settings.path = _old_path
+	Input.action_release("jump")
+	Input.action_release("interact")
+	Game.run = null
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await get_tree().physics_frame
+		await get_tree().process_frame
+
+
+func _use(body: Node) -> Interactable:
+	return body.get_node("Interactable") as Interactable
+
+
+## Aspetta che il banco arrivi in `state`, al massimo `seconds`.
+func _until(state: Workbench.State, seconds := 8.0) -> void:
+	var waited := 0.0
+	while _bench.state != state and waited < seconds:
+		await get_tree().process_frame
+		waited += get_process_delta_time()
+	assert_int(_bench.state).is_equal(state)
+
+
+func test_the_bench_is_in_the_backroom_and_works_only_in_the_evening() -> void:
+	await _load()
+	var home := _city.your_shop
+	assert_bool(home.contains(_bench.global_position)).is_true()
+	var table := _use(_bench.get_node("Visual/Table"))
+	assert_str(table.prompt_key).is_equal("OPEN_PACKS")
+	assert_bool(table.enabled).is_true()
+	_run.deposit.clear()
+	await _frames(1)
+	assert_bool(table.enabled).is_false()
+
+
+func test_sitting_locks_the_player_and_brings_a_pack() -> void:
+	await _load()
+	_use(_bench.get_node("Visual/Table")).interact(_player)
+	assert_bool(_bench.is_seated()).is_true()
+	assert_bool(_player.locked).is_true()
+	await _until(Workbench.State.TEAR)
+	await _frames(1)
+	assert_str(_bench.hint_text()).contains(tr("BENCH_TEAR"))
+
+
+func test_dragging_gives_way_then_tears_on_its_own() -> void:
+	await _load()
+	_bench.sit(_player)
+	await _until(Workbench.State.TEAR)
+	var cards: Array[Card] = _run.deposit[0].cards
+	_bench.press()
+	_bench.drag(Vector2(Workbench.TEAR_PIXELS * Workbench.TEAR_GIVE * 0.5, 0))
+	await _frames(2)
+	# Non ha ancora ceduto: la bustina è ancora nel Deposito.
+	assert_int(_run.deposit.size()).is_equal(2)
+	_bench.drag(Vector2(Workbench.TEAR_PIXELS, 0))
+	_bench.release()
+	await _until(Workbench.State.SHOWN)
+	assert_int(_run.deposit.size()).is_equal(1)
+	assert_array(_run.tray).is_equal(cards)
+
+
+func test_a_click_tears_and_another_sends_everything_to_the_tray() -> void:
+	await _load()
+	_bench.sit(_player)
+	await _until(Workbench.State.TEAR)
+	_bench.press()
+	_bench.release()
+	await _until(Workbench.State.SHOWN)
+	_bench.press()
+	await _until(Workbench.State.TEAR)
+	assert_int(_run.deposit.size()).is_equal(1)
+	await _frames(20)
+	assert_int(_bench.tray_shown()).is_equal(Pack.CARD_COUNT)
+
+
+func test_when_the_deposit_is_empty_the_bench_says_so() -> void:
+	await _load(1)
+	_bench.sit(_player)
+	await _until(Workbench.State.TEAR)
+	_bench.press()
+	_bench.release()
+	await _until(Workbench.State.SHOWN)
+	_bench.collect()
+	await _until(Workbench.State.EMPTY)
+	await _frames(1)
+	assert_str(_bench.hint_text()).contains(tr("BENCH_EMPTY"))
+
+
+func test_e_stands_up_and_does_not_sit_again_at_once() -> void:
+	await _load()
+	_bench.sit(_player)
+	await _until(Workbench.State.TEAR)
+	Input.action_press("interact")
+	var event := InputEventAction.new()
+	event.action = "interact"
+	event.pressed = true
+	_bench._unhandled_input(event)
+	await _frames(3)
+	assert_bool(_bench.is_seated()).is_false()
+	assert_bool(_player.locked).is_false()
+	assert_bool(_use(_bench.get_node("Visual/Table")).enabled).is_false()
+	Input.action_release("interact")
+	await _frames(2)
+	assert_bool(_use(_bench.get_node("Visual/Table")).enabled).is_true()
+
+
+func test_standing_up_mid_climb_keeps_the_cards_in_the_tray() -> void:
+	await _load()
+	_bench.sit(_player)
+	await _until(Workbench.State.TEAR)
+	_bench.press()
+	_bench.release()
+	await _until(Workbench.State.OPENING)
+	_bench.stand_up()
+	await _frames(3)
+	assert_int(_run.tray.size()).is_equal(Pack.CARD_COUNT)
+	assert_int(_bench.tray_shown()).is_equal(Pack.CARD_COUNT)
+
+
+func test_e_on_the_tray_takes_the_bundle_and_puts_it_back() -> void:
+	await _load()
+	var tray := _use(_bench.get_node("Visual/Tray"))
+	assert_bool(tray.enabled).is_false()
+	_run.open_packs()
+	await _frames(2)
+	assert_bool(tray.enabled).is_true()
+	assert_str(tray.prompt_key).is_equal("TAKE_BUNDLE")
+	tray.interact(_player)
+	assert_int(_run.bundle.size()).is_equal(Pack.CARD_COUNT)
+	await _frames(2)
+	assert_str(tray.prompt_key).is_equal("PUT_BACK_BUNDLE")
+	assert_int(_bench.tray_shown()).is_equal(0)
+	tray.interact(_player)
+	assert_array(_run.bundle).is_empty()
+	assert_int(_run.tray.size()).is_equal(Pack.CARD_COUNT)
+
+
+func test_without_sleight_of_hand_space_does_not_burst() -> void:
+	await _load()
+	_bench.sit(_player)
+	Input.action_press("jump")
+	await _until(Workbench.State.TEAR)
+	await _frames(10)
+	assert_bool(_bench.bursting()).is_false()
+	assert_int(_run.deposit.size()).is_equal(2)
+
+
+func test_holding_space_bursts_through_the_deposit() -> void:
+	await _load(3, PackOpening.BURST_LEVEL)
+	# Una soglia che nessuna carta raggiunge, se non c'è una Bustina d'oro.
+	Settings.set_value("burst_stop", R.LEGENDARY)
+	_bench.sit(_player)
+	Input.action_press("jump")
+	await _until(Workbench.State.EMPTY, 20.0)
+	assert_array(_run.deposit).is_empty()
+	assert_int(_run.tray.size()).is_equal(3 * Pack.CARD_COUNT)
+
+
+## Una bustina del set base con le carte delle rarità `rarities`, nell'ordine degli slot.
+static func _pack(rarities: Array, golden := false) -> Pack:
+	var pack := Pack.new()
+	pack.card_set = CardSets.base_set()
+	pack.golden = golden
+	for rarity: int in rarities:
+		pack.cards.append(Card.new(pack.card_set, pack.card_set.first_index(rarity as R)))
+	return pack
+
+
+## Tiene premuto Spazio con nel Deposito `packs` e aspetta che la raffica si fermi.
+func _burst_into(packs: Array[Pack], stop_at: R) -> void:
+	await _load(0, PackOpening.BURST_LEVEL)
+	_run.deposit.assign(packs)
+	Settings.set_value("burst_stop", stop_at)
+	_bench.sit(_player)
+	Input.action_press("jump")
+	# La prima carta sotto la soglia passa da sola: si aspetta quella che ferma la raffica.
+	var waited := 0.0
+	while not (_bench.need_release and _bench.state == Workbench.State.SHOWN) and waited < 30.0:
+		await get_tree().process_frame
+		waited += get_process_delta_time()
+	assert_bool(_bench.need_release).is_true()
+	assert_int(_bench.state).is_equal(Workbench.State.SHOWN)
+	assert_bool(_bench.bursting()).is_false()
+	await _frames(10)
+	assert_int(_bench.state).is_equal(Workbench.State.SHOWN)
+
+
+func test_the_burst_stops_on_a_card_from_the_threshold_up() -> void:
+	var commons := [R.COMMON, R.COMMON, R.COMMON, R.COMMON]
+	await _burst_into([_pack(commons + [R.UNCOMMON]), _pack(commons + [R.RARE]),
+			_pack(commons + [R.UNCOMMON])], R.RARE)
+	# La prima è passata da sola, la seconda ha fermato la raffica.
+	assert_int(_run.deposit.size()).is_equal(1)
+	# Lasciato e ripremuto Spazio, riparte.
+	var event := InputEventAction.new()
+	event.action = "jump"
+	event.pressed = true
+	_bench._unhandled_input(event)
+	await _until(Workbench.State.EMPTY, 10.0)
+
+
+func test_the_burst_always_stops_on_a_golden_pack() -> void:
+	var ultra := [R.ULTRA_RARE, R.ULTRA_RARE, R.ULTRA_RARE, R.ULTRA_RARE, R.ULTRA_RARE]
+	await _burst_into([_pack(ultra, true), _pack([R.COMMON, R.COMMON, R.COMMON, R.COMMON,
+			R.UNCOMMON])], R.LEGENDARY)
+	assert_int(_run.deposit.size()).is_equal(1)

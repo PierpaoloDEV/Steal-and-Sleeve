@@ -49,6 +49,14 @@ var held_spot := -1
 var ejections_today := 0
 ## Il Deposito del retrobottega (§5.1): bustine arrivate dallo Scivolo, senza limiti di spazio.
 var deposit: Array[Pack] = []
+## Il vassoio del banco da lavoro (§6.2): le carte delle bustine aperte a mano, in ordine.
+var tray: Array[Card] = []
+## Il mazzetto (§7.4): le carte prese in mano dal vassoio, tutte insieme e senza limite.
+var bundle: Array[Card] = []
+## L'Album (§7.4): per ora solo i numeri messi, per "NUOVA!" al banco.
+var album := Album.new()
+## Il livello di Mani da prestigiatore (§6.2), da 0 (nessuno) a 4.
+var sleight_level := 0
 ## Il numero della giornata, da 1; la partita comincia di lunedì (§3.2).
 var day := 1
 var phase := Phase.DAY
@@ -218,6 +226,50 @@ func empty_pockets() -> int:
 	return count
 
 
+## Se al banco da lavoro si possono aprire bustine adesso: di sera (di giorno nel tuo
+## negozio c'è solo lo Scivolo) e con qualcosa nel Deposito (§6.2).
+func can_open_packs() -> bool:
+	return is_evening() and not deposit.is_empty()
+
+
+## Le bustine che il banco aprirà alla prossima apertura, senza toglierle dal Deposito:
+## una, o 3 e 5 insieme con Mani da prestigiatore (§6.2), finché ce ne sono.
+func next_packs() -> Array[Pack]:
+	if not is_evening():
+		return []
+	return deposit.slice(0, PackOpening.packs_at_once(sleight_level))
+
+
+## Strappate le bustine di `next_packs` (§6.2): lasciano il Deposito e le loro carte vanno
+## subito nel vassoio, così sono al sicuro anche se il banco non ha finito di mostrarle.
+## Restituisce le bustine aperte; nessuna se non si può.
+func open_packs() -> Array[Pack]:
+	var opened := next_packs()
+	for pack in opened:
+		deposit.erase(pack)
+		tray.append_array(pack.cards)
+	return opened
+
+
+## E sul vassoio (§7.4): tutte le carte del vassoio passano nel mazzetto in mano.
+## False, senza cambiare niente, se il vassoio è vuoto.
+func take_tray() -> bool:
+	if tray.is_empty():
+		return false
+	bundle.append_array(tray)
+	tray.clear()
+	return true
+
+
+## Le carte che avanzano nel mazzetto si rimettono nel vassoio (§7.4). False a mani vuote.
+func put_back_bundle() -> bool:
+	if bundle.is_empty():
+		return false
+	tray.append_array(bundle)
+	bundle.clear()
+	return true
+
+
 ## Apre un negozio con la scorta piena e ne restituisce l'indice in `shops`.
 func add_shop(data: ShopData) -> int:
 	shops.append(RunShop.new(data, RunShop.name_for(shops.size()), rng.randi()))
@@ -335,6 +387,10 @@ func to_dict() -> Dictionary:
 		"held_spot": held_spot,
 		"ejections_today": ejections_today,
 		"deposit": deposit.map(func(p: Pack) -> Dictionary: return p.to_dict()),
+		"tray": tray.map(func(c: Card) -> Dictionary: return c.to_dict()),
+		"bundle": bundle.map(func(c: Card) -> Dictionary: return c.to_dict()),
+		"album": album.to_dict(),
+		"sleight_level": sleight_level,
 		"day": day,
 		"phase": Phase.keys()[phase],
 		"day_ticks": day_ticks,
@@ -395,6 +451,16 @@ static func from_dict(source: Variant) -> Run:
 		run.pockets.append(Pack.from_reader(data.child(item)))
 	for item in data.list("deposit"):
 		run.deposit.append(Pack.from_reader(data.child(item)))
+	# Vassoio, mazzetto, Album e Mani da prestigiatore sono arrivati col banco da lavoro: i
+	# salvataggi di prima non li hanno e partono vuoti.
+	for item: Variant in _optional_list(data, "tray"):
+		run.tray.append(Card.from_reader(data.child(item)))
+	for item: Variant in _optional_list(data, "bundle"):
+		run.bundle.append(Card.from_reader(data.child(item)))
+	if data.optional("album") != null:
+		run.album = Album.from_reader(data.child(data.optional("album")))
+	if data.optional("sleight_level") != null:
+		run.sleight_level = data.integer("sleight_level")
 	for item in data.list("shops"):
 		var shop := RunShop.from_reader(data.child(item))
 		# Il nome non si salva: è sempre quello della lista, dal posto in città (§9.4).
@@ -405,6 +471,8 @@ static func from_dict(source: Variant) -> Run:
 	if data.optional("player") != null:
 		var player := data.child(data.optional("player"))
 		run.remember_player(player.vector3("position"), player.number("yaw"))
+	if run.sleight_level < 0 or run.sleight_level > PackOpening.MAX_SLEIGHT_LEVEL:
+		return null
 	if data.broken or run.day < 1 or run.city < 1 or run.money < 0 or run.pocket_slots < 0:
 		return null
 	if run.held != null and (run.held_shop < 0 or run.held_shop >= run.shops.size()):
@@ -412,6 +480,12 @@ static func from_dict(source: Variant) -> Run:
 	if run.ejected_today.any(func(i: int) -> bool: return i < 0 or i >= run.shops.size()):
 		return null
 	return run
+
+
+## La lista `key` se c'è, vuota se manca (salvataggi di prima che esistesse); rovinato se
+## c'è ma non è una lista.
+static func _optional_list(data: SaveReader, key: String) -> Array:
+	return [] if data.optional(key) == null else data.list(key)
 
 
 func _hands_free_for(shop: int, spot: int) -> bool:
