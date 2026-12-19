@@ -47,6 +47,10 @@ const COUNTER_WALL_GAP := 0.2
 const COUNTER_FRONT_GAP := 0.7
 ## Il commesso sta tra il bancone e la vetrina, a questa distanza dal bancone.
 const CLERK_COUNTER_GAP := 0.35
+## Più commessi allo stesso bancone stanno a questa distanza l'uno dall'altro.
+const COUNTER_CLERK_SPACING := 0.8
+## Il Girovago si ferma a sistemare a questa distanza dal fronte dello scaffale.
+const PATROL_AISLE_GAP := 0.6
 ## La griglia dei percorsi: lato di una cella e spazio da lasciare attorno agli ostacoli.
 const PATH_CELL := 0.25
 const PATH_CLEARANCE := 0.3
@@ -71,6 +75,9 @@ var clerks: Array[Clerk] = []
 var _packs: Array[StaticBody3D] = []
 var _counter: StaticBody3D
 var _grid := AStarGrid2D.new()
+var _shelves: Array[Transform3D] = []
+## Dopo un flagrante, per la durata della scena nessun altro commesso dà richiami (§4.4).
+var _catch_left := 0.0
 var _player_inside := false
 var _door: Node3D
 var _closed_sign: Node3D
@@ -92,7 +99,8 @@ func setup(p_run: Run, shop_index: int) -> void:
 	_sync()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_catch_left = maxf(0.0, _catch_left - delta)
 	# Lo stato si legge dal Run: la scorta può cambiare anche senza passare da qui.
 	if run != null and _run_state() != _shown_state:
 		_sync()
@@ -248,6 +256,7 @@ func _build() -> void:
 	add_child(shelves)
 	var spot := 0
 	var placed := shelf_transforms(data.size, data.shelf_count())
+	_shelves = placed
 	for t in placed:
 		var shelf: Node3D = SHELF_SCENE.instantiate()
 		shelf.transform = t
@@ -286,13 +295,46 @@ func _build_mirrors(shelves: Array[Transform3D]) -> void:
 
 
 func _build_clerks() -> void:
+	var at_counter := 0
+	var wanderers := 0
+	for kind in data.clerks:
+		if kind == ShopData.ClerkKind.WANDERER:
+			wanderers += 1
+		else:
+			at_counter += 1
+	var counter_i := 0
+	var wanderer_i := 0
+	var stops := patrol_stops().size()
 	for kind in data.clerks:
 		var clerk := Clerk.new()
 		clerk.name = "Clerk%d" % clerks.size()
 		add_child(clerk)
-		clerk.setup(self, clerk_post())
+		if kind == ShopData.ClerkKind.WANDERER:
+			# I Girovaghi partono da punti diversi del giro, distanti tra loro.
+			clerk.setup(self, Transform3D.IDENTITY, kind, null, floori(float(wanderer_i * stops) / wanderers))
+			wanderer_i += 1
+		else:
+			var post := clerk_post()
+			post.origin.x += (counter_i - (at_counter - 1) / 2.0) * COUNTER_CLERK_SPACING
+			clerk.setup(self, post, kind)
+			counter_i += 1
 		clerk.caught.connect(_on_clerk_caught)
 		clerks.append(clerk)
+
+
+## Le soste del giro dei Girovaghi (§4.4), nel mondo: una nella corsia davanti a ogni
+## scaffale, guardandolo (-Z), in ordine attorno al negozio così che il giro faccia un anello.
+func patrol_stops() -> Array[Transform3D]:
+	var stops: Array[Transform3D] = []
+	for shelf in _shelves:
+		var at := shelf.origin + shelf.basis.z * (SHELF_DEPTH / 2.0 + PATROL_AISLE_GAP)
+		stops.append(Transform3D(shelf.basis, at))
+	stops.sort_custom(func(a: Transform3D, b: Transform3D) -> bool:
+		return atan2(a.origin.x, a.origin.z) < atan2(b.origin.x, b.origin.z))
+	var world: Array[Transform3D] = []
+	for stop in stops:
+		world.append(global_transform * stop)
+	return world
 
 
 ## La griglia dei percorsi: pavimento a celle, con scaffali, bancone e muri allargati di
@@ -382,12 +424,15 @@ func _track_player() -> void:
 
 ## Flagrante (§4.2): la bustina che stavi rubando ti scappa di mano, vola al commesso e torna
 ## sullo scaffale; il negozio prende un richiamo. Le bustine in tasca restano tue.
+## Con più commessi conta solo chi ti becca per primo: durante la scena nessun altro dà
+## richiami (§4.4).
 func _on_clerk_caught(clerk: Clerk) -> void:
 	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
-	if player == null:
+	if player == null or _catch_left > 0.0:
 		return
 	var spot := _packs.find(player.focused.get_parent()) if player.focused != null else -1
 	player.cancel_steal()
+	_catch_left = ClerkBrain.CAUGHT_SECONDS
 	if run.catch_red_handed(index):
 		EventBus.caught_red_handed.emit(index, run.shops[index].strikes)
 	if spot >= 0:

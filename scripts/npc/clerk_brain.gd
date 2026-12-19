@@ -66,8 +66,10 @@ var _warned := false
 ## Avanza di `delta` secondi. `sight` è la zona del cono in cui cade la tua testa,
 ## `stealing` se stai rubando (la barra del furto si sta riempiendo), `inside` se sei nel
 ## negozio, `player_at` dove sei e `close` se il commesso ti è abbastanza vicino da controllarti.
+## `nudge` è quanto il suo carattere spinge il sospetto, in %/s: il Curioso lo alza se corri o
+## vai accovacciato e lo abbassa se fai il cliente (§4.4).
 func update(delta: float, sight: VisionCone.Zone, stealing: bool, inside: bool,
-		player_at: Vector3, close: bool) -> void:
+		player_at: Vector3, close: bool, nudge := 0.0) -> void:
 	if not inside:
 		sight = VisionCone.Zone.NONE
 	_slow = maxf(0.0, _slow - delta)
@@ -83,7 +85,7 @@ func update(delta: float, sight: VisionCone.Zone, stealing: bool, inside: bool,
 			calmed.emit()
 		return
 
-	if _perceive(delta, sight, stealing):
+	if _perceive(delta, sight, stealing, nudge if inside else 0.0):
 		return
 
 	match state:
@@ -128,7 +130,7 @@ func is_watching() -> bool:
 
 
 ## Sospetto, grazia e passaggi di stato. True se c'è stato il flagrante.
-func _perceive(delta: float, sight: VisionCone.Zone, stealing: bool) -> bool:
+func _perceive(delta: float, sight: VisionCone.Zone, stealing: bool, nudge: float) -> bool:
 	var rise := 0.0
 	if stealing and sight == VisionCone.Zone.DIRECT:
 		if _grace == 0.0:
@@ -143,11 +145,14 @@ func _perceive(delta: float, sight: VisionCone.Zone, stealing: bool) -> bool:
 		_grace = 0.0
 		if stealing and sight == VisionCone.Zone.PERIPHERY:
 			rise = STEAL_RISE
+	if rise == 0.0 and nudge > 0.0:
+		rise = nudge
 
 	if rise > 0.0:
 		suspicion = minf(MAX_SUSPICION, suspicion + rise * delta)
 	elif state != State.INVESTIGATING:
 		var fall := FALL_UNSEEN if sight == VisionCone.Zone.NONE else FALL_SEEN
+		fall = maxf(fall, -nudge)
 		if _slow > 0.0:
 			fall *= 0.5
 		suspicion = maxf(0.0, suspicion - fall * delta)

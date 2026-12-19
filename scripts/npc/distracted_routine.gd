@@ -1,5 +1,5 @@
 class_name DistractedRoutine
-extends RefCounted
+extends ClerkRoutine
 ## Le abitudini fisse del commesso Distratto al bancone, quando è tranquillo (SPEC §4.4):
 ## telefono (5–7,5 s) → sospiro → occhiata larga (3,2 s) → cassa (3,5–5,5 s) → occhiata,
 ## e da capo. Si batte imparando il ritmo. Dice dove gira la testa rispetto al suo posto
@@ -28,10 +28,6 @@ const SIGH_DOWN := 0.6
 const REGISTER_DOWN := 0.8
 
 var habit := Habit.PHONE
-## Dove gira la testa rispetto al suo posto, in radianti.
-var turn := PHONE_TURN
-## Quanto guarda in basso, da 0 a 1.
-var look_down := PHONE_DOWN
 
 var _step := 0
 var _left := 0.0
@@ -55,6 +51,11 @@ func update(delta: float) -> void:
 	if habit == Habit.GLANCE:
 		var k := smoothstep(0.0, 1.0, 1.0 - _left / _length)
 		turn = lerpf(GLANCE_FROM, GLANCE_TO, k) * _glance_side
+
+
+## Col telefono in mano il cono si accorcia di più.
+func on_phone() -> bool:
+	return habit == Habit.PHONE
 
 
 ## Ricomincia dal telefono, come quando torna al suo posto.

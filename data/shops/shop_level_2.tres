@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/shop_data.gd" id="1_shop"]
+
+[resource]
+script = ExtResource("1_shop")
+level = 2
+size = Vector2(10, 10)
+packs = 80
+boxes = 1
+pack_price = 1000
+clerks = Array[int]([2])

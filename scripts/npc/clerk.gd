@@ -2,13 +2,18 @@ class_name Clerk
 extends Node3D
 ## Un commesso del negozio (SPEC §4): sta al suo posto dietro il bancone e segue le sue
 ## abitudini; se ti vede rubare reagisce con la sua `ClerkBrain`. Gira la testa prima del
-## corpo e il `VisionCone` segue la testa. Per adesso c'è solo il Distratto (§4.4).
+## corpo e il `VisionCone` segue la testa. Tre caratteri (§4.4): il Distratto e il Curioso
+## stanno al bancone con le loro abitudini (il Curioso si insospettisce anche se corri, vai
+## accovacciato o sparisci dietro gli scaffali); il Girovago fa il suo giro tra gli scaffali.
+## I passi si sentono da dove cammina.
 ## Di sé fa vedere solo la faccia, la direzione della testa (visiera e nasone si leggono da
 ## lontano), l'icona sopra la testa e le interiezioni: nessun indicatore "ti vedono" sull'HUD.
 ## Non tocca il Run: il negozio ascolta `caught` e chiede il richiamo.
 
 ## Ti ha colto in flagrante.
 signal caught(clerk: Clerk)
+## Ha appena poggiato un piede: il passo si sente da dove si trova.
+signal stepped
 
 const EYES_HEIGHT := 1.62
 ## Da Indaga ti raggiunge camminando svelto; dopo torna al suo posto con calma.
@@ -25,6 +30,8 @@ const BODY_LAG := 1.2
 ## Guardando in basso il cono si accorcia fino al 30% (§4.1).
 const LOOK_DOWN_REACH := 0.3
 const POST_TOLERANCE := 0.15
+## Fin dove si sentono i passi, in metri: abbastanza da sapere dov'è il Girovago.
+const STEPS_HEARD_FROM := 14.0
 ## Le interiezioni (§10.3) si leggono sopra la testa finché non arriva il borbottio (le voci
 ## sono un ticket a parte); il resto delle battute sarà solo borbottio.
 const BUBBLE_SECONDS := 1.6
@@ -33,6 +40,8 @@ const HM := "Mh?"
 const HEY := "EHI!"
 ## La cacciata lampo (§4.2).
 const OUT := "FUORI!"
+## Il Girovago che torna indietro perché si è dimenticato qualcosa.
+const OOPS := "Oh!"
 
 const SKIN := Color(0.94, 0.73, 0.55)
 const SHIRT := Color(0.29, 0.44, 0.71)
@@ -43,8 +52,14 @@ const MARK_SUSPICIOUS := Color(1.0, 0.82, 0.24)
 const MARK_INVESTIGATING := Color(1.0, 0.54, 0.12)
 const MARK_ALARMED := Color(1.0, 0.25, 0.19)
 
+var kind := ShopData.ClerkKind.DISTRACTED
 var brain := ClerkBrain.new()
-var routine: DistractedRoutine
+## Le abitudini al bancone (Distratto e Curioso); null per il Girovago.
+var routine: ClerkRoutine
+## Il giro tra gli scaffali del Girovago; null per gli altri.
+var patrol: WandererPatrol
+## Quello che insospettisce il Curioso oltre al furto; null per gli altri.
+var curious: CuriousEye
 var cone: VisionCone
 ## Dove gira la testa e il corpo (0 guarda verso -Z), e quanto guarda in basso (0–1).
 var head_yaw := 0.0
@@ -75,22 +90,37 @@ var _phone: Node3D
 var _mark: Label3D
 var _bubble: Label3D
 var _body: AnimatableBody3D
+var _steps: AudioStreamPlayer3D
+var _last_step := 0
+static var _step_sound: AudioStreamWAV
 
 
-## Mette il commesso al suo posto `post` (a terra, guardando verso -Z della trasformazione)
-## nel negozio `shop`, che gli dà la strada e dice se sei dentro.
-func setup(shop: Shop, post: Transform3D, rng: RandomNumberGenerator = null) -> void:
+## Mette il commesso del carattere `p_kind` al suo posto `post` (a terra, guardando verso -Z
+## della trasformazione) nel negozio `shop`, che gli dà la strada e dice se sei dentro.
+## Il Girovago parte dalla sosta `patrol_start` del giro del negozio, non dal posto.
+func setup(shop: Shop, post: Transform3D, p_kind := ShopData.ClerkKind.DISTRACTED,
+		rng: RandomNumberGenerator = null, patrol_start := 0) -> void:
 	_shop = shop
+	kind = p_kind
 	# Il commesso si muove nel mondo: posto e angoli sono globali.
 	top_level = true
 	var world := shop.global_transform * post
+	match kind:
+		ShopData.ClerkKind.DISTRACTED:
+			routine = DistractedRoutine.new(rng)
+		ShopData.ClerkKind.CURIOUS:
+			routine = CuriousRoutine.new(rng)
+			curious = CuriousEye.new()
+		ShopData.ClerkKind.WANDERER:
+			patrol = WandererPatrol.new(shop.patrol_stops(), patrol_start, rng)
+			patrol.turned_back.connect(_say.bind(OOPS))
+			world = patrol.stops[patrol.target]
 	_post = world.origin
 	_post_yaw = world.basis.get_euler().y
-	routine = DistractedRoutine.new(rng)
 	head_yaw = _post_yaw
 	body_yaw = _post_yaw
 	_target_yaw = _post_yaw
-	look_down = routine.look_down
+	look_down = routine.look_down if routine != null else 0.0
 	_target_down = look_down
 	_build()
 	global_position = _post
@@ -155,7 +185,8 @@ func end_escort(at_post: bool) -> void:
 	_collar = false
 	_stepping = false
 	brain.reset()
-	routine.restart()
+	if routine != null:
+		routine.restart()
 	if at_post:
 		global_position = _post
 		head_yaw = _post_yaw
@@ -178,26 +209,38 @@ func _physics_process(delta: float) -> void:
 	var player_at := Vector3.ZERO
 	var stealing := false
 	var close := false
+	var nudge := 0.0
 	if inside:
 		player_at = _player.global_position
 		cone.reach = lerpf(1.0, LOOK_DOWN_REACH, look_down)
-		sight = cone.zone_of(_player.eyes(), [_player.get_rid(), _body.get_rid()])
+		var exclude: Array[RID] = [_player.get_rid(), _body.get_rid()]
+		sight = cone.zone_of(_player.eyes(), exclude)
 		stealing = _player.is_stealing()
 		close = _flat_distance(player_at) <= WATCH_DISTANCE
-	brain.update(delta, sight, stealing, inside, player_at, close)
-	_act(delta, sight, player_at)
+		if curious != null:
+			var hidden := not cone.can_see(_player.eyes(), exclude)
+			nudge = curious.update(delta, sight != VisionCone.Zone.NONE, _player.is_sprinting,
+					_player.is_crouching, hidden, _player.is_browsing())
+	elif curious != null:
+		curious.update(delta, false, false, false, false, false)
+	brain.update(delta, sight, stealing, inside, player_at, close, nudge)
+	_act(delta, sight, player_at, inside)
 	_turn(delta)
 	_animate(delta)
 
 
-func _act(delta: float, sight: VisionCone.Zone, player_at: Vector3) -> void:
+func _act(delta: float, sight: VisionCone.Zone, player_at: Vector3, inside: bool) -> void:
 	var walking := false
 	match brain.state:
 		ClerkBrain.State.CALM:
-			if is_at_post():
+			if patrol != null:
+				walking = _patrol(delta)
+			elif is_at_post():
 				routine.update(delta)
 				_target_yaw = _post_yaw + routine.turn
 				_target_down = routine.look_down
+				if routine.watches_player and inside:
+					_look_at(player_at)
 			else:
 				walking = _walk_to(_post, RETURN_SPEED, delta)
 				if not walking:
@@ -216,6 +259,20 @@ func _act(delta: float, sight: VisionCone.Zone, player_at: Vector3) -> void:
 	if not walking:
 		_path.clear()
 		_path_goal = Vector3.INF
+
+
+## Il giro del Girovago: cammina fino alla sosta, poi sistema lo scaffale guardandolo.
+## True finché cammina.
+func _patrol(delta: float) -> bool:
+	if patrol.step == WandererPatrol.Step.WALK:
+		if _walk_to(patrol.goal(), WandererPatrol.SPEED, delta):
+			return true
+		patrol.arrived()
+	patrol.update(delta)
+	if patrol.step == WandererPatrol.Step.TIDY:
+		_target_yaw = _yaw_of(patrol.facing())
+		_target_down = WandererPatrol.TIDY_DOWN
+	return false
 
 
 ## Un passo verso `goal`. True finché cammina, false quando è arrivato.
@@ -294,11 +351,16 @@ func _animate(delta: float) -> void:
 	_visual.rotation.y = body_yaw
 	_head.rotation = Vector3(-look_down * 0.65, angle_difference(body_yaw, head_yaw), 0.0)
 	var moving := not _path.is_empty() or _stepping
+	var foot := floori(_walk_phase / PI)
+	if moving and foot != _last_step:
+		_steps.play()
+		stepped.emit()
+	_last_step = foot
 	var swing := sin(_walk_phase) * 0.5 if moving else 0.0
 	_legs[0].rotation.x = swing
 	_legs[1].rotation.x = -swing
 	var on_phone := not escorting and brain.state == ClerkBrain.State.CALM \
-			and routine.habit == DistractedRoutine.Habit.PHONE \
+			and routine != null and routine.on_phone() \
 			and not moving
 	_phone.visible = on_phone
 	var arm := -swing * 0.7
@@ -382,6 +444,13 @@ func _build() -> void:
 	_bubble.name = "Bubble"
 	_bubble.visible = false
 
+	_steps = AudioStreamPlayer3D.new()
+	_steps.name = "Steps"
+	_steps.stream = _footstep()
+	_steps.max_distance = STEPS_HEARD_FROM
+	_steps.unit_size = 3.0
+	add_child(_steps)
+
 	_body = AnimatableBody3D.new()
 	_body.name = "Body"
 	var shape := CollisionShape3D.new()
@@ -416,3 +485,26 @@ static func _box(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> Me
 	mesh.position = at
 	parent.add_child(mesh)
 	return mesh
+
+
+## Il rumore di un passo: un tonfo breve e sordo, fatto qui finché non arrivano i suoni veri.
+static func _footstep() -> AudioStreamWAV:
+	if _step_sound != null:
+		return _step_sound
+	var rate := 22050
+	var samples := int(rate * 0.08)
+	var data := PackedByteArray()
+	data.resize(samples * 2)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	var smooth := 0.0
+	for i in samples:
+		var t := float(i) / rate
+		smooth = lerpf(smooth, rng.randf_range(-1.0, 1.0), 0.15)
+		var thump := sin(TAU * 90.0 * t) * 0.6 + smooth * 0.8
+		data.encode_s16(i * 2, int(clampf(thump * exp(-t * 45.0), -1.0, 1.0) * 26000.0))
+	_step_sound = AudioStreamWAV.new()
+	_step_sound.format = AudioStreamWAV.FORMAT_16_BITS
+	_step_sound.mix_rate = rate
+	_step_sound.data = data
+	return _step_sound

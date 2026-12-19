@@ -8,8 +8,19 @@ extends Resource
 ## Quante bustine sta su uno scaffale piccolo: 4 ripiani da 2.
 const PACKS_PER_SHELF := 8
 
-## I caratteri dei commessi (§4.4). Curioso e Girovago arriveranno col loro ticket.
-enum ClerkKind { DISTRACTED }
+## I caratteri dei commessi (§4.4).
+enum ClerkKind { DISTRACTED, CURIOUS, WANDERER }
+
+## Chi sorveglia a ogni livello (§4.4): più il negozio cresce, più commessi, mescolati.
+## Controllori e telecamere arriveranno coi loro ticket.
+const CLERKS_BY_LEVEL := {
+	1: [ClerkKind.DISTRACTED],
+	2: [ClerkKind.WANDERER],
+	3: [ClerkKind.DISTRACTED, ClerkKind.WANDERER],
+	4: [ClerkKind.CURIOUS, ClerkKind.WANDERER],
+	5: [ClerkKind.CURIOUS, ClerkKind.WANDERER, ClerkKind.WANDERER],
+	6: [ClerkKind.CURIOUS, ClerkKind.DISTRACTED, ClerkKind.WANDERER, ClerkKind.WANDERER],
+}
 
 @export var level := 1
 ## Facciata × profondità, in metri.
@@ -20,10 +31,17 @@ enum ClerkKind { DISTRACTED }
 @export var boxes := 0
 ## Prezzo di una bustina al bancone, in centesimi (SPEC §7.1: 4 € al livello 1).
 @export var pack_price := 400
-## I commessi del negozio, uno per carattere elencato (§4.4: al livello 1 un Distratto).
+## I commessi del negozio, uno per carattere elencato: di solito quelli di `CLERKS_BY_LEVEL`.
 @export var clerks: Array[ClerkKind] = [ClerkKind.DISTRACTED]
 
 
 ## Quanti scaffali servono per esporre tutte le bustine.
 func shelf_count() -> int:
 	return ceili(float(packs) / PACKS_PER_SHELF)
+
+
+## I commessi di un negozio di livello `p_level` (§4.4); nessuno per un livello sconosciuto.
+static func clerks_for_level(p_level: int) -> Array[ClerkKind]:
+	var kinds: Array[ClerkKind] = []
+	kinds.assign(CLERKS_BY_LEVEL.get(p_level, []))
+	return kinds

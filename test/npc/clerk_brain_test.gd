@@ -156,3 +156,34 @@ func test_suspicion_falls_faster_out_of_sight() -> void:
 	assert_float(_brain.suspicion).is_equal_approx(30.0, 0.01)
 	_run(1.0, PERIPHERY)
 	assert_float(_brain.suspicion).is_equal_approx(25.0, 0.01)
+
+
+func _nudged(seconds: float, sight: VisionCone.Zone, nudge: float, inside := true) -> void:
+	for i in roundi(seconds / STEP):
+		_brain.update(STEP, sight, false, inside, Vector3(1, 0, 2), false, nudge)
+
+
+func test_the_character_can_push_suspicion_up() -> void:
+	_nudged(1.0, PERIPHERY, 25.0)
+	assert_float(_brain.suspicion).is_equal_approx(25.0, 0.01)
+	_nudged(1.2, PERIPHERY, 25.0)
+	assert_int(_brain.state).is_equal(ClerkBrain.State.SUSPICIOUS)
+
+
+func test_a_negative_push_makes_it_fall_faster() -> void:
+	_brain.suspicion = 40.0
+	_nudged(1.0, DIRECT, -20.0)
+	assert_float(_brain.suspicion).is_equal_approx(20.0, 0.01)
+
+
+func test_no_push_from_outside_the_shop() -> void:
+	_nudged(1.0, NONE, 25.0, false)
+	assert_float(_brain.suspicion).is_equal(0.0)
+
+
+func test_reset_calms_everything() -> void:
+	_brain.investigate()
+	_brain.reset()
+	assert_int(_brain.state).is_equal(ClerkBrain.State.CALM)
+	assert_float(_brain.suspicion).is_equal(0.0)
+	assert_bool(_brain.is_alarmed()).is_false()

@@ -89,6 +89,11 @@ func is_stealing() -> bool:
 	return focused != null and focused.is_theft and hold.fraction(focused.hold_seconds) > 0.0
 
 
+## Se sta guardando una bustina senza rubarla, come un cliente (il Curioso si calma, §4.4).
+func is_browsing() -> bool:
+	return focused != null and focused.is_theft and not is_stealing()
+
+
 ## La bustina gli scappa di mano (flagrante, §4.2): la barra si svuota e per rubare
 ## ancora il tasto va mollato e ripremuto.
 func cancel_steal() -> void:
