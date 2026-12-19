@@ -31,6 +31,8 @@ const CLERKS_BY_LEVEL := {
 @export var boxes := 0
 ## Prezzo di una bustina al bancone, in centesimi (SPEC §7.1: 4 € al livello 1).
 @export var pack_price := 400
+## Il set delle sue bustine (§7.1). I livelli dal 2 lo avranno con gli 11 set (#59).
+@export var card_set: CardSetData
 ## I commessi del negozio, uno per carattere elencato: di solito quelli di `CLERKS_BY_LEVEL`.
 @export var clerks: Array[ClerkKind] = [ClerkKind.DISTRACTED]
 ## Le scene visive del negozio (SPEC §12.6): dentro (pavimento, muri, luce) e facciata (muro
@@ -42,6 +44,11 @@ const CLERKS_BY_LEVEL := {
 ## Quanti scaffali servono per esporre tutte le bustine.
 func shelf_count() -> int:
 	return ceili(float(packs) / PACKS_PER_SHELF)
+
+
+## Il set delle bustine sugli scaffali: finché un livello non ha il suo, il set base.
+func sold_set() -> CardSetData:
+	return card_set if card_set != null else CardSets.base_set()
 
 
 ## I commessi di un negozio di livello `p_level` (§4.4); nessuno per un livello sconosciuto.

@@ -66,6 +66,8 @@ var packs_lost_today := 0
 ## casualità passa da `rng`, così ricaricare non cambia la fortuna.
 var game_seed := 0
 var rng := RandomNumberGenerator.new()
+## Il prezzo di mercato delle carte (§7.3): la domanda del giorno e le copie vendute oggi.
+var market := Market.new()
 ## Dove stava il giocatore all'ultimo salvataggio (nel mondo) e dove guardava: ricaricando
 ## riprendi da lì (§12.5). Lo scrive la città con `remember_player`, prima di salvare.
 var has_player_spot := false
@@ -83,6 +85,7 @@ static func new_game(p_seed := -1) -> Run:
 		p_seed = ((dice.randi() << 31) ^ dice.randi()) & 0x7FFFFFFFFFFFFFFF
 	run.game_seed = p_seed
 	run.rng.seed = p_seed
+	run.market = Market.new(p_seed)
 	for i in STARTING_SHOPS:
 		run.add_shop(STARTING_SHOP_DATA)
 	# Il primo lunedì comincia subito, coi negozi già aperti (§2.2).
@@ -90,13 +93,15 @@ static func new_game(p_seed := -1) -> Run:
 	return run
 
 
-## Una giornata nuova: i negozi aprono con le scorte piene (§3.7), l'orologio riparte, i
-## richiami si azzerano e i negozi da cui eri stato cacciato riaprono anche per te (§4.3).
+## Una giornata nuova: i negozi aprono con le scorte piene di bustine nuove (§3.7), il
+## mercato cambia (§7.3), l'orologio riparte, i richiami si azzerano e i negozi da cui
+## eri stato cacciato riaprono anche per te (§4.3).
 ## La chiama `open_shop` girando il Cartello; la partita nuova la chiama per il primo giorno.
 func begin_day() -> void:
 	for shop in shops:
 		shop.reset_strikes()
-		shop.restock()
+		shop.restock(rng.randi())
+	market.begin_day(day)
 	ejections_today = 0
 	packs_home_today = 0
 	packs_lost_today = 0
@@ -202,7 +207,7 @@ func empty_pockets() -> int:
 
 ## Apre un negozio con la scorta piena e ne restituisce l'indice in `shops`.
 func add_shop(data: ShopData) -> int:
-	shops.append(RunShop.new(data))
+	shops.append(RunShop.new(data, rng.randi()))
 	return shops.size() - 1
 
 
@@ -220,8 +225,7 @@ func can_steal(shop: int, spot: int) -> bool:
 func steal_pack(shop: int, spot: int) -> bool:
 	if not can_steal(shop, spot):
 		return false
-	shops[shop].take(spot)
-	pockets.append(Pack.new())
+	pockets.append(shops[shop].take(spot))
 	return true
 
 
@@ -236,8 +240,7 @@ func can_grab(shop: int, spot: int) -> bool:
 func grab_pack(shop: int, spot: int) -> bool:
 	if not can_grab(shop, spot):
 		return false
-	shops[shop].take(spot)
-	held = Pack.new()
+	held = shops[shop].take(spot)
 	held_shop = shop
 	held_spot = spot
 	return true
@@ -326,6 +329,7 @@ func to_dict() -> Dictionary:
 		"packs_lost_today": packs_lost_today,
 		"seed": str(game_seed),
 		"rng_state": str(rng.state),
+		"market": market.to_dict(),
 		"player": {
 			"position": [player_position.x, player_position.y, player_position.z],
 			"yaw": player_yaw,
@@ -354,6 +358,7 @@ static func from_dict(source: Variant) -> Run:
 	run.rng.seed = run.game_seed
 	run.rng.state = data.big_integer("rng_state")
 	run.phase = data.choice("phase", Phase)
+	run.market = Market.from_reader(data.child(data.optional("market")), run.game_seed, run.day)
 	for item in data.list("pockets"):
 		run.pockets.append(Pack.from_reader(data.child(item)))
 	for item in data.list("deposit"):

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CardSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/card_set_data.gd" id="1_set"]
+
+[resource]
+script = ExtResource("1_set")
+id = "CON"
+display_name = "Mostri del Condominio"
+level = 1
+card_seed = 1129270785
