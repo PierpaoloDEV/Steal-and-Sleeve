@@ -163,6 +163,40 @@ def capsule(radius, length, center, mat, rot=(0, 0, 0), squash_y=1.0, segments=2
     return obj
 
 
+def lathe(profile, center, mat, segments=16, squash_y=1.0, rot=(0, 0, 0)):
+    """Solido di rotazione liscio attorno a Z (corpi delle creature, corna): `profile` è la
+    lista dei punti (raggio, quota) dal basso in alto; il primo e l'ultimo si chiudono sull'asse.
+    `squash_y` lo schiaccia davanti-dietro."""
+    import bmesh
+    bm = bmesh.new()
+    rings = []
+    for radius, z in profile:
+        ring = []
+        for i in range(segments):
+            a = 2 * math.pi * i / segments
+            ring.append(bm.verts.new((math.cos(a) * radius, math.sin(a) * radius * squash_y, z)))
+        rings.append(ring)
+    for lower, upper in zip(rings, rings[1:]):
+        for i in range(segments):
+            j = (i + 1) % segments
+            bm.faces.new((lower[i], lower[j], upper[j], upper[i]))
+    bottom = bm.verts.new((0, 0, profile[0][1]))
+    top = bm.verts.new((0, 0, profile[-1][1]))
+    for i in range(segments):
+        j = (i + 1) % segments
+        bm.faces.new((bottom, rings[0][j], rings[0][i]))
+        bm.faces.new((top, rings[-1][i], rings[-1][j]))
+    mesh = bpy.data.meshes.new("lathe")
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new("lathe", mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(material(mat))
+    obj.data.shade_smooth()
+    _place(obj, center, rot)
+    return obj
+
+
 def cut(obj, axis, values):
     """Taglia la mesh con piani perpendicolari all'asse `axis` (0 X, 1 Y, 2 Z) alle quote
     `values`: servono bordi netti dove finisce un grembiule o una fascia."""

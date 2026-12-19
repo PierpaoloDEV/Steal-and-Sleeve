@@ -15,6 +15,7 @@ const CLERK := "res://scenes/npc/visual/clerk_model.tscn"
 const CHUTE := "res://scenes/home/visual/chute.tscn"
 const SIGN := "res://scenes/home/visual/sign.tscn"
 const BUILDING := "res://scenes/home/visual/your_shop_building.tscn"
+const STUDIO := "res://scenes/ui/visual/creature_studio.tscn"
 const SHOP_LEVELS: Array[String] = [
 	"res://data/shops/shop_level_1.tres", "res://data/shops/shop_level_2.tres",
 ]
@@ -33,6 +34,7 @@ const NAMED := {
 	CHUTE: [],
 	SIGN: ["Inside", "Outside"],
 	BUILDING: ["ChuteSpot", "SignSpot", "HomeSpot", "InteriorMin", "InteriorMax"],
+	STUDIO: ["Parts", "Creature", "Camera", "WorldEnvironment"],
 }
 const SHOP_NAMED := {
 	"interior_scene": ["Floor", "Lamp"],

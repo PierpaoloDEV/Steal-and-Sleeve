@@ -16,6 +16,10 @@ const MISPRINT_MULTIPLIERS := {
 	Misprint.ART: 7.0,
 }
 
+## Attacco e Difesa impossibili dell'errore di stampa (§7.2).
+const ABSURD_STATS: Array[Vector2i] = [Vector2i(-7, 9999), Vector2i(9999, -7), Vector2i(0, -40),
+		Vector2i(-1, 12345), Vector2i(777, -3), Vector2i(31415, 2)]
+
 var card_set: CardSetData
 ## Il numero della carta nel set, da 0 (sulla carta si legge `index + 1`/120).
 var index := 0
@@ -43,6 +47,37 @@ func rarity() -> CardSetData.Rarity:
 ## Cosa c'è stampato sopra.
 func info() -> CardSetData.CardInfo:
 	return card_set.card(index)
+
+
+## Il seed della carta (§7.2): da qui vengono creatura e dettagli dell'errore di stampa,
+## quindi la stessa carta è sempre uguale. Non dipende dalle varianti.
+func art_seed() -> int:
+	return hash([card_set.card_seed, index])
+
+
+## Il nome come è stampato: con l'errore "nome storpiato" due lettere vicine sono scambiate.
+func printed_name() -> String:
+	var name := info().name
+	if misprint != Misprint.NAME or name.length() < 3:
+		return name
+	var at := 1 + absi(art_seed()) % (name.length() - 2)
+	while at < name.length() - 1 and name[at] == name[at + 1]:
+		at += 1
+	return name.left(at) + name[at + 1] + name[at] + name.substr(at + 2)
+
+
+## Attacco e Difesa come sono stampati: con l'errore "statistiche assurde" sono numeri
+## impossibili (es. −7 e 9999).
+func printed_stats() -> Vector2i:
+	if misprint == Misprint.STATS:
+		return ABSURD_STATS[absi(art_seed()) % ABSURD_STATS.size()]
+	return Vector2i(info().attack, info().defense)
+
+
+## Quale immagine le serve: copie e carte olografiche usano quella della carta normale
+## (l'olografica è un effetto di chi la mostra), Full art ed errori di stampa no.
+func art_key() -> String:
+	return "%s:%d:%d:%d" % [card_set.id, index, int(full_art), misprint]
 
 
 ## Il moltiplicatore di tutte le sue varianti insieme (una Leggendaria Full art olografica

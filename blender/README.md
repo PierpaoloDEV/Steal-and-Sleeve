@@ -35,6 +35,8 @@ Negli script usa `pipeline.material("wood_light")` (o passa il nome a `rbox`): c
 | Emissivo | `emissive_warm` (lampadine), `emissive_screen` (schermi) |
 | Intonaco | `plaster_warm` (muri), `plaster_ceiling` (soffitti) |
 | Pelle | `skin` (uno `ShaderMaterial` che dipinge anche la faccia, vedi "Pelle e faccia") |
+| Plastica (creature) | `plastic_white` (occhi, denti), `plastic_mouth` (interno della bocca), `plastic_pink` (lingua) |
+| **Creature** | `creature_body`, `creature_belly`, `creature_shade`, `creature_accent`, `creature_stage`, `creature_stage_top`: i colori vengono dai parametri d'istanza, vedi "Creature delle carte" |
 | **Colore del negozio** | `paint_shop`, `fabric_shop`, `plastic_shop` |
 
 - **Il colore del negozio** va sulle parti che lo prendono (fascia dello scaffale, grembiule, insegna): i tre materiali `*_shop` sono verde acqua, il colore del livello 1; il negozio li ridipinge per il suo livello (guida di stile §5).
@@ -110,6 +112,21 @@ La scena visiva di un personaggio (es. `scenes/npc/visual/clerk_model.tscn`, SPE
 - `Head` (perno al collo) con `Eyes`, e i `Marker3D` che il codice cerca (`Hand`, `MarkSpot`, `BubbleSpot`).
 
 Il codice del personaggio non tocca né ossa né animazioni: chiama `set_motion`, `react`, `show_phone`, `set_skin` e imposta `mood` e `look`.
+
+## Creature delle carte
+
+Le creature delle carte (SPEC §7.2, guida di stile §7) si montano in Godot con parti comuni, tutte in `models/creature_parts.py` → `assets/models/creature_parts.glb` (e il `.blend`). Le parti sono oggetti separati, uno per nome, e il gioco le combina secondo la ricetta della carta (`CreatureRecipe`, montata da `CreatureStudio`):
+
+| Parte | Nomi | Note |
+|---|---|---|
+| Corpo | `body_0`…`body_7` | 7 forme di rotazione (`lathe` in `pipeline.py`) e un cubo smussato; origine a terra |
+| Occhi, bocca | `eyes_0`…`eyes_7`, `mouth_0`…`mouth_7` | origine al centro, il davanti guarda −Y in Blender |
+| Corna | `horn_0`…`horn_7` | solo il corno sinistro: il destro è lo stesso specchiato |
+| Il resto | `arm` (perno alla spalla), `foot`, `brow`, `belly`, `stage` (la pedana) | |
+
+Ogni corpo ha dei vuoti figli che dicono dove vanno le altre parti: `body_<n>_Top` (la cima), `_Eyes`, `_Mouth`, `_Belly`, `_ArmL`/`_ArmR`, `_HornL`/`_HornR`, `_FootL`/`_FootR`. Lo script li mette sulla superficie del corpo (`ray_cast`), quindi cambiando la forma di un corpo si spostano da soli.
+
+I colori non sono nei materiali: i sei `creature_*` sono `ShaderMaterial` di `assets/shaders/creature.gdshader`, che prende i colori dai **parametri d'istanza** `body_color`, `accent_color`, `stage_color` (la palette del set); `creature_belly` è il corpo schiarito, `creature_shade` scurito. Lo script si ferma se la creatura più pesante supera i 3.000 triangoli.
 
 ## Se modelli a mano
 

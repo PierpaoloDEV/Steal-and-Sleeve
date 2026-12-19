@@ -1,0 +1,245 @@
+extends GdUnitTestSuite
+## Le illustrazioni delle carte (SPEC §7.2, §12.4): la stessa carta ha sempre la stessa
+## creatura, gli errori di stampa non si annunciano, la cache tiene 64 grandi e la pila delle
+## piccole, la bustina in mano passa davanti a tutto, la memoria sta nei limiti.
+
+const FACE := "res://scenes/ui/visual/card_face.tscn"
+const STUDIO := "res://scenes/ui/visual/creature_studio.tscn"
+const PARTS := "res://assets/models/creature_parts.glb"
+const MB := 1024.0 * 1024.0
+
+
+func _base() -> CardSetData:
+	return CardSets.base_set()
+
+
+func _card(index: int, variants := {}) -> Card:
+	var card := Card.new(_base(), index)
+	for key: String in variants:
+		card.set(key, variants[key])
+	return card
+
+
+func test_the_same_card_always_has_the_same_creature() -> void:
+	for index in [0, 37, 119]:
+		var first := CreatureRecipe.for_card(_base(), index).to_array()
+		var again := CreatureRecipe.for_card(_base(), index).to_array()
+		assert_array(again).is_equal(first)
+	# un set caricato a parte, con lo stesso seed, dà le stesse creature
+	var copy := CardSetData.new()
+	copy.id = _base().id
+	copy.card_seed = _base().card_seed
+	copy.creature_colors = _base().creature_colors
+	copy.background_colors = _base().background_colors
+	assert_array(CreatureRecipe.for_card(copy, 12).to_array()) \
+			.is_equal(CreatureRecipe.for_card(_base(), 12).to_array())
+
+
+func test_creatures_differ_across_the_set() -> void:
+	var seen := {}
+	var bodies := {}
+	for index in CardSetData.CARD_COUNT:
+		var recipe := CreatureRecipe.for_card(_base(), index)
+		seen[recipe.to_array()] = true
+		bodies[recipe.body] = true
+	assert_int(seen.size()).is_equal(CardSetData.CARD_COUNT)
+	assert_int(bodies.size()).is_equal(CreatureRecipe.PART_COUNT)
+
+
+func test_creatures_use_the_set_palette() -> void:
+	var palette := _base().creature_colors
+	assert_bool(palette.is_empty()).is_false()
+	for index in 20:
+		assert_bool(palette.has(CreatureRecipe.for_card(_base(), index).body_color)).is_true()
+
+
+func test_holo_and_copies_share_the_image_full_art_and_misprints_do_not() -> void:
+	var plain := _card(5)
+	assert_str(_card(5, {"holo": true}).art_key()).is_equal(plain.art_key())
+	assert_str(_card(5).art_key()).is_equal(plain.art_key())
+	var others := [_card(5, {"full_art": true}), _card(5, {"misprint": Card.Misprint.NAME}),
+			_card(5, {"misprint": Card.Misprint.ART}), _card(6)]
+	for other: Card in others:
+		assert_str(other.art_key()).is_not_equal(plain.art_key())
+
+
+func test_a_name_misprint_swaps_two_letters_and_nothing_else() -> void:
+	for index in CardSetData.CARD_COUNT:
+		var card := _card(index, {"misprint": Card.Misprint.NAME})
+		var real := card.info().name
+		var printed := card.printed_name()
+		assert_str(printed).is_not_equal(real)
+		assert_int(printed.length()).is_equal(real.length())
+		var a := printed.split("")
+		var b := real.split("")
+		a.sort()
+		b.sort()
+		assert_array(a).is_equal(b)
+		assert_str(card.printed_name()).is_equal(printed)
+	assert_str(_card(3).printed_name()).is_equal(_card(3).info().name)
+
+
+func test_a_stats_misprint_prints_impossible_numbers() -> void:
+	var card := _card(40, {"misprint": Card.Misprint.STATS})
+	assert_bool(Card.ABSURD_STATS.has(card.printed_stats())).is_true()
+	assert_object(card.printed_stats()).is_equal(card.printed_stats())
+	var plain := _card(40)
+	assert_object(plain.printed_stats()).is_equal(Vector2i(plain.info().attack, plain.info().defense))
+
+
+func test_holo_lights_only_the_illustration() -> void:
+	var area := CardFace.art_area(_card(0))
+	var art := Rect2(CardFace.ART_RECT.position / CardFace.SIZE, CardFace.ART_RECT.size / CardFace.SIZE)
+	assert_vector(area.position).is_equal_approx(art.position, Vector2.ONE * 0.001)
+	assert_vector(area.size).is_equal_approx(art.size, Vector2.ONE * 0.001)
+	# Full art: tutta la larghezza, ma non stelle e statistiche
+	var full := CardFace.art_area(_card(0, {"full_art": true}))
+	assert_float(full.size.x).is_equal(1.0)
+	assert_float(full.end.y).is_less(0.8)
+
+
+func test_the_cache_keeps_64_big_images_dropping_the_least_recent() -> void:
+	var cache := CardArtCache.new()
+	var texture := ImageTexture.new()
+	for i in CardArtCache.BIG_LIMIT:
+		assert_str(cache.store_big("k%d" % i, texture)).is_empty()
+	assert_object(cache.big("k0")).is_not_null()  # k0 ora è la più recente
+	assert_str(cache.store_big("new", texture)).is_equal("k1")
+	assert_object(cache.big("k1")).is_null()
+	assert_object(cache.big("k0")).is_not_null()
+	assert_object(cache.big("new")).is_not_null()
+
+
+func test_small_layers_start_after_the_placeholders_and_are_reused_when_full() -> void:
+	var cache := CardArtCache.new()
+	assert_int(cache.take_layer("a")).is_equal(CardArtCache.PLACEHOLDER_LAYERS)
+	assert_int(cache.take_layer("a")).is_equal(CardArtCache.PLACEHOLDER_LAYERS)
+	for i in CardArtCache.SMALL_LIMIT - 1:
+		cache.take_layer("k%d" % i)
+	assert_int(cache.layers_used()).is_equal(CardArtCache.PLACEHOLDER_LAYERS + CardArtCache.SMALL_LIMIT)
+	assert_int(cache.small_layer("a")).is_equal(CardArtCache.PLACEHOLDER_LAYERS)  # "a" è recente
+	# la pila è piena: si riusa lo strato della carta vista meno di recente, "k0"
+	var k0 := cache.small_layer("k0")
+	cache.small_layer("a")
+	for i in range(1, CardArtCache.SMALL_LIMIT - 1):
+		cache.small_layer("k%d" % i)
+	assert_int(cache.take_layer("b")).is_equal(k0)
+	assert_int(cache.small_layer("k0")).is_equal(-1)
+	assert_int(cache.layers_used()).is_equal(CardArtCache.PLACEHOLDER_LAYERS + CardArtCache.SMALL_LIMIT)
+
+
+func test_the_pack_in_hand_goes_before_everything() -> void:
+	var cache := CardArtCache.new()
+	cache.request(_card(1), false)
+	cache.request(_card(2), false)
+	cache.request(_card(3), true)  # le grandi passano davanti alle piccole
+	cache.request(_card(2), false)  # chiesta di nuovo: nessun doppione
+	assert_int(cache.pending()).is_equal(3)
+	var pack := [_card(10), _card(11), _card(12)]
+	for i in range(pack.size() - 1, -1, -1):  # come fa CardArt.prepare
+		cache.request(pack[i], true, true)
+	var order: Array[String] = []
+	while cache.pending() > 0:
+		var job := cache.next_job()
+		order.append(job.key)
+		if job.key == _card(10).art_key():
+			assert_bool(job.big).is_true()
+	assert_array(order).is_equal([_card(10).art_key(), _card(11).art_key(), _card(12).art_key(),
+			_card(3).art_key(), _card(1).art_key(), _card(2).art_key()])
+	assert_object(cache.next_job()).is_null()
+
+
+func test_a_ready_card_is_not_requested_again() -> void:
+	var cache := CardArtCache.new()
+	var card := _card(7)
+	cache.take_layer(card.art_key())
+	cache.request(card, false)
+	assert_int(cache.pending()).is_equal(0)
+	cache.request(card, true)  # la grande manca ancora
+	assert_int(cache.pending()).is_equal(1)
+
+
+func test_memory_stays_in_budget() -> void:
+	# RGBA8 con le mipmap: un terzo in più
+	var big := CardArtCache.BIG_LIMIT * CardArt.BIG_SIZE.x * CardArt.BIG_SIZE.y * 4 * 4.0 / 3.0 / MB
+	var small := (CardArtCache.PLACEHOLDER_LAYERS + CardArtCache.SMALL_LIMIT) \
+			* CardArt.SMALL_SIZE.x * CardArt.SMALL_SIZE.y * 4 * 4.0 / 3.0 / MB
+	assert_float(big).is_less_equal(128.0 + 0.5)
+	assert_float(small).is_between(150.0, 165.0)
+
+
+func test_card_art_waits_without_a_video_card() -> void:
+	# nei test (headless) non si fotografa: le richieste restano in coda e si ha null
+	var card := _card(99)
+	assert_object(CardArt.big_texture(card)).is_null()
+	assert_bool(CardArt.is_ready(card)).is_false()
+	assert_int(CardArt.pending()).is_greater(0)
+
+
+func test_the_card_face_has_its_named_nodes() -> void:
+	var face: CardFace = auto_free((load(FACE) as PackedScene).instantiate())
+	for path in ["Art", "ArtBlank", "Frame", "Name", "Type/Disc", "Stats/Attack/Value",
+			"Stats/Defense/Value", "Stars", "BigStars", "Number", "Title", "FullArtStatsSpot"]:
+		assert_object(face.get_node_or_null(path)).override_failure_message("manca " + path).is_not_null()
+	for element in CardSetData.Element.size():
+		assert_object(face.get_node_or_null("Type/Glyph%d" % element)).is_not_null()
+	for marker in face.find_children("*", "Marker2D", true, false):
+		assert_str(marker.editor_description).is_not_empty()
+	assert_object(face.size).is_equal(Vector2(CardFace.SIZE))
+
+
+func test_the_card_face_prints_what_the_card_says() -> void:
+	var face: CardFace = auto_free((load(FACE) as PackedScene).instantiate())
+	add_child(face)
+	var card := _card(63, {"misprint": Card.Misprint.STATS})
+	face.show_card(card)
+	assert_str((face.get_node("Name") as Label).text).is_equal(card.printed_name())
+	assert_str((face.get_node("Stats/Attack/Value") as Label).text).is_equal(str(card.printed_stats().x))
+	assert_str((face.get_node("Number") as Label).text).is_equal("CON 64/120")
+	var visible_stars := (face.get_node("Stars") as Node).get_children() \
+			.filter(func(s: CanvasItem) -> bool: return s.visible).size()
+	assert_int(visible_stars).is_equal(card.rarity() + 1)
+	face.show_card(_card(63, {"full_art": true}))
+	assert_bool((face.get_node("Frame") as CanvasItem).visible).is_false()
+	assert_bool((face.get_node("BigStars") as CanvasItem).visible).is_true()
+
+
+func test_creature_parts_stay_under_the_triangle_budget() -> void:
+	# art-style §7: al massimo 3.000 triangoli per creatura; la più pesante è fatta con le
+	# parti più pesanti di ogni tipo
+	var parts: Node = auto_free((load(PARTS) as PackedScene).instantiate())
+	var heaviest := 0
+	for kind in ["body", "eyes", "mouth", "horn"]:
+		var worst := 0
+		for i in CreatureRecipe.PART_COUNT:
+			worst = maxi(worst, _triangles(parts.get_node("%s_%d" % [kind, i])))
+		heaviest += worst * (2 if kind == "horn" else 1)
+	for part in ["arm", "arm", "foot", "foot", "brow", "brow", "belly"]:
+		heaviest += _triangles(parts.get_node(part))
+	assert_int(heaviest).is_less_equal(3000)
+
+
+func test_the_studio_builds_a_creature_from_shared_parts() -> void:
+	var studio: CreatureStudio = auto_free((load(STUDIO) as PackedScene).instantiate())
+	add_child(studio)
+	var recipe := CreatureRecipe.for_card(_base(), 9)
+	studio.show_recipe(recipe, false, float(CardFace.SIZE.y) / CardFace.SIZE.x)
+	var creature := studio.get_node("Creature")
+	var meshes := creature.find_children("*", "MeshInstance3D", true, false)
+	assert_int(meshes.size()).is_greater(5)
+	var parts := studio.get_node("Parts")
+	var body := parts.get_node("body_%d" % recipe.body) as MeshInstance3D
+	assert_bool(meshes.any(func(m: MeshInstance3D) -> bool: return m.mesh == body.mesh)).is_true()
+	# rifatta, non si accumulano parti
+	studio.show_recipe(recipe, true, float(CardFace.SIZE.y) / CardFace.SIZE.x)
+	assert_int(creature.find_children("*", "MeshInstance3D", true, false).size()).is_equal(meshes.size())
+
+
+func _triangles(node: Node) -> int:
+	var mesh := (node as MeshInstance3D).mesh
+	var count := 0
+	for surface in mesh.get_surface_count():
+		var arrays := mesh.surface_get_arrays(surface)
+		var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		count += indices.size() / 3 if not indices.is_empty() else (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() / 3
+	return count

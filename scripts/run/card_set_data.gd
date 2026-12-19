@@ -43,6 +43,10 @@ const _SYLLABLES_END := ["lauro", "zilla", "pone", "gnac", "tto", "dorso", "mino
 @export var level := 1
 ## Il seed delle sue carte.
 @export var card_seed := 0
+## I 5 colori delle creature (§7.1). Con #59 passeranno al chi (`SetSubject`).
+@export var creature_colors := PackedColorArray()
+## I 2 colori dello sfondo (§7.1). Con #59 passeranno al dove (`SetPlace`).
+@export var background_colors := PackedColorArray()
 
 var _cards: Array[CardInfo] = []
 
@@ -65,6 +69,11 @@ func rarity_of(index: int) -> Rarity:
 		if index < first:
 			return rarity
 	return Rarity.LEGENDARY
+
+
+## La chiave di traduzione del titolo numero `title` (§7.2), es. "CARD_TITLE_CON_3".
+func title_key(title: int) -> String:
+	return "CARD_TITLE_%s_%d" % [id, title]
 
 
 ## Il primo indice delle carte di rarità `rarity`.

@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/creature.gdshader" id="1_creature"]
+
+[resource]
+resource_name = "creature_accent"
+render_priority = 0
+shader = ExtResource("1_creature")
+shader_parameter/slot = 3
+shader_parameter/roughness_value = 0.35
+shader_parameter/clearcoat_value = 0.3
+metadata/preview_color = Color(0.851, 0.643, 0.255, 1)

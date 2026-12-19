@@ -1,0 +1,418 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/card_face.gd" id="1_b6yly"]
+
+[sub_resource type="SystemFont" id="SystemFont_5mrh6"]
+font_names = PackedStringArray("Bahnschrift", "Segoe UI", "Arial", "sans-serif")
+font_weight = 700
+
+[sub_resource type="Theme" id="Theme_6q70e"]
+default_font = SubResource("SystemFont_5mrh6")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aw20x"]
+resource_local_to_scene = true
+bg_color = Color(0.6039216, 0.6392157, 0.6784314, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jmm6"]
+draw_center = false
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+
+[node name="CardFace" type="Panel" unique_id=1963698498]
+editor_description = "Il fronte di una carta, 512×716 (SPEC §7.2). CardArt lo disegna in un SubViewport; il codice cambia solo testi, colori e cosa si vede."
+clip_children = 2
+offset_right = 512.0
+offset_bottom = 716.0
+theme = SubResource("Theme_6q70e")
+theme_override_styles/panel = SubResource("StyleBoxFlat_aw20x")
+script = ExtResource("1_b6yly")
+
+[node name="Art" type="TextureRect" parent="." unique_id=1241965190]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 96.0
+offset_right = 480.0
+offset_bottom = 544.0
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ArtBlank" type="ColorRect" parent="." unique_id=1804749349]
+visible = false
+layout_mode = 0
+offset_left = 32.0
+offset_top = 96.0
+offset_right = 480.0
+offset_bottom = 544.0
+color = Color(0.4509804, 0.47843137, 0.50980395, 1)
+
+[node name="Frame" type="Panel" parent="." unique_id=818320702]
+editor_description = "Cornice dell'illustrazione, stile Classico: linea scura semplice."
+layout_mode = 0
+offset_left = 32.0
+offset_top = 96.0
+offset_right = 480.0
+offset_bottom = 544.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6jmm6")
+
+[node name="Name" type="Label" parent="." unique_id=2084608559]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 22.0
+offset_right = 414.0
+offset_bottom = 82.0
+theme_override_font_sizes/font_size = 46
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+theme_override_constants/outline_size = 12
+text = "Name"
+vertical_alignment = 1
+metadata/font_size = 46
+
+[node name="Type" type="Node2D" parent="." unique_id=358897569]
+position = Vector2(448, 54)
+
+[node name="Ring" type="Polygon2D" parent="Type" unique_id=1144886865]
+color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+antialiased = true
+polygon = PackedVector2Array(30, 0, 29.630651, 4.693034, 28.531696, 9.27051, 26.730196, 13.619716, 24.27051, 17.633556, 21.213203, 21.213203, 17.633556, 24.27051, 13.619716, 26.730196, 9.270509, 28.531696, 4.6930346, 29.630651, -1.3113416e-06, 30, -4.693033, 29.630651, -9.270511, 28.531694, -13.619719, 26.730194, -17.633556, 24.27051, -21.213203, 21.213203, -24.270512, 17.633556, -26.730194, 13.619718, -28.531694, 9.270511, -29.630651, 4.693033, -30, -2.6226833e-06, -29.630651, -4.6930313, -28.531696, -9.270509, -26.730196, -13.619717, -24.270508, -17.63356, -21.213205, -21.213202, -17.633553, -24.270514, -13.61972, -26.730194, -9.270513, -28.531694, -4.6930356, -29.63065, 3.5774642e-07, -30, 4.693036, -29.63065, 9.270514, -28.531694, 13.61972, -26.730192, 17.633553, -24.270514, 21.2132, -21.213207, 24.270508, -17.633558, 26.730196, -13.619716, 28.531696, -9.270508, 29.630651, -4.693031)
+
+[node name="Disc" type="Polygon2D" parent="Type" unique_id=117169158]
+color = Color(0.9098039, 0.58431375, 0.18039216, 1)
+antialiased = true
+polygon = PackedVector2Array(26.4, 0, 26.074972, 4.12987, 25.107893, 8.158049, 23.522572, 11.98535, 21.35805, 15.51753, 18.667618, 18.667618, 15.51753, 21.35805, 11.98535, 23.522572, 8.158048, 25.107893, 4.1298704, 26.074972, -1.1539806e-06, 26.4, -4.1298695, 26.074972, -8.15805, 25.107891, -11.985352, 23.52257, -15.517529, 21.35805, -18.667618, 18.667618, -21.35805, 15.517529, -23.52257, 11.985352, -25.107891, 8.15805, -26.074972, 4.1298695, -26.4, -2.3079613e-06, -26.074972, -4.1298676, -25.107893, -8.158048, -23.522572, -11.985351, -21.358047, -15.517533, -18.66762, -18.667618, -15.517526, -21.358051, -11.985353, -23.52257, -8.1580515, -25.107891, -4.1298714, -26.07497, 3.1481684e-07, -26.4, 4.129872, -26.07497, 8.1580515, -25.107891, 11.985353, -23.52257, 15.517526, -21.358051, 18.667616, -18.667622, 21.358047, -15.517531, 23.522572, -11.98535, 25.107893, -8.158047, 26.074972, -4.129867)
+
+[node name="Glyph0" type="Polygon2D" parent="Type" unique_id=942939079]
+antialiased = true
+polygon = PackedVector2Array(-7.212379e-07, -16.5, 6.4302387, -3.7125, 14.289419, 8.25, -3.2455708e-07, 7.425, -14.289419, 8.250001, -6.4302387, -3.7124999)
+
+[node name="Glyph1" type="Polygon2D" parent="Type" unique_id=1271042277]
+visible = false
+antialiased = true
+polygon = PackedVector2Array(-7.212379e-07, -16.5, 5.250268, -5.250268, 16.5, 0, 5.250268, 5.250268, -7.212379e-07, 16.5, -5.250268, 5.250268, -16.5, -1.4424758e-06, -5.2502685, -5.2502675)
+
+[node name="Glyph2" type="Polygon2D" parent="Type" unique_id=2112688806]
+visible = false
+antialiased = true
+polygon = PackedVector2Array(-7.212379e-07, -16.5, 4.3643055, -6.0069513, 15.692433, -5.0987806, 7.061595, 2.2944512, 9.698457, 13.348781, -3.2455708e-07, 7.425, -9.698456, 13.348781, -7.0615945, 2.2944515, -15.692433, -5.09878, -4.364304, -6.0069523)
+
+[node name="Glyph3" type="Polygon2D" parent="Type" unique_id=1975931110]
+visible = false
+antialiased = true
+polygon = PackedVector2Array(-7.212379e-07, -16.5, 3.7124999, -6.430239, 14.289419, -8.25, 7.425, 0, 14.289419, 8.25, 3.7124999, 6.430239, -7.212379e-07, 16.5, -3.7125006, 6.4302387, -14.289419, 8.250001, -7.425, -6.4911416e-07, -14.289419, -8.249999, -3.7124994, -6.430239)
+
+[node name="Glyph4" type="Polygon2D" parent="Type" unique_id=1272766863]
+visible = false
+antialiased = true
+polygon = PackedVector2Array(-7.212379e-07, -16.5, 3.221587, -6.689694, 12.90022, -10.287581, 7.2388396, -1.652218, 16.086311, 3.6715953, 5.805099, 4.6294117, 7.159082, 14.865986, -3.2455708e-07, 7.425, -7.1590834, 14.865986, -5.805099, 4.629411, -16.086311, 3.6715953, -7.2388396, -1.6522175, -12.900221, -10.2875805, -3.2215881, -6.6896935)
+
+[node name="Glyph5" type="Polygon2D" parent="Type" unique_id=924626268]
+visible = false
+antialiased = true
+polygon = PackedVector2Array(-7.212379e-07, -16.5, 2.8414245, -6.8598056, 11.667262, -11.667262, 6.8598056, -2.8414247, 16.5, 0, 6.8598056, 2.8414247, 11.667262, 11.667262, 2.8414245, 6.8598056, -7.212379e-07, 16.5, -2.8414242, 6.859806, -11.667262, 11.667262, -6.8598056, 2.841425, -16.5, -1.4424758e-06, -6.8598056, -2.8414245, -11.667263, -11.667261, -2.8414257, -6.8598056)
+
+[node name="Stats" type="Node2D" parent="." unique_id=2083182348]
+position = Vector2(0, 572)
+
+[node name="Attack" type="Node2D" parent="Stats" unique_id=1515667103]
+position = Vector2(66, 0)
+
+[node name="Outline" type="Polygon2D" parent="Stats/Attack" unique_id=1012218494]
+color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-2.2520107e-06, -51.52, 15.378364, -37.12665, 36.43014, -36.43014, 37.12665, -15.378365, 51.52, 0, 37.12665, 15.378365, 36.43014, 36.43014, 15.378364, 37.12665, -2.2520107e-06, 51.52, -15.378362, 37.126656, -36.43014, 36.43014, -37.12665, 15.3783655, -51.52, -4.5040215e-06, -37.12665, -15.378364, -36.430145, -36.430138, -15.378369, -37.12665)
+
+[node name="Fill" type="Polygon2D" parent="Stats/Attack" unique_id=202693264]
+color = Color(0.8784314, 0.4, 0.22745098, 1)
+antialiased = true
+polygon = PackedVector2Array(-1.891689e-06, -43.2768, 12.917826, -31.186388, 30.601316, -30.601316, 31.186388, -12.917827, 43.2768, 0, 31.186388, 12.917827, 30.601316, 30.601316, 12.917826, 31.186388, -1.891689e-06, 43.2768, -12.917825, 31.186392, -30.601316, 30.601316, -31.186388, 12.917828, -43.2768, -3.783378e-06, -31.186388, -12.917826, -30.60132, -30.601315, -12.91783, -31.186388)
+
+[node name="Value" type="Label" parent="Stats/Attack" unique_id=2044297827]
+offset_left = -40.0
+offset_top = -22.0
+offset_right = 40.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+theme_override_constants/outline_size = 7
+text = "Value"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/font_size = 36
+
+[node name="Defense" type="Node2D" parent="Stats" unique_id=1473773741]
+position = Vector2(446, 0)
+
+[node name="Outline" type="Polygon2D" parent="Stats/Defense" unique_id=750917386]
+color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-43.7, -39.100002, 43.7, -39.100002, 43.7, 11.5, 0, 50.600002, -43.7, 11.5)
+
+[node name="Fill" type="Polygon2D" parent="Stats/Defense" unique_id=25749039]
+color = Color(0.24705882, 0.47058824, 0.70980394, 1)
+antialiased = true
+polygon = PackedVector2Array(-36.708, -32.844, 36.708, -32.844, 36.708, 9.66, 0, 42.504, -36.708, 9.66)
+
+[node name="Value" type="Label" parent="Stats/Defense" unique_id=593666343]
+offset_left = -40.0
+offset_top = -26.0
+offset_right = 40.0
+offset_bottom = 18.0
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+theme_override_constants/outline_size = 7
+text = "Value"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/font_size = 36
+
+[node name="FullArtStatsSpot" type="Marker2D" parent="." unique_id=1997141269]
+editor_description = "Dove vanno Attacco e Difesa nelle Full art (§7.2): più in alto, sopra le stelle grandi."
+position = Vector2(0, 500)
+
+[node name="Stars" type="HBoxContainer" parent="." unique_id=1406323698]
+layout_mode = 0
+offset_top = 569.0
+offset_right = 512.0
+offset_bottom = 619.0
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Star0" type="Control" parent="Stars" unique_id=1687235029]
+custom_minimum_size = Vector2(44, 50)
+layout_mode = 2
+
+[node name="Outline" type="Polygon2D" parent="Stars/Star0" unique_id=1224457014]
+position = Vector2(22, 25)
+color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-1.0927847e-06, -25, 6.612584, -9.101441, 23.776413, -7.7254252, 10.699386, 3.4764414, 14.694632, 20.225426, -4.917531e-07, 11.25, -14.69463, 20.225426, -10.699386, 3.4764416, -23.776413, -7.7254243, -6.612582, -9.101442)
+
+[node name="Fill" type="Polygon2D" parent="Stars/Star0" unique_id=1267753988]
+position = Vector2(22, 25)
+color = Color(1, 0.9529412, 0.76862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-7.430936e-07, -17, 4.496557, -6.18898, 16.167961, -5.253289, 7.275583, 2.36398, 9.99235, 13.753289, -3.3439213e-07, 7.65, -9.992348, 13.753289, -7.2755823, 2.3639803, -16.167961, -5.2532887, -4.496556, -6.188981)
+
+[node name="Star1" type="Control" parent="Stars" unique_id=518247570]
+custom_minimum_size = Vector2(44, 50)
+layout_mode = 2
+
+[node name="Outline" type="Polygon2D" parent="Stars/Star1" unique_id=321817608]
+position = Vector2(22, 25)
+color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-1.0927847e-06, -25, 6.612584, -9.101441, 23.776413, -7.7254252, 10.699386, 3.4764414, 14.694632, 20.225426, -4.917531e-07, 11.25, -14.69463, 20.225426, -10.699386, 3.4764416, -23.776413, -7.7254243, -6.612582, -9.101442)
+
+[node name="Fill" type="Polygon2D" parent="Stars/Star1" unique_id=206101365]
+position = Vector2(22, 25)
+color = Color(1, 0.9529412, 0.76862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-7.430936e-07, -17, 4.496557, -6.18898, 16.167961, -5.253289, 7.275583, 2.36398, 9.99235, 13.753289, -3.3439213e-07, 7.65, -9.992348, 13.753289, -7.2755823, 2.3639803, -16.167961, -5.2532887, -4.496556, -6.188981)
+
+[node name="Star2" type="Control" parent="Stars" unique_id=1426586132]
+custom_minimum_size = Vector2(44, 50)
+layout_mode = 2
+
+[node name="Outline" type="Polygon2D" parent="Stars/Star2" unique_id=1333552625]
+position = Vector2(22, 25)
+color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-1.0927847e-06, -25, 6.612584, -9.101441, 23.776413, -7.7254252, 10.699386, 3.4764414, 14.694632, 20.225426, -4.917531e-07, 11.25, -14.69463, 20.225426, -10.699386, 3.4764416, -23.776413, -7.7254243, -6.612582, -9.101442)
+
+[node name="Fill" type="Polygon2D" parent="Stars/Star2" unique_id=153669614]
+position = Vector2(22, 25)
+color = Color(1, 0.9529412, 0.76862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-7.430936e-07, -17, 4.496557, -6.18898, 16.167961, -5.253289, 7.275583, 2.36398, 9.99235, 13.753289, -3.3439213e-07, 7.65, -9.992348, 13.753289, -7.2755823, 2.3639803, -16.167961, -5.2532887, -4.496556, -6.188981)
+
+[node name="Star3" type="Control" parent="Stars" unique_id=1817315811]
+custom_minimum_size = Vector2(44, 50)
+layout_mode = 2
+
+[node name="Outline" type="Polygon2D" parent="Stars/Star3" unique_id=464464059]
+position = Vector2(22, 25)
+color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-1.0927847e-06, -25, 6.612584, -9.101441, 23.776413, -7.7254252, 10.699386, 3.4764414, 14.694632, 20.225426, -4.917531e-07, 11.25, -14.69463, 20.225426, -10.699386, 3.4764416, -23.776413, -7.7254243, -6.612582, -9.101442)
+
+[node name="Fill" type="Polygon2D" parent="Stars/Star3" unique_id=1056931821]
+position = Vector2(22, 25)
+color = Color(1, 0.9529412, 0.76862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-7.430936e-07, -17, 4.496557, -6.18898, 16.167961, -5.253289, 7.275583, 2.36398, 9.99235, 13.753289, -3.3439213e-07, 7.65, -9.992348, 13.753289, -7.2755823, 2.3639803, -16.167961, -5.2532887, -4.496556, -6.188981)
+
+[node name="Star4" type="Control" parent="Stars" unique_id=1678396823]
+custom_minimum_size = Vector2(44, 50)
+layout_mode = 2
+
+[node name="Outline" type="Polygon2D" parent="Stars/Star4" unique_id=1375948968]
+position = Vector2(22, 25)
+color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-1.0927847e-06, -25, 6.612584, -9.101441, 23.776413, -7.7254252, 10.699386, 3.4764414, 14.694632, 20.225426, -4.917531e-07, 11.25, -14.69463, 20.225426, -10.699386, 3.4764416, -23.776413, -7.7254243, -6.612582, -9.101442)
+
+[node name="Fill" type="Polygon2D" parent="Stars/Star4" unique_id=89182796]
+position = Vector2(22, 25)
+color = Color(1, 0.9529412, 0.76862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-7.430936e-07, -17, 4.496557, -6.18898, 16.167961, -5.253289, 7.275583, 2.36398, 9.99235, 13.753289, -3.3439213e-07, 7.65, -9.992348, 13.753289, -7.2755823, 2.3639803, -16.167961, -5.2532887, -4.496556, -6.188981)
+
+[node name="Star5" type="Control" parent="Stars" unique_id=63291840]
+custom_minimum_size = Vector2(44, 50)
+layout_mode = 2
+
+[node name="Outline" type="Polygon2D" parent="Stars/Star5" unique_id=214766599]
+position = Vector2(22, 25)
+color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-1.0927847e-06, -25, 6.612584, -9.101441, 23.776413, -7.7254252, 10.699386, 3.4764414, 14.694632, 20.225426, -4.917531e-07, 11.25, -14.69463, 20.225426, -10.699386, 3.4764416, -23.776413, -7.7254243, -6.612582, -9.101442)
+
+[node name="Fill" type="Polygon2D" parent="Stars/Star5" unique_id=234328199]
+position = Vector2(22, 25)
+color = Color(1, 0.9529412, 0.76862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-7.430936e-07, -17, 4.496557, -6.18898, 16.167961, -5.253289, 7.275583, 2.36398, 9.99235, 13.753289, -3.3439213e-07, 7.65, -9.992348, 13.753289, -7.2755823, 2.3639803, -16.167961, -5.2532887, -4.496556, -6.188981)
+
+[node name="BigStars" type="HBoxContainer" parent="." unique_id=2052484256]
+visible = false
+layout_mode = 0
+offset_top = 564.0
+offset_right = 512.0
+offset_bottom = 660.0
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Star0" type="Control" parent="BigStars" unique_id=1090027275]
+custom_minimum_size = Vector2(76, 96)
+layout_mode = 2
+
+[node name="Outline" type="Polygon2D" parent="BigStars/Star0" unique_id=1964091236]
+position = Vector2(38, 48)
+color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-2.0981465e-06, -48, 12.696161, -17.474768, 45.650715, -14.832816, 20.542822, 6.6747675, 28.213692, 38.832817, -9.44166e-07, 21.6, -28.213688, 38.832817, -20.54282, 6.674768, -45.650715, -14.832815, -12.696157, -17.47477)
+
+[node name="Fill" type="Polygon2D" parent="BigStars/Star0" unique_id=1516233959]
+position = Vector2(38, 48)
+color = Color(0.9607843, 0.7254902, 0.12941177, 1)
+antialiased = true
+polygon = PackedVector2Array(-1.5298986e-06, -35, 9.257618, -12.742018, 33.28698, -10.815595, 14.97914, 4.8670177, 20.572483, 28.315596, -6.8845435e-07, 15.75, -20.572481, 28.315596, -14.979139, 4.867018, -33.28698, -10.815594, -9.257615, -12.74202)
+
+[node name="Star1" type="Control" parent="BigStars" unique_id=621118877]
+custom_minimum_size = Vector2(76, 96)
+layout_mode = 2
+
+[node name="Outline" type="Polygon2D" parent="BigStars/Star1" unique_id=369664030]
+position = Vector2(38, 48)
+color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-2.0981465e-06, -48, 12.696161, -17.474768, 45.650715, -14.832816, 20.542822, 6.6747675, 28.213692, 38.832817, -9.44166e-07, 21.6, -28.213688, 38.832817, -20.54282, 6.674768, -45.650715, -14.832815, -12.696157, -17.47477)
+
+[node name="Fill" type="Polygon2D" parent="BigStars/Star1" unique_id=2076807959]
+position = Vector2(38, 48)
+color = Color(0.9607843, 0.7254902, 0.12941177, 1)
+antialiased = true
+polygon = PackedVector2Array(-1.5298986e-06, -35, 9.257618, -12.742018, 33.28698, -10.815595, 14.97914, 4.8670177, 20.572483, 28.315596, -6.8845435e-07, 15.75, -20.572481, 28.315596, -14.979139, 4.867018, -33.28698, -10.815594, -9.257615, -12.74202)
+
+[node name="Star2" type="Control" parent="BigStars" unique_id=1542130083]
+custom_minimum_size = Vector2(76, 96)
+layout_mode = 2
+
+[node name="Outline" type="Polygon2D" parent="BigStars/Star2" unique_id=98219185]
+position = Vector2(38, 48)
+color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-2.0981465e-06, -48, 12.696161, -17.474768, 45.650715, -14.832816, 20.542822, 6.6747675, 28.213692, 38.832817, -9.44166e-07, 21.6, -28.213688, 38.832817, -20.54282, 6.674768, -45.650715, -14.832815, -12.696157, -17.47477)
+
+[node name="Fill" type="Polygon2D" parent="BigStars/Star2" unique_id=655482486]
+position = Vector2(38, 48)
+color = Color(0.9607843, 0.7254902, 0.12941177, 1)
+antialiased = true
+polygon = PackedVector2Array(-1.5298986e-06, -35, 9.257618, -12.742018, 33.28698, -10.815595, 14.97914, 4.8670177, 20.572483, 28.315596, -6.8845435e-07, 15.75, -20.572481, 28.315596, -14.979139, 4.867018, -33.28698, -10.815594, -9.257615, -12.74202)
+
+[node name="Star3" type="Control" parent="BigStars" unique_id=118270429]
+custom_minimum_size = Vector2(76, 96)
+layout_mode = 2
+
+[node name="Outline" type="Polygon2D" parent="BigStars/Star3" unique_id=1317434574]
+position = Vector2(38, 48)
+color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-2.0981465e-06, -48, 12.696161, -17.474768, 45.650715, -14.832816, 20.542822, 6.6747675, 28.213692, 38.832817, -9.44166e-07, 21.6, -28.213688, 38.832817, -20.54282, 6.674768, -45.650715, -14.832815, -12.696157, -17.47477)
+
+[node name="Fill" type="Polygon2D" parent="BigStars/Star3" unique_id=1665538390]
+position = Vector2(38, 48)
+color = Color(0.9607843, 0.7254902, 0.12941177, 1)
+antialiased = true
+polygon = PackedVector2Array(-1.5298986e-06, -35, 9.257618, -12.742018, 33.28698, -10.815595, 14.97914, 4.8670177, 20.572483, 28.315596, -6.8845435e-07, 15.75, -20.572481, 28.315596, -14.979139, 4.867018, -33.28698, -10.815594, -9.257615, -12.74202)
+
+[node name="Star4" type="Control" parent="BigStars" unique_id=947331485]
+custom_minimum_size = Vector2(76, 96)
+layout_mode = 2
+
+[node name="Outline" type="Polygon2D" parent="BigStars/Star4" unique_id=1421084597]
+position = Vector2(38, 48)
+color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-2.0981465e-06, -48, 12.696161, -17.474768, 45.650715, -14.832816, 20.542822, 6.6747675, 28.213692, 38.832817, -9.44166e-07, 21.6, -28.213688, 38.832817, -20.54282, 6.674768, -45.650715, -14.832815, -12.696157, -17.47477)
+
+[node name="Fill" type="Polygon2D" parent="BigStars/Star4" unique_id=1464726862]
+position = Vector2(38, 48)
+color = Color(0.9607843, 0.7254902, 0.12941177, 1)
+antialiased = true
+polygon = PackedVector2Array(-1.5298986e-06, -35, 9.257618, -12.742018, 33.28698, -10.815595, 14.97914, 4.8670177, 20.572483, 28.315596, -6.8845435e-07, 15.75, -20.572481, 28.315596, -14.979139, 4.867018, -33.28698, -10.815594, -9.257615, -12.74202)
+
+[node name="Star5" type="Control" parent="BigStars" unique_id=762015492]
+custom_minimum_size = Vector2(76, 96)
+layout_mode = 2
+
+[node name="Outline" type="Polygon2D" parent="BigStars/Star5" unique_id=1967119893]
+position = Vector2(38, 48)
+color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+antialiased = true
+polygon = PackedVector2Array(-2.0981465e-06, -48, 12.696161, -17.474768, 45.650715, -14.832816, 20.542822, 6.6747675, 28.213692, 38.832817, -9.44166e-07, 21.6, -28.213688, 38.832817, -20.54282, 6.674768, -45.650715, -14.832815, -12.696157, -17.47477)
+
+[node name="Fill" type="Polygon2D" parent="BigStars/Star5" unique_id=1069600209]
+position = Vector2(38, 48)
+color = Color(0.9607843, 0.7254902, 0.12941177, 1)
+antialiased = true
+polygon = PackedVector2Array(-1.5298986e-06, -35, 9.257618, -12.742018, 33.28698, -10.815595, 14.97914, 4.8670177, 20.572483, 28.315596, -6.8845435e-07, 15.75, -20.572481, 28.315596, -14.979139, 4.867018, -33.28698, -10.815594, -9.257615, -12.74202)
+
+[node name="Number" type="Label" parent="." unique_id=1677884799]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 660.0
+offset_right = 196.0
+offset_bottom = 700.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+theme_override_constants/outline_size = 9
+text = "Number"
+vertical_alignment = 1
+metadata/font_size = 26
+
+[node name="Title" type="Label" parent="." unique_id=299866237]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 658.0
+offset_right = 476.0
+offset_bottom = 702.0
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14117648, 0.10980392, 0.16862746, 1)
+theme_override_constants/outline_size = 9
+text = "Title"
+horizontal_alignment = 2
+vertical_alignment = 1
+metadata/font_size = 30

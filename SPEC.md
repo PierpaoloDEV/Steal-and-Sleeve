@@ -1869,6 +1869,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
   - **Piccole** (128×178 px, sui nastri, nei vassoi, nelle cassette, nei mazzetti): una sola pila di texture (`Texture2DArray`) con tutte le carte della città già viste, ~120 KB l'una, ~160 MB in tutto; le carte sui nastri si disegnano insieme con un `MultiMesh`. Le copie della stessa carta usano la stessa immagine, quindi anche la linea a 24 carte/s pesca quasi sempre carte pronte.
   - **Grandi** (512×716 px, in mano, nell'Album, negli espositori, all'asta): una cache di **64 carte** (~128 MB) che butta quella usata meno di recente. Le 5 carte di una bustina si preparano quando la prendi in mano al banco da lavoro (il contenuto è noto da quando è comparsa sullo scaffale); Album ed espositori quando ti avvicini.
   - **Preparazione:** una carta ogni 2 fotogrammi al massimo, in sottofondo. Finché non è pronta la carta mostra una **faccia semplificata** (colore della rarità, stelle e cornice dello stile, condivisa). Dopo un caricamento le immagini si rifanno in sottofondo (~45 s nel caso peggiore), senza salvarle su disco.
+  - **A tappe**, perché nessun fotogramma rallenti: la creatura (`CreatureStudio`) e la faccia (`CardFace`) si disegnano in due `SubViewport` uno dentro l'altro; l'immagine si legge dalla scheda video in modo asincrono; piccola e mipmap si fanno in un thread; il caricamento delle texture torna sul thread principale. Costo misurato (#56, RX 6800 XT, `scenes/sandbox/card_gallery.tscn -- --bench`): ~1 ms di thread principale per carta. Le carte della bustina si chiedono già quando la afferri sullo scaffale (`HeldPack`), il banco da lavoro le richiede quando la prendi.
 - **Bustine**: il contenuto viene generato (con seed) quando la bustina compare sullo scaffale, non quando la apri. Serve al Radar e rende le aperture riproducibili per il debug.
 
 ### 12.5 Salvataggio
@@ -1922,6 +1923,8 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `home/visual/your_shop_building.tscn` | locale e retrobottega; origine al centro della porta sul lato strada, il negozio si allunga verso -Z | `ChuteSpot`, `SignSpot` (il suo +Z guarda il locale), `HomeSpot` dove ti ritrovi la sera; `InteriorMin`/`InteriorMax` gli angoli dello spazio dentro i muri |
 | `home/visual/chute.tscn` | lo Scivolo con la sua collisione | — |
 | `home/visual/sign.tscn` | il Cartello APERTO/CHIUSO, con le due facce ai lati della vetrina | `Inside`, `Outside` (le scritte che cambia il codice) |
+| `ui/visual/card_face.tscn` | la faccia della carta (512×716, script `CardFace`): fondo del colore della rarità, cornice, scritte, simbolo del tipo, stelle; la fotografa `CardArt` | `Art` (l'illustrazione), `ArtBlank`, `Frame`, `Name`, `Type` (`Ring`, `Disc`, `Glyph0`…`Glyph5`), `Stats/Attack/Value`, `Stats/Defense/Value`, `Stars`, `BigStars` (Full art), `Number`, `Title`; `FullArtStatsSpot` (`Marker2D`) dove scendono le statistiche nelle Full art |
+| `ui/visual/creature_studio.tscn` | il set fotografico delle creature (script `CreatureStudio`): luci, camera, sfondo, le parti di `creature_parts.glb` nascoste | `Parts`, `Creature` (dove si monta la creatura), `Camera`, `WorldEnvironment` |
 
 ---
 
