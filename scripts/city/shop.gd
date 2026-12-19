@@ -38,6 +38,9 @@ const ISLAND_SIDE_AISLE := 1.6
 
 ## Strato fisico delle bustine: il raggio del giocatore le vede, il suo corpo ci passa.
 const PACK_LAYER := 2
+## Lo strato di disegno degli arredi (lo strato 2, "arredi dei negozi"): il sole della città
+## non li usa per le ombre (`shadow_caster_mask` in city.tscn).
+const FURNITURE_LAYERS := 1 << 1
 ## La barra di furto di base (§3.5 B); "Mani veloci" la accorcerà.
 const STEAL_SECONDS := 0.8
 ## Quanto è grande una bustina (l'ingombro di `pack.tscn`, controllato da un test).
@@ -86,6 +89,13 @@ var _shown_state := []
 ## Le scene visive del dentro e della facciata.
 var _interior: Node3D
 var _facade: Node3D
+## Le bustine si disegnano tutte insieme, una `MultiMesh` per colore: 80 bustine sono 3
+## oggetti da disegnare invece di 80. `_pack_slot[spot]` = (colore, istanza).
+var _pack_meshes: Array[MultiMesh] = []
+var _pack_slot: Array[Vector2i] = []
+var _pack_at: Array[Transform3D] = []
+## Le bustine che stanno volando via dallo scaffale (il flagrante): non si disegnano sul posto.
+var _flying := {}
 
 
 ## Costruisce il negozio numero `shop_index` del Run e lo tiene allineato alla sua scorta.
@@ -94,6 +104,8 @@ func setup(p_run: Run, shop_index: int) -> void:
 	index = shop_index
 	data = run.shops[index].data
 	_build()
+	_build_pack_meshes()
+	_mark_furniture()
 	_sync()
 
 
@@ -227,6 +239,7 @@ func _sync() -> void:
 		var present := shop.has_pack(spot)
 		var body := _packs[spot]
 		body.visible = present
+		_show_pack(spot)
 		body.collision_layer = PACK_LAYER if present else 0
 		(body.get_node("Interactable") as Interactable).enabled = run.can_steal(index, spot)
 		(body.get_node("Grab") as Interactable).enabled = run.can_grab(index, spot)
@@ -523,19 +536,87 @@ func _fly_back(spot: int, player: Player, clerk: Clerk) -> void:
 	var real := _packs[spot].get_node("Mesh") as MeshInstance3D
 	var ghost := real.duplicate() as MeshInstance3D
 	ghost.name = "FlyingPack"
+	ghost.visible = true
 	ghost.top_level = true
 	add_child(ghost)
 	var look := -player.global_basis.z
 	ghost.global_position = player.eyes() + look * 0.45 + Vector3(0, -0.15, 0)
-	real.visible = false
+	_flying[spot] = true
+	_show_pack(spot)
 	var tween := create_tween()
 	tween.tween_property(ghost, "global_position", clerk.hand_position(), FLY_TO_CLERK) \
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(ghost, "global_position", real.global_position, FLY_TO_SHELF) \
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_callback(func() -> void:
-		real.visible = true
+		_flying.erase(spot)
+		_show_pack(spot)
 		ghost.queue_free())
+
+
+## Disegna le bustine: per ogni colore una `MultiMesh` con un'istanza per posto, dove sta la
+## `Mesh` di `pack.tscn` (che resta come stampo, nascosta). Il corpo con le azioni resta
+## per posto: è quello che il raggio del giocatore mira.
+func _build_pack_meshes() -> void:
+	if _packs.is_empty():
+		return
+	var holder := Node3D.new()
+	holder.name = "PackMeshes"
+	add_child(holder)
+	var mesh := (_packs[0].get_node("Mesh") as MeshInstance3D).mesh
+	var counts: Array[int] = []
+	counts.resize(PACK_MATERIALS.size())
+	for spot in _packs.size():
+		var color := spot % PACK_MATERIALS.size()
+		_pack_slot.append(Vector2i(color, counts[color]))
+		counts[color] += 1
+		var model := _packs[spot].get_node("Mesh") as MeshInstance3D
+		_pack_at.append(_from_here(model))
+		model.visible = false
+	for color in PACK_MATERIALS.size():
+		var multi := MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_3D
+		multi.mesh = mesh
+		multi.instance_count = counts[color]
+		var shown := MultiMeshInstance3D.new()
+		shown.name = "Packs%d" % color
+		shown.multimesh = multi
+		shown.material_override = PACK_MATERIALS[color]
+		holder.add_child(shown)
+		_pack_meshes.append(multi)
+	for spot in _packs.size():
+		_show_pack(spot)
+
+
+## Mostra o nasconde la bustina `spot` nella sua `MultiMesh`: c'è se c'è il suo corpo e non sta
+## volando.
+func _show_pack(spot: int) -> void:
+	if spot >= _pack_slot.size():
+		return
+	var slot := _pack_slot[spot]
+	var at := _pack_at[spot]
+	if not _packs[spot].visible or _flying.has(spot):
+		at = Transform3D(Basis.from_scale(Vector3.ZERO), at.origin)
+	_pack_meshes[slot.x].set_instance_transform(slot.y, at)
+
+
+## Dove sta `node` nello spazio del negozio.
+func _from_here(node: Node3D) -> Transform3D:
+	var t := Transform3D.IDENTITY
+	var at: Node = node
+	while at != self:
+		t = (at as Node3D).transform * t
+		at = at.get_parent()
+	return t
+
+
+## Gli arredi (scaffali, bustine, bancone, specchi, commessi) vanno sullo strato 2: il sole non
+## li usa per le ombre (stanno sotto il soffitto) e così non li ridisegna per ogni fascia d'ombra.
+## Pavimento, muri, soffitto e facciata restano sullo strato 1 e fanno ombra.
+func _mark_furniture() -> void:
+	for geometry: GeometryInstance3D in find_children("*", "GeometryInstance3D", true, false):
+		if not _interior.is_ancestor_of(geometry) and not _facade.is_ancestor_of(geometry):
+			geometry.layers = FURNITURE_LAYERS
 
 
 ## La bustina al posto `spot`, con la base in `at` (nello spazio dello scaffale): la scena

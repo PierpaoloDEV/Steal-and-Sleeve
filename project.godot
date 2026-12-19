@@ -90,3 +90,11 @@ grab={
 [internationalization]
 
 locale/translations=PackedStringArray("res://localization/translations.it.translation", "res://localization/translations.en.translation", "res://localization/translations.es.translation", "res://localization/translations.fr.translation", "res://localization/translations.de.translation", "res://localization/translations.pt_BR.translation")
+
+[layer_names]
+
+3d_render/layer_2="arredi dei negozi"
+
+[rendering]
+
+occlusion_culling/use_occlusion_culling=true
