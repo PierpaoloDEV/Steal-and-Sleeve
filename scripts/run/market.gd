@@ -47,14 +47,20 @@ static func base_price(card: Card) -> float:
 
 ## Quanto paga il grossista per la carta adesso, contando le copie uguali già vendute oggi.
 func wholesale_price(card: Card) -> int:
-	return roundi(price(card) * saturation(sold_today.get(_key(card), 0)))
+	return wholesale_price_after(card, 0)
+
+
+## Quanto pagherebbe il grossista per la carta dopo altre `more` copie uguali vendute oggi,
+## oltre a quelle già vendute: serve per stimare un carico intero senza venderlo.
+func wholesale_price_after(card: Card, more: int) -> int:
+	return roundi(price(card) * saturation(sold_today.get(key(card), 0) + more))
 
 
 ## Una carta venduta al grossista: le copie uguali che seguono valgono un po' meno (§7.3).
 ## Le compere dei clienti non contano.
 func record_wholesale(card: Card) -> void:
-	var key := _key(card)
-	sold_today[key] = sold_today.get(key, 0) + 1
+	var id := key(card)
+	sold_today[id] = sold_today.get(id, 0) + 1
 
 
 ## Quanto vale la prossima copia dopo averne vendute `sold` uguali oggi: la 2ª il 99%, la
@@ -80,7 +86,8 @@ func _knot(card: Card, step: int) -> float:
 	return rng.randf_range(-1.0, 1.0)
 
 
-static func _key(card: Card) -> String:
+## Come si conta una carta per la saturazione: set e numero ("CON:37"); le varianti non contano.
+static func key(card: Card) -> String:
 	return "%s:%d" % [card.card_set.id, card.index]
 
 

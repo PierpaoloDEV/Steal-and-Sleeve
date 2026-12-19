@@ -7,6 +7,9 @@ extends Node3D
 ##   nel Deposito del retrobottega. Si usa sempre, di giorno e di sera.
 ## - Il **banco da lavoro** (§6.2, `Workbench`), nel retrobottega: di sera ci si siede ad
 ##   aprire le bustine del Deposito, e dal suo vassoio si prende il mazzetto.
+## - Il **garage** (§5.2, `Garage`), dietro il retrobottega oltre il varco nel muro di fondo:
+##   di sera si carica il pickup e lo si fa partire a vendere, dopo una conferma
+##   (`depart_requested`).
 ## - Il **Cartello** sulla vetrina (§2): dice APERTO di giorno e CHIUSO dalla chiusura in poi.
 ##   Di sera lo si gira su APERTO, dopo una conferma che chiede la città (`open_requested`).
 ## Di giorno nel tuo negozio si può usare solo lo Scivolo; tutto il resto è della sera e
@@ -18,6 +21,8 @@ extends Node3D
 
 ## Il giocatore ha girato il Cartello: la città chiede conferma prima di aprire.
 signal open_requested
+## Il giocatore vuole far partire il veicolo: la città chiede conferma col riepilogo.
+signal depart_requested
 
 const BUILDING_SCENE := preload("res://scenes/home/visual/your_shop_building.tscn")
 const CHUTE_SCENE := preload("res://scenes/home/visual/chute.tscn")
@@ -28,11 +33,15 @@ var run: Run
 var chute: StaticBody3D
 var open_sign: StaticBody3D
 var workbench: Workbench
+var garage: Garage
 
 var _building: Node3D
 ## Gli angoli opposti dello spazio dentro i muri, nello spazio di questo nodo.
 var _inside_min := Vector3.ZERO
 var _inside_max := Vector3.ZERO
+## Lo stesso per il garage.
+var _garage_min := Vector3.ZERO
+var _garage_max := Vector3.ZERO
 var _sign_words: Array[Label3D] = []
 
 
@@ -46,9 +55,14 @@ func setup(p_run: Run) -> void:
 	var b := _marker("InteriorMax").position
 	_inside_min = a.min(b)
 	_inside_max = a.max(b)
+	a = _marker("GarageMin").position
+	b = _marker("GarageMax").position
+	_garage_min = a.min(b)
+	_garage_max = a.max(b)
 	_build_chute()
 	_build_sign()
 	_build_workbench()
+	_build_garage()
 	_sync()
 
 
@@ -57,11 +71,14 @@ func _process(_delta: float) -> void:
 		_sync()
 
 
-## Se `point` (nel mondo) è dentro il tuo negozio, locale o retrobottega.
+## Se `point` (nel mondo) è dentro il tuo negozio: locale, retrobottega o garage.
 func contains(point: Vector3) -> bool:
 	var local := to_local(point)
-	return local.x > _inside_min.x and local.x < _inside_max.x \
-			and local.z > _inside_min.z and local.z < _inside_max.z
+	return _inside(local, _inside_min, _inside_max) or _inside(local, _garage_min, _garage_max)
+
+
+static func _inside(local: Vector3, low: Vector3, high: Vector3) -> bool:
+	return local.x > low.x and local.x < high.x and local.z > low.z and local.z < high.z
 
 
 ## Dove ti ritrovi quando a fine giornata torni a casa (nel mondo): `HomeSpot`.
@@ -129,6 +146,15 @@ func _build_workbench() -> void:
 	workbench.transform = _marker("WorkbenchSpot").transform
 	add_child(workbench)
 	workbench.setup(run)
+
+
+func _build_garage() -> void:
+	garage = Garage.new()
+	garage.name = "Garage"
+	garage.transform = _marker("GarageSpot").transform
+	add_child(garage)
+	garage.setup(run)
+	garage.depart_requested.connect(depart_requested.emit)
 
 
 ## Un segnaposto dell'edificio, nello spazio di questo nodo (l'edificio sta nell'origine).

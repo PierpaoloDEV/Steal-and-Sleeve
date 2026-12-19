@@ -3,8 +3,9 @@ extends RefCounted
 ## Il resoconto di una giornata (SPEC §5.5), fatto dal Run quando comincia la sera e tenuto
 ## finché lo scontrino non viene strappato: se esci prima, lo ritrovi al rientro.
 ## Sa quali righe stampare e in che ordine (`lines`); come si stampano lo decide lo scontrino.
-## I gruppi che dipendono da sistemi non ancora fatti (veicolo, clienti, asta, Bustine d'oro,
-## album, tendenze) restano vuoti finché nessuno li riempie, e i gruppi vuoti non si stampano.
+## L'incasso del veicolo è quello dall'ultimo resoconto: si vende di sera, quindi entra nello
+## scontrino della sera dopo. I gruppi che dipendono da sistemi non ancora fatti (clienti,
+## asta, Bustine d'oro, album, tendenze) restano vuoti finché nessuno li riempie, e i gruppi vuoti non si stampano.
 
 ## Che riga è: titoletto del gruppo, riga normale, riga doppia sopra il totale, TOTALE,
 ## riquadro a stelle degli eventi speciali, saluto in fondo.

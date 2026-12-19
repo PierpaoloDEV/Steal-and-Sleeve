@@ -40,3 +40,6 @@ signal shops_closed
 ## tempo: 0 se sei rientrato.
 @warning_ignore("unused_signal")
 signal evening_started(lost: int)
+## Il veicolo è partito e ha venduto tutto al grossista (§5.2): `income` centesimi, già in cassa.
+@warning_ignore("unused_signal")
+signal vehicle_sold(income: int)

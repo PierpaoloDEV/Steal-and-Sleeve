@@ -64,6 +64,9 @@ const ACTIVE_SPAN := 26.0
 const SCENERY_SCENE := preload("res://scenes/city/visual/city_scenery.tscn")
 const FOR_RENT_SCENE := preload("res://scenes/city/visual/for_rent_sign.tscn")
 
+## Le domande del foglietto di conferma.
+enum Asking { OPEN_SHOP, DEPART }
+
 var run: Run
 ## I negozi del Run, nello stesso ordine: `shops[i]` è il negozio `i` del Run, al lotto i + 1.
 var shops: Array[Shop] = []
@@ -71,7 +74,8 @@ var villa: StaticBody3D
 var gate: Node3D
 var minimap: Minimap
 var your_shop: YourShop
-## La domanda "Apri il negozio e inizia la giornata?", aperta quando giri il Cartello.
+## La domanda "Apri il negozio e inizia la giornata?", aperta quando giri il Cartello, o la
+## conferma della partenza del veicolo (§5.2).
 var confirm: ConfirmNote
 ## Lo scontrino del resoconto serale (§5.5), stampato a inizio sera.
 var receipt: DayReceipt
@@ -86,6 +90,8 @@ var _seen_bell := false
 var _seen_day := 0
 var _bell: AudioStreamPlayer
 var _fade: ColorRect
+## A cosa risponde il foglietto aperto: girare il Cartello o far partire il veicolo.
+var _asking := Asking.OPEN_SHOP
 
 
 func _ready() -> void:
@@ -202,16 +208,35 @@ func _ask_to_open() -> void:
 	if confirm.visible or receipt.visible or player == null:
 		return
 	player.lock()
+	_asking = Asking.OPEN_SHOP
 	confirm.ask("OPEN_SHOP_CONFIRM")
+
+
+## "Parti a vendere" (§5.2): prima la conferma con riepilogo e valore stimato.
+func _ask_to_depart() -> void:
+	var player := _find_player()
+	if confirm.visible or receipt.visible or player == null or not run.can_depart():
+		return
+	player.lock()
+	_asking = Asking.DEPART
+	confirm.ask(your_shop.garage.confirm_text(), "DEPART_YES", "CONFIRM_NO")
 
 
 func _on_confirm_answered(yes: bool) -> void:
 	var player := _find_player()
 	if player != null:
 		player.unlock()
-	if yes:
-		run.open_shop()
-		_watch_day()
+	if not yes:
+		return
+	match _asking:
+		Asking.OPEN_SHOP:
+			run.open_shop()
+			_watch_day()
+		Asking.DEPART:
+			var earned := run.depart_vehicle()
+			if earned > 0:
+				your_shop.garage.drive_off()
+				EventBus.vehicle_sold.emit(earned)
 
 
 ## La sera ti ha trovato fuori (§3.2): lo schermo si fa nero e sei di nuovo nel tuo negozio.
@@ -422,6 +447,7 @@ func _build_your_shop() -> void:
 	add_child(home)
 	home.setup(run)
 	home.open_requested.connect(_ask_to_open)
+	home.depart_requested.connect(_ask_to_depart)
 	your_shop = home
 
 
