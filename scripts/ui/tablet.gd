@@ -88,7 +88,8 @@ func close() -> void:
 func buy(id: String) -> bool:
 	if run == null or not run.buy_upgrade(id):
 		return false
-	var level := run.upgrade_level(id)
+	# Di un consumabile si dice quanti ne hai adesso.
+	var level := run.supply(id) if Upgrades.find(id).consumable else run.upgrade_level(id)
 	_stamp(id)
 	_refresh_header()
 	bought.emit(id, level)
@@ -168,8 +169,8 @@ static func compact_money(cents: int) -> String:
 
 func _refresh() -> void:
 	_refresh_header()
-	var key := "%d|%d|%d|%d|%d|%s|%s" % [run.money, run.phase, run.backroom_level,
-			run.news_level, category, maxed_open, str(run.upgrades)]
+	var key := "%d|%d|%d|%d|%d|%s|%s|%s" % [run.money, run.phase, run.backroom_level,
+			run.news_level, category, maxed_open, str(run.upgrades), str(run.supplies)]
 	if key == _shown_key:
 		return
 	_shown_key = key
@@ -413,6 +414,9 @@ func _detail(row: UpgradeBoard.Row) -> String:
 		var gives := row.data.gives(row.level)
 		if not gives.is_empty():
 			parts.append(gives)
+	# I consumabili (§9.1) dicono quanti ne hai.
+	if row.data.consumable and row.section != UpgradeBoard.Section.NEXT:
+		parts.append(tr("UPG_OWNED") % run.supply(row.data.id))
 	return " · ".join(parts)
 
 

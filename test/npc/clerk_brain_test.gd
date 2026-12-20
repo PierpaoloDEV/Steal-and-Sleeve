@@ -187,3 +187,22 @@ func test_reset_calms_everything() -> void:
 	assert_int(_brain.state).is_equal(ClerkBrain.State.CALM)
 	assert_float(_brain.suspicion).is_equal(0.0)
 	assert_bool(_brain.is_alarmed()).is_false()
+
+
+func test_silent_shoes_slow_the_rise_in_the_periphery() -> void:
+	_brain.periphery_rise = Perks.SILENT_PERIPHERY
+	_run(0.5, PERIPHERY, true)
+	assert_float(_brain.suspicion).is_equal_approx(15.0, 0.01)
+
+
+func test_silent_shoes_do_not_help_in_the_direct_cone() -> void:
+	_brain.periphery_rise = Perks.SILENT_PERIPHERY
+	_run(0.2, DIRECT, true)
+	assert_float(_brain.suspicion).is_equal_approx(12.0, 0.01)
+
+
+func test_angel_face_makes_suspicion_fall_faster() -> void:
+	_brain.fall_rate = Perks.ANGEL_FALL
+	_brain.suspicion = 40.0
+	_run(1.0, NONE)
+	assert_float(_brain.suspicion).is_equal_approx(20.0, 0.01)

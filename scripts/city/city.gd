@@ -85,6 +85,8 @@ var set_notice: SetCompletedNotice
 var lighting: CityLighting
 ## Il tablet (§9.0): Tab lo tira fuori, anche di giorno, ovunque tu sia.
 var tablet: Tablet
+## La schermata di Tutto lo scaffale (§3.5), aperta al bancone di un negozio.
+var whole_shelf: WholeShelfPanel
 
 var _player: Player
 ## La fase del Run e la campanella all'ultimo controllo: quando cambiano lo si dice
@@ -363,6 +365,31 @@ func _build_tablet() -> void:
 	tablet.expanded.connect(func(level: int) -> void:
 		EventBus.backroom_expanded.emit(level)
 		SaveSystem.save_now())
+	whole_shelf = WholeShelfPanel.new()
+	whole_shelf.name = "WholeShelf"
+	hud.add_child(whole_shelf)
+	whole_shelf.closed.connect(func() -> void:
+		var player := _find_player()
+		if player != null:
+			player.unlock())
+	whole_shelf.bought.connect(func(shop: int, counts: Array[int]) -> void:
+		var count := 0
+		for c in counts:
+			count += c
+		EventBus.whole_shelf_bought.emit(shop, count)
+		SaveSystem.save_now())
+
+
+## Apre al bancone del negozio `shop` la schermata di Tutto lo scaffale (§3.5): il giocatore
+## si ferma finché non la chiude. False se non si può adesso.
+func open_whole_shelf(shop: int) -> bool:
+	var player := _find_player()
+	if player == null or player.locked or whole_shelf.visible or not run.can_whole_shelf(shop):
+		return false
+	tablet.close()
+	player.lock()
+	whole_shelf.open(run, shop)
+	return true
 
 
 func _on_tablet_shown(shown: bool) -> void:
@@ -469,6 +496,7 @@ func _build_lots() -> void:
 			add_child(shop)
 			shop.transform = lot_transform(lot, run.shops[i].data.size)
 			shop.setup(run, i)
+			shop.whole_shelf_asked.connect(open_whole_shelf)
 			shops.append(shop)
 		else:
 			_for_rent_sign(lots, lot)

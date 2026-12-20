@@ -55,6 +55,10 @@ var suspicion := 0.0
 var last_seen := Vector3.ZERO
 ## Secondi in cui ti fissa ancora dopo il flagrante.
 var glare := 0.0
+## Quanto sale il sospetto in periferia rispetto al normale (Scarpe silenziose, §9.1) e quanto
+## in fretta cala (Faccia d'angelo): li mette chi la usa, dai potenziamenti del giocatore.
+var periphery_rise := 1.0
+var fall_rate := 1.0
 
 var _grace := 0.0
 var _timer := 0.0
@@ -144,7 +148,7 @@ func _perceive(delta: float, sight: VisionCone.Zone, stealing: bool, nudge: floa
 		# Mollato in tempo: niente flagrante, ma il sospetto è salito.
 		_grace = 0.0
 		if stealing and sight == VisionCone.Zone.PERIPHERY:
-			rise = STEAL_RISE
+			rise = STEAL_RISE * periphery_rise
 	if rise == 0.0 and nudge > 0.0:
 		rise = nudge
 
@@ -152,7 +156,7 @@ func _perceive(delta: float, sight: VisionCone.Zone, stealing: bool, nudge: floa
 		suspicion = minf(MAX_SUSPICION, suspicion + rise * delta)
 	elif state != State.INVESTIGATING:
 		var fall := FALL_UNSEEN if sight == VisionCone.Zone.NONE else FALL_SEEN
-		fall = maxf(fall, -nudge)
+		fall = maxf(fall, -nudge) * fall_rate
 		if _slow > 0.0:
 			fall *= 0.5
 		suspicion = maxf(0.0, suspicion - fall * delta)

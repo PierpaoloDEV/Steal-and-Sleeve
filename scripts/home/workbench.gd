@@ -107,6 +107,7 @@ func setup(p_run: Run) -> void:
 	_visual.name = "Visual"
 	add_child(_visual)
 	_table_use = _add_use(_visual.get_node("Table"), "OPEN_PACKS", _on_table_used)
+	_table_use.prompt_note = radar_note
 	_tray_use = _add_use(_visual.get_node("Tray"), "TAKE_BUNDLE", _on_tray_used)
 	_sounds = BenchSounds.new()
 	_sounds.name = "Sounds"
@@ -507,6 +508,14 @@ func _sync() -> void:
 	if _flying == 0 and _tray_nodes.size() != mini(run.tray.size(), TRAY_PILE) \
 			and not (state in [State.OPENING, State.SHOWN]):
 		_fill_tray()
+
+
+## Il Radar delle rare sulla prossima bustina del Deposito (§9.1.2): nel retrobottega funziona
+## da subito, la fascia al livello 1 e la percentuale dal 2. Vuoto senza Radar o Deposito.
+func radar_note() -> String:
+	if run == null or run.deposit.is_empty():
+		return ""
+	return RareRadar.text(run.deposit[0], Perks.radar(run))
 
 
 func _on_table_used(by: Node) -> void:

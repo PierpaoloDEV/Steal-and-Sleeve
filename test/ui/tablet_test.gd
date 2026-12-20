@@ -115,3 +115,22 @@ func test_tab_in_the_city_opens_it_and_buying_saves() -> void:
 	city.tablet.close()
 	assert_bool(player.cursor_free).is_false()
 	Game.run = null
+
+
+func test_coins_say_how_many_you_have_and_never_max_out() -> void:
+	var run := _evening(100_00)
+	run.backroom_level = 2
+	var bought := []
+	_tablet.bought.connect(func(id: String, level: int) -> void: bought.append([id, level]))
+	_tablet.open(run)
+	assert_bool(_tablet.shows("coin")).is_true()
+	assert_bool(_tablet.buy("coin")).is_true()
+	assert_bool(_tablet.buy("coin")).is_true()
+	assert_array(bought).is_equal([["coin", 1], ["coin", 2]])
+	assert_int(run.money).is_equal(80_00)
+	_tablet._refresh()
+	var row := _tablet._rows_by_id["coin"] as Control
+	var texts := row.find_children("*", "Label", true, false) \
+			.map(func(l: Label) -> String: return l.text)
+	assert_bool(texts.any(func(t: String) -> bool: return t.contains("ne hai 2"))).is_true()
+	assert_bool(_tablet.can_press("coin")).is_true()

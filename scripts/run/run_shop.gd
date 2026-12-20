@@ -45,6 +45,15 @@ func stock() -> int:
 	return _on_shelf.count(1)
 
 
+## I posti degli scaffali che hanno ancora la bustina, in ordine.
+func filled_spots() -> PackedInt32Array:
+	var out := PackedInt32Array()
+	for spot in _on_shelf.size():
+		if _on_shelf[spot] == 1:
+			out.append(spot)
+	return out
+
+
 ## Se il posto `spot` ha ancora la sua bustina.
 func has_pack(spot: int) -> bool:
 	return spot >= 0 and spot < _on_shelf.size() and _on_shelf[spot] == 1

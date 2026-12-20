@@ -10,6 +10,8 @@ const SLOT_SIZE := Vector2(44, 56)
 
 var _slots: HBoxContainer
 var _full_note: PanelContainer
+## Accanto alle tasche, col Carrello della spesa (§9.1): quanti oggetti ci sono su quanti.
+var _cart: Label
 var _shown_filled := -1
 var _shown_slots := -1
 
@@ -25,8 +27,21 @@ func _process(_delta: float) -> void:
 	var run: Run = Game.run
 	if run == null:
 		show_pockets(0, 0)
+		_cart.visible = false
 	else:
 		show_pockets(run.pockets.size(), run.pocket_slots)
+		var carried := run.held_items.size() + run.cart_paid.size()
+		_cart.visible = Perks.hands(run) > 1 and carried > 0
+		if _cart.visible:
+			_cart.text = tr("CART_COUNT") % [carried, Perks.hands(run)]
+			_cart.reset_size()
+			_cart.position = Vector2(_slots.position.x + _slots.size.x + 16.0,
+					_slots.position.y + (_slots.size.y - _cart.size.y) / 2.0)
+
+
+## Il testo del Carrello accanto alle tasche; vuoto se non si vede.
+func cart_text() -> String:
+	return _cart.text if _cart.visible else ""
 
 
 ## Disegna `filled` bustine in `slots` posti; con 0 posti le tasche sono nascoste.
@@ -75,6 +90,12 @@ func _build() -> void:
 	text.text = "POCKETS_FULL"
 	_full_note.add_child(text)
 	add_child(_full_note)
+
+	_cart = Cartoleria.ink_label(20)
+	_cart.name = "Cart"
+	_cart.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cart.visible = false
+	add_child(_cart)
 
 
 func _slot(filled: bool) -> Control:

@@ -19,8 +19,13 @@ const WALK_SPEED := 4.0
 const SPRINT_SPEED := 7.0
 ## Accovacciati si va a metà della camminata (§10.1).
 const CROUCH_SPEED_FACTOR := 0.5
-## Piccolo: le Scarpe con le molle lo alzeranno (§9.1.1).
-const JUMP_VELOCITY := 4.2
+## Piccolo: le Scarpe con le molle lo alzano un po' (§9.1.1, `Perks.jump_velocity`).
+const JUMP_VELOCITY := Perks.BASE_JUMP
+## Fin dove arriva la mano, in metri: oltre si ruba solo coi Guanti calamita (§9.1.4).
+const REACH := 2.5
+## Fin dove si lancia una Monetina, e quanto ci mette a cadere (§9.1).
+const COIN_RANGE := 10.0
+const COIN_FLIGHT := 0.45
 const STAND_HEIGHT := 1.8
 const CROUCH_HEIGHT := 1.0
 const STAND_EYES := 1.6
@@ -40,6 +45,8 @@ var locked := false
 ## sguardo, e un clic non lo ricattura.
 var cursor_free := false
 var stamina := SprintStamina.new()
+## Gli Occhiali speciali accesi (V, §9.1.3): si vedono i coni. Si accendono solo se li hai.
+var glasses_on := false
 var focused: Interactable = null
 var hold := HoldProgress.new()
 var _hidden: Array[Interactable] = []
@@ -112,11 +119,50 @@ func cancel_steal() -> void:
 	_show_hold(0.0)
 
 
-## La velocità a terra in questo istante, in m/s.
+## La velocità a terra in questo istante, in m/s: le Scarpe la alzano (§9.1.1).
 func current_speed() -> float:
+	var shoes := Perks.speed_factor(Game.run)
 	if is_crouching:
-		return WALK_SPEED * CROUCH_SPEED_FACTOR
-	return SPRINT_SPEED if is_sprinting else WALK_SPEED
+		return WALK_SPEED * CROUCH_SPEED_FACTOR * shoes
+	return (SPRINT_SPEED if is_sprinting else WALK_SPEED) * shoes
+
+
+## Accende o spegne gli Occhiali speciali (§9.1.3); spenti se non li hai. Restituisce se sono
+## accesi.
+func toggle_glasses() -> bool:
+	glasses_on = not glasses_on and Perks.glasses(Game.run) > 0
+	return glasses_on
+
+
+## Lancia una Monetina dove guardi (§9.1), se ne hai una: vola per un attimo e, cadendo, fa
+## rumore lì. Restituisce dove cadrà; `Vector3.INF` se non l'hai lanciata.
+func throw_coin() -> Vector3:
+	if locked or Game.run == null or not Game.run.throw_coin():
+		return Vector3.INF
+	var from := eyes()
+	var look: Vector3 = -(_head.get_node("Camera") as Node3D).global_basis.z
+	var to := from + look * COIN_RANGE
+	var query := PhysicsRayQueryParameters3D.create(from, to)
+	query.exclude = [get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	var landing: Vector3 = hit.position if not hit.is_empty() else to
+	var coin := MeshInstance3D.new()
+	coin.name = "Coin"
+	var disc := CylinderMesh.new()
+	disc.top_radius = 0.02
+	disc.bottom_radius = 0.02
+	disc.height = 0.004
+	coin.mesh = disc
+	coin.top_level = true
+	add_child(coin)
+	coin.global_position = from + look * 0.3
+	var tween := create_tween()
+	tween.tween_property(coin, "global_position", landing, COIN_FLIGHT) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_callback(func() -> void:
+		EventBus.coin_landed.emit(landing)
+		coin.queue_free())
+	return landing
 
 
 ## Passa i comandi a una scena: niente passi, sguardo né interazioni, e niente mirato.
@@ -163,12 +209,17 @@ func _physics_process(delta: float) -> void:
 
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var wants_sprint := Input.is_action_pressed("sprint") and not is_crouching and input != Vector2.ZERO
+	stamina.duration = Perks.sprint_seconds(Game.run)
 	is_sprinting = stamina.update(delta, wants_sprint)
 
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
 	elif Input.is_action_just_pressed("jump") and not is_crouching:
-		velocity.y = JUMP_VELOCITY
+		velocity.y = Perks.jump_velocity(Game.run)
+	if Input.is_action_just_pressed("glasses"):
+		toggle_glasses()
+	if Input.is_action_just_pressed("coin"):
+		throw_coin()
 
 	var direction := (transform.basis * Vector3(input.x, 0.0, input.y)).normalized()
 	var target := direction * current_speed()
@@ -203,13 +254,20 @@ func _set_body_height(height: float) -> void:
 	_collision.position.y = height / 2.0
 
 
+## Il raggio arriva fin dove arriva la mano, o più in là coi Guanti calamita (§9.1.4): oltre la
+## mano si mira solo una bustina da rubare, una alla volta, e niente altro.
 func _update_focus() -> void:
+	var magnet := Perks.magnet_range(Game.run)
+	_ray.target_position = Vector3(0, 0, -maxf(REACH, magnet))
 	_ray.force_raycast_update()
 	var collider: Object = _ray.get_collider() if _ray.is_colliding() else null
+	var far := collider != null and _ray.get_collision_point().distance_to(_ray.global_position) > REACH
 	var hit := Interactable.find_on(collider)
+	if far and hit != null and not hit.is_theft:
+		hit = null
 	_hidden.clear()
 	for interactable in Interactable.all_on(collider):
-		if not interactable.show_prompt:
+		if not interactable.show_prompt and not far:
 			_hidden.append(interactable)
 	var prompt := hit.prompt_text() if hit != null else ""
 	if hit != focused:

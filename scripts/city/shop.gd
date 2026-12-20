@@ -35,8 +35,8 @@ const PACK_LAYER := 2
 ## Lo strato di disegno degli arredi (lo strato 2, "arredi dei negozi"): il sole della città
 ## non li usa per le ombre (`shadow_caster_mask` in city.tscn).
 const FURNITURE_LAYERS := 1 << 1
-## La barra di furto di base (§3.5 B); "Mani veloci" la accorcerà.
-const STEAL_SECONDS := 0.8
+## La barra di furto di base (§3.5 B); "Mani veloci" la accorcia (`Perks.steal_seconds`).
+const STEAL_SECONDS := Perks.BASE_STEAL_SECONDS
 ## Quanto è grande una bustina (l'ingombro di `pack.tscn`, controllato da un test).
 const PACK_SIZE := Vector3(0.15, 0.22, 0.025)
 ## Il bancone sta nell'ingresso, a sinistra entrando, lontano dalla porta e dagli scaffali:
@@ -61,6 +61,11 @@ const FLY_TO_CLERK := 0.35
 const FLY_TO_SHELF := 0.5
 ## La porta: un battente che si apre verso fuori, cardini sul lato destro.
 const DOOR_OPEN := PI / 2.0
+## Coi Guanti calamita la bustina vola dallo scaffale a te (§9.1.4).
+const FLY_TO_PLAYER := 0.3
+
+## Al bancone, a mani vuote e con Tutto lo scaffale, hai chiesto la sua schermata (§3.5).
+signal whole_shelf_asked(shop: int)
 
 var run: Run
 var index := -1
@@ -92,6 +97,10 @@ var _pack_slot: Array[Vector2i] = []
 var _pack_at: Array[Transform3D] = []
 ## Le bustine che stanno volando via dallo scaffale (il flagrante): non si disegnano sul posto.
 var _flying := {}
+## Le letture del Radar sulle bustine di stamattina, per posto (§9.1.2), e per quale scorta e
+## livello valgono.
+var _radar_readings := {}
+var _radar_for := []
 
 
 ## Costruisce il negozio numero `shop_index` del Run e lo tiene allineato alla sua scorta.
@@ -103,6 +112,8 @@ func setup(p_run: Run, shop_index: int) -> void:
 	_build()
 	_build_pack_meshes()
 	_mark_furniture()
+	_build_disguise()
+	EventBus.coin_landed.connect(_on_coin_landed)
 	_sync()
 
 
@@ -158,6 +169,8 @@ func pack_body(spot: int) -> StaticBody3D:
 func set_clerks_active(active: bool) -> void:
 	for clerk in clerks:
 		clerk.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+		if not active:
+			clerk.hide_cone()
 
 
 ## Se i commessi stanno ragionando (vero anche in un negozio senza commessi).
@@ -219,8 +232,10 @@ static func counter_position(size: Vector2) -> Vector3:
 
 
 func _run_state() -> Array:
-	return [run.pockets_full(), run.shops[index].stock(), run.held != null, run.held_shop, run.money,
-			run.is_banned(index), run.shops_open(), _player_inside]
+	return [run.pockets_full(), run.shops[index].stock(), run.held_items.size(), run.held_shop,
+			run.money, run.is_banned(index), run.shops_open(), _player_inside,
+			Perks.steal_seconds(run), run.cart_paid.size(), run.can_whole_shelf(index),
+			run.can_disguise(index), run.day]
 
 
 ## Se la porta va tenuta chiusa per te: cacciato (§4.2), o a negozi chiusi (§3.2). Chi è
@@ -232,13 +247,16 @@ func _shut_for_player() -> bool:
 func _sync() -> void:
 	_shown_state = _run_state()
 	var shop := run.shops[index]
+	var steal_seconds := Perks.steal_seconds(run)
 	for spot in _packs.size():
 		var present := shop.has_pack(spot)
 		var body := _packs[spot]
 		body.visible = present
 		_show_pack(spot)
 		body.collision_layer = PACK_LAYER if present else 0
-		(body.get_node("Interactable") as Interactable).enabled = run.can_steal(index, spot)
+		var steal := body.get_node("Interactable") as Interactable
+		steal.enabled = run.can_steal(index, spot)
+		steal.hold_seconds = steal_seconds
 		(body.get_node("Grab") as Interactable).enabled = run.can_grab(index, spot)
 
 	# Chiuso per te finché sei cacciato (§4.2) e a negozi chiusi (§3.2); durante la cacciata
@@ -248,18 +266,29 @@ func _sync() -> void:
 	(_interior.get_node("Lamp") as OmniLight3D).visible = run.shops_open()
 
 	var pay := _counter.get_node("Interactable") as Interactable
-	pay.enabled = run.held != null and run.held_shop == index
-	if run.money >= run.held_price():
+	var holding := run.held != null and run.held_shop == index
+	pay.enabled = holding or run.can_whole_shelf(index)
+	if not holding:
+		pay.prompt_key = "WHOLE_SHELF"
+		pay.prompt_args = []
+	elif run.money >= run.held_price():
 		pay.prompt_key = "PAY"
 		pay.prompt_args = [MoneyText.text(run.held_price())]
 	else:
 		pay.prompt_key = "PAY_NOT_ENOUGH"
 		pay.prompt_args = [MoneyText.text(run.held_price()), MoneyText.text(run.money)]
 
+	var disguise := _door.get_node("Panel/Disguise") as Interactable
+	disguise.enabled = run.can_disguise(index) and not _player_inside
 
-func _on_pack_used(_by: Node, spot: int) -> void:
+
+func _on_pack_used(by: Node, spot: int) -> void:
+	var from := (_packs[spot].get_node("Mesh") as Node3D).global_position
 	if run.steal_pack(index, spot):
 		EventBus.pack_stolen.emit(index, spot)
+		var player := by as Player
+		if player != null and player.eyes().distance_to(from) > Player.REACH:
+			_fly_to_player(from, player)
 	_sync()
 
 
@@ -268,11 +297,104 @@ func _on_pack_grabbed(_by: Node, spot: int) -> void:
 	_sync()
 
 
+## Al bancone: si pagano le bustine in mano; a mani vuote, con Tutto lo scaffale, si chiede la
+## sua schermata (§3.5).
 func _on_counter_used(_by: Node) -> void:
-	var spot := run.held_spot
+	if run.held == null or run.held_shop != index:
+		if run.can_whole_shelf(index):
+			whole_shelf_asked.emit(index)
+		return
+	var spots: Array[int] = []
+	for item in run.held_items:
+		spots.append(item.spot)
 	if run.pay_held(index):
-		EventBus.pack_bought.emit(index, spot)
+		for spot in spots:
+			EventBus.pack_bought.emit(index, spot)
 	_sync()
+
+
+## Il Travestimento davanti alla porta di un negozio che ti ha cacciato (§9.1): il cartello
+## "[E] Travestiti" sul battente chiuso. Entrando sei di nuovo il benvenuto, coi richiami a 0.
+func _build_disguise() -> void:
+	var disguise := Interactable.new()
+	disguise.name = "Disguise"
+	disguise.prompt_key = "DISGUISE"
+	disguise.enabled = false
+	disguise.interacted.connect(_on_disguise_used)
+	_door.get_node("Panel").add_child(disguise)
+
+
+func _on_disguise_used(_by: Node) -> void:
+	if run.use_disguise(index):
+		for clerk in clerks:
+			clerk.brain.reset()
+		EventBus.disguised.emit(index)
+	_sync()
+
+
+## Una Monetina è caduta (§9.1): se è nel negozio, i commessi che la sentono si girano lì.
+func _on_coin_landed(point: Vector3) -> void:
+	if not contains(point):
+		return
+	for clerk in clerks:
+		clerk.hear_noise(point)
+
+
+## La lettura del Radar sulla bustina al posto `spot`, per il prompt (§9.1.2): solo dal livello
+## che funziona nei negozi; dal 4 dice anche se è la migliore del suo scaffale.
+func radar_note(spot: int) -> String:
+	var level := Perks.radar(run)
+	if not RareRadar.works_in_shops(level) or not run.shops[index].has_pack(spot):
+		return ""
+	var pack := run.shops[index].pack_at(spot)
+	var text := RareRadar.text(pack, level)
+	if level >= RareRadar.BEST_ON_SHELF_FROM and _best_on_shelf(spot, level):
+		text += " · " + tr("RADAR_BEST")
+	return text
+
+
+## Se la bustina al posto `spot` è quella che il Radar legge più alta sul suo scaffale.
+func _best_on_shelf(spot: int, level: int) -> bool:
+	var shop := run.shops[index]
+	var key := [shop.stock_seed, level]
+	if key != _radar_for:
+		_radar_for = key
+		_radar_readings.clear()
+	var first := spot - spot % ShopData.PACKS_PER_SHELF
+	var best := -1
+	var best_reading := -1
+	for at in range(first, mini(first + ShopData.PACKS_PER_SHELF, _packs.size())):
+		if not shop.has_pack(at):
+			continue
+		if not _radar_readings.has(at):
+			_radar_readings[at] = RareRadar.reading(shop.pack_at(at), level)
+		if _radar_readings[at] > best_reading:
+			best = at
+			best_reading = _radar_readings[at]
+	return best == spot
+
+
+## La bustina presa coi Guanti calamita vola dallo scaffale in tasca (§9.1.4).
+func _fly_to_player(from: Vector3, player: Player) -> void:
+	var ghost := _ghost_pack(from)
+	var tween := create_tween()
+	tween.tween_method(func(t: float) -> void:
+		if is_instance_valid(player):
+			ghost.global_position = from.lerp(player.eyes() + Vector3(0, -0.3, 0), t), \
+			0.0, 1.0, FLY_TO_PLAYER).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_callback(ghost.queue_free)
+
+
+## Una copia della bustina, a sé, da far volare a partire da `at`.
+func _ghost_pack(at: Vector3) -> MeshInstance3D:
+	var real := _packs[0].get_node("Mesh") as MeshInstance3D
+	var ghost := real.duplicate() as MeshInstance3D
+	ghost.name = "FlyingPack"
+	ghost.visible = true
+	ghost.top_level = true
+	add_child(ghost)
+	ghost.global_position = at
+	return ghost
 
 
 func _build() -> void:
@@ -463,6 +585,9 @@ func _on_clerk_caught(clerk: Clerk) -> void:
 	_catch_left = ClerkBrain.CAUGHT_SECONDS
 	if run.catch_red_handed(index):
 		EventBus.caught_red_handed.emit(index, run.shops[index].strikes)
+	elif run.last_catch_excused:
+		clerk.apologize()
+		EventBus.receipt_saved.emit(index)
 	if spot >= 0:
 		_fly_back(spot, player, clerk)
 	if run.is_banned(index) and ejection == null and contains(player.global_position):
@@ -630,6 +755,7 @@ func _pack(spot: int, at: Vector3) -> StaticBody3D:
 	interactable.prompt_key = "STEAL"
 	interactable.hold_seconds = STEAL_SECONDS
 	interactable.is_theft = true
+	interactable.prompt_note = radar_note.bind(spot)
 	interactable.interacted.connect(_on_pack_used.bind(spot))
 	body.add_child(interactable)
 

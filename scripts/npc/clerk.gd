@@ -42,6 +42,11 @@ const HEY := "EHI!"
 const OUT := "FUORI!"
 ## Il Girovago che torna indietro perché si è dimenticato qualcosa.
 const OOPS := "Oh!"
+## Lo Scontrino falso l'ha convinto: niente richiamo (§9.1).
+const SORRY := "Ah… ok."
+## Una Monetina che cade (§9.1): si gira verso il rumore per tanto, e la sente fin da tanto.
+const NOISE_SECONDS := 3.0
+const NOISE_HEARD_FROM := 12.0
 
 ## L'aspetto (SPEC §12.6): un `CharacterModel` a cui si dice cosa fa il corpo e che faccia ha;
 ## la testa (`Head`, perno al collo) la gira da qui. Occhi, mano e i posti dell'icona e della
@@ -68,6 +73,8 @@ var body_yaw := 0.0
 var look_down := 0.0
 ## Durante la cacciata lo muove la scena (`pose`), non il suo cervello.
 var escorting := false
+## Il cono disegnato a terra, che si vede solo con gli Occhiali speciali (§9.1.3).
+var cone_view: ConeView
 
 var _shop: Shop
 var _player: Player
@@ -81,6 +88,8 @@ var _walk_phase := 0.0
 var _bubble_left := 0.0
 var _stepping := false
 var _collar := false
+var _noise_left := 0.0
+var _noise_at := Vector3.ZERO
 
 var _visual: CharacterModel
 var _head: Node3D
@@ -155,6 +164,33 @@ func mark_text() -> String:
 	return _mark.text if _mark.visible else ""
 
 
+## Un rumore in `point` (una Monetina che cade, §9.1): se è abbastanza vicino e il commesso è
+## tranquillo o solo sospettoso, si gira a guardare lì per `NOISE_SECONDS`. True se l'ha sentito.
+func hear_noise(point: Vector3) -> bool:
+	if escorting or _flat_distance(point) > NOISE_HEARD_FROM:
+		return false
+	if brain.state != ClerkBrain.State.CALM and brain.state != ClerkBrain.State.SUSPICIOUS:
+		return false
+	_noise_left = NOISE_SECONDS
+	_noise_at = point
+	return true
+
+
+## Se sta guardando verso un rumore.
+func is_distracted_by_noise() -> bool:
+	return _noise_left > 0.0
+
+
+## Lo Scontrino falso l'ha convinto: si scusa invece di dare il richiamo.
+func apologize() -> void:
+	_say(SORRY)
+
+
+## Nasconde il cono degli Occhiali: il commesso smette di ragionare (negozio lontano).
+func hide_cone() -> void:
+	cone_view.visible = false
+
+
 ## La cacciata (§4.2): da qui la muove la scena, che lo porta dove serve. Il commesso non
 ## guarda più coi coni e lascia le sue abitudini.
 func begin_escort() -> void:
@@ -205,9 +241,14 @@ func _physics_process(delta: float) -> void:
 		_turn(delta)
 		_animate(delta)
 		_stepping = false
+		cone_view.visible = false
 		return
 	if _player == null or not is_instance_valid(_player):
 		_player = get_tree().get_first_node_in_group(Player.GROUP) as Player
+	_noise_left = maxf(0.0, _noise_left - delta)
+	var run := _shop.run
+	brain.periphery_rise = Perks.periphery_rise(run)
+	brain.fall_rate = Perks.suspicion_fall(run)
 	var inside := _player != null and _shop.contains(_player.global_position)
 	var sight := VisionCone.Zone.NONE
 	var player_at := Vector3.ZERO
@@ -231,10 +272,29 @@ func _physics_process(delta: float) -> void:
 	_act(delta, sight, player_at, inside)
 	_turn(delta)
 	_animate(delta)
+	_draw_cone(run)
+
+
+## Il cono a terra si vede con gli Occhiali accesi (§9.1.3): il diretto dal livello 1, la
+## periferia dal 2. I controllori e le telecamere arriveranno coi loro ticket.
+func _draw_cone(run: Run) -> void:
+	var level := Perks.glasses(run)
+	var shown := level > 0 and _player != null and _player.glasses_on
+	cone_view.visible = shown
+	if shown:
+		var exclude: Array[RID] = [_player.get_rid(), _body.get_rid()]
+		cone_view.redraw(cone, global_position.y, level >= 2, exclude)
 
 
 func _act(delta: float, sight: VisionCone.Zone, player_at: Vector3, inside: bool) -> void:
 	var walking := false
+	if _noise_left > 0.0 and (brain.state == ClerkBrain.State.CALM \
+			or brain.state == ClerkBrain.State.SUSPICIOUS):
+		# La Monetina (§9.1): si ferma e guarda dove è caduta.
+		_look_at(_noise_at)
+		_path.clear()
+		_path_goal = Vector3.INF
+		return
 	match brain.state:
 		ClerkBrain.State.CALM:
 			if patrol != null:
@@ -432,6 +492,9 @@ func _build() -> void:
 	cone.name = "VisionCone"
 	cone.position = (_head.get_node("Eyes") as Node3D).position
 	_head.add_child(cone)
+	cone_view = ConeView.new()
+	cone_view.name = "ConeView"
+	add_child(cone_view)
 
 	_mark = _label(150, (_visual.get_node("MarkSpot") as Node3D).position)
 	_mark.name = "Mark"
