@@ -11,14 +11,17 @@ extends Node3D
 ## al Run il richiamo e rimanda la bustina sullo scaffale; al terzo richiamo parte la cacciata
 ## (`Ejection`) e la porta resta chiusa per te finché il Run dice che sei cacciato, e a
 ## negozi chiusi (§3.2): chi è dentro esce, poi la porta si chiude col cartello e la luce si spegne.
+## Dal livello 2 gli ultimi scaffali sono le **Vecchie edizioni** (§7.1): una targa in cima al
+## primo e le confezioni del set vecchio di oggi, che cambiano ogni mattina.
 ## L'aspetto sta nelle scene visive (§12.6): dentro e facciata indicate da `ShopData`, bancone,
-## scaffale, bustina e specchio. Porta, posti delle bustine e del commesso si trovano coi loro
+## scaffale, bustina, specchio e targa delle Vecchie edizioni. Porta, posti delle bustine e del commesso si trovano coi loro
 ## `Marker3D`; qui restano solo le misure che servono alle regole (ingombri e disposizione).
 
 const SHELF_SCENE := preload("res://scenes/city/visual/shelf.tscn")
 const PACK_SCENE := preload("res://scenes/city/visual/pack.tscn")
 const COUNTER_SCENE := preload("res://scenes/city/visual/counter.tscn")
 const MIRROR_SCENE := preload("res://scenes/city/anti_theft_mirror.tscn")
+const OLD_EDITIONS_SCENE := preload("res://scenes/city/visual/old_editions_sign.tscn")
 ## Lo spessore dei muri: la facciata sta a filo del lotto (`City.lot_transform`).
 const WALL_THICKNESS := 0.2
 ## Dalla porta in là lungo i muri laterali non si mettono scaffali: resta l'ingresso.
@@ -91,8 +94,12 @@ var _facade: Node3D
 ## Le bustine si disegnano tutte insieme, una `MultiMesh` per colore: 80 bustine sono 3
 ## oggetti da disegnare invece di 80. `_pack_slot[spot]` = (materiale, istanza).
 var _pack_meshes: Array[MultiMesh] = []
-## I materiali delle bustine sugli scaffali: la confezione del set in vendita (§7.2).
+## I materiali delle bustine sugli scaffali: la confezione del set nuovo (§7.2) e, dal livello
+## 2, quella delle Vecchie edizioni di oggi.
 var _pack_materials: Array[Material] = []
+var _pack_mesh_nodes: Array[MultiMeshInstance3D] = []
+## Il set delle Vecchie edizioni che si vede adesso: cambia ogni mattina.
+var _shown_old_set: CardSetData
 var _pack_slot: Array[Vector2i] = []
 var _pack_at: Array[Transform3D] = []
 ## Le bustine che stanno volando via dallo scaffale (il flagrante): non si disegnano sul posto.
@@ -108,7 +115,11 @@ func setup(p_run: Run, shop_index: int) -> void:
 	run = p_run
 	index = shop_index
 	data = run.shops[index].data
-	_pack_materials = [CardArt.pack_material(data.sold_set())]
+	var here := run.shops[index]
+	_pack_materials = [CardArt.pack_material(here.card_set)]
+	if data.old_edition_packs() > 0:
+		_shown_old_set = here.old_set if here.old_set != null else here.card_set
+		_pack_materials.append(CardArt.pack_material(_shown_old_set))
 	_build()
 	_build_pack_meshes()
 	_mark_furniture()
@@ -233,6 +244,7 @@ static func counter_position(size: Vector2) -> Vector3:
 
 func _run_state() -> Array:
 	return [run.pockets_full(), run.shops[index].stock(), run.held_items.size(), run.held_shop,
+			run.shops[index].old_set,
 			run.money, run.is_banned(index), run.shops_open(), _player_inside,
 			Perks.steal_seconds(run), run.cart_paid.size(), run.can_whole_shelf(index),
 			run.can_disguise(index), run.day]
@@ -244,8 +256,28 @@ func _shut_for_player() -> bool:
 	return run.is_banned(index) or (not run.shops_open() and not _player_inside)
 
 
+## Il colore (il materiale) della bustina al posto `spot`: 1 sulle Vecchie edizioni, 0 altrove.
+func _color_of(spot: int) -> int:
+	return 1 if _pack_materials.size() > 1 and spot >= data.packs - data.old_edition_packs() else 0
+
+
+## Ogni mattina le Vecchie edizioni cambiano set: le loro confezioni si rifanno.
+func _sync_old_editions() -> void:
+	var old := run.shops[index].old_set
+	if _pack_materials.size() < 2 or old == null or old == _shown_old_set:
+		return
+	_shown_old_set = old
+	_pack_materials[1] = CardArt.pack_material(old)
+	if _pack_mesh_nodes.size() > 1:
+		_pack_mesh_nodes[1].material_override = _pack_materials[1]
+	for spot in _packs.size():
+		if _color_of(spot) == 1:
+			(_packs[spot].get_node("Mesh") as MeshInstance3D).material_override = _pack_materials[1]
+
+
 func _sync() -> void:
 	_shown_state = _run_state()
+	_sync_old_editions()
 	var shop := run.shops[index]
 	var steal_seconds := Perks.steal_seconds(run)
 	for spot in _packs.size():
@@ -418,7 +450,22 @@ func _build() -> void:
 			spot += 1
 	_build_paths(placed)
 	_build_mirrors(placed)
+	_build_old_editions_sign(placed)
 	_build_clerks()
+
+
+## La targa "Vecchie edizioni" in cima al primo scaffale delle Vecchie edizioni (§7.1).
+func _build_old_editions_sign(shelves: Array[Transform3D]) -> void:
+	if data.old_edition_packs() <= 0:
+		return
+	@warning_ignore("integer_division")
+	var first := (data.packs - data.old_edition_packs()) / ShopData.PACKS_PER_SHELF
+	if first >= shelves.size():
+		return
+	var sign: Node3D = OLD_EDITIONS_SCENE.instantiate()
+	sign.name = "OldEditionsSign"
+	sign.transform = shelves[first]
+	add_child(sign)
 
 
 ## Dove vanno gli specchi: sopra uno scaffale ogni `MIRROR_EVERY`, contando dal secondo, alti
@@ -689,7 +736,7 @@ func _build_pack_meshes() -> void:
 	var counts: Array[int] = []
 	counts.resize(_pack_materials.size())
 	for spot in _packs.size():
-		var color := spot % _pack_materials.size()
+		var color := _color_of(spot)
 		_pack_slot.append(Vector2i(color, counts[color]))
 		counts[color] += 1
 		var model := _packs[spot].get_node("Mesh") as MeshInstance3D
@@ -706,6 +753,7 @@ func _build_pack_meshes() -> void:
 		shown.material_override = _pack_materials[color]
 		holder.add_child(shown)
 		_pack_meshes.append(multi)
+		_pack_mesh_nodes.append(shown)
 	for spot in _packs.size():
 		_show_pack(spot)
 
@@ -748,7 +796,7 @@ func _pack(spot: int, at: Vector3) -> StaticBody3D:
 	body.name = "Pack%d" % spot
 	body.position = at
 	body.collision_layer = PACK_LAYER
-	(body.get_node("Mesh") as MeshInstance3D).material_override = _pack_materials[spot % _pack_materials.size()]
+	(body.get_node("Mesh") as MeshInstance3D).material_override = _pack_materials[_color_of(spot)]
 
 	var interactable := Interactable.new()
 	interactable.name = "Interactable"

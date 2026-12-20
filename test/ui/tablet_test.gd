@@ -134,3 +134,59 @@ func test_coins_say_how_many_you_have_and_never_max_out() -> void:
 			.map(func(l: Label) -> String: return l.text)
 	assert_bool(texts.any(func(t: String) -> bool: return t.contains("ne hai 2"))).is_true()
 	assert_bool(_tablet.can_press("coin")).is_true()
+
+
+## "Potenzia un negozio" è una riga sola col prezzo più basso; un clic la apre con un pulsante
+## per negozio, con livello e prezzo, e si sceglie quale (§9.0).
+func test_upgrade_a_shop_is_one_row_that_opens_a_button_per_shop() -> void:
+	var run := _evening(1_000_00)
+	run.backroom_level = 2
+	var leveled := []
+	_tablet.shop_leveled.connect(func(shop: int, level: int) -> void: leveled.append([shop, level]))
+	_tablet.open(run)
+	assert_bool(_tablet.shows(Upgrades.SHOP_LEVEL_ID)).is_true()
+	assert_int(_tablet.shop_buttons_shown()).is_equal(0)
+	var row := UpgradeBoard.row_for(run, Upgrades.find(Upgrades.SHOP_LEVEL_ID))
+	assert_int(row.price).is_equal(60_00)
+	_tablet.toggle_shops()
+	assert_int(_tablet.shop_buttons_shown()).is_equal(run.shops.size())
+	assert_bool(_tablet.can_press_shop(1)).is_true()
+	assert_bool(_tablet.level_up_shop(1)).is_true()
+	assert_int(run.shops[1].level()).is_equal(2)
+	assert_array(leveled).is_equal([[1, 2]])
+	_tablet._refresh()
+	# Il negozio è al livello del retrobottega: il suo pulsante è spento, l'altro costa di più.
+	assert_bool(_tablet.can_press_shop(1)).is_false()
+	assert_bool(_tablet.can_press_shop(0)).is_true()
+	assert_int(run.shop_level_up_price(0)).is_equal(150_00)
+
+
+func test_by_day_the_shop_buttons_only_show_prices() -> void:
+	var run := Run.new_game(61)
+	run.money = 1_000_00
+	run.backroom_level = 2
+	_tablet.open(run)
+	_tablet.toggle_shops()
+	assert_int(_tablet.shop_buttons_shown()).is_equal(2)
+	assert_bool(_tablet.can_press_shop(0)).is_false()
+	assert_bool(_tablet.level_up_shop(0)).is_false()
+
+
+func test_upgrade_a_shop_comes_with_the_stanza() -> void:
+	var run := _evening(1_000_00)
+	var data := Upgrades.find(Upgrades.SHOP_LEVEL_ID)
+	assert_int(UpgradeBoard.row_for(run, data).section).is_equal(UpgradeBoard.Section.NEXT)
+	run.money = 100_000_00
+	run.expand_backroom()
+	assert_int(UpgradeBoard.row_for(run, data).section).is_equal(UpgradeBoard.Section.NEW)
+	run.level_up_shop(0)
+	run.level_up_shop(1)
+	# Tutti al livello del retrobottega: riprende col prossimo.
+	var maxed := UpgradeBoard.row_for(run, data)
+	assert_int(maxed.section).is_equal(UpgradeBoard.Section.MAXED)
+	assert_int(maxed.continues_with).is_equal(3)
+	run.see_news()
+	run.expand_backroom()
+	var again := UpgradeBoard.row_for(run, data)
+	assert_bool(again.is_new_level).is_true()
+	assert_int(again.price).is_equal(500_00)

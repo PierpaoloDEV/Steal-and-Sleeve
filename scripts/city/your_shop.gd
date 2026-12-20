@@ -12,6 +12,9 @@ extends Node3D
 ## - Il **garage** (§5.2, `Garage`), dietro il retrobottega oltre il varco nel muro di fondo:
 ##   di sera si carica il pickup e lo si fa partire a vendere, dopo una conferma
 ##   (`depart_requested`).
+## - Il **retrobottega** (§6.1) è la stanza del suo livello (`Backroom`), attaccata dietro il muro
+##   di mezzo. Quando lo espandi i muri si spostano fin dove arriva quella nuova, col garage
+##   attaccato al muro di fondo; banco e leggio stanno contro il muro di mezzo e restano dove sono.
 ## - Il **Cartello** sulla vetrina (§2): dice APERTO di giorno e CHIUSO dalla chiusura in poi.
 ##   Di sera lo si gira su APERTO, dopo una conferma che chiede la città (`open_requested`).
 ## Di giorno nel tuo negozio si può usare solo lo Scivolo; tutto il resto è della sera e
@@ -30,6 +33,8 @@ const BUILDING_SCENE := preload("res://scenes/home/visual/your_shop_building.tsc
 const CHUTE_SCENE := preload("res://scenes/home/visual/chute.tscn")
 const SIGN_SCENE := preload("res://scenes/home/visual/sign.tscn")
 const OPEN_GREEN := Color(0.15, 0.5, 0.2)
+## Quanto ci mettono i muri del retrobottega a spostarsi dopo un'espansione (§6.1).
+const GROW_SECONDS := 1.6
 
 var run: Run
 var chute: StaticBody3D
@@ -37,15 +42,17 @@ var open_sign: StaticBody3D
 var workbench: Workbench
 var lectern: AlbumLectern
 var garage: Garage
+## La stanza del retrobottega che si vede adesso, e il suo livello (`Backroom.scene_level`).
+var backroom: Node3D
+var backroom_level := 0
 
 var _building: Node3D
 ## Gli angoli opposti dello spazio dentro i muri, nello spazio di questo nodo.
 var _inside_min := Vector3.ZERO
 var _inside_max := Vector3.ZERO
-## Lo stesso per il garage.
-var _garage_min := Vector3.ZERO
-var _garage_max := Vector3.ZERO
 var _sign_words: Array[Label3D] = []
+## I muri che si stanno spostando dopo un'espansione.
+var _growing: Tween
 
 
 ## Alza l'edificio e ci mette Scivolo, Cartello e banco da lavoro.
@@ -58,14 +65,11 @@ func setup(p_run: Run) -> void:
 	var b := _marker("InteriorMax").position
 	_inside_min = a.min(b)
 	_inside_max = a.max(b)
-	a = _marker("GarageMin").position
-	b = _marker("GarageMax").position
-	_garage_min = a.min(b)
-	_garage_max = a.max(b)
 	_build_chute()
 	_build_sign()
 	_build_workbench()
 	_build_lectern()
+	_build_backroom()
 	_build_garage()
 	_sync()
 
@@ -73,12 +77,39 @@ func setup(p_run: Run) -> void:
 func _process(_delta: float) -> void:
 	if run != null:
 		_sync()
+		if Backroom.scene_level(run.backroom_level) != backroom_level:
+			_grow_backroom()
 
 
 ## Se `point` (nel mondo) è dentro il tuo negozio: locale, retrobottega o garage.
 func contains(point: Vector3) -> bool:
 	var local := to_local(point)
-	return _inside(local, _inside_min, _inside_max) or _inside(local, _garage_min, _garage_max)
+	return _inside(local, _inside_min, _inside_max) \
+			or _inside_markers(local, backroom.get_node("InteriorMin"), backroom.get_node("InteriorMax")) \
+			or _inside_markers(local, _garage_marker("GarageMin"), _garage_marker("GarageMax"))
+
+
+## Se i muri del retrobottega si stanno ancora spostando dopo un'espansione.
+func is_growing() -> bool:
+	return _growing != null and _growing.is_running()
+
+
+## Quanto è grande adesso lo spazio del retrobottega dentro i muri (larghezza × profondità, in
+## metri): quello della stanza mostrata, a muri fermi.
+func backroom_size() -> Vector2:
+	var a := to_local((backroom.get_node("InteriorMin") as Node3D).global_position)
+	var b := to_local((backroom.get_node("InteriorMax") as Node3D).global_position)
+	return Vector2(absf(b.x - a.x), absf(b.z - a.z))
+
+
+func _inside_markers(local: Vector3, a: Node3D, b: Node3D) -> bool:
+	var pa := to_local(a.global_position)
+	var pb := to_local(b.global_position)
+	return _inside(local, pa.min(pb), pa.max(pb))
+
+
+func _garage_marker(marker_name: String) -> Node3D:
+	return backroom.get_node("BackWall/Garage/" + marker_name) as Node3D
 
 
 static func _inside(local: Vector3, low: Vector3, high: Vector3) -> bool:
@@ -160,13 +191,57 @@ func _build_lectern() -> void:
 	lectern.setup(run)
 
 
+## Il garage col veicolo, al `GarageSpot` della stanza del retrobottega: segue il muro di fondo.
 func _build_garage() -> void:
 	garage = Garage.new()
 	garage.name = "Garage"
-	garage.transform = _marker("GarageSpot").transform
-	add_child(garage)
+	_garage_marker("GarageSpot").add_child(garage)
 	garage.setup(run)
 	garage.depart_requested.connect(depart_requested.emit)
+
+
+## La stanza del retrobottega del livello che hai, dietro il muro di mezzo (`BackroomSpot`).
+func _build_backroom() -> void:
+	backroom_level = Backroom.scene_level(run.backroom_level)
+	backroom = Backroom.scene(run.backroom_level).instantiate()
+	backroom.name = "Backroom"
+	backroom.transform = _marker("BackroomSpot").transform
+	add_child(backroom)
+
+
+## L'espansione (§6.1): arriva la stanza nuova, coi muri messi dove stavano quelli vecchi, e i
+## muri scivolano fin dove devono stare. Il garage, attaccato al muro di fondo, viene con lui.
+func _grow_backroom() -> void:
+	if _growing != null:
+		_growing.kill()
+	var old := backroom
+	var starts := {}
+	for wall in Backroom.MOVING_WALLS:
+		starts[wall] = (old.get_node(wall) as Node3D).position
+	_build_backroom()
+	garage.reparent(_garage_marker("GarageSpot"), false)
+	garage.transform = Transform3D.IDENTITY
+	remove_child(old)
+	old.queue_free()
+	_growing = create_tween().set_parallel()
+	var targets := {}
+	for wall in Backroom.MOVING_WALLS:
+		var node := backroom.get_node(wall) as Node3D
+		var target := node.position
+		targets[wall] = target
+		node.position = starts[wall]
+		_growing.tween_property(node, "position", target, GROW_SECONDS) \
+				.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	for stub: String in Backroom.FRONT_STUBS:
+		var node := backroom.get_node_or_null(stub) as Node3D
+		if node == null:
+			continue
+		var side: String = Backroom.FRONT_STUBS[stub]
+		var target := node.position
+		# Il pezzo davanti parte da dove stava il suo muro e scorre con lui.
+		node.position.x += (starts[side] as Vector3).x - (targets[side] as Vector3).x
+		_growing.tween_property(node, "position", target, GROW_SECONDS) \
+				.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 ## Un segnaposto dell'edificio, nello spazio di questo nodo (l'edificio sta nell'origine).

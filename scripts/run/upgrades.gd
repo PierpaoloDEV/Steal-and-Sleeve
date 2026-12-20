@@ -13,7 +13,7 @@ const IDS: Array[String] = ["jacket", "quick_hands", "shoes", "silent_shoes", "d
 		"magnet_gloves", "special_glasses", "rare_radar", "vacuum", "vacuum_range", "vacuum_power",
 		"vacuum_bag", "grenade", "early_alarm", "thursday_sale", "tip_off", "thief", "courier",
 		"unpacker", "unpacker_speed", "sleight", "online_catalog", "your_shop", "vehicle",
-		"wholesale_contacts", "coin", "disguise"]
+		"wholesale_contacts", "coin", "disguise", "new_shop", "shop_level"]
 ## Il potenziamento che il banco da lavoro legge come `Run.sleight_level` (§6.2).
 const SLEIGHT_ID := "sleight"
 ## I consumabili (§9.1): si comprano uno alla volta e si usano.
@@ -21,6 +21,11 @@ const COIN_ID := "coin"
 const DISGUISE_ID := "disguise"
 ## Tutto lo scaffale (§3.5), che apre la sua schermata al bancone.
 const WHOLE_SHELF_ID := "whole_shelf"
+## I negozi della strada (§9.4): "Nuovo negozio" ha un livello per negozio aperto oltre ai due di
+## partenza; "Potenzia un negozio" è una riga sola che si apre con un pulsante per negozio, e il
+## suo prezzo dipende dal negozio scelto (`Run.level_up_shop`).
+const NEW_SHOP_ID := "new_shop"
+const SHOP_LEVEL_ID := "shop_level"
 
 ## Il livello più alto del retrobottega in questa versione (il Capannone, §6.1); i livelli
 ## infiniti dal 7 arriveranno col loro ticket.

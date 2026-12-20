@@ -6,6 +6,9 @@ extends RefCounted
 ##   Ci stai arrivando, Arriva col retrobottega N (solo i nomi), Al massimo.
 ## - **Si vede** solo ciò che il retrobottega ha sbloccato e il gruppo del prossimo, col
 ##   lucchetto; più avanti niente. Ciò che potenzia una cosa che non hai non si vede.
+## - **Potenzia un negozio** è una riga sola col prezzo più basso ("da …"): il tablet la apre
+##   con un pulsante per negozio. Ogni espansione che alza il livello massimo dei negozi le
+##   mette l'etichetta NUOVO.
 
 enum Section { NEW, AFFORD, SAVING, NEXT, MAXED }
 ## Le tacchette di un livello: comprato (giallo), comprabile (grigio), del prossimo
@@ -65,12 +68,18 @@ static func row_for(run: Run, data: UpgradeData) -> Row:
 	row.ticks = _ticks(data, row.level, backroom)
 	if not run.upgrade_open(data.id):
 		row.section = Section.MAXED
-		if row.level < data.max_level():
+		if data.id == Upgrades.SHOP_LEVEL_ID:
+			# Tutti i negozi sono al livello del retrobottega: riprende con la prossima espansione.
+			row.continues_with = backroom + 1 if backroom < ShopData.top_level() else 0
+		elif row.level < data.max_level():
 			var needed := data.unlock_level(row.level)
 			row.continues_with = needed if needed == backroom + 1 else 0
 		return row
-	row.price = data.price(row.level)
+	row.price = run.upgrade_price(data.id)
 	var fresh := run.news_level > 0 and data.unlock_level(row.level) == run.news_level
+	if data.id == Upgrades.SHOP_LEVEL_ID:
+		# Ogni espansione fino all'ultimo livello dei negozi ne alza il tetto (§9.0).
+		fresh = run.news_level > 0 and run.news_level <= ShopData.top_level()
 	if fresh and data.first_backroom() == run.news_level and row.level == 0:
 		row.section = Section.NEW
 	else:

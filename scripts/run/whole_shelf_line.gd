@@ -5,5 +5,7 @@ extends RefCounted
 ## quante, non quali.
 
 var card_set: CardSetData
+## Le Vecchie edizioni (§7.1), non il set nuovo del negozio.
+var old := false
 var stock := 0
 var unit_price := 0

@@ -10,6 +10,8 @@ extends Control
 ## - **La lista** viene da `UpgradeBoard`: sezioni, ordine dal meno caro, tacchette dei livelli
 ##   (gialle comprate, grigie comprabili, spente quelle del prossimo retrobottega), filtri.
 ## - **Comprando** si scalano i soldi, sulla riga sbatte il timbro **"COMPRATO"** e si salva.
+## - **Potenzia un negozio** è una riga sola ("da 60 €"): un clic sul prezzo la apre e mostra un
+##   pulsante per ogni negozio della strada, con nome, livello e prezzo; si sceglie quale.
 ## Le novità dell'ultima espansione restano "Mai viste prima" finché non lo chiudi di sera.
 ## Mentre è aperto il mouse è libero per cliccare: chi lo mostra lo dice al giocatore.
 
@@ -19,6 +21,8 @@ signal closed
 ## Comprato il livello `level` di `id`, o espanso il retrobottega: chi lo mostra salva.
 signal bought(id: String, level: int)
 signal expanded(level: int)
+## Potenziato il negozio `shop` al livello `level` (§9.4): chi lo mostra salva.
+signal shop_leveled(shop: int, level: int)
 
 const WIDTH := 470.0
 const MARGIN := 18.0
@@ -38,6 +42,8 @@ var run: Run
 var category := -1
 ## Se la sezione Al massimo è aperta (si apre con un clic).
 var maxed_open := false
+## Se la riga Potenzia un negozio è aperta, coi pulsanti dei negozi.
+var shops_open := false
 
 var _money: Label
 var _backroom: Label
@@ -52,6 +58,8 @@ var _scroll: ScrollContainer
 ## I pulsanti dei prezzi, per id: per i test e per il timbro.
 var _buy_buttons := {}
 var _rows_by_id := {}
+## I pulsanti dei negozi nella riga Potenzia un negozio, per indice del negozio.
+var _shop_buttons := {}
 ## Ciò che la lista mostrava all'ultimo disegno: se cambia si ridisegna.
 var _shown_key := ""
 var _stamping := 0.0
@@ -94,6 +102,35 @@ func buy(id: String) -> bool:
 	_refresh_header()
 	bought.emit(id, level)
 	return true
+
+
+## Potenzia il negozio `shop`, come col suo pulsante nella riga Potenzia un negozio. False se
+## non si può.
+func level_up_shop(shop: int) -> bool:
+	if run == null or not run.level_up_shop(shop):
+		return false
+	_stamp(Upgrades.SHOP_LEVEL_ID)
+	_refresh_header()
+	shop_leveled.emit(shop, run.shops[shop].level())
+	return true
+
+
+## Apre o chiude la riga Potenzia un negozio, come col clic sul suo prezzo.
+func toggle_shops() -> void:
+	shops_open = not shops_open
+	_shown_key = ""
+	_refresh()
+
+
+## Se il pulsante del negozio `shop` si può premere adesso (per i test): la riga è aperta e il
+## pulsante è attivo.
+func can_press_shop(shop: int) -> bool:
+	return _shop_buttons.has(shop) and not (_shop_buttons[shop] as Button).disabled
+
+
+## Quanti pulsanti di negozio si vedono (per i test): 0 a riga chiusa.
+func shop_buttons_shown() -> int:
+	return _shop_buttons.size()
 
 
 ## Espande il retrobottega, come col pulsante Espandi. False se non si può.
@@ -169,8 +206,10 @@ static func compact_money(cents: int) -> String:
 
 func _refresh() -> void:
 	_refresh_header()
-	var key := "%d|%d|%d|%d|%d|%s|%s|%s" % [run.money, run.phase, run.backroom_level,
-			run.news_level, category, maxed_open, str(run.upgrades), str(run.supplies)]
+	var levels := run.shops.map(func(shop: RunShop) -> int: return shop.level())
+	var key := "%d|%d|%d|%d|%d|%s|%s|%s|%s|%s" % [run.money, run.phase, run.backroom_level,
+			run.news_level, category, maxed_open, str(run.upgrades), str(run.supplies),
+			str(levels), shops_open]
 	if key == _shown_key:
 		return
 	_shown_key = key
@@ -203,6 +242,7 @@ func _rebuild_list() -> void:
 		child.queue_free()
 	_buy_buttons.clear()
 	_rows_by_id.clear()
+	_shop_buttons.clear()
 	var rows := UpgradeBoard.rows(run, category)
 	var section := -1
 	for row in rows:
@@ -387,6 +427,17 @@ func _row(row: UpgradeBoard.Row) -> Control:
 		var status := Cartoleria.ink_label(14, Cartoleria.FADED_INK)
 		status.text = _maxed_text(row)
 		line.add_child(status)
+	elif data.id == Upgrades.SHOP_LEVEL_ID:
+		# Il prezzo "da …" apre la riga; si compra coi pulsanti dei negozi (§9.0).
+		var from := _price_button(16)
+		from.name = "Price"
+		from.text = ("▾ " if shops_open else "▸ ") + tr("TABLET_FROM") % MoneyText.text(row.price)
+		_paint_button(from, run.money >= row.price and run.is_evening())
+		from.pressed.connect(toggle_shops)
+		_buy_buttons[data.id] = from
+		line.add_child(from)
+		if shops_open:
+			column.add_child(_shop_list())
 	else:
 		var price := _price_button(16)
 		price.name = "Price"
@@ -403,6 +454,37 @@ func _row(row: UpgradeBoard.Row) -> Control:
 			saving.value = clampf(float(run.money) / row.price, 0.0, 1.0)
 			column.add_child(saving)
 	return panel
+
+
+## I pulsanti della riga Potenzia un negozio: uno per negozio della strada, con nome, livello e
+## prezzo; chi è già al massimo per il retrobottega lo dice, spento.
+func _shop_list() -> Control:
+	var list := VBoxContainer.new()
+	list.name = "Shops"
+	list.add_theme_constant_override("separation", 3)
+	for i in run.shops.size():
+		var shop := run.shops[i]
+		var line := HBoxContainer.new()
+		list.add_child(line)
+		var label := Cartoleria.ink_label(14)
+		label.text = tr("TABLET_SHOP_LINE") % [shop.shop_name, shop.level()]
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.add_child(label)
+		var button := _price_button(14)
+		button.name = "Shop%d" % i
+		var price := run.shop_level_up_price(i)
+		if price > 0:
+			button.text = tr("TABLET_SHOP_TO_LEVEL") % [shop.level() + 1, MoneyText.text(price)]
+			button.disabled = not run.can_level_up_shop(i)
+			_paint_button(button, run.money >= price and run.is_evening())
+			button.pressed.connect(level_up_shop.bind(i))
+		else:
+			button.text = "TABLET_MAXED_FOR_NOW"
+			button.disabled = true
+			_paint_button(button, false)
+		_shop_buttons[i] = button
+		line.add_child(button)
+	return list
 
 
 ## "effetto · cosa dà il prossimo livello"; per Al massimo solo l'effetto.

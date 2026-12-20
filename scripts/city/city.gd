@@ -9,6 +9,8 @@ extends Node3D
 ## cartello "Affittasi". Gli imbocchi delle due traverse sono chiusi da recinzioni "Lavori in
 ## corso"; in fondo alla strada il cancello, ai piedi della collinetta con la villa.
 ## Tutto attorno edifici, siepi e la collina chiudono la città senza muri invisibili.
+## I lotti seguono il Run anche mentre giochi: un negozio comprato dal tablet compare al lotto
+## libero più vicino al posto del cartello, uno potenziato viene rifatto più grande (§3.1, §9.4).
 ## Commessi attivi solo nel negozio dove sei e in quelli accanto (`ACTIVE_SPAN`).
 ## Segue il ciclo della giornata del Run (§2, §3.2): campanella, chiusura, rientro nel tuo
 ## negozio o ritorno a casa a tempo scaduto, resoconto serale, luce del giorno e della sera,
@@ -70,6 +72,9 @@ enum Asking { OPEN_SHOP, DEPART }
 var run: Run
 ## I negozi del Run, nello stesso ordine: `shops[i]` è il negozio `i` del Run, al lotto i + 1.
 var shops: Array[Shop] = []
+## I cartelli Affittasi dei lotti vuoti, per lotto.
+var _for_rent := {}
+var _lots: Node3D
 var villa: StaticBody3D
 var gate: Node3D
 var minimap: Minimap
@@ -140,6 +145,7 @@ func _remember_player() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	_sync_lots()
 	_update_clerks()
 
 
@@ -365,6 +371,10 @@ func _build_tablet() -> void:
 	tablet.expanded.connect(func(level: int) -> void:
 		EventBus.backroom_expanded.emit(level)
 		SaveSystem.save_now())
+	tablet.shop_leveled.connect(func(shop: int, level: int) -> void:
+		_sync_lots()
+		EventBus.shop_leveled.emit(shop, level)
+		SaveSystem.save_now())
 	whole_shelf = WholeShelfPanel.new()
 	whole_shelf.name = "WholeShelf"
 	hud.add_child(whole_shelf)
@@ -483,23 +493,56 @@ func _find_player() -> Player:
 
 
 func _build_lots() -> void:
-	var lots := Node3D.new()
-	lots.name = "Lots"
-	add_child(lots)
+	_lots = Node3D.new()
+	_lots.name = "Lots"
+	add_child(_lots)
 	if run.shops.size() > lot_count():
 		push_warning("La strada ha %d lotti, il Run ha %d negozi" % [lot_count(), run.shops.size()])
 	for lot in range(1, lot_count() + 1):
-		var i := lot - 1
-		if i < run.shops.size():
-			var shop: Shop = SHOP_SCENE.instantiate()
-			shop.name = "Shop%d" % i
-			add_child(shop)
-			shop.transform = lot_transform(lot, run.shops[i].data.size)
-			shop.setup(run, i)
-			shop.whole_shelf_asked.connect(open_whole_shelf)
-			shops.append(shop)
+		if lot - 1 < run.shops.size():
+			_build_shop(lot - 1)
 		else:
-			_for_rent_sign(lots, lot)
+			_for_rent_sign(_lots, lot)
+
+
+## Il negozio `i` del Run, al lotto i + 1: la scena `shop.tscn` grande quanto il suo livello.
+## Se c'era già (era più piccolo) lo sostituisce.
+func _build_shop(i: int) -> void:
+	var shop: Shop = SHOP_SCENE.instantiate()
+	shop.name = "Shop%d" % i
+	if i < shops.size():
+		var old := shops[i]
+		remove_child(old)
+		old.queue_free()
+		shops[i] = shop
+	else:
+		shops.append(shop)
+	add_child(shop)
+	shop.transform = lot_transform(i + 1, run.shops[i].data.size)
+	shop.setup(run, i)
+	shop.whole_shelf_asked.connect(open_whole_shelf)
+
+
+## Rimette in pari i lotti col Run: i negozi nuovi al posto del loro cartello Affittasi, quelli
+## saliti di livello rifatti più grandi (succede di sera, a negozi chiusi e senza nessuno dentro).
+func _sync_lots() -> void:
+	if run == null or _lots == null:
+		return
+	var changed := false
+	for i in mini(run.shops.size(), lot_count()):
+		if i >= shops.size():
+			var sign: Node3D = _for_rent.get(i + 1)
+			if sign != null:
+				_for_rent.erase(i + 1)
+				sign.queue_free()
+			_build_shop(i)
+			changed = true
+		elif shops[i].data != run.shops[i].data:
+			_build_shop(i)
+			changed = true
+	# La minimappa ridisegna i lotti.
+	if changed and minimap != null:
+		minimap.setup(self)
 
 
 ## Il cartello "Affittasi" (`for_rent_sign.tscn`), all'ingresso del lotto vuoto, girato verso
@@ -511,6 +554,7 @@ func _for_rent_sign(parent: Node3D, lot: int) -> void:
 	board.position = lot_front(lot) + Vector3(0, 0, side * 1.5)
 	board.rotation.y = PI if side > 0 else 0.0
 	parent.add_child(board)
+	_for_rent[lot] = board
 
 
 ## Il fondale fisso (`city_scenery.tscn`, nelle coordinate della città): terreno e strada, la
