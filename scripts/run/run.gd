@@ -103,6 +103,10 @@ var upgrades := {}
 var parts := {}
 ## La disposizione del retrobottega (§6.1): i pezzi piazzati, ognuno con cella e verso.
 var layout := BackroomLayout.new()
+## Le regole degli Smistatori programmabili smontati (§6.4), dall'ultimo smontato: quello che
+## rimonti riprende le regole dell'ultimo smontato. Quelli comprati nuovi partono da "Prima
+## l'album" solo quando qui non c'è più niente.
+var sorter_memory: Array[SorterRules] = []
 ## L'espansione le cui novità il tablet mostra ancora tra le "Mai viste prima" e con l'etichetta
 ## NUOVO (§9.0); 0 se non ce ne sono. Torna a 0 chiudendo il tablet di sera (`see_news`).
 var news_level := 0
@@ -194,7 +198,7 @@ func advance_tick() -> void:
 	vehicle.advance_tick()
 	var completed: Array[String] = []
 	BackroomSim.advance(layout, deposit, upgrade_level(Upgrades.UNPACKER_ID),
-			upgrade_level(Upgrades.UNPACKER_SPEED_ID), album, collector_filed, completed)
+			upgrade_level(Upgrades.UNPACKER_SPEED_ID), album, collector_filed, completed, market)
 	sets_completed_since_report.append_array(completed)
 	collector_completed.append_array(completed)
 	match phase:
@@ -612,6 +616,9 @@ func sell_machine(id: String, at_counter: bool) -> bool:
 	parts[id] = part_count(id) - 1
 	if parts[id] == 0:
 		parts.erase(id)
+	# Le regole ricordate sono una per smistatore da montare: va via la più vecchia.
+	if id == BackroomSim.PROGRAMMABLE_SORTER_ID and sorter_memory.size() > part_count(id):
+		sorter_memory.pop_front()
 	money += Machines.find(id).resale()
 	return true
 
@@ -638,7 +645,11 @@ func place_part(id: String, origin: Vector2i, turns: int,
 	parts[id] = part_count(id) - 1
 	if parts[id] == 0:
 		parts.erase(id)
-	return layout.add(id, origin, turns)
+	var piece := layout.add(id, origin, turns)
+	# Uno smistatore rimontato ricorda le regole (§6.4).
+	if piece.rules != null and not sorter_memory.is_empty():
+		piece.rules = sorter_memory.pop_back()
+	return piece
 
 
 ## Gira di 90° il pezzo piazzato sulla cella `cell` (§6.1). False, senza cambiare niente, se lì
@@ -668,6 +679,8 @@ func dismantle(cell: Vector2i) -> String:
 		return ""
 	layout.remove(piece)
 	parts[piece.id] = part_count(piece.id) + 1
+	if piece.rules != null:
+		sorter_memory.append(piece.rules)
 	for goods in piece.goods:
 		if goods.is_pack():
 			deposit.append(goods.pack)
@@ -718,6 +731,13 @@ func cycle_sorter_threshold(cell: Vector2i) -> int:
 		next = CardSetData.Rarity.UNCOMMON
 	piece.threshold = next as CardSetData.Rarity
 	return piece.threshold
+
+
+## Lo Smistatore programmabile sulla cella `cell` (§6.4), di cui E apre le regole; null se lì
+## non c'è. Le regole si cambiano direttamente su `piece.rules` e valgono subito.
+func programmable_sorter(cell: Vector2i) -> BackroomLayout.Piece:
+	var piece := layout.piece_at(cell)
+	return piece if piece != null and piece.id == BackroomSim.PROGRAMMABLE_SORTER_ID else null
 
 
 ## Apre un negozio con la scorta piena e ne restituisce l'indice in `shops`. Occupa il lotto
@@ -1048,6 +1068,7 @@ func to_dict() -> Dictionary:
 		"upgrades": upgrades.duplicate(),
 		"parts": parts.duplicate(),
 		"layout": layout.to_list(),
+		"sorter_memory": sorter_memory.map(func(r: SorterRules) -> Dictionary: return r.to_dict()),
 		"news_level": news_level,
 		"vehicle": vehicle.to_dict(),
 		"vehicle_income_since_report": vehicle_income_since_report,
@@ -1162,6 +1183,9 @@ static func from_dict(source: Variant) -> Run:
 	elif saved_parts != null:
 		data.fail()
 	run.layout = BackroomLayout.from_list(data, _optional_list(data, "layout"))
+	# Lo Smistatore programmabile è arrivato dopo: i salvataggi di prima non ricordano regole.
+	for item: Variant in _optional_list(data, "sorter_memory"):
+		run.sorter_memory.append(SorterRules.from_reader(data.child(item)))
 	# Il veicolo è arrivato dopo: i salvataggi di prima hanno il pickup vuoto in garage.
 	if data.optional("vehicle") != null:
 		run.vehicle = Vehicle.from_reader(data.child(data.optional("vehicle")))

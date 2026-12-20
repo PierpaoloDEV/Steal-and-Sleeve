@@ -43,11 +43,15 @@ class Piece:
 	var stuck := false
 	## La soglia dello smistatore per rarità (§6.4): le carte da questa rarità in su vanno ai lati.
 	var threshold := CardSetData.Rarity.RARE
+	## Le regole dello Smistatore programmabile (§6.4); null per gli altri pezzi.
+	var rules: SorterRules
 
 	func _init(p_id := "", p_origin := Vector2i.ZERO, p_turns := 0) -> void:
 		id = p_id
 		origin = p_origin
 		turns = posmod(p_turns, 4)
+		if id == BackroomSim.PROGRAMMABLE_SORTER_ID:
+			rules = SorterRules.new()
 
 	func data() -> MachineData:
 		return Machines.find(id)
@@ -300,6 +304,42 @@ func takes_from(piece: Piece, from: Vector2i, cell: Vector2i) -> bool:
 	return true
 
 
+## Dove lo Smistatore programmabile `piece` passa la merce verso la sua uscita `exit` (§6.4,
+## come `SorterRules.EXIT_SIDES`): le coppie [cella sua, cella accanto] di quel lato con un
+## nastro che va via. Vuoto se l'uscita non ha nastro e non si può usare.
+func exit_handoffs(piece: Piece, exit: int) -> Array[Array]:
+	var out: Array[Array] = []
+	for pair in handoffs_of(piece):
+		var belt := piece_at(pair[1])
+		if side_of(piece, pair[0], pair[1]) == SorterRules.EXIT_SIDES[exit] and belt != null \
+				and belt.data().belt and pair[1] + belt.facing() != pair[0]:
+			out.append(pair)
+	return out
+
+
+## Per ogni uscita dello Smistatore programmabile `piece`, se ha un nastro (§6.4).
+func usable_exits(piece: Piece) -> Array[bool]:
+	var out: Array[bool] = []
+	for exit in SorterRules.BOXES:
+		out.append(not exit_handoffs(piece, exit).is_empty())
+	return out
+
+
+## Il primo macchinario che incontra il nastro dell'uscita `exit` dello Smistatore programmabile
+## `piece`, come id (§6.4): conta anche se poi lascia proseguire le carte. "" se l'uscita non ha
+## nastro, o il nastro finisce nel vuoto o gira in tondo.
+func exit_destination(piece: Piece, exit: int) -> String:
+	var pairs := exit_handoffs(piece, exit)
+	if pairs.is_empty():
+		return ""
+	var at: Piece = piece_at(pairs[0][1])
+	var seen := {}
+	while at != null and at.data().belt and not seen.has(at):
+		seen[at] = true
+		at = piece_at(at.origin + at.facing())
+	return at.id if at != null and not at.data().belt and at != piece else ""
+
+
 ## Come appare il nastro `piece`: dritto se la merce gli arriva da dietro (o da nessuna parte, o
 ## da tutti e due i lati), curvo se gli arriva da un lato solo (§6.1).
 func belt_shape(piece: Piece) -> BeltShape:
@@ -329,6 +369,8 @@ func to_list() -> Array:
 			out["next"] = piece.next_output
 		if piece.id == BackroomSim.RARITY_SORTER_ID:
 			out["threshold"] = piece.threshold
+		if piece.rules != null:
+			out["rules"] = piece.rules.to_dict()
 		return out)
 
 
@@ -355,6 +397,8 @@ static func from_list(data: SaveReader, items: Array) -> BackroomLayout:
 			added.next_output = piece.integer("next")
 		if piece.optional("threshold") != null:
 			added.threshold = piece.integer("threshold") as CardSetData.Rarity
+		if added.rules != null and piece.optional("rules") != null:
+			added.rules = SorterRules.from_reader(piece.child(piece.optional("rules")))
 		if not BackroomSim.holds_valid(added):
 			data.fail()
 	return layout

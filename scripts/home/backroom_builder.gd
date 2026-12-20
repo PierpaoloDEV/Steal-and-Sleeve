@@ -16,12 +16,16 @@ extends Node3D
 ##   sotto il pezzo piazzato che guardi da vicino.
 ## - **La merce** che si muove sui nastri e nei macchinari la disegna `BackroomGoods`, e con **E**
 ##   sulla cassetta carte le sue carte passano nel mazzetto. **E** sullo smistatore per rarità
-##   cambia la sua soglia (§6.4), che il prompt dice: "Soglia: Rara o superiore".
+##   cambia la sua soglia (§6.4), che il prompt dice: "Soglia: Rara o superiore". **E** sullo
+##   Smistatore programmabile chiede alla città il pannello delle sue regole (`sorter_asked`).
 ## Si costruisce solo di sera, dalla Stanza in su, stando nel retrobottega e senza un'altra scena
 ## che tiene i comandi. Ogni cambio lo chiede al Run e lo annuncia con `changed`.
 
 ## La disposizione è cambiata: la città salva.
 signal changed
+## E sullo Smistatore programmabile con la cella in alto a sinistra in `origin` (§6.4): la città
+## apre il pannello delle regole.
+signal sorter_asked(origin: Vector2i)
 
 ## Fin dove si arriva col pezzo in mano, in metri (§6.1): uguale in ogni livello.
 const REACH := 7.0
@@ -375,6 +379,12 @@ func _view_of(piece: BackroomLayout.Piece) -> Node3D:
 			use.interacted.connect(func(_by: Node) -> void:
 				cycle_sorter_threshold(piece.origin)
 				use.prompt_args = [tr(CardSetData.RARITY_KEYS[piece.threshold])])
+			solid.add_child(use)
+		elif piece.id == BackroomSim.PROGRAMMABLE_SORTER_ID:
+			var use := Interactable.new()
+			use.name = "Interactable"
+			use.prompt_key = "SORTER_RULES"
+			use.interacted.connect(func(_by: Node) -> void: sorter_asked.emit(piece.origin))
 			solid.add_child(use)
 	return view
 

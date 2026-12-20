@@ -45,3 +45,31 @@ MACHINE_UNPACKING_LINE,Linea di spacchettamento automatica,Automatic unpacking l
 MACHINE_UNPACKING_LINE_EFFECT,"pesca dal Deposito da sola, apre e mette in fila le carte su un nastro","draws from the Storage by itself, opens and lines the cards up on a belt","toma del Depósito sola, abre y pone las cartas en fila en una cinta","puise seule dans le Dépôt, ouvre et aligne les cartes sur un tapis","holt selbst aus dem Lager, öffnet und reiht die Karten auf einem Band auf","tira sozinha do Depósito, abre e alinha as cartas numa esteira"
 TAKE_CARD_BOX,Prendi le carte,Take the cards,Coger las cartas,Prendre les cartes,Karten nehmen,Pegar as cartas
 SORTER_THRESHOLD,Soglia: %s o superiore,Threshold: %s or higher,Umbral: %s o superior,Seuil : %s ou plus,Schwelle: %s oder höher,Limite: %s ou superior
+SORTER_RULES,Regole dello smistatore,Sorter rules,Reglas del clasificador,Règles du trieur,Sortierregeln,Regras do separador
+SORTER_DEST_COLLECTION,Collezione,Collection,Colección,Collection,Sammlung,Coleção
+SORTER_DEST_SHOP,Negozio,Shop,Tienda,Boutique,Laden,Loja
+SORTER_DEST_WHOLESALE,Ingrosso,Wholesale,Mayorista,Grossiste,Großhandel,Atacado
+SORTER_DEST_BELT,Nastro,Belt,Cinta,Tapis,Band,Esteira
+SORTER_DEST_NONE,Nessun nastro,No belt,Sin cinta,Pas de tapis,Kein Band,Sem esteira
+SORTER_REST,Tutto il resto,Everything else,Todo lo demás,Tout le reste,Alles andere,Todo o resto
+SORTER_DROP_HERE,Trascina qui un adesivo,Drag a sticker here,Arrastra aquí una pegatina,Glisse un autocollant ici,Zieh einen Sticker hierher,Arraste um adesivo para cá
+SORTER_STICKERS,Adesivi,Stickers,Pegatinas,Autocollants,Sticker,Adesivos
+SORTER_HINT,"Trascina un adesivo su una cassetta · clic o rotella cambia il valore · clic destro lo stacca","Drag a sticker onto a box · click or wheel changes the value · right-click peels it off","Arrastra una pegatina a una caja · clic o rueda cambia el valor · clic derecho la despega","Glisse un autocollant sur un bac · clic ou molette change la valeur · clic droit le décolle","Zieh einen Sticker auf eine Kiste · Klick oder Mausrad ändert den Wert · Rechtsklick zieht ihn ab","Arraste um adesivo para uma caixa · clique ou roda muda o valor · clique direito o descola"
+SORTER_STICKER_HINT,"Clic o rotella: cambia · clic destro: stacca","Click or wheel: change · right-click: peel off","Clic o rueda: cambia · clic derecho: despega","Clic ou molette : change · clic droit : décolle","Klick oder Mausrad: ändern · Rechtsklick: abziehen","Clique ou roda: muda · clique direito: descola"
+SORTER_SWAP,Scambia le due cassette,Swap the two boxes,Intercambia las dos cajas,Échange les deux bacs,Tausche die beiden Kisten,Troca as duas caixas
+SORTER_PRESET_ALBUM_FIRST,Prima l'album,Album first,Primero el álbum,L'album d'abord,Album zuerst,Primeiro o álbum
+SORTER_PRESET_RICH_WINDOW,Vetrina ricca,Rich window,Escaparate rico,Vitrine riche,Reiches Schaufenster,Vitrine rica
+SORTER_PRESET_KEEP_TREASURES,Tieni i tesori,Keep the treasures,Guarda los tesoros,Garde les trésors,Behalte die Schätze,Guarde os tesouros
+SORTER_PRESET_ALL_AWAY,Via tutto,Ship it all,Fuera todo,Tout dehors,Alles weg,Manda tudo
+STICKER_MISSING,manca nell'album,missing from the album,falta en el álbum,manque dans l'album,fehlt im Album,falta no álbum
+STICKER_IN_ALBUM,è già nell'album,already in the album,ya está en el álbum,déjà dans l'album,schon im Album,já está no álbum
+STICKER_RARITY_MIN,rarità almeno %s,rarity at least %s,rareza mínima %s,rareté au moins %s,Seltenheit mindestens %s,raridade no mínimo %s
+STICKER_RARITY_MAX,rarità al massimo %s,rarity at most %s,rareza máxima %s,rareté au plus %s,Seltenheit höchstens %s,raridade no máximo %s
+STICKER_VARIANT,variante: %s,variant: %s,variante: %s,variante : %s,Variante: %s,variante: %s
+STICKER_PRICE_MIN,vale almeno %s,worth at least %s,vale al menos %s,vaut au moins %s,wert mindestens %s,vale no mínimo %s
+STICKER_PRICE_MAX,vale al massimo %s,worth at most %s,vale como máximo %s,vaut au plus %s,wert höchstens %s,vale no máximo %s
+STICKER_COPY,è una copia,is a copy,es una copia,est une copie,ist eine Kopie,é uma cópia
+VARIATION_ANY,qualsiasi,any,cualquiera,n'importe laquelle,beliebig,qualquer
+VARIATION_HOLO,olografica,holo,holográfica,holographique,holografisch,holográfica
+VARIATION_FULL_ART,full art,full art,full art,full art,Full Art,full art
+VARIATION_MISPRINT,errore di stampa,misprint,error de impresión,erreur d'impression,Fehldruck,erro de impressão

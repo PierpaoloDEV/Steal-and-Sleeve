@@ -94,6 +94,8 @@ var lighting: CityLighting
 var tablet: Tablet
 ## La schermata di Tutto lo scaffale (§3.5), aperta al bancone di un negozio.
 var whole_shelf: WholeShelfPanel
+## Il pannello delle regole dello Smistatore programmabile (§6.4), aperto con E nel retrobottega.
+var sorter_panel: SorterPanel
 ## Il Foglietto in mano, il primo giorno (§2.2).
 var todo_note: TodoNote
 
@@ -441,6 +443,28 @@ func _build_tablet() -> void:
 			count += c
 		EventBus.whole_shelf_bought.emit(shop, count)
 		SaveSystem.save_now())
+	sorter_panel = SorterPanel.new()
+	sorter_panel.name = "SorterPanel"
+	hud.add_child(sorter_panel)
+	sorter_panel.closed.connect(func() -> void:
+		var player := _find_player()
+		if player != null:
+			player.unlock()
+		SaveSystem.save_now())
+	your_shop.builder.sorter_asked.connect(open_sorter)
+
+
+## Apre il pannello delle regole dello Smistatore programmabile sulla cella `cell` (§6.4): il
+## giocatore si ferma finché non lo chiude, la logistica intanto continua. False se non si può.
+func open_sorter(cell: Vector2i) -> bool:
+	var player := _find_player()
+	var piece := run.programmable_sorter(cell)
+	if player == null or player.locked or sorter_panel.visible or piece == null:
+		return false
+	tablet.close()
+	player.lock()
+	sorter_panel.open(run, piece)
+	return true
 
 
 ## Apre al bancone del negozio `shop` la schermata di Tutto lo scaffale (§3.5): il giocatore

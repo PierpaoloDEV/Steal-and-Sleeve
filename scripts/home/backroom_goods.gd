@@ -12,10 +12,16 @@ extends Node3D
 ## - **Lo sbustatore** siede alla scrivania (§6.1, colli di bottiglia solo a vista): lavora
 ##   dondolando, dorme ("z Z") se non ha bustine, si guarda intorno ("?") se l'uscita è bloccata.
 ##   Una scrivania senza sbustatore resta vuota.
+## - **Il vassoio** sotto la carta che lo Smistatore programmabile ha già destinato (§6.4): del
+##   colore dell'uscita e con la forma del suo simbolo, un disco ●, un triangolo ▲ o un quadrato
+##   ■, così non si legge solo dal colore.
 ## Sta nello spazio della stanza, come `BackroomBuilder` che la crea.
 
 const PACK_SIZE := Vector3(0.22, 0.03, 0.3)
 const CARD_SIZE := Vector3(0.16, 0.006, 0.22)
+## Quanto è largo un vassoio e quanto sta sotto la carta.
+const TRAY_SIZE := 0.3
+const TRAY_DROP := 0.012
 ## A che altezza scorre la merce sui nastri.
 const BELT_TOP := 0.11
 const WORKER_COLOR := Color(0.95, 0.62, 0.35)
@@ -26,6 +32,8 @@ var always_draw := false
 
 var _packs: MultiMeshInstance3D
 var _cards: MultiMeshInstance3D
+## I vassoi, uno per uscita dello smistatore: ●, ▲, ■.
+var _trays: Array[MultiMeshInstance3D] = []
 ## Gli sbustatori, uno per scrivania: [pezzo, nodo, etichetta].
 var _workers: Array[Array] = []
 var _workers_version := -1
@@ -36,6 +44,31 @@ func setup(p_run: Run) -> void:
 	run = p_run
 	_packs = _multi("Packs", PACK_SIZE)
 	_cards = _multi("Cards", CARD_SIZE)
+	for exit in SorterRules.BOXES:
+		_trays.append(_multi("Trays%d" % exit, Vector3.ZERO, _tray_mesh(exit)))
+
+
+## Quanti vassoi dell'uscita `exit` (0–2) si vedono adesso (per i test).
+func shown_trays(exit: int) -> int:
+	return _trays[exit].multimesh.visible_instance_count if _trays[exit].visible else 0
+
+
+## Il vassoio dell'uscita `exit`, sottile: un disco, un triangolo o un quadrato.
+static func _tray_mesh(exit: int) -> PrimitiveMesh:
+	var height := 0.008
+	match exit:
+		0, 1:
+			var disc := CylinderMesh.new()
+			disc.top_radius = TRAY_SIZE / 2.0
+			disc.bottom_radius = TRAY_SIZE / 2.0
+			disc.height = height
+			# Un cilindro con 3 lati è un triangolo.
+			disc.radial_segments = 24 if exit == 0 else 3
+			disc.rings = 1
+			return disc
+	var square := BoxMesh.new()
+	square.size = Vector3(TRAY_SIZE * 0.85, height, TRAY_SIZE * 0.85)
+	return square
 
 
 ## Quante bustine e quante carte si vedono adesso (per i test).
@@ -83,6 +116,8 @@ func _process(delta: float) -> void:
 	var shown := always_draw or _player_inside()
 	_packs.visible = shown
 	_cards.visible = shown
+	for tray in _trays:
+		tray.visible = shown
 	_sync_workers()
 	for worker in _workers:
 		(worker[1] as Node3D).visible = false
@@ -93,6 +128,7 @@ func _process(delta: float) -> void:
 	var pack_colors: Array[Color] = []
 	var cards: Array[Transform3D] = []
 	var card_colors: Array[Color] = []
+	var trays: Array[Array] = [[], [], []]
 	for piece in run.layout.pieces:
 		var data := piece.data()
 		for i in piece.goods.size():
@@ -109,8 +145,17 @@ func _process(delta: float) -> void:
 			elif piece.id != BackroomSim.CARD_BOX_ID or i == 0:
 				cards.append(at)
 				card_colors.append(CardFace.RARITY_COLORS[goods.card.rarity()])
+			if goods.tray >= 0:
+				trays[goods.tray].append(at.translated(Vector3(0, -TRAY_DROP, 0)))
 	_fill(_packs.multimesh, packs, pack_colors)
 	_fill(_cards.multimesh, cards, card_colors)
+	for exit in _trays.size():
+		var at: Array[Transform3D] = []
+		at.assign(trays[exit])
+		var colors: Array[Color] = []
+		colors.resize(at.size())
+		colors.fill(SorterRules.EXIT_COLORS[exit])
+		_fill(_trays[exit].multimesh, at, colors)
 	_show_workers()
 
 
@@ -194,9 +239,13 @@ func _show_workers() -> void:
 
 # --- disegno ---------------------------------------------------------------------------------
 
-func _multi(node_name: String, size: Vector3) -> MultiMeshInstance3D:
-	var mesh := BoxMesh.new()
-	mesh.size = size
+## Una `MultiMesh` di scatole grandi `size`, o di `shape` se c'è, colorate istanza per istanza.
+func _multi(node_name: String, size: Vector3, shape: PrimitiveMesh = null) -> MultiMeshInstance3D:
+	var mesh := shape
+	if mesh == null:
+		var box := BoxMesh.new()
+		box.size = size
+		mesh = box
 	var material := StandardMaterial3D.new()
 	material.vertex_color_use_as_albedo = true
 	material.roughness = 0.6
