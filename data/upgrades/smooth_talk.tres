@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "smooth_talk"
+name_key = "UPG_SMOOTH_TALK"
+effect_key = "UPG_SMOOTH_TALK_EFFECT"
+category = 0
+unlock_levels = PackedInt32Array(2, 2, 2)
+prices = PackedInt64Array(10000, 25000, 60000)
+base_price = 10000
+gives_format = "UPG_GIVES_DISCOUNT"
+gives_values = PackedStringArray("10", "20", "30")

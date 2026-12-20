@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "vehicle"
+name_key = "UPG_VEHICLE"
+effect_key = "UPG_VEHICLE_EFFECT"
+category = 5
+unlock_levels = PackedInt32Array(2, 3, 4, 5, 6, 6)
+prices = PackedInt64Array(40000, 250000, 3000000, 20000000, 150000000, 1200000000)
+base_price = 40000
+gives_keys = PackedStringArray("UPG_VEHICLE_1", "UPG_VEHICLE_2", "UPG_VEHICLE_3", "UPG_VEHICLE_4", "UPG_VEHICLE_5", "UPG_VEHICLE_6")

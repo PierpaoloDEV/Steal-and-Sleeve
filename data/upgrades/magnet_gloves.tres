@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "magnet_gloves"
+name_key = "UPG_MAGNET_GLOVES"
+effect_key = "UPG_MAGNET_GLOVES_EFFECT"
+category = 1
+unlock_levels = PackedInt32Array(1, 2, 4)
+prices = PackedInt64Array(13000, 35000, 600000)
+base_price = 13000
+gives_format = "UPG_GIVES_METERS"
+gives_values = PackedStringArray("3", "5", "8")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "tip_off"
+name_key = "UPG_TIP_OFF"
+effect_key = "UPG_TIP_OFF_EFFECT"
+category = 2
+unlock_levels = PackedInt32Array(3)
+prices = PackedInt64Array(60000)
+base_price = 60000

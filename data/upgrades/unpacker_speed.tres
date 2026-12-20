@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "unpacker_speed"
+name_key = "UPG_UNPACKER_SPEED"
+effect_key = "UPG_UNPACKER_SPEED_EFFECT"
+category = 4
+requires = "unpacker"
+unlock_levels = PackedInt32Array(2, 3, 3, 4)
+prices = PackedInt64Array(20000, 80000, 200000, 800000)
+base_price = 20000
+gives_keys = PackedStringArray("UPG_UNPACK_SPEED_1", "UPG_UNPACK_SPEED_2", "UPG_UNPACK_SPEED_3", "UPG_UNPACK_SPEED_4")

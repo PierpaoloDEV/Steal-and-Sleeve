@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "early_alarm"
+name_key = "UPG_EARLY_ALARM"
+effect_key = "UPG_EARLY_ALARM_EFFECT"
+category = 2
+unlock_levels = PackedInt32Array(2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 6, 6)
+prices = PackedInt64Array(12000, 20000, 80000, 120000, 500000, 800000, 4000000, 6000000, 25000000, 35000000, 50000000, 70000000)
+base_price = 12000
+gives_format = "UPG_GIVES_DAY"
+gives_values = PackedStringArray("4:30", "5:00", "5:30", "6:00", "6:30", "7:00", "7:30", "8:00", "8:30", "9:00", "9:30", "10:00")

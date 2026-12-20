@@ -36,6 +36,9 @@ var is_crouching := false
 var is_sprinting := false
 ## Mentre una scena lo muove (la cacciata, §4.2): niente passi, sguardo né interazioni.
 var locked := false
+## Il mouse resta libero per un pannello che si usa camminando (il tablet, §9.0): niente
+## sguardo, e un clic non lo ricattura.
+var cursor_free := false
 var stamina := SprintStamina.new()
 var focused: Interactable = null
 var hold := HoldProgress.new()
@@ -68,7 +71,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not locked:
 		look(event.screen_relative)
-	elif event is InputEventMouseButton and event.pressed and not locked:
+	elif event is InputEventMouseButton and event.pressed and not locked and not cursor_free:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 

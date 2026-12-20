@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "rare_radar"
+name_key = "UPG_RARE_RADAR"
+effect_key = "UPG_RARE_RADAR_EFFECT"
+category = 1
+unlock_levels = PackedInt32Array(2, 3, 4, 5, 6)
+prices = PackedInt64Array(20000, 100000, 900000, 5000000, 50000000)
+base_price = 20000
+gives_keys = PackedStringArray("UPG_RADAR_1", "UPG_RADAR_2", "UPG_RADAR_3", "UPG_RADAR_4", "UPG_RADAR_5")

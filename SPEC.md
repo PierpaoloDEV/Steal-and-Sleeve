@@ -1356,6 +1356,7 @@ Tutto ciò che si compra la sera passa da un solo oggetto, il **tablet** dei Pez
   5. **Al massimo**: chiusa, con il numero di voci; si apre con un clic.
 - **I livelli in più di cose già in lista** non vanno tra le "Mai viste prima": stanno al loro posto per prezzo con l'etichetta **NUOVO**, che sparisce insieme a quella sezione.
 - **Filtri:** Tutti, **Tu**, **Gadget**, **Strada**, **Banda**, **Magazzino**, **Vendita**, ognuno con il suo colore.
+- **I prezzi** stanno nei dati di ogni potenziamento, livello per livello, come nei listini di §8.2 e §8.3; dove il listino di una voce finisce, ogni livello in più costa **base × 1,15^livello** (la base è il prezzo del primo livello).
 - **Ogni riga:** nome, effetto in breve, cosa dà il prossimo livello e prezzo, che è il pulsante per comprare (verde se bastano i soldi, grigio se no). I livelli sono **tacchette**: gialle comprate, grigie comprabili, spente quelle del prossimo retrobottega; oltre 8 tacchette diventano "6 di 12". Niente conferma, tranne per la villa.
 - **Al massimo:** una voce finita dice "Al massimo", una ferma per il retrobottega "Continua col retrobottega N" se riprende col prossimo, altrimenti "Al massimo per ora".
 - **Potenzia un negozio** è una riga sola ("da 14.000 €"): un clic la apre e mostra un pulsante per ogni negozio della strada, con livello e prezzo, e scegli quale.

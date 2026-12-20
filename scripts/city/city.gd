@@ -83,6 +83,8 @@ var receipt: DayReceipt
 var set_notice: SetCompletedNotice
 ## La luce dei preset (`res://assets/environments/`), secondo l'ora e dove sei.
 var lighting: CityLighting
+## Il tablet (§9.0): Tab lo tira fuori, anche di giorno, ovunque tu sia.
+var tablet: Tablet
 
 var _player: Player
 ## La fase del Run e la campanella all'ultimo controllo: quando cambiano lo si dice
@@ -111,6 +113,7 @@ func setup(p_run: Run) -> void:
 	_build_lots()
 	_build_minimap()
 	_build_day_cycle()
+	_build_tablet()
 	_place_player()
 	_update_clerks()
 	_watch_day()
@@ -141,6 +144,25 @@ func _physics_process(_delta: float) -> void:
 func _process(_delta: float) -> void:
 	_watch_day()
 	_update_place()
+	# Una scena che prende i comandi (banco, album, scontrino, cacciata) rimette via il tablet.
+	var player := _find_player()
+	if tablet.visible and (player == null or player.locked):
+		tablet.close()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("tablet") and not tablet.visible:
+		get_viewport().set_input_as_handled()
+		open_tablet()
+
+
+## Tira fuori il tablet, se il giocatore non è preso da un'altra scena.
+func open_tablet() -> bool:
+	var player := _find_player()
+	if player == null or player.locked or confirm.visible or receipt.visible:
+		return false
+	tablet.open(run)
+	return true
 
 
 ## Il ciclo della giornata visto dalla città (§2, §3.2): rientrando nel tuo negozio dopo la
@@ -322,6 +344,40 @@ func _build_day_cycle() -> void:
 	_bell.stream = _bell_sound()
 	_bell.bus = &"Effects"
 	add_child(_bell)
+
+
+## Il tablet sulla destra: mentre è aperto si cammina col mouse libero per cliccare (§9.0).
+func _build_tablet() -> void:
+	var hud := CanvasLayer.new()
+	hud.name = "TabletHud"
+	hud.layer = 12
+	add_child(hud)
+	tablet = Tablet.new()
+	tablet.name = "Tablet"
+	hud.add_child(tablet)
+	tablet.opened.connect(_on_tablet_shown.bind(true))
+	tablet.closed.connect(_on_tablet_shown.bind(false))
+	tablet.bought.connect(func(id: String, level: int) -> void:
+		EventBus.upgrade_bought.emit(id, level)
+		SaveSystem.save_now())
+	tablet.expanded.connect(func(level: int) -> void:
+		EventBus.backroom_expanded.emit(level)
+		SaveSystem.save_now())
+
+
+func _on_tablet_shown(shown: bool) -> void:
+	var player := _find_player()
+	if player != null:
+		player.cursor_free = shown
+	if not shown:
+		# Di sera chiuderlo ha messo al loro posto le novità: che restino viste.
+		SaveSystem.save_now()
+	if DisplayServer.get_name() == "headless":
+		return
+	if shown:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif player != null and not player.locked:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 ## Il "drin" della campanella dei negozi: fatto qui finché non arrivano i suoni veri.

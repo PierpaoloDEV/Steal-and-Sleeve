@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "jacket"
+name_key = "UPG_JACKET"
+effect_key = "UPG_JACKET_EFFECT"
+category = 0
+unlock_levels = PackedInt32Array(1, 2, 2, 3, 3, 4, 5, 6)
+prices = PackedInt64Array(3500, 9000, 18000, 60000, 120000, 300000, 1500000, 6000000)
+base_price = 3500
+gives_format = "UPG_GIVES_POCKETS"
+gives_values = PackedStringArray("6", "8", "10", "12", "14", "16", "18", "20")
