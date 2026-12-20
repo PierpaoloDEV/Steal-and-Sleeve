@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MachineData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/machine_data.gd" id="1_machine"]
+
+[resource]
+script = ExtResource("1_machine")
+id = "splitter"
+name_key = "MACHINE_SPLITTER"
+effect_key = "MACHINE_SPLITTER_EFFECT"
+backroom = 3
+price = 3000
+footprint = Vector2i(1, 1)
+color = Color(0.4784, 0.2902, 0.8157, 1)
+belt = false
+ports = 1
+height = 0.45

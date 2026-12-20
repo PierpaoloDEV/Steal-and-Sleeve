@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MachineData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/machine_data.gd" id="1_machine"]
+
+[resource]
+script = ExtResource("1_machine")
+id = "merger"
+name_key = "MACHINE_MERGER"
+effect_key = "MACHINE_MERGER_EFFECT"
+backroom = 3
+price = 3000
+footprint = Vector2i(1, 1)
+color = Color(0.3529, 0.3529, 0.8471, 1)
+belt = false
+ports = 2
+height = 0.45

@@ -1,8 +1,16 @@
 class_name Tablet
 extends Control
 ## Il tablet (SPEC §9.0, "Il tablet"): **Tab** lo tira fuori sulla destra dello schermo, il
-## mondo resta visibile e si può camminare; Tab o Esc lo rimettono via. Per ora ha la scheda
-## **Potenziamenti**; I miei pezzi e Ferramenta arriveranno col retrobottega da costruire.
+## mondo resta visibile e si può camminare; Tab o Esc lo rimettono via. Ha tre schede:
+## **I miei pezzi**, **Ferramenta** e **Potenziamenti**.
+## - **I miei pezzi** (§6.1): i Pezzi da montare divisi per livello del retrobottega, col
+##   gruppo del prossimo livello sotto il lucchetto. Ogni riga ha colore, nome, ingombro e "×N"
+##   (grigia a zero). Di sera un clic prende il pezzo in mano (`part_picked`) e rimette via il
+##   tablet.
+## - **Ferramenta** (§6.3): i macchinari sbloccati coi prezzi, ×1 e ×10 per i nastri, e
+##   "Vendi" a metà prezzo per quelli che hai da montare; NUOVO su quelli dell'ultima
+##   espansione. Si compra solo di sera, al bancone della Ferramenta (`open` con `at_counter`)
+##   o ovunque col Catalogo online; altrimenti è grigia e lo dice.
 ## - **In cima, sempre:** i soldi, la barra della prossima espansione col pulsante **Espandi** e
 ##   la barra della villa con la percentuale.
 ## - **Di giorno si guarda soltanto:** lo dice in cima e i prezzi non si premono; l'orologio non
@@ -23,6 +31,13 @@ signal bought(id: String, level: int)
 signal expanded(level: int)
 ## Potenziato il negozio `shop` al livello `level` (§9.4): chi lo mostra salva.
 signal shop_leveled(shop: int, level: int)
+## Comprato o rivenduto un macchinario alla Ferramenta: chi lo mostra salva.
+signal parts_changed
+## Il giocatore ha preso in mano il pezzo `id` dalla scheda I miei pezzi.
+signal part_picked(id: String)
+
+enum Tab { PARTS, HARDWARE, UPGRADES }
+const TAB_KEYS: Array[String] = ["TABLET_TAB_PARTS", "TABLET_TAB_HARDWARE", "TABLET_TAB_UPGRADES"]
 
 const WIDTH := 470.0
 const MARGIN := 18.0
@@ -38,6 +53,10 @@ const TICK_NEXT := Color(0.85, 0.85, 0.85)
 const STAMP_SECONDS := 0.7
 
 var run: Run
+## La scheda mostrata (`Tab`).
+var tab: int = Tab.UPGRADES
+## Se è aperto al bancone della Ferramenta: lì si compra anche senza Catalogo online.
+var at_counter := false
 ## Il filtro scelto: -1 per Tutti, altrimenti un `UpgradeData.Category`.
 var category := -1
 ## Se la sezione Al massimo è aperta (si apre con un clic).
@@ -53,6 +72,13 @@ var _villa_bar: ProgressBar
 var _villa: Label
 var _day_notice: Label
 var _filters: Array[Button] = []
+var _filters_box: Control
+var _tabs: Array[Button] = []
+## Le righe della scheda I miei pezzi, per id, e i pulsanti della Ferramenta, per
+## "id×quanti" e "sell:id".
+var _part_rows := {}
+var _machine_buttons := {}
+var _hardware_notice := ""
 var _list: VBoxContainer
 var _scroll: ScrollContainer
 ## I pulsanti dei prezzi, per id: per i test e per il timbro.
@@ -73,9 +99,13 @@ func _ready() -> void:
 	visible = false
 
 
-## Tira fuori il tablet sul Run `p_run`.
-func open(p_run: Run) -> void:
+## Tira fuori il tablet sul Run `p_run`, sulla scheda `p_tab` (-1 per quella di prima);
+## `p_at_counter` se lo si apre al bancone della Ferramenta.
+func open(p_run: Run, p_tab := -1, p_at_counter := false) -> void:
 	run = p_run
+	at_counter = p_at_counter
+	if p_tab >= 0:
+		_select_tab(p_tab)
 	visible = true
 	_shown_key = ""
 	_refresh()
@@ -87,9 +117,78 @@ func close() -> void:
 	if not visible:
 		return
 	visible = false
+	at_counter = false
 	if run != null and run.is_evening():
 		run.see_news()
 	closed.emit()
+
+
+## Mostra la scheda `p_tab` (`Tab`), come col clic sulla sua linguetta.
+func set_tab(p_tab: int) -> void:
+	_select_tab(p_tab)
+	if run != null:
+		_refresh()
+
+
+## Prende in mano il pezzo `id` dei Pezzi da montare, come col clic sulla sua riga, e rimette
+## via il tablet. False se non ne hai o adesso non si costruisce.
+func pick(id: String) -> bool:
+	if run == null or not run.can_build() or run.part_count(id) <= 0:
+		return false
+	close()
+	part_picked.emit(id)
+	return true
+
+
+## Compra `count` macchinari `id`, come col pulsante del prezzo nella Ferramenta.
+func buy_machine(id: String, count := 1) -> bool:
+	if run == null or not run.buy_machine(id, count, at_counter):
+		return false
+	_stamp(id)
+	_refresh_header()
+	parts_changed.emit()
+	return true
+
+
+## Rivende un macchinario `id` dei Pezzi da montare, come col pulsante Vendi.
+func sell_machine(id: String) -> bool:
+	if run == null or not run.sell_machine(id, at_counter):
+		return false
+	_shown_key = ""
+	_refresh()
+	parts_changed.emit()
+	return true
+
+
+## Se nella Ferramenta il pulsante per comprarne `count` di `id` si può premere (per i test).
+func can_press_machine(id: String, count := 1) -> bool:
+	var key := "%s×%d" % [id, count]
+	return _machine_buttons.has(key) and not (_machine_buttons[key] as Button).disabled
+
+
+## Se nella Ferramenta il pulsante Vendi di `id` si vede ed è attivo (per i test).
+func can_sell(id: String) -> bool:
+	var key := "sell:" + id
+	return _machine_buttons.has(key) and not (_machine_buttons[key] as Button).disabled
+
+
+## Se la riga del pezzo `id` è nella scheda I miei pezzi (per i test).
+func shows_part(id: String) -> bool:
+	return _part_rows.has(id)
+
+
+## La scritta grigia della Ferramenta quando non si compra (per i test); vuota se si compra.
+func hardware_notice() -> String:
+	return _hardware_notice
+
+
+func _select_tab(p_tab: int) -> void:
+	tab = p_tab
+	for i in _tabs.size():
+		_tabs[i].button_pressed = i == tab
+	_filters_box.visible = tab == Tab.UPGRADES
+	_shown_key = ""
+	_scroll.scroll_vertical = 0
 
 
 ## Compra il prossimo livello di `id`, come col clic sul prezzo. False se non si può.
@@ -207,13 +306,19 @@ static func compact_money(cents: int) -> String:
 func _refresh() -> void:
 	_refresh_header()
 	var levels := run.shops.map(func(shop: RunShop) -> int: return shop.level())
-	var key := "%d|%d|%d|%d|%d|%s|%s|%s|%s|%s" % [run.money, run.phase, run.backroom_level,
-			run.news_level, category, maxed_open, str(run.upgrades), str(run.supplies),
-			str(levels), shops_open]
+	var key := "%d|%d|%d|%d|%d|%s|%s|%s|%s|%s|%d|%s|%s" % [run.money, run.phase,
+			run.backroom_level, run.news_level, category, maxed_open, str(run.upgrades),
+			str(run.supplies), str(levels), shops_open, tab, at_counter, str(run.parts)]
 	if key == _shown_key:
 		return
 	_shown_key = key
-	_rebuild_list()
+	match tab:
+		Tab.PARTS:
+			_rebuild_parts()
+		Tab.HARDWARE:
+			_rebuild_hardware()
+		_:
+			_rebuild_list()
 
 
 func _refresh_header() -> void:
@@ -236,13 +341,20 @@ func _refresh_header() -> void:
 	_day_notice.visible = not run.is_evening()
 
 
-func _rebuild_list() -> void:
+func _clear_list() -> void:
 	for child in _list.get_children():
 		_list.remove_child(child)
 		child.queue_free()
 	_buy_buttons.clear()
 	_rows_by_id.clear()
 	_shop_buttons.clear()
+	_part_rows.clear()
+	_machine_buttons.clear()
+	_hardware_notice = ""
+
+
+func _rebuild_list() -> void:
+	_clear_list()
 	var rows := UpgradeBoard.rows(run, category)
 	var section := -1
 	for row in rows:
@@ -254,6 +366,184 @@ func _rebuild_list() -> void:
 		var line := _row(row)
 		_rows_by_id[row.data.id] = line
 		_list.add_child(line)
+
+
+# --- I miei pezzi e la Ferramenta (§6.1, §6.3) --------------------------------------------
+
+## I livelli del retrobottega che hanno macchinari: quelli che hai, poi il prossimo (sotto il
+## lucchetto, solo i nomi).
+func _machine_levels() -> Array[int]:
+	var out: Array[int] = []
+	for level in range(Machines.FIRST_BACKROOM, run.backroom_level + 2):
+		if not Machines.of_level(level).is_empty():
+			out.append(level)
+	return out
+
+
+func _rebuild_parts() -> void:
+	_clear_list()
+	if run.backroom_level < Machines.FIRST_BACKROOM:
+		_list.add_child(_notice(tr("TABLET_PARTS_FROM") % Machines.FIRST_BACKROOM))
+	for level in _machine_levels():
+		var locked := level > run.backroom_level
+		_list.add_child(_level_title(level, locked))
+		for data in Machines.of_level(level):
+			var line := _part_row(data, locked)
+			if not locked:
+				_part_rows[data.id] = line
+			_list.add_child(line)
+
+
+func _rebuild_hardware() -> void:
+	_clear_list()
+	if run.is_evening() and not run.hardware_open(at_counter):
+		_hardware_notice = "TABLET_HARDWARE_NEEDS_CATALOG"
+	elif not run.is_evening():
+		_hardware_notice = "TABLET_HARDWARE_EVENING"
+	if not _hardware_notice.is_empty():
+		_list.add_child(_notice(tr(_hardware_notice)))
+	if run.backroom_level < Machines.FIRST_BACKROOM:
+		_list.add_child(_notice(tr("TABLET_PARTS_FROM") % Machines.FIRST_BACKROOM))
+	for level in _machine_levels():
+		var locked := level > run.backroom_level
+		_list.add_child(_level_title(level, locked))
+		for data in Machines.of_level(level):
+			var line := _machine_row(data, locked)
+			if not locked:
+				_rows_by_id[data.id] = line
+			_list.add_child(line)
+
+
+func _notice(text: String) -> Label:
+	var label := Cartoleria.ink_label(15, Cartoleria.STAMP_RED)
+	label.name = "Notice"
+	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return label
+
+
+## "Retrobottega livello N"; quello del prossimo livello col lucchetto.
+func _level_title(level: int, locked: bool) -> Control:
+	var line := HBoxContainer.new()
+	if locked:
+		line.add_child(_padlock())
+	var label := Cartoleria.ink_label(16, Cartoleria.FADED_INK if locked else Cartoleria.INK)
+	label.text = tr("TABLET_SECTION_NEXT" if locked else "TABLET_PARTS_LEVEL") % level
+	line.add_child(label)
+	return line
+
+
+## La pastiglia col colore del macchinario, come lo vedi nel retrobottega.
+func _swatch(data: MachineData) -> ColorRect:
+	var swatch := ColorRect.new()
+	swatch.custom_minimum_size = Vector2(16, 16)
+	swatch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	swatch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	swatch.color = data.color
+	return swatch
+
+
+func _row_panel(row_name: String, data: MachineData, faded: bool) -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.name = row_name
+	var style := Cartoleria.paper(Vector2(8, 5), Color(1, 1, 1, 0.35) if faded else ROW_BG)
+	style.shadow_size = 0
+	style.border_width_left = 6
+	style.border_color = data.color
+	panel.add_theme_stylebox_override("panel", style)
+	return panel
+
+
+## Una riga di I miei pezzi: colore, nome, ingombro e quanti ne hai; grigia a zero. Di sera un
+## clic la prende in mano.
+func _part_row(data: MachineData, locked: bool) -> Control:
+	var count := run.part_count(data.id)
+	var faded := locked or count == 0
+	var panel := _row_panel("Part_" + data.id, data, faded)
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override("separation", 8)
+	panel.add_child(line)
+	line.add_child(_swatch(data))
+	var title := Cartoleria.ink_label(17, Cartoleria.FADED_INK if faded else Cartoleria.INK)
+	title.text = data.name_key
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(title)
+	if locked:
+		return panel
+	var size := Cartoleria.ink_label(14, Cartoleria.FADED_INK)
+	size.text = data.footprint_text()
+	line.add_child(size)
+	var have := Cartoleria.ink_label(17, Cartoleria.FADED_INK if faded else Cartoleria.INK)
+	have.name = "Count"
+	have.text = "×%d" % count
+	line.add_child(have)
+	if count > 0 and run.can_build():
+		panel.mouse_filter = Control.MOUSE_FILTER_STOP
+		panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		panel.gui_input.connect(func(event: InputEvent) -> void:
+			if event is InputEventMouseButton and event.pressed \
+					and event.button_index == MOUSE_BUTTON_LEFT:
+				pick(data.id))
+	return panel
+
+
+## Una riga della Ferramenta: nome (NUOVO se viene dall'ultima espansione), effetto, ingombro e
+## quanti ne hai, coi prezzi e, se ne hai da montare, Vendi.
+func _machine_row(data: MachineData, locked: bool) -> Control:
+	var panel := _row_panel("Row_" + data.id, data, locked)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 2)
+	panel.add_child(column)
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override("separation", 6)
+	column.add_child(line)
+	line.add_child(_swatch(data))
+	var texts := VBoxContainer.new()
+	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	texts.add_theme_constant_override("separation", 0)
+	line.add_child(texts)
+	var name_line := HBoxContainer.new()
+	texts.add_child(name_line)
+	var title := Cartoleria.ink_label(17, Cartoleria.FADED_INK if locked else Cartoleria.INK)
+	title.text = data.name_key
+	name_line.add_child(title)
+	if locked:
+		return panel
+	if run.news_level > 0 and data.backroom == run.news_level:
+		name_line.add_child(_new_tag())
+	var detail := Cartoleria.ink_label(13, Cartoleria.FADED_INK)
+	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	detail.text = "%s · %s · %s" % [tr(data.effect_key), data.footprint_text(),
+			tr("TABLET_PARTS_OWNED") % run.part_count(data.id)]
+	texts.add_child(detail)
+	var buttons := HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_END
+	buttons.add_theme_constant_override("separation", 4)
+	column.add_child(buttons)
+	if run.part_count(data.id) > 0:
+		var sell := _price_button(14)
+		sell.name = "Sell"
+		sell.text = tr("TABLET_SELL") % MoneyText.text(data.resale())
+		sell.disabled = not run.can_sell_machine(data.id, at_counter)
+		_paint_button(sell, not sell.disabled)
+		sell.pressed.connect(sell_machine.bind(data.id))
+		_machine_buttons["sell:" + data.id] = sell
+		buttons.add_child(sell)
+	var counts: Array[int] = [1]
+	if data.belt:
+		counts.append(Machines.BELT_BATCH)
+	for count in counts:
+		var price := _price_button(16)
+		price.name = "Buy%d" % count
+		var cost := MoneyText.text(data.price * count)
+		price.text = "×%d  %s" % [count, cost] if data.belt else cost
+		price.disabled = not run.can_buy_machine(data.id, count, at_counter)
+		_paint_button(price, run.money >= data.price * count and run.hardware_open(at_counter))
+		price.pressed.connect(buy_machine.bind(data.id, count))
+		_machine_buttons["%s×%d" % [data.id, count]] = price
+		buttons.add_child(price)
+	return panel
 
 
 # --- i pezzi ------------------------------------------------------------------------------
@@ -291,10 +581,19 @@ func _build() -> void:
 
 	var top := HBoxContainer.new()
 	box.add_child(top)
-	var title := Cartoleria.ink_label(24)
-	title.text = "TABLET_TAB_UPGRADES"
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(title)
+	var tabs := HBoxContainer.new()
+	tabs.name = "Tabs"
+	tabs.add_theme_constant_override("separation", 4)
+	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(tabs)
+	for i in TAB_KEYS.size():
+		var tab_button := _filter_chip(TAB_KEYS[i], Cartoleria.INK)
+		tab_button.name = "Tab%d" % i
+		tab_button.add_theme_font_size_override("font_size", 17)
+		tab_button.button_pressed = i == tab
+		tab_button.pressed.connect(set_tab.bind(i))
+		_tabs.append(tab_button)
+		tabs.add_child(tab_button)
 	_money = Cartoleria.ink_label(24, Cartoleria.GAIN_GREEN)
 	_money.name = "Money"
 	top.add_child(_money)
@@ -331,6 +630,7 @@ func _build() -> void:
 	filters.add_theme_constant_override("h_separation", 4)
 	filters.add_theme_constant_override("v_separation", 4)
 	box.add_child(filters)
+	_filters_box = filters
 	var keys: Array[String] = ["TABLET_FILTER_ALL"]
 	keys.append_array(UpgradeData.CATEGORY_KEYS)
 	for i in keys.size():

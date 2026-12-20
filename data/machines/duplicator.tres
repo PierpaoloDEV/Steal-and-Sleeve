@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MachineData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/machine_data.gd" id="1_machine"]
+
+[resource]
+script = ExtResource("1_machine")
+id = "duplicator"
+name_key = "MACHINE_DUPLICATOR"
+effect_key = "MACHINE_DUPLICATOR_EFFECT"
+backroom = 4
+price = 4000000
+footprint = Vector2i(2, 3)
+color = Color(0.5059, 0.3216, 0.6784, 1)
+belt = false
+ports = 1
+height = 1.4

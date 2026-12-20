@@ -19,6 +19,9 @@ const SLEIGHT_ID := "sleight"
 ## I consumabili (§9.1): si comprano uno alla volta e si usano.
 const COIN_ID := "coin"
 const DISGUISE_ID := "disguise"
+## Il Catalogo online (§6.3): la scheda Ferramenta del tablet funziona ovunque, non solo al
+## bancone della Ferramenta.
+const ONLINE_CATALOG_ID := "online_catalog"
 ## Tutto lo scaffale (§3.5), che apre la sua schermata al bancone.
 const WHOLE_SHELF_ID := "whole_shelf"
 ## I negozi della strada (§9.4): "Nuovo negozio" ha un livello per negozio aperto oltre ai due di

@@ -45,6 +45,8 @@ var garage: Garage
 ## La stanza del retrobottega che si vede adesso, e il suo livello (`Backroom.scene_level`).
 var backroom: Node3D
 var backroom_level := 0
+## Il costruttore del retrobottega (§6.1, `BackroomBuilder`), nello spazio della stanza.
+var builder: BackroomBuilder
 
 var _building: Node3D
 ## Gli angoli opposti dello spazio dentro i muri, nello spazio di questo nodo.
@@ -71,6 +73,7 @@ func setup(p_run: Run) -> void:
 	_build_lectern()
 	_build_backroom()
 	_build_garage()
+	_build_builder()
 	_sync()
 
 
@@ -198,6 +201,17 @@ func _build_garage() -> void:
 	_garage_marker("GarageSpot").add_child(garage)
 	garage.setup(run)
 	garage.depart_requested.connect(depart_requested.emit)
+
+
+## Il costruttore del retrobottega: sta dove sta la stanza (`BackroomSpot`), così le celle
+## restano ferme quando la stanza si allarga. Ogni pezzo piazzato o smontato si salva.
+func _build_builder() -> void:
+	builder = BackroomBuilder.new()
+	builder.name = "Builder"
+	builder.transform = _marker("BackroomSpot").transform
+	add_child(builder)
+	builder.setup(run)
+	builder.changed.connect(SaveSystem.save_now)
 
 
 ## La stanza del retrobottega del livello che hai, dietro il muro di mezzo (`BackroomSpot`).

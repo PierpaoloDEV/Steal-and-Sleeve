@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MachineData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/machine_data.gd" id="1_machine"]
+
+[resource]
+script = ExtResource("1_machine")
+id = "loading_bay"
+name_key = "MACHINE_LOADING_BAY"
+effect_key = "MACHINE_LOADING_BAY_EFFECT"
+backroom = 2
+price = 3000
+footprint = Vector2i(1, 2)
+color = Color(0.851, 0.549, 0.1686, 1)
+belt = false
+ports = 3
+height = 1.0

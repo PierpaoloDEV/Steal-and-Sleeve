@@ -50,3 +50,45 @@ static func scene_level(level: int) -> int:
 ## La stanza per un retrobottega di livello `level`.
 static func scene(level: int) -> PackedScene:
 	return load(SCENE % scene_level(level)) as PackedScene
+
+
+# --- le celle ----------------------------------------------------------------------------
+# Una cella è un `Vector2i(x, z)` che non cambia quando la stanza si allarga, così i pezzi
+# piazzati restano dove sono (§6.1): `x` va da sinistra a destra con lo 0 subito a destra del
+# centro del muro di mezzo, `z` dal muro di mezzo (0) verso il fondo. Nello spazio della stanza
+# (origine al centro del muro di mezzo, la stanza verso -Z) la cella (x, z) copre
+# x·1,5…(x+1)·1,5 di traverso e −z·1,5…−(z+1)·1,5 in profondità.
+
+## Le celle contro il muro di mezzo dove stanno banco da lavoro e leggio, e quelle del passaggio
+## dal locale: non si costruisce lì in nessun livello.
+const BENCH_CELLS: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 0)]
+const DOORWAY_CELLS: Array[Vector2i] = [Vector2i(-2, 0), Vector2i(-1, 0)]
+## Le colonne del varco del garage nel muro di fondo: la loro cella in fondo resta libera.
+const GARAGE_COLUMNS: Array[int] = [-1, 0]
+
+
+## Se la cella `cell` sta dentro la stanza del livello `level`.
+static func in_room(level: int, cell: Vector2i) -> bool:
+	var count := cells(level)
+	return cell.x >= -count.x / 2 and cell.x < count.x / 2 and cell.y >= 0 and cell.y < count.y
+
+
+## Le celle fisse del livello `level` (§6.1): banco e leggio, il passaggio dal locale e il varco
+## del garage. Ci si cammina, ma non ci si costruisce.
+static func fixed_cells(level: int) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	out.append_array(BENCH_CELLS)
+	out.append_array(DOORWAY_CELLS)
+	for x in GARAGE_COLUMNS:
+		out.append(Vector2i(x, cells(level).y - 1))
+	return out
+
+
+## Il centro della cella `cell` a terra, nello spazio della stanza.
+static func cell_center(cell: Vector2i) -> Vector3:
+	return Vector3((cell.x + 0.5) * CELL, 0.0, -(cell.y + 0.5) * CELL)
+
+
+## La cella che contiene il punto `local` (nello spazio della stanza), dentro la stanza o no.
+static func cell_at(local: Vector3) -> Vector2i:
+	return Vector2i(floori(local.x / CELL), floori(-local.z / CELL))

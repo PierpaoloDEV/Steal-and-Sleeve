@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MachineData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/machine_data.gd" id="1_machine"]
+
+[resource]
+script = ExtResource("1_machine")
+id = "rarity_sorter"
+name_key = "MACHINE_RARITY_SORTER"
+effect_key = "MACHINE_RARITY_SORTER_EFFECT"
+backroom = 3
+price = 40000
+footprint = Vector2i(2, 2)
+color = Color(0.1843, 0.5412, 0.5804, 1)
+belt = false
+ports = 1
+height = 1.1

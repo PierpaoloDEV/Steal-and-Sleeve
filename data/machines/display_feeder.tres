@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MachineData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/machine_data.gd" id="1_machine"]
+
+[resource]
+script = ExtResource("1_machine")
+id = "display_feeder"
+name_key = "MACHINE_DISPLAY_FEEDER"
+effect_key = "MACHINE_DISPLAY_FEEDER_EFFECT"
+backroom = 4
+price = 250000
+footprint = Vector2i(1, 2)
+color = Color(0.7529, 0.3529, 0.5412, 1)
+belt = false
+ports = 4
+height = 0.8
