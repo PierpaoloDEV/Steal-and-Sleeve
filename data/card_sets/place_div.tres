@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SetPlace" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/set_place.gd" id="1_place"]
+
+[resource]
+script = ExtResource("1_place")
+id = "DIV"
+background_colors = PackedColorArray(0.8392, 0.9255, 0.9725, 1, 0.5765, 0.7686, 0.9098, 1)

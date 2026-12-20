@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/card_set_data.gd" id="1_set"]
+[ext_resource type="Resource" path="res://data/card_sets/subject_div.tres" id="2_subject"]
+[ext_resource type="Resource" path="res://data/card_sets/place_div.tres" id="3_place"]
+
+[resource]
+script = ExtResource("1_set")
+id = "DIV"
+subject = ExtResource("2_subject")
+place = ExtResource("3_place")
+first_city = true
+level = 5
+card_seed = 1145656833

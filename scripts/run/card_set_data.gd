@@ -4,7 +4,9 @@ extends Resource
 ## livello del negozio che lo vende. Da `card_seed` vengono nome inventato, titolo, tipo,
 ## Attacco e Difesa di ogni carta: lo stesso seed dà sempre le stesse carte, e quello dei
 ## set della prima città è scritto nei dati, così sono uguali in ogni partita.
-## Chi e dove, accessori, colori, stile e titoli tradotti arriveranno con gli 11 set (#59).
+## Un set è un chi (`SetSubject`: accessori, colori delle creature, 5 titoli) più un dove
+## (`SetPlace`: sfondo e i suoi colori, altri 5 titoli). Nella prima città le coppie e i nomi
+## sono scritti a mano; nelle altre si abbinano diversamente (§7.1, `combine`).
 
 ## Ogni set ha 120 carte (§7.1).
 const CARD_COUNT := 120
@@ -33,6 +35,17 @@ const PACK_PRICES := {1: 400, 2: 1_000, 3: 2_400, 4: 6_000, 5: 16_000, FAIR_LEVE
 enum Element { FRITTO, GOMMOSO, ELETTRICO, POLVEROSO, COSMICO, BAGNATO }
 ## Titoli per set (§7.2): i primi 5 vengono dal chi, gli altri 5 dal dove.
 const TITLE_COUNT := 10
+## Gli stili grafici (§7.2): dipendono solo dal livello, e i 2 set di un livello lo condividono.
+enum Style { CLASSIC, COMIC, PIXEL, NEON, MUSEUM, SKETCH }
+## Lo stile di ogni livello (§7.2): il Megastore (6) vende un set del 5, quindi Museo.
+const STYLES := {
+	1: Style.CLASSIC,
+	2: Style.COMIC,
+	3: Style.PIXEL,
+	4: Style.NEON,
+	5: Style.MUSEUM,
+	FAIR_LEVEL: Style.SKETCH,
+}
 
 ## Le sillabe dei nomi inventati, uguali in tutte le lingue (§7.2).
 const _SYLLABLES_START := ["Bron", "Gru", "Zum", "Pat", "Sgra", "Mor", "Cic", "Fro", "Bla", "Tru",
@@ -41,17 +54,18 @@ const _SYLLABLES_MIDDLE := ["to", "bi", "la", "fo", "cco", "ga", "ru", "zzi", "m
 const _SYLLABLES_END := ["lauro", "zilla", "pone", "gnac", "tto", "dorso", "mino", "brax",
 		"nocchio", "ldo", "ffo", "rello"]
 
-## La sigla, che fa anche da id del set nei salvataggi (es. "CON").
+## La sigla, che fa anche da id del set nei salvataggi (es. "CON"): quella del suo chi.
 @export var id := ""
-@export var display_name := ""
+## Chi sono le creature: accessori, colori, titoli da 0 a 4.
+@export var subject: SetSubject
+## Dove stanno: sfondo, colori dello sfondo, titoli da 5 a 9.
+@export var place: SetPlace
+## Un set della prima città (§7.1): nome scritto a mano e frasi buffe nell'Album (§7.2).
+@export var first_city := false
 ## Il livello del negozio che lo vende, da 1 a 5, o `FAIR_LEVEL` per la Fiera.
 @export var level := 1
 ## Il seed delle sue carte.
 @export var card_seed := 0
-## I 5 colori delle creature (§7.1). Con #59 passeranno al chi (`SetSubject`).
-@export var creature_colors := PackedColorArray()
-## I 2 colori dello sfondo (§7.1). Con #59 passeranno al dove (`SetPlace`).
-@export var background_colors := PackedColorArray()
 
 var _cards: Array[CardInfo] = []
 
@@ -81,9 +95,54 @@ func rarity_of(index: int) -> Rarity:
 	return Rarity.LEGENDARY
 
 
-## La chiave di traduzione del titolo numero `title` (§7.2), es. "CARD_TITLE_CON_3".
+## Lo stile grafico del set (§7.2), dal suo livello.
+func style() -> Style:
+	return STYLES[level]
+
+
+## Il nome del set, tradotto: scritto a mano nella prima città ("Mostri del Condominio"),
+## altrimenti chi più dove ("Verdure del Condominio").
+func display_name() -> String:
+	if first_city or subject == null or place == null:
+		return tr("SET_NAME_%s" % id)
+	return "%s %s" % [tr(subject.name_key()), tr(place.name_key())]
+
+
+## La chiave di traduzione del titolo numero `title` (§7.2), es. "CARD_TITLE_CON_3": da 0 a
+## 4 dal chi, da 5 a 9 dal dove.
 func title_key(title: int) -> String:
-	return "CARD_TITLE_%s_%d" % [id, title]
+	if title < SetPlace.FIRST_TITLE:
+		return subject.title_key(title) if subject != null else "CARD_TITLE_%s_%d" % [id, title]
+	return place.title_key(title) if place != null else "CARD_TITLE_%s_%d" % [id, title]
+
+
+## Quante carte hanno una frase buffa (§7.2): le Segrete e le Leggendarie, solo nella prima
+## città (122 in tutto).
+func quip_count() -> int:
+	if not first_city:
+		return 0
+	return rarity_count(Rarity.SECRET) + rarity_count(Rarity.LEGENDARY)
+
+
+## La chiave di traduzione della frase buffa della carta `index`, che si legge nell'Album
+## (§7.2, §7.4), es. "CARD_QUIP_CON_0"; vuota se la carta non ne ha.
+func quip_key(index: int) -> String:
+	var first := first_index(Rarity.SECRET)
+	if not first_city or index < first or index >= CARD_COUNT:
+		return ""
+	return "CARD_QUIP_%s_%d" % [id, index - first]
+
+
+## Un set delle città dopo la prima (§7.1): il chi `p_subject` nel dove `p_place`, al livello
+## `p_level`, con le carte del seed `p_seed`. La sigla è quella del chi.
+static func combine(p_subject: SetSubject, p_place: SetPlace, p_level: int, p_seed: int) -> CardSetData:
+	var card_set := CardSetData.new()
+	card_set.id = p_subject.id
+	card_set.subject = p_subject
+	card_set.place = p_place
+	card_set.level = p_level
+	card_set.card_seed = p_seed
+	return card_set
 
 
 ## Il primo indice delle carte di rarità `rarity`.

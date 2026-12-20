@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SetSubject" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/set_subject.gd" id="1_subject"]
+
+[resource]
+script = ExtResource("1_subject")
+id = "CON"
+creature_colors = PackedColorArray(0.7686, 0.3373, 0.2471, 1, 0.4784, 0.4196, 0.6902, 1, 0.851, 0.6431, 0.2549, 1, 0.3725, 0.5608, 0.5255, 1, 0.7098, 0.3961, 0.4863, 1)

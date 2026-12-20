@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SetSubject" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/set_subject.gd" id="1_subject"]
+
+[resource]
+script = ExtResource("1_subject")
+id = "DIV"
+creature_colors = PackedColorArray(0.9451, 0.9137, 0.8471, 1, 0.851, 0.698, 0.2902, 1, 0.6118, 0.7882, 0.902, 1, 0.7882, 0.6627, 0.7882, 1, 0.6627, 0.7216, 0.5412, 1)

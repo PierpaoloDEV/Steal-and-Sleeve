@@ -94,7 +94,7 @@ pause={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://localization/translations.it.translation", "res://localization/translations.en.translation", "res://localization/translations.es.translation", "res://localization/translations.fr.translation", "res://localization/translations.de.translation", "res://localization/translations.pt_BR.translation")
+locale/translations=PackedStringArray("res://localization/translations.it.translation", "res://localization/translations.en.translation", "res://localization/translations.es.translation", "res://localization/translations.fr.translation", "res://localization/translations.de.translation", "res://localization/translations.pt_BR.translation", "res://localization/card_sets.it.translation", "res://localization/card_sets.en.translation", "res://localization/card_sets.es.translation", "res://localization/card_sets.fr.translation", "res://localization/card_sets.de.translation", "res://localization/card_sets.pt_BR.translation")
 
 [layer_names]
 

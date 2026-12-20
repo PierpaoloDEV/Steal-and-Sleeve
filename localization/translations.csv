@@ -103,16 +103,6 @@ QUALITY_MEDIUM,media,medium,media,moyenne,mittel,média
 QUALITY_HIGH,alta,high,alta,haute,hoch,alta
 SETTINGS_BACK,Indietro,Back,Volver,Retour,Zurück,Voltar
 ACCESSIBILITY_COLOR_NOTE,"Nessuna informazione è data solo dal colore: ci sono sempre anche croci, parole e timbri.","No information is given by colour alone: there are always crosses, words and stamps too.","Ninguna información se da solo con el color: siempre hay también cruces, palabras y sellos.","Aucune information n'est donnée par la seule couleur : il y a toujours des croix, des mots et des tampons.","Keine Information wird nur durch Farbe gezeigt: Es gibt immer auch Kreuze, Wörter und Stempel.","Nenhuma informação é dada só pela cor: sempre há também cruzes, palavras e carimbos."
-CARD_TITLE_CON_0,il Moroso,the Late Payer,el Moroso,le Mauvais Payeur,der Säumige,o Caloteiro
-CARD_TITLE_CON_1,il Brontolone,the Grumbler,el Gruñón,le Grincheux,der Griesgram,o Resmungão
-CARD_TITLE_CON_2,Mai Salutato,Never Greeted,Nunca Saludado,Jamais Salué,Nie Gegrüßt,Nunca Cumprimentado
-CARD_TITLE_CON_3,il Ficcanaso,the Busybody,el Fisgón,le Fouineur,der Schnüffler,o Bisbilhoteiro
-CARD_TITLE_CON_4,in Ciabatte,in Slippers,en Pantuflas,en Pantoufles,in Pantoffeln,de Chinelos
-CARD_TITLE_CON_5,senza Ascensore,without an Elevator,sin Ascensor,sans Ascenseur,ohne Aufzug,sem Elevador
-CARD_TITLE_CON_6,dell'Assemblea,of the Meeting,de la Junta,de l'Assemblée,der Versammlung,da Assembleia
-CARD_TITLE_CON_7,del Sottoscala,under the Stairs,de Bajo la Escalera,sous l'Escalier,unter der Treppe,de Baixo da Escada
-CARD_TITLE_CON_8,del Pianerottolo,of the Landing,del Rellano,du Palier,vom Treppenabsatz,do Corredor
-CARD_TITLE_CON_9,col Citofono Rotto,with the Broken Intercom,del Telefonillo Roto,à l'Interphone Cassé,mit Kaputter Sprechanlage,do Interfone Quebrado
 RARITY_COMMON,Comune,Common,Común,Commune,Gewöhnlich,Comum
 RARITY_UNCOMMON,Non comune,Uncommon,Poco común,Peu commune,Ungewöhnlich,Incomum
 RARITY_RARE,Rara,Rare,Rara,Rare,Selten,Rara

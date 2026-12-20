@@ -29,8 +29,8 @@ func test_the_same_card_always_has_the_same_creature() -> void:
 	var copy := CardSetData.new()
 	copy.id = _base().id
 	copy.card_seed = _base().card_seed
-	copy.creature_colors = _base().creature_colors
-	copy.background_colors = _base().background_colors
+	copy.subject = _base().subject
+	copy.place = _base().place
 	assert_array(CreatureRecipe.for_card(copy, 12).to_array()) \
 			.is_equal(CreatureRecipe.for_card(_base(), 12).to_array())
 
@@ -47,7 +47,7 @@ func test_creatures_differ_across_the_set() -> void:
 
 
 func test_creatures_use_the_set_palette() -> void:
-	var palette := _base().creature_colors
+	var palette := _base().subject.creature_colors
 	assert_bool(palette.is_empty()).is_false()
 	for index in 20:
 		assert_bool(palette.has(CreatureRecipe.for_card(_base(), index).body_color)).is_true()

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SetSubject" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/set_subject.gd" id="1_subject"]
+
+[resource]
+script = ExtResource("1_subject")
+id = "OLT"
+creature_colors = PackedColorArray(0.498, 0.5686, 0.5137, 1, 0.549, 0.1843, 0.2471, 1, 0.902, 0.8627, 0.7647, 1, 0.302, 0.2902, 0.3412, 1, 0.7882, 0.6078, 0.2471, 1)
