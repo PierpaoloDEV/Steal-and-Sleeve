@@ -78,10 +78,15 @@ func test_with_no_unpacker_the_desk_stays_empty() -> void:
 func test_out_of_the_backroom_nothing_is_drawn() -> void:
 	await _load()
 	_goods.always_draw = false
+	# Il primo giorno si parte nel retrobottega (§2.2): portiamo il giocatore fuori, nel negozio.
+	var player := get_tree().get_first_node_in_group(Player.GROUP) as Node3D
+	player.global_position = _goods.to_global(Vector3(0, 0, 12))
 	_run.deposit.append(Pack.new(CardSets.base_set(), 1))
 	_ticks(12)
 	await _frames(1)
-	# Il giocatore è fuori, nel negozio: la simulazione va avanti ma non si disegna niente.
+	# Il giocatore è fuori: la simulazione va avanti ma non si disegna niente.
+	assert_bool(Backroom.in_room(_run.backroom_level,
+			Backroom.cell_at(_goods.to_local(player.global_position)))).is_false()
 	assert_int(_goods.shown_packs()).is_equal(0)
 	assert_array(_run.deposit).is_empty()
 	assert_int(_run.layout.piece_at(Vector2i(0, 5)).goods.size()).is_equal(1)
