@@ -89,10 +89,11 @@ func test_damaged_data_gives_no_run() -> void:
 	# Vassoio, mazzetto, Album e Mani da prestigiatore possono mancare: i salvataggi di prima
 	# del banco da lavoro non li hanno (run_bench_test). Lo stesso per il veicolo
 	# (run_vehicle_test), per i set completati nell'album (run_album_test) e per retrobottega e
-	# potenziamenti (run_upgrades_test).
+	# potenziamenti (run_upgrades_test), e per carrello, consumabili e Travestimento
+	# (run_perks_test).
 	var optional := ["tray", "bundle", "album", "sleight_level", "vehicle",
 			"vehicle_income_since_report", "sets_completed_since_report", "backroom_level",
-			"upgrades", "news_level"]
+			"upgrades", "news_level", "held_items", "cart_paid", "supplies", "disguise_used_today"]
 	for key in good.keys():
 		if good[key] == null or key in optional:
 			continue

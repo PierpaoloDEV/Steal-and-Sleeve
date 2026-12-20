@@ -51,7 +51,21 @@ signal card_put_in_album(set_id: String, index: int)
 ## nel resoconto serale. Il traguardo sulla Lavagnetta lo ascolterà.
 @warning_ignore("unused_signal")
 signal set_completed(set_id: String)
-## Comprato dal tablet il livello `level` (da 1) del potenziamento `id` (§9.0).
+## Una Monetina lanciata è caduta in `point` (nel mondo): i commessi vicini si girano a
+## guardare lì (§9.1).
+@warning_ignore("unused_signal")
+signal coin_landed(point: Vector3)
+## Lo Scontrino falso ti ha salvato da un richiamo nel negozio `shop` (§9.1).
+@warning_ignore("unused_signal")
+signal receipt_saved(shop: int)
+## Sei rientrato travestito nel negozio `shop`, da cui eri stato cacciato (§9.1).
+@warning_ignore("unused_signal")
+signal disguised(shop: int)
+## Comprate con Tutto lo scaffale `count` bustine nel negozio `shop` (§3.5), già nel Deposito.
+@warning_ignore("unused_signal")
+signal whole_shelf_bought(shop: int, count: int)
+## Comprato dal tablet il livello `level` (da 1) del potenziamento `id` (§9.0); per un
+## consumabile (Monetina, Travestimento) `level` è quanti ne hai adesso.
 @warning_ignore("unused_signal")
 signal upgrade_bought(id: String, level: int)
 ## Il retrobottega è stato espanso al livello `level` (§6.1): si apre un nuovo gruppo (§9.0).

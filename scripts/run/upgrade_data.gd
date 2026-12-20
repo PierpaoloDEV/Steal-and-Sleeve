@@ -38,6 +38,10 @@ const CATEGORY_KEYS: Array[String] = ["UPG_FILTER_YOU", "UPG_FILTER_GADGET", "UP
 ## Il prezzo del livello 0 e la crescita, per i livelli che il listino non ha.
 @export var base_price := 0
 @export var growth := DEFAULT_GROWTH
+## Un consumabile (Monetina, Travestimento, §9.1): non ha livelli, se ne compra uno alla volta
+## sempre allo stesso prezzo e il Run ne conta quanti ne hai. `unlock_levels` ha una voce sola,
+## il retrobottega che lo sblocca.
+@export var consumable := false
 ## Cosa dà ogni livello: una chiave per livello, oppure un formato con un valore per livello.
 @export var gives_keys: PackedStringArray = []
 @export var gives_format := ""

@@ -1372,12 +1372,12 @@ Tutto ciò che si compra la sera passa da un solo oggetto, il **tablet** dei Pez
 | **Occhiali speciali** (livelli, §9.1.3) | vedi i coni visivi |
 | **Aspiratore** (raggio, potenza, sacco, silenziatore, bocchettone largo) | aspira le bustine davanti a te; il sacco si somma alle tasche (§3.8 A) |
 | **Granata risucchiatutto** (raggio, cariche, risucchio potenziato, silenziosa a livelli) | risucchia bustine e box nel raggio e li manda allo Scivolo; più è silenziosa, meno dipendenti la sentono (§3.8 B) |
-| **Scarpe silenziose** | il sospetto in periferia sale più lentamente |
-| **Faccia d'angelo** | il sospetto cala più in fretta |
+| **Scarpe silenziose** | il sospetto in periferia sale più lentamente (a metà) |
+| **Faccia d'angelo** | il sospetto cala più in fretta (il doppio) |
 | **Borsone** | nasconde 1 box (non conta come "in mano") |
-| **Carrello della spesa** | trasporti fino a **10** oggetti fisici (da comprare o box) alla volta; è ciò che rende sostenibile giocare comprando (§3.5) |
-| **Monetina** (consumabile) | la lanci: l'osservatore si gira verso il rumore per 3 s |
-| **Travestimento** (consumabile) | rientri in un negozio da cui sei stato cacciato, richiami azzerati (1 volta al giorno) |
+| **Carrello della spesa** | trasporti fino a **10** oggetti fisici (da comprare o box) alla volta, tutti dello stesso negozio; al bancone si pagano insieme, vanno in tasca finché c'è posto e il resto resta nel carrello, che si svuota nello Scivolo con le tasche (e si perde come loro se non rientri in tempo); è ciò che rende sostenibile giocare comprando (§3.5) |
+| **Monetina** (consumabile) | la lanci (**T**) dove guardi, fino a 10 m: i commessi entro 12 m si girano verso il rumore per 3 s |
+| **Travestimento** (consumabile) | rientri in un negozio da cui sei stato cacciato, richiami azzerati (1 volta al giorno): "[E] Travestiti" sulla porta chiusa |
 | **Grimaldello** | apri le vetrinette senza chiave (minigioco breve, rumoroso) |
 | **Parlantina** (3 livelli) | −10% per livello sugli acquisti al bancone |
 | **Tutto lo scaffale** | compri al bancone quante bustine e box vuoi in un colpo solo, consegnati allo Scivolo (§3.5) |
@@ -1389,22 +1389,22 @@ Tutto ciò che si compra la sera passa da un solo oggetto, il **tablet** dei Pez
 | 0 | Ciabatte (di partenza) | 100% | — | — |
 | 1 | Scarpe da ginnastica | 115% | 50 € | — |
 | 2 | Scarpe da running | 130% | 150 € | — |
-| 3 | Scarpe da corsa professionali | 150% | 1.500 € | scatto più lungo |
-| 4 | Scarpe con le molle | 175% | 8.000 € | piccolo salto extra |
+| 3 | Scarpe da corsa professionali | 150% | 1.500 € | scatto più lungo (4 s invece di 2,5) |
+| 4 | Scarpe con le molle | 175% | 8.000 € | piccolo salto extra (spinta 5,6 invece di 4,2) |
 | 5 | Scarpe a razzo | 200% | 40.000 € | scia di fumo comica; un po' rumorose (+sospetto in periferia) |
 | 6+ | Scarpe a razzo +1, +2… | +5% a livello | ×1,5 ogni livello | per il loop infinito |
 
 Le **Scarpe silenziose** si combinano con tutti i tier (e compensano il rumore di quelle a razzo). Anche **accovacciarsi** spegne il rumore delle scarpe a razzo, finché si resta giù (§10.1).
 
 #### 9.1.2 Radar delle rare
-Il contenuto di ogni bustina viene deciso nel momento in cui compare sullo scaffale (con un seed). Il radar "legge" quel contenuto e mostra una **probabilità**, non una certezza (c'è sempre un margine d'errore, così resta un azzardo).
+Il contenuto di ogni bustina viene deciso nel momento in cui compare sullo scaffale (con un seed). Il radar "legge" quel contenuto e mostra una **probabilità**, non una certezza (c'è sempre un margine d'errore, così resta un azzardo). "Carta di valore" vuol dire Ultra rara o meglio. La lettura parte da quanto vale davvero la bustina (dalla carta migliore: ~10% senza rare, 25% con una rara, 70–90% con un'Ultra rara, una Segreta o una Leggendaria, 95% per la Bustina d'oro) e ci aggiunge un errore entro il margine del livello, sempre lo stesso per quella bustina; non dice mai 0% né 100%.
 
 | Livello | Dove funziona | Cosa mostra |
 |---|---|---|
-| 1 | nel retrobottega, sul deposito | fascia: Bassa / Media / Alta |
+| 1 | nel retrobottega, sul deposito | fascia: Bassa / Media / Alta (errore ±25%) |
 | 2 | nel retrobottega | percentuale (es. "Carta di valore: 34%", errore ±15%) |
 | 3 | **anche nei negozi**, quando miri una bustina | percentuale, errore ±10% |
-| 4 | nei negozi | evidenzia la bustina migliore di ogni scaffale |
+| 4 | nei negozi | percentuale, errore ±10%, e dice qual è la bustina migliore di ogni scaffale |
 | 5 | ovunque | percentuale, errore ±5%, e la rarità più alta probabile ("forse una Segreta!") |
 
 Uso tipico: le bustine con probabilità bassa le vendi sigillate col veicolo, quelle alte le apri. Nei negozi scegli quale bustina rubare o comprare. Con aspiratore e granata conta poco, perché prendi tutto; è **più utile a chi gioca comprando** (§3.5), che paga ogni bustina: gli serve per scegliere quelle da mettere nel Carrello. La schermata di Tutto lo scaffale non mostra nulla del Radar, perché lì si sceglie solo quante bustine prendere, non quali.
@@ -1682,6 +1682,7 @@ Tutti i comandi passano dalle azioni dell'**Input Map** di Godot, mai da tasti s
 | Aspiratore | clic destro (tieni premuto) | §3.8 |
 | Granata risucchiatutto | G | §3.8 |
 | Occhiali speciali | V | accesi/spenti (§9.1.3) |
+| Monetina | T | la lanci dove guardi (§9.1) |
 | Tablet | Tab | §9.0 |
 | Foglietto | J | solo finché non è finito (§2.2) |
 | Piazzare / stendere nastri | clic (nastri: tieni premuto) | §6.1 |

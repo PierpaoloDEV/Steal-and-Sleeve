@@ -16,6 +16,9 @@ signal interacted(by: Node)
 @export var prompt_key := "INTERACT_GENERIC"
 ## Valori che riempiono i `%s` del verbo tradotto, come il prezzo in "Paga %s".
 var prompt_args: Array = []
+## Una nota da aggiungere dopo il verbo, già tradotta, chiesta ogni volta che si mostra (la
+## lettura del Radar sulla bustina mirata, §9.1.2); vuota o non valida, niente nota.
+var prompt_note := Callable()
 ## Azione dell'Input Map che lo usa: il suo tasto attuale finisce nel prompt.
 @export var input_action := "interact"
 ## Secondi da tenere premuto il tasto; 0 basta premerlo.
@@ -36,7 +39,9 @@ func key_label() -> String:
 
 ## Il verbo nella lingua del gioco, "Interagisci".
 func verb() -> String:
-	return tr(prompt_key) % prompt_args if not prompt_args.is_empty() else tr(prompt_key)
+	var text := tr(prompt_key) % prompt_args if not prompt_args.is_empty() else tr(prompt_key)
+	var note: String = prompt_note.call() if prompt_note.is_valid() else ""
+	return text if note.is_empty() else "%s · %s" % [text, note]
 
 
 ## Il prompt in una riga: "[E] Interagisci". Sul foglietto il tasto sta in un quadratino.

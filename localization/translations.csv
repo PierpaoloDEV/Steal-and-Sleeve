@@ -144,3 +144,19 @@ MISPRINT_NAME,nome storpiato,garbled name,nombre mal escrito,nom estropié,verdr
 MISPRINT_STATS,Attacco/Difesa assurdi,absurd Attack/Defence,Ataque/Defensa absurdos,Attaque/Défense absurdes,absurder Angriff/Verteidigung,Ataque/Defesa absurdos
 MISPRINT_ART,illustrazione capovolta,upside-down artwork,ilustración del revés,illustration à l'envers,Bild auf dem Kopf,ilustração de cabeça para baixo
 SET_COMPLETED_NOTICE,Set completato: %s!,Set completed: %s!,¡Set completado: %s!,Set complété : %s !,Set komplett: %s!,Set completo: %s!
+WHOLE_SHELF,Tutto lo scaffale,Whole shelf,Toda la estantería,Tout le rayon,Ganzes Regal,A prateleira toda
+WHOLE_SHELF_TITLE,Tutto lo scaffale,Whole shelf,Toda la estantería,Tout le rayon,Ganzes Regal,A prateleira toda
+WHOLE_SHELF_COUNT,%d di %d,%d of %d,%d de %d,%d sur %d,%d von %d,%d de %d
+WHOLE_SHELF_EACH,%s l'una,%s each,%s cada uno,%s l'unité,je %s,%s cada
+WHOLE_SHELF_TOTAL,Totale: %s,Total: %s,Total: %s,Total : %s,Summe: %s,Total: %s
+WHOLE_SHELF_BUY,Compra,Buy,Comprar,Acheter,Kaufen,Comprar
+WHOLE_SHELF_CANCEL,Lascia stare,Never mind,Déjalo,Laisse tomber,Lass gut sein,Deixa pra lá
+DISGUISE,Travestiti,Put on a disguise,Disfrázate,Déguise-toi,Verkleiden,Disfarce-se
+RADAR_BAND,Radar: %s,Radar: %s,Radar: %s,Radar : %s,Radar: %s,Radar: %s
+RADAR_PERCENT,Carta di valore: %d%%,Valuable card: %d%%,Carta valiosa: %d%%,Carte de valeur : %d %%,Wertvolle Karte: %d %%,Carta valiosa: %d%%
+RADAR_LOW,Bassa,Low,Baja,Basse,Niedrig,Baixa
+RADAR_MEDIUM,Media,Medium,Media,Moyenne,Mittel,Média
+RADAR_HIGH,Alta,High,Alta,Haute,Hoch,Alta
+RADAR_MAYBE,forse una %s!,maybe a %s!,¡quizá una %s!,peut-être une %s !,vielleicht eine %s!,talvez uma %s!
+RADAR_BEST,la migliore dello scaffale!,best on the shelf!,¡la mejor del estante!,la meilleure du rayon !,die beste im Regal!,a melhor da prateleira!
+CART_COUNT,Carrello: %d/%d,Cart: %d/%d,Carrito: %d/%d,Caddie : %d/%d,Wagen: %d/%d,Carrinho: %d/%d

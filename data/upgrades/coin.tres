@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "coin"
+name_key = "UPG_COIN"
+effect_key = "UPG_COIN_EFFECT"
+category = 1
+unlock_levels = PackedInt32Array(2)
+prices = PackedInt64Array(1000)
+base_price = 1000
+consumable = true

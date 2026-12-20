@@ -1,0 +1,123 @@
+class_name Perks
+extends RefCounted
+## Cosa danno al giocatore i potenziamenti comprati (SPEC §9.1, §9.3): ogni effetto è un numero
+## letto dal livello che il Run ha di quel potenziamento. Chi gioca lo chiede qui (il giocatore
+## la velocità, il negozio la barra del furto, il commesso il sospetto), così le regole stanno
+## in un posto solo e si provano senza scene.
+
+## La barra del furto di base (§3.5 B) e quanto la accorcia ogni livello di Mani veloci (§9.1).
+const BASE_STEAL_SECONDS := 0.8
+const QUICK_HANDS_FACTOR := 0.85
+## Due tasche in più per livello di Giacca (§9.1).
+const POCKETS_PER_JACKET := 2
+## La velocità di ogni tier di Scarpe, dalle ciabatte alle scarpe a razzo (§9.1.1).
+const SHOE_SPEEDS: Array[float] = [1.0, 1.15, 1.30, 1.50, 1.75, 2.0]
+## Il tier da cui lo scatto dura di più (corsa professionali) e quanto dura (§9.1.1, §10.1).
+const LONG_SPRINT_TIER := 3
+const BASE_SPRINT_SECONDS := 2.5
+const LONG_SPRINT_SECONDS := 4.0
+## Il tier col saltello in più (con le molle) e la spinta del salto con e senza (§9.1.1).
+const SPRING_TIER := 4
+const BASE_JUMP := 4.2
+const SPRING_JUMP := 5.6
+## Fin dove arrivano i Guanti calamita, livello per livello (§9.1.4), in metri.
+const MAGNET_RANGES: Array[float] = [0.0, 3.0, 5.0, 8.0]
+## Scarpe silenziose: il sospetto in periferia sale a questa frazione (§9.1).
+const SILENT_PERIPHERY := 0.5
+## Faccia d'angelo: il sospetto cala tante volte più in fretta (§9.1).
+const ANGEL_FALL := 2.0
+## Parlantina: −10% per livello sugli acquisti al bancone (§9.1); Saldi del giovedì −30% il
+## giovedì, sommati (§9.3).
+const SMOOTH_TALK_DISCOUNT := 0.10
+const THURSDAY_DISCOUNT := 0.30
+const THURSDAY := 3
+## Oggetti in mano: uno, dieci col Carrello della spesa (§3.3, §9.1).
+const HANDS := 1
+const CART_HANDS := 10
+## Scontrino falso: la probabilità di cavartela senza richiamo dopo un flagrante (§9.1).
+const FAKE_RECEIPT_CHANCE := 0.5
+
+
+## Quanti secondi dura la barra del furto: 0,8 s meno il 15% per ogni livello di Mani veloci,
+## che valgono anche per i Guanti calamita (§9.1.4).
+static func steal_seconds(run: Run) -> float:
+	return BASE_STEAL_SECONDS * pow(QUICK_HANDS_FACTOR, _level(run, "quick_hands"))
+
+
+## Quante tasche: le 4 di partenza (§3.3) più due per livello di Giacca.
+static func pocket_slots(run: Run) -> int:
+	return Run.BASE_POCKET_SLOTS + POCKETS_PER_JACKET * _level(run, "jacket")
+
+
+## La velocità di camminata e corsa rispetto alle ciabatte, col tier di Scarpe comprato.
+static func speed_factor(run: Run) -> float:
+	return SHOE_SPEEDS[mini(_level(run, "shoes"), SHOE_SPEEDS.size() - 1)]
+
+
+## Quanti secondi dura uno scatto da pieno: di più dalle scarpe da corsa professionali.
+static func sprint_seconds(run: Run) -> float:
+	return LONG_SPRINT_SECONDS if _level(run, "shoes") >= LONG_SPRINT_TIER else BASE_SPRINT_SECONDS
+
+
+## La spinta del salto: un po' di più con le scarpe con le molle.
+static func jump_velocity(run: Run) -> float:
+	return SPRING_JUMP if _level(run, "shoes") >= SPRING_TIER else BASE_JUMP
+
+
+## Fin dove si ruba coi Guanti calamita, in metri; 0 senza.
+static func magnet_range(run: Run) -> float:
+	return MAGNET_RANGES[mini(_level(run, "magnet_gloves"), MAGNET_RANGES.size() - 1)]
+
+
+## Quanto sale il sospetto in periferia rispetto al normale: meno con le Scarpe silenziose.
+static func periphery_rise(run: Run) -> float:
+	return SILENT_PERIPHERY if _level(run, "silent_shoes") > 0 else 1.0
+
+
+## Quanto in fretta cala il sospetto rispetto al normale: di più con la Faccia d'angelo.
+static func suspicion_fall(run: Run) -> float:
+	return ANGEL_FALL if _level(run, "angel_face") > 0 else 1.0
+
+
+## Lo sconto al bancone adesso, da 0 a 0,6: Parlantina, più i Saldi del giovedì il giovedì.
+static func counter_discount(run: Run) -> float:
+	var discount := SMOOTH_TALK_DISCOUNT * _level(run, "smooth_talk")
+	if _level(run, "thursday_sale") > 0 and run.weekday() == THURSDAY:
+		discount += THURSDAY_DISCOUNT
+	return discount
+
+
+## Il prezzo al bancone di qualcosa che costa `full` centesimi, con lo sconto di adesso,
+## arrotondato al centesimo.
+static func counter_price(run: Run, full: int) -> int:
+	return roundi(full * (1.0 - counter_discount(run)))
+
+
+## Quanti oggetti fisici si portano in mano insieme (bustine da comprare, box).
+static func hands(run: Run) -> int:
+	return CART_HANDS if _level(run, "shopping_cart") > 0 else HANDS
+
+
+## Quanti box si nascondono nel Borsone, che così non contano come "in mano" (§3.6).
+static func hidden_boxes(run: Run) -> int:
+	return 1 if _level(run, "duffel_bag") > 0 else 0
+
+
+## Il livello degli Occhiali speciali (§9.1.3): 0 senza, poi cono diretto, periferia,
+## controllori e telecamere.
+static func glasses(run: Run) -> int:
+	return _level(run, "special_glasses")
+
+
+## Il livello del Radar delle rare (§9.1.2); 0 senza.
+static func radar(run: Run) -> int:
+	return _level(run, "rare_radar")
+
+
+## La probabilità che lo Scontrino falso ti salvi da un richiamo; 0 senza.
+static func receipt_chance(run: Run) -> float:
+	return FAKE_RECEIPT_CHANCE if _level(run, "fake_receipt") > 0 else 0.0
+
+
+static func _level(run: Run, id: String) -> int:
+	return run.upgrade_level(id) if run != null else 0

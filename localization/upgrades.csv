@@ -134,3 +134,8 @@ UPG_VEHICLE_5,"UFO, 10.000","UFO, 10,000","OVNI, 10.000","OVNI, 10 000","UFO, 10
 UPG_VEHICLE_6,"Astronave, 40.000","Spaceship, 40,000","Nave espacial, 40.000","Vaisseau spatial, 40 000","Raumschiff, 40.000","Nave espacial, 40.000"
 UPG_WHOLESALE_CONTACTS,Contatti all'ingrosso,Wholesale contacts,Contactos mayoristas,Contacts en gros,Großhandelskontakte,Contatos no atacado
 UPG_WHOLESALE_CONTACTS_EFFECT,il grossista paga di più,the wholesaler pays more,el mayorista paga más,le grossiste paie plus,der Großhändler zahlt mehr,o atacadista paga mais
+UPG_COIN,Monetina,Coin,Moneda,Pièce,Münze,Moedinha
+UPG_COIN_EFFECT,la lanci: chi la sente si gira a guardare per 3 s,throw it: whoever hears it turns to look for 3 s,la lanzas: quien la oye se gira a mirar 3 s,tu la lances : qui l'entend se retourne 3 s,"wirf sie: wer sie hört, dreht sich 3 s lang um",você joga: quem ouve se vira para olhar por 3 s
+UPG_DISGUISE,Travestimento,Disguise,Disfraz,Déguisement,Verkleidung,Disfarce
+UPG_DISGUISE_EFFECT,"rientri dove ti hanno cacciato, una volta al giorno","get back in where you were thrown out, once a day","vuelves a entrar donde te echaron, una vez al día","tu reviens là où on t'a viré, une fois par jour","du kommst wieder rein, wo du rausgeflogen bist, einmal am Tag","você volta aonde te expulsaram, uma vez por dia"
+UPG_OWNED,ne hai %d,you have %d,tienes %d,tu en as %d,du hast %d,você tem %d
