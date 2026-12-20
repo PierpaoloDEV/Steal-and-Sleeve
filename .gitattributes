@@ -1,0 +1,3 @@
+# Godot salva sempre con fine riga LF: Git usa LF anche nella cartella di lavoro,
+# così i file riscritti dall'editor (.import, .uid, scene) non risultano modificati.
+* text=auto eol=lf
