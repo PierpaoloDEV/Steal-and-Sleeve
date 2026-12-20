@@ -94,6 +94,8 @@ var lighting: CityLighting
 var tablet: Tablet
 ## La schermata di Tutto lo scaffale (§3.5), aperta al bancone di un negozio.
 var whole_shelf: WholeShelfPanel
+## Il Foglietto in mano, il primo giorno (§2.2).
+var todo_note: TodoNote
 
 var _player: Player
 ## La fase del Run e la campanella all'ultimo controllo: quando cambiano lo si dice
@@ -123,7 +125,9 @@ func setup(p_run: Run) -> void:
 	_build_minimap()
 	_build_day_cycle()
 	_build_tablet()
+	_build_todo_note()
 	_place_player()
+	_start_first_day()
 	_update_clerks()
 	_watch_day()
 	SaveSystem.about_to_save.connect(_remember_player)
@@ -137,6 +141,36 @@ func _place_player() -> void:
 	player.global_position = run.player_position
 	player.rotation.y = run.player_yaw
 	player.velocity = Vector3.ZERO
+
+
+## Il Foglietto, in basso a sinistra sopra il resto dell'HUD.
+func _build_todo_note() -> void:
+	var hud := CanvasLayer.new()
+	hud.name = "NoteHud"
+	hud.layer = 11
+	add_child(hud)
+	todo_note = TodoNote.new()
+	todo_note.name = "TodoNote"
+	hud.add_child(todo_note)
+	todo_note.setup(run)
+	todo_note.finished.connect(SaveSystem.save_now)
+
+
+## L'inizio della partita (§2.2): si comincia nel retrobottega davanti alla Bacheca, e il
+## Foglietto si stacca e vola in mano. Il giocatore non si ferma: niente blocca.
+func _start_first_day() -> void:
+	var first := run.first_day_here()
+	var player := _find_player()
+	if first == null or first.note_taken or player == null:
+		return
+	var board := your_shop.pin_board
+	# Ricaricando la mattina il giocatore resta dov'era: il Foglietto lo raggiunge lì.
+	if not run.has_player_spot:
+		var spot := board.front_spot()
+		player.global_position = Vector3(spot.x, player.global_position.y, spot.z)
+		player.velocity = Vector3.ZERO
+		player.face(board.global_position)
+	board.take_note(player.get_viewport().get_camera_3d(), todo_note.take)
 
 
 ## Prima di salvare: dove sei e dove guardi.

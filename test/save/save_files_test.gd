@@ -27,6 +27,9 @@ func after_test() -> void:
 
 
 func _end_day(run: Run) -> void:
+	# L'orologio fermo del primo giorno (§2.2) lo prova run_first_day_test: qui corre.
+	if run.first_day != null:
+		run.first_day.release_clock()
 	for i in run.ticks_left:
 		run.advance_tick()
 	run.arrive_home()

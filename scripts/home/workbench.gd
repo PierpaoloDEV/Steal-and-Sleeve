@@ -339,6 +339,7 @@ func _open() -> void:
 		_clear_table()
 		state = State.EMPTY
 		return
+	EventBus.packs_opened.emit(packs.size())
 	var from := _pack_nodes[0].global_transform.orthonormalized()
 	for node in _pack_nodes:
 		_foil_away(node)
