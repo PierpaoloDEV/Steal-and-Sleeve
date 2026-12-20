@@ -4,8 +4,8 @@ extends Control
 ## Si lancia con la finestra (non headless):
 ##   godot --path . res://scenes/sandbox/card_gallery.tscn -- [--set=VER] [--shot=C:/tmp/carte.png] [--bench]
 ## `--set` sceglie il set (il set base se manca); `--shot` salva lo schermo quando tutte le
-## carte sono pronte e chiude; `--sheets=<cartella>` salva invece tre fogli grandi (rarità,
-## varianti e una carta per ognuno degli 11 set) e chiude; `--bench` fotografa tutte le 120
+## carte sono pronte e chiude; `--sheets=<cartella>` salva invece quattro fogli grandi (rarità,
+## varianti, una carta per ognuno degli 11 set e le loro bustine) e chiude; `--bench` fotografa tutte le 120
 ## carte del set, stampa il tempo medio per carta e chiude.
 
 const HOLO := preload("res://assets/shaders/card_holo.gdshader")
@@ -26,6 +26,9 @@ var _bench_cards: Array[Card] = []
 var _frames := 0
 var _worst_frame := 0.0
 var _slow_frames := 0
+## Quando è partito il benchmark: il tempo da lì diviso per le carte è quanto ci vuole a
+## preparare una carta, attese tra un fotogramma e l'altro comprese.
+var _bench_start := 0
 
 
 func _ready() -> void:
@@ -79,6 +82,7 @@ func _ready() -> void:
 		for index in CardSetData.CARD_COUNT:
 			_bench_cards.append(Card.new(base, index))
 		CardArt.prepare(_bench_cards)
+		_bench_start = Time.get_ticks_msec()
 	elif not _sheets.is_empty():
 		var sets := CardSets.first_city()
 		for i in sets.size():
@@ -106,6 +110,9 @@ func _process(delta: float) -> void:
 		CardArt.big_texture(card)
 	var all_ready := _cards.all(func(c: Card) -> bool: return CardArt.is_ready(c)) \
 			and _set_cards.all(func(c: Card) -> bool: return CardArt.is_ready(c))
+	for card in _set_cards:
+		CardArt.pack_material(card.card_set)
+		all_ready = all_ready and CardArt.is_pack_ready(card.card_set)
 	# le miniature si rileggono dalla scheda video: nel benchmark no, falserebbero i tempi
 	for i in 0 if _bench else _small.size():
 		var card := Card.new(base, i * 2 + 20)
@@ -118,8 +125,10 @@ func _process(delta: float) -> void:
 			% [CardArt.rendered, CardArt.average_ms, CardArt.pending(), _worst_frame * 1000.0]
 	# le grandi in memoria sono al massimo 64: per le 120 del set basta che siano state fatte
 	if _bench and CardArt.pending() == 0 and _bench_cards.all(func(c: Card) -> bool: return CardArt.is_ready(c, false)):
-		print("BENCH carte=%d media=%.2f ms fotogrammi=%d sopra_20ms=%d peggiore=%.1f ms" % [CardArt.rendered,
-				CardArt.average_ms, _frames, _slow_frames, _worst_frame * 1000.0])
+		var wall := (Time.get_ticks_msec() - _bench_start) / float(maxi(CardArt.rendered, 1))
+		print("BENCH set=%s stile=%s carte=%d media=%.2f ms a_carta=%.1f ms fotogrammi=%d sopra_20ms=%d peggiore=%.1f ms" % [
+				base.id, CardSetData.Style.keys()[base.style()], CardArt.rendered, CardArt.average_ms, wall,
+				_frames, _slow_frames, _worst_frame * 1000.0])
 		get_tree().quit()
 	elif not _shot.is_empty() and all_ready and not _bench:
 		_shot_once()
@@ -168,7 +177,33 @@ func _save_sheets() -> void:
 		viewport.get_texture().get_image().save_png(path)
 		print("Salvato ", path)
 		viewport.queue_free()
+	await _save_packs(dir)
 	get_tree().quit()
+
+
+## Il foglio delle bustine: la faccia di ognuno degli 11 set.
+func _save_packs(dir: String) -> void:
+	var cell := Vector2(CardArt.PACK_FACE_SIZE) * 0.5
+	var gap := 20.0
+	var viewport := SubViewport.new()
+	viewport.size = Vector2i(6 * (cell.x + gap) + gap, 2 * (cell.y + gap) + gap)
+	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+	var background := ColorRect.new()
+	background.color = Color("3a3644")
+	background.size = viewport.size
+	viewport.add_child(background)
+	for i in _set_cards.size():
+		var rect := TextureRect.new()
+		rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		rect.size = cell
+		rect.position = Vector2(gap + (i % 6) * (cell.x + gap), gap + (i / 6) * (cell.y + gap))
+		rect.texture = CardArt.pack_material(_set_cards[i].card_set).get_shader_parameter("face")
+		viewport.add_child(rect)
+	add_child(viewport)
+	await RenderingServer.frame_post_draw
+	var path := dir.path_join("bustine.png")
+	viewport.get_texture().get_image().save_png(path)
+	print("Salvato ", path)
 
 
 func _shot_once() -> void:

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/ui/creature_studio.gd" id="1_lupkr"]
 [ext_resource type="PackedScene" path="res://assets/models/creature_parts.glb" id="2_x28co"]
 [ext_resource type="PackedScene" path="res://assets/models/set_parts.glb" id="3_setparts"]
+[ext_resource type="Shader" path="res://assets/shaders/creature_style.gdshader" id="4_style"]
 
 [sub_resource type="Environment" id="Environment_2oadf"]
 resource_local_to_scene = true
@@ -12,6 +13,15 @@ ambient_light_source = 2
 ambient_light_color = Color(0.8117647, 0.8392157, 1, 1)
 ambient_light_energy = 0.6
 tonemap_mode = 4
+
+[sub_resource type="QuadMesh" id="QuadMesh_style"]
+size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_style"]
+render_priority = 0
+shader = ExtResource("4_style")
+shader_parameter/style = 0
+shader_parameter/far_depth = 10.0
 
 [node name="CreatureStudio" type="Node3D" unique_id=1743279794]
 editor_description = "Set fotografico delle creature delle carte: lo usa CardArt in un SubViewport. La creatura guarda +Z, verso la camera; origine sul piano della pedana."
@@ -45,3 +55,10 @@ editor_description = "Accessori e sfondi dei set (set_parts.glb), nascosti: Crea
 visible = false
 
 [node name="Creature" type="Node3D" parent="." unique_id=312560584]
+
+[node name="StyleFilter" type="MeshInstance3D" parent="."]
+editor_description = "Il filtro degli stili Fumetto, Pixel, Neon e Schizzo (creature_style.gdshader), a tutto schermo davanti alla camera; nascosto per Classico e Museo."
+visible = false
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_style")
+surface_material_override/0 = SubResource("ShaderMaterial_style")

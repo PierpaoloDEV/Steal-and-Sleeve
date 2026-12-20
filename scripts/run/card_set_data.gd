@@ -100,6 +100,13 @@ func style() -> Style:
 	return STYLES[level]
 
 
+## Il colore principale della bustina (§7.2): uno dei colori delle creature, scelto dal chi.
+func pack_color() -> Color:
+	if subject == null or subject.creature_colors.is_empty():
+		return Color("c4563f")
+	return subject.creature_colors[clampi(subject.pack_color_index, 0, subject.creature_colors.size() - 1)]
+
+
 ## Il nome del set, tradotto: scritto a mano nella prima città ("Mostri del Condominio"),
 ## altrimenti chi più dove ("Verdure del Condominio").
 func display_name() -> String:

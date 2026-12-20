@@ -6,3 +6,4 @@
 script = ExtResource("1_subject")
 id = "ABI"
 creature_colors = PackedColorArray(0.2471, 0.8392, 0.9098, 1, 0.9098, 0.3098, 0.7529, 1, 0.9608, 0.8627, 0.2902, 1, 0.4902, 0.4235, 0.9412, 1, 0.3098, 0.8784, 0.6275, 1)
+pack_color_index = 1

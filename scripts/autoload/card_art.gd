@@ -12,21 +12,33 @@ extends Node
 ## perché nessun fotogramma rallenti: la foto, la lettura dalla scheda video (asincrona),
 ## rimpicciolimento e mipmap (in un thread), il caricamento delle texture. Finché una carta
 ## non è pronta, si ha la sua **faccia semplificata** (colore della rarità, stelle e
-## cornice): la grande è una texture per rarità, la piccola sono i primi 6 strati.
+## cornice dello stile): la grande è una texture per rarità e stile, a metà risoluzione, la
+## piccola sono i primi 36 strati.
 ## Quando un'immagine è pronta parte `art_ready`. Niente si salva su disco: dopo un
 ## caricamento le immagini si rifanno.
 ## Senza scheda video (i test, `--headless`) non si fotografa niente e le richieste restano
 ## in coda.
+##
+## Prepara anche la **faccia della bustina** di ogni set (§7.2): la confezione dello stile del
+## set (`pack_face.tscn`) con una sua creatura, fotografata una volta sola e stesa sulle due
+## facce della bustina 3D da `pack_material(card_set)`, condiviso da tutte le sue bustine.
+## Finché non è pronta, la bustina ha il colore principale del set.
 
 ## Un'immagine è pronta: chi mostra la carta con chiave `key` (`Card.art_key()`) la riprenda.
 signal art_ready(key: String)
 
 const FACE_SCENE := preload("res://scenes/ui/visual/card_face.tscn")
 const STUDIO_SCENE := preload("res://scenes/ui/visual/creature_studio.tscn")
+const PACK_FACE_SCENE := preload("res://scenes/ui/visual/pack_face.tscn")
+const PACK_SHADER := preload("res://assets/shaders/pack_face.gdshader")
+## La faccia della bustina, con le proporzioni della bustina (15 × 22 cm).
+const PACK_FACE_SIZE := Vector2i(512, 752)
 const BIG_SIZE := Vector2i(512, 716)
 const SMALL_SIZE := Vector2i(128, 178)
 ## Fotogrammi tra una carta e l'altra (§12.4): la preparazione non si sente.
 const FRAMES_PER_CARD := 2
+## Le facce semplificate grandi si tengono a metà risoluzione: durano poco, e sono 36.
+const PLACEHOLDER_SIZE := Vector2i(256, 358)
 
 ## La pila delle carte piccole: lo strato di una carta lo dà `small_layer(card)`. Ha subito
 ## tutti i suoi strati (~160 MB): allargarla dopo vorrebbe dire rileggerla tutta.
@@ -49,6 +61,11 @@ var _shooting := false
 var _next_frame := 0
 ## Le carte fotografate che stanno finendo le loro tappe.
 var _flights: Array[Flight] = []
+## I materiali delle bustine, uno per set (`_pack_key`), e i set la cui faccia va fotografata.
+var _pack_materials := {}
+var _pack_queue: Array[CardSetData] = []
+var _pack_viewport: SubViewport
+var _pack_face: PackFace
 
 
 func _ready() -> void:
@@ -92,8 +109,9 @@ func big_texture(card: Card) -> Texture2D:
 	if texture != null:
 		return texture
 	_cache.request(card, true)
-	if card.rarity() < _placeholders.size():
-		return _placeholders[card.rarity()]
+	var placeholder := CardArtCache.placeholder_layer(card.rarity(), card.card_set.style())
+	if placeholder < _placeholders.size():
+		return _placeholders[placeholder]
 	return null
 
 
@@ -104,7 +122,33 @@ func small_layer(card: Card) -> int:
 	if layer >= 0:
 		return layer
 	_cache.request(card, false)
-	return card.rarity()
+	return CardArtCache.placeholder_layer(card.rarity(), card.card_set.style())
+
+
+## Il materiale delle bustine del set `card_set` (§7.2), lo stesso per tutte: la confezione
+## del suo stile sulle due facce, il colore principale sui bordi. La faccia si prepara la
+## prima volta che lo si chiede; fino ad allora (e senza scheda video) c'è solo il colore.
+func pack_material(card_set: CardSetData) -> ShaderMaterial:
+	var key := _pack_key(card_set)
+	if _pack_materials.has(key):
+		return _pack_materials[key]
+	var material := ShaderMaterial.new()
+	material.shader = PACK_SHADER
+	material.set_shader_parameter("edge_color", card_set.pack_color())
+	_pack_materials[key] = material
+	_pack_queue.append(card_set)
+	return material
+
+
+## Se la faccia della bustina di `card_set` è pronta.
+func is_pack_ready(card_set: CardSetData) -> bool:
+	var material: ShaderMaterial = _pack_materials.get(_pack_key(card_set))
+	return material != null and material.get_shader_parameter("has_face") == 1.0
+
+
+static func _pack_key(card_set: CardSetData) -> String:
+	var place := card_set.place.id if card_set.place != null else ""
+	return "%s/%s/%d/%d" % [card_set.id, place, card_set.level, card_set.card_seed]
 
 
 ## Prepara subito, grandi, le carte `cards`: quelle di una bustina quando arriva in mano
@@ -132,6 +176,9 @@ func _process(_delta: float) -> void:
 	_finish_flights()
 	if _shooting or Engine.get_process_frames() < _next_frame:
 		return
+	if not _pack_queue.is_empty():
+		_shoot_pack(_pack_queue.pop_front())
+		return
 	var job := _cache.next_job()
 	if job != null:
 		_shoot(job)
@@ -155,6 +202,38 @@ func _shoot(job: CardArtCache.Job) -> void:
 	_face_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	await RenderingServer.frame_post_draw
 	_read(flight)
+	_shooting = false
+	_next_frame = Engine.get_process_frames() + FRAMES_PER_CARD
+
+
+## La faccia della bustina di `card_set`: la creatura della sua prima Leggendaria nello studio,
+## poi la confezione intorno. Succede una volta per set, quindi le immagini si leggono senza
+## tappe.
+func _shoot_pack(card_set: CardSetData) -> void:
+	_shooting = true
+	if _pack_viewport == null:
+		_pack_viewport = SubViewport.new()
+		_pack_viewport.name = "PackFace"
+		_pack_viewport.size = PACK_FACE_SIZE
+		_pack_viewport.disable_3d = true
+		_pack_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		add_child(_pack_viewport)
+		_pack_face = PACK_FACE_SCENE.instantiate()
+		_pack_viewport.add_child(_pack_face)
+	var index := card_set.first_index(CardSetData.Rarity.LEGENDARY)
+	_studio.show_recipe(CreatureRecipe.for_card(card_set, index), false, float(BIG_SIZE.y) / BIG_SIZE.x)
+	_studio_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+	await RenderingServer.frame_post_draw
+	var art := ImageTexture.create_from_image(_studio_viewport.get_texture().get_image())
+	_pack_face.show_set(card_set, art)
+	_pack_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+	await RenderingServer.frame_post_draw
+	var image := _pack_viewport.get_texture().get_image()
+	image.convert(Image.FORMAT_RGBA8)
+	image.generate_mipmaps()
+	var material: ShaderMaterial = _pack_materials[_pack_key(card_set)]
+	material.set_shader_parameter("face", ImageTexture.create_from_image(image))
+	material.set_shader_parameter("has_face", 1.0)
 	_shooting = false
 	_next_frame = Engine.get_process_frames() + FRAMES_PER_CARD
 
@@ -206,23 +285,25 @@ func _finish_flights() -> void:
 		return
 
 
-## Le facce semplificate delle 6 rarità, grandi e nei primi strati delle piccole: sono le
-## prime cose che si fotografano, all'avvio.
+## Le facce semplificate delle 6 rarità in ognuno dei 6 stili, grandi e nei primi strati
+## delle piccole: sono le prime cose che si fotografano, all'avvio (il Classico per primo).
 func _make_placeholders() -> void:
 	_shooting = true
 	_face.art = null
-	for rarity in CardSetData.Rarity.size():
-		_face.show_placeholder(rarity)
-		_face_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
-		await RenderingServer.frame_post_draw
-		var image := _face_viewport.get_texture().get_image()
-		image.convert(Image.FORMAT_RGBA8)
-		var small := image.duplicate() as Image
-		small.resize(SMALL_SIZE.x, SMALL_SIZE.y, Image.INTERPOLATE_CUBIC)
-		small.generate_mipmaps()
-		small_cards.update_layer(small, rarity)
-		image.generate_mipmaps()
-		_placeholders.append(ImageTexture.create_from_image(image))
+	for style in CardSetData.Style.size():
+		for rarity in CardSetData.Rarity.size():
+			_face.show_placeholder(rarity, style)
+			_face_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+			await RenderingServer.frame_post_draw
+			var image := _face_viewport.get_texture().get_image()
+			image.convert(Image.FORMAT_RGBA8)
+			var small := image.duplicate() as Image
+			small.resize(SMALL_SIZE.x, SMALL_SIZE.y, Image.INTERPOLATE_CUBIC)
+			small.generate_mipmaps()
+			small_cards.update_layer(small, CardArtCache.placeholder_layer(rarity, style))
+			image.resize(PLACEHOLDER_SIZE.x, PLACEHOLDER_SIZE.y, Image.INTERPOLATE_CUBIC)
+			image.generate_mipmaps()
+			_placeholders.append(ImageTexture.create_from_image(image))
 	_shooting = false
 
 

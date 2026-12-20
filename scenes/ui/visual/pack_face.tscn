@@ -1,0 +1,3716 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pack_face.gd" id="1_pack"]
+
+[sub_resource type="SystemFont" id="SystemFont_0"]
+font_names = PackedStringArray("Bahnschrift", "Segoe UI", "Arial", "sans-serif")
+font_weight = 700
+
+[sub_resource type="SystemFont" id="SystemFont_1"]
+font_names = PackedStringArray("Comic Sans MS", "Comic Neue", "Chalkboard", "sans-serif")
+font_weight = 700
+
+[sub_resource type="SystemFont" id="SystemFont_2"]
+font_names = PackedStringArray("Consolas", "Lucida Console", "Courier New", "monospace")
+font_weight = 700
+
+[sub_resource type="SystemFont" id="SystemFont_3"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "serif")
+font_weight = 700
+
+[sub_resource type="SystemFont" id="SystemFont_4"]
+font_names = PackedStringArray("Segoe Print", "Bradley Hand", "Comic Sans MS", "cursive")
+font_weight = 400
+
+[node name="PackFace" type="Control"]
+editor_description = "La faccia della bustina di un set, 512×752 (SPEC §7.2): una confezione per stile. CardArt la fotografa una volta per set e la stende sulle due facce della bustina 3D. I nodi con metadata/paint prendono i colori del set."
+offset_right = 512.0
+offset_bottom = 752.0
+mouse_filter = 2
+script = ExtResource("1_pack")
+
+[node name="Classic" type="Control" parent="."]
+editor_description = "Classico: pellicola a strisce del colore del set, saldature in alto e in basso."
+offset_right = 512
+offset_bottom = 752
+mouse_filter = 2
+
+[node name="Back" type="ColorRect" parent="Classic"]
+offset_left = 0
+offset_top = 0
+offset_right = 512
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.77, 0.34, 0.25, 1)
+metadata/paint = "main"
+
+[node name="Stripe0" type="Polygon2D" parent="Classic"]
+color = Color(1, 1, 1, 0.12)
+antialiased = true
+polygon = PackedVector2Array(-300.0, 752.0, -240.0, 752.0, 60.0, 0.0, 0.0, 0.0)
+
+[node name="Stripe1" type="Polygon2D" parent="Classic"]
+color = Color(1, 1, 1, 0.12)
+antialiased = true
+polygon = PackedVector2Array(-180.0, 752.0, -120.0, 752.0, 180.0, 0.0, 120.0, 0.0)
+
+[node name="Stripe2" type="Polygon2D" parent="Classic"]
+color = Color(1, 1, 1, 0.12)
+antialiased = true
+polygon = PackedVector2Array(-60.0, 752.0, 0.0, 752.0, 300.0, 0.0, 240.0, 0.0)
+
+[node name="Stripe3" type="Polygon2D" parent="Classic"]
+color = Color(1, 1, 1, 0.12)
+antialiased = true
+polygon = PackedVector2Array(60.0, 752.0, 120.0, 752.0, 420.0, 0.0, 360.0, 0.0)
+
+[node name="Stripe4" type="Polygon2D" parent="Classic"]
+color = Color(1, 1, 1, 0.12)
+antialiased = true
+polygon = PackedVector2Array(180.0, 752.0, 240.0, 752.0, 540.0, 0.0, 480.0, 0.0)
+
+[node name="Stripe5" type="Polygon2D" parent="Classic"]
+color = Color(1, 1, 1, 0.12)
+antialiased = true
+polygon = PackedVector2Array(300.0, 752.0, 360.0, 752.0, 660.0, 0.0, 600.0, 0.0)
+
+[node name="Stripe6" type="Polygon2D" parent="Classic"]
+color = Color(1, 1, 1, 0.12)
+antialiased = true
+polygon = PackedVector2Array(420.0, 752.0, 480.0, 752.0, 780.0, 0.0, 720.0, 0.0)
+
+[node name="Stripe7" type="Polygon2D" parent="Classic"]
+color = Color(1, 1, 1, 0.12)
+antialiased = true
+polygon = PackedVector2Array(540.0, 752.0, 600.0, 752.0, 900.0, 0.0, 840.0, 0.0)
+
+[node name="Stripe8" type="Polygon2D" parent="Classic"]
+color = Color(1, 1, 1, 0.12)
+antialiased = true
+polygon = PackedVector2Array(660.0, 752.0, 720.0, 752.0, 1020.0, 0.0, 960.0, 0.0)
+
+[node name="Art" type="TextureRect" parent="Classic"]
+offset_left = 32
+offset_top = 196
+offset_right = 480
+offset_bottom = 644
+rotation = 0.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Border" type="Line2D" parent="Classic"]
+points = PackedVector2Array(32.0, 196.0, 480.0, 196.0, 480.0, 644.0, 32.0, 644.0)
+closed = true
+width = 8
+default_color = Color(0.14, 0.11, 0.17, 1)
+joint_mode = 0
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Seal0" type="ColorRect" parent="Classic"]
+offset_left = 0
+offset_top = 0
+offset_right = 512
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Seal0Stripe0" type="ColorRect" parent="Classic"]
+offset_left = 0
+offset_top = 0
+offset_right = 5
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe1" type="ColorRect" parent="Classic"]
+offset_left = 12
+offset_top = 0
+offset_right = 17
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe2" type="ColorRect" parent="Classic"]
+offset_left = 24
+offset_top = 0
+offset_right = 29
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe3" type="ColorRect" parent="Classic"]
+offset_left = 36
+offset_top = 0
+offset_right = 41
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe4" type="ColorRect" parent="Classic"]
+offset_left = 48
+offset_top = 0
+offset_right = 53
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe5" type="ColorRect" parent="Classic"]
+offset_left = 60
+offset_top = 0
+offset_right = 65
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe6" type="ColorRect" parent="Classic"]
+offset_left = 72
+offset_top = 0
+offset_right = 77
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe7" type="ColorRect" parent="Classic"]
+offset_left = 84
+offset_top = 0
+offset_right = 89
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe8" type="ColorRect" parent="Classic"]
+offset_left = 96
+offset_top = 0
+offset_right = 101
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe9" type="ColorRect" parent="Classic"]
+offset_left = 108
+offset_top = 0
+offset_right = 113
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe10" type="ColorRect" parent="Classic"]
+offset_left = 120
+offset_top = 0
+offset_right = 125
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe11" type="ColorRect" parent="Classic"]
+offset_left = 132
+offset_top = 0
+offset_right = 137
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe12" type="ColorRect" parent="Classic"]
+offset_left = 144
+offset_top = 0
+offset_right = 149
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe13" type="ColorRect" parent="Classic"]
+offset_left = 156
+offset_top = 0
+offset_right = 161
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe14" type="ColorRect" parent="Classic"]
+offset_left = 168
+offset_top = 0
+offset_right = 173
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe15" type="ColorRect" parent="Classic"]
+offset_left = 180
+offset_top = 0
+offset_right = 185
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe16" type="ColorRect" parent="Classic"]
+offset_left = 192
+offset_top = 0
+offset_right = 197
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe17" type="ColorRect" parent="Classic"]
+offset_left = 204
+offset_top = 0
+offset_right = 209
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe18" type="ColorRect" parent="Classic"]
+offset_left = 216
+offset_top = 0
+offset_right = 221
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe19" type="ColorRect" parent="Classic"]
+offset_left = 228
+offset_top = 0
+offset_right = 233
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe20" type="ColorRect" parent="Classic"]
+offset_left = 240
+offset_top = 0
+offset_right = 245
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe21" type="ColorRect" parent="Classic"]
+offset_left = 252
+offset_top = 0
+offset_right = 257
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe22" type="ColorRect" parent="Classic"]
+offset_left = 264
+offset_top = 0
+offset_right = 269
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe23" type="ColorRect" parent="Classic"]
+offset_left = 276
+offset_top = 0
+offset_right = 281
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe24" type="ColorRect" parent="Classic"]
+offset_left = 288
+offset_top = 0
+offset_right = 293
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe25" type="ColorRect" parent="Classic"]
+offset_left = 300
+offset_top = 0
+offset_right = 305
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe26" type="ColorRect" parent="Classic"]
+offset_left = 312
+offset_top = 0
+offset_right = 317
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe27" type="ColorRect" parent="Classic"]
+offset_left = 324
+offset_top = 0
+offset_right = 329
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe28" type="ColorRect" parent="Classic"]
+offset_left = 336
+offset_top = 0
+offset_right = 341
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe29" type="ColorRect" parent="Classic"]
+offset_left = 348
+offset_top = 0
+offset_right = 353
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe30" type="ColorRect" parent="Classic"]
+offset_left = 360
+offset_top = 0
+offset_right = 365
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe31" type="ColorRect" parent="Classic"]
+offset_left = 372
+offset_top = 0
+offset_right = 377
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe32" type="ColorRect" parent="Classic"]
+offset_left = 384
+offset_top = 0
+offset_right = 389
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe33" type="ColorRect" parent="Classic"]
+offset_left = 396
+offset_top = 0
+offset_right = 401
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe34" type="ColorRect" parent="Classic"]
+offset_left = 408
+offset_top = 0
+offset_right = 413
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe35" type="ColorRect" parent="Classic"]
+offset_left = 420
+offset_top = 0
+offset_right = 425
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe36" type="ColorRect" parent="Classic"]
+offset_left = 432
+offset_top = 0
+offset_right = 437
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe37" type="ColorRect" parent="Classic"]
+offset_left = 444
+offset_top = 0
+offset_right = 449
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe38" type="ColorRect" parent="Classic"]
+offset_left = 456
+offset_top = 0
+offset_right = 461
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe39" type="ColorRect" parent="Classic"]
+offset_left = 468
+offset_top = 0
+offset_right = 473
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe40" type="ColorRect" parent="Classic"]
+offset_left = 480
+offset_top = 0
+offset_right = 485
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe41" type="ColorRect" parent="Classic"]
+offset_left = 492
+offset_top = 0
+offset_right = 497
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal0Stripe42" type="ColorRect" parent="Classic"]
+offset_left = 504
+offset_top = 0
+offset_right = 509
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1" type="ColorRect" parent="Classic"]
+offset_left = 0
+offset_top = 718
+offset_right = 512
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.85, 0.87, 0.9, 1)
+
+[node name="Seal1Stripe0" type="ColorRect" parent="Classic"]
+offset_left = 0
+offset_top = 718
+offset_right = 5
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe1" type="ColorRect" parent="Classic"]
+offset_left = 12
+offset_top = 718
+offset_right = 17
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe2" type="ColorRect" parent="Classic"]
+offset_left = 24
+offset_top = 718
+offset_right = 29
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe3" type="ColorRect" parent="Classic"]
+offset_left = 36
+offset_top = 718
+offset_right = 41
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe4" type="ColorRect" parent="Classic"]
+offset_left = 48
+offset_top = 718
+offset_right = 53
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe5" type="ColorRect" parent="Classic"]
+offset_left = 60
+offset_top = 718
+offset_right = 65
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe6" type="ColorRect" parent="Classic"]
+offset_left = 72
+offset_top = 718
+offset_right = 77
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe7" type="ColorRect" parent="Classic"]
+offset_left = 84
+offset_top = 718
+offset_right = 89
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe8" type="ColorRect" parent="Classic"]
+offset_left = 96
+offset_top = 718
+offset_right = 101
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe9" type="ColorRect" parent="Classic"]
+offset_left = 108
+offset_top = 718
+offset_right = 113
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe10" type="ColorRect" parent="Classic"]
+offset_left = 120
+offset_top = 718
+offset_right = 125
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe11" type="ColorRect" parent="Classic"]
+offset_left = 132
+offset_top = 718
+offset_right = 137
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe12" type="ColorRect" parent="Classic"]
+offset_left = 144
+offset_top = 718
+offset_right = 149
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe13" type="ColorRect" parent="Classic"]
+offset_left = 156
+offset_top = 718
+offset_right = 161
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe14" type="ColorRect" parent="Classic"]
+offset_left = 168
+offset_top = 718
+offset_right = 173
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe15" type="ColorRect" parent="Classic"]
+offset_left = 180
+offset_top = 718
+offset_right = 185
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe16" type="ColorRect" parent="Classic"]
+offset_left = 192
+offset_top = 718
+offset_right = 197
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe17" type="ColorRect" parent="Classic"]
+offset_left = 204
+offset_top = 718
+offset_right = 209
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe18" type="ColorRect" parent="Classic"]
+offset_left = 216
+offset_top = 718
+offset_right = 221
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe19" type="ColorRect" parent="Classic"]
+offset_left = 228
+offset_top = 718
+offset_right = 233
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe20" type="ColorRect" parent="Classic"]
+offset_left = 240
+offset_top = 718
+offset_right = 245
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe21" type="ColorRect" parent="Classic"]
+offset_left = 252
+offset_top = 718
+offset_right = 257
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe22" type="ColorRect" parent="Classic"]
+offset_left = 264
+offset_top = 718
+offset_right = 269
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe23" type="ColorRect" parent="Classic"]
+offset_left = 276
+offset_top = 718
+offset_right = 281
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe24" type="ColorRect" parent="Classic"]
+offset_left = 288
+offset_top = 718
+offset_right = 293
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe25" type="ColorRect" parent="Classic"]
+offset_left = 300
+offset_top = 718
+offset_right = 305
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe26" type="ColorRect" parent="Classic"]
+offset_left = 312
+offset_top = 718
+offset_right = 317
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe27" type="ColorRect" parent="Classic"]
+offset_left = 324
+offset_top = 718
+offset_right = 329
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe28" type="ColorRect" parent="Classic"]
+offset_left = 336
+offset_top = 718
+offset_right = 341
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe29" type="ColorRect" parent="Classic"]
+offset_left = 348
+offset_top = 718
+offset_right = 353
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe30" type="ColorRect" parent="Classic"]
+offset_left = 360
+offset_top = 718
+offset_right = 365
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe31" type="ColorRect" parent="Classic"]
+offset_left = 372
+offset_top = 718
+offset_right = 377
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe32" type="ColorRect" parent="Classic"]
+offset_left = 384
+offset_top = 718
+offset_right = 389
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe33" type="ColorRect" parent="Classic"]
+offset_left = 396
+offset_top = 718
+offset_right = 401
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe34" type="ColorRect" parent="Classic"]
+offset_left = 408
+offset_top = 718
+offset_right = 413
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe35" type="ColorRect" parent="Classic"]
+offset_left = 420
+offset_top = 718
+offset_right = 425
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe36" type="ColorRect" parent="Classic"]
+offset_left = 432
+offset_top = 718
+offset_right = 437
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe37" type="ColorRect" parent="Classic"]
+offset_left = 444
+offset_top = 718
+offset_right = 449
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe38" type="ColorRect" parent="Classic"]
+offset_left = 456
+offset_top = 718
+offset_right = 461
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe39" type="ColorRect" parent="Classic"]
+offset_left = 468
+offset_top = 718
+offset_right = 473
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe40" type="ColorRect" parent="Classic"]
+offset_left = 480
+offset_top = 718
+offset_right = 485
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe41" type="ColorRect" parent="Classic"]
+offset_left = 492
+offset_top = 718
+offset_right = 497
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Seal1Stripe42" type="ColorRect" parent="Classic"]
+offset_left = 504
+offset_top = 718
+offset_right = 509
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.66, 0.69, 0.75, 1)
+
+[node name="Name1" type="Label" parent="Classic"]
+offset_left = 24
+offset_top = 48
+offset_right = 488
+offset_bottom = 124
+rotation = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
+theme_override_constants/outline_size = 14
+theme_override_fonts/font = SubResource("SystemFont_0")
+theme_override_font_sizes/font_size = 58
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Name2" type="Label" parent="Classic"]
+offset_left = 24
+offset_top = 118
+offset_right = 488
+offset_bottom = 182
+rotation = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = SubResource("SystemFont_0")
+theme_override_font_sizes/font_size = 42
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Count" type="Label" parent="Classic"]
+offset_left = 22
+offset_top = 646
+offset_right = 490
+offset_bottom = 706
+rotation = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("SystemFont_0")
+theme_override_font_sizes/font_size = 32
+text = "5 CARTE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Comic" type="Control" parent="."]
+editor_description = "Fumetto: copertina di un albo, fascia del titolo obliqua, scoppio 5 CARTE!"
+offset_right = 512
+offset_bottom = 752
+mouse_filter = 2
+visible = false
+
+[node name="Ink" type="ColorRect" parent="Comic"]
+offset_left = 0
+offset_top = 0
+offset_right = 512
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.14, 0.11, 0.17, 1)
+
+[node name="Paper" type="ColorRect" parent="Comic"]
+offset_left = 10
+offset_top = 10
+offset_right = 502
+offset_bottom = 742
+mouse_filter = 2
+color = Color(0.95, 0.79, 0.63, 1)
+metadata/paint = "bg"
+
+[node name="Art" type="TextureRect" parent="Comic"]
+offset_left = 10
+offset_top = 168
+offset_right = 502
+offset_bottom = 660
+rotation = 0.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Band" type="ColorRect" parent="Comic"]
+offset_left = 10
+offset_top = 670
+offset_right = 502
+offset_bottom = 742
+mouse_filter = 2
+color = Color(0.77, 0.34, 0.25, 1)
+metadata/paint = "main"
+
+[node name="TitleInk" type="Polygon2D" parent="Comic"]
+color = Color(0.14, 0.11, 0.17, 1)
+antialiased = true
+polygon = PackedVector2Array(10.0, 10.0, 502.0, 10.0, 502.0, 156.0, 10.0, 204.0)
+
+[node name="Title" type="Polygon2D" parent="Comic"]
+color = Color(0.77, 0.34, 0.25, 1)
+antialiased = true
+polygon = PackedVector2Array(10.0, 10.0, 502.0, 10.0, 502.0, 144.0, 10.0, 192.0)
+metadata/paint = "main"
+
+[node name="Name1" type="Label" parent="Comic"]
+offset_left = 24
+offset_top = 34
+offset_right = 488
+offset_bottom = 104
+rotation = -0.07
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.29, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
+theme_override_constants/outline_size = 14
+theme_override_fonts/font = SubResource("SystemFont_1")
+theme_override_font_sizes/font_size = 54
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Name2" type="Label" parent="Comic"]
+offset_left = 24
+offset_top = 92
+offset_right = 488
+offset_bottom = 148
+rotation = -0.07
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = SubResource("SystemFont_1")
+theme_override_font_sizes/font_size = 38
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BurstInk" type="Polygon2D" parent="Comic"]
+color = Color(0.14, 0.11, 0.17, 1)
+antialiased = true
+polygon = PackedVector2Array(404.0, 534.0, 422.3, 563.8, 453.0, 547.1, 453.9, 582.1, 488.9, 583.0, 472.2, 613.7, 502.0, 632.0, 472.2, 650.3, 488.9, 681.0, 453.9, 681.9, 453.0, 716.9, 422.3, 700.2, 404.0, 730.0, 385.7, 700.2, 355.0, 716.9, 354.1, 681.9, 319.1, 681.0, 335.8, 650.3, 306.0, 632.0, 335.8, 613.7, 319.1, 583.0, 354.1, 582.1, 355.0, 547.1, 385.7, 563.8)
+
+[node name="Burst" type="Polygon2D" parent="Comic"]
+color = Color(1, 0.88, 0.29, 1)
+antialiased = true
+polygon = PackedVector2Array(404.0, 546.0, 420.0, 572.2, 447.0, 557.5, 447.8, 588.2, 478.5, 589.0, 463.8, 616.0, 490.0, 632.0, 463.8, 648.0, 478.5, 675.0, 447.8, 675.8, 447.0, 706.5, 420.0, 691.8, 404.0, 718.0, 388.0, 691.8, 361.0, 706.5, 360.2, 675.8, 329.5, 675.0, 344.2, 648.0, 318.0, 632.0, 344.2, 616.0, 329.5, 589.0, 360.2, 588.2, 361.0, 557.5, 388.0, 572.2)
+
+[node name="Count" type="Label" parent="Comic"]
+offset_left = 344
+offset_top = 572
+offset_right = 464
+offset_bottom = 692
+rotation = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.14, 0.11, 0.17, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = SubResource("SystemFont_1")
+theme_override_font_sizes/font_size = 34
+text = "5 CARTE!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Pixel" type="Control" parent="."]
+editor_description = "Pixel: scatola con gli angoli a gradini, scritte a pixel."
+offset_right = 512
+offset_bottom = 752
+mouse_filter = 2
+visible = false
+
+[node name="Ink" type="Polygon2D" parent="Pixel"]
+color = Color(0.14, 0.11, 0.17, 1)
+antialiased = true
+polygon = PackedVector2Array(0.0, 48.0, 16.0, 48.0, 16.0, 32.0, 32.0, 32.0, 32.0, 16.0, 48.0, 16.0, 48.0, 0.0, 464.0, 0.0, 464.0, 16.0, 480.0, 16.0, 480.0, 32.0, 496.0, 32.0, 496.0, 48.0, 512.0, 48.0, 512.0, 704.0, 496.0, 704.0, 496.0, 720.0, 480.0, 720.0, 480.0, 736.0, 464.0, 736.0, 464.0, 752.0, 48.0, 752.0, 48.0, 736.0, 32.0, 736.0, 32.0, 720.0, 16.0, 720.0, 16.0, 704.0, 0.0, 704.0)
+
+[node name="Box" type="Polygon2D" parent="Pixel"]
+color = Color(0.77, 0.34, 0.25, 1)
+antialiased = true
+polygon = PackedVector2Array(16.0, 64.0, 32.0, 64.0, 32.0, 48.0, 48.0, 48.0, 48.0, 32.0, 64.0, 32.0, 64.0, 16.0, 448.0, 16.0, 448.0, 32.0, 464.0, 32.0, 464.0, 48.0, 480.0, 48.0, 480.0, 64.0, 496.0, 64.0, 496.0, 688.0, 480.0, 688.0, 480.0, 704.0, 464.0, 704.0, 464.0, 720.0, 448.0, 720.0, 448.0, 736.0, 64.0, 736.0, 64.0, 720.0, 48.0, 720.0, 48.0, 704.0, 32.0, 704.0, 32.0, 688.0, 16.0, 688.0)
+metadata/paint = "main"
+
+[node name="Shine" type="ColorRect" parent="Pixel"]
+offset_left = 64
+offset_top = 16
+offset_right = 448
+offset_bottom = 32
+mouse_filter = 2
+color = Color(1, 1, 1, 0.35)
+
+[node name="ArtInk" type="ColorRect" parent="Pixel"]
+offset_left = 32
+offset_top = 176
+offset_right = 480
+offset_bottom = 624
+mouse_filter = 2
+color = Color(0.14, 0.11, 0.17, 1)
+
+[node name="Art" type="TextureRect" parent="Pixel"]
+offset_left = 48
+offset_top = 192
+offset_right = 464
+offset_bottom = 608
+rotation = 0.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Name1" type="Label" parent="Pixel"]
+offset_left = 40
+offset_top = 46
+offset_right = 472
+offset_bottom = 112
+rotation = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.29, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("SystemFont_2")
+theme_override_font_sizes/font_size = 50
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Name2" type="Label" parent="Pixel"]
+offset_left = 40
+offset_top = 108
+offset_right = 472
+offset_bottom = 162
+rotation = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("SystemFont_2")
+theme_override_font_sizes/font_size = 36
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Card0" type="ColorRect" parent="Pixel"]
+offset_left = 56
+offset_top = 652
+offset_right = 80
+offset_bottom = 686
+mouse_filter = 2
+color = Color(1, 0.88, 0.29, 1)
+
+[node name="Card1" type="ColorRect" parent="Pixel"]
+offset_left = 90
+offset_top = 652
+offset_right = 114
+offset_bottom = 686
+mouse_filter = 2
+color = Color(1, 0.88, 0.29, 1)
+
+[node name="Card2" type="ColorRect" parent="Pixel"]
+offset_left = 124
+offset_top = 652
+offset_right = 148
+offset_bottom = 686
+mouse_filter = 2
+color = Color(1, 0.88, 0.29, 1)
+
+[node name="Card3" type="ColorRect" parent="Pixel"]
+offset_left = 158
+offset_top = 652
+offset_right = 182
+offset_bottom = 686
+mouse_filter = 2
+color = Color(1, 0.88, 0.29, 1)
+
+[node name="Card4" type="ColorRect" parent="Pixel"]
+offset_left = 192
+offset_top = 652
+offset_right = 216
+offset_bottom = 686
+mouse_filter = 2
+color = Color(1, 0.88, 0.29, 1)
+
+[node name="Count" type="Label" parent="Pixel"]
+offset_left = 230
+offset_top = 646
+offset_right = 460
+offset_bottom = 694
+rotation = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = SubResource("SystemFont_2")
+theme_override_font_sizes/font_size = 30
+text = "5 CARTE"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Neon" type="Control" parent="."]
+editor_description = "Neon: pellicola nera, nome come insegna al neon; il codice colora i figli di Tube e le scritte col colore del set."
+offset_right = 512
+offset_bottom = 752
+mouse_filter = 2
+visible = false
+
+[node name="Back" type="ColorRect" parent="Neon"]
+offset_left = 0
+offset_top = 0
+offset_right = 512
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.043, 0.035, 0.075, 1)
+
+[node name="Seal0" type="ColorRect" parent="Neon"]
+offset_left = 0
+offset_top = 0
+offset_right = 512
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.165, 0.15, 0.22, 1)
+
+[node name="Seal0Stripe0" type="ColorRect" parent="Neon"]
+offset_left = 0
+offset_top = 0
+offset_right = 5
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe1" type="ColorRect" parent="Neon"]
+offset_left = 12
+offset_top = 0
+offset_right = 17
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe2" type="ColorRect" parent="Neon"]
+offset_left = 24
+offset_top = 0
+offset_right = 29
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe3" type="ColorRect" parent="Neon"]
+offset_left = 36
+offset_top = 0
+offset_right = 41
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe4" type="ColorRect" parent="Neon"]
+offset_left = 48
+offset_top = 0
+offset_right = 53
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe5" type="ColorRect" parent="Neon"]
+offset_left = 60
+offset_top = 0
+offset_right = 65
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe6" type="ColorRect" parent="Neon"]
+offset_left = 72
+offset_top = 0
+offset_right = 77
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe7" type="ColorRect" parent="Neon"]
+offset_left = 84
+offset_top = 0
+offset_right = 89
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe8" type="ColorRect" parent="Neon"]
+offset_left = 96
+offset_top = 0
+offset_right = 101
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe9" type="ColorRect" parent="Neon"]
+offset_left = 108
+offset_top = 0
+offset_right = 113
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe10" type="ColorRect" parent="Neon"]
+offset_left = 120
+offset_top = 0
+offset_right = 125
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe11" type="ColorRect" parent="Neon"]
+offset_left = 132
+offset_top = 0
+offset_right = 137
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe12" type="ColorRect" parent="Neon"]
+offset_left = 144
+offset_top = 0
+offset_right = 149
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe13" type="ColorRect" parent="Neon"]
+offset_left = 156
+offset_top = 0
+offset_right = 161
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe14" type="ColorRect" parent="Neon"]
+offset_left = 168
+offset_top = 0
+offset_right = 173
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe15" type="ColorRect" parent="Neon"]
+offset_left = 180
+offset_top = 0
+offset_right = 185
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe16" type="ColorRect" parent="Neon"]
+offset_left = 192
+offset_top = 0
+offset_right = 197
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe17" type="ColorRect" parent="Neon"]
+offset_left = 204
+offset_top = 0
+offset_right = 209
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe18" type="ColorRect" parent="Neon"]
+offset_left = 216
+offset_top = 0
+offset_right = 221
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe19" type="ColorRect" parent="Neon"]
+offset_left = 228
+offset_top = 0
+offset_right = 233
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe20" type="ColorRect" parent="Neon"]
+offset_left = 240
+offset_top = 0
+offset_right = 245
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe21" type="ColorRect" parent="Neon"]
+offset_left = 252
+offset_top = 0
+offset_right = 257
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe22" type="ColorRect" parent="Neon"]
+offset_left = 264
+offset_top = 0
+offset_right = 269
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe23" type="ColorRect" parent="Neon"]
+offset_left = 276
+offset_top = 0
+offset_right = 281
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe24" type="ColorRect" parent="Neon"]
+offset_left = 288
+offset_top = 0
+offset_right = 293
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe25" type="ColorRect" parent="Neon"]
+offset_left = 300
+offset_top = 0
+offset_right = 305
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe26" type="ColorRect" parent="Neon"]
+offset_left = 312
+offset_top = 0
+offset_right = 317
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe27" type="ColorRect" parent="Neon"]
+offset_left = 324
+offset_top = 0
+offset_right = 329
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe28" type="ColorRect" parent="Neon"]
+offset_left = 336
+offset_top = 0
+offset_right = 341
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe29" type="ColorRect" parent="Neon"]
+offset_left = 348
+offset_top = 0
+offset_right = 353
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe30" type="ColorRect" parent="Neon"]
+offset_left = 360
+offset_top = 0
+offset_right = 365
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe31" type="ColorRect" parent="Neon"]
+offset_left = 372
+offset_top = 0
+offset_right = 377
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe32" type="ColorRect" parent="Neon"]
+offset_left = 384
+offset_top = 0
+offset_right = 389
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe33" type="ColorRect" parent="Neon"]
+offset_left = 396
+offset_top = 0
+offset_right = 401
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe34" type="ColorRect" parent="Neon"]
+offset_left = 408
+offset_top = 0
+offset_right = 413
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe35" type="ColorRect" parent="Neon"]
+offset_left = 420
+offset_top = 0
+offset_right = 425
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe36" type="ColorRect" parent="Neon"]
+offset_left = 432
+offset_top = 0
+offset_right = 437
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe37" type="ColorRect" parent="Neon"]
+offset_left = 444
+offset_top = 0
+offset_right = 449
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe38" type="ColorRect" parent="Neon"]
+offset_left = 456
+offset_top = 0
+offset_right = 461
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe39" type="ColorRect" parent="Neon"]
+offset_left = 468
+offset_top = 0
+offset_right = 473
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe40" type="ColorRect" parent="Neon"]
+offset_left = 480
+offset_top = 0
+offset_right = 485
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe41" type="ColorRect" parent="Neon"]
+offset_left = 492
+offset_top = 0
+offset_right = 497
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal0Stripe42" type="ColorRect" parent="Neon"]
+offset_left = 504
+offset_top = 0
+offset_right = 509
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1" type="ColorRect" parent="Neon"]
+offset_left = 0
+offset_top = 718
+offset_right = 512
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.165, 0.15, 0.22, 1)
+
+[node name="Seal1Stripe0" type="ColorRect" parent="Neon"]
+offset_left = 0
+offset_top = 718
+offset_right = 5
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe1" type="ColorRect" parent="Neon"]
+offset_left = 12
+offset_top = 718
+offset_right = 17
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe2" type="ColorRect" parent="Neon"]
+offset_left = 24
+offset_top = 718
+offset_right = 29
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe3" type="ColorRect" parent="Neon"]
+offset_left = 36
+offset_top = 718
+offset_right = 41
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe4" type="ColorRect" parent="Neon"]
+offset_left = 48
+offset_top = 718
+offset_right = 53
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe5" type="ColorRect" parent="Neon"]
+offset_left = 60
+offset_top = 718
+offset_right = 65
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe6" type="ColorRect" parent="Neon"]
+offset_left = 72
+offset_top = 718
+offset_right = 77
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe7" type="ColorRect" parent="Neon"]
+offset_left = 84
+offset_top = 718
+offset_right = 89
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe8" type="ColorRect" parent="Neon"]
+offset_left = 96
+offset_top = 718
+offset_right = 101
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe9" type="ColorRect" parent="Neon"]
+offset_left = 108
+offset_top = 718
+offset_right = 113
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe10" type="ColorRect" parent="Neon"]
+offset_left = 120
+offset_top = 718
+offset_right = 125
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe11" type="ColorRect" parent="Neon"]
+offset_left = 132
+offset_top = 718
+offset_right = 137
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe12" type="ColorRect" parent="Neon"]
+offset_left = 144
+offset_top = 718
+offset_right = 149
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe13" type="ColorRect" parent="Neon"]
+offset_left = 156
+offset_top = 718
+offset_right = 161
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe14" type="ColorRect" parent="Neon"]
+offset_left = 168
+offset_top = 718
+offset_right = 173
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe15" type="ColorRect" parent="Neon"]
+offset_left = 180
+offset_top = 718
+offset_right = 185
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe16" type="ColorRect" parent="Neon"]
+offset_left = 192
+offset_top = 718
+offset_right = 197
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe17" type="ColorRect" parent="Neon"]
+offset_left = 204
+offset_top = 718
+offset_right = 209
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe18" type="ColorRect" parent="Neon"]
+offset_left = 216
+offset_top = 718
+offset_right = 221
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe19" type="ColorRect" parent="Neon"]
+offset_left = 228
+offset_top = 718
+offset_right = 233
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe20" type="ColorRect" parent="Neon"]
+offset_left = 240
+offset_top = 718
+offset_right = 245
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe21" type="ColorRect" parent="Neon"]
+offset_left = 252
+offset_top = 718
+offset_right = 257
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe22" type="ColorRect" parent="Neon"]
+offset_left = 264
+offset_top = 718
+offset_right = 269
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe23" type="ColorRect" parent="Neon"]
+offset_left = 276
+offset_top = 718
+offset_right = 281
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe24" type="ColorRect" parent="Neon"]
+offset_left = 288
+offset_top = 718
+offset_right = 293
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe25" type="ColorRect" parent="Neon"]
+offset_left = 300
+offset_top = 718
+offset_right = 305
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe26" type="ColorRect" parent="Neon"]
+offset_left = 312
+offset_top = 718
+offset_right = 317
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe27" type="ColorRect" parent="Neon"]
+offset_left = 324
+offset_top = 718
+offset_right = 329
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe28" type="ColorRect" parent="Neon"]
+offset_left = 336
+offset_top = 718
+offset_right = 341
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe29" type="ColorRect" parent="Neon"]
+offset_left = 348
+offset_top = 718
+offset_right = 353
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe30" type="ColorRect" parent="Neon"]
+offset_left = 360
+offset_top = 718
+offset_right = 365
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe31" type="ColorRect" parent="Neon"]
+offset_left = 372
+offset_top = 718
+offset_right = 377
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe32" type="ColorRect" parent="Neon"]
+offset_left = 384
+offset_top = 718
+offset_right = 389
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe33" type="ColorRect" parent="Neon"]
+offset_left = 396
+offset_top = 718
+offset_right = 401
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe34" type="ColorRect" parent="Neon"]
+offset_left = 408
+offset_top = 718
+offset_right = 413
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe35" type="ColorRect" parent="Neon"]
+offset_left = 420
+offset_top = 718
+offset_right = 425
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe36" type="ColorRect" parent="Neon"]
+offset_left = 432
+offset_top = 718
+offset_right = 437
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe37" type="ColorRect" parent="Neon"]
+offset_left = 444
+offset_top = 718
+offset_right = 449
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe38" type="ColorRect" parent="Neon"]
+offset_left = 456
+offset_top = 718
+offset_right = 461
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe39" type="ColorRect" parent="Neon"]
+offset_left = 468
+offset_top = 718
+offset_right = 473
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe40" type="ColorRect" parent="Neon"]
+offset_left = 480
+offset_top = 718
+offset_right = 485
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe41" type="ColorRect" parent="Neon"]
+offset_left = 492
+offset_top = 718
+offset_right = 497
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Seal1Stripe42" type="ColorRect" parent="Neon"]
+offset_left = 504
+offset_top = 718
+offset_right = 509
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.086, 0.075, 0.12, 1)
+
+[node name="Art" type="TextureRect" parent="Neon"]
+offset_left = 34
+offset_top = 196
+offset_right = 478
+offset_bottom = 640
+rotation = 0.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Band" type="Line2D" parent="Neon"]
+points = PackedVector2Array(34.0, 196.0, 478.0, 196.0, 478.0, 640.0, 34.0, 640.0)
+closed = true
+width = 26
+default_color = Color(0.043, 0.035, 0.075, 1)
+joint_mode = 0
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Tube" type="Node2D" parent="Neon"]
+metadata/paint = "neon"
+
+[node name="Glow0" type="Line2D" parent="Neon/Tube"]
+points = PackedVector2Array(438.0, 196.0, 448.4, 197.4, 458.0, 201.4, 466.3, 207.7, 472.6, 216.0, 476.6, 225.6, 478.0, 236.0, 478.0, 600.0, 476.6, 610.4, 472.6, 620.0, 466.3, 628.3, 458.0, 634.6, 448.4, 638.6, 438.0, 640.0, 74.0, 640.0, 63.6, 638.6, 54.0, 634.6, 45.7, 628.3, 39.4, 620.0, 35.4, 610.4, 34.0, 600.0, 34.0, 236.0, 35.4, 225.6, 39.4, 216.0, 45.7, 207.7, 54.0, 201.4, 63.6, 197.4, 74.0, 196.0)
+closed = true
+width = 38
+default_color = Color(1, 1, 1, 0.10)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Glow1" type="Line2D" parent="Neon/Tube"]
+points = PackedVector2Array(438.0, 196.0, 448.4, 197.4, 458.0, 201.4, 466.3, 207.7, 472.6, 216.0, 476.6, 225.6, 478.0, 236.0, 478.0, 600.0, 476.6, 610.4, 472.6, 620.0, 466.3, 628.3, 458.0, 634.6, 448.4, 638.6, 438.0, 640.0, 74.0, 640.0, 63.6, 638.6, 54.0, 634.6, 45.7, 628.3, 39.4, 620.0, 35.4, 610.4, 34.0, 600.0, 34.0, 236.0, 35.4, 225.6, 39.4, 216.0, 45.7, 207.7, 54.0, 201.4, 63.6, 197.4, 74.0, 196.0)
+closed = true
+width = 27
+default_color = Color(1, 1, 1, 0.16)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Glow2" type="Line2D" parent="Neon/Tube"]
+points = PackedVector2Array(438.0, 196.0, 448.4, 197.4, 458.0, 201.4, 466.3, 207.7, 472.6, 216.0, 476.6, 225.6, 478.0, 236.0, 478.0, 600.0, 476.6, 610.4, 472.6, 620.0, 466.3, 628.3, 458.0, 634.6, 448.4, 638.6, 438.0, 640.0, 74.0, 640.0, 63.6, 638.6, 54.0, 634.6, 45.7, 628.3, 39.4, 620.0, 35.4, 610.4, 34.0, 600.0, 34.0, 236.0, 35.4, 225.6, 39.4, 216.0, 45.7, 207.7, 54.0, 201.4, 63.6, 197.4, 74.0, 196.0)
+closed = true
+width = 18
+default_color = Color(1, 1, 1, 0.30)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Glow3" type="Line2D" parent="Neon/Tube"]
+points = PackedVector2Array(438.0, 196.0, 448.4, 197.4, 458.0, 201.4, 466.3, 207.7, 472.6, 216.0, 476.6, 225.6, 478.0, 236.0, 478.0, 600.0, 476.6, 610.4, 472.6, 620.0, 466.3, 628.3, 458.0, 634.6, 448.4, 638.6, 438.0, 640.0, 74.0, 640.0, 63.6, 638.6, 54.0, 634.6, 45.7, 628.3, 39.4, 620.0, 35.4, 610.4, 34.0, 600.0, 34.0, 236.0, 35.4, 225.6, 39.4, 216.0, 45.7, 207.7, 54.0, 201.4, 63.6, 197.4, 74.0, 196.0)
+closed = true
+width = 12
+default_color = Color(1, 1, 1, 0.80)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Core" type="Line2D" parent="Neon"]
+points = PackedVector2Array(438.0, 196.0, 448.4, 197.4, 458.0, 201.4, 466.3, 207.7, 472.6, 216.0, 476.6, 225.6, 478.0, 236.0, 478.0, 600.0, 476.6, 610.4, 472.6, 620.0, 466.3, 628.3, 458.0, 634.6, 448.4, 638.6, 438.0, 640.0, 74.0, 640.0, 63.6, 638.6, 54.0, 634.6, 45.7, 628.3, 39.4, 620.0, 35.4, 610.4, 34.0, 600.0, 34.0, 236.0, 35.4, 225.6, 39.4, 216.0, 45.7, 207.7, 54.0, 201.4, 63.6, 197.4, 74.0, 196.0)
+closed = true
+width = 5
+default_color = Color(1, 1, 1, 0.85)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Name1" type="Label" parent="Neon"]
+offset_left = 24
+offset_top = 50
+offset_right = 488
+offset_bottom = 126
+rotation = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.5)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("SystemFont_0")
+theme_override_font_sizes/font_size = 60
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/paint = "neon_text"
+
+[node name="Name2" type="Label" parent="Neon"]
+offset_left = 24
+offset_top = 120
+offset_right = 488
+offset_bottom = 180
+rotation = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.5)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("SystemFont_0")
+theme_override_font_sizes/font_size = 42
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/paint = "neon_text"
+
+[node name="Count" type="Label" parent="Neon"]
+offset_left = 24
+offset_top = 656
+offset_right = 488
+offset_bottom = 706
+rotation = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.5)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = SubResource("SystemFont_0")
+theme_override_font_sizes/font_size = 26
+text = "5 CARTE"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/paint = "neon_text"
+
+[node name="Museum" type="Control" parent="."]
+editor_description = "Museo: busta di velluto scuro decorata, cornice d'oro e ceralacca."
+offset_right = 512
+offset_bottom = 752
+mouse_filter = 2
+visible = false
+
+[node name="Velvet" type="ColorRect" parent="Museum"]
+offset_left = 0
+offset_top = 0
+offset_right = 512
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.24, 0.12, 0.2, 1)
+metadata/paint = "velvet"
+
+[node name="Dot0_0" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(22.0, 10.0, 24.5, 17.5, 32.0, 20.0, 24.5, 22.5, 22.0, 30.0, 19.5, 22.5, 12.0, 20.0, 19.5, 17.5)
+
+[node name="Dot0_1" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(43.0, 53.0, 45.5, 60.5, 53.0, 63.0, 45.5, 65.5, 43.0, 73.0, 40.5, 65.5, 33.0, 63.0, 40.5, 60.5)
+
+[node name="Dot0_2" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(22.0, 96.0, 24.5, 103.5, 32.0, 106.0, 24.5, 108.5, 22.0, 116.0, 19.5, 108.5, 12.0, 106.0, 19.5, 103.5)
+
+[node name="Dot0_3" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(43.0, 139.0, 45.5, 146.5, 53.0, 149.0, 45.5, 151.5, 43.0, 159.0, 40.5, 151.5, 33.0, 149.0, 40.5, 146.5)
+
+[node name="Dot0_4" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(22.0, 182.0, 24.5, 189.5, 32.0, 192.0, 24.5, 194.5, 22.0, 202.0, 19.5, 194.5, 12.0, 192.0, 19.5, 189.5)
+
+[node name="Dot0_5" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(43.0, 225.0, 45.5, 232.5, 53.0, 235.0, 45.5, 237.5, 43.0, 245.0, 40.5, 237.5, 33.0, 235.0, 40.5, 232.5)
+
+[node name="Dot0_6" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(22.0, 268.0, 24.5, 275.5, 32.0, 278.0, 24.5, 280.5, 22.0, 288.0, 19.5, 280.5, 12.0, 278.0, 19.5, 275.5)
+
+[node name="Dot0_7" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(43.0, 311.0, 45.5, 318.5, 53.0, 321.0, 45.5, 323.5, 43.0, 331.0, 40.5, 323.5, 33.0, 321.0, 40.5, 318.5)
+
+[node name="Dot0_8" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(22.0, 354.0, 24.5, 361.5, 32.0, 364.0, 24.5, 366.5, 22.0, 374.0, 19.5, 366.5, 12.0, 364.0, 19.5, 361.5)
+
+[node name="Dot0_9" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(43.0, 397.0, 45.5, 404.5, 53.0, 407.0, 45.5, 409.5, 43.0, 417.0, 40.5, 409.5, 33.0, 407.0, 40.5, 404.5)
+
+[node name="Dot0_10" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(22.0, 440.0, 24.5, 447.5, 32.0, 450.0, 24.5, 452.5, 22.0, 460.0, 19.5, 452.5, 12.0, 450.0, 19.5, 447.5)
+
+[node name="Dot0_11" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(43.0, 483.0, 45.5, 490.5, 53.0, 493.0, 45.5, 495.5, 43.0, 503.0, 40.5, 495.5, 33.0, 493.0, 40.5, 490.5)
+
+[node name="Dot0_12" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(22.0, 526.0, 24.5, 533.5, 32.0, 536.0, 24.5, 538.5, 22.0, 546.0, 19.5, 538.5, 12.0, 536.0, 19.5, 533.5)
+
+[node name="Dot0_13" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(43.0, 569.0, 45.5, 576.5, 53.0, 579.0, 45.5, 581.5, 43.0, 589.0, 40.5, 581.5, 33.0, 579.0, 40.5, 576.5)
+
+[node name="Dot0_14" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(22.0, 612.0, 24.5, 619.5, 32.0, 622.0, 24.5, 624.5, 22.0, 632.0, 19.5, 624.5, 12.0, 622.0, 19.5, 619.5)
+
+[node name="Dot0_15" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(43.0, 655.0, 45.5, 662.5, 53.0, 665.0, 45.5, 667.5, 43.0, 675.0, 40.5, 667.5, 33.0, 665.0, 40.5, 662.5)
+
+[node name="Dot0_16" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(22.0, 698.0, 24.5, 705.5, 32.0, 708.0, 24.5, 710.5, 22.0, 718.0, 19.5, 710.5, 12.0, 708.0, 19.5, 705.5)
+
+[node name="Dot0_17" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(43.0, 741.0, 45.5, 748.5, 53.0, 751.0, 45.5, 753.5, 43.0, 761.0, 40.5, 753.5, 33.0, 751.0, 40.5, 748.5)
+
+[node name="Dot1_0" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(65.0, 10.0, 67.5, 17.5, 75.0, 20.0, 67.5, 22.5, 65.0, 30.0, 62.5, 22.5, 55.0, 20.0, 62.5, 17.5)
+
+[node name="Dot1_1" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(86.0, 53.0, 88.5, 60.5, 96.0, 63.0, 88.5, 65.5, 86.0, 73.0, 83.5, 65.5, 76.0, 63.0, 83.5, 60.5)
+
+[node name="Dot1_2" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(65.0, 96.0, 67.5, 103.5, 75.0, 106.0, 67.5, 108.5, 65.0, 116.0, 62.5, 108.5, 55.0, 106.0, 62.5, 103.5)
+
+[node name="Dot1_3" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(86.0, 139.0, 88.5, 146.5, 96.0, 149.0, 88.5, 151.5, 86.0, 159.0, 83.5, 151.5, 76.0, 149.0, 83.5, 146.5)
+
+[node name="Dot1_4" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(65.0, 182.0, 67.5, 189.5, 75.0, 192.0, 67.5, 194.5, 65.0, 202.0, 62.5, 194.5, 55.0, 192.0, 62.5, 189.5)
+
+[node name="Dot1_5" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(86.0, 225.0, 88.5, 232.5, 96.0, 235.0, 88.5, 237.5, 86.0, 245.0, 83.5, 237.5, 76.0, 235.0, 83.5, 232.5)
+
+[node name="Dot1_6" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(65.0, 268.0, 67.5, 275.5, 75.0, 278.0, 67.5, 280.5, 65.0, 288.0, 62.5, 280.5, 55.0, 278.0, 62.5, 275.5)
+
+[node name="Dot1_7" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(86.0, 311.0, 88.5, 318.5, 96.0, 321.0, 88.5, 323.5, 86.0, 331.0, 83.5, 323.5, 76.0, 321.0, 83.5, 318.5)
+
+[node name="Dot1_8" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(65.0, 354.0, 67.5, 361.5, 75.0, 364.0, 67.5, 366.5, 65.0, 374.0, 62.5, 366.5, 55.0, 364.0, 62.5, 361.5)
+
+[node name="Dot1_9" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(86.0, 397.0, 88.5, 404.5, 96.0, 407.0, 88.5, 409.5, 86.0, 417.0, 83.5, 409.5, 76.0, 407.0, 83.5, 404.5)
+
+[node name="Dot1_10" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(65.0, 440.0, 67.5, 447.5, 75.0, 450.0, 67.5, 452.5, 65.0, 460.0, 62.5, 452.5, 55.0, 450.0, 62.5, 447.5)
+
+[node name="Dot1_11" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(86.0, 483.0, 88.5, 490.5, 96.0, 493.0, 88.5, 495.5, 86.0, 503.0, 83.5, 495.5, 76.0, 493.0, 83.5, 490.5)
+
+[node name="Dot1_12" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(65.0, 526.0, 67.5, 533.5, 75.0, 536.0, 67.5, 538.5, 65.0, 546.0, 62.5, 538.5, 55.0, 536.0, 62.5, 533.5)
+
+[node name="Dot1_13" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(86.0, 569.0, 88.5, 576.5, 96.0, 579.0, 88.5, 581.5, 86.0, 589.0, 83.5, 581.5, 76.0, 579.0, 83.5, 576.5)
+
+[node name="Dot1_14" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(65.0, 612.0, 67.5, 619.5, 75.0, 622.0, 67.5, 624.5, 65.0, 632.0, 62.5, 624.5, 55.0, 622.0, 62.5, 619.5)
+
+[node name="Dot1_15" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(86.0, 655.0, 88.5, 662.5, 96.0, 665.0, 88.5, 667.5, 86.0, 675.0, 83.5, 667.5, 76.0, 665.0, 83.5, 662.5)
+
+[node name="Dot1_16" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(65.0, 698.0, 67.5, 705.5, 75.0, 708.0, 67.5, 710.5, 65.0, 718.0, 62.5, 710.5, 55.0, 708.0, 62.5, 705.5)
+
+[node name="Dot1_17" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(86.0, 741.0, 88.5, 748.5, 96.0, 751.0, 88.5, 753.5, 86.0, 761.0, 83.5, 753.5, 76.0, 751.0, 83.5, 748.5)
+
+[node name="Dot2_0" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(108.0, 10.0, 110.5, 17.5, 118.0, 20.0, 110.5, 22.5, 108.0, 30.0, 105.5, 22.5, 98.0, 20.0, 105.5, 17.5)
+
+[node name="Dot2_1" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(129.0, 53.0, 131.5, 60.5, 139.0, 63.0, 131.5, 65.5, 129.0, 73.0, 126.5, 65.5, 119.0, 63.0, 126.5, 60.5)
+
+[node name="Dot2_2" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(108.0, 96.0, 110.5, 103.5, 118.0, 106.0, 110.5, 108.5, 108.0, 116.0, 105.5, 108.5, 98.0, 106.0, 105.5, 103.5)
+
+[node name="Dot2_3" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(129.0, 139.0, 131.5, 146.5, 139.0, 149.0, 131.5, 151.5, 129.0, 159.0, 126.5, 151.5, 119.0, 149.0, 126.5, 146.5)
+
+[node name="Dot2_4" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(108.0, 182.0, 110.5, 189.5, 118.0, 192.0, 110.5, 194.5, 108.0, 202.0, 105.5, 194.5, 98.0, 192.0, 105.5, 189.5)
+
+[node name="Dot2_5" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(129.0, 225.0, 131.5, 232.5, 139.0, 235.0, 131.5, 237.5, 129.0, 245.0, 126.5, 237.5, 119.0, 235.0, 126.5, 232.5)
+
+[node name="Dot2_6" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(108.0, 268.0, 110.5, 275.5, 118.0, 278.0, 110.5, 280.5, 108.0, 288.0, 105.5, 280.5, 98.0, 278.0, 105.5, 275.5)
+
+[node name="Dot2_7" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(129.0, 311.0, 131.5, 318.5, 139.0, 321.0, 131.5, 323.5, 129.0, 331.0, 126.5, 323.5, 119.0, 321.0, 126.5, 318.5)
+
+[node name="Dot2_8" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(108.0, 354.0, 110.5, 361.5, 118.0, 364.0, 110.5, 366.5, 108.0, 374.0, 105.5, 366.5, 98.0, 364.0, 105.5, 361.5)
+
+[node name="Dot2_9" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(129.0, 397.0, 131.5, 404.5, 139.0, 407.0, 131.5, 409.5, 129.0, 417.0, 126.5, 409.5, 119.0, 407.0, 126.5, 404.5)
+
+[node name="Dot2_10" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(108.0, 440.0, 110.5, 447.5, 118.0, 450.0, 110.5, 452.5, 108.0, 460.0, 105.5, 452.5, 98.0, 450.0, 105.5, 447.5)
+
+[node name="Dot2_11" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(129.0, 483.0, 131.5, 490.5, 139.0, 493.0, 131.5, 495.5, 129.0, 503.0, 126.5, 495.5, 119.0, 493.0, 126.5, 490.5)
+
+[node name="Dot2_12" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(108.0, 526.0, 110.5, 533.5, 118.0, 536.0, 110.5, 538.5, 108.0, 546.0, 105.5, 538.5, 98.0, 536.0, 105.5, 533.5)
+
+[node name="Dot2_13" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(129.0, 569.0, 131.5, 576.5, 139.0, 579.0, 131.5, 581.5, 129.0, 589.0, 126.5, 581.5, 119.0, 579.0, 126.5, 576.5)
+
+[node name="Dot2_14" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(108.0, 612.0, 110.5, 619.5, 118.0, 622.0, 110.5, 624.5, 108.0, 632.0, 105.5, 624.5, 98.0, 622.0, 105.5, 619.5)
+
+[node name="Dot2_15" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(129.0, 655.0, 131.5, 662.5, 139.0, 665.0, 131.5, 667.5, 129.0, 675.0, 126.5, 667.5, 119.0, 665.0, 126.5, 662.5)
+
+[node name="Dot2_16" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(108.0, 698.0, 110.5, 705.5, 118.0, 708.0, 110.5, 710.5, 108.0, 718.0, 105.5, 710.5, 98.0, 708.0, 105.5, 705.5)
+
+[node name="Dot2_17" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(129.0, 741.0, 131.5, 748.5, 139.0, 751.0, 131.5, 753.5, 129.0, 761.0, 126.5, 753.5, 119.0, 751.0, 126.5, 748.5)
+
+[node name="Dot3_0" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(151.0, 10.0, 153.5, 17.5, 161.0, 20.0, 153.5, 22.5, 151.0, 30.0, 148.5, 22.5, 141.0, 20.0, 148.5, 17.5)
+
+[node name="Dot3_1" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(172.0, 53.0, 174.5, 60.5, 182.0, 63.0, 174.5, 65.5, 172.0, 73.0, 169.5, 65.5, 162.0, 63.0, 169.5, 60.5)
+
+[node name="Dot3_2" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(151.0, 96.0, 153.5, 103.5, 161.0, 106.0, 153.5, 108.5, 151.0, 116.0, 148.5, 108.5, 141.0, 106.0, 148.5, 103.5)
+
+[node name="Dot3_3" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(172.0, 139.0, 174.5, 146.5, 182.0, 149.0, 174.5, 151.5, 172.0, 159.0, 169.5, 151.5, 162.0, 149.0, 169.5, 146.5)
+
+[node name="Dot3_4" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(151.0, 182.0, 153.5, 189.5, 161.0, 192.0, 153.5, 194.5, 151.0, 202.0, 148.5, 194.5, 141.0, 192.0, 148.5, 189.5)
+
+[node name="Dot3_5" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(172.0, 225.0, 174.5, 232.5, 182.0, 235.0, 174.5, 237.5, 172.0, 245.0, 169.5, 237.5, 162.0, 235.0, 169.5, 232.5)
+
+[node name="Dot3_6" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(151.0, 268.0, 153.5, 275.5, 161.0, 278.0, 153.5, 280.5, 151.0, 288.0, 148.5, 280.5, 141.0, 278.0, 148.5, 275.5)
+
+[node name="Dot3_7" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(172.0, 311.0, 174.5, 318.5, 182.0, 321.0, 174.5, 323.5, 172.0, 331.0, 169.5, 323.5, 162.0, 321.0, 169.5, 318.5)
+
+[node name="Dot3_8" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(151.0, 354.0, 153.5, 361.5, 161.0, 364.0, 153.5, 366.5, 151.0, 374.0, 148.5, 366.5, 141.0, 364.0, 148.5, 361.5)
+
+[node name="Dot3_9" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(172.0, 397.0, 174.5, 404.5, 182.0, 407.0, 174.5, 409.5, 172.0, 417.0, 169.5, 409.5, 162.0, 407.0, 169.5, 404.5)
+
+[node name="Dot3_10" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(151.0, 440.0, 153.5, 447.5, 161.0, 450.0, 153.5, 452.5, 151.0, 460.0, 148.5, 452.5, 141.0, 450.0, 148.5, 447.5)
+
+[node name="Dot3_11" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(172.0, 483.0, 174.5, 490.5, 182.0, 493.0, 174.5, 495.5, 172.0, 503.0, 169.5, 495.5, 162.0, 493.0, 169.5, 490.5)
+
+[node name="Dot3_12" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(151.0, 526.0, 153.5, 533.5, 161.0, 536.0, 153.5, 538.5, 151.0, 546.0, 148.5, 538.5, 141.0, 536.0, 148.5, 533.5)
+
+[node name="Dot3_13" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(172.0, 569.0, 174.5, 576.5, 182.0, 579.0, 174.5, 581.5, 172.0, 589.0, 169.5, 581.5, 162.0, 579.0, 169.5, 576.5)
+
+[node name="Dot3_14" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(151.0, 612.0, 153.5, 619.5, 161.0, 622.0, 153.5, 624.5, 151.0, 632.0, 148.5, 624.5, 141.0, 622.0, 148.5, 619.5)
+
+[node name="Dot3_15" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(172.0, 655.0, 174.5, 662.5, 182.0, 665.0, 174.5, 667.5, 172.0, 675.0, 169.5, 667.5, 162.0, 665.0, 169.5, 662.5)
+
+[node name="Dot3_16" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(151.0, 698.0, 153.5, 705.5, 161.0, 708.0, 153.5, 710.5, 151.0, 718.0, 148.5, 710.5, 141.0, 708.0, 148.5, 705.5)
+
+[node name="Dot3_17" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(172.0, 741.0, 174.5, 748.5, 182.0, 751.0, 174.5, 753.5, 172.0, 761.0, 169.5, 753.5, 162.0, 751.0, 169.5, 748.5)
+
+[node name="Dot4_0" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(194.0, 10.0, 196.5, 17.5, 204.0, 20.0, 196.5, 22.5, 194.0, 30.0, 191.5, 22.5, 184.0, 20.0, 191.5, 17.5)
+
+[node name="Dot4_1" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(215.0, 53.0, 217.5, 60.5, 225.0, 63.0, 217.5, 65.5, 215.0, 73.0, 212.5, 65.5, 205.0, 63.0, 212.5, 60.5)
+
+[node name="Dot4_2" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(194.0, 96.0, 196.5, 103.5, 204.0, 106.0, 196.5, 108.5, 194.0, 116.0, 191.5, 108.5, 184.0, 106.0, 191.5, 103.5)
+
+[node name="Dot4_3" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(215.0, 139.0, 217.5, 146.5, 225.0, 149.0, 217.5, 151.5, 215.0, 159.0, 212.5, 151.5, 205.0, 149.0, 212.5, 146.5)
+
+[node name="Dot4_4" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(194.0, 182.0, 196.5, 189.5, 204.0, 192.0, 196.5, 194.5, 194.0, 202.0, 191.5, 194.5, 184.0, 192.0, 191.5, 189.5)
+
+[node name="Dot4_5" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(215.0, 225.0, 217.5, 232.5, 225.0, 235.0, 217.5, 237.5, 215.0, 245.0, 212.5, 237.5, 205.0, 235.0, 212.5, 232.5)
+
+[node name="Dot4_6" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(194.0, 268.0, 196.5, 275.5, 204.0, 278.0, 196.5, 280.5, 194.0, 288.0, 191.5, 280.5, 184.0, 278.0, 191.5, 275.5)
+
+[node name="Dot4_7" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(215.0, 311.0, 217.5, 318.5, 225.0, 321.0, 217.5, 323.5, 215.0, 331.0, 212.5, 323.5, 205.0, 321.0, 212.5, 318.5)
+
+[node name="Dot4_8" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(194.0, 354.0, 196.5, 361.5, 204.0, 364.0, 196.5, 366.5, 194.0, 374.0, 191.5, 366.5, 184.0, 364.0, 191.5, 361.5)
+
+[node name="Dot4_9" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(215.0, 397.0, 217.5, 404.5, 225.0, 407.0, 217.5, 409.5, 215.0, 417.0, 212.5, 409.5, 205.0, 407.0, 212.5, 404.5)
+
+[node name="Dot4_10" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(194.0, 440.0, 196.5, 447.5, 204.0, 450.0, 196.5, 452.5, 194.0, 460.0, 191.5, 452.5, 184.0, 450.0, 191.5, 447.5)
+
+[node name="Dot4_11" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(215.0, 483.0, 217.5, 490.5, 225.0, 493.0, 217.5, 495.5, 215.0, 503.0, 212.5, 495.5, 205.0, 493.0, 212.5, 490.5)
+
+[node name="Dot4_12" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(194.0, 526.0, 196.5, 533.5, 204.0, 536.0, 196.5, 538.5, 194.0, 546.0, 191.5, 538.5, 184.0, 536.0, 191.5, 533.5)
+
+[node name="Dot4_13" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(215.0, 569.0, 217.5, 576.5, 225.0, 579.0, 217.5, 581.5, 215.0, 589.0, 212.5, 581.5, 205.0, 579.0, 212.5, 576.5)
+
+[node name="Dot4_14" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(194.0, 612.0, 196.5, 619.5, 204.0, 622.0, 196.5, 624.5, 194.0, 632.0, 191.5, 624.5, 184.0, 622.0, 191.5, 619.5)
+
+[node name="Dot4_15" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(215.0, 655.0, 217.5, 662.5, 225.0, 665.0, 217.5, 667.5, 215.0, 675.0, 212.5, 667.5, 205.0, 665.0, 212.5, 662.5)
+
+[node name="Dot4_16" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(194.0, 698.0, 196.5, 705.5, 204.0, 708.0, 196.5, 710.5, 194.0, 718.0, 191.5, 710.5, 184.0, 708.0, 191.5, 705.5)
+
+[node name="Dot4_17" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(215.0, 741.0, 217.5, 748.5, 225.0, 751.0, 217.5, 753.5, 215.0, 761.0, 212.5, 753.5, 205.0, 751.0, 212.5, 748.5)
+
+[node name="Dot5_0" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(237.0, 10.0, 239.5, 17.5, 247.0, 20.0, 239.5, 22.5, 237.0, 30.0, 234.5, 22.5, 227.0, 20.0, 234.5, 17.5)
+
+[node name="Dot5_1" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(258.0, 53.0, 260.5, 60.5, 268.0, 63.0, 260.5, 65.5, 258.0, 73.0, 255.5, 65.5, 248.0, 63.0, 255.5, 60.5)
+
+[node name="Dot5_2" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(237.0, 96.0, 239.5, 103.5, 247.0, 106.0, 239.5, 108.5, 237.0, 116.0, 234.5, 108.5, 227.0, 106.0, 234.5, 103.5)
+
+[node name="Dot5_3" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(258.0, 139.0, 260.5, 146.5, 268.0, 149.0, 260.5, 151.5, 258.0, 159.0, 255.5, 151.5, 248.0, 149.0, 255.5, 146.5)
+
+[node name="Dot5_4" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(237.0, 182.0, 239.5, 189.5, 247.0, 192.0, 239.5, 194.5, 237.0, 202.0, 234.5, 194.5, 227.0, 192.0, 234.5, 189.5)
+
+[node name="Dot5_5" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(258.0, 225.0, 260.5, 232.5, 268.0, 235.0, 260.5, 237.5, 258.0, 245.0, 255.5, 237.5, 248.0, 235.0, 255.5, 232.5)
+
+[node name="Dot5_6" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(237.0, 268.0, 239.5, 275.5, 247.0, 278.0, 239.5, 280.5, 237.0, 288.0, 234.5, 280.5, 227.0, 278.0, 234.5, 275.5)
+
+[node name="Dot5_7" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(258.0, 311.0, 260.5, 318.5, 268.0, 321.0, 260.5, 323.5, 258.0, 331.0, 255.5, 323.5, 248.0, 321.0, 255.5, 318.5)
+
+[node name="Dot5_8" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(237.0, 354.0, 239.5, 361.5, 247.0, 364.0, 239.5, 366.5, 237.0, 374.0, 234.5, 366.5, 227.0, 364.0, 234.5, 361.5)
+
+[node name="Dot5_9" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(258.0, 397.0, 260.5, 404.5, 268.0, 407.0, 260.5, 409.5, 258.0, 417.0, 255.5, 409.5, 248.0, 407.0, 255.5, 404.5)
+
+[node name="Dot5_10" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(237.0, 440.0, 239.5, 447.5, 247.0, 450.0, 239.5, 452.5, 237.0, 460.0, 234.5, 452.5, 227.0, 450.0, 234.5, 447.5)
+
+[node name="Dot5_11" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(258.0, 483.0, 260.5, 490.5, 268.0, 493.0, 260.5, 495.5, 258.0, 503.0, 255.5, 495.5, 248.0, 493.0, 255.5, 490.5)
+
+[node name="Dot5_12" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(237.0, 526.0, 239.5, 533.5, 247.0, 536.0, 239.5, 538.5, 237.0, 546.0, 234.5, 538.5, 227.0, 536.0, 234.5, 533.5)
+
+[node name="Dot5_13" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(258.0, 569.0, 260.5, 576.5, 268.0, 579.0, 260.5, 581.5, 258.0, 589.0, 255.5, 581.5, 248.0, 579.0, 255.5, 576.5)
+
+[node name="Dot5_14" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(237.0, 612.0, 239.5, 619.5, 247.0, 622.0, 239.5, 624.5, 237.0, 632.0, 234.5, 624.5, 227.0, 622.0, 234.5, 619.5)
+
+[node name="Dot5_15" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(258.0, 655.0, 260.5, 662.5, 268.0, 665.0, 260.5, 667.5, 258.0, 675.0, 255.5, 667.5, 248.0, 665.0, 255.5, 662.5)
+
+[node name="Dot5_16" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(237.0, 698.0, 239.5, 705.5, 247.0, 708.0, 239.5, 710.5, 237.0, 718.0, 234.5, 710.5, 227.0, 708.0, 234.5, 705.5)
+
+[node name="Dot5_17" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(258.0, 741.0, 260.5, 748.5, 268.0, 751.0, 260.5, 753.5, 258.0, 761.0, 255.5, 753.5, 248.0, 751.0, 255.5, 748.5)
+
+[node name="Dot6_0" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(280.0, 10.0, 282.5, 17.5, 290.0, 20.0, 282.5, 22.5, 280.0, 30.0, 277.5, 22.5, 270.0, 20.0, 277.5, 17.5)
+
+[node name="Dot6_1" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(301.0, 53.0, 303.5, 60.5, 311.0, 63.0, 303.5, 65.5, 301.0, 73.0, 298.5, 65.5, 291.0, 63.0, 298.5, 60.5)
+
+[node name="Dot6_2" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(280.0, 96.0, 282.5, 103.5, 290.0, 106.0, 282.5, 108.5, 280.0, 116.0, 277.5, 108.5, 270.0, 106.0, 277.5, 103.5)
+
+[node name="Dot6_3" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(301.0, 139.0, 303.5, 146.5, 311.0, 149.0, 303.5, 151.5, 301.0, 159.0, 298.5, 151.5, 291.0, 149.0, 298.5, 146.5)
+
+[node name="Dot6_4" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(280.0, 182.0, 282.5, 189.5, 290.0, 192.0, 282.5, 194.5, 280.0, 202.0, 277.5, 194.5, 270.0, 192.0, 277.5, 189.5)
+
+[node name="Dot6_5" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(301.0, 225.0, 303.5, 232.5, 311.0, 235.0, 303.5, 237.5, 301.0, 245.0, 298.5, 237.5, 291.0, 235.0, 298.5, 232.5)
+
+[node name="Dot6_6" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(280.0, 268.0, 282.5, 275.5, 290.0, 278.0, 282.5, 280.5, 280.0, 288.0, 277.5, 280.5, 270.0, 278.0, 277.5, 275.5)
+
+[node name="Dot6_7" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(301.0, 311.0, 303.5, 318.5, 311.0, 321.0, 303.5, 323.5, 301.0, 331.0, 298.5, 323.5, 291.0, 321.0, 298.5, 318.5)
+
+[node name="Dot6_8" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(280.0, 354.0, 282.5, 361.5, 290.0, 364.0, 282.5, 366.5, 280.0, 374.0, 277.5, 366.5, 270.0, 364.0, 277.5, 361.5)
+
+[node name="Dot6_9" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(301.0, 397.0, 303.5, 404.5, 311.0, 407.0, 303.5, 409.5, 301.0, 417.0, 298.5, 409.5, 291.0, 407.0, 298.5, 404.5)
+
+[node name="Dot6_10" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(280.0, 440.0, 282.5, 447.5, 290.0, 450.0, 282.5, 452.5, 280.0, 460.0, 277.5, 452.5, 270.0, 450.0, 277.5, 447.5)
+
+[node name="Dot6_11" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(301.0, 483.0, 303.5, 490.5, 311.0, 493.0, 303.5, 495.5, 301.0, 503.0, 298.5, 495.5, 291.0, 493.0, 298.5, 490.5)
+
+[node name="Dot6_12" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(280.0, 526.0, 282.5, 533.5, 290.0, 536.0, 282.5, 538.5, 280.0, 546.0, 277.5, 538.5, 270.0, 536.0, 277.5, 533.5)
+
+[node name="Dot6_13" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(301.0, 569.0, 303.5, 576.5, 311.0, 579.0, 303.5, 581.5, 301.0, 589.0, 298.5, 581.5, 291.0, 579.0, 298.5, 576.5)
+
+[node name="Dot6_14" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(280.0, 612.0, 282.5, 619.5, 290.0, 622.0, 282.5, 624.5, 280.0, 632.0, 277.5, 624.5, 270.0, 622.0, 277.5, 619.5)
+
+[node name="Dot6_15" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(301.0, 655.0, 303.5, 662.5, 311.0, 665.0, 303.5, 667.5, 301.0, 675.0, 298.5, 667.5, 291.0, 665.0, 298.5, 662.5)
+
+[node name="Dot6_16" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(280.0, 698.0, 282.5, 705.5, 290.0, 708.0, 282.5, 710.5, 280.0, 718.0, 277.5, 710.5, 270.0, 708.0, 277.5, 705.5)
+
+[node name="Dot6_17" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(301.0, 741.0, 303.5, 748.5, 311.0, 751.0, 303.5, 753.5, 301.0, 761.0, 298.5, 753.5, 291.0, 751.0, 298.5, 748.5)
+
+[node name="Dot7_0" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(323.0, 10.0, 325.5, 17.5, 333.0, 20.0, 325.5, 22.5, 323.0, 30.0, 320.5, 22.5, 313.0, 20.0, 320.5, 17.5)
+
+[node name="Dot7_1" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(344.0, 53.0, 346.5, 60.5, 354.0, 63.0, 346.5, 65.5, 344.0, 73.0, 341.5, 65.5, 334.0, 63.0, 341.5, 60.5)
+
+[node name="Dot7_2" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(323.0, 96.0, 325.5, 103.5, 333.0, 106.0, 325.5, 108.5, 323.0, 116.0, 320.5, 108.5, 313.0, 106.0, 320.5, 103.5)
+
+[node name="Dot7_3" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(344.0, 139.0, 346.5, 146.5, 354.0, 149.0, 346.5, 151.5, 344.0, 159.0, 341.5, 151.5, 334.0, 149.0, 341.5, 146.5)
+
+[node name="Dot7_4" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(323.0, 182.0, 325.5, 189.5, 333.0, 192.0, 325.5, 194.5, 323.0, 202.0, 320.5, 194.5, 313.0, 192.0, 320.5, 189.5)
+
+[node name="Dot7_5" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(344.0, 225.0, 346.5, 232.5, 354.0, 235.0, 346.5, 237.5, 344.0, 245.0, 341.5, 237.5, 334.0, 235.0, 341.5, 232.5)
+
+[node name="Dot7_6" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(323.0, 268.0, 325.5, 275.5, 333.0, 278.0, 325.5, 280.5, 323.0, 288.0, 320.5, 280.5, 313.0, 278.0, 320.5, 275.5)
+
+[node name="Dot7_7" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(344.0, 311.0, 346.5, 318.5, 354.0, 321.0, 346.5, 323.5, 344.0, 331.0, 341.5, 323.5, 334.0, 321.0, 341.5, 318.5)
+
+[node name="Dot7_8" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(323.0, 354.0, 325.5, 361.5, 333.0, 364.0, 325.5, 366.5, 323.0, 374.0, 320.5, 366.5, 313.0, 364.0, 320.5, 361.5)
+
+[node name="Dot7_9" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(344.0, 397.0, 346.5, 404.5, 354.0, 407.0, 346.5, 409.5, 344.0, 417.0, 341.5, 409.5, 334.0, 407.0, 341.5, 404.5)
+
+[node name="Dot7_10" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(323.0, 440.0, 325.5, 447.5, 333.0, 450.0, 325.5, 452.5, 323.0, 460.0, 320.5, 452.5, 313.0, 450.0, 320.5, 447.5)
+
+[node name="Dot7_11" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(344.0, 483.0, 346.5, 490.5, 354.0, 493.0, 346.5, 495.5, 344.0, 503.0, 341.5, 495.5, 334.0, 493.0, 341.5, 490.5)
+
+[node name="Dot7_12" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(323.0, 526.0, 325.5, 533.5, 333.0, 536.0, 325.5, 538.5, 323.0, 546.0, 320.5, 538.5, 313.0, 536.0, 320.5, 533.5)
+
+[node name="Dot7_13" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(344.0, 569.0, 346.5, 576.5, 354.0, 579.0, 346.5, 581.5, 344.0, 589.0, 341.5, 581.5, 334.0, 579.0, 341.5, 576.5)
+
+[node name="Dot7_14" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(323.0, 612.0, 325.5, 619.5, 333.0, 622.0, 325.5, 624.5, 323.0, 632.0, 320.5, 624.5, 313.0, 622.0, 320.5, 619.5)
+
+[node name="Dot7_15" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(344.0, 655.0, 346.5, 662.5, 354.0, 665.0, 346.5, 667.5, 344.0, 675.0, 341.5, 667.5, 334.0, 665.0, 341.5, 662.5)
+
+[node name="Dot7_16" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(323.0, 698.0, 325.5, 705.5, 333.0, 708.0, 325.5, 710.5, 323.0, 718.0, 320.5, 710.5, 313.0, 708.0, 320.5, 705.5)
+
+[node name="Dot7_17" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(344.0, 741.0, 346.5, 748.5, 354.0, 751.0, 346.5, 753.5, 344.0, 761.0, 341.5, 753.5, 334.0, 751.0, 341.5, 748.5)
+
+[node name="Dot8_0" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(366.0, 10.0, 368.5, 17.5, 376.0, 20.0, 368.5, 22.5, 366.0, 30.0, 363.5, 22.5, 356.0, 20.0, 363.5, 17.5)
+
+[node name="Dot8_1" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(387.0, 53.0, 389.5, 60.5, 397.0, 63.0, 389.5, 65.5, 387.0, 73.0, 384.5, 65.5, 377.0, 63.0, 384.5, 60.5)
+
+[node name="Dot8_2" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(366.0, 96.0, 368.5, 103.5, 376.0, 106.0, 368.5, 108.5, 366.0, 116.0, 363.5, 108.5, 356.0, 106.0, 363.5, 103.5)
+
+[node name="Dot8_3" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(387.0, 139.0, 389.5, 146.5, 397.0, 149.0, 389.5, 151.5, 387.0, 159.0, 384.5, 151.5, 377.0, 149.0, 384.5, 146.5)
+
+[node name="Dot8_4" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(366.0, 182.0, 368.5, 189.5, 376.0, 192.0, 368.5, 194.5, 366.0, 202.0, 363.5, 194.5, 356.0, 192.0, 363.5, 189.5)
+
+[node name="Dot8_5" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(387.0, 225.0, 389.5, 232.5, 397.0, 235.0, 389.5, 237.5, 387.0, 245.0, 384.5, 237.5, 377.0, 235.0, 384.5, 232.5)
+
+[node name="Dot8_6" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(366.0, 268.0, 368.5, 275.5, 376.0, 278.0, 368.5, 280.5, 366.0, 288.0, 363.5, 280.5, 356.0, 278.0, 363.5, 275.5)
+
+[node name="Dot8_7" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(387.0, 311.0, 389.5, 318.5, 397.0, 321.0, 389.5, 323.5, 387.0, 331.0, 384.5, 323.5, 377.0, 321.0, 384.5, 318.5)
+
+[node name="Dot8_8" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(366.0, 354.0, 368.5, 361.5, 376.0, 364.0, 368.5, 366.5, 366.0, 374.0, 363.5, 366.5, 356.0, 364.0, 363.5, 361.5)
+
+[node name="Dot8_9" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(387.0, 397.0, 389.5, 404.5, 397.0, 407.0, 389.5, 409.5, 387.0, 417.0, 384.5, 409.5, 377.0, 407.0, 384.5, 404.5)
+
+[node name="Dot8_10" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(366.0, 440.0, 368.5, 447.5, 376.0, 450.0, 368.5, 452.5, 366.0, 460.0, 363.5, 452.5, 356.0, 450.0, 363.5, 447.5)
+
+[node name="Dot8_11" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(387.0, 483.0, 389.5, 490.5, 397.0, 493.0, 389.5, 495.5, 387.0, 503.0, 384.5, 495.5, 377.0, 493.0, 384.5, 490.5)
+
+[node name="Dot8_12" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(366.0, 526.0, 368.5, 533.5, 376.0, 536.0, 368.5, 538.5, 366.0, 546.0, 363.5, 538.5, 356.0, 536.0, 363.5, 533.5)
+
+[node name="Dot8_13" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(387.0, 569.0, 389.5, 576.5, 397.0, 579.0, 389.5, 581.5, 387.0, 589.0, 384.5, 581.5, 377.0, 579.0, 384.5, 576.5)
+
+[node name="Dot8_14" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(366.0, 612.0, 368.5, 619.5, 376.0, 622.0, 368.5, 624.5, 366.0, 632.0, 363.5, 624.5, 356.0, 622.0, 363.5, 619.5)
+
+[node name="Dot8_15" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(387.0, 655.0, 389.5, 662.5, 397.0, 665.0, 389.5, 667.5, 387.0, 675.0, 384.5, 667.5, 377.0, 665.0, 384.5, 662.5)
+
+[node name="Dot8_16" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(366.0, 698.0, 368.5, 705.5, 376.0, 708.0, 368.5, 710.5, 366.0, 718.0, 363.5, 710.5, 356.0, 708.0, 363.5, 705.5)
+
+[node name="Dot8_17" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(387.0, 741.0, 389.5, 748.5, 397.0, 751.0, 389.5, 753.5, 387.0, 761.0, 384.5, 753.5, 377.0, 751.0, 384.5, 748.5)
+
+[node name="Dot9_0" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(409.0, 10.0, 411.5, 17.5, 419.0, 20.0, 411.5, 22.5, 409.0, 30.0, 406.5, 22.5, 399.0, 20.0, 406.5, 17.5)
+
+[node name="Dot9_1" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(430.0, 53.0, 432.5, 60.5, 440.0, 63.0, 432.5, 65.5, 430.0, 73.0, 427.5, 65.5, 420.0, 63.0, 427.5, 60.5)
+
+[node name="Dot9_2" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(409.0, 96.0, 411.5, 103.5, 419.0, 106.0, 411.5, 108.5, 409.0, 116.0, 406.5, 108.5, 399.0, 106.0, 406.5, 103.5)
+
+[node name="Dot9_3" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(430.0, 139.0, 432.5, 146.5, 440.0, 149.0, 432.5, 151.5, 430.0, 159.0, 427.5, 151.5, 420.0, 149.0, 427.5, 146.5)
+
+[node name="Dot9_4" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(409.0, 182.0, 411.5, 189.5, 419.0, 192.0, 411.5, 194.5, 409.0, 202.0, 406.5, 194.5, 399.0, 192.0, 406.5, 189.5)
+
+[node name="Dot9_5" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(430.0, 225.0, 432.5, 232.5, 440.0, 235.0, 432.5, 237.5, 430.0, 245.0, 427.5, 237.5, 420.0, 235.0, 427.5, 232.5)
+
+[node name="Dot9_6" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(409.0, 268.0, 411.5, 275.5, 419.0, 278.0, 411.5, 280.5, 409.0, 288.0, 406.5, 280.5, 399.0, 278.0, 406.5, 275.5)
+
+[node name="Dot9_7" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(430.0, 311.0, 432.5, 318.5, 440.0, 321.0, 432.5, 323.5, 430.0, 331.0, 427.5, 323.5, 420.0, 321.0, 427.5, 318.5)
+
+[node name="Dot9_8" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(409.0, 354.0, 411.5, 361.5, 419.0, 364.0, 411.5, 366.5, 409.0, 374.0, 406.5, 366.5, 399.0, 364.0, 406.5, 361.5)
+
+[node name="Dot9_9" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(430.0, 397.0, 432.5, 404.5, 440.0, 407.0, 432.5, 409.5, 430.0, 417.0, 427.5, 409.5, 420.0, 407.0, 427.5, 404.5)
+
+[node name="Dot9_10" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(409.0, 440.0, 411.5, 447.5, 419.0, 450.0, 411.5, 452.5, 409.0, 460.0, 406.5, 452.5, 399.0, 450.0, 406.5, 447.5)
+
+[node name="Dot9_11" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(430.0, 483.0, 432.5, 490.5, 440.0, 493.0, 432.5, 495.5, 430.0, 503.0, 427.5, 495.5, 420.0, 493.0, 427.5, 490.5)
+
+[node name="Dot9_12" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(409.0, 526.0, 411.5, 533.5, 419.0, 536.0, 411.5, 538.5, 409.0, 546.0, 406.5, 538.5, 399.0, 536.0, 406.5, 533.5)
+
+[node name="Dot9_13" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(430.0, 569.0, 432.5, 576.5, 440.0, 579.0, 432.5, 581.5, 430.0, 589.0, 427.5, 581.5, 420.0, 579.0, 427.5, 576.5)
+
+[node name="Dot9_14" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(409.0, 612.0, 411.5, 619.5, 419.0, 622.0, 411.5, 624.5, 409.0, 632.0, 406.5, 624.5, 399.0, 622.0, 406.5, 619.5)
+
+[node name="Dot9_15" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(430.0, 655.0, 432.5, 662.5, 440.0, 665.0, 432.5, 667.5, 430.0, 675.0, 427.5, 667.5, 420.0, 665.0, 427.5, 662.5)
+
+[node name="Dot9_16" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(409.0, 698.0, 411.5, 705.5, 419.0, 708.0, 411.5, 710.5, 409.0, 718.0, 406.5, 710.5, 399.0, 708.0, 406.5, 705.5)
+
+[node name="Dot9_17" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(430.0, 741.0, 432.5, 748.5, 440.0, 751.0, 432.5, 753.5, 430.0, 761.0, 427.5, 753.5, 420.0, 751.0, 427.5, 748.5)
+
+[node name="Dot10_0" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(452.0, 10.0, 454.5, 17.5, 462.0, 20.0, 454.5, 22.5, 452.0, 30.0, 449.5, 22.5, 442.0, 20.0, 449.5, 17.5)
+
+[node name="Dot10_1" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(473.0, 53.0, 475.5, 60.5, 483.0, 63.0, 475.5, 65.5, 473.0, 73.0, 470.5, 65.5, 463.0, 63.0, 470.5, 60.5)
+
+[node name="Dot10_2" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(452.0, 96.0, 454.5, 103.5, 462.0, 106.0, 454.5, 108.5, 452.0, 116.0, 449.5, 108.5, 442.0, 106.0, 449.5, 103.5)
+
+[node name="Dot10_3" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(473.0, 139.0, 475.5, 146.5, 483.0, 149.0, 475.5, 151.5, 473.0, 159.0, 470.5, 151.5, 463.0, 149.0, 470.5, 146.5)
+
+[node name="Dot10_4" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(452.0, 182.0, 454.5, 189.5, 462.0, 192.0, 454.5, 194.5, 452.0, 202.0, 449.5, 194.5, 442.0, 192.0, 449.5, 189.5)
+
+[node name="Dot10_5" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(473.0, 225.0, 475.5, 232.5, 483.0, 235.0, 475.5, 237.5, 473.0, 245.0, 470.5, 237.5, 463.0, 235.0, 470.5, 232.5)
+
+[node name="Dot10_6" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(452.0, 268.0, 454.5, 275.5, 462.0, 278.0, 454.5, 280.5, 452.0, 288.0, 449.5, 280.5, 442.0, 278.0, 449.5, 275.5)
+
+[node name="Dot10_7" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(473.0, 311.0, 475.5, 318.5, 483.0, 321.0, 475.5, 323.5, 473.0, 331.0, 470.5, 323.5, 463.0, 321.0, 470.5, 318.5)
+
+[node name="Dot10_8" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(452.0, 354.0, 454.5, 361.5, 462.0, 364.0, 454.5, 366.5, 452.0, 374.0, 449.5, 366.5, 442.0, 364.0, 449.5, 361.5)
+
+[node name="Dot10_9" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(473.0, 397.0, 475.5, 404.5, 483.0, 407.0, 475.5, 409.5, 473.0, 417.0, 470.5, 409.5, 463.0, 407.0, 470.5, 404.5)
+
+[node name="Dot10_10" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(452.0, 440.0, 454.5, 447.5, 462.0, 450.0, 454.5, 452.5, 452.0, 460.0, 449.5, 452.5, 442.0, 450.0, 449.5, 447.5)
+
+[node name="Dot10_11" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(473.0, 483.0, 475.5, 490.5, 483.0, 493.0, 475.5, 495.5, 473.0, 503.0, 470.5, 495.5, 463.0, 493.0, 470.5, 490.5)
+
+[node name="Dot10_12" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(452.0, 526.0, 454.5, 533.5, 462.0, 536.0, 454.5, 538.5, 452.0, 546.0, 449.5, 538.5, 442.0, 536.0, 449.5, 533.5)
+
+[node name="Dot10_13" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(473.0, 569.0, 475.5, 576.5, 483.0, 579.0, 475.5, 581.5, 473.0, 589.0, 470.5, 581.5, 463.0, 579.0, 470.5, 576.5)
+
+[node name="Dot10_14" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(452.0, 612.0, 454.5, 619.5, 462.0, 622.0, 454.5, 624.5, 452.0, 632.0, 449.5, 624.5, 442.0, 622.0, 449.5, 619.5)
+
+[node name="Dot10_15" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(473.0, 655.0, 475.5, 662.5, 483.0, 665.0, 475.5, 667.5, 473.0, 675.0, 470.5, 667.5, 463.0, 665.0, 470.5, 662.5)
+
+[node name="Dot10_16" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(452.0, 698.0, 454.5, 705.5, 462.0, 708.0, 454.5, 710.5, 452.0, 718.0, 449.5, 710.5, 442.0, 708.0, 449.5, 705.5)
+
+[node name="Dot10_17" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(473.0, 741.0, 475.5, 748.5, 483.0, 751.0, 475.5, 753.5, 473.0, 761.0, 470.5, 753.5, 463.0, 751.0, 470.5, 748.5)
+
+[node name="Dot11_0" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(495.0, 10.0, 497.5, 17.5, 505.0, 20.0, 497.5, 22.5, 495.0, 30.0, 492.5, 22.5, 485.0, 20.0, 492.5, 17.5)
+
+[node name="Dot11_1" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(516.0, 53.0, 518.5, 60.5, 526.0, 63.0, 518.5, 65.5, 516.0, 73.0, 513.5, 65.5, 506.0, 63.0, 513.5, 60.5)
+
+[node name="Dot11_2" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(495.0, 96.0, 497.5, 103.5, 505.0, 106.0, 497.5, 108.5, 495.0, 116.0, 492.5, 108.5, 485.0, 106.0, 492.5, 103.5)
+
+[node name="Dot11_3" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(516.0, 139.0, 518.5, 146.5, 526.0, 149.0, 518.5, 151.5, 516.0, 159.0, 513.5, 151.5, 506.0, 149.0, 513.5, 146.5)
+
+[node name="Dot11_4" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(495.0, 182.0, 497.5, 189.5, 505.0, 192.0, 497.5, 194.5, 495.0, 202.0, 492.5, 194.5, 485.0, 192.0, 492.5, 189.5)
+
+[node name="Dot11_5" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(516.0, 225.0, 518.5, 232.5, 526.0, 235.0, 518.5, 237.5, 516.0, 245.0, 513.5, 237.5, 506.0, 235.0, 513.5, 232.5)
+
+[node name="Dot11_6" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(495.0, 268.0, 497.5, 275.5, 505.0, 278.0, 497.5, 280.5, 495.0, 288.0, 492.5, 280.5, 485.0, 278.0, 492.5, 275.5)
+
+[node name="Dot11_7" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(516.0, 311.0, 518.5, 318.5, 526.0, 321.0, 518.5, 323.5, 516.0, 331.0, 513.5, 323.5, 506.0, 321.0, 513.5, 318.5)
+
+[node name="Dot11_8" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(495.0, 354.0, 497.5, 361.5, 505.0, 364.0, 497.5, 366.5, 495.0, 374.0, 492.5, 366.5, 485.0, 364.0, 492.5, 361.5)
+
+[node name="Dot11_9" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(516.0, 397.0, 518.5, 404.5, 526.0, 407.0, 518.5, 409.5, 516.0, 417.0, 513.5, 409.5, 506.0, 407.0, 513.5, 404.5)
+
+[node name="Dot11_10" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(495.0, 440.0, 497.5, 447.5, 505.0, 450.0, 497.5, 452.5, 495.0, 460.0, 492.5, 452.5, 485.0, 450.0, 492.5, 447.5)
+
+[node name="Dot11_11" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(516.0, 483.0, 518.5, 490.5, 526.0, 493.0, 518.5, 495.5, 516.0, 503.0, 513.5, 495.5, 506.0, 493.0, 513.5, 490.5)
+
+[node name="Dot11_12" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(495.0, 526.0, 497.5, 533.5, 505.0, 536.0, 497.5, 538.5, 495.0, 546.0, 492.5, 538.5, 485.0, 536.0, 492.5, 533.5)
+
+[node name="Dot11_13" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(516.0, 569.0, 518.5, 576.5, 526.0, 579.0, 518.5, 581.5, 516.0, 589.0, 513.5, 581.5, 506.0, 579.0, 513.5, 576.5)
+
+[node name="Dot11_14" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(495.0, 612.0, 497.5, 619.5, 505.0, 622.0, 497.5, 624.5, 495.0, 632.0, 492.5, 624.5, 485.0, 622.0, 492.5, 619.5)
+
+[node name="Dot11_15" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(516.0, 655.0, 518.5, 662.5, 526.0, 665.0, 518.5, 667.5, 516.0, 675.0, 513.5, 667.5, 506.0, 665.0, 513.5, 662.5)
+
+[node name="Dot11_16" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(495.0, 698.0, 497.5, 705.5, 505.0, 708.0, 497.5, 710.5, 495.0, 718.0, 492.5, 710.5, 485.0, 708.0, 492.5, 705.5)
+
+[node name="Dot11_17" type="Polygon2D" parent="Museum"]
+color = Color(1, 1, 1, 0.08)
+antialiased = true
+polygon = PackedVector2Array(516.0, 741.0, 518.5, 748.5, 526.0, 751.0, 518.5, 753.5, 516.0, 761.0, 513.5, 753.5, 506.0, 751.0, 513.5, 748.5)
+
+[node name="Outer0" type="Line2D" parent="Museum"]
+points = PackedVector2Array(4.0, 4.0, 508.0, 4.0, 508.0, 748.0, 4.0, 748.0)
+closed = true
+width = 2.6
+default_color = Color(0.36, 0.23, 0.05, 1)
+joint_mode = 0
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Outer1" type="Line2D" parent="Museum"]
+points = PackedVector2Array(6.0, 6.0, 506.0, 6.0, 506.0, 746.0, 6.0, 746.0)
+closed = true
+width = 2.6
+default_color = Color(0.7, 0.49, 0.12, 1)
+joint_mode = 0
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Outer2" type="Line2D" parent="Museum"]
+points = PackedVector2Array(8.0, 8.0, 504.0, 8.0, 504.0, 744.0, 8.0, 744.0)
+closed = true
+width = 2.6
+default_color = Color(0.95, 0.81, 0.42, 1)
+joint_mode = 0
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Outer3" type="Line2D" parent="Museum"]
+points = PackedVector2Array(10.0, 10.0, 502.0, 10.0, 502.0, 742.0, 10.0, 742.0)
+closed = true
+width = 2.6
+default_color = Color(1, 0.94, 0.72, 1)
+joint_mode = 0
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Outer4" type="Line2D" parent="Museum"]
+points = PackedVector2Array(12.0, 12.0, 500.0, 12.0, 500.0, 740.0, 12.0, 740.0)
+closed = true
+width = 2.6
+default_color = Color(0.83, 0.6, 0.18, 1)
+joint_mode = 0
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Outer5" type="Line2D" parent="Museum"]
+points = PackedVector2Array(14.0, 14.0, 498.0, 14.0, 498.0, 738.0, 14.0, 738.0)
+closed = true
+width = 2.6
+default_color = Color(0.48, 0.31, 0.07, 1)
+joint_mode = 0
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Art" type="TextureRect" parent="Museum"]
+offset_left = 76
+offset_top = 196
+offset_right = 436
+offset_bottom = 556
+rotation = 0.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Gold0" type="Line2D" parent="Museum"]
+points = PackedVector2Array(63.0, 183.0, 449.0, 183.0, 449.0, 569.0, 63.0, 569.0)
+closed = true
+width = 5
+default_color = Color(0.36, 0.23, 0.05, 1)
+joint_mode = 0
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Gold1" type="Line2D" parent="Museum"]
+points = PackedVector2Array(67.0, 187.0, 445.0, 187.0, 445.0, 565.0, 67.0, 565.0)
+closed = true
+width = 5
+default_color = Color(0.7, 0.49, 0.12, 1)
+joint_mode = 0
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Gold2" type="Line2D" parent="Museum"]
+points = PackedVector2Array(71.0, 191.0, 441.0, 191.0, 441.0, 561.0, 71.0, 561.0)
+closed = true
+width = 5
+default_color = Color(0.95, 0.81, 0.42, 1)
+joint_mode = 0
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Gold3" type="Line2D" parent="Museum"]
+points = PackedVector2Array(75.0, 195.0, 437.0, 195.0, 437.0, 557.0, 75.0, 557.0)
+closed = true
+width = 5
+default_color = Color(1, 0.94, 0.72, 1)
+joint_mode = 0
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Gold4" type="Line2D" parent="Museum"]
+points = PackedVector2Array(79.0, 199.0, 433.0, 199.0, 433.0, 553.0, 79.0, 553.0)
+closed = true
+width = 5
+default_color = Color(0.83, 0.6, 0.18, 1)
+joint_mode = 0
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Gold5" type="Line2D" parent="Museum"]
+points = PackedVector2Array(83.0, 203.0, 429.0, 203.0, 429.0, 549.0, 83.0, 549.0)
+closed = true
+width = 5
+default_color = Color(0.48, 0.31, 0.07, 1)
+joint_mode = 0
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Corner0" type="Polygon2D" parent="Museum"]
+color = Color(0.7, 0.49, 0.12, 1)
+antialiased = true
+polygon = PackedVector2Array(76.0, 170.0, 82.0, 181.6, 94.4, 177.6, 90.4, 190.0, 102.0, 196.0, 90.4, 202.0, 94.4, 214.4, 82.0, 210.4, 76.0, 222.0, 70.0, 210.4, 57.6, 214.4, 61.6, 202.0, 50.0, 196.0, 61.6, 190.0, 57.6, 177.6, 70.0, 181.6)
+
+[node name="Gem0" type="Polygon2D" parent="Museum"]
+color = Color(0.66, 0.14, 0.2, 1)
+antialiased = true
+polygon = PackedVector2Array(87.0, 196.0, 82.9, 204.6, 73.6, 206.7, 66.1, 200.8, 66.1, 191.2, 73.6, 185.3, 82.9, 187.4)
+
+[node name="Corner1" type="Polygon2D" parent="Museum"]
+color = Color(0.7, 0.49, 0.12, 1)
+antialiased = true
+polygon = PackedVector2Array(436.0, 170.0, 442.0, 181.6, 454.4, 177.6, 450.4, 190.0, 462.0, 196.0, 450.4, 202.0, 454.4, 214.4, 442.0, 210.4, 436.0, 222.0, 430.0, 210.4, 417.6, 214.4, 421.6, 202.0, 410.0, 196.0, 421.6, 190.0, 417.6, 177.6, 430.0, 181.6)
+
+[node name="Gem1" type="Polygon2D" parent="Museum"]
+color = Color(0.66, 0.14, 0.2, 1)
+antialiased = true
+polygon = PackedVector2Array(447.0, 196.0, 442.9, 204.6, 433.6, 206.7, 426.1, 200.8, 426.1, 191.2, 433.6, 185.3, 442.9, 187.4)
+
+[node name="Corner2" type="Polygon2D" parent="Museum"]
+color = Color(0.7, 0.49, 0.12, 1)
+antialiased = true
+polygon = PackedVector2Array(436.0, 530.0, 442.0, 541.6, 454.4, 537.6, 450.4, 550.0, 462.0, 556.0, 450.4, 562.0, 454.4, 574.4, 442.0, 570.4, 436.0, 582.0, 430.0, 570.4, 417.6, 574.4, 421.6, 562.0, 410.0, 556.0, 421.6, 550.0, 417.6, 537.6, 430.0, 541.6)
+
+[node name="Gem2" type="Polygon2D" parent="Museum"]
+color = Color(0.66, 0.14, 0.2, 1)
+antialiased = true
+polygon = PackedVector2Array(447.0, 556.0, 442.9, 564.6, 433.6, 566.7, 426.1, 560.8, 426.1, 551.2, 433.6, 545.3, 442.9, 547.4)
+
+[node name="Corner3" type="Polygon2D" parent="Museum"]
+color = Color(0.7, 0.49, 0.12, 1)
+antialiased = true
+polygon = PackedVector2Array(76.0, 530.0, 82.0, 541.6, 94.4, 537.6, 90.4, 550.0, 102.0, 556.0, 90.4, 562.0, 94.4, 574.4, 82.0, 570.4, 76.0, 582.0, 70.0, 570.4, 57.6, 574.4, 61.6, 562.0, 50.0, 556.0, 61.6, 550.0, 57.6, 537.6, 70.0, 541.6)
+
+[node name="Gem3" type="Polygon2D" parent="Museum"]
+color = Color(0.66, 0.14, 0.2, 1)
+antialiased = true
+polygon = PackedVector2Array(87.0, 556.0, 82.9, 564.6, 73.6, 566.7, 66.1, 560.8, 66.1, 551.2, 73.6, 545.3, 82.9, 547.4)
+
+[node name="Name1" type="Label" parent="Museum"]
+offset_left = 24
+offset_top = 56
+offset_right = 488
+offset_bottom = 126
+rotation = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.81, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.23, 0.14, 0.02, 1)
+theme_override_constants/outline_size = 14
+theme_override_fonts/font = SubResource("SystemFont_3")
+theme_override_font_sizes/font_size = 50
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Name2" type="Label" parent="Museum"]
+offset_left = 24
+offset_top = 120
+offset_right = 488
+offset_bottom = 176
+rotation = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.23, 0.14, 0.02, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = SubResource("SystemFont_3")
+theme_override_font_sizes/font_size = 36
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SealOuter" type="Polygon2D" parent="Museum"]
+color = Color(0.49, 0.08, 0.13, 1)
+antialiased = true
+polygon = PackedVector2Array(256.0, 580.0, 267.7, 588.5, 282.0, 585.9, 288.9, 598.7, 302.9, 602.6, 303.6, 617.1, 314.5, 626.6, 308.8, 640.0, 314.5, 653.4, 303.6, 662.9, 302.9, 677.4, 288.9, 681.3, 282.0, 694.1, 267.7, 691.5, 256.0, 700.0, 244.3, 691.5, 230.0, 694.1, 223.1, 681.3, 209.1, 677.4, 208.4, 662.9, 197.5, 653.4, 203.2, 640.0, 197.5, 626.6, 208.4, 617.1, 209.1, 602.6, 223.1, 598.7, 230.0, 585.9, 244.3, 588.5)
+
+[node name="SealInner" type="Polygon2D" parent="Museum"]
+color = Color(0.66, 0.14, 0.2, 1)
+antialiased = true
+polygon = PackedVector2Array(298.0, 640.0, 295.9, 653.0, 290.0, 664.7, 280.7, 674.0, 269.0, 679.9, 256.0, 682.0, 243.0, 679.9, 231.3, 674.0, 222.0, 664.7, 216.1, 653.0, 214.0, 640.0, 216.1, 627.0, 222.0, 615.3, 231.3, 606.0, 243.0, 600.1, 256.0, 598.0, 269.0, 600.1, 280.7, 606.0, 290.0, 615.3, 295.9, 627.0)
+
+[node name="SealMark" type="Label" parent="Museum"]
+offset_left = 216.0
+offset_top = 604
+offset_right = 296.0
+offset_bottom = 676
+rotation = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.91, 0.54, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = SubResource("SystemFont_3")
+theme_override_font_sizes/font_size = 48
+text = "V"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Count" type="Label" parent="Museum"]
+offset_left = 24
+offset_top = 688
+offset_right = 488
+offset_bottom = 728
+rotation = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.81, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.23, 0.14, 0.02, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = SubResource("SystemFont_3")
+theme_override_font_sizes/font_size = 22
+text = "5 CARTE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sketch" type="Control" parent="."]
+editor_description = "Schizzo: carta da pacchi con un foglio attaccato, scritta a mano."
+offset_right = 512
+offset_bottom = 752
+mouse_filter = 2
+visible = false
+
+[node name="Kraft" type="ColorRect" parent="Sketch"]
+offset_left = 0
+offset_top = 0
+offset_right = 512
+offset_bottom = 752
+mouse_filter = 2
+color = Color(0.78, 0.62, 0.42, 1)
+
+[node name="Fiber0" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(121.8, 409.3, 189.4, 454.1)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber1" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(320.4, 49.3, 6.7, 629.8)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber2" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(132.8, 176.2, 509.8, 353.6)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber3" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(428.3, 358.2, 327.2, 113.3)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber4" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(325.0, 652.8, 267.9, 557.4)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber5" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(343.8, 48.2, 388.2, 444.5)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber6" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(154.2, 23.3, 443.1, 355.5)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber7" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(368.0, 660.9, 365.6, 692.7)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber8" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(202.2, 602.3, 227.6, 703.6)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber9" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(450.0, 73.3, 69.6, 163.2)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber10" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(494.3, 328.0, 320.8, 226.4)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber11" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(259.7, 290.2, 179.7, 440.0)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber12" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(299.1, 680.0, 349.2, 698.6)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber13" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(438.5, 745.2, 343.7, 122.7)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber14" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(440.6, 725.4, 463.2, 428.0)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber15" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(365.5, 158.8, 425.8, 431.3)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber16" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(145.9, 47.7, 437.2, 744.3)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber17" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(45.3, 602.0, 210.2, 113.4)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber18" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(150.5, 578.1, 446.9, 33.2)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber19" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(314.6, 33.8, 367.8, 248.9)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber20" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(451.0, 737.4, 258.8, 750.9)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber21" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(158.6, 57.9, 307.1, 23.6)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber22" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(101.1, 306.8, 312.6, 117.5)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber23" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(21.7, 652.6, 160.7, 720.9)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber24" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(459.1, 284.1, 235.7, 391.1)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber25" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(329.7, 447.9, 286.3, 466.3)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber26" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(481.6, 381.3, 220.8, 541.7)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber27" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(121.7, 226.4, 500.6, 391.9)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber28" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(280.8, 8.6, 212.6, 436.1)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fiber29" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(10.3, 463.1, 323.7, 45.2)
+closed = false
+width = 2
+default_color = Color(0.45, 0.3, 0.15, 0.08)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Flap" type="Polygon2D" parent="Sketch"]
+color = Color(0.71, 0.54, 0.34, 1)
+antialiased = true
+polygon = PackedVector2Array(0.0, 0.0, 512.0, 0.0, 512.0, 40.0, 256.0, 64.0, 0.0, 40.0)
+
+[node name="Sheet" type="Node2D" parent="Sketch"]
+position = Vector2(256, 416)
+rotation = -0.035
+
+[node name="Paper" type="ColorRect" parent="Sketch/Sheet"]
+offset_left = -228
+offset_top = -228
+offset_right = 228
+offset_bottom = 228
+mouse_filter = 2
+color = Color(0.98, 0.97, 0.93, 1)
+
+[node name="Art" type="TextureRect" parent="Sketch/Sheet"]
+offset_left = -215
+offset_top = -215
+offset_right = 215
+offset_bottom = 215
+rotation = 0.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Pencil0" type="Line2D" parent="Sketch/Sheet"]
+points = PackedVector2Array(-215.3, -214.6, -169.5, -215.2, -129.0, -214.5, -87.9, -214.9, -42.2, -213.2, -2.4, -216.2, 40.5, -213.1, 87.2, -217.7, 131.9, -212.2, 172.9, -214.3, 212.9, -217.9, 215.2, -174.6, 213.1, -130.5, 212.2, -86.2, 214.6, -40.9, 215.1, 0.8, 215.0, 44.0, 214.7, 84.7, 218.0, 132.0, 217.0, 173.2, 213.9, 213.4, 170.7, 212.4, 130.6, 214.4, 88.1, 214.3, 45.7, 217.1, -3.0, 213.3, -40.5, 214.8, -83.1, 214.4, -131.6, 215.8, -170.3, 213.6, -217.5, 214.0, -212.2, 173.5, -217.3, 127.5, -217.4, 83.4, -213.2, 41.1, -214.6, -0.3, -216.9, -41.6, -217.2, -85.1, -217.3, -129.5, -216.7, -173.4, -215.3, -214.6)
+closed = false
+width = 3.5
+default_color = Color(0.23, 0.23, 0.26, 0.85)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Pencil1" type="Line2D" parent="Sketch/Sheet"]
+points = PackedVector2Array(-215.2, -214.1, -171.0, -217.1, -131.9, -215.8, -87.4, -213.1, -41.9, -214.4, 0.3, -214.0, 40.9, -215.4, 84.0, -212.6, 126.4, -213.1, 169.4, -213.9, 214.0, -215.6, 217.1, -174.9, 212.4, -126.5, 215.1, -88.5, 217.9, -40.3, 212.7, -0.5, 212.8, 41.9, 215.7, 84.0, 216.2, 126.3, 213.0, 173.9, 214.4, 214.5, 172.6, 214.9, 128.3, 212.2, 87.4, 217.8, 45.9, 216.0, -0.9, 214.2, -41.9, 216.0, -88.3, 213.4, -129.8, 215.1, -170.1, 215.0, -217.8, 216.9, -215.4, 172.1, -216.7, 128.6, -215.7, 87.6, -217.4, 43.3, -216.9, 1.2, -217.8, -44.3, -215.9, -85.2, -217.7, -129.2, -216.7, -173.3, -215.2, -214.1)
+closed = false
+width = 3.5
+default_color = Color(0.23, 0.23, 0.26, 0.85)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Tape" type="Polygon2D" parent="Sketch/Sheet"]
+color = Color(0.96, 0.9, 0.62, 0.85)
+antialiased = true
+polygon = PackedVector2Array(-60.0, -244.0, 60.0, -244.0, 60.0, -202.0, -60.0, -202.0)
+
+[node name="Scribble" type="Line2D" parent="Sketch"]
+points = PackedVector2Array(30.0, 80.0, 46.0, 168.0, 63.0, 86.0, 79.0, 162.0, 96.0, 80.0, 112.0, 168.0, 129.0, 86.0, 145.0, 162.0, 162.0, 80.0, 178.0, 168.0, 195.0, 86.0, 211.0, 162.0, 228.0, 80.0, 244.0, 168.0, 261.0, 86.0, 277.0, 162.0, 294.0, 80.0, 310.0, 168.0, 327.0, 86.0, 343.0, 162.0, 360.0, 80.0, 376.0, 168.0, 393.0, 86.0, 409.0, 162.0, 426.0, 80.0, 442.0, 168.0, 459.0, 86.0, 475.0, 162.0)
+closed = false
+width = 10
+default_color = Color(0.77, 0.34, 0.25, 0.85)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+metadata/paint = "main"
+
+[node name="Name1" type="Label" parent="Sketch"]
+offset_left = 24
+offset_top = 70
+offset_right = 488
+offset_bottom = 140
+rotation = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
+theme_override_constants/outline_size = 14
+theme_override_fonts/font = SubResource("SystemFont_4")
+theme_override_font_sizes/font_size = 50
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Name2" type="Label" parent="Sketch"]
+offset_left = 24
+offset_top = 130
+offset_right = 488
+offset_bottom = 186
+rotation = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = SubResource("SystemFont_4")
+theme_override_font_sizes/font_size = 38
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Count" type="Label" parent="Sketch"]
+offset_left = 30
+offset_top = 660
+offset_right = 482
+offset_bottom = 720
+rotation = 0.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.14, 0.11, 0.17, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = SubResource("SystemFont_4")
+theme_override_font_sizes/font_size = 38
+text = "5 carte (giuro)"
+horizontal_alignment = 1
+vertical_alignment = 1

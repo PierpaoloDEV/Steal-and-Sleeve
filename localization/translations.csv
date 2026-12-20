@@ -128,3 +128,6 @@ DEPART_TO_SELL,Parti a vendere,Go and sell,Ir a vender,Partir vendre,Losfahren u
 DEPART_CONFIRM,"A bordo: %d carte, %d bustine sigillate. Valore stimato: %s. Partire a vendere?","On board: %d cards, %d sealed packs. Estimated value: %s. Go and sell?","A bordo: %d cartas, %d sobres cerrados. Valor estimado: %s. ¿Ir a vender?","À bord : %d cartes, %d boosters scellés. Valeur estimée : %s. Partir vendre ?","An Bord: %d Karten, %d versiegelte Packs. Geschätzter Wert: %s. Losfahren und verkaufen?","A bordo: %d cartas, %d pacotes lacrados. Valor estimado: %s. Partir para vender?"
 DEPART_YES,Parti!,Go!,¡Vamos!,En route !,Los!,Partiu!
 VEHICLE_AWAY,In viaggio: %d s,On the road: %d s,De viaje: %d s,En route : %d s,Unterwegs: %d s,Na estrada: %d s
+PACK_FIVE_CARDS,5 CARTE,5 CARDS,5 CARTAS,5 CARTES,5 KARTEN,5 CARTAS
+PACK_FIVE_CARDS_COMIC,5 CARTE!,5 CARDS!,¡5 CARTAS!,5 CARTES !,5 KARTEN!,5 CARTAS!
+PACK_FIVE_CARDS_SKETCH,5 carte (giuro),5 cards (I swear),5 cartas (lo juro),5 cartes (promis),5 Karten (ehrlich),5 cartas (juro)

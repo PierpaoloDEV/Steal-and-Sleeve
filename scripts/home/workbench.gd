@@ -530,7 +530,8 @@ func _fill_crate(count: int) -> void:
 	for i in mini(count, CRATE_PILE):
 		var node := MeshInstance3D.new()
 		node.mesh = PACK_MESH
-		node.material_override = Shop.PACK_MATERIALS[i % Shop.PACK_MATERIALS.size()]
+		node.material_override = CardArt.pack_material(run.deposit[i].card_set) if i < run.deposit.size() \
+				else CardArt.pack_material(CardSets.base_set())
 		_visual.add_child(node)
 		node.global_transform = Transform3D(global_basis * Basis(Vector3.UP, sin(i * 1.7) * 0.08) \
 				* Basis(Vector3.RIGHT, -PI / 2), base + Vector3(0, 0.0125 + i * 0.026, 0))
@@ -657,7 +658,7 @@ func _mark_new(node: Node3D) -> void:
 ## La bustina sul banco: corpo e, in alto, la striscia che si strappa.
 func _make_pack(pack: Pack) -> Node3D:
 	var node := Node3D.new()
-	var material := Shop.PACK_MATERIALS[absi(pack.pack_seed) % Shop.PACK_MATERIALS.size()]
+	var material := CardArt.pack_material(pack.card_set)
 	var size: Vector3 = (PACK_MESH as BoxMesh).size
 	for part in ["Body", "Strip"]:
 		var mesh := MeshInstance3D.new()
@@ -668,6 +669,8 @@ func _make_pack(pack: Pack) -> Node3D:
 		mesh.mesh = box
 		mesh.material_override = material
 		mesh.position.y = (size.y - strip) / 2.0 if part == "Strip" else -strip / 2.0
+		# la confezione sta sulla bustina intera: ogni pezzo dice dove sta
+		mesh.set_instance_shader_parameter("shift_y", mesh.position.y)
 		node.add_child(mesh)
 	add_child(node)
 	return node

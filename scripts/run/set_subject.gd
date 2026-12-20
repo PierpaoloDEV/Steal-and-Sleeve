@@ -12,6 +12,10 @@ const TITLE_COUNT := 5
 @export var id := ""
 ## I 5 colori delle creature (§7.1).
 @export var creature_colors := PackedColorArray()
+## Quale dei 5 colori fa da colore principale della bustina (§7.2): due set dello stesso
+## livello devono distinguersi, e al Neon i tubi devono essere ben diversi (Abissi magenta,
+## non ciano come lo Spazio).
+@export var pack_color_index := 0
 
 
 ## La chiave di traduzione del nome plurale (es. "Condòmini").

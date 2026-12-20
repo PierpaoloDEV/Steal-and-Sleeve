@@ -266,3 +266,62 @@ func test_a_creature_wears_an_accessory_of_its_set_over_its_background() -> void
 		assert_str(recipe.background_part).is_equal("background_par")
 		worn[recipe.accessory_part] = true
 	assert_int(worn.size()).is_equal(SetSubject.ACCESSORY_COUNT)
+
+
+func test_each_style_has_its_frame_and_only_that_one_shows() -> void:
+	var face: CardFace = auto_free((load(FACE) as PackedScene).instantiate())
+	add_child(face)
+	var frame := face.get_node("Frame")
+	for style_name in CardFace.FRAME_NODES:
+		assert_object(frame.get_node_or_null(NodePath(style_name))).override_failure_message(style_name).is_not_null()
+	for card_set in CardSets.first_city():
+		face.show_card(Card.new(card_set, 10))
+		var shown := frame.get_children().filter(func(c: CanvasItem) -> bool: return c.visible)
+		assert_int(shown.size()).is_equal(1)
+		assert_str(shown[0].name).is_equal(CardFace.FRAME_NODES[card_set.style()])
+		# il resto della carta resta del colore della rarità, in ogni stile
+		var panel := face.get_theme_stylebox("panel") as StyleBoxFlat
+		assert_object(panel.bg_color).is_equal(CardFace.RARITY_COLORS[Card.new(card_set, 10).rarity()])
+
+
+func test_the_neon_tube_takes_the_rarity_color() -> void:
+	var face: CardFace = auto_free((load(FACE) as PackedScene).instantiate())
+	add_child(face)
+	var spa := CardSets.find("SPA")
+	var legendary := Card.new(spa, spa.first_index(CardSetData.Rarity.LEGENDARY))
+	face.show_card(legendary)
+	var tube := face.get_node("Frame/Neon/Tube") as CanvasItem
+	assert_object(tube.modulate).is_equal(CardFace.RARITY_COLORS[CardSetData.Rarity.LEGENDARY].lightened(0.15))
+
+
+func test_placeholders_have_a_layer_per_rarity_and_style() -> void:
+	var seen := {}
+	for style in CardSetData.Style.size():
+		for rarity in CardSetData.Rarity.size():
+			seen[CardArtCache.placeholder_layer(rarity, style)] = true
+	assert_int(seen.size()).is_equal(CardArtCache.PLACEHOLDER_LAYERS)
+	assert_int(seen.keys().max()).is_equal(CardArtCache.PLACEHOLDER_LAYERS - 1)
+
+
+func test_the_style_changes_how_the_creature_is_photographed() -> void:
+	var studio: CreatureStudio = auto_free((load(STUDIO) as PackedScene).instantiate())
+	add_child(studio)
+	var filter := studio.get_node("StyleFilter") as MeshInstance3D
+	studio.show_recipe(CreatureRecipe.for_card(CardSets.base_set(), 3), false, 1.4)
+	assert_bool(filter.visible).is_false()
+	studio.show_recipe(CreatureRecipe.for_card(CardSets.find("ELE"), 3), false, 1.4)
+	assert_bool(filter.visible).is_true()
+	assert_int((filter.get_surface_override_material(0) as ShaderMaterial).get_shader_parameter("style")) \
+			.is_equal(CardSetData.Style.PIXEL)
+	# il Museo non filtra: rifà la creatura in marmo, con corna e accessorio d'oro
+	studio.show_recipe(CreatureRecipe.for_card(CardSets.find("DIV"), 3), false, 1.4)
+	assert_bool(filter.visible).is_false()
+	var materials := {}
+	for part: MeshInstance3D in studio.get_node("Creature").get_children():
+		var part_name: String = part.get_meta("part")
+		if part_name.begins_with("accessory_") or part_name.begins_with("horn_"):
+			assert_object(part.material_override).is_equal(CreatureStudio.GOLD)
+		elif part_name.begins_with("body_"):
+			assert_object(part.material_override).is_equal(CreatureStudio.MARBLE)
+		materials[part.material_override] = true
+	assert_bool(materials.has(CreatureStudio.GOLD)).is_true()
