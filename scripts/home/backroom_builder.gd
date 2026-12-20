@@ -15,7 +15,8 @@ extends Node3D
 ## - **Le frecce per terra** (verdi dove entra, arancioni dove esce) compaiono sotto l'anteprima e
 ##   sotto il pezzo piazzato che guardi da vicino.
 ## - **La merce** che si muove sui nastri e nei macchinari la disegna `BackroomGoods`, e con **E**
-##   sulla cassetta carte le sue carte passano nel mazzetto.
+##   sulla cassetta carte le sue carte passano nel mazzetto. **E** sullo smistatore per rarità
+##   cambia la sua soglia (§6.4), che il prompt dice: "Soglia: Rara o superiore".
 ## Si costruisce solo di sera, dalla Stanza in su, stando nel retrobottega e senza un'altra scena
 ## che tiene i comandi. Ogni cambio lo chiede al Run e lo annuncia con `changed`.
 
@@ -366,7 +367,25 @@ func _view_of(piece: BackroomLayout.Piece) -> Node3D:
 			use.interacted.connect(func(_by: Node) -> void: take_card_box(piece.origin))
 			solid.add_child(use)
 			_box_uses[piece] = use
+		elif piece.id == BackroomSim.RARITY_SORTER_ID:
+			var use := Interactable.new()
+			use.name = "Interactable"
+			use.prompt_key = "SORTER_THRESHOLD"
+			use.prompt_args = [tr(CardSetData.RARITY_KEYS[piece.threshold])]
+			use.interacted.connect(func(_by: Node) -> void:
+				cycle_sorter_threshold(piece.origin)
+				use.prompt_args = [tr(CardSetData.RARITY_KEYS[piece.threshold])])
+			solid.add_child(use)
 	return view
+
+
+## E sullo smistatore per rarità di `origin`: la soglia passa alla rarità dopo (§6.4).
+## Restituisce la nuova; -1 se lì non c'è uno smistatore.
+func cycle_sorter_threshold(origin: Vector2i) -> int:
+	var threshold := run.cycle_sorter_threshold(origin)
+	if threshold >= 0:
+		changed.emit()
+	return threshold
 
 
 ## E sulla cassetta carte di `origin`: le sue carte vanno nel mazzetto in mano (§7.4).

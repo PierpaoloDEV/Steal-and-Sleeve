@@ -16,6 +16,20 @@ extends RefCounted
 ##   sbustatore: gli sbustatori assunti (§6.5) vanno alle scrivanie nell'ordine in cui sono
 ##   state piazzate.
 ## - **La cassetta carte** raccoglie le carte fino a `CARD_BOX_SLOTS`; piena, il nastro si ferma.
+## - **Splitter, unione, smistatore per rarità e Raccoglitore** (§6.3, §6.4, §7.4) tengono un
+##   oggetto alla volta e lo danno via al tick dopo, uno per tick:
+##   - lo **splitter** prende da dietro e dà a turno alle sue uscite (davanti e ai lati) che hanno
+##     chi prende: un oggetto di qua e uno di là. Se un'uscita è piena salta il suo turno e va
+##     tutto dalle altre;
+##   - l'**unione** prende da dietro e dai lati e dà davanti; se due ingressi hanno merce che
+##     aspetta, prende a turno, così nessuno resta fermo;
+##   - lo **smistatore per rarità** prende da dietro e manda ai lati (a turno, se ci sono nastri
+##     da tutti e due) le carte dalla sua soglia in su, davanti il resto e le bustine. Se l'uscita
+##     scelta è piena si ferma e aspetta, non manda la carta altrove;
+##   - il **Raccoglitore** mette subito nell'album le carte che portano qualcosa che manca
+##     (numero o variante): una carta entrata ha già il suo posto, quella dopo uguale non risulta
+##     più mancante. Le altre, doppioni, copie e bustine, le tiene finché il nastro davanti non le
+##     prende: senza nastro, o col nastro pieno, si ferma alla prima e non prende altro.
 ## - Gli altri macchinari arriveranno coi loro ticket: fino ad allora non prendono merce e il
 ##   nastro che ci punta si ferma.
 ## **Colli di bottiglia solo a vista** (§6.1): la merce si accumula, lo sbustatore dorme senza
@@ -37,6 +51,12 @@ const CARD_BOX_SLOTS := 100
 const LOADING_BAY_ID := "loading_bay"
 const DESK_ID := "unpacker_desk"
 const CARD_BOX_ID := "card_box"
+const SPLITTER_ID := "splitter"
+const MERGER_ID := "merger"
+const RARITY_SORTER_ID := "rarity_sorter"
+const COLLECTOR_ID := "collector"
+## I macchinari che tengono un oggetto alla volta e lo passano avanti.
+const RELAYS: Array[String] = [SPLITTER_ID, MERGER_ID, RARITY_SORTER_ID, COLLECTOR_ID]
 
 ## Che cosa sta facendo una scrivania, da vedere senza indicatori (§6.1).
 enum DeskState { NO_WORKER, SLEEPING, WORKING, BLOCKED }
@@ -45,18 +65,27 @@ var _layout: BackroomLayout
 var _deposit: Array[Pack]
 var _staffed := {}
 var _rate := UNPACK_RATES[0]
+var _album: Album
+var _filed: Array[Card] = []
+var _completed: Array[String] = []
 
 
 ## Un tick di logistica sulla disposizione `layout`: le baie pescano da `deposit`, le prime
-## `unpackers` scrivanie lavorano al ritmo del tier `speed_tier` di "Velocità sbustatori".
+## `unpackers` scrivanie lavorano al ritmo del tier `speed_tier` di "Velocità sbustatori", i
+## Raccoglitori mettono le carte in `album`. Le carte entrate nell'album finiscono in `filed`, i
+## set che hanno completato in `completed`.
 static func advance(layout: BackroomLayout, deposit: Array[Pack], unpackers: int,
-		speed_tier: int) -> void:
+		speed_tier: int, album: Album = null, filed: Array[Card] = [],
+		completed: Array[String] = []) -> void:
 	if layout.pieces.is_empty():
 		return
 	var sim := BackroomSim.new()
 	sim._layout = layout
 	sim._deposit = deposit
 	sim._rate = unpack_rate(speed_tier)
+	sim._album = album if album != null else Album.new()
+	sim._filed = filed
+	sim._completed = completed
 	for desk in staffed_desks(layout, unpackers):
 		sim._staffed[desk] = true
 	sim._tick()
@@ -114,7 +143,18 @@ static func holds_valid(piece: BackroomLayout.Piece) -> bool:
 					and (packs == 0 or goods.back().is_pack())
 		CARD_BOX_ID:
 			return packs == 0 and goods.size() <= CARD_BOX_SLOTS
+		RARITY_SORTER_ID:
+			return goods.size() <= 1 and piece.threshold >= CardSetData.Rarity.UNCOMMON \
+					and piece.threshold <= CardSetData.Rarity.LEGENDARY
+	if piece.id in RELAYS:
+		return goods.size() <= 1
 	return goods.is_empty()
+
+
+## Da che parte lo smistatore per rarità `piece` manda `goods` (§6.4): ai lati (true) le carte
+## dalla sua soglia in su, davanti (false) il resto e le bustine.
+static func sorts_aside(piece: BackroomLayout.Piece, goods: Goods) -> bool:
+	return not goods.is_pack() and goods.card.rarity() >= piece.threshold
 
 
 func _tick() -> void:
@@ -160,6 +200,30 @@ func _hand_off(piece: BackroomLayout.Piece) -> void:
 					piece.next_output = (pick + 1) % outputs.size()
 					piece.stuck = false
 					return
+		SPLITTER_ID:
+			_pass_in_turn(piece, _layout.handoffs_of(piece))
+		MERGER_ID, COLLECTOR_ID:
+			# Un'uscita sola, davanti: `next_output` dell'unione è il lato da cui ha preso.
+			for pair in _layout.handoffs_of(piece):
+				if _offer(pair[0], pair[1], piece.goods[0]):
+					piece.goods.pop_front()
+					return
+		RARITY_SORTER_ID:
+			var aside := sorts_aside(piece, piece.goods[0])
+			var outputs := _layout.handoffs_of(piece).filter(func(pair: Array) -> bool:
+				return (BackroomLayout.side_of(piece, pair[0], pair[1]) != 0) == aside)
+			_pass_in_turn(piece, outputs)
+
+
+## Il macchinario `piece` dà il suo oggetto alla prima delle uscite `outputs` che lo prende,
+## partendo dalla sua prossima a turno; quella dopo è la prossima. Se nessuna lo prende, aspetta.
+func _pass_in_turn(piece: BackroomLayout.Piece, outputs: Array) -> void:
+	for i in outputs.size():
+		var pick := (piece.next_output + i) % outputs.size()
+		if _offer(outputs[pick][0], outputs[pick][1], piece.goods[0]):
+			piece.goods.pop_front()
+			piece.next_output = (pick + 1) % outputs.size()
+			return
 
 
 ## Offre `goods` dalla cella `from` alla cella accanto `cell`: true se lì c'è chi la prende, e
@@ -191,7 +255,50 @@ func _offer(from: Vector2i, cell: Vector2i, goods: Goods) -> bool:
 			if not goods.is_pack() and piece.goods.size() < CARD_BOX_SLOTS:
 				piece.goods.append(goods)
 				return true
+		SPLITTER_ID, RARITY_SORTER_ID:
+			if piece.goods.is_empty() and _layout.takes_from(piece, from, cell):
+				piece.goods.append(goods)
+				return true
+		MERGER_ID:
+			if piece.goods.is_empty() and _layout.takes_from(piece, from, cell) \
+					and not _other_side_waits(piece, from, cell):
+				piece.goods.append(goods)
+				piece.next_output = BackroomLayout.side_of(piece, cell, from)
+				return true
+		COLLECTOR_ID:
+			if not piece.goods.is_empty() or not _layout.takes_from(piece, from, cell):
+				return false
+			if not goods.is_pack() and _album.can_add(goods.card):
+				_file(goods.card)
+			else:
+				piece.goods.append(goods)
+			return true
 	return false
+
+
+## Se l'unione `piece` deve dire di no a chi arriva da `from` perché dall'ultima volta ha preso
+## da quel lato e un altro ingresso ha merce ferma al bordo: così prende a turno.
+func _other_side_waits(piece: BackroomLayout.Piece, from: Vector2i, cell: Vector2i) -> bool:
+	if BackroomLayout.side_of(piece, cell, from) != piece.next_output:
+		return false
+	for side in [1, 2, 3]:
+		if side == piece.next_output:
+			continue
+		var other := cell + BackroomLayout.DIRS[(piece.turns + side) % 4]
+		var belt := _layout.piece_at(other)
+		if belt != null and belt.data().belt and other + belt.facing() == cell \
+				and not belt.goods.is_empty() and belt.goods[0].progress >= CELL_STEPS:
+			return true
+	return false
+
+
+## Il Raccoglitore mette `card` nell'album (§7.4): se completa il set, il set è in `_completed`.
+func _file(card: Card) -> void:
+	var was_complete := _album.is_complete(card.card_set)
+	_album.add(card)
+	_filed.append(card)
+	if not was_complete and _album.is_complete(card.card_set):
+		_completed.append(card.card_set.id)
 
 
 ## Il nastro sulla cella `cell` che prende la merce dalla cella accanto `from`; null se lì non
