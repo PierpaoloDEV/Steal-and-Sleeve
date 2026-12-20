@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/city/visual/street_lamp.tscn" id="1_lamp"]
+[ext_resource type="PackedScene" path="res://scenes/city/visual/hardware_store.tscn" id="2_hardware"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cpcwa"]
 albedo_color = Color(0.55, 0.62, 0.42, 1)
@@ -29,30 +30,6 @@ size = Vector3(124, 0.04, 2)
 [sub_resource type="BoxMesh" id="BoxMesh_8un14"]
 material = SubResource("StandardMaterial3D_ce51k")
 size = Vector3(124, 0.04, 2)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rochv"]
-albedo_color = Color(0.55, 0.58, 0.62, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_3g2lm"]
-material = SubResource("StandardMaterial3D_rochv")
-size = Vector3(16, 5, 12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_50ys1"]
-size = Vector3(16, 5, 12)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2on2t"]
-albedo_color = Color(0.3, 0.33, 0.36, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_gu7fk"]
-material = SubResource("StandardMaterial3D_2on2t")
-size = Vector3(2.4, 2.4, 0.06)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yqgbd"]
-albedo_color = Color(0.22, 0.24, 0.27, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_uhlc7"]
-material = SubResource("StandardMaterial3D_yqgbd")
-size = Vector3(7, 1, 0.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gidys"]
 albedo_color = Color(0.95, 0.78, 0.2, 1)
@@ -369,31 +346,8 @@ mesh = SubResource("BoxMesh_13t1v")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 0.02, 6.5)
 mesh = SubResource("BoxMesh_8un14")
 
-[node name="HardwareStore" type="Node3D" parent="." unique_id=696393343]
-
-[node name="Building" type="StaticBody3D" parent="HardwareStore" unique_id=1543140563]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -13.5)
-
-[node name="Mesh" type="MeshInstance3D" parent="HardwareStore/Building" unique_id=1536979150]
-mesh = SubResource("BoxMesh_3g2lm")
-
-[node name="Shape" type="CollisionShape3D" parent="HardwareStore/Building" unique_id=2015521717]
-shape = SubResource("BoxShape3D_50ys1")
-
-[node name="Door" type="MeshInstance3D" parent="HardwareStore" unique_id=498818002]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -7.47)
-mesh = SubResource("BoxMesh_gu7fk")
-
-[node name="SignBoard" type="MeshInstance3D" parent="HardwareStore" unique_id=1137851994]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -7.44)
-mesh = SubResource("BoxMesh_uhlc7")
-
-[node name="Sign" type="Label3D" parent="HardwareStore" unique_id=1714548863]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -7.37)
-modulate = Color(0.75, 0.75, 0.7, 1)
-text = "HARDWARE_STORE"
-font_size = 120
-outline_size = 0
+[node name="HardwareStore" parent="." unique_id=696393343 instance=ExtResource("2_hardware")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.5)
 
 [node name="CrossStreet59" type="Node3D" parent="." unique_id=38041459]
 

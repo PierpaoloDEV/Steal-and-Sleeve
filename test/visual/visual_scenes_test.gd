@@ -326,7 +326,9 @@ func test_city_scenery_follows_the_map() -> void:
 	var villa := scenery.get_node("Hill/Villa") as Node3D
 	assert_float(villa.position.x).is_equal_approx(City.VILLA_X, EPS)
 	assert_float(villa.position.y - City.VILLA_SIZE.y / 2.0).is_equal_approx(City.HILL_HEIGHT, EPS)
-	var store := _aabb(scenery.get_node("HardwareStore") as Node3D)
+	# La Ferramenta è una scena sua: la si misura dove il fondale la mette.
+	var store_node := scenery.get_node("HardwareStore") as Node3D
+	var store := store_node.transform * _aabb(store_node)
 	assert_float(store.size.x).is_equal_approx(City.HARDWARE_SIZE.x, EPS)
 	assert_float(store.end.z).is_between(-City.STREET_HALF - EPS, -City.STREET_HALF + 0.2)
 	for x in [City.COMICS_STREET_X, City.GALLERY_X]:

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MachineData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/machine_data.gd" id="1_machine"]
+
+[resource]
+script = ExtResource("1_machine")
+id = "robot_arm"
+name_key = "MACHINE_ROBOT_ARM"
+effect_key = "MACHINE_ROBOT_ARM_EFFECT"
+backroom = 5
+price = 800000
+footprint = Vector2i(2, 2)
+color = Color(0.8784, 0.4824, 0.1647, 1)
+belt = false
+ports = 0
+height = 1.6

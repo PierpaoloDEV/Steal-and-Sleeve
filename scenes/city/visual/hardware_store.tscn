@@ -1,0 +1,325 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/plaster_warm.tres" id="1_wall"]
+[ext_resource type="Material" path="res://assets/materials/plastic_grey.tres" id="2_floor"]
+[ext_resource type="Material" path="res://assets/materials/metal_steel.tres" id="3_steel"]
+[ext_resource type="Material" path="res://assets/materials/wood_dark.tres" id="4_wood"]
+[ext_resource type="Material" path="res://assets/materials/plastic_orange.tres" id="5_orange"]
+[ext_resource type="Material" path="res://assets/materials/plastic_blue.tres" id="6_blue"]
+[ext_resource type="Material" path="res://assets/materials/plastic_green.tres" id="7_green"]
+[ext_resource type="Material" path="res://assets/materials/plastic_dark.tres" id="8_dark"]
+[ext_resource type="Material" path="res://assets/materials/plaster_ceiling.tres" id="9_ceiling"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = ExtResource("2_floor")
+size = Vector3(15.6, 0.02, 11.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_front"]
+material = ExtResource("1_wall")
+size = Vector3(6.8, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_front"]
+size = Vector3(6.8, 5, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lintel"]
+material = ExtResource("1_wall")
+size = Vector3(2.4, 2.4, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lintel"]
+size = Vector3(2.4, 2.4, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_back"]
+material = ExtResource("1_wall")
+size = Vector3(16, 5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_back"]
+size = Vector3(16, 5, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_side"]
+material = ExtResource("1_wall")
+size = Vector3(0.2, 5, 11.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_side"]
+size = Vector3(0.2, 5, 11.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_roof"]
+material = ExtResource("9_ceiling")
+size = Vector3(16, 0.2, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_roof"]
+size = Vector3(16, 0.2, 12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_door"]
+material = ExtResource("8_dark")
+size = Vector3(2.4, 2.6, 0.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(2.4, 2.6, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter"]
+material = ExtResource("4_wood")
+size = Vector3(3.6, 1, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_top"]
+material = ExtResource("3_steel")
+size = Vector3(3.8, 0.06, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_counter"]
+size = Vector3(3.8, 1.06, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rack"]
+material = ExtResource("3_steel")
+size = Vector3(0.9, 0.06, 7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rack_post"]
+material = ExtResource("3_steel")
+size = Vector3(0.08, 2.4, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rack"]
+size = Vector3(0.9, 2.4, 7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_crate_orange"]
+material = ExtResource("5_orange")
+size = Vector3(0.7, 0.55, 1.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_crate_blue"]
+material = ExtResource("6_blue")
+size = Vector3(0.7, 0.45, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_crate_green"]
+material = ExtResource("7_green")
+size = Vector3(0.7, 0.6, 1.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_belt_roll"]
+material = ExtResource("8_dark")
+size = Vector3(0.7, 0.35, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_signboard"]
+material = ExtResource("8_dark")
+size = Vector3(7, 1, 0.1)
+
+[node name="HardwareStore" type="Node3D"]
+editor_description = "La Ferramenta Industriale (SPEC §6.3), di fronte al tuo negozio: 16 × 12 m, la facciata a z = 0 guarda +Z (la strada) e l'interno va verso -Z. Di giorno la porta è chiusa; la sera si apre, si accendono le luci e al bancone si apre il tablet sulla scheda Ferramenta."
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -6)
+mesh = SubResource("BoxMesh_floor")
+
+[node name="FrontWallLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 2.5, -0.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="FrontWallLeft"]
+mesh = SubResource("BoxMesh_front")
+
+[node name="Shape" type="CollisionShape3D" parent="FrontWallLeft"]
+shape = SubResource("BoxShape3D_front")
+
+[node name="FrontWallRight" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 2.5, -0.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="FrontWallRight"]
+mesh = SubResource("BoxMesh_front")
+
+[node name="Shape" type="CollisionShape3D" parent="FrontWallRight"]
+shape = SubResource("BoxShape3D_front")
+
+[node name="FrontWallLintel" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, -0.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="FrontWallLintel"]
+mesh = SubResource("BoxMesh_lintel")
+
+[node name="Shape" type="CollisionShape3D" parent="FrontWallLintel"]
+shape = SubResource("BoxShape3D_lintel")
+
+[node name="BackWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -11.9)
+
+[node name="Mesh" type="MeshInstance3D" parent="BackWall"]
+mesh = SubResource("BoxMesh_back")
+
+[node name="Shape" type="CollisionShape3D" parent="BackWall"]
+shape = SubResource("BoxShape3D_back")
+
+[node name="LeftWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, 2.5, -6)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftWall"]
+mesh = SubResource("BoxMesh_side")
+
+[node name="Shape" type="CollisionShape3D" parent="LeftWall"]
+shape = SubResource("BoxShape3D_side")
+
+[node name="RightWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 2.5, -6)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightWall"]
+mesh = SubResource("BoxMesh_side")
+
+[node name="Shape" type="CollisionShape3D" parent="RightWall"]
+shape = SubResource("BoxShape3D_side")
+
+[node name="Roof" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.1, -6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Roof"]
+mesh = SubResource("BoxMesh_roof")
+
+[node name="Shape" type="CollisionShape3D" parent="Roof"]
+shape = SubResource("BoxShape3D_roof")
+
+[node name="Door" type="StaticBody3D" parent="."]
+editor_description = "La saracinesca: chiusa di giorno, la scena la apre di sera."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Door"]
+mesh = SubResource("BoxMesh_door")
+
+[node name="Shape" type="CollisionShape3D" parent="Door"]
+shape = SubResource("BoxShape3D_door")
+
+[node name="Counter" type="StaticBody3D" parent="."]
+editor_description = "Il bancone: [E] apre il tablet sulla scheda Ferramenta (§6.3). Chi lo usa arriva da +Z, dalla porta."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Counter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_counter")
+
+[node name="Top" type="MeshInstance3D" parent="Counter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.03, 0)
+mesh = SubResource("BoxMesh_counter_top")
+
+[node name="Shape" type="CollisionShape3D" parent="Counter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53, 0)
+shape = SubResource("BoxShape3D_counter")
+
+[node name="RackLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, -5.5)
+
+[node name="Shelf1" type="MeshInstance3D" parent="RackLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("BoxMesh_rack")
+
+[node name="Shelf2" type="MeshInstance3D" parent="RackLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("BoxMesh_rack")
+
+[node name="Shelf3" type="MeshInstance3D" parent="RackLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
+mesh = SubResource("BoxMesh_rack")
+
+[node name="Post1" type="MeshInstance3D" parent="RackLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.2, 3.45)
+mesh = SubResource("BoxMesh_rack_post")
+
+[node name="Post2" type="MeshInstance3D" parent="RackLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.2, -3.45)
+mesh = SubResource("BoxMesh_rack_post")
+
+[node name="Crate1" type="MeshInstance3D" parent="RackLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.455, 2.2)
+mesh = SubResource("BoxMesh_crate_orange")
+
+[node name="Crate2" type="MeshInstance3D" parent="RackLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.405, 0.4)
+mesh = SubResource("BoxMesh_belt_roll")
+
+[node name="Crate3" type="MeshInstance3D" parent="RackLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.505, -1.6)
+mesh = SubResource("BoxMesh_crate_blue")
+
+[node name="Crate4" type="MeshInstance3D" parent="RackLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, 1.5)
+mesh = SubResource("BoxMesh_crate_green")
+
+[node name="Shape" type="CollisionShape3D" parent="RackLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("BoxShape3D_rack")
+
+[node name="RackRight" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -5.5)
+
+[node name="Shelf1" type="MeshInstance3D" parent="RackRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("BoxMesh_rack")
+
+[node name="Shelf2" type="MeshInstance3D" parent="RackRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("BoxMesh_rack")
+
+[node name="Shelf3" type="MeshInstance3D" parent="RackRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
+mesh = SubResource("BoxMesh_rack")
+
+[node name="Post1" type="MeshInstance3D" parent="RackRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.2, 3.45)
+mesh = SubResource("BoxMesh_rack_post")
+
+[node name="Post2" type="MeshInstance3D" parent="RackRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.2, -3.45)
+mesh = SubResource("BoxMesh_rack_post")
+
+[node name="Crate1" type="MeshInstance3D" parent="RackRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, -2)
+mesh = SubResource("BoxMesh_crate_green")
+
+[node name="Crate2" type="MeshInstance3D" parent="RackRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.405, 1.4)
+mesh = SubResource("BoxMesh_crate_blue")
+
+[node name="Crate3" type="MeshInstance3D" parent="RackRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.555, 0.2)
+mesh = SubResource("BoxMesh_crate_orange")
+
+[node name="Crate4" type="MeshInstance3D" parent="RackRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.455, -2.4)
+mesh = SubResource("BoxMesh_belt_roll")
+
+[node name="Shape" type="CollisionShape3D" parent="RackRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("BoxShape3D_rack")
+
+[node name="SignBoard" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0.06)
+mesh = SubResource("BoxMesh_signboard")
+
+[node name="Sign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0.13)
+modulate = Color(0.75, 0.75, 0.7, 1)
+text = "HARDWARE_STORE"
+font_size = 120
+outline_size = 0
+
+[node name="Lamp" type="OmniLight3D" parent="." groups=["shop_lamps"]]
+editor_description = "La luce della Ferramenta: la scena l'accende di sera."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, -4)
+visible = false
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 1.6
+light_size = 0.25
+omni_range = 9.0
+shadow_enabled = true
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_shadow = 12.0
+distance_fade_length = 4.0
+
+[node name="Lamp2" type="OmniLight3D" parent="." groups=["shop_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, -9)
+visible = false
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 1.6
+light_size = 0.25
+omni_range = 7.0
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_length = 4.0
+
+[node name="InteriorMin" type="Marker3D" parent="."]
+editor_description = "Un angolo dello spazio dentro i muri."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 0, -11.8)
+
+[node name="InteriorMax" type="Marker3D" parent="."]
+editor_description = "L'angolo opposto, contro la facciata."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 3.5, -0.2)

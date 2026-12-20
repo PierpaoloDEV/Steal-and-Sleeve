@@ -6,6 +6,7 @@ const DEFAULTS := {
 	"move_forward": [KEY_W], "move_back": [KEY_S], "move_left": [KEY_A], "move_right": [KEY_D],
 	"sprint": [KEY_SHIFT], "jump": [KEY_SPACE], "crouch": [KEY_C, KEY_CTRL], "interact": [KEY_E],
 	"grab": [KEY_F], "pause": [KEY_ESCAPE], "tablet": [KEY_TAB], "glasses": [KEY_V], "coin": [KEY_T],
+	"rotate": [KEY_R], "put_away": [KEY_Q],
 	"note": [KEY_J],
 }
 

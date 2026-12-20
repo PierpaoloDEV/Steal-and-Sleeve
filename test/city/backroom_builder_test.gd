@@ -1,0 +1,149 @@
+extends GdUnitTestSuite
+## Costruire nel retrobottega in prima persona (SPEC §6.1) e la Ferramenta della strada
+## (§6.3): dal tablet il pezzo finisce in mano, griglia e anteprima verde o rossa, clic piazza,
+## i nastri si stendono tenendo premuto e curvano da soli, R ruota, Q rimette via, clic destro
+## smonta; la Ferramenta apre di sera e il suo bancone apre il tablet sulla sua scheda.
+
+const CITY := "res://scenes/city/city.tscn"
+
+var _runner: GdUnitSceneRunner
+var _city: City
+var _run: Run
+var _builder: BackroomBuilder
+
+
+func _load(level := 2) -> void:
+	_run = Run.new_game(6565)
+	_run.close_shops()
+	_run.arrive_home()
+	_run.report = null
+	_run.money = 1_000_00
+	_run.backroom_level = level
+	Game.start(_run)
+	_runner = scene_runner(CITY)
+	_city = _runner.scene() as City
+	_builder = _city.your_shop.builder
+	_builder.standing_override = Vector2i(-3, 4)
+	await _frames(2)
+
+
+func after_test() -> void:
+	Game.run = null
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await get_tree().physics_frame
+		await get_tree().process_frame
+
+
+func _aim(cell: Vector2i) -> void:
+	_builder.aim_override = cell
+	await _frames(1)
+
+
+func test_a_picked_part_shows_grid_and_preview() -> void:
+	await _load()
+	_run.parts["card_box"] = 2
+	assert_bool(_city.open_tablet(Tablet.Tab.PARTS)).is_true()
+	assert_bool(_city.tablet.pick("card_box")).is_true()
+	assert_bool(_city.tablet.visible).is_false()
+	assert_bool(_builder.is_holding()).is_true()
+	await _aim(Vector2i(1, 2))
+	assert_bool(_builder.grid_shown()).is_true()
+	assert_object(_builder.ghost()).is_not_null()
+	assert_bool(_builder.preview_ok).is_true()
+	assert_int(MachineView.count_arrows(_builder.ghost().get_node("Arrows"), true)).is_greater(0)
+	await _aim(Vector2i(0, 0))
+	assert_bool(_builder.preview_ok).is_false()
+
+
+func test_clicking_places_until_the_parts_run_out() -> void:
+	await _load()
+	_run.parts["card_box"] = 1
+	_builder.hold("card_box")
+	await _aim(Vector2i(1, 2))
+	assert_bool(_builder.press_place()).is_true()
+	assert_int(_run.part_count("card_box")).is_equal(0)
+	assert_bool(_builder.is_holding()).is_false()
+	await _frames(1)
+	assert_int(_builder.shown_pieces()).is_equal(1)
+	assert_object(_builder.view_at(Vector2i(1, 2))).is_not_null()
+
+
+func test_holding_the_click_lays_belts_that_bend() -> void:
+	await _load()
+	_run.parts["belt"] = 10
+	_builder.hold("belt")
+	await _aim(Vector2i(-2, 2))
+	_builder.press_place()
+	await _aim(Vector2i(0, 2))
+	await _aim(Vector2i(0, 4))
+	_builder.release_place()
+	assert_int(_run.layout.pieces.size()).is_equal(5)
+	assert_int(_run.part_count("belt")).is_equal(5)
+	var corner := _run.layout.piece_at(Vector2i(0, 2))
+	assert_int(corner.turns).is_equal(0)
+	assert_int(_run.layout.piece_at(Vector2i(-2, 2)).turns).is_equal(1)
+	assert_int(_run.layout.belt_shape(corner)).is_not_equal(BackroomLayout.BeltShape.STRAIGHT)
+
+
+func test_r_rotates_q_puts_away_and_right_click_dismantles() -> void:
+	await _load()
+	_run.parts["loading_bay"] = 2
+	_builder.hold("loading_bay")
+	assert_bool(_builder.press_rotate()).is_true()
+	assert_int(_builder.held_turns).is_equal(1)
+	await _aim(Vector2i(-2, 2))
+	assert_bool(_builder.press_place()).is_true()
+	# Guardando il pezzo piazzato, R gira lui e non l'anteprima.
+	assert_bool(_builder.press_rotate()).is_true()
+	assert_int(_run.layout.piece_at(Vector2i(-2, 2)).turns).is_equal(2)
+	assert_int(_builder.held_turns).is_equal(1)
+	_builder.put_away()
+	assert_bool(_builder.is_holding()).is_false()
+	assert_int(_run.part_count("loading_bay")).is_equal(1)
+	assert_str(_builder.press_dismantle()).is_equal("loading_bay")
+	assert_int(_run.part_count("loading_bay")).is_equal(2)
+
+
+func test_a_piece_seen_up_close_shows_its_arrows() -> void:
+	await _load()
+	_run.parts["splitter"] = 1
+	_run.backroom_level = 3
+	_builder.hold("splitter")
+	await _aim(Vector2i(2, 3))
+	_builder.press_place()
+	await _frames(1)
+	var arrows := _builder.look_arrows()
+	assert_object(arrows).is_not_null()
+	assert_int(MachineView.count_arrows(arrows, false)).is_equal(3)
+	assert_int(MachineView.count_arrows(arrows, true)).is_equal(1)
+
+
+func test_by_day_nothing_is_built() -> void:
+	await _load()
+	_run.parts["card_box"] = 1
+	_run.open_shop()
+	assert_bool(_builder.hold("card_box")).is_false()
+	_city.open_tablet(Tablet.Tab.PARTS)
+	assert_bool(_city.tablet.pick("card_box")).is_false()
+
+
+func test_the_hardware_store_opens_in_the_evening_and_its_counter_opens_the_tablet() -> void:
+	await _load()
+	var hardware := _city.hardware
+	assert_bool(hardware.is_open()).is_true()
+	assert_bool(hardware.counter.enabled).is_true()
+	assert_bool(hardware.building.get_node("Door").visible).is_false()
+	hardware.counter.interacted.emit(null)
+	await _frames(1)
+	assert_bool(_city.tablet.visible).is_true()
+	assert_int(_city.tablet.tab).is_equal(Tablet.Tab.HARDWARE)
+	assert_bool(_city.tablet.at_counter).is_true()
+	_city.tablet.close()
+	_run.open_shop()
+	await _frames(1)
+	assert_bool(hardware.is_open()).is_false()
+	assert_bool(hardware.counter.enabled).is_false()
+	assert_bool(hardware.building.get_node("Door").visible).is_true()

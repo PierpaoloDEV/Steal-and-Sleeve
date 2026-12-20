@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cp0m38fjx3htm"
+
+[deps]
+
+files=["res://localization/machines.it.translation", "res://localization/machines.en.translation", "res://localization/machines.es.translation", "res://localization/machines.fr.translation", "res://localization/machines.de.translation", "res://localization/machines.pt_BR.translation"]
+
+source_file="res://localization/machines.csv"
+dest_files=["res://localization/machines.it.translation", "res://localization/machines.en.translation", "res://localization/machines.es.translation", "res://localization/machines.fr.translation", "res://localization/machines.de.translation", "res://localization/machines.pt_BR.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
