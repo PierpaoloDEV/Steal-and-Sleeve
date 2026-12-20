@@ -12,6 +12,8 @@ var _run: Run
 
 func _load() -> void:
 	_run = Run.new_game()
+	# L'orologio fermo del primo giorno (§2.2) lo prova first_day_test: qui corre.
+	_run.first_day.release_clock()
 	Game.start(_run)
 	_runner = scene_runner(CITY)
 	_city = _runner.scene() as City

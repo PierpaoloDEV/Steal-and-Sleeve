@@ -135,6 +135,9 @@ var market := Market.new()
 var has_player_spot := false
 var player_position := Vector3.ZERO
 var player_yaw := 0.0
+## Il primo giorno (§2.2): Foglietto, orologio fermo e Segreta garantita. Solo nelle partite
+## nuove, e vale solo nella prima città (`first_day_here`); null nei salvataggi di prima.
+var first_day: FirstDay = null
 
 
 ## Una partita nuova (§3.1): niente soldi e i negozi di partenza in città. Senza `p_seed`
@@ -152,6 +155,7 @@ static func new_game(p_seed := -1) -> Run:
 		run.add_shop(STARTING_SHOP_DATA)
 	# Il primo lunedì comincia subito, coi negozi già aperti (§2.2).
 	run.begin_day()
+	run.first_day = FirstDay.start(run.rng)
 	return run
 
 
@@ -184,6 +188,10 @@ func advance_tick() -> void:
 	vehicle.advance_tick()
 	match phase:
 		Phase.DAY:
+			# Il primo giorno l'orologio aspetta il primo Scivolo o la prima cacciata (§2.2).
+			var first := first_day_here()
+			if first != null and first.clock_held:
+				return
 			ticks_left -= 1
 			if ticks_left <= BELL_TICKS:
 				bell_rung = true
@@ -254,8 +262,28 @@ func open_shop() -> bool:
 	if phase != Phase.EVENING:
 		return false
 	day += 1
+	# La Segreta garantita vale solo la prima sera (§2.2).
+	if first_day != null:
+		first_day.secret_pending = false
 	begin_day()
 	return true
+
+
+## Il primo giorno, se vale ancora qui: solo nella prima città (§2.2); null dopo il cambio città.
+func first_day_here() -> FirstDay:
+	return first_day if city == 1 else null
+
+
+## Se il Foglietto è in mano: c'è ancora qualcosa da cancellare (§2.2).
+func note_in_hand() -> bool:
+	var first := first_day_here()
+	return first != null and not first.finished()
+
+
+## Cancella dal Foglietto la cosa `task`. False se non c'è un Foglietto o era già cancellata.
+func cross_out(task: FirstDay.Task) -> bool:
+	var first := first_day_here()
+	return first != null and first.cross_out(task)
 
 
 ## Se lo Scivolo ha qualcosa da svuotare: le tasche, o le bustine pagate nel Carrello.
@@ -272,6 +300,8 @@ func empty_pockets() -> int:
 	pockets.clear()
 	cart_paid.clear()
 	packs_home_today += count
+	if count > 0 and first_day_here() != null:
+		first_day_here().release_clock()
 	return count
 
 
@@ -296,8 +326,27 @@ func open_packs() -> Array[Pack]:
 	var opened := next_packs()
 	for pack in opened:
 		deposit.erase(pack)
+		_first_evening_secret(pack)
 		tray.append_array(pack.cards)
 	return opened
+
+
+## La Segreta garantita della prima sera (§2.2): se tocca a `pack` e il suo slot raro non ha
+## già una Segreta o di più, ce ne mette una a caso del suo set, con le sue varianti.
+func _first_evening_secret(pack: Pack) -> void:
+	var first := first_day_here()
+	if first == null or not first.wants_secret(deposit.is_empty()):
+		return
+	var slot := Pack.COMMONS + 1
+	var secret := CardSetData.Rarity.SECRET
+	if pack.cards[slot].rarity() < secret and pack.card_set.rarity_count(secret) > 0:
+		var card := Card.new(pack.card_set, pack.card_set.first_index(secret) \
+				+ rng.randi_range(0, pack.card_set.rarity_count(secret) - 1))
+		card.holo = rng.randf() < Pack.HOLO_CHANCE
+		card.full_art = rng.randf() < Pack.FULL_ART_CHANCE
+		card.paid = pack.paid
+		pack.cards[slot] = card
+	first.secret_pending = false
 
 
 ## E sul vassoio (§7.4): tutte le carte del vassoio passano nel mazzetto in mano.
@@ -892,6 +941,8 @@ func catch_red_handed(shop: int) -> bool:
 	if shops[shop].strikes >= RunShop.MAX_STRIKES:
 		shops[shop].banned = true
 		ejections_today += 1
+		if first_day_here() != null:
+			first_day_here().release_clock()
 		ejected_today.append(shop)
 		while held != null and held_shop == shop:
 			put_back_held()
@@ -957,6 +1008,7 @@ func to_dict() -> Dictionary:
 			"position": [player_position.x, player_position.y, player_position.z],
 			"yaw": player_yaw,
 		} if has_player_spot else null,
+		"first_day": first_day.to_dict() if first_day != null else null,
 	}
 
 
@@ -1085,6 +1137,10 @@ static func from_dict(source: Variant) -> Run:
 	if data.optional("disguise_used_today") != null:
 		run.disguise_used_today = data.boolean("disguise_used_today")
 	run.pocket_slots = maxi(run.pocket_slots, Perks.pocket_slots(run))
+	# Il primo giorno è arrivato col Foglietto: i salvataggi di prima non hanno né Foglietto
+	# né aiuti.
+	if data.optional("first_day") != null:
+		run.first_day = FirstDay.from_reader(data.child(data.optional("first_day")))
 	if data.optional("player") != null:
 		var player := data.child(data.optional("player"))
 		run.remember_player(player.vector3("position"), player.number("yaw"))

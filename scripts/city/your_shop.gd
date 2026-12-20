@@ -7,6 +7,8 @@ extends Node3D
 ##   nel Deposito del retrobottega. Si usa sempre, di giorno e di sera.
 ## - Il **banco da lavoro** (§6.2, `Workbench`), nel retrobottega: di sera ci si siede ad
 ##   aprire le bustine del Deposito, e dal suo vassoio si prende il mazzetto.
+## - La **Bacheca** (§2.2, `PinBoard`), appesa al muro di mezzo sopra il banco: ci sta il
+##   Foglietto quando non è in mano.
 ## - Il **leggio con l'Album** (§7.4, `AlbumLectern`), a muro accanto al banco: di sera si apre
 ##   il librone e ci si mettono le carte del mazzetto.
 ## - Il **garage** (§5.2, `Garage`), dietro il retrobottega oltre il varco nel muro di fondo:
@@ -35,12 +37,15 @@ const SIGN_SCENE := preload("res://scenes/home/visual/sign.tscn")
 const OPEN_GREEN := Color(0.15, 0.5, 0.2)
 ## Quanto ci mettono i muri del retrobottega a spostarsi dopo un'espansione (§6.1).
 const GROW_SECONDS := 1.6
+## Dove sta la Bacheca rispetto al banco: in alto, appena davanti al muro di mezzo.
+const PIN_BOARD_SPOT := Vector3(0, 1.55, -0.47)
 
 var run: Run
 var chute: StaticBody3D
 var open_sign: StaticBody3D
 var workbench: Workbench
 var lectern: AlbumLectern
+var pin_board: PinBoard
 var garage: Garage
 ## La stanza del retrobottega che si vede adesso, e il suo livello (`Backroom.scene_level`).
 var backroom: Node3D
@@ -70,6 +75,7 @@ func setup(p_run: Run) -> void:
 	_build_chute()
 	_build_sign()
 	_build_workbench()
+	_build_pin_board()
 	_build_lectern()
 	_build_backroom()
 	_build_garage()
@@ -184,6 +190,16 @@ func _build_workbench() -> void:
 	workbench.transform = _marker("WorkbenchSpot").transform
 	add_child(workbench)
 	workbench.setup(run)
+
+
+## La Bacheca sopra il banco, contro il muro di mezzo dietro di lui (il banco guarda +Z).
+func _build_pin_board() -> void:
+	pin_board = PinBoard.new()
+	pin_board.name = "PinBoard"
+	pin_board.transform = _marker("WorkbenchSpot").transform \
+			* Transform3D(Basis.IDENTITY, PIN_BOARD_SPOT)
+	add_child(pin_board)
+	pin_board.setup(run)
 
 
 func _build_lectern() -> void:

@@ -162,3 +162,9 @@ RADAR_BEST,la migliore dello scaffale!,best on the shelf!,¡la mejor del estante
 CART_COUNT,Carrello: %d/%d,Cart: %d/%d,Carrito: %d/%d,Caddie : %d/%d,Wagen: %d/%d,Carrinho: %d/%d
 OLD_EDITIONS,Vecchie edizioni,Old editions,Ediciones antiguas,Anciennes éditions,Alte Ausgaben,Edições antigas
 OLD_EDITIONS_LINE,Vecchie edizioni · %s,Old editions · %s,Ediciones antiguas · %s,Anciennes éditions · %s,Alte Ausgaben · %s,Edições antigas · %s
+NOTE_TITLE,Cose da fare per diventare ricco,Things to do to get rich,Cosas que hacer para hacerme rico,Choses à faire pour devenir riche,"Was ich tun muss, um reich zu werden",Coisas a fazer para ficar rico
+TODO_STEAL,Ruba una bustina,Steal a pack,Roba un sobre,Vole un booster,Klau ein Pack,Roube um pacote
+TODO_CHUTE,Svuota le tasche nello Scivolo,Empty your pockets into the Chute,Vacía los bolsillos en el Tobogán,Vide tes poches dans la Goulotte,Leer die Taschen in die Rutsche,Esvazie os bolsos no Escorregador
+TODO_OPEN,Apri le bustine al banco da lavoro,Open the packs at the workbench,Abre los sobres en el banco de trabajo,Ouvre les boosters à l'établi,Öffne die Packs an der Werkbank,Abra os pacotes na bancada
+TODO_SELL,Vendi le carte con il pickup,Sell the cards with the pickup,Vende las cartas con la camioneta,Vends les cartes avec le pick-up,Verkauf die Karten mit dem Pickup,Venda as cartas com a picape
+TODO_UPGRADE,Compra il primo potenziamento,Buy your first upgrade,Compra tu primera mejora,Achète ta première amélioration,Kauf die erste Verbesserung,Compre a primeira melhoria
