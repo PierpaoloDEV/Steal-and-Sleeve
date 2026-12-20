@@ -26,6 +26,13 @@ extends RefCounted
 ##   - lo **smistatore per rarità** prende da dietro e manda ai lati (a turno, se ci sono nastri
 ##     da tutti e due) le carte dalla sua soglia in su, davanti il resto e le bustine. Se l'uscita
 ##     scelta è piena si ferma e aspetta, non manda la carta altrove;
+##   - lo **Smistatore programmabile** decide appena prende la carta in quale delle tre cassette
+##     va (`SorterRules`) e le colora il vassoio (`Goods.tray`): da lì la carta va verso
+##     quell'uscita anche se intanto le regole cambiano. Se l'uscita è piena aspetta; se la
+##     carta non ha un'uscita con un nastro, non la prende. Una carta che parte per un adesivo
+##     "manca nell'album" prenota il suo posto (`Goods.reserved`): finché è nel retrobottega la
+##     prossima uguale non risulta mancante. Entrando in un altro macchinario (non splitter o
+##     unione) vassoio e prenotazione si tolgono;
 ##   - il **Raccoglitore** mette subito nell'album le carte che portano qualcosa che manca
 ##     (numero o variante): una carta entrata ha già il suo posto, quella dopo uguale non risulta
 ##     più mancante. Le altre, doppioni, copie e bustine, le tiene finché il nastro davanti non le
@@ -55,8 +62,10 @@ const SPLITTER_ID := "splitter"
 const MERGER_ID := "merger"
 const RARITY_SORTER_ID := "rarity_sorter"
 const COLLECTOR_ID := "collector"
+const PROGRAMMABLE_SORTER_ID := "programmable_sorter"
 ## I macchinari che tengono un oggetto alla volta e lo passano avanti.
-const RELAYS: Array[String] = [SPLITTER_ID, MERGER_ID, RARITY_SORTER_ID, COLLECTOR_ID]
+const RELAYS: Array[String] = [SPLITTER_ID, MERGER_ID, RARITY_SORTER_ID, COLLECTOR_ID,
+		PROGRAMMABLE_SORTER_ID]
 
 ## Che cosa sta facendo una scrivania, da vedere senza indicatori (§6.1).
 enum DeskState { NO_WORKER, SLEEPING, WORKING, BLOCKED }
@@ -68,19 +77,21 @@ var _rate := UNPACK_RATES[0]
 var _album: Album
 var _filed: Array[Card] = []
 var _completed: Array[String] = []
+var _market: Market
 
 
 ## Un tick di logistica sulla disposizione `layout`: le baie pescano da `deposit`, le prime
 ## `unpackers` scrivanie lavorano al ritmo del tier `speed_tier` di "Velocità sbustatori", i
 ## Raccoglitori mettono le carte in `album`. Le carte entrate nell'album finiscono in `filed`, i
-## set che hanno completato in `completed`.
+## set che hanno completato in `completed`. Gli adesivi sul prezzo guardano `market`.
 static func advance(layout: BackroomLayout, deposit: Array[Pack], unpackers: int,
 		speed_tier: int, album: Album = null, filed: Array[Card] = [],
-		completed: Array[String] = []) -> void:
+		completed: Array[String] = [], market: Market = null) -> void:
 	if layout.pieces.is_empty():
 		return
 	var sim := BackroomSim.new()
 	sim._layout = layout
+	sim._market = market
 	sim._deposit = deposit
 	sim._rate = unpack_rate(speed_tier)
 	sim._album = album if album != null else Album.new()
@@ -146,6 +157,8 @@ static func holds_valid(piece: BackroomLayout.Piece) -> bool:
 		RARITY_SORTER_ID:
 			return goods.size() <= 1 and piece.threshold >= CardSetData.Rarity.UNCOMMON \
 					and piece.threshold <= CardSetData.Rarity.LEGENDARY
+		PROGRAMMABLE_SORTER_ID:
+			return goods.size() <= 1 and (goods.is_empty() or goods[0].tray >= 0)
 	if piece.id in RELAYS:
 		return goods.size() <= 1
 	return goods.is_empty()
@@ -213,6 +226,44 @@ func _hand_off(piece: BackroomLayout.Piece) -> void:
 			var outputs := _layout.handoffs_of(piece).filter(func(pair: Array) -> bool:
 				return (BackroomLayout.side_of(piece, pair[0], pair[1]) != 0) == aside)
 			_pass_in_turn(piece, outputs)
+		PROGRAMMABLE_SORTER_ID:
+			_pass_in_turn(piece, _layout.exit_handoffs(piece, piece.goods[0].tray))
+
+
+## Se il numero di `card` manca nell'album (§6.4) per lo Smistatore programmabile: non c'è, e
+## nessuna carta uguale nel retrobottega gli ha già prenotato il posto.
+func missing(card: Card) -> bool:
+	if not _album.is_missing(card):
+		return false
+	for piece in _layout.pieces:
+		for goods in piece.goods:
+			if goods.reserved and goods.card.card_set == card.card_set \
+					and goods.card.index == card.index:
+				return false
+	return true
+
+
+## Lo Smistatore programmabile `piece` decide dove va `goods` (§6.4): gli colora il vassoio e, se
+## parte per un adesivo "manca nell'album", gli prenota il posto. False se non ha dove mandarlo.
+func _sort(piece: BackroomLayout.Piece, goods: Goods) -> bool:
+	var card := goods.card if not goods.is_pack() else null
+	var is_missing := card != null and missing(card)
+	var price := 0
+	if card != null:
+		price = _market.price(card) if _market != null else roundi(Market.base_price(card))
+	var box := piece.rules.box_for(card, is_missing, price, _layout.usable_exits(piece))
+	if box < 0:
+		return false
+	goods.tray = piece.rules.exits[box]
+	goods.reserved = is_missing and piece.rules.wants_missing(box)
+	return true
+
+
+## `goods` entra in un macchinario che non è uno splitter o un'unione: perde vassoio e
+## prenotazione dello Smistatore programmabile.
+static func _arrive(goods: Goods) -> void:
+	goods.tray = -1
+	goods.reserved = false
 
 
 ## Il macchinario `piece` dà il suo oggetto alla prima delle uscite `outputs` che lo prende,
@@ -253,10 +304,21 @@ func _offer(from: Vector2i, cell: Vector2i, goods: Goods) -> bool:
 				return true
 		CARD_BOX_ID:
 			if not goods.is_pack() and piece.goods.size() < CARD_BOX_SLOTS:
+				_arrive(goods)
 				piece.goods.append(goods)
 				return true
-		SPLITTER_ID, RARITY_SORTER_ID:
+		SPLITTER_ID:
 			if piece.goods.is_empty() and _layout.takes_from(piece, from, cell):
+				piece.goods.append(goods)
+				return true
+		RARITY_SORTER_ID:
+			if piece.goods.is_empty() and _layout.takes_from(piece, from, cell):
+				_arrive(goods)
+				piece.goods.append(goods)
+				return true
+		PROGRAMMABLE_SORTER_ID:
+			if piece.goods.is_empty() and _layout.takes_from(piece, from, cell) \
+					and _sort(piece, goods):
 				piece.goods.append(goods)
 				return true
 		MERGER_ID:
@@ -268,6 +330,7 @@ func _offer(from: Vector2i, cell: Vector2i, goods: Goods) -> bool:
 		COLLECTOR_ID:
 			if not piece.goods.is_empty() or not _layout.takes_from(piece, from, cell):
 				return false
+			_arrive(goods)
 			if not goods.is_pack() and _album.can_add(goods.card):
 				_file(goods.card)
 			else:
