@@ -1,0 +1,128 @@
+extends GdUnitTestSuite
+## La vista della logistica nel retrobottega (SPEC §6.7): bustine e carte disegnate con
+## `MultiMesh` dove la simulazione dice che sono, interpolate tra i tick lungo il percorso del
+## nastro (curve comprese); lo sbustatore che lavora, dorme o si guarda intorno; E sulla cassetta
+## carte mette le carte nel mazzetto.
+
+const CITY := "res://scenes/city/city.tscn"
+
+var _runner: GdUnitSceneRunner
+var _city: City
+var _run: Run
+var _goods: BackroomGoods
+
+
+func _load() -> void:
+	_run = Run.new_game(6606)
+	_run.close_shops()
+	_run.arrive_home()
+	_run.report = null
+	_run.backroom_level = 3
+	_run.upgrades[Upgrades.UNPACKER_ID] = 1
+	_run.layout.add("loading_bay", Vector2i(0, 2), 0)
+	_run.layout.add("belt", Vector2i(0, 4), 0)
+	_run.layout.add("belt", Vector2i(0, 5), 0)
+	_run.layout.add("unpacker_desk", Vector2i(0, 6), 0)
+	_run.layout.add("belt", Vector2i(2, 6), 1)
+	_run.layout.add("card_box", Vector2i(3, 6), 0)
+	Game.start(_run)
+	Game.paused = true
+	_runner = scene_runner(CITY)
+	_city = _runner.scene() as City
+	_goods = _city.your_shop.builder.goods
+	_goods.always_draw = true
+	await _frames(2)
+
+
+func after_test() -> void:
+	Game.paused = false
+	Game.run = null
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await get_tree().process_frame
+
+
+func _ticks(count: int) -> void:
+	for i in count:
+		_run.advance_tick()
+
+
+func test_packs_and_cards_are_drawn_where_the_simulation_has_them() -> void:
+	await _load()
+	assert_int(_goods.shown_packs()).is_equal(0)
+	assert_str(_goods.worker_mark(Vector2i(0, 6))).is_equal("z Z")
+	for i in 3:
+		_run.deposit.append(Pack.new(CardSets.base_set(), i))
+	_ticks(12)
+	await _frames(1)
+	# Due bustine sui nastri e una nella baia.
+	assert_int(_goods.shown_packs()).is_equal(3)
+	_ticks(30)
+	await _frames(1)
+	assert_object(_goods.worker_at(Vector2i(0, 6))).is_not_null()
+	assert_str(_goods.worker_mark(Vector2i(0, 6))).is_equal("")
+	_ticks(170)
+	await _frames(1)
+	assert_int(_goods.shown_cards()).is_greater(0)
+
+
+func test_with_no_unpacker_the_desk_stays_empty() -> void:
+	await _load()
+	_run.upgrades.erase(Upgrades.UNPACKER_ID)
+	await _frames(1)
+	assert_object(_goods.worker_at(Vector2i(0, 6))).is_null()
+
+
+func test_out_of_the_backroom_nothing_is_drawn() -> void:
+	await _load()
+	_goods.always_draw = false
+	# Il primo giorno si parte nel retrobottega (§2.2): portiamo il giocatore fuori, nel negozio.
+	var player := get_tree().get_first_node_in_group(Player.GROUP) as Node3D
+	player.global_position = _goods.to_global(Vector3(0, 0, 12))
+	_run.deposit.append(Pack.new(CardSets.base_set(), 1))
+	_ticks(12)
+	await _frames(1)
+	# Il giocatore è fuori: la simulazione va avanti ma non si disegna niente.
+	assert_bool(Backroom.in_room(_run.backroom_level,
+			Backroom.cell_at(_goods.to_local(player.global_position)))).is_false()
+	assert_int(_goods.shown_packs()).is_equal(0)
+	assert_array(_run.deposit).is_empty()
+	assert_int(_run.layout.piece_at(Vector2i(0, 5)).goods.size()).is_equal(1)
+
+
+func test_e_on_the_card_box_puts_its_cards_in_the_bundle() -> void:
+	await _load()
+	var box := _run.layout.piece_at(Vector2i(3, 6))
+	for card in Pack.new(CardSets.base_set(), 9).cards:
+		box.goods.append(Goods.of_card(card))
+	_run.bundle.clear()
+	assert_int(_city.your_shop.builder.take_card_box(Vector2i(3, 6))).is_equal(Pack.CARD_COUNT)
+	assert_int(_run.bundle.size()).is_equal(Pack.CARD_COUNT)
+	assert_array(box.goods).is_empty()
+
+
+func test_goods_follow_the_belt_and_its_curve() -> void:
+	var layout := BackroomLayout.new()
+	var belt := layout.add("belt", Vector2i(0, 0), 1)
+	var center := Backroom.cell_center(Vector2i(0, 0)) + Vector3(0, BackroomGoods.BELT_TOP, 0)
+	var half := Backroom.CELL / 2.0
+	# Entrata da dietro (andava verso destra): dal bordo sinistro al bordo destro.
+	var straight := Goods.new()
+	straight.entered = 1
+	assert_vector(BackroomGoods.belt_point(belt, straight, 0.0)).is_equal_approx(
+			center + Vector3(-half, 0, 0), Vector3.ONE * 0.001)
+	straight.progress = BackroomSim.CELL_STEPS
+	straight.last_progress = BackroomSim.CELL_STEPS
+	assert_vector(BackroomGoods.belt_point(belt, straight, 0.0)).is_equal_approx(
+			center + Vector3(half, 0, 0), Vector3.ONE * 0.001)
+	# Entrata andando verso il fondo: arriva dal lato del muro di mezzo, poi gira a destra.
+	var bend := Goods.new()
+	bend.entered = 0
+	bend.last_progress = 0
+	bend.progress = BackroomSim.SPACING
+	assert_vector(BackroomGoods.belt_point(belt, bend, 0.0)).is_equal_approx(
+			center + Vector3(0, 0, half), Vector3.ONE * 0.001)
+	assert_vector(BackroomGoods.belt_point(belt, bend, 1.0)).is_equal_approx(
+			center, Vector3.ONE * 0.001)

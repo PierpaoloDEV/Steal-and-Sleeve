@@ -24,6 +24,9 @@ const DISGUISE_ID := "disguise"
 const ONLINE_CATALOG_ID := "online_catalog"
 ## Tutto lo scaffale (§3.5), che apre la sua schermata al bancone.
 const WHOLE_SHELF_ID := "whole_shelf"
+## Gli sbustatori assunti e la loro scala di velocità (§6.5, §9.6), letti dalla simulazione.
+const UNPACKER_ID := "unpacker"
+const UNPACKER_SPEED_ID := "unpacker_speed"
 ## I negozi della strada (§9.4): "Nuovo negozio" ha un livello per negozio aperto oltre ai due di
 ## partenza; "Potenzia un negozio" è una riga sola che si apre con un pulsante per negozio, e il
 ## suo prezzo dipende dal negozio scelto (`Run.level_up_shop`).

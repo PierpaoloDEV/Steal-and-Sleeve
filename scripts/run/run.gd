@@ -182,10 +182,13 @@ func begin_day() -> void:
 
 
 ## Fa avanzare la simulazione di un tick (1/10 di secondo di gioco): di giorno corre
-## l'orologio, alla chiusura il tempo per rientrare. La sera il tempo non conta.
+## l'orologio, alla chiusura il tempo per rientrare. La sera il tempo non conta, ma veicolo e
+## macchinari del retrobottega lavorano in ogni fase (§6.7).
 func advance_tick() -> void:
 	tick_count += 1
 	vehicle.advance_tick()
+	BackroomSim.advance(layout, deposit, upgrade_level(Upgrades.UNPACKER_ID),
+			upgrade_level(Upgrades.UNPACKER_SPEED_ID))
 	match phase:
 		Phase.DAY:
 			# Il primo giorno l'orologio aspetta il primo Scivolo o la prima cacciata (§2.2).
@@ -647,15 +650,43 @@ func turn_belt(cell: Vector2i, turns: int) -> bool:
 	return true
 
 
-## Smonta il pezzo sulla cella `cell` e lo rimette nei Pezzi da montare (§6.1). Restituisce il
-## suo id; vuoto, senza cambiare niente, se lì non c'è niente o non si costruisce adesso.
+## Smonta il pezzo sulla cella `cell` e lo rimette nei Pezzi da montare (§6.1). La merce che
+## aveva dentro non si perde: le bustine tornano nel Deposito, le carte nel vassoio del banco.
+## Restituisce il suo id; vuoto, senza cambiare niente, se lì non c'è niente o non si costruisce
+## adesso.
 func dismantle(cell: Vector2i) -> String:
 	var piece := layout.piece_at(cell)
 	if piece == null or not can_build():
 		return ""
 	layout.remove(piece)
 	parts[piece.id] = part_count(piece.id) + 1
+	for goods in piece.goods:
+		if goods.is_pack():
+			deposit.append(goods.pack)
+		else:
+			tray.append(goods.card)
+	piece.goods.clear()
 	return piece.id
+
+
+## Che cosa sta facendo la scrivania sbustatore `piece` (§6.1): senza sbustatore, dorme senza
+## bustine, lavora, o si guarda intorno perché l'uscita è bloccata.
+func desk_state(piece: BackroomLayout.Piece) -> BackroomSim.DeskState:
+	var staffed := BackroomSim.staffed_desks(layout, upgrade_level(Upgrades.UNPACKER_ID))
+	return BackroomSim.desk_state(piece, piece in staffed)
+
+
+## E sulla cassetta carte della cella `cell`: le sue carte passano nel mazzetto in mano (§7.4),
+## e il nastro che la riempiva riparte. Restituisce quante; 0 se lì non c'è una cassetta piena.
+func take_card_box(cell: Vector2i) -> int:
+	var piece := layout.piece_at(cell)
+	if piece == null or piece.id != BackroomSim.CARD_BOX_ID:
+		return 0
+	var count := piece.goods.size()
+	for goods in piece.goods:
+		bundle.append(goods.card)
+	piece.goods.clear()
+	return count
 
 
 ## Apre un negozio con la scorta piena e ne restituisce l'indice in `shops`. Occupa il lotto

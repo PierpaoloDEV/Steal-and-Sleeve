@@ -14,6 +14,8 @@ extends Node3D
 ##   **Clic destro** smonta il pezzo che guardi e lo rimette nei Pezzi da montare.
 ## - **Le frecce per terra** (verdi dove entra, arancioni dove esce) compaiono sotto l'anteprima e
 ##   sotto il pezzo piazzato che guardi da vicino.
+## - **La merce** che si muove sui nastri e nei macchinari la disegna `BackroomGoods`, e con **E**
+##   sulla cassetta carte le sue carte passano nel mazzetto.
 ## Si costruisce solo di sera, dalla Stanza in su, stando nel retrobottega e senza un'altra scena
 ## che tiene i comandi. Ogni cambio lo chiede al Run e lo annuncia con `changed`.
 
@@ -42,9 +44,14 @@ var preview_ok := false
 var aim_override := BackroomLayout.NOWHERE
 var standing_override := BackroomLayout.NOWHERE
 
+## La merce che si muove sui nastri e nei macchinari, e gli sbustatori (§6.7).
+var goods: BackroomGoods
+
 var _pieces: Node3D
 ## Le viste dei pezzi piazzati, per pezzo.
 var _views := {}
+## La E delle cassette carte, per pezzo: si accende quando c'è qualcosa da prendere.
+var _box_uses := {}
 var _shown_version := -1
 var _shown_level := -1
 var _grid: MeshInstance3D
@@ -73,6 +80,10 @@ func setup(p_run: Run) -> void:
 	_no_material = _ghost_material(NO_RED)
 	_build_grid()
 	_build_hint()
+	goods = BackroomGoods.new()
+	goods.name = "Goods"
+	add_child(goods)
+	goods.setup(run)
 	_sync_pieces()
 
 
@@ -208,6 +219,8 @@ func _process(_delta: float) -> void:
 	if is_holding() and (run.part_count(held_id) <= 0 and not _laying or not run.can_build()):
 		put_away()
 	_sync_pieces()
+	for piece: BackroomLayout.Piece in _box_uses:
+		(_box_uses[piece] as Interactable).enabled = not piece.goods.is_empty()
 	_update_aim()
 	if _laying and aimed != BackroomLayout.NOWHERE and aimed != _laid_last:
 		_lay_towards(aimed)
@@ -328,6 +341,7 @@ func _sync_pieces() -> void:
 		_pieces.remove_child(view)
 		view.queue_free()
 	_views.clear()
+	_box_uses.clear()
 	for piece in run.layout.pieces:
 		var view := _view_of(piece)
 		_pieces.add_child(view)
@@ -345,7 +359,23 @@ func _view_of(piece: BackroomLayout.Piece) -> Node3D:
 		var solid := MachineView.body(data)
 		solid.set_meta("backroom_cell", piece.origin)
 		view.add_child(solid)
+		if piece.id == BackroomSim.CARD_BOX_ID:
+			var use := Interactable.new()
+			use.name = "Interactable"
+			use.prompt_key = "TAKE_CARD_BOX"
+			use.interacted.connect(func(_by: Node) -> void: take_card_box(piece.origin))
+			solid.add_child(use)
+			_box_uses[piece] = use
 	return view
+
+
+## E sulla cassetta carte di `origin`: le sue carte vanno nel mazzetto in mano (§7.4).
+## Restituisce quante.
+func take_card_box(origin: Vector2i) -> int:
+	var count := run.take_card_box(origin)
+	if count > 0:
+		changed.emit()
+	return count
 
 
 func _show_ghost() -> void:
