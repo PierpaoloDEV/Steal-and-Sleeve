@@ -51,3 +51,9 @@ signal card_put_in_album(set_id: String, index: int)
 ## nel resoconto serale. Il traguardo sulla Lavagnetta lo ascolterà.
 @warning_ignore("unused_signal")
 signal set_completed(set_id: String)
+## Comprato dal tablet il livello `level` (da 1) del potenziamento `id` (§9.0).
+@warning_ignore("unused_signal")
+signal upgrade_bought(id: String, level: int)
+## Il retrobottega è stato espanso al livello `level` (§6.1): si apre un nuovo gruppo (§9.0).
+@warning_ignore("unused_signal")
+signal backroom_expanded(level: int)

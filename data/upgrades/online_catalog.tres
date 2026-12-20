@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "online_catalog"
+name_key = "UPG_ONLINE_CATALOG"
+effect_key = "UPG_ONLINE_CATALOG_EFFECT"
+category = 4
+unlock_levels = PackedInt32Array(4)
+prices = PackedInt64Array(500000)
+base_price = 500000

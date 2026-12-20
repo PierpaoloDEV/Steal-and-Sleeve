@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "wholesale_contacts"
+name_key = "UPG_WHOLESALE_CONTACTS"
+effect_key = "UPG_WHOLESALE_CONTACTS_EFFECT"
+category = 5
+unlock_levels = PackedInt32Array(3, 4, 5, 6)
+prices = PackedInt64Array(100000, 2000000, 15000000, 120000000)
+base_price = 100000
+gives_format = "UPG_GIVES_PERCENT"
+gives_values = PackedStringArray("5", "10", "15", "20")

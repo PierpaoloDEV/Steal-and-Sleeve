@@ -65,8 +65,16 @@ var vehicle := Vehicle.new()
 ## Quanto ha incassato il veicolo dall'ultimo resoconto, in centesimi: si vende di sera, quindi
 ## l'incasso entra nel resoconto della sera dopo (§5.5).
 var vehicle_income_since_report := 0
-## Il livello di Mani da prestigiatore (§6.2), da 0 (nessuno) a 4.
+## Il livello di Mani da prestigiatore (§6.2), da 0 (nessuno) a 4: è il livello comprato del
+## potenziamento `Upgrades.SLEIGHT_ID`, tenuto qui perché il banco lo legge spesso.
 var sleight_level := 0
+## Il livello del retrobottega (§6.1), da 1 (la Stanzetta): apre i gruppi di potenziamenti (§9.0).
+var backroom_level := 1
+## I potenziamenti comprati (§9): quanti livelli di ognuno, per id. Chi non c'è è a 0.
+var upgrades := {}
+## L'espansione le cui novità il tablet mostra ancora tra le "Mai viste prima" e con l'etichetta
+## NUOVO (§9.0); 0 se non ce ne sono. Torna a 0 chiudendo il tablet di sera (`see_news`).
+var news_level := 0
 ## Il numero della giornata, da 1; la partita comincia di lunedì (§3.2).
 var day := 1
 var phase := Phase.DAY
@@ -336,6 +344,77 @@ func depart_vehicle() -> int:
 	return earned
 
 
+## Quanti livelli hai comprato del potenziamento `id`.
+func upgrade_level(id: String) -> int:
+	return upgrades.get(id, 0)
+
+
+## Quanto costa il prossimo livello del potenziamento `id`, in centesimi; 0 se non ce n'è un altro.
+func upgrade_price(id: String) -> int:
+	var data := Upgrades.find(id)
+	if data == null or upgrade_level(id) >= data.max_level():
+		return 0
+	return data.price(upgrade_level(id))
+
+
+## Se il prossimo livello del potenziamento `id` si può comprare col retrobottega che hai
+## (§9.0): esiste, il suo gruppo è sbloccato e hai ciò che potenzia. Soldi e ora non contano.
+func upgrade_open(id: String) -> bool:
+	var data := Upgrades.find(id)
+	if data == null:
+		return false
+	if not data.requires.is_empty() and upgrade_level(data.requires) == 0:
+		return false
+	var level := upgrade_level(id)
+	return level < data.max_level() and data.unlock_level(level) <= backroom_level
+
+
+## Se adesso si può comprare il prossimo livello di `id`: di sera, ovunque (§9.0), sbloccato e
+## con i soldi.
+func can_buy_upgrade(id: String) -> bool:
+	return is_evening() and upgrade_open(id) and money >= upgrade_price(id)
+
+
+## Compra il prossimo livello del potenziamento `id`: scala i soldi e il livello sale di uno.
+## False, senza cambiare niente, se non si può.
+func buy_upgrade(id: String) -> bool:
+	if not can_buy_upgrade(id):
+		return false
+	money -= upgrade_price(id)
+	upgrades[id] = upgrade_level(id) + 1
+	if id == Upgrades.SLEIGHT_ID:
+		sleight_level = upgrades[id]
+	return true
+
+
+## Quanto costa la prossima espansione del retrobottega, in centesimi; 0 se è al massimo.
+func expansion_price() -> int:
+	return Upgrades.expansion_price(backroom_level)
+
+
+## Se adesso si può espandere il retrobottega (§9.0): di sera e con i soldi; basta quello, non
+## serve aver comprato il resto del gruppo.
+func can_expand() -> bool:
+	return is_evening() and expansion_price() > 0 and money >= expansion_price()
+
+
+## Espande il retrobottega di un livello: si apre il gruppo dopo, con le sue novità da mostrare.
+## Lo spazio che cresce davvero arriva col ticket delle espansioni. False se non si può.
+func expand_backroom() -> bool:
+	if not can_expand():
+		return false
+	money -= expansion_price()
+	backroom_level += 1
+	news_level = backroom_level
+	return true
+
+
+## Le novità dell'ultima espansione sono state viste (tablet chiuso di sera): da ora vanno al
+## loro posto nella lista.
+func see_news() -> void:
+	news_level = 0
+
+
 ## Apre un negozio con la scorta piena e ne restituisce l'indice in `shops`.
 func add_shop(data: ShopData) -> int:
 	shops.append(RunShop.new(data, RunShop.name_for(shops.size()), rng.randi()))
@@ -458,6 +537,9 @@ func to_dict() -> Dictionary:
 		"album": album.to_dict(),
 		"sets_completed_since_report": sets_completed_since_report.duplicate(),
 		"sleight_level": sleight_level,
+		"backroom_level": backroom_level,
+		"upgrades": upgrades.duplicate(),
+		"news_level": news_level,
 		"vehicle": vehicle.to_dict(),
 		"vehicle_income_since_report": vehicle_income_since_report,
 		"day": day,
@@ -536,6 +618,28 @@ static func from_dict(source: Variant) -> Run:
 			data.fail()
 	if data.optional("sleight_level") != null:
 		run.sleight_level = data.integer("sleight_level")
+	# Retrobottega e potenziamenti sono arrivati col tablet: i salvataggi di prima partono dalla
+	# Stanzetta senza niente, e Mani da prestigiatore diventa il potenziamento comprato.
+	if data.optional("backroom_level") != null:
+		run.backroom_level = data.integer("backroom_level")
+	if data.optional("news_level") != null:
+		run.news_level = data.integer("news_level")
+	var bought: Variant = data.optional("upgrades")
+	if bought is Dictionary:
+		for id: Variant in bought:
+			var level: Variant = bought[id]
+			var known := Upgrades.find(id) if id is String else null
+			if known == null or not (level is float or level is int) or level != floorf(level) \
+					or level < 0 or level > known.max_level():
+				data.fail()
+			elif level > 0:
+				run.upgrades[id] = int(level)
+	elif bought != null:
+		data.fail()
+	elif run.sleight_level > 0:
+		run.upgrades[Upgrades.SLEIGHT_ID] = run.sleight_level
+	if run.upgrades.has(Upgrades.SLEIGHT_ID):
+		run.sleight_level = run.upgrades[Upgrades.SLEIGHT_ID]
 	# Il veicolo è arrivato dopo: i salvataggi di prima hanno il pickup vuoto in garage.
 	if data.optional("vehicle") != null:
 		run.vehicle = Vehicle.from_reader(data.child(data.optional("vehicle")))
@@ -551,6 +655,9 @@ static func from_dict(source: Variant) -> Run:
 		var player := data.child(data.optional("player"))
 		run.remember_player(player.vector3("position"), player.number("yaw"))
 	if run.sleight_level < 0 or run.sleight_level > PackOpening.MAX_SLEIGHT_LEVEL:
+		return null
+	if run.backroom_level < 1 or run.backroom_level > Upgrades.MAX_BACKROOM \
+			or run.news_level < 0 or run.news_level > run.backroom_level:
 		return null
 	if data.broken or run.day < 1 or run.city < 1 or run.money < 0 or run.pocket_slots < 0 \
 			or run.vehicle_income_since_report < 0:

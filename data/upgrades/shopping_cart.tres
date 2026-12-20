@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "shopping_cart"
+name_key = "UPG_SHOPPING_CART"
+effect_key = "UPG_SHOPPING_CART_EFFECT"
+category = 0
+unlock_levels = PackedInt32Array(2)
+prices = PackedInt64Array(15000)
+base_price = 15000

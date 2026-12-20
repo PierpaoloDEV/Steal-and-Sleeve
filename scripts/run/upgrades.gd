@@ -1,0 +1,54 @@
+class_name Upgrades
+extends RefCounted
+## Dove si trovano i potenziamenti (SPEC §9): una risorsa `UpgradeData` per id in
+## `data/upgrades/`. L'elenco è scritto qui, non letto dalla cartella, così funziona anche nel
+## gioco esportato; un test controlla che ogni file della cartella ci sia.
+## Le espansioni del retrobottega (§6.1) stanno qui accanto perché sono loro ad aprire i gruppi.
+
+const DIR := "res://data/upgrades/"
+## Tutti i potenziamenti della scheda Potenziamenti del tablet. L'ordine non conta per il
+## tablet, che li mette dal meno caro; è quello in cui si leggono i dati.
+const IDS: Array[String] = ["jacket", "quick_hands", "shoes", "silent_shoes", "duffel_bag",
+		"smooth_talk", "shopping_cart", "angel_face", "lockpick", "fake_receipt", "whole_shelf",
+		"magnet_gloves", "special_glasses", "rare_radar", "vacuum", "vacuum_range", "vacuum_power",
+		"vacuum_bag", "grenade", "early_alarm", "thursday_sale", "tip_off", "thief", "courier",
+		"unpacker", "unpacker_speed", "sleight", "online_catalog", "your_shop", "vehicle",
+		"wholesale_contacts"]
+## Il potenziamento che il banco da lavoro legge come `Run.sleight_level` (§6.2).
+const SLEIGHT_ID := "sleight"
+
+## Il livello più alto del retrobottega in questa versione (il Capannone, §6.1); i livelli
+## infiniti dal 7 arriveranno col loro ticket.
+const MAX_BACKROOM := 6
+## Quanto costa espandere il retrobottega al livello indicato, in centesimi (§8.2, §8.3).
+const BACKROOM_PRICES := {2: 100_00, 3: 500_00, 4: 15_000_00, 5: 90_000_00, 6: 4_000_000_00}
+
+static var _loaded := {}
+
+
+## Il potenziamento `id`; null se non esiste.
+static func find(id: String) -> UpgradeData:
+	if _loaded.has(id):
+		return _loaded[id]
+	if not IDS.has(id):
+		return null
+	var data := load(DIR + id + ".tres") as UpgradeData
+	if data != null and data.id == id:
+		_loaded[id] = data
+		return data
+	return null
+
+
+## Tutti i potenziamenti, nell'ordine di `IDS`.
+static func all() -> Array[UpgradeData]:
+	var out: Array[UpgradeData] = []
+	for id in IDS:
+		var data := find(id)
+		if data != null:
+			out.append(data)
+	return out
+
+
+## Quanto costa espandere il retrobottega dal livello `from` al successivo; 0 se non si può.
+static func expansion_price(from: int) -> int:
+	return BACKROOM_PRICES.get(from + 1, 0)

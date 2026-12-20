@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "your_shop"
+name_key = "UPG_YOUR_SHOP"
+effect_key = "UPG_YOUR_SHOP_EFFECT"
+category = 5
+unlock_levels = PackedInt32Array(2, 3, 4, 5, 6)
+prices = PackedInt64Array(20000, 120000, 1500000, 12000000, 30000000)
+base_price = 20000
+gives_keys = PackedStringArray("UPG_YOUR_SHOP_1", "UPG_YOUR_SHOP_2", "UPG_YOUR_SHOP_3", "UPG_YOUR_SHOP_4", "UPG_YOUR_SHOP_5")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://perobmmpt7mq"
+
+[deps]
+
+files=["res://localization/upgrades.it.translation", "res://localization/upgrades.en.translation", "res://localization/upgrades.es.translation", "res://localization/upgrades.fr.translation", "res://localization/upgrades.de.translation", "res://localization/upgrades.pt_BR.translation"]
+
+source_file="res://localization/upgrades.csv"
+dest_files=["res://localization/upgrades.it.translation", "res://localization/upgrades.en.translation", "res://localization/upgrades.es.translation", "res://localization/upgrades.fr.translation", "res://localization/upgrades.de.translation", "res://localization/upgrades.pt_BR.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
