@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/shop_data.gd" id="1_shop"]
+
+[resource]
+script = ExtResource("1_shop")
+level = 3
+size = Vector2(12, 14)
+packs = 150
+boxes = 2
+pack_price = 2400
+clerks = Array[int]([0, 2])
+interior_scene = "res://scenes/city/visual/shop_interior_l3.tscn"
+facade_scene = "res://scenes/city/visual/shop_facade_l3.tscn"
+upgrade_prices = PackedInt64Array(50000, 100000, 180000, 250000, 350000, 500000, 600000, 700000, 900000)

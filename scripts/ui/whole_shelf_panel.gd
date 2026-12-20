@@ -138,6 +138,9 @@ func _row(line: WholeShelfLine) -> Control:
 	column.add_child(head)
 	var name_label := Cartoleria.ink_label(20)
 	name_label.text = line.card_set.display_name()
+	# Lo scaffale Vecchie edizioni (§7.1) si riconosce anche qui.
+	if line.old:
+		name_label.text = tr("OLD_EDITIONS_LINE") % line.card_set.display_name()
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(name_label)
 	var price := Cartoleria.ink_label(16, Cartoleria.FADED_INK)

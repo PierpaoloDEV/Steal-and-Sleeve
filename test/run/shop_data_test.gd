@@ -40,6 +40,44 @@ func test_clerks_by_level() -> void:
 
 
 func test_shop_files_use_the_clerks_of_their_level() -> void:
-	for path in ["res://data/shops/shop_level_1.tres", "res://data/shops/shop_level_2.tres"]:
+	for path in ["res://data/shops/shop_level_1.tres", "res://data/shops/shop_level_2.tres",
+			"res://data/shops/shop_level_3.tres"]:
 		var data: ShopData = load(path)
 		assert_array(data.clerks).contains_exactly(ShopData.clerks_for_level(data.level))
+
+
+func test_level_3_shop() -> void:
+	var data := ShopData.for_level(3)
+	assert_int(data.level).is_equal(3)
+	assert_that(data.size).is_equal(Vector2(12, 14))
+	assert_int(data.packs).is_equal(150)
+	assert_int(data.boxes).is_equal(2)
+	assert_int(data.pack_price).is_equal(2400)
+
+
+func test_every_level_is_in_the_list() -> void:
+	for level in ShopData.LEVELS:
+		assert_int(ShopData.for_level(level).level).is_equal(level)
+	assert_object(ShopData.for_level(ShopData.top_level() + 1)).is_null()
+	for file in DirAccess.get_files_at(ShopData.DIR):
+		if file.ends_with(".tres"):
+			assert_bool(ShopData.LEVELS.has(int(file.get_basename().get_slice("_", 2)))) \
+					.override_failure_message(file).is_true()
+
+
+## Il listino di §8.2 e §8.3: il prezzo dipende da quanti negozi sono già arrivati al livello.
+func test_upgrade_prices_follow_the_price_list() -> void:
+	var two := ShopData.for_level(2)
+	var three := ShopData.for_level(3)
+	var euros_two: Array[int] = []
+	var euros_three: Array[int] = []
+	for nth in 10:
+		euros_two.append(roundi(two.upgrade_price(nth) / 100.0))
+		euros_three.append(roundi(three.upgrade_price(nth) / 100.0))
+	assert_array(euros_two).is_equal([60, 150, 150, 300, 400, 500, 700, 900, 1500, 1500])
+	assert_array(euros_three).is_equal([500, 1000, 1800, 2500, 3500, 5000, 6000, 7000, 9000, 9000])
+	assert_int(ShopData.for_level(1).upgrade_price(0)).is_equal(0)
+	var growing := ShopData.new()
+	growing.upgrade_prices = PackedInt64Array([8_000_00])
+	growing.upgrade_growth = 1.15
+	assert_int(growing.upgrade_price(1)).is_equal(9_200_00)

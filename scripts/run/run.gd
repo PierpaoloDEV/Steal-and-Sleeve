@@ -8,6 +8,9 @@ const BASE_POCKET_SLOTS := 4
 ## I negozi da svaligiare all'inizio della partita (§3.1), di livello 1 (§9.4).
 const STARTING_SHOPS := 2
 const STARTING_SHOP_DATA := preload("res://data/shops/shop_level_1.tres")
+## I lotti della strada principale (§3.1): oltre l'ottavo negozio servono le traverse, che
+## arriveranno col loro ticket. Fino ad allora "Nuovo negozio" si ferma qui.
+const STREET_LOTS := 8
 
 ## Le fasi della giornata (§2): di giorno i negozi sono aperti e l'orologio corre; a tempo
 ## scaduto chiudono e hai `HOMECOMING_TICKS` per rientrare; la sera non ha timer.
@@ -154,7 +157,8 @@ static func new_game(p_seed := -1) -> Run:
 func begin_day() -> void:
 	for shop in shops:
 		shop.reset_strikes()
-		shop.restock(rng.randi())
+		var stock_seed := rng.randi()
+		shop.restock(stock_seed, _pick_old_set(shop.level()))
 	market.begin_day(day)
 	ejections_today = 0
 	disguise_used_today = false
@@ -365,8 +369,11 @@ func depart_vehicle() -> int:
 	return earned
 
 
-## Quanti livelli hai comprato del potenziamento `id`; 0 per un consumabile.
+## Quanti livelli hai comprato del potenziamento `id`; 0 per un consumabile. Di "Nuovo negozio"
+## sono i negozi aperti oltre a quelli di partenza (§9.4).
 func upgrade_level(id: String) -> int:
+	if id == Upgrades.NEW_SHOP_ID:
+		return shops.size() - STARTING_SHOPS
 	return upgrades.get(id, 0)
 
 
@@ -383,6 +390,8 @@ func upgrade_price(id: String) -> int:
 		return 0
 	if data.consumable:
 		return data.price(0)
+	if id == Upgrades.SHOP_LEVEL_ID:
+		return cheapest_shop_level_up()
 	if upgrade_level(id) >= data.max_level():
 		return 0
 	return data.price(upgrade_level(id))
@@ -398,14 +407,20 @@ func upgrade_open(id: String) -> bool:
 		return false
 	if data.consumable:
 		return data.first_backroom() <= backroom_level
+	if id == Upgrades.SHOP_LEVEL_ID:
+		return range(shops.size()).any(shop_level_up_open)
+	if id == Upgrades.NEW_SHOP_ID and shops.size() >= STREET_LOTS:
+		return false
 	var level := upgrade_level(id)
 	return level < data.max_level() and data.unlock_level(level) <= backroom_level
 
 
 ## Se adesso si può comprare il prossimo livello di `id`: di sera, ovunque (§9.0), sbloccato e
-## con i soldi.
+## con i soldi. "Potenzia un negozio" non si compra da qui: si sceglie il negozio
+## (`level_up_shop`).
 func can_buy_upgrade(id: String) -> bool:
-	return is_evening() and upgrade_open(id) and money >= upgrade_price(id)
+	return is_evening() and id != Upgrades.SHOP_LEVEL_ID and upgrade_open(id) \
+			and money >= upgrade_price(id)
 
 
 ## Compra il prossimo livello del potenziamento `id`: scala i soldi e il livello sale di uno.
@@ -416,6 +431,10 @@ func buy_upgrade(id: String) -> bool:
 	money -= upgrade_price(id)
 	if Upgrades.find(id).consumable:
 		supplies[id] = supply(id) + 1
+		return true
+	if id == Upgrades.NEW_SHOP_ID:
+		# Il negozio nuovo apre domattina con gli altri: stasera è già sulla strada, pieno.
+		add_shop(STARTING_SHOP_DATA)
 		return true
 	upgrades[id] = upgrade_level(id) + 1
 	if id == Upgrades.SLEIGHT_ID:
@@ -479,10 +498,94 @@ func see_news() -> void:
 	news_level = 0
 
 
-## Apre un negozio con la scorta piena e ne restituisce l'indice in `shops`.
+## Apre un negozio con la scorta piena e ne restituisce l'indice in `shops`. Occupa il lotto
+## libero più vicino a te (§3.1): i lotti si riempiono nell'ordine dei negozi.
 func add_shop(data: ShopData) -> int:
 	shops.append(RunShop.new(data, RunShop.name_for(shops.size()), rng.randi()))
 	return shops.size() - 1
+
+
+## Fin dove si può potenziare un negozio adesso (§9.0, §9.4): mai oltre il livello del
+## retrobottega, né oltre l'ultimo livello che c'è nei dati.
+func max_shop_level() -> int:
+	return mini(backroom_level, ShopData.top_level())
+
+
+## Quanti negozi hanno raggiunto il livello `level` (o più): servono a contare chi arriva per
+## primo (§7.1) e quanto costa il prossimo (§8.2).
+func shops_at_level(level: int) -> int:
+	return shops.filter(func(s: RunShop) -> bool: return s.level() >= level).size()
+
+
+## I set del livello `level` già usciti (§7.1): il base sempre; dal livello 2 il primo quando un
+## negozio ci arriva, il secondo quando ci arriva il secondo.
+func released_sets(level: int) -> Array[CardSetData]:
+	var sets := CardSets.for_level(level)
+	if level <= 1:
+		return sets
+	return sets.slice(0, mini(sets.size(), shops_at_level(level)))
+
+
+## Se il negozio `shop` può salire di livello col retrobottega che hai (§9.4). Soldi e ora non
+## contano.
+func shop_level_up_open(shop: int) -> bool:
+	return shop >= 0 and shop < shops.size() and shops[shop].level() < max_shop_level()
+
+
+## Quanto costa portare il negozio `shop` al livello dopo, in centesimi: dipende da quanti
+## negozi ci sono già arrivati (§8.2, §8.3). 0 se non può salire.
+func shop_level_up_price(shop: int) -> int:
+	if not shop_level_up_open(shop):
+		return 0
+	var next := shops[shop].level() + 1
+	return ShopData.for_level(next).upgrade_price(shops_at_level(next))
+
+
+## Il prezzo più basso tra i negozi che possono salire: la riga "Potenzia un negozio" del tablet
+## dice "da …" (§9.0). 0 se nessuno può.
+func cheapest_shop_level_up() -> int:
+	var best := 0
+	for shop in shops.size():
+		var price := shop_level_up_price(shop)
+		if price > 0 and (best == 0 or price < best):
+			best = price
+	return best
+
+
+## Se adesso si può potenziare il negozio `shop`: di sera, può salire e ci sono i soldi.
+func can_level_up_shop(shop: int) -> bool:
+	return is_evening() and shop_level_up_open(shop) and money >= shop_level_up_price(shop)
+
+
+## Potenzia il negozio `shop` (§9.4): più grande, più scorta, più sorveglianza, e vende un set
+## nuovo del suo livello. Il primo negozio che arriva a un livello porta il primo dei due set,
+## il secondo l'altro, i successivi si alternano (§7.1). False, senza cambiare niente, se non si
+## può.
+func level_up_shop(shop: int) -> bool:
+	if not can_level_up_shop(shop):
+		return false
+	money -= shop_level_up_price(shop)
+	var next := shops[shop].level() + 1
+	var sets := CardSets.for_level(next)
+	var new_set: CardSetData = sets[shops_at_level(next) % sets.size()] if not sets.is_empty() \
+			else CardSets.base_set()
+	shops[shop].level_up(ShopData.for_level(next), new_set, _pick_old_set(next))
+	return true
+
+
+## Il set delle Vecchie edizioni per un negozio di livello `level` (§7.1): uno a caso tra quelli
+## già usciti dei livelli più bassi. Null se a quel livello lo scaffale non c'è (e allora non
+## tira il dado).
+func _pick_old_set(level: int) -> CardSetData:
+	var shop_data := ShopData.for_level(level)
+	if shop_data == null or shop_data.old_edition_packs() == 0:
+		return null
+	var choices: Array[CardSetData] = []
+	for lower in range(1, level):
+		choices.append_array(released_sets(lower))
+	if choices.is_empty():
+		return null
+	return choices[rng.randi_range(0, choices.size() - 1)]
 
 
 func pockets_full() -> bool:
@@ -545,9 +648,18 @@ func pack_price_at(shop: int) -> int:
 	return Perks.counter_price(self, shops[shop].data.pack_price)
 
 
+## Quanto costa al bancone la bustina al posto `spot` del negozio `shop`, già scontata: quella
+## delle Vecchie edizioni ha il prezzo del suo set (§7.1).
+func spot_price(shop: int, spot: int) -> int:
+	return Perks.counter_price(self, shops[shop].price_at(spot))
+
+
 ## Quanto costano al bancone le bustine in mano, in centesimi, già scontate; 0 a mani vuote.
 func held_price() -> int:
-	return pack_price_at(held_shop) * held_items.size() if not held_items.is_empty() else 0
+	var total := 0
+	for item in held_items:
+		total += spot_price(item.shop, item.spot)
+	return total
 
 
 ## Se al bancone del negozio `shop` si possono pagare adesso le bustine in mano: ci sono i
@@ -577,15 +689,22 @@ func pay_held(shop: int) -> bool:
 	return true
 
 
-## Le file di Tutto lo scaffale nel negozio `shop` (§3.5): una per set esposto, con quante
-## bustine ci sono e quanto costa l'una adesso. I box arriveranno con le vetrinette.
+## Le file di Tutto lo scaffale nel negozio `shop` (§3.5): una per set esposto (il set nuovo e,
+## dal livello 2, le Vecchie edizioni), con quante bustine ci sono e quanto costa l'una adesso.
+## I box arriveranno con le vetrinette.
 func whole_shelf_lines(shop: int) -> Array[WholeShelfLine]:
 	var lines: Array[WholeShelfLine] = []
-	var line := WholeShelfLine.new()
-	line.card_set = shops[shop].data.sold_set()
-	line.stock = shops[shop].stock()
-	line.unit_price = pack_price_at(shop)
-	lines.append(line)
+	var here := shops[shop]
+	for old in [false, true]:
+		if old and here.old_set == null:
+			continue
+		var line := WholeShelfLine.new()
+		line.old = old
+		line.card_set = here.old_set if old else here.card_set
+		line.stock = here.stock_of(old)
+		line.unit_price = Perks.counter_price(self, line.card_set.pack_price() if old \
+				else here.data.pack_price)
+		lines.append(line)
 	return lines
 
 
@@ -633,14 +752,15 @@ func buy_whole_shelf(shop: int, counts: Array[int]) -> bool:
 		return false
 	money -= total
 	spent_at_counter_today += total
-	var spots := shops[shop].filled_spots()
-	for i in count:
-		var pick := rng.randi_range(i, spots.size() - 1)
-		var spot := spots[pick]
-		spots[pick] = spots[i]
-		var pack := shops[shop].take(spot)
-		pack.paid = true
-		deposit.append(pack)
+	for l in counts.size():
+		var spots := shops[shop].filled_spots_of(lines[l].old)
+		for i in counts[l]:
+			var pick := rng.randi_range(i, spots.size() - 1)
+			var spot := spots[pick]
+			spots[pick] = spots[i]
+			var pack := shops[shop].take(spot)
+			pack.paid = true
+			deposit.append(pack)
 	return true
 
 

@@ -160,3 +160,5 @@ RADAR_HIGH,Alta,High,Alta,Haute,Hoch,Alta
 RADAR_MAYBE,forse una %s!,maybe a %s!,¡quizá una %s!,peut-être une %s !,vielleicht eine %s!,talvez uma %s!
 RADAR_BEST,la migliore dello scaffale!,best on the shelf!,¡la mejor del estante!,la meilleure du rayon !,die beste im Regal!,a melhor da prateleira!
 CART_COUNT,Carrello: %d/%d,Cart: %d/%d,Carrito: %d/%d,Caddie : %d/%d,Wagen: %d/%d,Carrinho: %d/%d
+OLD_EDITIONS,Vecchie edizioni,Old editions,Ediciones antiguas,Anciennes éditions,Alte Ausgaben,Edições antigas
+OLD_EDITIONS_LINE,Vecchie edizioni · %s,Old editions · %s,Ediciones antiguas · %s,Anciennes éditions · %s,Alte Ausgaben · %s,Edições antigas · %s

@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_old1"]
+albedo_color = Color(0.36, 0.25, 0.47, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_old1"]
+material = SubResource("StandardMaterial3D_old1")
+size = Vector3(1.15, 0.24, 0.03)
+
+[node name="OldEditionsSign" type="Node3D" unique_id=1904213377]
+editor_description = "La targa \"Vecchie edizioni\" in cima allo scaffale (§7.1): origine a terra come lo scaffale, la scritta guarda +Z."
+
+[node name="Board" type="MeshInstance3D" parent="." unique_id=1904213378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, 0.12)
+mesh = SubResource("BoxMesh_old1")
+
+[node name="Words" type="Label3D" parent="." unique_id=1904213379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, 0.14)
+modulate = Color(1, 0.92, 0.6, 1)
+text = "OLD_EDITIONS"
+font_size = 40
+outline_size = 0

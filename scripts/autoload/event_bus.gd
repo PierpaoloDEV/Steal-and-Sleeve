@@ -71,3 +71,6 @@ signal upgrade_bought(id: String, level: int)
 ## Il retrobottega è stato espanso al livello `level` (§6.1): si apre un nuovo gruppo (§9.0).
 @warning_ignore("unused_signal")
 signal backroom_expanded(level: int)
+## Il negozio `shop` della strada è salito al livello `level` (§9.4): la città lo rifà più grande.
+@warning_ignore("unused_signal")
+signal shop_leveled(shop: int, level: int)

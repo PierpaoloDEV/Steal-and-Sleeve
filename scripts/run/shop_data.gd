@@ -2,11 +2,23 @@ class_name ShopData
 extends Resource
 ## Un livello di negozio nei dati (SPEC §3.7, §12.3): da qui la scena `shop.tscn` costruisce
 ## pavimento, muri, scaffali e commessi, e il Run sa quante bustine ci sono sugli scaffali.
-## Set in vendita, Vecchie edizioni, controllori, telecamere e punti chiave arriveranno coi
-## loro ticket.
+## - **Il set nuovo** lo sceglie il Run per ogni negozio quando raggiunge il livello (§7.1): qui
+##   c'è solo quello del livello 1, il set base.
+## - **Le Vecchie edizioni** (§3.7, §7.1): dal livello 2 il 20% delle bustine, gli ultimi posti
+##   degli scaffali.
+## - **Quanto costa arrivarci** (§8.2, §8.3): un listino per quanti negozi hanno già quel livello.
+## Controllori, telecamere e punti chiave arriveranno coi loro ticket.
 
 ## Quante bustine sta su uno scaffale piccolo: 4 ripiani da 2.
 const PACKS_PER_SHELF := 8
+## Dove stanno i livelli dei negozi: `shop_level_<n>.tres`. L'elenco è scritto qui, non letto
+## dalla cartella, così funziona anche nel gioco esportato. I livelli dal 4 al Megastore
+## arriveranno col loro ticket: finché manca il file, un negozio non sale oltre.
+const DIR := "res://data/shops/"
+const LEVELS: Array[int] = [1, 2, 3]
+## Lo scaffale "Vecchie edizioni" (§7.1): da questo livello, con questa parte delle bustine.
+const OLD_EDITIONS_FROM := 2
+const OLD_EDITIONS_SHARE := 0.2
 
 ## I caratteri dei commessi (§4.4).
 enum ClerkKind { DISTRACTED, CURIOUS, WANDERER }
@@ -39,11 +51,48 @@ const CLERKS_BY_LEVEL := {
 ## con la porta). Grandi quanto `size`: lo controlla un test.
 @export_file("*.tscn") var interior_scene := "res://scenes/city/visual/shop_interior_l1.tscn"
 @export_file("*.tscn") var facade_scene := "res://scenes/city/visual/shop_facade_l1.tscn"
+## Quanto costa portare un negozio a questo livello, in centesimi (§8.2, §8.3): il primo prezzo
+## per il primo negozio che ci arriva, il secondo per il secondo… Dopo l'ultimo, ognuno costa
+## `upgrade_growth` volte il precedente (1 = sempre l'ultimo prezzo). Vuoto al livello 1.
+@export var upgrade_prices: PackedInt64Array = []
+@export var upgrade_growth := 1.0
+
+static var _loaded := {}
 
 
 ## Quanti scaffali servono per esporre tutte le bustine.
 func shelf_count() -> int:
 	return ceili(float(packs) / PACKS_PER_SHELF)
+
+
+## Quante bustine stanno sullo scaffale "Vecchie edizioni" (§3.7): il 20% dal livello 2.
+func old_edition_packs() -> int:
+	return roundi(packs * OLD_EDITIONS_SHARE) if level >= OLD_EDITIONS_FROM else 0
+
+
+## Quanto costa portare a questo livello il negozio `nth` che ci arriva (da 0: il primo), in
+## centesimi, arrotondato all'euro; 0 se il livello non si compra.
+func upgrade_price(nth: int) -> int:
+	if upgrade_prices.is_empty() or nth < 0:
+		return 0
+	if nth < upgrade_prices.size():
+		return upgrade_prices[nth]
+	var extra := nth - upgrade_prices.size() + 1
+	return roundi(upgrade_prices[-1] * pow(upgrade_growth, extra) / 100.0) * 100
+
+
+## Il negozio di livello `p_level`; null se quel livello non c'è ancora nei dati.
+static func for_level(p_level: int) -> ShopData:
+	if not LEVELS.has(p_level):
+		return null
+	if not _loaded.has(p_level):
+		_loaded[p_level] = load(DIR + "shop_level_%d.tres" % p_level) as ShopData
+	return _loaded[p_level]
+
+
+## Il livello più alto che c'è nei dati.
+static func top_level() -> int:
+	return LEVELS[-1]
 
 
 ## Il set delle bustine sugli scaffali: finché un livello non ha il suo, il set base.

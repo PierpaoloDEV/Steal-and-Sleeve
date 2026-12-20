@@ -139,3 +139,11 @@ UPG_COIN_EFFECT,la lanci: chi la sente si gira a guardare per 3 s,throw it: whoe
 UPG_DISGUISE,Travestimento,Disguise,Disfraz,Déguisement,Verkleidung,Disfarce
 UPG_DISGUISE_EFFECT,"rientri dove ti hanno cacciato, una volta al giorno","get back in where you were thrown out, once a day","vuelves a entrar donde te echaron, una vez al día","tu reviens là où on t'a viré, une fois par jour","du kommst wieder rein, wo du rausgeflogen bist, einmal am Tag","você volta aonde te expulsaram, uma vez por dia"
 UPG_OWNED,ne hai %d,you have %d,tienes %d,tu en as %d,du hast %d,você tem %d
+UPG_NEW_SHOP,Nuovo negozio,New shop,Nueva tienda,Nouvelle boutique,Neuer Laden,Nova loja
+UPG_NEW_SHOP_EFFECT,un negozio di livello 1 sul lotto libero più vicino,a level 1 shop on the nearest free lot,una tienda de nivel 1 en el solar libre más cercano,une boutique de niveau 1 sur le terrain libre le plus proche,ein Laden der Stufe 1 auf dem nächsten freien Grundstück,uma loja de nível 1 no lote livre mais próximo
+UPG_GIVES_SHOP_NUMBER,%s° negozio,shop no. %s,%sª tienda,%se boutique,%s. Laden,%sª loja
+UPG_SHOP_LEVEL,Potenzia un negozio,Upgrade a shop,Mejorar una tienda,Améliorer une boutique,Einen Laden ausbauen,Melhorar uma loja
+UPG_SHOP_LEVEL_EFFECT,"più grande, più scorta e set più costosi, mai oltre il livello del retrobottega","bigger, more stock and pricier sets, never above the backroom level","más grande, más existencias y sets más caros, nunca por encima del nivel de la trastienda","plus grande, plus de stock et des sets plus chers, jamais au-delà du niveau de l'arrière-boutique","größer, mehr Vorrat und teurere Sets, nie über die Stufe des Hinterzimmers","maior, mais estoque e coleções mais caras, nunca acima do nível dos fundos"
+TABLET_FROM,da %s,from %s,desde %s,dès %s,ab %s,a partir de %s
+TABLET_SHOP_LINE,%s · liv. %d,%s · lv. %d,%s · niv. %d,%s · niv. %d,%s · St. %d,%s · nív. %d
+TABLET_SHOP_TO_LEVEL,liv. %d · %s,lv. %d · %s,niv. %d · %s,niv. %d · %s,St. %d · %s,nív. %d · %s

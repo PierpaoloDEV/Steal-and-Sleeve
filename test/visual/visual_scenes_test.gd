@@ -20,7 +20,13 @@ const PICKUP := "res://scenes/home/visual/pickup.tscn"
 const STUDIO := "res://scenes/ui/visual/creature_studio.tscn"
 const SHOP_LEVELS: Array[String] = [
 	"res://data/shops/shop_level_1.tres", "res://data/shops/shop_level_2.tres",
+	"res://data/shops/shop_level_3.tres",
 ]
+const OLD_EDITIONS := "res://scenes/city/visual/old_editions_sign.tscn"
+## I nodi col nome fisso di ogni stanza del retrobottega (`backroom_l<n>.tscn`).
+const BACKROOM_NAMED: Array[String] = ["Floor", "LeftWall", "RightWall", "BackWall",
+		"BackWall/Garage", "BackWall/Garage/GarageSpot", "BackWall/Garage/GarageMin",
+		"BackWall/Garage/GarageMax", "InteriorMin", "InteriorMax"]
 
 ## I segnaposto (e i nodi col nome fisso) che il codice cerca in ogni scena.
 const NAMED := {
@@ -36,7 +42,8 @@ const NAMED := {
 	CHUTE: [],
 	SIGN: ["Inside", "Outside"],
 	BUILDING: ["ChuteSpot", "SignSpot", "HomeSpot", "InteriorMin", "InteriorMax",
-			"WorkbenchSpot", "GarageSpot", "GarageMin", "GarageMax"],
+			"WorkbenchSpot", "LecternSpot", "BackroomSpot"],
+	OLD_EDITIONS: ["Words"],
 	PICKUP: ["Bed", "Bed/Cargo", "Cab"],
 	WORKBENCH: ["Table", "Tray", "CrateSpot", "TraySpot", "ViewSpot", "LookSpot", "StandSpot"],
 	STUDIO: ["Parts", "Creature", "Camera", "WorldEnvironment"],
@@ -93,6 +100,8 @@ func test_every_visual_scene_has_its_named_nodes_and_explains_its_markers() -> v
 		var data: ShopData = load(path)
 		scenes[data.interior_scene] = SHOP_NAMED["interior_scene"]
 		scenes[data.facade_scene] = SHOP_NAMED["facade_scene"]
+	for level in Backroom.SCENE_LEVELS:
+		scenes[Backroom.SCENE % level] = BACKROOM_NAMED
 	for scene: String in scenes:
 		var root := _instance(scene)
 		for node_path: String in scenes[scene]:
@@ -261,21 +270,54 @@ func test_your_shop_is_as_wide_as_the_map_says() -> void:
 
 
 func test_pickup_fits_in_the_garage_behind_the_backroom() -> void:
+	for level in Backroom.SCENE_LEVELS:
+		var room_scene := _instance(Backroom.SCENE % level)
+		var low := _point(room_scene, "BackWall/Garage/GarageMin").min(_point(room_scene, "BackWall/Garage/GarageMax"))
+		var high := _point(room_scene, "BackWall/Garage/GarageMin").max(_point(room_scene, "BackWall/Garage/GarageMax"))
+		# Il garage sta dietro il retrobottega, oltre il muro di fondo.
+		var back := minf(_point(room_scene, "InteriorMin").z, _point(room_scene, "InteriorMax").z)
+		assert_float(high.z).is_between(back - Shop.WALL_THICKNESS - 0.05, back + 0.05)
+		var pickup := _aabb(_instance(PICKUP))
+		assert_float(pickup.position.y).is_equal_approx(0.0, 0.05)
+		var spot := _point(room_scene, "BackWall/Garage/GarageSpot")
+		var room := AABB(low, high - low)
+		var placed := AABB(spot + pickup.position, pickup.size)
+		assert_bool(room.encloses(AABB(Vector3(placed.position.x, low.y, placed.position.z),
+				Vector3(placed.size.x, 0.1, placed.size.z)))).is_true()
+		# Tra il cassone e il varco resta il posto per caricarlo in piedi.
+		assert_float(high.z - placed.end.z).is_greater(0.8)
+
+
+## Le stanze del retrobottega sono grandi quanto dice §6.1 (`Backroom.size`), attaccate al muro
+## di mezzo e allineate col locale.
+func test_backroom_rooms_are_as_big_as_their_level() -> void:
+	for level in Backroom.SCENE_LEVELS:
+		var room_scene := _instance(Backroom.SCENE % level)
+		var a := _point(room_scene, "InteriorMin")
+		var b := _point(room_scene, "InteriorMax")
+		var size := Backroom.size(level)
+		assert_float(absf(b.x - a.x)).is_equal_approx(size.x, EPS)
+		assert_float(absf(b.z - a.z)).is_equal_approx(size.y, EPS)
+		assert_float(maxf(a.z, b.z)).is_equal_approx(0.0, EPS)
+		assert_float(a.x + b.x).is_equal_approx(0.0, EPS)
+		var floor_box := ((room_scene.get_node("Floor") as MeshInstance3D).mesh as BoxMesh).size
+		assert_float(floor_box.x).is_equal_approx(size.x, EPS)
+		assert_float(floor_box.z).is_equal_approx(size.y, EPS)
+		# I muri che si spostano stanno appena fuori dallo spazio dentro.
+		assert_float((room_scene.get_node("LeftWall") as Node3D).position.x).is_less(-size.x / 2.0)
+		assert_float((room_scene.get_node("RightWall") as Node3D).position.x).is_greater(size.x / 2.0)
+		assert_float((room_scene.get_node("BackWall") as Node3D).position.z).is_less(-size.y)
+
+
+## Banco e leggio stanno nella Stanzetta, contro il muro di mezzo: ci restano a ogni espansione.
+func test_bench_and_lectern_fit_in_the_smallest_backroom() -> void:
 	var building := _instance(BUILDING)
-	var low := _point(building, "GarageMin").min(_point(building, "GarageMax"))
-	var high := _point(building, "GarageMin").max(_point(building, "GarageMax"))
-	# Il garage sta dietro il retrobottega, oltre il muro di fondo.
-	var back := minf(_point(building, "InteriorMin").z, _point(building, "InteriorMax").z)
-	assert_float(high.z).is_between(back - 0.05, back + 0.05)
-	var pickup := _aabb(_instance(PICKUP))
-	assert_float(pickup.position.y).is_equal_approx(0.0, 0.05)
-	var spot := _point(building, "GarageSpot")
-	var room := AABB(low, high - low)
-	var placed := AABB(spot + pickup.position, pickup.size)
-	assert_bool(room.encloses(AABB(Vector3(placed.position.x, low.y, placed.position.z),
-			Vector3(placed.size.x, 0.1, placed.size.z)))).is_true()
-	# Tra il cassone e il varco resta il posto per caricarlo in piedi.
-	assert_float(high.z - placed.end.z).is_greater(0.8)
+	var start := _point(building, "BackroomSpot")
+	var size := Backroom.size(1)
+	for spot in ["WorkbenchSpot", "LecternSpot"]:
+		var p := _point(building, spot) - start
+		assert_float(absf(p.x)).is_less(size.x / 2.0)
+		assert_float(p.z).is_between(-size.y, 0.0)
 
 
 func test_city_scenery_follows_the_map() -> void:

@@ -1,0 +1,240 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.62, 0.45, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+albedo_color = Color(0.95, 0.88, 0.74, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_roof"]
+albedo_color = Color(0.7, 0.3, 0.22, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_gfloor"]
+albedo_color = Color(0.42, 0.42, 0.44, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_gwall"]
+albedo_color = Color(0.72, 0.7, 0.66, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_door"]
+albedo_color = Color(0.55, 0.6, 0.64, 1)
+metallic = 0.4
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="Box_1"]
+material = SubResource("Mat_floor")
+size = Vector3(9, 0.02, 9)
+
+[sub_resource type="BoxMesh" id="Box_2"]
+material = SubResource("Mat_roof")
+size = Vector3(9.6, 0.2, 9.2)
+
+[sub_resource type="BoxShape3D" id="Shape_2"]
+size = Vector3(9.6, 0.2, 9.2)
+
+[sub_resource type="BoxMesh" id="Box_3"]
+material = SubResource("Mat_wall")
+size = Vector3(0.2, 3.5, 9.4)
+
+[sub_resource type="BoxShape3D" id="Shape_3"]
+size = Vector3(0.2, 3.5, 9.4)
+
+[sub_resource type="BoxMesh" id="Box_4"]
+material = SubResource("Mat_wall")
+size = Vector3(0.2, 3.5, 9.4)
+
+[sub_resource type="BoxShape3D" id="Shape_4"]
+size = Vector3(0.2, 3.5, 9.4)
+
+[sub_resource type="BoxMesh" id="Box_5"]
+material = SubResource("Mat_wall")
+size = Vector3(3, 3.5, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_5"]
+size = Vector3(3, 3.5, 0.2)
+
+[sub_resource type="BoxMesh" id="Box_6"]
+material = SubResource("Mat_wall")
+size = Vector3(3, 3.5, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_6"]
+size = Vector3(3, 3.5, 0.2)
+
+[sub_resource type="BoxMesh" id="Box_7"]
+material = SubResource("Mat_wall")
+size = Vector3(3.4, 0.9, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_7"]
+size = Vector3(3.4, 0.9, 0.2)
+
+[sub_resource type="BoxMesh" id="Box_8"]
+material = SubResource("Mat_gfloor")
+size = Vector3(4.4, 0.02, 6.4)
+
+[sub_resource type="BoxMesh" id="Box_9"]
+material = SubResource("Mat_gwall")
+size = Vector3(0.2, 3.5, 6.6)
+
+[sub_resource type="BoxShape3D" id="Shape_9"]
+size = Vector3(0.2, 3.5, 6.6)
+
+[sub_resource type="BoxMesh" id="Box_10"]
+material = SubResource("Mat_gwall")
+size = Vector3(0.2, 3.5, 6.6)
+
+[sub_resource type="BoxShape3D" id="Shape_10"]
+size = Vector3(0.2, 3.5, 6.6)
+
+[sub_resource type="BoxMesh" id="Box_11"]
+material = SubResource("Mat_door")
+size = Vector3(4.8, 3.5, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_11"]
+size = Vector3(4.8, 3.5, 0.2)
+
+[sub_resource type="BoxMesh" id="Box_12"]
+material = SubResource("Mat_roof")
+size = Vector3(4.8, 0.2, 6.8)
+
+[sub_resource type="BoxShape3D" id="Shape_12"]
+size = Vector3(4.8, 0.2, 6.8)
+
+[node name="Backroom" type="Node3D" unique_id=1700002001]
+editor_description = "Il retrobottega di livello 2, Stanza: 6×6 celle da 1,5 m (SPEC §6.1). Origine a terra al centro del muro di mezzo, sul lato del retrobottega: la stanza si allunga verso -Z. LeftWall, RightWall e BackWall (col garage dietro) sono i muri che si spostano quando la si espande."
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1700002002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -4.5)
+mesh = SubResource("Box_1")
+
+[node name="Roof" type="StaticBody3D" parent="." unique_id=1700002003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, -4.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Roof" unique_id=1700002004]
+mesh = SubResource("Box_2")
+
+[node name="Shape" type="CollisionShape3D" parent="Roof" unique_id=1700002005]
+shape = SubResource("Shape_2")
+
+[node name="LeftWall" type="StaticBody3D" parent="." unique_id=1700002006]
+editor_description = "Il muro di sinistra: si sposta verso -X quando la stanza si allarga."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.75, -4.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftWall" unique_id=1700002007]
+mesh = SubResource("Box_3")
+
+[node name="Shape" type="CollisionShape3D" parent="LeftWall" unique_id=1700002008]
+shape = SubResource("Shape_3")
+
+[node name="RightWall" type="StaticBody3D" parent="." unique_id=1700002009]
+editor_description = "Il muro di destra: si sposta verso +X quando la stanza si allarga."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.75, -4.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightWall" unique_id=1700002010]
+mesh = SubResource("Box_4")
+
+[node name="Shape" type="CollisionShape3D" parent="RightWall" unique_id=1700002011]
+shape = SubResource("Shape_4")
+
+[node name="BackWall" type="Node3D" parent="." unique_id=1700002012]
+editor_description = "Il muro di fondo col varco del garage, e il garage dietro: si spostano insieme verso -Z quando la stanza si allunga."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.1)
+
+[node name="Left" type="StaticBody3D" parent="BackWall" unique_id=1700002013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 1.75, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BackWall/Left" unique_id=1700002014]
+mesh = SubResource("Box_5")
+
+[node name="Shape" type="CollisionShape3D" parent="BackWall/Left" unique_id=1700002015]
+shape = SubResource("Shape_5")
+
+[node name="Right" type="StaticBody3D" parent="BackWall" unique_id=1700002016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.75, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BackWall/Right" unique_id=1700002017]
+mesh = SubResource("Box_6")
+
+[node name="Shape" type="CollisionShape3D" parent="BackWall/Right" unique_id=1700002018]
+shape = SubResource("Shape_6")
+
+[node name="Lintel" type="StaticBody3D" parent="BackWall" unique_id=1700002019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BackWall/Lintel" unique_id=1700002020]
+mesh = SubResource("Box_7")
+
+[node name="Shape" type="CollisionShape3D" parent="BackWall/Lintel" unique_id=1700002021]
+shape = SubResource("Shape_7")
+
+[node name="Garage" type="Node3D" parent="BackWall" unique_id=1700002022]
+
+[node name="Floor" type="MeshInstance3D" parent="BackWall/Garage" unique_id=1700002023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -3.3)
+mesh = SubResource("Box_8")
+
+[node name="SideWall" type="StaticBody3D" parent="BackWall/Garage" unique_id=1700002024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 1.75, -3.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="BackWall/Garage/SideWall" unique_id=1700002025]
+mesh = SubResource("Box_9")
+
+[node name="Shape" type="CollisionShape3D" parent="BackWall/Garage/SideWall" unique_id=1700002026]
+shape = SubResource("Shape_9")
+
+[node name="SideWall2" type="StaticBody3D" parent="BackWall/Garage" unique_id=1700002027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 1.75, -3.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="BackWall/Garage/SideWall2" unique_id=1700002028]
+mesh = SubResource("Box_10")
+
+[node name="Shape" type="CollisionShape3D" parent="BackWall/Garage/SideWall2" unique_id=1700002029]
+shape = SubResource("Shape_10")
+
+[node name="Door" type="StaticBody3D" parent="BackWall/Garage" unique_id=1700002030]
+editor_description = "La saracinesca del garage, chiusa."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -6.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="BackWall/Garage/Door" unique_id=1700002031]
+mesh = SubResource("Box_11")
+
+[node name="Shape" type="CollisionShape3D" parent="BackWall/Garage/Door" unique_id=1700002032]
+shape = SubResource("Shape_11")
+
+[node name="Roof" type="StaticBody3D" parent="BackWall/Garage" unique_id=1700002033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, -3.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="BackWall/Garage/Roof" unique_id=1700002034]
+mesh = SubResource("Box_12")
+
+[node name="Shape" type="CollisionShape3D" parent="BackWall/Garage/Roof" unique_id=1700002035]
+shape = SubResource("Shape_12")
+
+[node name="Lamp" type="OmniLight3D" parent="BackWall/Garage" unique_id=1700002036 groups=["backroom_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, -3.4)
+light_color = Color(1, 0.92, 0.8, 1)
+light_energy = 0.6
+omni_range = 7.0
+
+[node name="GarageSpot" type="Marker3D" parent="BackWall/Garage" unique_id=1700002037]
+editor_description = "Dove sta il veicolo di vendita, a terra nel garage; il suo +Z guarda il varco verso il retrobottega, da dove lo si carica."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.8)
+
+[node name="GarageMin" type="Marker3D" parent="BackWall/Garage" unique_id=1700002038]
+editor_description = "Un angolo dello spazio dentro i muri del garage."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -6.5)
+
+[node name="GarageMax" type="Marker3D" parent="BackWall/Garage" unique_id=1700002039]
+editor_description = "L'angolo opposto del garage, contro il varco nel muro di fondo."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 3.5, -0.1)
+
+[node name="Lamp" type="OmniLight3D" parent="." unique_id=1700002040 groups=["backroom_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, -4.5)
+light_energy = 0.6
+omni_range = 9.5459
+
+[node name="InteriorMin" type="Marker3D" parent="." unique_id=1700002041]
+editor_description = "Un angolo dello spazio dentro i muri del retrobottega."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -9)
+
+[node name="InteriorMax" type="Marker3D" parent="." unique_id=1700002042]
+editor_description = "L'angolo opposto, contro il muro di mezzo."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 3.5, 0)
