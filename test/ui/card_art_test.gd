@@ -6,6 +6,7 @@ extends GdUnitTestSuite
 const FACE := "res://scenes/ui/visual/card_face.tscn"
 const STUDIO := "res://scenes/ui/visual/creature_studio.tscn"
 const PARTS := "res://assets/models/creature_parts.glb"
+const SET_PARTS := "res://assets/models/set_parts.glb"
 const MB := 1024.0 * 1024.0
 
 
@@ -243,3 +244,25 @@ func _triangles(node: Node) -> int:
 		var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 		count += indices.size() / 3 if not indices.is_empty() else (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() / 3
 	return count
+
+
+func test_every_set_has_its_five_accessories_and_background_modeled() -> void:
+	var parts: Node3D = (load(SET_PARTS) as PackedScene).instantiate()
+	for card_set in CardSets.first_city():
+		var names: Array[String] = [card_set.place.background_part()]
+		for accessory in SetSubject.ACCESSORY_COUNT:
+			names.append(card_set.subject.accessory_part(accessory))
+		for part_name in names:
+			assert_object(parts.get_node_or_null(part_name)).override_failure_message(part_name).is_instanceof(MeshInstance3D)
+	parts.free()
+
+
+func test_a_creature_wears_an_accessory_of_its_set_over_its_background() -> void:
+	var card_set := CardSets.find("PAR")
+	var worn := {}
+	for index in 40:
+		var recipe := CreatureRecipe.for_card(card_set, index)
+		assert_str(recipe.accessory_part).starts_with("accessory_par_")
+		assert_str(recipe.background_part).is_equal("background_par")
+		worn[recipe.accessory_part] = true
+	assert_int(worn.size()).is_equal(SetSubject.ACCESSORY_COUNT)

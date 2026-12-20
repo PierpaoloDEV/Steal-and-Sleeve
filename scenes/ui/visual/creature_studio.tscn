@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/creature_studio.gd" id="1_lupkr"]
 [ext_resource type="PackedScene" path="res://assets/models/creature_parts.glb" id="2_x28co"]
+[ext_resource type="PackedScene" path="res://assets/models/set_parts.glb" id="3_setparts"]
 
 [sub_resource type="Environment" id="Environment_2oadf"]
 resource_local_to_scene = true
@@ -37,6 +38,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 8.2)
 fov = 30.0
 
 [node name="Parts" type="Node3D" parent="." unique_id=1141294235 instance=ExtResource("2_x28co")]
+visible = false
+
+[node name="SetParts" type="Node3D" parent="." instance=ExtResource("3_setparts")]
+editor_description = "Accessori e sfondi dei set (set_parts.glb), nascosti: CreatureStudio ne copia le mesh."
 visible = false
 
 [node name="Creature" type="Node3D" parent="." unique_id=312560584]

@@ -2,9 +2,11 @@ class_name CreatureStudio
 extends Node3D
 ## Il set fotografico delle creature delle carte (SPEC §7.2, stile Classico): monta le parti
 ## comuni secondo una `CreatureRecipe`, sulla pedana, e inquadra la creatura in base alla sua
-## altezza, così corna e orecchie non finiscono sotto il nome. Lo usa `CardArt` dentro un
-## `SubViewport`. Luci, camera e sfondo sono nella scena `creature_studio.tscn`; le parti
-## vengono da `Parts` (il modello `creature_parts.glb`, nascosto).
+## altezza, così corna, orecchie e accessorio non finiscono sotto il nome. In testa mette
+## l'accessorio del set, dietro il suo sfondo. Lo usa `CardArt` dentro un `SubViewport`.
+## Luci, camera e sfondo sono nella scena `creature_studio.tscn`; le parti comuni vengono da
+## `Parts` (`creature_parts.glb`), accessori e sfondi da `SetParts` (`set_parts.glb`),
+## entrambi nascosti.
 
 const CAMERA_DISTANCE := 8.2
 ## Il bordo basso dell'inquadratura, sotto il piano della pedana.
@@ -28,6 +30,7 @@ const BROW_SPAN: Array[float] = [0.25, 0.2, 0.38, 0.22, 0.24, 0.26, 0.4, 0.24]
 const BROW_HEIGHT: Array[float] = [0.3, 0.45, 0.26, 0.36, 0.36, 0.3, 0.22, 0.2]
 
 @onready var _parts: Node3D = $Parts
+@onready var _set_parts: Node3D = $SetParts
 @onready var _creature: Node3D = $Creature
 @onready var _camera: Camera3D = $Camera
 @onready var _environment: WorldEnvironment = $WorldEnvironment
@@ -43,11 +46,16 @@ func show_recipe(recipe: CreatureRecipe, full_art: bool, aspect: float) -> void:
 	_environment.environment.background_color = recipe.background_color
 	_build(recipe)
 	_frame(_top(), full_art, aspect)
+	if not recipe.background_part.is_empty():
+		# lo sfondo non gira con la creatura e non conta per l'inquadratura
+		var backdrop := _add(recipe.background_part, Vector3.ZERO, _set_parts)
+		backdrop.rotation_degrees.y = -recipe.turn
 	for child in _creature.get_children():
 		var part := child as GeometryInstance3D
 		part.set_instance_shader_parameter("body_color", recipe.body_color)
 		part.set_instance_shader_parameter("accent_color", recipe.accent_color)
 		part.set_instance_shader_parameter("stage_color", recipe.stage_color)
+		part.set_instance_shader_parameter("backdrop_color", recipe.background_color)
 
 
 func _build(recipe: CreatureRecipe) -> void:
@@ -73,11 +81,13 @@ func _build(recipe: CreatureRecipe) -> void:
 		if recipe.angry:
 			var brow := _add("brow", eyes + Vector3(side * BROW_SPAN[recipe.eyes], BROW_HEIGHT[recipe.eyes], 0.14))
 			brow.rotation_degrees.z = side * 20.0
+	if not recipe.accessory_part.is_empty():
+		_add(recipe.accessory_part, spot.call("Top"), _set_parts)
 
 
-## Una copia della parte `part_name` (la stessa mesh, condivisa) nel punto `at`.
-func _add(part_name: String, at: Vector3) -> MeshInstance3D:
-	var source := _parts.get_node(part_name) as MeshInstance3D
+## Una copia della parte `part_name` di `from` (la stessa mesh, condivisa) nel punto `at`.
+func _add(part_name: String, at: Vector3, from: Node3D = null) -> MeshInstance3D:
+	var source := (from if from != null else _parts).get_node(part_name) as MeshInstance3D
 	var part := MeshInstance3D.new()
 	part.mesh = source.mesh
 	part.position = at
@@ -85,7 +95,7 @@ func _add(part_name: String, at: Vector3) -> MeshInstance3D:
 	return part
 
 
-## La cima della creatura, corna comprese.
+## La cima della creatura, corna e accessorio compresi.
 func _top() -> float:
 	var top := 0.0
 	for child in _creature.get_children():
