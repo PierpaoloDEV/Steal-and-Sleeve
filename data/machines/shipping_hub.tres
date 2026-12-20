@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MachineData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/machine_data.gd" id="1_machine"]
+
+[resource]
+script = ExtResource("1_machine")
+id = "shipping_hub"
+name_key = "MACHINE_SHIPPING_HUB"
+effect_key = "MACHINE_SHIPPING_HUB_EFFECT"
+backroom = 4
+price = 1000000
+footprint = Vector2i(1, 1)
+color = Color(0.1804, 0.4196, 0.2824, 1)
+belt = false
+ports = 6
+height = 1.2

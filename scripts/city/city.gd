@@ -79,6 +79,8 @@ var villa: StaticBody3D
 var gate: Node3D
 var minimap: Minimap
 var your_shop: YourShop
+## La Ferramenta Industriale (§6.3), di fronte al tuo negozio.
+var hardware: HardwareStore
 ## La domanda "Apri il negozio e inizia la giornata?", aperta quando giri il Cartello, o la
 ## conferma della partenza del veicolo (§5.2).
 var confirm: ConfirmNote
@@ -164,12 +166,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		open_tablet()
 
 
-## Tira fuori il tablet, se il giocatore non è preso da un'altra scena.
-func open_tablet() -> bool:
+## Tira fuori il tablet, se il giocatore non è preso da un'altra scena: sulla scheda `tab`
+## (-1 per quella di prima); `at_counter` se lo si apre al bancone della Ferramenta.
+func open_tablet(tab := -1, at_counter := false) -> bool:
 	var player := _find_player()
 	if player == null or player.locked or confirm.visible or receipt.visible:
 		return false
-	tablet.open(run)
+	tablet.open(run, tab, at_counter)
 	return true
 
 
@@ -228,7 +231,7 @@ func _update_place() -> void:
 	var at := player.global_position
 	if your_shop.contains(at):
 		lighting.place = CityLighting.Place.YOUR_SHOP
-	elif shop_with_player() != null:
+	elif shop_with_player() != null or hardware.contains(at):
 		lighting.place = CityLighting.Place.SHOP
 	else:
 		lighting.place = CityLighting.Place.STREET
@@ -375,6 +378,9 @@ func _build_tablet() -> void:
 		_sync_lots()
 		EventBus.shop_leveled.emit(shop, level)
 		SaveSystem.save_now())
+	tablet.parts_changed.connect(SaveSystem.save_now)
+	# Un pezzo preso dalla scheda I miei pezzi finisce in mano (§6.1).
+	tablet.part_picked.connect(func(id: String) -> void: your_shop.builder.hold(id))
 	whole_shelf = WholeShelfPanel.new()
 	whole_shelf.name = "WholeShelf"
 	hud.add_child(whole_shelf)
@@ -568,6 +574,12 @@ func _build_scenery() -> void:
 	add_child(scenery)
 	villa = scenery.get_node("Hill/Villa")
 	gate = scenery.get_node("Edges/Gate")
+	hardware = HardwareStore.new()
+	hardware.name = "Hardware"
+	add_child(hardware)
+	hardware.setup(run, scenery.get_node("HardwareStore"))
+	# Al bancone della Ferramenta il tablet si apre sulla sua scheda, coi prezzi da bancone.
+	hardware.counter_used.connect(func() -> void: open_tablet(Tablet.Tab.HARDWARE, true))
 
 
 ## Il tuo negozio (§3.1, `YourShop`): il locale con la porta sulla strada, sempre aperta, e dietro il

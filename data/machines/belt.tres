@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MachineData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/machine_data.gd" id="1_machine"]
+
+[resource]
+script = ExtResource("1_machine")
+id = "belt"
+name_key = "MACHINE_BELT"
+effect_key = "MACHINE_BELT_EFFECT"
+backroom = 2
+price = 200
+footprint = Vector2i(1, 1)
+color = Color(0.3569, 0.3765, 0.4078, 1)
+belt = true
+ports = 0
+height = 0.2

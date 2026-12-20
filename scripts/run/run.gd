@@ -93,6 +93,11 @@ var sleight_level := 0
 var backroom_level := 1
 ## I potenziamenti comprati (§9): quanti livelli di ognuno, per id. Chi non c'è è a 0.
 var upgrades := {}
+## I Pezzi da montare (§6.1): i macchinari comprati alla Ferramenta e non ancora piazzati,
+## quanti per id. Chi non c'è è a 0.
+var parts := {}
+## La disposizione del retrobottega (§6.1): i pezzi piazzati, ognuno con cella e verso.
+var layout := BackroomLayout.new()
 ## L'espansione le cui novità il tablet mostra ancora tra le "Mai viste prima" e con l'etichetta
 ## NUOVO (§9.0); 0 se non ce ne sono. Torna a 0 chiudendo il tablet di sera (`see_news`).
 var news_level := 0
@@ -498,6 +503,112 @@ func see_news() -> void:
 	news_level = 0
 
 
+# --- la Ferramenta e il retrobottega da costruire (§6.1, §6.3) ----------------------------
+
+## Quanti Pezzi da montare `id` hai, non ancora piazzati.
+func part_count(id: String) -> int:
+	return parts.get(id, 0)
+
+
+## Se il macchinario `id` è sbloccato dal retrobottega che hai.
+func machine_open(id: String) -> bool:
+	var data := Machines.find(id)
+	return data != null and data.backroom <= backroom_level
+
+
+## Se adesso si compra e si vende alla Ferramenta: di sera, al suo bancone (`at_counter`) o
+## ovunque col Catalogo online (§6.3).
+func hardware_open(at_counter: bool) -> bool:
+	return is_evening() and (at_counter or upgrade_level(Upgrades.ONLINE_CATALOG_ID) > 0)
+
+
+## Se adesso si possono comprare `count` macchinari `id`: la Ferramenta è aperta per te, il
+## macchinario è sbloccato e bastano i soldi.
+func can_buy_machine(id: String, count: int, at_counter: bool) -> bool:
+	return count > 0 and hardware_open(at_counter) and machine_open(id) \
+			and money >= Machines.find(id).price * count
+
+
+## Compra `count` macchinari `id` (§6.3): i soldi scendono e i pezzi finiscono subito nei Pezzi
+## da montare. False, senza cambiare niente, se non si può.
+func buy_machine(id: String, count: int, at_counter: bool) -> bool:
+	if not can_buy_machine(id, count, at_counter):
+		return false
+	money -= Machines.find(id).price * count
+	parts[id] = part_count(id) + count
+	return true
+
+
+## Se adesso si può rivendere un macchinario `id` dei Pezzi da montare alla Ferramenta.
+func can_sell_machine(id: String, at_counter: bool) -> bool:
+	return part_count(id) > 0 and hardware_open(at_counter)
+
+
+## Rivende alla Ferramenta un macchinario `id` dei Pezzi da montare, alla metà del prezzo (§6.3).
+## False, senza cambiare niente, se non si può.
+func sell_machine(id: String, at_counter: bool) -> bool:
+	if not can_sell_machine(id, at_counter):
+		return false
+	parts[id] = part_count(id) - 1
+	if parts[id] == 0:
+		parts.erase(id)
+	money += Machines.find(id).resale()
+	return true
+
+
+## Se adesso si costruisce nel retrobottega: di sera e dalla Stanza in su (§6.1).
+func can_build() -> bool:
+	return is_evening() and backroom_level >= Machines.FIRST_BACKROOM
+
+
+## Se adesso si può piazzare un pezzo `id` con la cella in alto a sinistra in `origin`, girato di
+## `turns`, col giocatore in piedi su `standing`: ne hai uno da montare e ci sta.
+func can_place(id: String, origin: Vector2i, turns: int,
+		standing := BackroomLayout.NOWHERE) -> bool:
+	return can_build() and part_count(id) > 0 \
+			and layout.fits(Machines.find(id), origin, turns, backroom_level, standing)
+
+
+## Piazza un pezzo `id` dai Pezzi da montare (§6.1). Restituisce il pezzo piazzato; null, senza
+## cambiare niente, se non si può.
+func place_part(id: String, origin: Vector2i, turns: int,
+		standing := BackroomLayout.NOWHERE) -> BackroomLayout.Piece:
+	if not can_place(id, origin, turns, standing):
+		return null
+	parts[id] = part_count(id) - 1
+	if parts[id] == 0:
+		parts.erase(id)
+	return layout.add(id, origin, turns)
+
+
+## Gira di 90° il pezzo piazzato sulla cella `cell` (§6.1). False, senza cambiare niente, se lì
+## non c'è niente, se non si costruisce adesso o se girato non ci sta.
+func rotate_part(cell: Vector2i, standing := BackroomLayout.NOWHERE) -> bool:
+	var piece := layout.piece_at(cell)
+	return piece != null and can_build() and layout.rotate(piece, backroom_level, standing)
+
+
+## Il nastro sulla cella `cell` cambia verso (stendendo i nastri si gira quello prima, così la
+## curva segue). False, senza cambiare niente, se lì non c'è un nastro o il verso non c'è.
+func turn_belt(cell: Vector2i, turns: int) -> bool:
+	var piece := layout.piece_at(cell)
+	if piece == null or not piece.data().belt or not can_build() or turns < 0 or turns > 3:
+		return false
+	layout.turn(piece, turns)
+	return true
+
+
+## Smonta il pezzo sulla cella `cell` e lo rimette nei Pezzi da montare (§6.1). Restituisce il
+## suo id; vuoto, senza cambiare niente, se lì non c'è niente o non si costruisce adesso.
+func dismantle(cell: Vector2i) -> String:
+	var piece := layout.piece_at(cell)
+	if piece == null or not can_build():
+		return ""
+	layout.remove(piece)
+	parts[piece.id] = part_count(piece.id) + 1
+	return piece.id
+
+
 ## Apre un negozio con la scorta piena e ne restituisce l'indice in `shops`. Occupa il lotto
 ## libero più vicino a te (§3.1): i lotti si riempiono nell'ordine dei negozi.
 func add_shop(data: ShopData) -> int:
@@ -822,6 +933,8 @@ func to_dict() -> Dictionary:
 		"sleight_level": sleight_level,
 		"backroom_level": backroom_level,
 		"upgrades": upgrades.duplicate(),
+		"parts": parts.duplicate(),
+		"layout": layout.to_list(),
 		"news_level": news_level,
 		"vehicle": vehicle.to_dict(),
 		"vehicle_income_since_report": vehicle_income_since_report,
@@ -921,6 +1034,20 @@ static func from_dict(source: Variant) -> Run:
 		run.upgrades[Upgrades.SLEIGHT_ID] = run.sleight_level
 	if run.upgrades.has(Upgrades.SLEIGHT_ID):
 		run.sleight_level = run.upgrades[Upgrades.SLEIGHT_ID]
+	# Pezzi da montare e disposizione sono arrivati con la Ferramenta: i salvataggi di prima
+	# hanno il retrobottega vuoto.
+	var saved_parts: Variant = data.optional("parts")
+	if saved_parts is Dictionary:
+		for id: Variant in saved_parts:
+			var count: Variant = saved_parts[id]
+			if not (id is String and Machines.find(id) != null) \
+					or not (count is float or count is int) or count != floorf(count) or count < 0:
+				data.fail()
+			elif count > 0:
+				run.parts[id] = int(count)
+	elif saved_parts != null:
+		data.fail()
+	run.layout = BackroomLayout.from_list(data, _optional_list(data, "layout"))
 	# Il veicolo è arrivato dopo: i salvataggi di prima hanno il pickup vuoto in garage.
 	if data.optional("vehicle") != null:
 		run.vehicle = Vehicle.from_reader(data.child(data.optional("vehicle")))
@@ -965,6 +1092,8 @@ static func from_dict(source: Variant) -> Run:
 		return null
 	if run.backroom_level < 1 or run.backroom_level > Upgrades.MAX_BACKROOM \
 			or run.news_level < 0 or run.news_level > run.backroom_level:
+		return null
+	if not run.layout.is_valid(run.backroom_level):
 		return null
 	if data.broken or run.day < 1 or run.city < 1 or run.money < 0 or run.pocket_slots < 0 \
 			or run.vehicle_income_since_report < 0:

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MachineData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/machine_data.gd" id="1_machine"]
+
+[resource]
+script = ExtResource("1_machine")
+id = "unpacker_desk"
+name_key = "MACHINE_UNPACKER_DESK"
+effect_key = "MACHINE_UNPACKER_DESK_EFFECT"
+backroom = 2
+price = 4000
+footprint = Vector2i(2, 2)
+color = Color(0.5412, 0.4157, 0.2902, 1)
+belt = false
+ports = 5
+height = 0.8
