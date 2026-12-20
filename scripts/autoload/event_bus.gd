@@ -40,6 +40,9 @@ signal shops_closed
 ## tempo: 0 se sei rientrato.
 @warning_ignore("unused_signal")
 signal evening_started(lost: int)
+## Al banco da lavoro si sono strappate `count` bustine (§6.2): le carte sono nel vassoio.
+@warning_ignore("unused_signal")
+signal packs_opened(count: int)
 ## Il veicolo è partito e ha venduto tutto al grossista (§5.2): `income` centesimi, già in cassa.
 @warning_ignore("unused_signal")
 signal vehicle_sold(income: int)

@@ -5,6 +5,9 @@ extends GdUnitTestSuite
 
 
 func _ticks(run: Run, count: int) -> void:
+	# L'orologio fermo del primo giorno (§2.2) lo prova run_first_day_test: qui corre.
+	if run.first_day != null:
+		run.first_day.release_clock()
 	for i in count:
 		run.advance_tick()
 
