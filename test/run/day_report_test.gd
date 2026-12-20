@@ -32,7 +32,7 @@ func test_a_rich_day_prints_every_group_in_order() -> void:
 	report.spent_at_counter = 800
 	report.ejected_from = ["Carte & Co.", "Il Mazzo"]
 	report.gold_packs = [{"card": "Il Portinaio Supremo", "rarity": "RARITY_LEGENDARY"}]
-	report.sets_completed = ["Il Condominio"]
+	report.sets_completed = ["CON"]
 	report.trends = [{"card": "Gatto del 3° piano", "percent": 28},
 			{"card": "Zerbino maledetto", "percent": -24}]
 	assert_array(_texts(report)).contains_exactly([
@@ -50,6 +50,8 @@ func test_a_rich_day_prints_every_group_in_order() -> void:
 	assert_str(lines[12].value_text).is_equal("Il Mazzo")
 	assert_int(lines[11].value_kind).is_equal(DayReport.Value.TEXT)
 	assert_array(lines[13].detail).contains_exactly(["Il Portinaio Supremo", "RARITY_LEGENDARY"])
+	# Il set si salva come id e si legge col suo nome, nella lingua di adesso.
+	assert_array(lines[14].detail).contains_exactly([CardSets.base_set().display_name(), ""])
 	assert_str(lines[16].arg).is_equal("Gatto del 3° piano")
 	assert_int(lines[17].value).is_equal(-24)
 

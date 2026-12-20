@@ -5,7 +5,7 @@ extends RefCounted
 ## Sa quali righe stampare e in che ordine (`lines`); come si stampano lo decide lo scontrino.
 ## L'incasso del veicolo è quello dall'ultimo resoconto: si vende di sera, quindi entra nello
 ## scontrino della sera dopo. I gruppi che dipendono da sistemi non ancora fatti (clienti,
-## asta, Bustine d'oro, album, tendenze) restano vuoti finché nessuno li riempie, e i gruppi vuoti non si stampano.
+## asta, Bustine d'oro, tendenze) restano vuoti finché nessuno li riempie, e i gruppi vuoti non si stampano.
 
 ## Che riga è: titoletto del gruppo, riga normale, riga doppia sopra il totale, TOTALE,
 ## riquadro a stelle degli eventi speciali, saluto in fondo.
@@ -31,7 +31,8 @@ var spent_at_counter := 0
 ## NOTIZIE: i nomi dei negozi da cui sei stato cacciato oggi, nell'ordine delle cacciate.
 var ejected_from: Array[String] = []
 ## Eventi speciali dopo l'ultimo resoconto: la carta migliore di ogni Bustina d'oro
-## ({"card": nome, "rarity": chiave di traduzione}) e i set completati nell'album.
+## ({"card": nome, "rarity": chiave di traduzione}) e i set completati nell'album, come id
+## ("CON"), così il nome si legge nella lingua di quando lo scontrino si stampa.
 var gold_packs: Array[Dictionary] = []
 var sets_completed: Array[String] = []
 ## IN TENDENZA: le carte che cambiano di più per domani ({"card": nome, "percent": +28}).
@@ -78,7 +79,9 @@ func lines() -> Array[Dictionary]:
 	for gold in gold_packs:
 		out.append({"kind": Kind.STAR, "text": "REPORT_GOLD_PACK",
 				"detail": [gold.get("card", ""), gold.get("rarity", "")]})
-	for set_name in sets_completed:
+	for set_id in sets_completed:
+		var card_set := CardSets.find(set_id)
+		var set_name := card_set.display_name() if card_set != null else set_id
 		out.append({"kind": Kind.STAR, "text": "REPORT_SET_COMPLETED", "detail": [set_name, ""]})
 	if not trends.is_empty():
 		out.append(_head("REPORT_TRENDING"))

@@ -380,3 +380,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 3.5, -18.4)
 [node name="WorkbenchSpot" type="Marker3D" parent="." unique_id=1504000030]
 editor_description = "Il banco da lavoro, a terra nel retrobottega; il suo +Z guarda il passaggio verso il locale, da dove arriva chi apre le bustine."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -16.6)
+
+[node name="LecternSpot" type="Marker3D" parent="."]
+editor_description = "Il leggio con l'Album (SPEC §7.4), a muro accanto al banco da lavoro; il suo +Z guarda il retrobottega, da dove arriva chi lo usa."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -18.38)

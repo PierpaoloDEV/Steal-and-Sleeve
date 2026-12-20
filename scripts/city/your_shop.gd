@@ -7,6 +7,8 @@ extends Node3D
 ##   nel Deposito del retrobottega. Si usa sempre, di giorno e di sera.
 ## - Il **banco da lavoro** (§6.2, `Workbench`), nel retrobottega: di sera ci si siede ad
 ##   aprire le bustine del Deposito, e dal suo vassoio si prende il mazzetto.
+## - Il **leggio con l'Album** (§7.4, `AlbumLectern`), a muro accanto al banco: di sera si apre
+##   il librone e ci si mettono le carte del mazzetto.
 ## - Il **garage** (§5.2, `Garage`), dietro il retrobottega oltre il varco nel muro di fondo:
 ##   di sera si carica il pickup e lo si fa partire a vendere, dopo una conferma
 ##   (`depart_requested`).
@@ -33,6 +35,7 @@ var run: Run
 var chute: StaticBody3D
 var open_sign: StaticBody3D
 var workbench: Workbench
+var lectern: AlbumLectern
 var garage: Garage
 
 var _building: Node3D
@@ -62,6 +65,7 @@ func setup(p_run: Run) -> void:
 	_build_chute()
 	_build_sign()
 	_build_workbench()
+	_build_lectern()
 	_build_garage()
 	_sync()
 
@@ -146,6 +150,14 @@ func _build_workbench() -> void:
 	workbench.transform = _marker("WorkbenchSpot").transform
 	add_child(workbench)
 	workbench.setup(run)
+
+
+func _build_lectern() -> void:
+	lectern = AlbumLectern.new()
+	lectern.name = "Lectern"
+	lectern.transform = _marker("LecternSpot").transform
+	add_child(lectern)
+	lectern.setup(run)
 
 
 func _build_garage() -> void:

@@ -12,6 +12,9 @@ const STARTING_SHOP_DATA := preload("res://data/shops/shop_level_1.tres")
 ## Le fasi della giornata (§2): di giorno i negozi sono aperti e l'orologio corre; a tempo
 ## scaduto chiudono e hai `HOMECOMING_TICKS` per rientrare; la sera non ha timer.
 enum Phase { DAY, CLOSING, EVENING }
+## Com'è andata una carta messa nell'Album (§7.4): rifiutata (non porta niente, o non è nel
+## mazzetto), entrata, o entrata e ha completato il suo set.
+enum AlbumResult { REFUSED, ADDED, SET_COMPLETED }
 
 ## La giornata base dura 4 minuti reali (§3.2); "Sveglia presto" la allungherà.
 const BASE_DAY_TICKS := 4 * 60 * TickClock.TICKS_PER_SECOND
@@ -53,8 +56,10 @@ var deposit: Array[Pack] = []
 var tray: Array[Card] = []
 ## Il mazzetto (§7.4): le carte prese in mano dal vassoio, tutte insieme e senza limite.
 var bundle: Array[Card] = []
-## L'Album (§7.4): per ora solo i numeri messi, per "NUOVA!" al banco.
+## L'Album (§7.4): le carte messe, varianti comprese. Ci restano per sempre.
 var album := Album.new()
+## I set completati nell'album dopo l'ultimo resoconto, come id: entrano nel prossimo (§5.5).
+var sets_completed_since_report: Array[String] = []
 ## Il veicolo di vendita nel garage (§5.2): per ora il pickup scassato.
 var vehicle := Vehicle.new()
 ## Quanto ha incassato il veicolo dall'ultimo resoconto, in centesimi: si vende di sera, quindi
@@ -276,6 +281,20 @@ func put_back_bundle() -> bool:
 	return true
 
 
+## Mette nell'Album la carta `card` del mazzetto (§7.4), se porta qualcosa che manca: lascia
+## il mazzetto e non si toglie più. Se completa il suo set, il set finisce nel prossimo
+## resoconto. Anche un'errata di una carta che hai già entra, se te ne accorgi e la scegli.
+func put_in_album(card: Card) -> AlbumResult:
+	var was_complete := album.is_complete(card.card_set)
+	if not bundle.has(card) or not album.add(card):
+		return AlbumResult.REFUSED
+	bundle.erase(card)
+	if not was_complete and album.is_complete(card.card_set):
+		sets_completed_since_report.append(card.card_set.id)
+		return AlbumResult.SET_COMPLETED
+	return AlbumResult.ADDED
+
+
 ## Se adesso si può caricare il veicolo: di sera (§2), in garage e con posto libero (§5.2).
 func can_load_vehicle() -> bool:
 	return is_evening() and not vehicle.is_away() and vehicle.free_slots() > 0
@@ -437,6 +456,7 @@ func to_dict() -> Dictionary:
 		"tray": tray.map(func(c: Card) -> Dictionary: return c.to_dict()),
 		"bundle": bundle.map(func(c: Card) -> Dictionary: return c.to_dict()),
 		"album": album.to_dict(),
+		"sets_completed_since_report": sets_completed_since_report.duplicate(),
 		"sleight_level": sleight_level,
 		"vehicle": vehicle.to_dict(),
 		"vehicle_income_since_report": vehicle_income_since_report,
@@ -508,6 +528,12 @@ static func from_dict(source: Variant) -> Run:
 		run.bundle.append(Card.from_reader(data.child(item)))
 	if data.optional("album") != null:
 		run.album = Album.from_reader(data.child(data.optional("album")))
+	# I set completati sono arrivati con l'Album vero: i salvataggi di prima non li hanno.
+	for item: Variant in _optional_list(data, "sets_completed_since_report"):
+		if item is String and CardSets.find(item) != null:
+			run.sets_completed_since_report.append(item)
+		else:
+			data.fail()
 	if data.optional("sleight_level") != null:
 		run.sleight_level = data.integer("sleight_level")
 	# Il veicolo è arrivato dopo: i salvataggi di prima hanno il pickup vuoto in garage.
@@ -574,6 +600,8 @@ func _make_report() -> DayReport:
 	out.spent_at_counter = spent_at_counter_today
 	out.vehicle_income = vehicle_income_since_report
 	vehicle_income_since_report = 0
+	out.sets_completed = sets_completed_since_report.duplicate()
+	sets_completed_since_report.clear()
 	for shop in ejected_today:
 		out.ejected_from.append(shops[shop].shop_name)
 	if best_packs_home > 0 and out.packs_home > best_packs_home:

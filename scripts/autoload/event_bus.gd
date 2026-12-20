@@ -43,3 +43,11 @@ signal evening_started(lost: int)
 ## Il veicolo è partito e ha venduto tutto al grossista (§5.2): `income` centesimi, già in cassa.
 @warning_ignore("unused_signal")
 signal vehicle_sold(income: int)
+## La carta numero `index` del set `set_id` è entrata nell'Album (§7.4), a mano o col
+## Raccoglitore.
+@warning_ignore("unused_signal")
+signal card_put_in_album(set_id: String, index: int)
+## Il set `set_id` è completo nell'Album (§7.4): avviso a schermo, timbro "COMPLETO" e riga
+## nel resoconto serale. Il traguardo sulla Lavagnetta lo ascolterà.
+@warning_ignore("unused_signal")
+signal set_completed(set_id: String)

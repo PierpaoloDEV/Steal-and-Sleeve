@@ -1,0 +1,193 @@
+extends GdUnitTestSuite
+## Il leggio con l'Album accanto al banco (SPEC §7.4): di sera "[E] Apri l'Album" apre il
+## librone; a destra il mazzetto con le "NUOVA!" in cima e i doppioni in grigio, un'errata di
+## una carta che hai è grigia e mostrata senza l'errore ma cliccandola entra, e solo dopo
+## averla messa si legge "ERRORE DI STAMPA"; le Segrete mostrano la frase buffa; "Metti tutte
+## le nuove"; un set completato dà avviso, timbro e riga nel resoconto, passando dall'EventBus.
+
+const CITY := "res://scenes/city/city.tscn"
+
+var _runner: GdUnitSceneRunner
+var _city: City
+var _player: Player
+var _run: Run
+var _lectern: AlbumLectern
+var _book: AlbumBook
+
+
+## La città di sera, resoconto già strappato, con le carte `cards` nel mazzetto.
+func _load(cards: Array[Card] = []) -> void:
+	_run = Run.new_game(97531)
+	_run.close_shops()
+	_run.arrive_home()
+	_run.report = null
+	_run.bundle.append_array(cards)
+	Game.start(_run)
+	_runner = scene_runner(CITY)
+	_city = _runner.scene() as City
+	_player = _runner.find_child("Player") as Player
+	_lectern = _city.your_shop.lectern
+	_book = _lectern.book
+	await _frames(3)
+
+
+func after_test() -> void:
+	Game.run = null
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await get_tree().physics_frame
+		await get_tree().process_frame
+
+
+func _card(index: int, holo := false, misprint := Card.Misprint.NONE) -> Card:
+	var card := Card.new(CardSets.base_set(), index)
+	card.holo = holo
+	card.misprint = misprint
+	return card
+
+
+func _use() -> Interactable:
+	return _lectern.get_node("Visual/Stand/Interactable") as Interactable
+
+
+func _open() -> void:
+	_use().interact(_player)
+	await _frames(1)
+
+
+func test_the_lectern_stands_beside_the_bench_and_opens_only_in_the_evening() -> void:
+	await _load()
+	var home := _city.your_shop
+	assert_bool(home.contains(_lectern.global_position)).is_true()
+	assert_float(_lectern.global_position.distance_to(home.workbench.global_position)).is_less(3.0)
+	assert_bool(_use().enabled).is_true()
+	_run.open_shop()
+	await _frames(1)
+	assert_bool(_use().enabled).is_false()
+	_lectern.open_for(_player)
+	assert_bool(_lectern.is_open()).is_false()
+
+
+func test_e_opens_the_book_and_closing_frees_the_player() -> void:
+	await _load()
+	await _open()
+	assert_bool(_book.visible).is_true()
+	assert_bool(_player.locked).is_true()
+	assert_bool(_use().enabled).is_false()
+	_book.close()
+	await _frames(1)
+	assert_bool(_book.visible).is_false()
+	assert_bool(_player.locked).is_false()
+
+
+func test_the_bundle_grid_shows_new_cards_first_and_doubles_in_grey() -> void:
+	var old := _card(110)
+	var double := _card(110)
+	var cheap_new := _card(2)
+	var precious_new := _card(105)
+	await _load([double, cheap_new, precious_new])
+	_run.album.add(old)
+	await _open()
+	var shown := _book.bundle_shown()
+	assert_object(shown[0]).is_same(precious_new)
+	assert_object(shown[1]).is_same(cheap_new)
+	assert_object(shown[2]).is_same(double)
+	assert_bool(_book.is_new(precious_new)).is_true()
+	assert_bool(_book.is_grey(precious_new)).is_false()
+	assert_bool(_book.is_grey(double)).is_true()
+	assert_bool(_book.pick(double)).is_false()
+	assert_bool(_run.bundle.has(double)).is_true()
+
+
+func test_clicking_a_card_puts_it_in_and_turns_to_its_page() -> void:
+	var verdura := Card.new(CardSets.find("VER"), 4)
+	await _load([verdura])
+	await _open()
+	var events: Array = []
+	EventBus.card_put_in_album.connect(func(set_id: String, index: int) -> void: events.append([set_id, index]))
+	assert_bool(_book.pick(verdura)).is_true()
+	assert_object(_book.shown_set()).is_same(CardSets.find("VER"))
+	assert_bool(_run.album.is_missing(verdura)).is_false()
+	assert_array(_run.bundle).is_empty()
+	assert_array(_book.bundle_shown()).is_empty()
+	assert_array(events).contains_exactly([["VER", 4]])
+
+
+func test_a_misprint_of_a_card_you_have_looks_grey_but_goes_in_and_then_shows_its_label() -> void:
+	var misprint := _card(30, false, Card.Misprint.NAME)
+	await _load([misprint])
+	_run.album.add(_card(30))
+	await _open()
+	assert_bool(_book.is_grey(misprint)).is_true()
+	assert_bool(_book.is_new(misprint)).is_false()
+	assert_int(_book.shown_value(misprint)).is_equal(_run.market.price(_card(30)))
+	assert_bool(_book.pick(misprint)).is_true()
+	_book.click_slot(30)
+	assert_object(_book.detail_card()).is_same(misprint)
+	assert_str(_book.misprint_text()).is_equal(AlbumBook.misprint_label(misprint))
+	assert_str(_book.misprint_text()).contains("×3")
+	# Un clic ancora sfoglia l'altra carta del posto, che non è un'errata.
+	_book.click_slot(30)
+	assert_int(_book.detail_card().misprint).is_equal(Card.Misprint.NONE)
+	assert_str(_book.misprint_text()).is_empty()
+
+
+func test_a_secret_shows_its_quip_once_its_slot_is_filled() -> void:
+	var secret := _card(CardSets.base_set().first_index(CardSetData.Rarity.SECRET))
+	await _load([secret])
+	await _open()
+	_book.click_slot(secret.index)
+	assert_str(_book.quip_text()).is_empty()
+	_book.pick(secret)
+	_book.click_slot(secret.index)
+	assert_str(_book.quip_text()).is_equal(tr(CardSets.base_set().quip_key(secret.index)))
+	assert_str(_book.quip_text()).is_not_empty()
+	_book.click_slot(0)
+	assert_str(_book.quip_text()).is_empty()
+
+
+func test_put_all_new_takes_the_missing_numbers_and_leaves_the_rest() -> void:
+	var normal := _card(8)
+	var holo := _card(8, true)
+	var double := _card(9)
+	var fresh := _card(10)
+	await _load([normal, holo, double, fresh])
+	_run.album.add(_card(9))
+	await _open()
+	assert_int(_book.put_all_new()).is_equal(2)
+	assert_bool(_run.album.cards_at("CON", 8)[0].holo).is_true()
+	assert_bool(_run.album.is_missing(fresh)).is_false()
+	assert_array(_run.bundle).contains_exactly_in_any_order([normal, double])
+
+
+func test_completing_a_set_stamps_the_page_shows_a_notice_and_goes_in_the_report() -> void:
+	var last := _card(119)
+	await _load([last])
+	for index in CardSetData.CARD_COUNT - 1:
+		_run.album.add(_card(index))
+	await _open()
+	assert_bool(_book.stamp_shown()).is_false()
+	var completed: Array[String] = []
+	EventBus.set_completed.connect(func(set_id: String) -> void: completed.append(set_id))
+	_book.pick(last)
+	assert_array(completed).contains_exactly(["CON"])
+	assert_bool(_book.stamp_shown()).is_true()
+	await _frames(1)
+	assert_str(_city.set_notice.shown_text()).contains(CardSets.base_set().display_name())
+	_book.close()
+	_run.open_shop()
+	_run.close_shops()
+	_run.arrive_home()
+	assert_array(_run.report.sets_completed).contains_exactly(["CON"])
+
+
+func test_the_notice_does_not_stop_the_game_and_goes_away() -> void:
+	await _load()
+	_city.set_notice.show_set("VER")
+	assert_str(_city.set_notice.shown_text()).contains(CardSets.find("VER").display_name())
+	assert_bool(_player.locked).is_false()
+	assert_int(_city.set_notice.mouse_filter).is_equal(Control.MOUSE_FILTER_IGNORE)
+	_city.set_notice._process(SetCompletedNotice.SECONDS + 0.1)
+	assert_str(_city.set_notice.shown_text()).is_empty()
