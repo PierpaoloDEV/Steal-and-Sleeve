@@ -756,7 +756,7 @@ Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0,
 | **Cassetta carte** | raccoglie le carte a fine nastro, fino a **100**; se è piena il nastro si ferma. **E** mette le sue carte nel mazzetto (§7.4) | 1×1 | 2 | 10 € |
 | **Splitter / Unione** | divide un flusso in 2, un oggetto di qua e uno di là; **se un lato è pieno manda tutto dall'altro** / unisce 2 flussi | 1×1 | 3 | 30 € |
 | **Nastro veloce** | come il nastro, ×2 velocità: **4 oggetti/s** | 1×1 | 3 | 10 € |
-| **Smistatore per rarità** | 2 uscite: carte ≥ rarità scelta da un lato, il resto dall'altro | 2×2 | 3 | 400 € |
+| **Smistatore per rarità** | 2 uscite: carte ≥ rarità scelta **ai lati**, il resto (e le bustine) **davanti**. **E** cambia la soglia, da Non comune a Leggendaria; nuovo parte da Rara | 2×2 | 3 | 400 € |
 | **Raccoglitore** | mette nell'album le carte che mancano e **lascia passare le altre** sul nastro davanti (§7.4) | 1×2 | 3 | 200 € |
 | **Smistatore programmabile** | 3 uscite, a ognuna dici con gli adesivi quali carte vuole (§6.4) | 2×3 | 4 | 4.000 € |
 | **Nastro al veicolo** | porta la merce dentro il veicolo di vendita | 1×2 (a muro, lato garage) | 4 | 1.500 € |
@@ -846,6 +846,7 @@ Colli di bottiglia visibili solo a vista, senza indicatori (nastri che si intasa
 
   La linea automatica ha 3 aperture d'uscita affiancate: con 3 nastri express fa **24 carte/s** (~290 bustine/min). Quanti nastri ci stanno davvero nel capannone è in §6.1.
   - **Come scorre:** la posizione sulla cella è in passi interi (20 a cella, almeno 10 tra due oggetti), così il risultato è identico su ogni macchina. Da nastro a nastro la merce passa senza fermarsi; davanti a un macchinario si ferma sul bordo finché lui non la prende. Ogni tick la merce si muove partendo dai pezzi più a valle, così una fila piena scorre tutta insieme.
+- **Splitter, unione, smistatore per rarità e Raccoglitore:** tengono un oggetto alla volta e lo passano avanti al tick dopo. Lo splitter dà a turno alle uscite (davanti e ai lati) che hanno un nastro e salta quella piena; l'unione, se due ingressi hanno merce che aspetta, prende a turno; lo smistatore per rarità, con nastri su tutti e due i lati, manda le carte sopra soglia a turno da uno e dall'altro. Il Raccoglitore mette una carta nell'album appena la riceve, quindi la successiva uguale passa oltre; le carte entrate si annunciano come quelle messe a mano (avviso "Set completato" e riga nel resoconto).
 - **Scrivanie e sbustatori:** gli sbustatori assunti vanno alle scrivanie nell'ordine in cui le hai piazzate; una scrivania senza sbustatore non prende bustine e il nastro davanti si ferma. Mentre le carte di una bustina escono (una per tick, ai nastri in uscita a turno), lo sbustatore prende già la bustina dopo.
 - **Smontare un pezzo pieno:** la merce non si perde: le bustine tornano nel Deposito, le carte nel vassoio del banco da lavoro.
 - **Veicolo:** il viaggio è un timer dentro il tick; con la Centralina parte da solo di giorno e di sera.

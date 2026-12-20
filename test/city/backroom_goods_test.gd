@@ -2,7 +2,8 @@ extends GdUnitTestSuite
 ## La vista della logistica nel retrobottega (SPEC §6.7): bustine e carte disegnate con
 ## `MultiMesh` dove la simulazione dice che sono, interpolate tra i tick lungo il percorso del
 ## nastro (curve comprese); lo sbustatore che lavora, dorme o si guarda intorno; E sulla cassetta
-## carte mette le carte nel mazzetto.
+## carte mette le carte nel mazzetto, E sullo smistatore per rarità ne cambia la soglia; quello
+## che il Raccoglitore mette nell'album si annuncia.
 
 const CITY := "res://scenes/city/city.tscn"
 
@@ -126,3 +127,36 @@ func test_goods_follow_the_belt_and_its_curve() -> void:
 			center + Vector3(0, 0, half), Vector3.ONE * 0.001)
 	assert_vector(BackroomGoods.belt_point(belt, bend, 1.0)).is_equal_approx(
 			center, Vector3.ONE * 0.001)
+
+
+func test_e_on_the_rarity_sorter_changes_its_threshold_and_the_prompt_says_it() -> void:
+	await _load()
+	_run.layout.add("rarity_sorter", Vector2i(-4, 3), 0)
+	await _frames(2)
+	var piece := _run.layout.piece_at(Vector2i(-4, 3))
+	var use: Interactable = null
+	for node in _city.your_shop.builder.find_children("Interactable", "Interactable", true, false):
+		if (node as Interactable).prompt_key == "SORTER_THRESHOLD":
+			use = node
+	assert_object(use).is_not_null()
+	assert_str(use.verb()).contains(tr("RARITY_RARE"))
+	use.interact(null)
+	assert_int(piece.threshold).is_equal(CardSetData.Rarity.ULTRA_RARE)
+	assert_str(use.verb()).contains(tr("RARITY_ULTRA_RARE"))
+
+
+func test_a_card_filed_by_the_collector_is_announced() -> void:
+	await _load()
+	var heard: Array[String] = []
+	var listen := func(set_id: String) -> void: heard.append(set_id)
+	EventBus.set_completed.connect(listen)
+	for i in range(1, CardSetData.CARD_COUNT):
+		_run.album.add(Card.new(CardSets.base_set(), i))
+	_run.layout.add("belt", Vector2i(-4, 2), 0)
+	_run.layout.add("collector", Vector2i(-4, 3), 0)
+	_run.layout.piece_at(Vector2i(-4, 2)).goods.append(Goods.of_card(Card.new(CardSets.base_set(), 0)))
+	_ticks(20)
+	await _frames(2)
+	EventBus.set_completed.disconnect(listen)
+	assert_array(heard).contains_exactly([CardSets.base_set().id])
+	assert_array(_run.collector_completed).is_empty()

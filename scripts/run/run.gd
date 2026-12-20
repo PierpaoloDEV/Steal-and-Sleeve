@@ -81,6 +81,11 @@ var bundle: Array[Card] = []
 var album := Album.new()
 ## I set completati nell'album dopo l'ultimo resoconto, come id: entrano nel prossimo (§5.5).
 var sets_completed_since_report: Array[String] = []
+## Le carte che i Raccoglitori hanno messo nell'album e i set che hanno completato, non ancora
+## annunciati: la città li prende con `take_collector_news` e li dice all'EventBus (avviso a
+## schermo, anche mentre rubi). Non si salvano: un annuncio perso a gioco chiuso non conta.
+var collector_filed: Array[Card] = []
+var collector_completed: Array[String] = []
 ## Il veicolo di vendita nel garage (§5.2): per ora il pickup scassato.
 var vehicle := Vehicle.new()
 ## Quanto ha incassato il veicolo dall'ultimo resoconto, in centesimi: si vende di sera, quindi
@@ -187,8 +192,11 @@ func begin_day() -> void:
 func advance_tick() -> void:
 	tick_count += 1
 	vehicle.advance_tick()
+	var completed: Array[String] = []
 	BackroomSim.advance(layout, deposit, upgrade_level(Upgrades.UNPACKER_ID),
-			upgrade_level(Upgrades.UNPACKER_SPEED_ID))
+			upgrade_level(Upgrades.UNPACKER_SPEED_ID), album, collector_filed, completed)
+	sets_completed_since_report.append_array(completed)
+	collector_completed.append_array(completed)
 	match phase:
 		Phase.DAY:
 			# Il primo giorno l'orologio aspetta il primo Scivolo o la prima cacciata (§2.2).
@@ -687,6 +695,29 @@ func take_card_box(cell: Vector2i) -> int:
 		bundle.append(goods.card)
 	piece.goods.clear()
 	return count
+
+
+## Le notizie dei Raccoglitori da annunciare (§7.4): `{"cards": [Card…], "sets": [id…]}`, poi
+## si svuotano.
+func take_collector_news() -> Dictionary:
+	var out := {"cards": collector_filed.duplicate(), "sets": collector_completed.duplicate()}
+	collector_filed.clear()
+	collector_completed.clear()
+	return out
+
+
+## E sullo smistatore per rarità della cella `cell` (§6.4): la soglia passa alla rarità dopo,
+## da Non comune a Leggendaria e di nuovo da capo. Vale subito, anche per la carta che ha dentro.
+## Restituisce la nuova soglia; -1 se lì non c'è uno smistatore per rarità.
+func cycle_sorter_threshold(cell: Vector2i) -> int:
+	var piece := layout.piece_at(cell)
+	if piece == null or piece.id != BackroomSim.RARITY_SORTER_ID:
+		return -1
+	var next := piece.threshold + 1
+	if next > CardSetData.Rarity.LEGENDARY:
+		next = CardSetData.Rarity.UNCOMMON
+	piece.threshold = next as CardSetData.Rarity
+	return piece.threshold
 
 
 ## Apre un negozio con la scorta piena e ne restituisce l'indice in `shops`. Occupa il lotto

@@ -187,6 +187,7 @@ func _physics_process(_delta: float) -> void:
 
 func _process(_delta: float) -> void:
 	_watch_day()
+	_announce_collected()
 	_update_place()
 	# Una scena che prende i comandi (banco, album, scontrino, cacciata) rimette via il tablet.
 	var player := _find_player()
@@ -208,6 +209,18 @@ func open_tablet(tab := -1, at_counter := false) -> bool:
 		return false
 	tablet.open(run, tab, at_counter)
 	return true
+
+
+## Quello che i Raccoglitori hanno messo nell'album (§7.4) si annuncia come se l'avessi messo a
+## mano: ogni carta e ogni set completato, con l'avviso a schermo anche mentre rubi.
+func _announce_collected() -> void:
+	if run == null:
+		return
+	var news := run.take_collector_news()
+	for card: Card in news.cards:
+		EventBus.card_put_in_album.emit(card.card_set.id, card.index)
+	for set_id: String in news.sets:
+		EventBus.set_completed.emit(set_id)
 
 
 ## Il ciclo della giornata visto dalla città (§2, §3.2): rientrando nel tuo negozio dopo la

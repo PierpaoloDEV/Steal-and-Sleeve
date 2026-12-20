@@ -36,10 +36,13 @@ class Piece:
 	var goods: Array[Goods] = []
 	## Il lavoro fatto sulla bustina della scrivania, in unità di `BackroomSim.WORK_PER_PACK`.
 	var work := 0
-	## La prossima uscita a cui la scrivania dà una carta, a turno (§6.1).
+	## La prossima uscita a cui la scrivania, lo splitter o lo smistatore danno la merce, a turno
+	## (§6.1); per l'unione, il lato da cui ha preso l'ultima volta.
 	var next_output := 0
 	## La scrivania non è riuscita a dare via le sue carte nell'ultimo tick: l'uscita è bloccata.
 	var stuck := false
+	## La soglia dello smistatore per rarità (§6.4): le carte da questa rarità in su vanno ai lati.
+	var threshold := CardSetData.Rarity.RARE
 
 	func _init(p_id := "", p_origin := Vector2i.ZERO, p_turns := 0) -> void:
 		id = p_id
@@ -89,6 +92,12 @@ static func origin_for(data: MachineData, aimed: Vector2i, turns: int) -> Vector
 ## Il verso (0–3) del passo `step` fra due celle accanto; -1 se non sono accanto.
 static func turns_of(step: Vector2i) -> int:
 	return DIRS.find(step)
+
+
+## Da che lato di `piece` sta la cella accanto `outside`, guardando dalla sua cella `own`: 0
+## davanti, 1 a destra, 2 dietro, 3 a sinistra (come `turns`, ma rispetto al verso del pezzo).
+static func side_of(piece: Piece, own: Vector2i, outside: Vector2i) -> int:
+	return posmod(turns_of(outside - own) - piece.turns, 4)
 
 
 ## Le celle in fila da `from` (esclusa) a `to` (compresa), una accanto all'altra: prima nel
@@ -277,6 +286,20 @@ func outputs_of(piece: Piece) -> Array[Vector2i]:
 	return out
 
 
+## Se `piece` prende la merce che gli arriva dalla cella `from`, accanto alla sua cella `cell`
+## (§6.1): dietro entra, e per l'unione anche dai lati. Chi prende da ogni lato (cassetta,
+## scrivania) e i nastri hanno le loro regole e qui dicono sempre sì.
+func takes_from(piece: Piece, from: Vector2i, cell: Vector2i) -> bool:
+	match piece.data().ports:
+		MachineData.Ports.STRAIGHT, MachineData.Ports.SPLIT:
+			return side_of(piece, cell, from) == 2
+		MachineData.Ports.MERGE:
+			return side_of(piece, cell, from) != 0
+		MachineData.Ports.OUT_ONLY, MachineData.Ports.NONE:
+			return false
+	return true
+
+
 ## Come appare il nastro `piece`: dritto se la merce gli arriva da dietro (o da nessuna parte, o
 ## da tutti e due i lati), curvo se gli arriva da un lato solo (§6.1).
 func belt_shape(piece: Piece) -> BeltShape:
@@ -304,6 +327,8 @@ func to_list() -> Array:
 			out["work"] = piece.work
 		if piece.next_output > 0:
 			out["next"] = piece.next_output
+		if piece.id == BackroomSim.RARITY_SORTER_ID:
+			out["threshold"] = piece.threshold
 		return out)
 
 
@@ -328,6 +353,8 @@ static func from_list(data: SaveReader, items: Array) -> BackroomLayout:
 			added.work = piece.integer("work")
 		if piece.optional("next") != null:
 			added.next_output = piece.integer("next")
+		if piece.optional("threshold") != null:
+			added.threshold = piece.integer("threshold") as CardSetData.Rarity
 		if not BackroomSim.holds_valid(added):
 			data.fail()
 	return layout
