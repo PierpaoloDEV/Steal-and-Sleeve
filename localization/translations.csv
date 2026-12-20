@@ -131,3 +131,16 @@ VEHICLE_AWAY,In viaggio: %d s,On the road: %d s,De viaje: %d s,En route : %d s,U
 PACK_FIVE_CARDS,5 CARTE,5 CARDS,5 CARTAS,5 CARTES,5 KARTEN,5 CARTAS
 PACK_FIVE_CARDS_COMIC,5 CARTE!,5 CARDS!,¡5 CARTAS!,5 CARTES !,5 KARTEN!,5 CARTAS!
 PACK_FIVE_CARDS_SKETCH,5 carte (giuro),5 cards (I swear),5 cartas (lo juro),5 cartes (promis),5 Karten (ehrlich),5 cartas (juro)
+OPEN_ALBUM,Apri l'Album,Open the Album,Abrir el Álbum,Ouvrir l'Album,Album öffnen,Abrir o Álbum
+ALBUM_BUNDLE,Mazzetto: %d carte,Bundle: %d cards,Montón: %d cartas,Pile : %d cartes,Stapel: %d Karten,Maço: %d cartas
+ALBUM_EMPTY_BUNDLE,Mani vuote: prendi il mazzetto dal vassoio del banco.,Empty hands: take the bundle from the bench tray.,Manos vacías: coge el montón de la bandeja del banco.,Mains vides : prends la pile dans le plateau de l'établi.,Leere Hände: Nimm den Stapel aus der Ablage der Werkbank.,Mãos vazias: pegue o maço na bandeja da bancada.
+ALBUM_PUT_ALL_NEW,Metti tutte le nuove,Put in all new ones,Poner todas las nuevas,Mettre toutes les nouvelles,Alle neuen einstecken,Colocar todas as novas
+ALBUM_CLOSE,Chiudi,Close,Cerrar,Fermer,Schließen,Fechar
+ALBUM_VALUE,Valore: %s,Value: %s,Valor: %s,Valeur : %s,Wert: %s,Valor: %s
+ALBUM_BROWSE,%d di %d · clic per sfogliare,%d of %d · click to browse,%d de %d · clic para hojear,%d sur %d · clic pour feuilleter,%d von %d · Klick zum Blättern,%d de %d · clique para folhear
+ALBUM_COMPLETE_STAMP,COMPLETO,COMPLETE,COMPLETO,COMPLET,KOMPLETT,COMPLETO
+MISPRINT_LABEL,ERRORE DI STAMPA,MISPRINT,ERROR DE IMPRESIÓN,ERREUR D'IMPRESSION,FEHLDRUCK,ERRO DE IMPRESSÃO
+MISPRINT_NAME,nome storpiato,garbled name,nombre mal escrito,nom estropié,verdrehter Name,nome trocado
+MISPRINT_STATS,Attacco/Difesa assurdi,absurd Attack/Defence,Ataque/Defensa absurdos,Attaque/Défense absurdes,absurder Angriff/Verteidigung,Ataque/Defesa absurdos
+MISPRINT_ART,illustrazione capovolta,upside-down artwork,ilustración del revés,illustration à l'envers,Bild auf dem Kopf,ilustração de cabeça para baixo
+SET_COMPLETED_NOTICE,Set completato: %s!,Set completed: %s!,¡Set completado: %s!,Set complété : %s !,Set komplett: %s!,Set completo: %s!

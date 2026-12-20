@@ -35,7 +35,7 @@ func _rich_day() -> DayReport:
 	report.total_record_before = 510000
 	report.ejected_from = ["Il Mazzo"]
 	report.gold_packs = [{"card": "Il Portinaio Supremo", "rarity": ""}]
-	report.sets_completed = ["Il Condominio"]
+	report.sets_completed = ["CON"]
 	report.trends = [{"card": "Gatto", "percent": 28}, {"card": "Zerbino", "percent": -24},
 			{"card": "Ascensore", "percent": 19}]
 	return report
@@ -140,7 +140,7 @@ func test_rich_day_shows_spent_news_specials_and_trends() -> void:
 	var lines := _receipt.shown_lines()
 	assert_array(lines).contains([
 		"Speso al bancone  -8 €", "Cacciato da  Il Mazzo", "★ BUSTINA D'ORO! ★  Il Portinaio Supremo",
-		"★ SET COMPLETATO ★  Il Condominio", "Gatto  ▲ +28%", "Zerbino  ▼ -24%",
+		"★ SET COMPLETATO ★  Mostri del Condominio", "Gatto  ▲ +28%", "Zerbino  ▼ -24%",
 	])
 
 

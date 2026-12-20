@@ -79,6 +79,8 @@ var your_shop: YourShop
 var confirm: ConfirmNote
 ## Lo scontrino del resoconto serale (§5.5), stampato a inizio sera.
 var receipt: DayReceipt
+## L'avviso "Set completato" (§7.4), che non ferma il gioco.
+var set_notice: SetCompletedNotice
 ## La luce dei preset (`res://assets/environments/`), secondo l'ora e dove sei.
 var lighting: CityLighting
 
@@ -308,6 +310,9 @@ func _build_day_cycle() -> void:
 	receipt.name = "Receipt"
 	hud.add_child(receipt)
 	receipt.torn.connect(_on_receipt_torn)
+	set_notice = SetCompletedNotice.new()
+	set_notice.name = "SetNotice"
+	hud.add_child(set_notice)
 	confirm = ConfirmNote.new()
 	confirm.name = "Confirm"
 	hud.add_child(confirm)
