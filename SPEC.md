@@ -753,7 +753,7 @@ Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0,
 | **Nastro trasportatore** | trasporta bustine o carte in una direzione; 1 cella/s, **2 oggetti/s** (§6.7) | 1×1 | 2 | 2 € |
 | **Baia di carico** | prende bustine dal deposito e le mette su un nastro (scegli tu: "manda 20 bustine del set X" o "tutto") | 1×2 | 2 | 30 € |
 | **Scrivania sbustatore** | uno sbustatore apre le bustine: ingresso bustine → uscita carte | 2×2 | 2 | 40 € (+ assumere lo sbustatore, §6.5) |
-| **Cassetta carte** | raccoglie le carte a fine nastro; se è piena il nastro si ferma | 1×1 | 2 | 10 € |
+| **Cassetta carte** | raccoglie le carte a fine nastro, fino a **100**; se è piena il nastro si ferma. **E** mette le sue carte nel mazzetto (§7.4) | 1×1 | 2 | 10 € |
 | **Splitter / Unione** | divide un flusso in 2, un oggetto di qua e uno di là; **se un lato è pieno manda tutto dall'altro** / unisce 2 flussi | 1×1 | 3 | 30 € |
 | **Nastro veloce** | come il nastro, ×2 velocità: **4 oggetti/s** | 1×1 | 3 | 10 € |
 | **Smistatore per rarità** | 2 uscite: carte ≥ rarità scelta da un lato, il resto dall'altro | 2×2 | 3 | 400 € |
@@ -845,6 +845,9 @@ Colli di bottiglia visibili solo a vista, senza indicatori (nastri che si intasa
 | Express | 4 celle/s | 8 oggetti/s | un braccio Mk3 (5 carte/s) e mezzo |
 
   La linea automatica ha 3 aperture d'uscita affiancate: con 3 nastri express fa **24 carte/s** (~290 bustine/min). Quanti nastri ci stanno davvero nel capannone è in §6.1.
+  - **Come scorre:** la posizione sulla cella è in passi interi (20 a cella, almeno 10 tra due oggetti), così il risultato è identico su ogni macchina. Da nastro a nastro la merce passa senza fermarsi; davanti a un macchinario si ferma sul bordo finché lui non la prende. Ogni tick la merce si muove partendo dai pezzi più a valle, così una fila piena scorre tutta insieme.
+- **Scrivanie e sbustatori:** gli sbustatori assunti vanno alle scrivanie nell'ordine in cui le hai piazzate; una scrivania senza sbustatore non prende bustine e il nastro davanti si ferma. Mentre le carte di una bustina escono (una per tick, ai nastri in uscita a turno), lo sbustatore prende già la bustina dopo.
+- **Smontare un pezzo pieno:** la merce non si perde: le bustine tornano nel Deposito, le carte nel vassoio del banco da lavoro.
 - **Veicolo:** il viaggio è un timer dentro il tick; con la Centralina parte da solo di giorno e di sera.
 - **Clienti:** arrivano, scelgono e pagano dentro il tick, solo di giorno (§5.4). Quelli che vedi camminare recitano un acquisto già deciso.
 - **Il tempo:** di giorno gira insieme all'orologio. **La sera i macchinari continuano a muoversi in tempo reale, ma senza orologio**: così vedi subito se quello che hai costruito funziona. Fermarsi la sera non è un exploit, perché si consuma solo il deposito. Il menu di pausa (Esc) ferma tutto; banco da lavoro, catalogo e Pezzi da montare no. Tra la sera e la giornata dopo non passa tempo.

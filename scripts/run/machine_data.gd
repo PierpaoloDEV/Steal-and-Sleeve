@@ -35,6 +35,9 @@ enum Ports { STRAIGHT, SPLIT, MERGE, OUT_ONLY, IN_ANY, FREE, NONE }
 ## Un nastro (normale, veloce, express): si stende tenendo premuto, fa le curve da solo e si
 ## piazza anche sulla cella dove sei in piedi.
 @export var belt := false
+## Per i nastri, quante celle al secondo fa la merce (§6.7): 1 il normale, 2 il veloce, 4
+## l'express. Con 2 posti a cella la portata è il doppio: 2, 4 e 8 oggetti al secondo.
+@export var speed := 0
 ## Dove entra ed esce la merce.
 @export var ports := Ports.STRAIGHT
 ## Quanto è alto il modello, in metri (finché non arrivano i modelli veri).

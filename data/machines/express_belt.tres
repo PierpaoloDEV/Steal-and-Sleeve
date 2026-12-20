@@ -12,5 +12,6 @@ price = 15000
 footprint = Vector2i(1, 1)
 color = Color(0.2471, 0.4549, 0.6784, 1)
 belt = true
+speed = 4
 ports = 0
 height = 0.2

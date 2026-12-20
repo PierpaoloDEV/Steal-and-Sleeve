@@ -10,6 +10,8 @@ extends RefCounted
 ##   quelle degli altri pezzi; un macchinario non va sulla cella dove sei in piedi, un nastro sì.
 ## - **Le curve** dei nastri non si comprano: si vedono da sole quando un nastro riceve la merce
 ##   da un lato invece che da dietro (`belt_shape`).
+## - **La merce dentro** (`Piece.goods`) è quella della simulazione (`BackroomSim`, §6.7): resta
+##   nel pezzo quando lo si ruota e si salva con lui.
 ## Qui ci sono solo i fatti; soldi, Pezzi da montare e quando si costruisce li decide il Run.
 
 ## Come appare un nastro: dritto, o curvo perché la merce gli arriva da sinistra o da destra.
@@ -28,6 +30,16 @@ class Piece:
 	var id := ""
 	var origin := Vector2i.ZERO
 	var turns := 0
+	## La merce dentro (§6.7): sui nastri dalla più avanti alla più indietro, al massimo
+	## `BackroomSim.BELT_SLOTS`; nella baia la bustina che aspetta di uscire; nella scrivania la
+	## bustina che si apre o le sue carte che escono; nella cassetta le carte raccolte.
+	var goods: Array[Goods] = []
+	## Il lavoro fatto sulla bustina della scrivania, in unità di `BackroomSim.WORK_PER_PACK`.
+	var work := 0
+	## La prossima uscita a cui la scrivania dà una carta, a turno (§6.1).
+	var next_output := 0
+	## La scrivania non è riuscita a dare via le sue carte nell'ultimo tick: l'uscita è bloccata.
+	var stuck := false
 
 	func _init(p_id := "", p_origin := Vector2i.ZERO, p_turns := 0) -> void:
 		id = p_id
@@ -49,6 +61,12 @@ class Piece:
 var pieces: Array[Piece] = []
 ## Sale a ogni cambiamento: chi disegna la disposizione si rimette in pari solo quando cambia.
 var version := 0
+
+## Cella → pezzo e ordine della merce, rifatti solo quando `version` cambia.
+var _by_cell := {}
+var _by_cell_version := -1
+var _flow: Array[Piece] = []
+var _flow_version := -1
 
 
 ## Le celle occupate da `data` con la cella in alto a sinistra in `origin`, girato di `turns`.
@@ -95,10 +113,79 @@ static func steps_between(from: Vector2i, to: Vector2i) -> Array[Vector2i]:
 
 ## Il pezzo che occupa la cella `cell`; null se è libera.
 func piece_at(cell: Vector2i) -> Piece:
-	for piece in pieces:
-		if cell in piece.cells():
-			return piece
-	return null
+	if _by_cell_version != version:
+		_by_cell.clear()
+		for piece in pieces:
+			for own in piece.cells():
+				_by_cell[own] = piece
+		_by_cell_version = version
+	return _by_cell.get(cell)
+
+
+## Dove `piece` passa la merce (§6.1, §6.7), come coppie [cella sua, cella accanto]: un nastro
+## alla cella davanti, un macchinario alle sue uscite, la scrivania sbustatore a ogni nastro
+## accanto che non punta dentro di lei.
+func handoffs_of(piece: Piece) -> Array[Array]:
+	var out: Array[Array] = []
+	var data := piece.data()
+	if data.belt:
+		out.append([piece.origin, piece.origin + piece.facing()])
+		return out
+	if data.ports in [MachineData.Ports.IN_ANY, MachineData.Ports.NONE]:
+		return out
+	var own := piece.cells()
+	for next in outputs_of(piece):
+		var from := Vector2i.ZERO
+		for step in DIRS:
+			if next - step in own:
+				from = next - step
+				break
+		if data.ports == MachineData.Ports.FREE:
+			var there := piece_at(next)
+			if there == null or not there.data().belt or next + there.facing() in own:
+				continue
+		out.append([from, next])
+	return out
+
+
+## I pezzi nell'ordine in cui la simulazione li fa passare la merce: ognuno dopo quelli a cui la
+## passa, così in un solo giro per tick la merce scorre su tutta una fila di nastri senza buchi.
+## Dove la merce gira in tondo, il cerchio si spezza in un punto qualsiasi ma sempre lo stesso.
+## Si ricalcola solo quando la disposizione cambia.
+func flow_order() -> Array[Piece]:
+	if _flow_version == version:
+		return _flow
+	_flow.clear()
+	var seen := {}
+	for root in pieces:
+		if seen.has(root):
+			continue
+		seen[root] = true
+		# Visita in profondità senza ricorsione: una fila di nastri può essere lunghissima.
+		var stack: Array[Array] = [[root, _downstream(root), 0]]
+		while not stack.is_empty():
+			var top: Array = stack.back()
+			var next_ones: Array[Piece] = top[1]
+			if top[2] < next_ones.size():
+				var next: Piece = next_ones[top[2]]
+				top[2] += 1
+				if not seen.has(next):
+					seen[next] = true
+					stack.append([next, _downstream(next), 0])
+			else:
+				_flow.append(top[0])
+				stack.pop_back()
+	_flow_version = version
+	return _flow
+
+
+func _downstream(piece: Piece) -> Array[Piece]:
+	var out: Array[Piece] = []
+	for pair in handoffs_of(piece):
+		var there := piece_at(pair[1])
+		if there != null and there != piece and not there in out:
+			out.append(there)
+	return out
 
 
 ## Se `data` girato di `turns` ci sta con la cella in alto a sinistra in `origin`, nel
@@ -210,7 +297,14 @@ func belt_shape(piece: Piece) -> BeltShape:
 ## La disposizione come dati semplici, per il salvataggio.
 func to_list() -> Array:
 	return pieces.map(func(piece: Piece) -> Dictionary:
-		return {"id": piece.id, "x": piece.origin.x, "z": piece.origin.y, "turns": piece.turns})
+		var out := {"id": piece.id, "x": piece.origin.x, "z": piece.origin.y, "turns": piece.turns}
+		if not piece.goods.is_empty():
+			out["goods"] = piece.goods.map(func(g: Goods) -> Dictionary: return g.to_dict())
+		if piece.work > 0:
+			out["work"] = piece.work
+		if piece.next_output > 0:
+			out["next"] = piece.next_output
+		return out)
 
 
 ## La disposizione di `to_list`, riletta; un pezzo sconosciuto o storto rovina il salvataggio.
@@ -223,7 +317,19 @@ static func from_list(data: SaveReader, items: Array) -> BackroomLayout:
 		if Machines.find(id) == null or turns < 0 or turns > 3:
 			data.fail()
 			continue
-		layout.add(id, Vector2i(piece.integer("x"), piece.integer("z")), turns)
+		var added := layout.add(id, Vector2i(piece.integer("x"), piece.integer("z")), turns)
+		# La merce è arrivata con la simulazione: i salvataggi di prima hanno i pezzi vuoti.
+		if piece.optional("goods") != null:
+			for saved: Variant in piece.list("goods"):
+				var goods := Goods.from_reader(piece.child(saved))
+				if goods != null:
+					added.goods.append(goods)
+		if piece.optional("work") != null:
+			added.work = piece.integer("work")
+		if piece.optional("next") != null:
+			added.next_output = piece.integer("next")
+		if not BackroomSim.holds_valid(added):
+			data.fail()
 	return layout
 
 
