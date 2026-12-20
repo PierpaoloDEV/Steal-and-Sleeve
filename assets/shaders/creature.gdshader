@@ -5,7 +5,8 @@
 shader_type spatial;
 
 // 0 corpo, 1 corpo chiaro (pancia), 2 corpo scuro (sopracciglia, interno delle orecchie),
-// 3 accento (corna, piedi), 4 pedana, 5 piano della pedana.
+// 3 accento (corna, piedi), 4 pedana, 5 piano della pedana, 6 sfondo del set (muri, cielo),
+// 7 sfondo scuro (pavimenti, ombre dello sfondo).
 uniform int slot = 0;
 uniform float roughness_value : hint_range(0.0, 1.0) = 0.55;
 uniform float clearcoat_value : hint_range(0.0, 1.0) = 0.0;
@@ -13,6 +14,7 @@ uniform float clearcoat_value : hint_range(0.0, 1.0) = 0.0;
 instance uniform vec3 body_color : source_color = vec3(0.77, 0.34, 0.25);
 instance uniform vec3 accent_color : source_color = vec3(0.85, 0.64, 0.25);
 instance uniform vec3 stage_color : source_color = vec3(0.85, 0.56, 0.42);
+instance uniform vec3 backdrop_color : source_color = vec3(0.92, 0.71, 0.55);
 
 void fragment() {
 	vec3 color = body_color;
@@ -26,6 +28,10 @@ void fragment() {
 		color = stage_color;
 	} else if (slot == 5) {
 		color = mix(stage_color, vec3(1.0), 0.3);
+	} else if (slot == 6) {
+		color = backdrop_color;
+	} else if (slot == 7) {
+		color = mix(backdrop_color, stage_color, 0.5) * 0.8;
 	}
 	ALBEDO = color;
 	ROUGHNESS = roughness_value;

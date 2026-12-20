@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/creature_marble.gdshader" id="1_marble"]
+
+[resource]
+resource_name = "creature_marble"
+render_priority = 0
+shader = ExtResource("1_marble")
+shader_parameter/kind = 0
+shader_parameter/tint_amount = 0.3

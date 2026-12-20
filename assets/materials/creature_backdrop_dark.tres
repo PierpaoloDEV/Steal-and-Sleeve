@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/creature.gdshader" id="1_creature"]
+
+[resource]
+resource_name = "creature_backdrop_dark"
+render_priority = 0
+shader = ExtResource("1_creature")
+shader_parameter/slot = 7
+shader_parameter/roughness_value = 0.8
+shader_parameter/clearcoat_value = 0.0
+metadata/preview_color = Color(0.7, 0.55, 0.45, 1)

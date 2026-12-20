@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="CardSetData" format=3]
 
 [ext_resource type="Script" path="res://scripts/run/card_set_data.gd" id="1_set"]
+[ext_resource type="Resource" path="res://data/card_sets/subject_con.tres" id="2_subject"]
+[ext_resource type="Resource" path="res://data/card_sets/place_con.tres" id="3_place"]
 
 [resource]
 script = ExtResource("1_set")
 id = "CON"
-display_name = "Mostri del Condominio"
+subject = ExtResource("2_subject")
+place = ExtResource("3_place")
+first_city = true
 level = 1
 card_seed = 1129270785
-creature_colors = PackedColorArray(0.7686, 0.3373, 0.2471, 1, 0.4784, 0.4196, 0.6902, 1, 0.851, 0.6431, 0.2549, 1, 0.3725, 0.5608, 0.5255, 1, 0.7098, 0.3961, 0.4863, 1)
-background_colors = PackedColorArray(0.949, 0.7882, 0.6275, 1, 0.851, 0.5647, 0.4157, 1)

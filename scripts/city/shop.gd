@@ -19,12 +19,6 @@ const SHELF_SCENE := preload("res://scenes/city/visual/shelf.tscn")
 const PACK_SCENE := preload("res://scenes/city/visual/pack.tscn")
 const COUNTER_SCENE := preload("res://scenes/city/visual/counter.tscn")
 const MIRROR_SCENE := preload("res://scenes/city/anti_theft_mirror.tscn")
-## I colori delle bustine sugli scaffali, a giro.
-const PACK_MATERIALS: Array[Material] = [
-	preload("res://assets/materials/pack_blue.tres"),
-	preload("res://assets/materials/pack_red.tres"),
-	preload("res://assets/materials/pack_yellow.tres"),
-]
 ## Lo spessore dei muri: la facciata sta a filo del lotto (`City.lot_transform`).
 const WALL_THICKNESS := 0.2
 ## Dalla porta in là lungo i muri laterali non si mettono scaffali: resta l'ingresso.
@@ -90,8 +84,10 @@ var _shown_state := []
 var _interior: Node3D
 var _facade: Node3D
 ## Le bustine si disegnano tutte insieme, una `MultiMesh` per colore: 80 bustine sono 3
-## oggetti da disegnare invece di 80. `_pack_slot[spot]` = (colore, istanza).
+## oggetti da disegnare invece di 80. `_pack_slot[spot]` = (materiale, istanza).
 var _pack_meshes: Array[MultiMesh] = []
+## I materiali delle bustine sugli scaffali: la confezione del set in vendita (§7.2).
+var _pack_materials: Array[Material] = []
 var _pack_slot: Array[Vector2i] = []
 var _pack_at: Array[Transform3D] = []
 ## Le bustine che stanno volando via dallo scaffale (il flagrante): non si disegnano sul posto.
@@ -103,6 +99,7 @@ func setup(p_run: Run, shop_index: int) -> void:
 	run = p_run
 	index = shop_index
 	data = run.shops[index].data
+	_pack_materials = [CardArt.pack_material(data.sold_set())]
 	_build()
 	_build_pack_meshes()
 	_mark_furniture()
@@ -565,15 +562,15 @@ func _build_pack_meshes() -> void:
 	add_child(holder)
 	var mesh := (_packs[0].get_node("Mesh") as MeshInstance3D).mesh
 	var counts: Array[int] = []
-	counts.resize(PACK_MATERIALS.size())
+	counts.resize(_pack_materials.size())
 	for spot in _packs.size():
-		var color := spot % PACK_MATERIALS.size()
+		var color := spot % _pack_materials.size()
 		_pack_slot.append(Vector2i(color, counts[color]))
 		counts[color] += 1
 		var model := _packs[spot].get_node("Mesh") as MeshInstance3D
 		_pack_at.append(_from_here(model))
 		model.visible = false
-	for color in PACK_MATERIALS.size():
+	for color in _pack_materials.size():
 		var multi := MultiMesh.new()
 		multi.transform_format = MultiMesh.TRANSFORM_3D
 		multi.mesh = mesh
@@ -581,7 +578,7 @@ func _build_pack_meshes() -> void:
 		var shown := MultiMeshInstance3D.new()
 		shown.name = "Packs%d" % color
 		shown.multimesh = multi
-		shown.material_override = PACK_MATERIALS[color]
+		shown.material_override = _pack_materials[color]
 		holder.add_child(shown)
 		_pack_meshes.append(multi)
 	for spot in _packs.size():
@@ -620,13 +617,13 @@ func _mark_furniture() -> void:
 
 
 ## La bustina al posto `spot`, con la base in `at` (nello spazio dello scaffale): la scena
-## `pack.tscn` col colore del suo posto, più le azioni per rubarla e afferrarla.
+## `pack.tscn` con la confezione del set, più le azioni per rubarla e afferrarla.
 func _pack(spot: int, at: Vector3) -> StaticBody3D:
 	var body: StaticBody3D = PACK_SCENE.instantiate()
 	body.name = "Pack%d" % spot
 	body.position = at
 	body.collision_layer = PACK_LAYER
-	(body.get_node("Mesh") as MeshInstance3D).material_override = PACK_MATERIALS[spot % PACK_MATERIALS.size()]
+	(body.get_node("Mesh") as MeshInstance3D).material_override = _pack_materials[spot % _pack_materials.size()]
 
 	var interactable := Interactable.new()
 	interactable.name = "Interactable"

@@ -10,8 +10,14 @@ const BIG_LIMIT := 64
 ## Strati della pila delle piccole (128×178, ~120 KB l'uno: ~160 MB). Bastano per tutte le
 ## 1.320 carte di una città; oltre, uno strato si riusa per la carta vista meno di recente.
 const SMALL_LIMIT := 1320
-## I primi strati sono le facce semplificate, una per rarità (§12.4).
-const PLACEHOLDER_LAYERS := 6
+## I primi strati sono le facce semplificate, una per rarità e stile (§12.4): lo strato di
+## rarità `r` e stile `s` è `s * 6 + r` (`placeholder_layer`).
+const PLACEHOLDER_LAYERS := 36
+
+
+## Lo strato della faccia semplificata di una carta di rarità `rarity` e stile `style`.
+static func placeholder_layer(rarity: CardSetData.Rarity, style: CardSetData.Style) -> int:
+	return style * CardSetData.Rarity.size() + rarity
 
 ## Chiave → texture grande.
 var _big := {}

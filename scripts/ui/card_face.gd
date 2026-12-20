@@ -3,6 +3,8 @@ extends Panel
 ## Il fronte di una carta, 512×716 (SPEC §7.2): tutta del colore della rarità, in alto nome e
 ## icona del tipo, al centro l'illustrazione in una finestra quadrata con la cornice dello
 ## stile, sotto Attacco, stelle e Difesa, in fondo sigla e numero del set e titolo.
+## Lo stile del set (§7.2) cambia solo la cornice dell'illustrazione: il resto della carta
+## resta nel colore della rarità, così la carta dice quanto è rara.
 ## `CardArt` lo disegna una volta per carta dentro un `SubViewport` e ne fa una texture.
 ## L'aspetto è tutto nella scena `card_face.tscn`; qui si mettono solo testi, colori e quali
 ## pezzi si vedono. L'olografica non è qui: è un effetto di chi mostra la carta
@@ -21,6 +23,8 @@ const ART_RECT := Rect2(32, 96, 448, 448)
 ## Fin dove arrivano i riflessi dell'olografica in una Full art: sotto ci sono stelle e
 ## statistiche, che non devono cambiare colore (§7.2).
 const FULL_ART_HOLO_END := 0.62
+## Il nodo della cornice di ogni stile, figlio di `Frame`, nell'ordine di `CardSetData.Style`.
+const FRAME_NODES: Array[StringName] = [&"Classic", &"Comic", &"Pixel", &"Neon", &"Museum", &"Sketch"]
 
 ## La foto della creatura da mostrare nella finestra (o su tutta la carta, se Full art).
 var art: Texture2D:
@@ -30,7 +34,7 @@ var art: Texture2D:
 
 @onready var _art: TextureRect = $Art
 @onready var _art_blank: ColorRect = $ArtBlank
-@onready var _frame: Panel = $Frame
+@onready var _frame: Control = $Frame
 @onready var _name: Label = $Name
 @onready var _type: Node2D = $Type
 @onready var _stats: Node2D = $Stats
@@ -52,6 +56,7 @@ func show_card(card: Card) -> void:
 	_art.visible = true
 	_art_blank.visible = false
 	_frame.visible = not card.full_art
+	_show_frame(card.card_set.style(), rarity)
 	_art.position = Vector2.ZERO if card.full_art else ART_RECT.position
 	_art.size = SIZE if card.full_art else ART_RECT.size
 	_art.flip_v = card.misprint == Card.Misprint.ART
@@ -75,13 +80,14 @@ func show_card(card: Card) -> void:
 
 
 ## La faccia semplificata (§12.4), finché l'immagine vera non è pronta: colore della
-## rarità, stelle e cornice dello stile, uguale per tutte le carte di quella rarità.
-func show_placeholder(rarity: CardSetData.Rarity) -> void:
+## rarità, stelle e cornice dello stile, uguale per tutte le carte di quella rarità e stile.
+func show_placeholder(rarity: CardSetData.Rarity, style := CardSetData.Style.CLASSIC) -> void:
 	_paint(rarity, true)
 	_art.visible = false
 	_art_blank.visible = true
 	_art_blank.color = RARITY_COLORS[rarity].darkened(0.25)
 	_frame.visible = true
+	_show_frame(style, rarity)
 	for node: CanvasItem in [_name, _type, _stats, _number, _title]:
 		node.visible = false
 	_show_stars(rarity, false)
@@ -102,6 +108,15 @@ static func set_holo(material: ShaderMaterial, card: Card) -> void:
 	material.set_shader_parameter("holo", 1.0 if card.holo else 0.0)
 	material.set_shader_parameter("area", Vector4(area.position.x, area.position.y, area.size.x, area.size.y))
 	material.set_shader_parameter("fade", 0.12 if card.full_art else 0.0)
+
+
+## Accende la cornice dello stile `style`; quella al Neon prende il colore della rarità.
+func _show_frame(style: CardSetData.Style, rarity: CardSetData.Rarity) -> void:
+	var shown := FRAME_NODES[style]
+	for child: CanvasItem in _frame.get_children():
+		child.visible = child.name == shown
+	if style == CardSetData.Style.NEON:
+		(_frame.get_node("Neon/Tube") as CanvasItem).modulate = RARITY_COLORS[rarity].lightened(0.15)
 
 
 func _paint(rarity: CardSetData.Rarity, with_border: bool) -> void:
