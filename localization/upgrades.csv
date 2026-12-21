@@ -132,6 +132,8 @@ UPG_VEHICLE_3,"Tir, 1.200","Semi truck, 1,200","Tráiler, 1.200","Semi-remorque,
 UPG_VEHICLE_4,"Elicottero, 3.000","Helicopter, 3,000","Helicóptero, 3.000","Hélicoptère, 3 000","Hubschrauber, 3.000","Helicóptero, 3.000"
 UPG_VEHICLE_5,"UFO, 10.000","UFO, 10,000","OVNI, 10.000","OVNI, 10 000","UFO, 10.000","OVNI, 10.000"
 UPG_VEHICLE_6,"Astronave, 40.000","Spaceship, 40,000","Nave espacial, 40.000","Vaisseau spatial, 40 000","Raumschiff, 40.000","Nave espacial, 40.000"
+UPG_SECOND_VEHICLE,Secondo veicolo,Second vehicle,Segundo vehículo,Deuxième véhicule,Zweites Fahrzeug,Segundo veículo
+UPG_SECOND_VEHICLE_EFFECT,"un gemello del tuo: uno parte mentre l'altro è in viaggio","a twin of yours: one leaves while the other is on the road","un gemelo del tuyo: uno sale mientras el otro está de viaje","un jumeau du tien : l'un part pendant que l'autre roule","ein Zwilling deines Fahrzeugs: eins fährt los, während das andere unterwegs ist","um gêmeo do seu: um parte enquanto o outro está na estrada"
 UPG_WHOLESALE_CONTACTS,Contatti all'ingrosso,Wholesale contacts,Contactos mayoristas,Contacts en gros,Großhandelskontakte,Contatos no atacado
 UPG_WHOLESALE_CONTACTS_EFFECT,il grossista paga di più,the wholesaler pays more,el mayorista paga más,le grossiste paie plus,der Großhändler zahlt mehr,o atacadista paga mais
 UPG_COIN,Monetina,Coin,Moneda,Pièce,Münze,Moedinha

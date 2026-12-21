@@ -1,0 +1,167 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/plastic_white.tres" id="mat_plastic_white"]
+[ext_resource type="Material" path="res://assets/materials/glass.tres" id="mat_glass"]
+[ext_resource type="Material" path="res://assets/materials/metal_steel.tres" id="mat_metal_steel"]
+[ext_resource type="Material" path="res://assets/materials/plastic_blue.tres" id="mat_plastic_blue"]
+[ext_resource type="Material" path="res://assets/materials/metal_brass.tres" id="mat_metal_brass"]
+[ext_resource type="Material" path="res://assets/materials/paper_cream.tres" id="mat_paper_cream"]
+[ext_resource type="Material" path="res://assets/materials/rubber_dark.tres" id="mat_rubber_dark"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0"]
+material = ExtResource("mat_plastic_white")
+size = Vector3(1.9, 0.7, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = ExtResource("mat_plastic_white")
+size = Vector3(1.9, 1.5, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("mat_glass")
+size = Vector3(1.7, 0.6, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("mat_metal_steel")
+size = Vector3(1.4, 0.35, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("mat_plastic_blue")
+size = Vector3(1.92, 0.18, 1.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+material = ExtResource("mat_metal_brass")
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.12
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(2, 2.2, 2.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("mat_plastic_white")
+size = Vector3(2, 0.2, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+material = ExtResource("mat_plastic_white")
+size = Vector3(2, 0.1, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+material = ExtResource("mat_plastic_white")
+size = Vector3(0.08, 1.8, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+material = ExtResource("mat_plastic_blue")
+size = Vector3(0.1, 0.18, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+material = ExtResource("mat_plastic_white")
+size = Vector3(0.9, 1.7, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+material = ExtResource("mat_paper_cream")
+size = Vector3(1.7, 1.6, 2.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_13"]
+size = Vector3(2, 2, 3)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_12"]
+material = ExtResource("mat_rubber_dark")
+top_radius = 0.38
+bottom_radius = 0.38
+height = 0.25
+
+[node name="Van" type="Node3D"]
+editor_description = "Origine a terra; la cabina guarda -Z (verso la saracinesca), il carico +Z (verso il varco da cui lo si carica)."
+
+[node name="Cab" type="StaticBody3D" parent="."]
+
+[node name="Hood" type="MeshInstance3D" parent="Cab"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -2)
+mesh = SubResource("BoxMesh_0")
+
+[node name="Body" type="MeshInstance3D" parent="Cab"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -1)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Windscreen" type="MeshInstance3D" parent="Cab"]
+transform = Transform3D(1, 0, 0, 0, 0.9781, -0.2079, 0, 0.2079, 0.9781, 0, 1.75, -1.61)
+mesh = SubResource("BoxMesh_2")
+
+[node name="Grille" type="MeshInstance3D" parent="Cab"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -2.41)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Stripe" type="MeshInstance3D" parent="Cab"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -1)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Horn" type="MeshInstance3D" parent="Cab"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.5, 1, -2.42)
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Shape" type="CollisionShape3D" parent="Cab"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -1.5)
+shape = SubResource("BoxShape3D_6")
+
+[node name="Bed" type="StaticBody3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.95)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Roof" type="MeshInstance3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0.95)
+mesh = SubResource("BoxMesh_7")
+
+[node name="Side" type="MeshInstance3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 1.5, 0.95)
+mesh = SubResource("BoxMesh_8")
+
+[node name="Side2" type="MeshInstance3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 1.5, 0.95)
+mesh = SubResource("BoxMesh_8")
+
+[node name="SideStripe" type="MeshInstance3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 1.1, 0.95)
+mesh = SubResource("BoxMesh_9")
+
+[node name="SideStripe2" type="MeshInstance3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 1.1, 0.95)
+mesh = SubResource("BoxMesh_9")
+
+[node name="RearDoor" type="MeshInstance3D" parent="Bed"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.03, 1.5, 2)
+mesh = SubResource("BoxMesh_10")
+
+[node name="RearDoor2" type="MeshInstance3D" parent="Bed"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.03, 1.5, 2)
+mesh = SubResource("BoxMesh_10")
+
+[node name="Cargo" type="MeshInstance3D" parent="Bed"]
+editor_description = "Il carico: il codice lo alza da 0 a pieno secondo i posti occupati, tenendo fermo il fondo."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0.95)
+mesh = SubResource("BoxMesh_11")
+
+[node name="Shape" type="CollisionShape3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.95)
+shape = SubResource("BoxShape3D_13")
+
+[node name="Wheel" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.9, 0.38, -1.8)
+mesh = SubResource("CylinderMesh_12")
+
+[node name="Wheel2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.9, 0.38, -1.8)
+mesh = SubResource("CylinderMesh_12")
+
+[node name="Wheel3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.9, 0.38, 1.7)
+mesh = SubResource("CylinderMesh_12")
+
+[node name="Wheel4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.9, 0.38, 1.7)
+mesh = SubResource("CylinderMesh_12")
+
+[node name="StatusSpot" type="Marker3D" parent="."]
+editor_description = "Dove sta il cartellino coi posti pieni o il tempo al ritorno."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 1.6)

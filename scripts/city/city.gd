@@ -96,6 +96,7 @@ var tablet: Tablet
 var whole_shelf: WholeShelfPanel
 ## Il pannello delle regole dello Smistatore programmabile (§6.4), aperto con E nel retrobottega.
 var sorter_panel: SorterPanel
+var hub_panel: HubPanel
 ## Il Foglietto in mano, il primo giorno (§2.2).
 var todo_note: TodoNote
 
@@ -109,6 +110,8 @@ var _bell: AudioStreamPlayer
 var _fade: ColorRect
 ## A cosa risponde il foglietto aperto: girare il Cartello o far partire il veicolo.
 var _asking := Asking.OPEN_SHOP
+## Il veicolo di cui si chiede la partenza.
+var _departing := 0
 
 
 func _ready() -> void:
@@ -190,6 +193,7 @@ func _physics_process(_delta: float) -> void:
 func _process(_delta: float) -> void:
 	_watch_day()
 	_announce_collected()
+	_announce_departures()
 	_update_place()
 	# Una scena che prende i comandi (banco, album, scontrino, cacciata) rimette via il tablet.
 	var player := _find_player()
@@ -223,6 +227,16 @@ func _announce_collected() -> void:
 		EventBus.card_put_in_album.emit(card.card_set.id, card.index)
 	for set_id: String in news.sets:
 		EventBus.set_completed.emit(set_id)
+
+
+## Le partenze della Centralina (§5.3) si annunciano come quelle a mano; la partenza buffa la
+## fa vedere il garage, che si accorge da solo del veicolo che non c'è più.
+func _announce_departures() -> void:
+	if run == null:
+		return
+	for departure: Array in run.take_departures():
+		if departure[1] > 0:
+			EventBus.vehicle_sold.emit(departure[1])
 
 
 ## Il ciclo della giornata visto dalla città (§2, §3.2): rientrando nel tuo negozio dopo la
@@ -297,13 +311,14 @@ func _ask_to_open() -> void:
 
 
 ## "Parti a vendere" (§5.2): prima la conferma con riepilogo e valore stimato.
-func _ask_to_depart() -> void:
+func _ask_to_depart(index := 0) -> void:
 	var player := _find_player()
-	if confirm.visible or receipt.visible or player == null or not run.can_depart():
+	if confirm.visible or receipt.visible or player == null or not run.can_depart(index):
 		return
 	player.lock()
 	_asking = Asking.DEPART
-	confirm.ask(your_shop.garage.confirm_text(), "DEPART_YES", "CONFIRM_NO")
+	_departing = index
+	confirm.ask(your_shop.garage.confirm_text(index), "DEPART_YES", "CONFIRM_NO")
 
 
 func _on_confirm_answered(yes: bool) -> void:
@@ -317,9 +332,8 @@ func _on_confirm_answered(yes: bool) -> void:
 			run.open_shop()
 			_watch_day()
 		Asking.DEPART:
-			var earned := run.depart_vehicle()
+			var earned := run.depart_vehicle(_departing)
 			if earned > 0:
-				your_shop.garage.drive_off()
 				EventBus.vehicle_sold.emit(earned)
 
 
@@ -452,6 +466,28 @@ func _build_tablet() -> void:
 			player.unlock()
 		SaveSystem.save_now())
 	your_shop.builder.sorter_asked.connect(open_sorter)
+	hub_panel = HubPanel.new()
+	hub_panel.name = "HubPanel"
+	hud.add_child(hub_panel)
+	hub_panel.closed.connect(func() -> void:
+		var player := _find_player()
+		if player != null:
+			player.unlock()
+		SaveSystem.save_now())
+	hub_panel.departed.connect(func(income: int) -> void: EventBus.vehicle_sold.emit(income))
+	your_shop.builder.hub_asked.connect(open_hub)
+
+
+## Apre il pannello delle regole della Centralina di spedizione (§5.3): il giocatore si ferma
+## finché non lo chiude, la logistica intanto continua. False se non si può.
+func open_hub() -> bool:
+	var player := _find_player()
+	if player == null or player.locked or hub_panel.visible or not run.has_shipping_hub():
+		return false
+	tablet.close()
+	player.lock()
+	hub_panel.open(run)
+	return true
 
 
 ## Apre il pannello delle regole dello Smistatore programmabile sulla cella `cell` (§6.4): il

@@ -26,7 +26,8 @@ const OLD_EDITIONS := "res://scenes/city/visual/old_editions_sign.tscn"
 ## I nodi col nome fisso di ogni stanza del retrobottega (`backroom_l<n>.tscn`).
 const BACKROOM_NAMED: Array[String] = ["Floor", "LeftWall", "RightWall", "BackWall",
 		"BackWall/Garage", "BackWall/Garage/GarageSpot", "BackWall/Garage/GarageMin",
-		"BackWall/Garage/GarageMax", "InteriorMin", "InteriorMax"]
+		"BackWall/Garage/GarageMax", "BackWall/Garage/GarageSpot/Twin0",
+		"BackWall/Garage/GarageSpot/Twin1", "InteriorMin", "InteriorMax"]
 
 ## I segnaposto (e i nodi col nome fisso) che il codice cerca in ogni scena.
 const NAMED := {
@@ -44,7 +45,7 @@ const NAMED := {
 	BUILDING: ["ChuteSpot", "SignSpot", "HomeSpot", "InteriorMin", "InteriorMax",
 			"WorkbenchSpot", "LecternSpot", "BackroomSpot"],
 	OLD_EDITIONS: ["Words"],
-	PICKUP: ["Bed", "Bed/Cargo", "Cab"],
+	PICKUP: ["Bed", "Bed/Cargo", "Cab", "StatusSpot"],
 	WORKBENCH: ["Table", "Tray", "CrateSpot", "TraySpot", "ViewSpot", "LookSpot", "StandSpot"],
 	STUDIO: ["Parts", "Creature", "Camera", "WorldEnvironment"],
 }
@@ -286,6 +287,33 @@ func test_pickup_fits_in_the_garage_behind_the_backroom() -> void:
 				Vector3(placed.size.x, 0.1, placed.size.z)))).is_true()
 		# Tra il cassone e il varco resta il posto per caricarlo in piedi.
 		assert_float(high.z - placed.end.z).is_greater(0.8)
+
+
+## Ogni veicolo della scala (§5.2) ha i nodi che cerca il garage, sta a terra, entra nella
+## larghezza del suo posto accanto al gemello e lascia davanti al cassone il posto per caricarlo.
+## Solo il Tir sporge dalla saracinesca, dietro.
+func test_every_vehicle_fits_its_spot_in_the_garage() -> void:
+	var room_scene := _instance(Backroom.SCENE % Backroom.SCENE_LEVELS[0])
+	var low := _point(room_scene, "BackWall/Garage/GarageMin").min(_point(room_scene, "BackWall/Garage/GarageMax"))
+	var high := _point(room_scene, "BackWall/Garage/GarageMin").max(_point(room_scene, "BackWall/Garage/GarageMax"))
+	var spot := _point(room_scene, "BackWall/Garage/GarageSpot")
+	for tier in Garage.SCENES.size():
+		var vehicle: Node3D = auto_free(Garage.SCENES[tier].instantiate())
+		for path in ["Bed", "Bed/Cargo", "Cab", "StatusSpot"]:
+			assert_object(vehicle.get_node_or_null(path)).override_failure_message(
+					"tier %d: manca %s" % [tier, path]).is_not_null()
+		var box := _aabb(vehicle)
+		assert_float(box.position.y).is_equal_approx(0.0, 0.05)
+		assert_float(box.end.y).override_failure_message("tier %d: troppo alto" % tier) \
+				.is_less(high.y - low.y)
+		# Due gemelli affiancati: ognuno sta nella sua metà del garage.
+		assert_float(box.size.x).override_failure_message("tier %d: troppo largo" % tier) \
+				.is_less_equal((high.x - low.x) / 2.0)
+		assert_float(high.z - (spot.z + box.end.z)).override_failure_message(
+				"tier %d: niente posto per caricarlo" % tier).is_greater(0.8)
+		if Garage.SCENES[tier].resource_path.get_file() != "semi.tscn":
+			assert_float(spot.z + box.position.z).override_failure_message(
+					"tier %d: esce dal garage" % tier).is_greater_equal(low.z - 0.05)
 
 
 ## Le stanze del retrobottega sono grandi quanto dice §6.1 (`Backroom.size`), attaccate al muro

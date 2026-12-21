@@ -89,6 +89,11 @@ func test_departing_asks_with_a_summary_and_pays_at_once() -> void:
 	await _frames(2)
 	assert_int(_run.money).is_equal(160)
 	assert_bool(_run.vehicle.is_away()).is_true()
+	# Prima la partenza buffa, poi il pickup sparisce fino al ritorno.
+	assert_bool(_garage.is_leaving(0)).is_true()
+	assert_bool(_garage.pickup.visible).is_true()
+	_garage.finish_departures()
+	await _frames(1)
 	assert_bool(_garage.pickup.visible).is_false()
 	assert_bool(depart.enabled).is_false()
 	assert_str(_garage.status_text()).is_equal(tr("VEHICLE_AWAY") % 30)

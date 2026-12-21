@@ -1,0 +1,130 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/plastic_white.tres" id="mat_plastic_white"]
+[ext_resource type="Material" path="res://assets/materials/plastic_red.tres" id="mat_plastic_red"]
+[ext_resource type="Material" path="res://assets/materials/glass_glow.tres" id="mat_glass_glow"]
+[ext_resource type="Material" path="res://assets/materials/metal_steel.tres" id="mat_metal_steel"]
+[ext_resource type="Material" path="res://assets/materials/paper_cream.tres" id="mat_paper_cream"]
+
+[sub_resource type="StandardMaterial3D" id="flame_mat"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.6, 0.15, 0.8)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0"]
+material = ExtResource("mat_plastic_white")
+top_radius = 0.65
+bottom_radius = 0.65
+height = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = ExtResource("mat_plastic_red")
+top_radius = 0.05
+bottom_radius = 0.65
+height = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("mat_glass_glow")
+top_radius = 0.22
+bottom_radius = 0.22
+height = 0.06
+
+[sub_resource type="PrismMesh" id="PrismMesh_3"]
+material = ExtResource("mat_plastic_red")
+size = Vector3(0.6, 0.9, 0.08)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+material = ExtResource("mat_metal_steel")
+top_radius = 0.5
+bottom_radius = 0.35
+height = 0.3
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(1.4, 3.2, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = ExtResource("mat_metal_steel")
+size = Vector3(1.2, 0.12, 1.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("mat_metal_steel")
+size = Vector3(1.2, 1, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+material = ExtResource("mat_paper_cream")
+size = Vector3(1, 0.8, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+size = Vector3(1.2, 1, 1.1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8"]
+material = SubResource("flame_mat")
+top_radius = 0.45
+bottom_radius = 0.05
+height = 1.2
+
+[node name="Spaceship" type="Node3D"]
+editor_description = "Origine a terra; la cabina guarda -Z (verso la saracinesca), il carico +Z (verso il varco da cui lo si carica). Sta in piedi sulle pinne; la fiamma (Flame) si accende al decollo."
+
+[node name="Cab" type="StaticBody3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="Cab"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -0.4)
+mesh = SubResource("CylinderMesh_0")
+
+[node name="Nose" type="MeshInstance3D" parent="Cab"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -0.4)
+mesh = SubResource("CylinderMesh_1")
+
+[node name="Porthole" type="MeshInstance3D" parent="Cab"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 2.1, 0.24)
+mesh = SubResource("CylinderMesh_2")
+
+[node name="Fin" type="MeshInstance3D" parent="Cab"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0.7, 0.35)
+mesh = SubResource("PrismMesh_3")
+
+[node name="Fin2" type="MeshInstance3D" parent="Cab"]
+transform = Transform3D(-0.866, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866, 0.6495, 0.7, -0.775)
+mesh = SubResource("PrismMesh_3")
+
+[node name="Fin3" type="MeshInstance3D" parent="Cab"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -0.6495, 0.7, -0.775)
+mesh = SubResource("PrismMesh_3")
+
+[node name="Nozzle" type="MeshInstance3D" parent="Cab"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.4)
+mesh = SubResource("CylinderMesh_4")
+
+[node name="Shape" type="CollisionShape3D" parent="Cab"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -0.4)
+shape = SubResource("BoxShape3D_6")
+
+[node name="Bed" type="StaticBody3D" parent="."]
+
+[node name="Pod" type="MeshInstance3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 1)
+mesh = SubResource("BoxMesh_5")
+
+[node name="PodBack" type="MeshInstance3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.45)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Cargo" type="MeshInstance3D" parent="Bed"]
+editor_description = "Il carico: il codice lo alza da 0 a pieno secondo i posti occupati, tenendo fermo il fondo."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 1)
+mesh = SubResource("BoxMesh_7")
+
+[node name="Shape" type="CollisionShape3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1)
+shape = SubResource("BoxShape3D_10")
+
+[node name="Flame" type="MeshInstance3D" parent="."]
+editor_description = "La fiamma dei motori, spenta finché non decolla."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -0.4)
+visible = false
+mesh = SubResource("CylinderMesh_8")
+
+[node name="StatusSpot" type="Marker3D" parent="."]
+editor_description = "Dove sta il cartellino coi posti pieni o il tempo al ritorno."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 1)

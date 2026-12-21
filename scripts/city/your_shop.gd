@@ -29,7 +29,7 @@ extends Node3D
 ## Il giocatore ha girato il Cartello: la città chiede conferma prima di aprire.
 signal open_requested
 ## Il giocatore vuole far partire il veicolo: la città chiede conferma col riepilogo.
-signal depart_requested
+signal depart_requested(index: int)
 
 const BUILDING_SCENE := preload("res://scenes/home/visual/your_shop_building.tscn")
 const CHUTE_SCENE := preload("res://scenes/home/visual/chute.tscn")
