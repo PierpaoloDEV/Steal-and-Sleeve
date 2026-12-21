@@ -8,7 +8,8 @@ extends Panel
 ## `CardArt` lo disegna una volta per carta dentro un `SubViewport` e ne fa una texture.
 ## L'aspetto è tutto nella scena `card_face.tscn`; qui si mettono solo testi, colori e quali
 ## pezzi si vedono. L'olografica non è qui: è un effetto di chi mostra la carta
-## (`assets/shaders/card_holo*.gdshader`), solo sull'illustrazione.
+## (`assets/shaders/card_holo*.gdshader`), solo sull'illustrazione. Le copie del Duplicatore
+## (§6.8) hanno un grosso timbro rosso e storto "COPIA" sull'illustrazione.
 
 ## Colore di ogni rarità (§7.2): Comune grigio, Non comune verde, Rara blu, Ultra rara
 ## viola, Segreta rosso, Leggendaria oro.
@@ -44,6 +45,7 @@ var art: Texture2D:
 @onready var _big_stars: HBoxContainer = $BigStars
 @onready var _number: Label = $Number
 @onready var _title: Label = $Title
+@onready var _copy_stamp: Label = $CopyStamp
 @onready var _stats_spot := _stats.position
 @onready var _full_art_stats_spot: Vector2 = ($FullArtStatsSpot as Marker2D).position
 
@@ -77,6 +79,7 @@ func show_card(card: Card) -> void:
 	_set_text(_title, tr(card.card_set.title_key(info.title)))
 	_number.visible = true
 	_title.visible = true
+	_copy_stamp.visible = card.is_copy
 
 
 ## La faccia semplificata (§12.4), finché l'immagine vera non è pronta: colore della
@@ -88,7 +91,7 @@ func show_placeholder(rarity: CardSetData.Rarity, style := CardSetData.Style.CLA
 	_art_blank.color = RARITY_COLORS[rarity].darkened(0.25)
 	_frame.visible = true
 	_show_frame(style, rarity)
-	for node: CanvasItem in [_name, _type, _stats, _number, _title]:
+	for node: CanvasItem in [_name, _type, _stats, _number, _title, _copy_stamp]:
 		node.visible = false
 	_show_stars(rarity, false)
 

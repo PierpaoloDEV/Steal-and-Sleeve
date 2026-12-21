@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "holo_ink"
+name_key = "UPG_HOLO_INK"
+effect_key = "UPG_HOLO_INK_EFFECT"
+category = 4
+requires = "duplicator"
+unlock_levels = PackedInt32Array(5)
+prices = PackedInt64Array(10000000)
+base_price = 10000000

@@ -1,11 +1,14 @@
 class_name Market
 extends RefCounted
 ## Il prezzo di mercato delle carte (SPEC §7.3):
-## `valore_base_rarità × moltiplicatore_set × varianti × domanda`, in centesimi.
-## La Notorietà (§9.8) e la qualità delle copie (§6.8) entreranno coi loro ticket.
+## `valore_base_rarità × moltiplicatore_set × varianti × domanda × qualità_copia`, in centesimi.
+## La qualità vale solo per le copie del Duplicatore (§6.8); la Notorietà (§9.8) entrerà col suo
+## ticket.
 ## La domanda di ogni carta oscilla giorno per giorno entro ±30%: viene dal seed della
 ## partita, quindi non si salva. Al grossista ogni copia uguale venduta nello stesso giorno
-## vale l'1% in meno della prima, fino al 40%: quelle sì si contano e si salvano.
+## vale l'1% in meno della prima, fino al 40%: quelle sì si contano e si salvano. Si contano
+## a parte anche le copie del Duplicatore vendute oggi, per il traguardo "Fabbrica di doppioni"
+## (§2.4).
 
 ## Il valore base di ogni rarità nel set base, in centesimi (§7.2).
 const BASE_VALUES: Array[int] = [5, 25, 150, 800, 4_000, 25_000]
@@ -23,6 +26,10 @@ var game_seed := 0
 var day := 1
 ## Copie vendute oggi al grossista, per carta ("CON:37").
 var sold_today := {}
+## Di quelle, quante erano copie del Duplicatore (§6.8), per carta.
+var duplicates_today := {}
+## Quanto vale una copia del Duplicatore sull'originale (§6.8): lo decide "Duplicatore: qualità".
+var copy_quality := Duplicator.QUALITIES[0]
 
 
 func _init(p_game_seed := 0) -> void:
@@ -33,16 +40,19 @@ func _init(p_game_seed := 0) -> void:
 func begin_day(p_day: int) -> void:
 	day = p_day
 	sold_today.clear()
+	duplicates_today.clear()
 
 
 ## Quanto vale la carta oggi, in centesimi, senza la saturazione.
 func price(card: Card) -> int:
-	return roundi(base_price(card) * demand(card))
+	return roundi(base_price(card, copy_quality) * demand(card))
 
 
-## Quanto vale la carta con la domanda nella media, in centesimi non arrotondati.
-static func base_price(card: Card) -> float:
-	return BASE_VALUES[card.rarity()] * card.card_set.multiplier() * card.variant_multiplier()
+## Quanto vale la carta con la domanda nella media, in centesimi non arrotondati. Una copia del
+## Duplicatore vale `quality` dell'originale (§6.8).
+static func base_price(card: Card, quality := Duplicator.QUALITIES[0]) -> float:
+	var value := BASE_VALUES[card.rarity()] * card.card_set.multiplier() * card.variant_multiplier()
+	return value * quality if card.is_copy else value
 
 
 ## Quanto paga il grossista per la carta adesso, contando le copie uguali già vendute oggi.
@@ -61,6 +71,17 @@ func wholesale_price_after(card: Card, more: int) -> int:
 func record_wholesale(card: Card) -> void:
 	var id := key(card)
 	sold_today[id] = sold_today.get(id, 0) + 1
+	if card.is_copy:
+		duplicates_today[id] = duplicates_today.get(id, 0) + 1
+
+
+## Le copie del Duplicatore della stessa carta vendute oggi al grossista, della carta che ne ha
+## più: per il traguardo "Fabbrica di doppioni" ne servono 50 (§2.4).
+func most_duplicates_today() -> int:
+	var most := 0
+	for count: int in duplicates_today.values():
+		most = maxi(most, count)
+	return most
 
 
 ## Quanto vale la prossima copia dopo averne vendute `sold` uguali oggi: la 2ª il 99%, la
@@ -92,22 +113,31 @@ static func key(card: Card) -> String:
 
 
 func to_dict() -> Dictionary:
-	return {"sold_today": sold_today.duplicate()}
+	return {"sold_today": sold_today.duplicate(), "duplicates_today": duplicates_today.duplicate()}
 
 
 ## Il mercato di `to_dict`, per la partita col seed `p_game_seed` al giorno `p_day`.
 static func from_reader(data: SaveReader, p_game_seed: int, p_day: int) -> Market:
 	var market := Market.new(p_game_seed)
 	market.day = p_day
-	var sold: Variant = data.optional("sold_today")
-	if not sold is Dictionary:
+	_read_counts(data, data.optional("sold_today"), market.sold_today)
+	# I salvataggi di prima del Duplicatore non le hanno.
+	var duplicates: Variant = data.optional("duplicates_today")
+	if duplicates != null:
+		_read_counts(data, duplicates, market.duplicates_today)
+	return market
+
+
+## Mette in `into` i conteggi per carta di `source`; se non sono conteggi, segna `data` come
+## rovinato.
+static func _read_counts(data: SaveReader, source: Variant, into: Dictionary) -> void:
+	if not source is Dictionary:
 		data.fail()
-		return market
-	for key: Variant in sold:
-		var count: Variant = sold[key]
+		return
+	for key: Variant in source:
+		var count: Variant = source[key]
 		if not key is String or not ((count is float and count == floorf(count) and count >= 0) \
 				or (count is int and count >= 0)):
 			data.fail()
 			continue
-		market.sold_today[key] = int(count)
-	return market
+		into[key] = int(count)

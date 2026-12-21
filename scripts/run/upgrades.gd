@@ -13,7 +13,8 @@ const IDS: Array[String] = ["jacket", "quick_hands", "shoes", "silent_shoes", "d
 		"magnet_gloves", "special_glasses", "rare_radar", "vacuum", "vacuum_range", "vacuum_power",
 		"vacuum_bag", "grenade", "early_alarm", "thursday_sale", "tip_off", "thief", "courier",
 		"unpacker", "unpacker_speed", "sleight", "online_catalog", "your_shop", "vehicle",
-		"second_vehicle", "wholesale_contacts", "coin", "disguise", "new_shop", "shop_level"]
+		"second_vehicle", "wholesale_contacts", "coin", "disguise", "new_shop", "shop_level",
+		"duplicator_chance", "duplicator_quality", "duplicator_speed", "holo_ink"]
 ## Il potenziamento che il banco da lavoro legge come `Run.sleight_level` (§6.2).
 const SLEIGHT_ID := "sleight"
 ## I consumabili (§9.1): si comprano uno alla volta e si usano.
@@ -27,6 +28,12 @@ const WHOLE_SHELF_ID := "whole_shelf"
 ## Gli sbustatori assunti e la loro scala di velocità (§6.5, §9.6), letti dalla simulazione.
 const UNPACKER_ID := "unpacker"
 const UNPACKER_SPEED_ID := "unpacker_speed"
+## Il Duplicatore di carte (§6.8, §9.6): probabilità, qualità della copia, velocità e
+## Inchiostro olografico. Si comprano solo se hai un Duplicatore.
+const DUPLICATOR_CHANCE_ID := "duplicator_chance"
+const DUPLICATOR_QUALITY_ID := "duplicator_quality"
+const DUPLICATOR_SPEED_ID := "duplicator_speed"
+const HOLO_INK_ID := "holo_ink"
 ## La vendita all'ingrosso (§9.2): la scala dei veicoli, il gemello e i Contatti, che alzano
 ## del 5% a livello quello che paga il grossista.
 const VEHICLE_ID := "vehicle"

@@ -207,7 +207,7 @@ func advance_tick() -> void:
 	var completed: Array[String] = []
 	BackroomSim.advance(layout, deposit, upgrade_level(Upgrades.UNPACKER_ID),
 			upgrade_level(Upgrades.UNPACKER_SPEED_ID), album, collector_filed, completed, market,
-			fleet)
+			fleet, duplicator())
 	sets_completed_since_report.append_array(completed)
 	collector_completed.append_array(completed)
 	match phase:
@@ -476,9 +476,26 @@ func take_departures() -> Array[Array]:
 
 
 ## Veicolo successivo e Secondo veicolo comprati (§9.2): i veicoli prendono il tier e quanti sono.
+## La qualità delle copie del Duplicatore (§6.8) passa al mercato, che le prezza.
 func _apply_fleet_upgrades() -> void:
 	fleet.set_tier(upgrade_level(Upgrades.VEHICLE_ID))
 	fleet.set_count(1 + upgrade_level(Upgrades.SECOND_VEHICLE_ID))
+	market.copy_quality = duplicator().quality
+
+
+## Come lavorano i Duplicatori di carte coi potenziamenti comprati (§6.8, §9.6); la fortuna
+## viene dal generatore della partita.
+func duplicator() -> Duplicator:
+	return Duplicator.of_levels(upgrade_level(Upgrades.DUPLICATOR_CHANCE_ID),
+			upgrade_level(Upgrades.DUPLICATOR_QUALITY_ID),
+			upgrade_level(Upgrades.DUPLICATOR_SPEED_ID), upgrade_level(Upgrades.HOLO_INK_ID) > 0,
+			rng)
+
+
+## Se hai il macchinario `id`, da montare o già nel retrobottega.
+func owns_machine(id: String) -> bool:
+	return part_count(id) > 0 or layout.pieces.any(func(p: BackroomLayout.Piece) -> bool:
+		return p.id == id)
 
 
 ## Quanti livelli hai comprato del potenziamento `id`; 0 per un consumabile. Di "Nuovo negozio"
@@ -510,13 +527,17 @@ func upgrade_price(id: String) -> int:
 
 
 ## Se il prossimo livello del potenziamento `id` si può comprare col retrobottega che hai
-## (§9.0): esiste, il suo gruppo è sbloccato e hai ciò che potenzia. Soldi e ora non contano.
+## (§9.0): esiste, il suo gruppo è sbloccato e hai ciò che potenzia (un potenziamento o un
+## macchinario, come il Duplicatore). Soldi e ora non contano.
 func upgrade_open(id: String) -> bool:
 	var data := Upgrades.find(id)
 	if data == null:
 		return false
-	if not data.requires.is_empty() and upgrade_level(data.requires) == 0:
-		return false
+	if not data.requires.is_empty():
+		var owned := owns_machine(data.requires) if Machines.find(data.requires) != null \
+				else upgrade_level(data.requires) > 0
+		if not owned:
+			return false
 	if data.consumable:
 		return data.first_backroom() <= backroom_level
 	if id == Upgrades.SHOP_LEVEL_ID:

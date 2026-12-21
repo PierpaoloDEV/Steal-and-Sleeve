@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "duplicator_quality"
+name_key = "UPG_DUPLICATOR_QUALITY"
+effect_key = "UPG_DUPLICATOR_QUALITY_EFFECT"
+category = 4
+requires = "duplicator"
+unlock_levels = PackedInt32Array(4, 4, 6)
+prices = PackedInt64Array(2000000, 4000000, 90000000)
+base_price = 2000000
+gives_format = "UPG_GIVES_DUPLICATOR_QUALITY"
+gives_values = PackedStringArray("50", "60", "70")

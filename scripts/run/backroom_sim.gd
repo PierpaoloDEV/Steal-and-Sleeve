@@ -40,6 +40,12 @@ extends RefCounted
 ## - Il **Nastro al veicolo** (§5.2) carica ogni oggetto che riceve, da qualunque lato, sul
 ##   veicolo che si sta caricando (`Fleet`): se è in viaggio o pieno, il nastro si ferma.
 ## - La **Centralina di spedizione** non prende merce: basta che ci sia (§5.3, `Run`).
+## - Il **Duplicatore di carte** (§6.8, `Duplicator`) prende da dietro una carta alla volta e la
+##   tiene quanto serve alla sua velocità; poi, se è un originale mai fotocopiato, tira i dadi:
+##   se va bene accanto all'originale c'è la copia. Copie, originali già fotocopiati e bustine
+##   passano e basta, senza aspettare. Dà via un oggetto per tick, prima l'originale e poi la
+##   copia, a turno alle sue uscite (davanti e ai lati) come lo splitter; prende la carta dopo
+##   solo quando è vuoto.
 ## - Gli altri macchinari arriveranno coi loro ticket: fino ad allora non prendono merce e il
 ##   nastro che ci punta si ferma.
 ## **Colli di bottiglia solo a vista** (§6.1): la merce si accumula, lo sbustatore dorme senza
@@ -68,6 +74,7 @@ const COLLECTOR_ID := "collector"
 const PROGRAMMABLE_SORTER_ID := "programmable_sorter"
 const VEHICLE_BELT_ID := "vehicle_belt"
 const SHIPPING_HUB_ID := "shipping_hub"
+const DUPLICATOR_ID := "duplicator"
 ## I macchinari che tengono un oggetto alla volta e lo passano avanti.
 const RELAYS: Array[String] = [SPLITTER_ID, MERGER_ID, RARITY_SORTER_ID, COLLECTOR_ID,
 		PROGRAMMABLE_SORTER_ID]
@@ -84,22 +91,26 @@ var _filed: Array[Card] = []
 var _completed: Array[String] = []
 var _market: Market
 var _fleet: Fleet
+var _duplicator: Duplicator
 
 
 ## Un tick di logistica sulla disposizione `layout`: le baie pescano da `deposit`, le prime
 ## `unpackers` scrivanie lavorano al ritmo del tier `speed_tier` di "Velocità sbustatori", i
 ## Raccoglitori mettono le carte in `album`. Le carte entrate nell'album finiscono in `filed`, i
 ## set che hanno completato in `completed`. Gli adesivi sul prezzo guardano `market`. I Nastri
-## al veicolo caricano `fleet`.
+## al veicolo caricano `fleet`. I Duplicatori lavorano come dice `duplicator`; senza, non
+## prendono carte.
 static func advance(layout: BackroomLayout, deposit: Array[Pack], unpackers: int,
 		speed_tier: int, album: Album = null, filed: Array[Card] = [],
-		completed: Array[String] = [], market: Market = null, fleet: Fleet = null) -> void:
+		completed: Array[String] = [], market: Market = null, fleet: Fleet = null,
+		duplicator: Duplicator = null) -> void:
 	if layout.pieces.is_empty():
 		return
 	var sim := BackroomSim.new()
 	sim._layout = layout
 	sim._market = market
 	sim._fleet = fleet
+	sim._duplicator = duplicator
 	sim._deposit = deposit
 	sim._rate = unpack_rate(speed_tier)
 	sim._album = album if album != null else Album.new()
@@ -167,6 +178,10 @@ static func holds_valid(piece: BackroomLayout.Piece) -> bool:
 					and piece.threshold <= CardSetData.Rarity.LEGENDARY
 		PROGRAMMABLE_SORTER_ID:
 			return goods.size() <= 1 and (goods.is_empty() or goods[0].tray >= 0)
+		DUPLICATOR_ID:
+			# L'originale e, dietro, la sua copia.
+			return goods.size() <= 1 or (goods.size() == 2 and not goods[0].is_pack() \
+					and not goods[1].is_pack() and goods[1].card.is_copy)
 	if piece.id in RELAYS:
 		return goods.size() <= 1
 	return goods.is_empty()
@@ -195,6 +210,8 @@ func _tick() -> void:
 					piece.goods.append(Goods.of_pack(_deposit.pop_front()))
 			DESK_ID:
 				_work(piece)
+			DUPLICATOR_ID:
+				_photocopy(piece)
 
 
 ## La merce pronta in un macchinario passa al nastro accanto, se lui la prende (dai nastri passa
@@ -236,6 +253,9 @@ func _hand_off(piece: BackroomLayout.Piece) -> void:
 			_pass_in_turn(piece, outputs)
 		PROGRAMMABLE_SORTER_ID:
 			_pass_in_turn(piece, _layout.exit_handoffs(piece, piece.goods[0].tray))
+		DUPLICATOR_ID:
+			if copied(piece.goods[0]):
+				_pass_in_turn(piece, _layout.handoffs_of(piece))
 
 
 ## Se il numero di `card` manca nell'album (§6.4) per lo Smistatore programmabile: non c'è, e
@@ -335,6 +355,13 @@ func _offer(from: Vector2i, cell: Vector2i, goods: Goods) -> bool:
 				piece.goods.append(goods)
 				piece.next_output = BackroomLayout.side_of(piece, cell, from)
 				return true
+		DUPLICATOR_ID:
+			if _duplicator != null and piece.goods.is_empty() \
+					and _layout.takes_from(piece, from, cell):
+				_arrive(goods)
+				piece.goods.append(goods)
+				piece.work = 0
+				return true
 		VEHICLE_BELT_ID:
 			if _fleet != null and _fleet.load_goods(goods):
 				_arrive(goods)
@@ -433,3 +460,23 @@ func _work(piece: BackroomLayout.Piece) -> void:
 	piece.stuck = false
 	for card in pack.cards:
 		piece.goods.append(Goods.of_card(card))
+
+
+## Se `goods` ha finito col Duplicatore e può uscire: è una bustina, una copia o un originale
+## già fotocopiato.
+static func copied(goods: Goods) -> bool:
+	return goods.is_pack() or not goods.card.can_be_copied()
+
+
+## Il Duplicatore `piece` lavora sulla carta che ha (§6.8): finito il tempo, la fotocopia, e se
+## gli va bene dietro all'originale c'è la copia.
+func _photocopy(piece: BackroomLayout.Piece) -> void:
+	if _duplicator == null or piece.goods.size() != 1 or copied(piece.goods[0]):
+		return
+	piece.work = mini(piece.work + _duplicator.rate, WORK_PER_PACK)
+	if piece.work < WORK_PER_PACK:
+		return
+	piece.work = 0
+	var copy := _duplicator.copy_of(piece.goods[0].card)
+	if copy != null:
+		piece.goods.append(Goods.of_card(copy))

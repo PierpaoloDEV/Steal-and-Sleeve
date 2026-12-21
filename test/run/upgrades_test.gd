@@ -22,10 +22,17 @@ func test_levels_unlock_in_backroom_order() -> void:
 		for needed in data.unlock_levels:
 			assert_int(needed).override_failure_message(data.id).is_between(last, Upgrades.MAX_BACKROOM)
 			last = needed
-		if not data.requires.is_empty():
-			var parent := Upgrades.find(data.requires)
-			assert_object(parent).override_failure_message(data.id).is_not_null()
-			assert_int(data.first_backroom()).is_greater_equal(parent.first_backroom())
+		if data.requires.is_empty():
+			continue
+		# Si potenzia un altro potenziamento o un macchinario (il Duplicatore, §6.8).
+		var machine := Machines.find(data.requires)
+		if machine != null:
+			assert_int(data.first_backroom()).override_failure_message(data.id) \
+					.is_greater_equal(machine.backroom)
+			continue
+		var parent := Upgrades.find(data.requires)
+		assert_object(parent).override_failure_message(data.id).is_not_null()
+		assert_int(data.first_backroom()).is_greater_equal(parent.first_backroom())
 
 
 func test_names_and_effects_are_translated() -> void:

@@ -74,10 +74,30 @@ func printed_stats() -> Vector2i:
 	return Vector2i(info().attack, info().defense)
 
 
-## Quale immagine le serve: copie e carte olografiche usano quella della carta normale
-## (l'olografica è un effetto di chi la mostra), Full art ed errori di stampa no.
+## Quale immagine le serve: le olografiche usano quella della carta normale (l'olografica è un
+## effetto di chi la mostra); Full art, errori di stampa e copie, col timbro "COPIA", no.
 func art_key() -> String:
-	return "%s:%d:%d:%d" % [card_set.id, index, int(full_art), misprint]
+	var key := "%s:%d:%d:%d" % [card_set.id, index, int(full_art), misprint]
+	return key + ":copy" if is_copy else key
+
+
+## Se il Duplicatore può ancora fotocopiarla (§6.8): è un originale mai passato di lì.
+func can_be_copied() -> bool:
+	return not is_copy and not duplicated
+
+
+## La copia del Duplicatore (§6.8): stessa carta, col timbro "COPIA", che non si duplica più. Le
+## varianti diventano normali, salvo olografica e Full art con l'Inchiostro olografico
+## (`keep_variants`); il segno "comprata" passa alla copia (§3.5).
+func photocopy(keep_variants: bool) -> Card:
+	var copy := Card.new(card_set, index)
+	copy.is_copy = true
+	copy.duplicated = true
+	copy.paid = paid
+	if keep_variants:
+		copy.holo = holo
+		copy.full_art = full_art
+	return copy
 
 
 ## Il moltiplicatore di tutte le sue varianti insieme (una Leggendaria Full art olografica
@@ -94,7 +114,8 @@ func variant_multiplier() -> float:
 ## La stessa carta, varianti comprese: chi la vede la confonde con questa.
 func same_as(other: Card) -> bool:
 	return other.card_set == card_set and other.index == index and other.holo == holo \
-			and other.full_art == full_art and other.misprint == misprint
+			and other.full_art == full_art and other.misprint == misprint \
+			and other.is_copy == is_copy
 
 
 func to_dict() -> Dictionary:
