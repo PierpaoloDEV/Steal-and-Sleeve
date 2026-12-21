@@ -92,7 +92,7 @@ func test_damaged_data_gives_no_run() -> void:
 	# potenziamenti (run_upgrades_test), e per carrello, consumabili e Travestimento
 	# (run_perks_test), per il primo giorno (run_first_day_test) e per le regole degli
 	# smistatori smontati (programmable_sorter_test).
-	var optional := ["tray", "bundle", "album", "sleight_level", "vehicle",
+	var optional := ["tray", "bundle", "album", "sleight_level", "fleet",
 			"vehicle_income_since_report", "sets_completed_since_report", "backroom_level",
 			"upgrades", "news_level", "held_items", "cart_paid", "supplies", "disguise_used_today",
 			"first_day", "parts", "layout", "sorter_memory"]

@@ -13,7 +13,7 @@ const IDS: Array[String] = ["jacket", "quick_hands", "shoes", "silent_shoes", "d
 		"magnet_gloves", "special_glasses", "rare_radar", "vacuum", "vacuum_range", "vacuum_power",
 		"vacuum_bag", "grenade", "early_alarm", "thursday_sale", "tip_off", "thief", "courier",
 		"unpacker", "unpacker_speed", "sleight", "online_catalog", "your_shop", "vehicle",
-		"wholesale_contacts", "coin", "disguise", "new_shop", "shop_level"]
+		"second_vehicle", "wholesale_contacts", "coin", "disguise", "new_shop", "shop_level"]
 ## Il potenziamento che il banco da lavoro legge come `Run.sleight_level` (§6.2).
 const SLEIGHT_ID := "sleight"
 ## I consumabili (§9.1): si comprano uno alla volta e si usano.
@@ -27,6 +27,12 @@ const WHOLE_SHELF_ID := "whole_shelf"
 ## Gli sbustatori assunti e la loro scala di velocità (§6.5, §9.6), letti dalla simulazione.
 const UNPACKER_ID := "unpacker"
 const UNPACKER_SPEED_ID := "unpacker_speed"
+## La vendita all'ingrosso (§9.2): la scala dei veicoli, il gemello e i Contatti, che alzano
+## del 5% a livello quello che paga il grossista.
+const VEHICLE_ID := "vehicle"
+const SECOND_VEHICLE_ID := "second_vehicle"
+const WHOLESALE_CONTACTS_ID := "wholesale_contacts"
+const WHOLESALE_BONUS_PER_LEVEL := 5
 ## I negozi della strada (§9.4): "Nuovo negozio" ha un livello per negozio aperto oltre ai due di
 ## partenza; "Potenzia un negozio" è una riga sola che si apre con un pulsante per negozio, e il
 ## suo prezzo dipende dal negozio scelto (`Run.level_up_shop`).

@@ -218,6 +218,14 @@ omni_range = 7.0
 editor_description = "Dove sta il veicolo di vendita, a terra nel garage; il suo +Z guarda il varco verso il retrobottega, da dove lo si carica."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.8)
 
+[node name="Twin0" type="Marker3D" parent="BackWall/Garage/GarageSpot"]
+editor_description = "Col Secondo veicolo: dove sta il primo dei due, accanto al gemello. Stesso verso di GarageSpot."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, 0)
+
+[node name="Twin1" type="Marker3D" parent="BackWall/Garage/GarageSpot"]
+editor_description = "Col Secondo veicolo: dove sta il gemello."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, 0)
+
 [node name="GarageMin" type="Marker3D" parent="BackWall/Garage" unique_id=1700002038]
 editor_description = "Un angolo dello spazio dentro i muri del garage."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -6.5)

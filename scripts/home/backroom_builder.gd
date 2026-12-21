@@ -26,6 +26,8 @@ signal changed
 ## E sullo Smistatore programmabile con la cella in alto a sinistra in `origin` (§6.4): la città
 ## apre il pannello delle regole.
 signal sorter_asked(origin: Vector2i)
+## E sulla Centralina di spedizione: la città apre il pannello delle regole (§5.3).
+signal hub_asked
 
 ## Fin dove si arriva col pezzo in mano, in metri (§6.1): uguale in ogni livello.
 const REACH := 7.0
@@ -385,6 +387,12 @@ func _view_of(piece: BackroomLayout.Piece) -> Node3D:
 			use.name = "Interactable"
 			use.prompt_key = "SORTER_RULES"
 			use.interacted.connect(func(_by: Node) -> void: sorter_asked.emit(piece.origin))
+			solid.add_child(use)
+		elif piece.id == BackroomSim.SHIPPING_HUB_ID:
+			var use := Interactable.new()
+			use.name = "Interactable"
+			use.prompt_key = "HUB_RULES"
+			use.interacted.connect(func(_by: Node) -> void: hub_asked.emit())
 			solid.add_child(use)
 	return view
 

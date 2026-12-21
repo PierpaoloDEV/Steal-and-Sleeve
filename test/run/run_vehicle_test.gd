@@ -190,7 +190,7 @@ func test_the_vehicle_and_its_load_are_saved() -> void:
 
 func test_saves_from_before_the_vehicle_start_with_an_empty_pickup() -> void:
 	var data := Run.new_game(9).to_dict()
-	data.erase("vehicle")
+	data.erase("fleet")
 	data.erase("vehicle_income_since_report")
 	var loaded := Run.from_dict(JSON.parse_string(JSON.stringify(data)))
 	assert_object(loaded).is_not_null()
@@ -200,5 +200,6 @@ func test_saves_from_before_the_vehicle_start_with_an_empty_pickup() -> void:
 
 func test_a_broken_vehicle_save_is_refused() -> void:
 	var data := Run.new_game(9).to_dict()
+	data.erase("fleet")
 	data["vehicle"] = {"cards": [], "packs": [], "away_ticks": -5}
 	assert_object(Run.from_dict(JSON.parse_string(JSON.stringify(data)))).is_null()

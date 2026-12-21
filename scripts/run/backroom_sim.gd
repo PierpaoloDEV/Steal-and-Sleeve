@@ -37,6 +37,9 @@ extends RefCounted
 ##     (numero o variante): una carta entrata ha già il suo posto, quella dopo uguale non risulta
 ##     più mancante. Le altre, doppioni, copie e bustine, le tiene finché il nastro davanti non le
 ##     prende: senza nastro, o col nastro pieno, si ferma alla prima e non prende altro.
+## - Il **Nastro al veicolo** (§5.2) carica ogni oggetto che riceve, da qualunque lato, sul
+##   veicolo che si sta caricando (`Fleet`): se è in viaggio o pieno, il nastro si ferma.
+## - La **Centralina di spedizione** non prende merce: basta che ci sia (§5.3, `Run`).
 ## - Gli altri macchinari arriveranno coi loro ticket: fino ad allora non prendono merce e il
 ##   nastro che ci punta si ferma.
 ## **Colli di bottiglia solo a vista** (§6.1): la merce si accumula, lo sbustatore dorme senza
@@ -63,6 +66,8 @@ const MERGER_ID := "merger"
 const RARITY_SORTER_ID := "rarity_sorter"
 const COLLECTOR_ID := "collector"
 const PROGRAMMABLE_SORTER_ID := "programmable_sorter"
+const VEHICLE_BELT_ID := "vehicle_belt"
+const SHIPPING_HUB_ID := "shipping_hub"
 ## I macchinari che tengono un oggetto alla volta e lo passano avanti.
 const RELAYS: Array[String] = [SPLITTER_ID, MERGER_ID, RARITY_SORTER_ID, COLLECTOR_ID,
 		PROGRAMMABLE_SORTER_ID]
@@ -78,20 +83,23 @@ var _album: Album
 var _filed: Array[Card] = []
 var _completed: Array[String] = []
 var _market: Market
+var _fleet: Fleet
 
 
 ## Un tick di logistica sulla disposizione `layout`: le baie pescano da `deposit`, le prime
 ## `unpackers` scrivanie lavorano al ritmo del tier `speed_tier` di "Velocità sbustatori", i
 ## Raccoglitori mettono le carte in `album`. Le carte entrate nell'album finiscono in `filed`, i
-## set che hanno completato in `completed`. Gli adesivi sul prezzo guardano `market`.
+## set che hanno completato in `completed`. Gli adesivi sul prezzo guardano `market`. I Nastri
+## al veicolo caricano `fleet`.
 static func advance(layout: BackroomLayout, deposit: Array[Pack], unpackers: int,
 		speed_tier: int, album: Album = null, filed: Array[Card] = [],
-		completed: Array[String] = [], market: Market = null) -> void:
+		completed: Array[String] = [], market: Market = null, fleet: Fleet = null) -> void:
 	if layout.pieces.is_empty():
 		return
 	var sim := BackroomSim.new()
 	sim._layout = layout
 	sim._market = market
+	sim._fleet = fleet
 	sim._deposit = deposit
 	sim._rate = unpack_rate(speed_tier)
 	sim._album = album if album != null else Album.new()
@@ -326,6 +334,10 @@ func _offer(from: Vector2i, cell: Vector2i, goods: Goods) -> bool:
 					and not _other_side_waits(piece, from, cell):
 				piece.goods.append(goods)
 				piece.next_output = BackroomLayout.side_of(piece, cell, from)
+				return true
+		VEHICLE_BELT_ID:
+			if _fleet != null and _fleet.load_goods(goods):
+				_arrive(goods)
 				return true
 		COLLECTOR_ID:
 			if not piece.goods.is_empty() or not _layout.takes_from(piece, from, cell):

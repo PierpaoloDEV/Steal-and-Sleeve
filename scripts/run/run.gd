@@ -86,8 +86,13 @@ var sets_completed_since_report: Array[String] = []
 ## schermo, anche mentre rubi). Non si salvano: un annuncio perso a gioco chiuso non conta.
 var collector_filed: Array[Card] = []
 var collector_completed: Array[String] = []
-## Il veicolo di vendita nel garage (§5.2): per ora il pickup scassato.
-var vehicle := Vehicle.new()
+## I veicoli di vendita nel garage (§5.2): il veicolo, il suo gemello se l'hai comprato e le
+## regole della Centralina (§5.3).
+var fleet := Fleet.new()
+## Il veicolo che si sta caricando, quello che usano la vendita a mano e il Nastro al veicolo.
+var vehicle: Vehicle:
+	get:
+		return fleet.current()
 ## Quanto ha incassato il veicolo dall'ultimo resoconto, in centesimi: si vende di sera, quindi
 ## l'incasso entra nel resoconto della sera dopo (§5.5).
 var vehicle_income_since_report := 0
@@ -195,10 +200,14 @@ func begin_day() -> void:
 ## macchinari del retrobottega lavorano in ogni fase (§6.7).
 func advance_tick() -> void:
 	tick_count += 1
-	vehicle.advance_tick()
+	# Con la Centralina i veicoli partono da soli, di giorno e di sera (§5.3).
+	var earned := fleet.advance_tick(market, has_shipping_hub(), wholesale_bonus())
+	money += earned
+	vehicle_income_since_report += earned
 	var completed: Array[String] = []
 	BackroomSim.advance(layout, deposit, upgrade_level(Upgrades.UNPACKER_ID),
-			upgrade_level(Upgrades.UNPACKER_SPEED_ID), album, collector_filed, completed, market)
+			upgrade_level(Upgrades.UNPACKER_SPEED_ID), album, collector_filed, completed, market,
+			fleet)
 	sets_completed_since_report.append_array(completed)
 	collector_completed.append_array(completed)
 	match phase:
@@ -397,45 +406,79 @@ func put_in_album(card: Card) -> AlbumResult:
 	return AlbumResult.ADDED
 
 
-## Se adesso si può caricare il veicolo: di sera (§2), in garage e con posto libero (§5.2).
-func can_load_vehicle() -> bool:
-	return is_evening() and not vehicle.is_away() and vehicle.free_slots() > 0
+## Il veicolo numero `index` della flotta; -1 (o un numero che non c'è) è quello che si sta
+## caricando.
+func vehicle_at(index := -1) -> Vehicle:
+	return fleet.vehicles[index] if index >= 0 and index < fleet.vehicles.size() else vehicle
 
 
-## Carica sul veicolo le carte del mazzetto (§7.4), quante ne entrano: le altre restano in
-## mano. Restituisce quante ne sono salite.
-func load_bundle() -> int:
-	if not can_load_vehicle():
+## Se adesso si può caricare a mano il veicolo `index` (-1: quello che si sta caricando): di
+## sera (§2), in garage e con posto libero (§5.2).
+func can_load_vehicle(index := -1) -> bool:
+	var target := vehicle_at(index)
+	return is_evening() and not target.is_away() and target.free_slots() > 0
+
+
+## Carica sul veicolo `index` le carte del mazzetto (§7.4), quante ne entrano: le altre
+## restano in mano. Restituisce quante ne sono salite.
+func load_bundle(index := -1) -> int:
+	if not can_load_vehicle(index):
 		return 0
-	var count := mini(bundle.size(), vehicle.free_slots())
-	vehicle.cards.append_array(bundle.slice(0, count))
+	var target := vehicle_at(index)
+	var count := mini(bundle.size(), target.free_slots())
+	target.cards.append_array(bundle.slice(0, count))
 	bundle = bundle.slice(count)
 	return count
 
 
-## Carica sul veicolo la prima bustina del Deposito, da vendere sigillata (§5.1).
+## Carica sul veicolo `index` la prima bustina del Deposito, da vendere sigillata (§5.1).
 ## False, senza cambiare niente, se non si può o il Deposito è vuoto.
-func load_deposit_pack() -> bool:
-	if not can_load_vehicle() or deposit.is_empty():
+func load_deposit_pack(index := -1) -> bool:
+	if not can_load_vehicle(index) or deposit.is_empty():
 		return false
-	vehicle.packs.append(deposit.pop_front())
+	vehicle_at(index).packs.append(deposit.pop_front())
 	return true
 
 
-## Se si può partire a vendere a mano: di sera, col veicolo in garage e qualcosa a bordo (§5.2).
-func can_depart() -> bool:
-	return is_evening() and not vehicle.is_away() and not vehicle.is_empty()
+## Se si può far partire a mano il veicolo `index` ("Parti adesso", anche con la Centralina,
+## §5.3): di sera, in garage e con qualcosa a bordo (§5.2).
+func can_depart(index := -1) -> bool:
+	var target := vehicle_at(index)
+	return is_evening() and not target.is_away() and not target.is_empty()
 
 
-## "Parti a vendere" confermato (§5.2): il veicolo vende tutto, l'incasso arriva subito e
-## finirà nel prossimo resoconto. Restituisce l'incasso in centesimi; 0 se non si può.
-func depart_vehicle() -> int:
-	if not can_depart():
+## "Parti a vendere" confermato (§5.2): il veicolo `index` vende tutto, l'incasso arriva subito
+## e finirà nel prossimo resoconto. Restituisce l'incasso in centesimi; 0 se non si può.
+func depart_vehicle(index := -1) -> int:
+	if not can_depart(index):
 		return 0
-	var earned := vehicle.depart(market)
+	var earned := fleet.depart(fleet.vehicles.find(vehicle_at(index)), market, wholesale_bonus())
 	money += earned
 	vehicle_income_since_report += earned
 	return earned
+
+
+## Quanti punti percentuali in più paga il grossista coi Contatti all'ingrosso (§9.2).
+func wholesale_bonus() -> int:
+	return upgrade_level(Upgrades.WHOLESALE_CONTACTS_ID) * Upgrades.WHOLESALE_BONUS_PER_LEVEL
+
+
+## Se nel retrobottega c'è una Centralina di spedizione: i veicoli partono da soli (§5.3).
+func has_shipping_hub() -> bool:
+	return layout.pieces.any(func(p: BackroomLayout.Piece) -> bool:
+		return p.id == BackroomSim.SHIPPING_HUB_ID)
+
+
+## Le partenze automatiche della Centralina da far vedere (§5.3): `[[veicolo, incasso]…]`, poi
+## si svuotano.
+func take_departures() -> Array[Array]:
+	return fleet.take_departures()
+
+
+## Veicolo successivo e Secondo veicolo comprati (§9.2): i veicoli prendono il tier e quanti sono.
+func _apply_fleet_upgrades() -> void:
+	fleet.set_tier(upgrade_level(Upgrades.VEHICLE_ID))
+	fleet.set_count(1 + upgrade_level(Upgrades.SECOND_VEHICLE_ID))
 
 
 ## Quanti livelli hai comprato del potenziamento `id`; 0 per un consumabile. Di "Nuovo negozio"
@@ -508,6 +551,7 @@ func buy_upgrade(id: String) -> bool:
 	upgrades[id] = upgrade_level(id) + 1
 	if id == Upgrades.SLEIGHT_ID:
 		sleight_level = upgrades[id]
+	_apply_fleet_upgrades()
 	pocket_slots = Perks.pocket_slots(self)
 	return true
 
@@ -1070,7 +1114,7 @@ func to_dict() -> Dictionary:
 		"layout": layout.to_list(),
 		"sorter_memory": sorter_memory.map(func(r: SorterRules) -> Dictionary: return r.to_dict()),
 		"news_level": news_level,
-		"vehicle": vehicle.to_dict(),
+		"fleet": fleet.to_dict(),
 		"vehicle_income_since_report": vehicle_income_since_report,
 		"day": day,
 		"phase": Phase.keys()[phase],
@@ -1186,10 +1230,18 @@ static func from_dict(source: Variant) -> Run:
 	# Lo Smistatore programmabile è arrivato dopo: i salvataggi di prima non ricordano regole.
 	for item: Variant in _optional_list(data, "sorter_memory"):
 		run.sorter_memory.append(SorterRules.from_reader(data.child(item)))
-	# Il veicolo è arrivato dopo: i salvataggi di prima hanno il pickup vuoto in garage.
-	if data.optional("vehicle") != null:
-		run.vehicle = Vehicle.from_reader(data.child(data.optional("vehicle")))
+	# Il veicolo è arrivato dopo: i salvataggi di prima hanno il pickup vuoto in garage; quelli
+	# di prima del gemello e della Centralina hanno un veicolo solo.
+	var tier := run.upgrade_level(Upgrades.VEHICLE_ID)
+	if data.optional("fleet") != null:
+		run.fleet = Fleet.from_reader(data.child(data.optional("fleet")), tier)
+	elif data.optional("vehicle") != null:
+		run.fleet.vehicles = [Vehicle.from_reader(data.child(data.optional("vehicle")), tier)]
+	if data.optional("fleet") != null or data.optional("vehicle") != null:
 		run.vehicle_income_since_report = data.integer("vehicle_income_since_report")
+	if run.fleet.vehicles.size() > 1 + run.upgrade_level(Upgrades.SECOND_VEHICLE_ID):
+		data.fail()
+	run._apply_fleet_upgrades()
 	for item in data.list("shops"):
 		var shop := RunShop.from_reader(data.child(item))
 		# Il nome non si salva: è sempre quello della lista, dal posto in città (§9.4).
