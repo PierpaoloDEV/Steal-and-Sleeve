@@ -54,12 +54,13 @@ func test_creatures_use_the_set_palette() -> void:
 		assert_bool(palette.has(CreatureRecipe.for_card(_base(), index).body_color)).is_true()
 
 
-func test_holo_and_copies_share_the_image_full_art_and_misprints_do_not() -> void:
+## Le copie del Duplicatore hanno il timbro "COPIA" (§6.8): un'immagine loro.
+func test_holo_shares_the_image_full_art_misprints_and_copies_do_not() -> void:
 	var plain := _card(5)
 	assert_str(_card(5, {"holo": true}).art_key()).is_equal(plain.art_key())
 	assert_str(_card(5).art_key()).is_equal(plain.art_key())
 	var others := [_card(5, {"full_art": true}), _card(5, {"misprint": Card.Misprint.NAME}),
-			_card(5, {"misprint": Card.Misprint.ART}), _card(6)]
+			_card(5, {"misprint": Card.Misprint.ART}), _card(6), _card(5, {"is_copy": true})]
 	for other: Card in others:
 		assert_str(other.art_key()).is_not_equal(plain.art_key())
 
@@ -180,7 +181,7 @@ func test_card_art_waits_without_a_video_card() -> void:
 func test_the_card_face_has_its_named_nodes() -> void:
 	var face: CardFace = auto_free((load(FACE) as PackedScene).instantiate())
 	for path in ["Art", "ArtBlank", "Frame", "Name", "Type/Disc", "Stats/Attack/Value",
-			"Stats/Defense/Value", "Stars", "BigStars", "Number", "Title", "FullArtStatsSpot"]:
+			"Stats/Defense/Value", "Stars", "BigStars", "Number", "Title", "FullArtStatsSpot", "CopyStamp"]:
 		assert_object(face.get_node_or_null(path)).override_failure_message("manca " + path).is_not_null()
 	for element in CardSetData.Element.size():
 		assert_object(face.get_node_or_null("Type/Glyph%d" % element)).is_not_null()
@@ -203,6 +204,13 @@ func test_the_card_face_prints_what_the_card_says() -> void:
 	face.show_card(_card(63, {"full_art": true}))
 	assert_bool((face.get_node("Frame") as CanvasItem).visible).is_false()
 	assert_bool((face.get_node("BigStars") as CanvasItem).visible).is_true()
+	# Il timbro "COPIA" solo sulle copie del Duplicatore (§6.8).
+	var stamp := face.get_node("CopyStamp") as Label
+	assert_bool(stamp.visible).is_false()
+	face.show_card(_card(63, {"is_copy": true}))
+	assert_bool(stamp.visible).is_true()
+	face.show_placeholder(card.rarity())
+	assert_bool(stamp.visible).is_false()
 
 
 func test_creature_parts_stay_under_the_triangle_budget() -> void:

@@ -159,6 +159,7 @@ ALBUM_VALUE,Valore: %s,Value: %s,Valor: %s,Valeur : %s,Wert: %s,Valor: %s
 ALBUM_BROWSE,%d di %d · clic per sfogliare,%d of %d · click to browse,%d de %d · clic para hojear,%d sur %d · clic pour feuilleter,%d von %d · Klick zum Blättern,%d de %d · clique para folhear
 ALBUM_COMPLETE_STAMP,COMPLETO,COMPLETE,COMPLETO,COMPLET,KOMPLETT,COMPLETO
 MISPRINT_LABEL,ERRORE DI STAMPA,MISPRINT,ERROR DE IMPRESIÓN,ERREUR D'IMPRESSION,FEHLDRUCK,ERRO DE IMPRESSÃO
+CARD_COPY_STAMP,COPIA,COPY,COPIA,COPIE,KOPIE,CÓPIA
 MISPRINT_NAME,nome storpiato,garbled name,nombre mal escrito,nom estropié,verdrehter Name,nome trocado
 MISPRINT_STATS,Attacco/Difesa assurdi,absurd Attack/Defence,Ataque/Defensa absurdos,Attaque/Défense absurdes,absurder Angriff/Verteidigung,Ataque/Defesa absurdos
 MISPRINT_ART,illustrazione capovolta,upside-down artwork,ilustración del revés,illustration à l'envers,Bild auf dem Kopf,ilustração de cabeça para baixo

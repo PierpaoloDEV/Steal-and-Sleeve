@@ -15,6 +15,8 @@ extends Node3D
 ## - **Il vassoio** sotto la carta che lo Smistatore programmabile ha già destinato (§6.4): del
 ##   colore dell'uscita e con la forma del suo simbolo, un disco ●, un triangolo ▲ o un quadrato
 ##   ■, così non si legge solo dal colore.
+## - **Il timbro "COPIA"** (§6.8): una striscia rossa storta sopra le copie del Duplicatore, che
+##   si riconoscono anche sul nastro.
 ## Sta nello spazio della stanza, come `BackroomBuilder` che la crea.
 
 const PACK_SIZE := Vector3(0.22, 0.03, 0.3)
@@ -22,6 +24,10 @@ const CARD_SIZE := Vector3(0.16, 0.006, 0.22)
 ## Quanto è largo un vassoio e quanto sta sotto la carta.
 const TRAY_SIZE := 0.3
 const TRAY_DROP := 0.012
+## Il timbro rosso delle copie: quanto è grande, quanto sta sopra la carta e quanto è storto.
+const STAMP_SIZE := Vector3(0.15, 0.004, 0.05)
+const STAMP_LIFT := 0.005
+const STAMP_TILT := -0.35
 ## A che altezza scorre la merce sui nastri.
 const BELT_TOP := 0.11
 const WORKER_COLOR := Color(0.95, 0.62, 0.35)
@@ -32,6 +38,7 @@ var always_draw := false
 
 var _packs: MultiMeshInstance3D
 var _cards: MultiMeshInstance3D
+var _stamps: MultiMeshInstance3D
 ## I vassoi, uno per uscita dello smistatore: ●, ▲, ■.
 var _trays: Array[MultiMeshInstance3D] = []
 ## Gli sbustatori, uno per scrivania: [pezzo, nodo, etichetta].
@@ -44,8 +51,14 @@ func setup(p_run: Run) -> void:
 	run = p_run
 	_packs = _multi("Packs", PACK_SIZE)
 	_cards = _multi("Cards", CARD_SIZE)
+	_stamps = _multi("Stamps", STAMP_SIZE)
 	for exit in SorterRules.BOXES:
 		_trays.append(_multi("Trays%d" % exit, Vector3.ZERO, _tray_mesh(exit)))
+
+
+## Quanti timbri "COPIA" si vedono adesso (per i test).
+func shown_stamps() -> int:
+	return _stamps.multimesh.visible_instance_count if _stamps.visible else 0
 
 
 ## Quanti vassoi dell'uscita `exit` (0–2) si vedono adesso (per i test).
@@ -116,6 +129,7 @@ func _process(delta: float) -> void:
 	var shown := always_draw or _player_inside()
 	_packs.visible = shown
 	_cards.visible = shown
+	_stamps.visible = shown
 	for tray in _trays:
 		tray.visible = shown
 	_sync_workers()
@@ -128,6 +142,7 @@ func _process(delta: float) -> void:
 	var pack_colors: Array[Color] = []
 	var cards: Array[Transform3D] = []
 	var card_colors: Array[Color] = []
+	var stamps: Array[Transform3D] = []
 	var trays: Array[Array] = [[], [], []]
 	for piece in run.layout.pieces:
 		var data := piece.data()
@@ -145,10 +160,16 @@ func _process(delta: float) -> void:
 			elif piece.id != BackroomSim.CARD_BOX_ID or i == 0:
 				cards.append(at)
 				card_colors.append(CardFace.RARITY_COLORS[goods.card.rarity()])
+				if goods.card.is_copy and piece.id != BackroomSim.CARD_BOX_ID:
+					stamps.append(at.translated_local(Vector3(0, STAMP_LIFT, 0)).rotated_local(Vector3.UP, STAMP_TILT))
 			if goods.tray >= 0:
 				trays[goods.tray].append(at.translated(Vector3(0, -TRAY_DROP, 0)))
 	_fill(_packs.multimesh, packs, pack_colors)
 	_fill(_cards.multimesh, cards, card_colors)
+	var stamp_colors: Array[Color] = []
+	stamp_colors.resize(stamps.size())
+	stamp_colors.fill(Cartoleria.STAMP_RED)
+	_fill(_stamps.multimesh, stamps, stamp_colors)
 	for exit in _trays.size():
 		var at: Array[Transform3D] = []
 		at.assign(trays[exit])

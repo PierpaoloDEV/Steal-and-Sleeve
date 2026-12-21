@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "duplicator_chance"
+name_key = "UPG_DUPLICATOR_CHANCE"
+effect_key = "UPG_DUPLICATOR_CHANCE_EFFECT"
+category = 4
+requires = "duplicator"
+unlock_levels = PackedInt32Array(4, 4, 5, 5, 6)
+prices = PackedInt64Array(1500000, 3000000, 9000000, 20000000, 90000000)
+base_price = 1500000
+gives_format = "UPG_GIVES_DUPLICATOR_CHANCE"
+gives_values = PackedStringArray("30", "40", "50", "60", "70")
