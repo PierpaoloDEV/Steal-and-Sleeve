@@ -50,6 +50,8 @@ const OUT := "FUORI!"
 const OOPS := "Oh!"
 ## Lo Scontrino falso l'ha convinto: niente richiamo (§9.1).
 const SORRY := "Ah… ok."
+## Gli scaffali vuoti dopo una Granata risucchiatutto (§3.8 B).
+const HUH := "Eh?!"
 ## Una Monetina che cade (§9.1): si gira verso il rumore per tanto, e la sente fin da tanto.
 const NOISE_SECONDS := 3.0
 const NOISE_HEARD_FROM := 12.0
@@ -98,6 +100,9 @@ var _stepping := false
 var _collar := false
 var _noise_left := 0.0
 var _noise_at := Vector3.ZERO
+## Di sasso dopo una granata, prima di inseguirti: quanto manca, e dove guarda.
+var _stunned_left := 0.0
+var _stunned_at := Vector3.ZERO
 
 var _visual: CharacterModel
 var _head: Node3D
@@ -196,6 +201,44 @@ func is_distracted_by_noise() -> bool:
 	return _noise_left > 0.0
 
 
+## Se ti vede adesso nel cono diretto, anche se non stai rubando: chi ti vede lanciare una granata
+## se ne accorge sempre (§3.8 B).
+func sees(player: Player) -> bool:
+	if escorting or process_mode == Node.PROCESS_MODE_DISABLED:
+		return false
+	cone.reach = lerpf(1.0, LOOK_DOWN_REACH, look_down)
+	var exclude: Array[RID] = [player.get_rid(), _body.get_rid()]
+	return cone.zone_of(player.eyes(), exclude) == VisionCone.Zone.DIRECT
+
+
+## Ha sentito la Granata risucchiatutto (§3.8 B): resta di sasso `seconds` guardando `point`, poi ti
+## corre incontro come per un allarme.
+func startle(point: Vector3, seconds: float) -> void:
+	brain.reset()
+	start_chase()
+	_stunned_left = seconds
+	_stunned_at = point
+	_say(GASP)
+	_visual.react(CharacterModel.SURPRISE)
+
+
+## Se è ancora di sasso per la granata.
+func is_stunned() -> bool:
+	return _stunned_left > 0.0
+
+
+## Trova gli scaffali vuoti (§3.8 B): resta a bocca aperta a guardare `point` per `seconds`. Non se
+## ha di meglio da fare: controllarti, o inseguirti.
+func gape(point: Vector3, seconds: float) -> void:
+	if escorting or chasing or (brain.state != ClerkBrain.State.CALM \
+			and brain.state != ClerkBrain.State.SUSPICIOUS):
+		return
+	_noise_left = seconds
+	_noise_at = point
+	_say(HUH)
+	_visual.react(CharacterModel.SURPRISE)
+
+
 ## Lo Scontrino falso l'ha convinto: si scusa invece di dare il richiamo.
 func apologize() -> void:
 	_say(SORRY)
@@ -218,6 +261,7 @@ func start_chase() -> void:
 ## L'allarme è finito: torna a quello che faceva.
 func stop_chase() -> void:
 	chasing = false
+	_stunned_left = 0.0
 	_path.clear()
 	_path_goal = Vector3.INF
 
@@ -227,6 +271,7 @@ func stop_chase() -> void:
 func begin_escort() -> void:
 	escorting = true
 	chasing = false
+	_stunned_left = 0.0
 	_path.clear()
 	_path_goal = Vector3.INF
 
@@ -283,7 +328,12 @@ func _physics_process(delta: float) -> void:
 	brain.fall_rate = Perks.suspicion_fall(run)
 	var inside := _player != null and _shop.contains(_player.global_position)
 	if chasing:
-		if inside:
+		if _stunned_left > 0.0:
+			_look_at(_stunned_at)
+			_stunned_left -= delta
+			if _stunned_left <= 0.0:
+				_visual.react(CharacterModel.SHOUT)
+		elif inside:
 			_chase(delta, _player.global_position)
 		_turn(delta)
 		_animate(delta)

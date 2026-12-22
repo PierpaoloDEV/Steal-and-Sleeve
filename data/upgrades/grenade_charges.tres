@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "grenade_charges"
+name_key = "UPG_GRENADE_CHARGES"
+effect_key = "UPG_GRENADE_CHARGES_EFFECT"
+category = 1
+requires = "grenade"
+unlock_levels = PackedInt32Array(4, 4, 5, 6, 6)
+prices = PackedInt64Array(3000000, 12000000, 50000000, 200000000, 600000000)
+base_price = 3000000
+gives_format = "UPG_GIVES_PER_DAY"
+gives_values = PackedStringArray("2", "3", "5", "8", "12")

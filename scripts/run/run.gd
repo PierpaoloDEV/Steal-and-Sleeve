@@ -73,6 +73,8 @@ var supplies := {}
 var disguise_used_today := false
 ## L'ultimo flagrante è finito senza richiamo grazie allo Scontrino falso (§9.1).
 var last_catch_excused := false
+## Le Granate risucchiatutto lanciate oggi (§3.8 B): le cariche si ricaricano la mattina.
+var grenades_used_today := 0
 ## Quante volte oggi sei stato cacciato da un negozio: la prima cacciata della giornata ha la
 ## scena completa, le altre quella lampo (§4.2).
 var ejections_today := 0
@@ -201,6 +203,7 @@ func begin_day() -> void:
 	your_shop.begin_day(rng)
 	ejections_today = 0
 	disguise_used_today = false
+	grenades_used_today = 0
 	packs_home_today = 0
 	boxes_home_today = 0
 	key_shop = -1
@@ -1030,6 +1033,74 @@ func steal_pack(shop: int, spot: int) -> bool:
 	return true
 
 
+# --- la Granata risucchiatutto (§3.8 B) ---------------------------------------------------
+
+## Quante granate puoi ancora lanciare oggi.
+func grenades_left() -> int:
+	return maxi(0, Perks.grenade_charges(self) - grenades_used_today)
+
+
+## Se nel negozio `shop` si può lanciare una granata adesso: hai una carica, il negozio è aperto
+## per te e oggi non l'hai ancora granatato.
+func can_throw_grenade(shop: int) -> bool:
+	return grenades_left() > 0 and _open_for_you(shop) and not shops[shop].grenaded
+
+
+## Lancia una granata nel negozio `shop`: la carica è spesa. False, senza cambiare niente, se non
+## si può. Il bottino arriva quando si apre il vortice (`open_vortex`).
+func throw_grenade(shop: int) -> bool:
+	if not can_throw_grenade(shop):
+		return false
+	grenades_used_today += 1
+	shops[shop].grenaded = true
+	return true
+
+
+## Quanto prenderebbe adesso il vortice nel negozio `shop`. I box chiusi in vetrinetta contano solo
+## col Risucchio potenziato.
+func grenade_haul(shop: int) -> GrenadeHaul:
+	var here := shops[shop]
+	var free_boxes := here.cabinet_open or Perks.grenade_breaks_glass(self)
+	return GrenadeHaul.of(here.stock(), here.box_stock() if free_boxes else 0,
+			Perks.grenade_radius(self), here.data.size.x * here.data.size.y)
+
+
+## Si apre il vortice nel negozio `shop`: bustine e box vanno dritti nel Deposito dallo Scivolo,
+## senza passare dalle tasche. `pack_order` e `box_order` sono i posti dal più vicino al vortice:
+## si prendono i primi. Restituisce quelli presi: `{"packs": [posto…], "boxes": [posto…]}`.
+func open_vortex(shop: int, pack_order: Array[int], box_order: Array[int]) -> Dictionary:
+	var here := shops[shop]
+	var haul := grenade_haul(shop)
+	var packs := pack_order.filter(here.has_pack).slice(0, haul.packs)
+	var taken_boxes := box_order.filter(here.has_box).slice(0, haul.boxes)
+	for spot: int in packs:
+		deposit.append(here.take(spot))
+	for spot: int in taken_boxes:
+		deposit_boxes.append(here.take_box(spot))
+	if not taken_boxes.is_empty() and not here.cabinet_open:
+		# Il vetro è rotto: la chiave non serve più.
+		here.cabinet_open = true
+		if key_shop == shop:
+			put_back_key()
+	packs_home_today += packs.size()
+	boxes_home_today += taken_boxes.size()
+	if first_day_here() != null:
+		first_day_here().release_clock()
+	return {"packs": packs, "boxes": taken_boxes}
+
+
+## Non sei uscito in tempo dopo una granata sentita: il negozio `shop` resta chiuso per te fino a
+## domani, come dopo una cacciata ma senza richiami. Tasche e bottino della granata restano tuoi;
+## quello che avevi in mano e non hai pagato torna al suo posto. False se era già chiuso per te.
+func close_for_grenade(shop: int) -> bool:
+	if shop < 0 or shop >= shops.size() or shops[shop].banned:
+		return false
+	for carried in unpaid_boxes(shop):
+		_return_box(carried)
+	_ban(shop)
+	return true
+
+
 # --- box, chiave e vetrinetta (§3.6) ------------------------------------------------------
 
 ## I box che si vedono: tutti, tranne quelli che stanno nel Borsone (§9.1). Si nascondono prima
@@ -1399,16 +1470,22 @@ func catch_red_handed(shop: int) -> bool:
 		return false
 	shops[shop].add_strike()
 	if shops[shop].strikes >= RunShop.MAX_STRIKES:
-		shops[shop].banned = true
 		ejections_today += 1
-		if first_day_here() != null:
-			first_day_here().release_clock()
-		ejected_today.append(shop)
-		while held != null and held_shop == shop:
-			put_back_held()
-		if key_shop == shop:
-			put_back_key()
+		_ban(shop)
 	return true
+
+
+## Il negozio `shop` chiude per te fino a domani: quello che hai in mano e non hai pagato torna al
+## suo posto.
+func _ban(shop: int) -> void:
+	shops[shop].banned = true
+	if first_day_here() != null:
+		first_day_here().release_clock()
+	ejected_today.append(shop)
+	while held != null and held_shop == shop:
+		put_back_held()
+	if key_shop == shop:
+		put_back_key()
 
 
 ## Se oggi sei stato cacciato dal negozio `shop`.
@@ -1441,6 +1518,7 @@ func to_dict() -> Dictionary:
 		"boxes_home_today": boxes_home_today,
 		"supplies": supplies.duplicate(),
 		"disguise_used_today": disguise_used_today,
+		"grenades_used_today": grenades_used_today,
 		"ejections_today": ejections_today,
 		"deposit": deposit.map(func(p: Pack) -> Dictionary: return p.to_dict()),
 		"tray": tray.map(func(c: Card) -> Dictionary: return c.to_dict()),
@@ -1635,6 +1713,9 @@ static func from_dict(source: Variant) -> Run:
 		data.fail()
 	if data.optional("disguise_used_today") != null:
 		run.disguise_used_today = data.boolean("disguise_used_today")
+	# La Granata è arrivata dopo: i salvataggi di prima non ne hanno lanciate.
+	if data.optional("grenades_used_today") != null:
+		run.grenades_used_today = data.integer("grenades_used_today")
 	run.pocket_slots = maxi(run.pocket_slots, Perks.pocket_slots(run))
 	# Il primo giorno è arrivato col Foglietto: i salvataggi di prima non hanno né Foglietto
 	# né aiuti.
@@ -1664,7 +1745,7 @@ static func from_dict(source: Variant) -> Run:
 	for item in run.held_items:
 		if item.shop < 0 or item.shop >= run.shops.size() or item.shop != run.held_shop:
 			return null
-	if run.key_shop < -1 or run.key_shop >= run.shops.size() or run.boxes_home_today < 0 \
+	if run.grenades_used_today < 0 or run.key_shop < -1 or run.key_shop >= run.shops.size() or run.boxes_home_today < 0 \
 			or run.boxes.any(func(c: CarriedBox) -> bool:
 				return c.shop < 0 or c.shop >= run.shops.size() or c.spot < 0):
 		return null

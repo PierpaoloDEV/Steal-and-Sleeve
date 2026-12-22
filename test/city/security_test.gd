@@ -220,7 +220,7 @@ func test_the_alarm_sends_the_nearest_clerk_who_gives_one_strike() -> void:
 	assert_bool(_pass(1.0, [camera], func() -> bool: return _shop.alarm_clerk != null)).is_true()
 	await assert_signal(events).is_emitted("alarm_started", [0])
 	var runner := _shop.alarm_clerk
-	assert_object(runner).is_same(_shop._nearest(_shop.clerks, _player.global_position))
+	assert_object(runner).is_same(_shop.nearest_to(_shop.clerks, _player.global_position))
 	assert_int(_strikes()).is_equal(0)
 	# Un allarme alla volta.
 	assert_bool(_shop.start_alarm(_shop.cameras[1])).is_false()

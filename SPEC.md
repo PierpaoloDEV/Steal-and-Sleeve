@@ -362,7 +362,7 @@ bustine al giorno  = min( minuti dedicati ÷ durata di un giro × bustine per gi
 Esempio di fine partita: sacco +400 con tasche 20 (420 bustine), 15 bustine/s → 28 s per riempirlo, più ~15 s tra uscire, consegnare ai droni e rientrare: **~570 bustine al minuto** finché ci sono bustine sugli scaffali.
 
 #### B) Granata risucchiatutto (gadget)
-- La lanci dentro un negozio (tasto G, si vede l'arco di lancio). Dopo 1,5 s si apre un **vortice** per 3 s: tutte le bustine e i box liberi nel **raggio** volano dentro e vengono teletrasportati direttamente nello **Scivolo** del tuo negozio (stessa tecnologia strana dell'UFO). Non passano dalle tasche.
+- La lanci stando dentro un negozio, e deve cadere lì: tenendo premuto G si vedono l'arco di lancio e il cerchio del vortice, mollando parte, con Q si rinuncia. Dopo 1,5 s si apre un **vortice** per 3 s: tutte le bustine e i box liberi nel **raggio** volano dentro e vengono teletrasportati direttamente nello **Scivolo** del tuo negozio (stessa tecnologia strana dell'UFO). Non passano dalle tasche.
 - **L'aspetto del vortice cambia con il raggio**, così ogni potenziamento si vede:
 
   | Raggio | Vortice | Cosa si vede |
@@ -371,7 +371,7 @@ Esempio di fine partita: sacco +400 con tasche 20 (420 bustine), 15 bustine/s �
   | 8 e 12 m | **Sciacquone** | un gorgo sul pavimento le trascina a spirale verso il centro |
   | 18 m | **Buco nero** | una sfera nera con un anello di luce inghiotte tutto il negozio |
 
-- Volano via anche cartacce e cappelli dei commessi.
+- Volano via anche cartacce e cappelli dei controllori, che restano senza fino a domattina.
 - I box chiusi in vetrinetta li risucchia solo il potenziamento **Risucchio potenziato** (rompe il vetro).
 - **Il rumore decide cosa succede dopo.** All'inizio la sente tutto il negozio; la **Granata silenziosa** accorcia la distanza a cui la sentono commessi e controllori:
 
@@ -383,13 +383,13 @@ Esempio di fine partita: sacco +400 con tasche 20 (420 bustine), 15 bustine/s �
   | livello 3 | chi è entro 4 m |
   | livello 4 | nessuno |
 
-  Chi ti vede lanciarla (cono diretto) se ne accorge comunque, anche al livello 4.
+  Chi ti vede lanciarla (cono diretto) se ne accorge comunque, anche al livello 4. Se quando si apre sei già fuori, la sirena non parte.
 - **Se qualcuno la sente:** suona la **sirena**. Chi ha sentito resta di sasso per 1 s, poi ti insegue a ~5,5 m/s, e in **7 s** scende la saracinesca.
   - **Se scappi in tempo** il negozio non chiude: la sirena finisce, la saracinesca risale e puoi rientrare subito.
-  - **Se ti prendono**, o la saracinesca si chiude con te dentro, finisci fuori e il negozio resta chiuso per te fino a domani, come dopo una cacciata.
+  - **Se ti prendono**, o la saracinesca si chiude con te dentro, finisci fuori e il negozio resta chiuso per te fino a domani, come dopo una cacciata. La scena è quella lampo (§4.2); non prendi richiami e non conta come cacciata della giornata.
   - In entrambi i casi ti tieni le bustine in tasca e nel sacco, e quello che la granata ha mandato nello Scivolo. Se non riesci a scappare, il box rubato che hai in mano torna sullo scaffale.
 - **Se nessuno la sente:** niente sirena, il negozio resta aperto e puoi continuare a rubare. I commessi trovano gli scaffali vuoti e restano a bocca aperta.
-- Mentre miri, lo schermo dice quante bustine prenderai e in quanti ti sentiranno.
+- Mentre miri, lo schermo dice quante bustine prenderai e in quanti ti sentiranno. Conta solo chi **sente**: che qualcuno ti stia guardando devi accorgertene tu, come sempre (§4.1).
 - Ogni negozio si può granatare una volta al giorno.
 - Le **cariche** si ricaricano ogni mattina.
 
@@ -397,7 +397,7 @@ Esempio di fine partita: sacco +400 con tasche 20 (420 bustine), 15 bustine/s �
 
 `bustine risucchiate = scorta rimasta nel negozio × min(1, π × raggio² ÷ superficie del negozio)`
 
-(cioè la parte di negozio coperta dal vortice, al massimo tutto).
+(cioè la parte di negozio coperta dal vortice, al massimo tutto). Spariscono le bustine più vicine al vortice, fino a quel numero. Un box vale 12 bustine e si prende solo intero: il resto si prende in bustine sfuse. Al Megastore il vortice passa da un piano all'altro, quindi conta la superficie della pianta.
 
 | Potenziamento | Livelli | Costo indicativo |
 |---|---|---|

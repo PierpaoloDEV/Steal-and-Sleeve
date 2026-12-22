@@ -223,3 +223,13 @@ AUCTION_START,si parte dal mercato,starting at market price,se parte del mercado
 AUCTION_RAISE,rilancio n. %d,raise no. %d,puja n.º %d,surenchère n° %d,Gebot Nr. %d,lance n.º %d
 AUCTION_SOLD,VENDUTA!,SOLD!,¡VENDIDA!,VENDUE !,VERKAUFT!,VENDIDA!
 AUCTION_FASTER,[%s] più veloce,[%s] faster,[%s] más rápido,[%s] plus vite,[%s] schneller,[%s] mais rápido
+GRENADE_AIM_HAUL,Bustine: %d,Packs: %d,Sobres: %d,Boosters : %d,Packs: %d,Pacotes: %d
+GRENADE_AIM_HEARD,Ti sentiranno: %d su %d,They will hear you: %d of %d,Te oirán: %d de %d,On t'entendra : %d sur %d,Dich hören: %d von %d,Vão ouvir você: %d de %d
+GRENADE_NOBODY,Non ti sentirà nessuno,Nobody will hear you,No te oirá nadie,Personne ne t'entendra,Niemand wird dich hören,Ninguém vai ouvir você
+GRENADE_CHARGES,Granate di oggi: %d su %d,Grenades today: %d of %d,Granadas de hoy: %d de %d,Grenades du jour : %d sur %d,Granaten heute: %d von %d,Granadas de hoje: %d de %d
+GRENADE_CANCEL,[%s] lascia perdere,[%s] never mind,[%s] déjalo,[%s] laisser tomber,[%s] doch nicht,[%s] deixa pra lá
+GRENADE_OUTSIDE,Lanciala dentro un negozio,Throw it inside a shop,Lánzala dentro de una tienda,Lance-la dans une boutique,Wirf sie in einen Laden,Jogue dentro de uma loja
+GRENADE_EMPTY,Granate finite: si ricaricano domattina,No grenades left: they recharge tomorrow morning,Sin granadas: se recargan mañana por la mañana,Plus de grenades : elles se rechargent demain matin,Keine Granaten mehr: morgen früh gibt es neue,Sem granadas: recarregam amanhã de manhã
+GRENADE_USED_HERE,Qui l'hai già lanciata oggi,You already threw one here today,Hoy ya lanzaste una aquí,Tu en as déjà lancé une ici aujourd'hui,Hier hast du heute schon eine geworfen,Você já jogou uma aqui hoje
+GRENADE_DONE,+%d bustine nello Scivolo,+%d packs in the Chute,+%d sobres en el Tobogán,+%d boosters dans la Goulotte,+%d Packs in der Rutsche,+%d pacotes no Escorregador
+SIREN_RUN,Scappa! La saracinesca chiude tra %d s,Run! The shutter closes in %d s,¡Corre! La persiana se cierra en %d s,File ! Le rideau se ferme dans %d s,Lauf! Das Rolltor schließt in %d s,Corra! A porta de aço fecha em %d s

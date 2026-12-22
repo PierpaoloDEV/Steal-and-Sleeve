@@ -98,7 +98,7 @@ func test_damaged_data_gives_no_run() -> void:
 			"upgrades", "news_level", "held_items", "cart_paid", "supplies", "disguise_used_today",
 			"first_day", "parts", "layout", "sorter_memory",
 			"boxes", "key_shop", "deposit_boxes", "boxes_home_today", "your_shop",
-			"last_auction_day"]
+			"last_auction_day", "grenades_used_today"]
 	for key in good.keys():
 		if good[key] == null or key in optional:
 			continue
