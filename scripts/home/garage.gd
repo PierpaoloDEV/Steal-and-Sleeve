@@ -4,7 +4,7 @@ extends Node3D
 ## all'Astronave, e col Secondo veicolo due gemelli affiancati.
 ## - Il **cassone** di ogni veicolo: "[E] Carica il mazzetto" ci mette le carte che hai in mano,
 ##   quante ne entrano; a mani vuote "[E] Carica una bustina" ci mette la prima bustina del
-##   Deposito, da vendere sigillata (§5.1). Solo di sera, col veicolo in garage.
+##   Deposito, da vendere sigillata (§5.1), e F il primo box; finite le bustine, E carica i box. Solo di sera, col veicolo in garage.
 ## - La **cabina**: "[E] Parti a vendere" chiede alla città la conferma col riepilogo
 ##   (`depart_requested`).
 ## - **La partenza buffa**: ogni veicolo ha la sua, a mano o con la Centralina (§5.3). Il garage
@@ -44,6 +44,9 @@ class Parked:
 	var cargo_bottom := 0.0
 	var load_bundle: Interactable
 	var load_pack: Interactable
+	## Lo stesso box: con F mentre ci sono bustine sfuse, con E quando restano solo box.
+	var load_box: Interactable
+	var load_box_too: Interactable
 	var depart: Interactable
 	var status: Label3D
 	var was_away := false
@@ -106,6 +109,9 @@ func status_text(index := 0) -> String:
 ## saturazione di oggi e i Contatti all'ingrosso.
 func confirm_text(index := -1) -> String:
 	var vehicle := run.vehicle_at(index)
+	if not vehicle.boxes.is_empty():
+		return tr("DEPART_CONFIRM_BOXES") % [vehicle.cards.size(), vehicle.packs.size(),
+				vehicle.boxes.size(), MoneyText.text(vehicle.estimate(run.market, run.wholesale_bonus()))]
 	return tr("DEPART_CONFIRM") % [vehicle.cards.size(), vehicle.packs.size(),
 			MoneyText.text(vehicle.estimate(run.market, run.wholesale_bonus()))]
 
@@ -133,6 +139,9 @@ func _sync() -> void:
 		var loadable := run.can_load_vehicle(i)
 		slot.load_bundle.enabled = loadable and not run.bundle.is_empty()
 		slot.load_pack.enabled = loadable and run.bundle.is_empty() and not run.deposit.is_empty()
+		var boxable := run.can_load_box(i) and run.bundle.is_empty()
+		slot.load_box.enabled = boxable and run.deposit.is_empty()
+		slot.load_box_too.enabled = boxable and not run.deposit.is_empty()
 		slot.depart.enabled = run.can_depart(i)
 		slot.bed.collision_layer = 0 if away else 1
 		slot.cab.collision_layer = 0 if away else 1
@@ -175,6 +184,14 @@ func _build(index: int, tier: int) -> void:
 			func(_by: Node) -> void: _on_load_bundle(index))
 	slot.load_pack = _add_use(slot.bed, "LoadPack", "LOAD_PACK",
 			func(_by: Node) -> void: _on_load_pack(index))
+	slot.load_pack.prompt_note = func() -> String:
+		return tr("LOAD_BOX_NOTE") % InputKeys.label_for("grab") if run.can_load_box(index) else ""
+	slot.load_box = _add_use(slot.bed, "LoadBox", "LOAD_BOX",
+			func(_by: Node) -> void: _on_load_box(index))
+	slot.load_box_too = _add_use(slot.bed, "LoadBoxToo", "LOAD_BOX",
+			func(_by: Node) -> void: _on_load_box(index))
+	slot.load_box_too.input_action = "grab"
+	slot.load_box_too.show_prompt = false
 	slot.depart = _add_use(slot.cab, "Depart", "DEPART_TO_SELL",
 			func(_by: Node) -> void: _on_depart(index))
 	slot.status = Label3D.new()
@@ -309,6 +326,11 @@ func _on_load_bundle(index: int) -> void:
 
 func _on_load_pack(index: int) -> void:
 	run.load_deposit_pack(index)
+	_sync()
+
+
+func _on_load_box(index: int) -> void:
+	run.load_deposit_box(index)
 	_sync()
 
 

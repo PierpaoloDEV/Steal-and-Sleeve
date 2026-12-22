@@ -149,6 +149,8 @@ func sign_key() -> String:
 
 func _sync() -> void:
 	(chute.get_node("Interactable") as Interactable).enabled = run.can_empty_pockets()
+	(chute.get_node("Interactable") as Interactable).prompt_key = "EMPTY_POCKETS" \
+			if run.boxes.is_empty() or not run.pockets.is_empty() else "DROP_BOX"
 	(open_sign.get_node("Interactable") as Interactable).enabled = run.is_evening()
 	var key := sign_key()
 	for words in _sign_words:

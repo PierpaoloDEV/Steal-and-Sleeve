@@ -7,9 +7,8 @@ extends RefCounted
 ##   carico a bordo resta.
 ## - **I Contatti all'ingrosso** (§9.2) alzano quello che paga il grossista: `bonus` in punti
 ##   percentuali sul totale.
-## Il gemello e le regole della Centralina stanno nella `Fleet`. I box non sono ancora nel
-## gioco: quando arriveranno occuperanno `BOX_SLOTS` posti e renderanno `BOX_SHARE` del loro
-## prezzo.
+## Un box sigillato occupa `BOX_SLOTS` posti e rende `BOX_SHARE` del suo prezzo in negozio.
+## Il gemello e le regole della Centralina stanno nella `Fleet`.
 
 ## La scala dei veicoli (§5.2), tier per tier: posti e secondi di viaggio.
 const TIER_SLOTS: Array[int] = [40, 120, 400, 1200, 3000, 10000, 40000]
@@ -30,13 +29,15 @@ const BOX_SLOTS := 5
 
 ## Che veicolo è, nella scala di §5.2: 0 il pickup, 6 l'Astronave, oltre Astronave +1…
 var tier := 0
-## Quanti posti ha: 1 carta = 1 posto, 1 bustina = 1 posto.
+## Quanti posti ha: 1 carta = 1 posto, 1 bustina = 1 posto,
+## 1 box = `BOX_SLOTS` posti.
 var slots := PICKUP_SLOTS
 ## Quanti tick dura il viaggio.
 var trip_ticks := PICKUP_TRIP_TICKS
 ## Il carico, nell'ordine in cui è salito.
 var cards: Array[Card] = []
 var packs: Array[Pack] = []
+var boxes: Array[Box] = []
 ## Tick che mancano al ritorno; 0 se è in garage.
 var away_ticks := 0
 ## Tick passati in garage dall'ultimo ritorno: la regola "parti ogni N minuti" della
@@ -73,7 +74,7 @@ func set_tier(p_tier: int) -> void:
 
 ## I posti occupati.
 func used_slots() -> int:
-	return cards.size() + packs.size()
+	return cards.size() + packs.size() + boxes.size() * BOX_SLOTS
 
 
 func free_slots() -> int:
@@ -105,6 +106,11 @@ static func pack_price(pack: Pack) -> int:
 	return roundi(pack.card_set.pack_price() * PACK_SHARE)
 
 
+## Quanto paga il grossista per un box sigillato, in centesimi (§5.2).
+static func box_price(box: Box) -> int:
+	return roundi(Box.price_for(box.card_set.pack_price()) * BOX_SHARE)
+
+
 ## Il totale `total` coi Contatti all'ingrosso: `bonus` punti percentuali in più (§9.2).
 static func with_bonus(total: int, bonus: int) -> int:
 	return roundi(total * (100 + bonus) / 100.0)
@@ -121,6 +127,8 @@ func estimate(market: Market, bonus := 0) -> int:
 		extra[Market.key(card)] = extra.get(Market.key(card), 0) + 1
 	for pack in packs:
 		total += pack_price(pack)
+	for box in boxes:
+		total += box_price(box)
 	return with_bonus(total, bonus)
 
 
@@ -136,8 +144,11 @@ func depart(market: Market, bonus := 0) -> int:
 		market.record_wholesale(card)
 	for pack in packs:
 		total += pack_price(pack)
+	for box in boxes:
+		total += box_price(box)
 	cards.clear()
 	packs.clear()
+	boxes.clear()
 	away_ticks = trip_ticks
 	waited_ticks = 0
 	return with_bonus(total, bonus)
@@ -161,6 +172,7 @@ func to_dict() -> Dictionary:
 	return {
 		"cards": cards.map(func(c: Card) -> Dictionary: return c.to_dict()),
 		"packs": packs.map(func(p: Pack) -> Dictionary: return p.to_dict()),
+		"boxes": boxes.map(func(b: Box) -> Dictionary: return b.to_dict()),
 		"away_ticks": away_ticks,
 		"waited_ticks": waited_ticks,
 	}
@@ -175,6 +187,10 @@ static func from_reader(data: SaveReader, p_tier := 0) -> Vehicle:
 		out.cards.append(Card.from_reader(data.child(item)))
 	for item: Variant in data.list("packs"):
 		out.packs.append(Pack.from_reader(data.child(item)))
+	# I box sono arrivati dopo: i salvataggi di prima non ne hanno a bordo.
+	if data.optional("boxes") != null:
+		for item: Variant in data.list("boxes"):
+			out.boxes.append(Box.from_reader(data.child(item)))
 	out.away_ticks = data.integer("away_ticks")
 	# L'attesa è arrivata con la Centralina: i salvataggi di prima ripartono da zero.
 	if data.optional("waited_ticks") != null:

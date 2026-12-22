@@ -13,6 +13,7 @@ extends Node3D
 ## negozi chiusi (§3.2): chi è dentro esce, poi la porta si chiude col cartello e la luce si spegne.
 ## Dal livello 2 gli ultimi scaffali sono le **Vecchie edizioni** (§7.1): una targa in cima al
 ## primo e le confezioni del set vecchio di oggi, che cambiano ogni mattina.
+## I box chiusi a chiave, la chiave nascosta e il Grimaldello (§3.6) stanno in `ShopBoxes`.
 ## L'aspetto sta nelle scene visive (§12.6): dentro e facciata indicate da `ShopData`, bancone,
 ## scaffale, bustina, specchio e targa delle Vecchie edizioni. Porta, posti delle bustine e del commesso si trovano coi loro
 ## `Marker3D`; qui restano solo le misure che servono alle regole (ingombri e disposizione).
@@ -64,6 +65,8 @@ const FLY_TO_CLERK := 0.35
 const FLY_TO_SHELF := 0.5
 ## La porta: un battente che si apre verso fuori, cardini sul lato destro.
 const DOOR_OPEN := PI / 2.0
+## Quanto si tiene premuto al bancone per chiedere un box al commesso (§3.6).
+const ASK_BOX_SECONDS := 0.8
 ## Coi Guanti calamita la bustina vola dallo scaffale a te (§9.1.4).
 const FLY_TO_PLAYER := 0.3
 
@@ -74,6 +77,8 @@ var run: Run
 var index := -1
 var data: ShopData
 var clerks: Array[Clerk] = []
+## Le vetrinette coi box e la chiave (§3.6); vuote se il negozio non vende box.
+var boxes: ShopBoxes
 
 var _packs: Array[StaticBody3D] = []
 var _counter: StaticBody3D
@@ -124,6 +129,8 @@ func setup(p_run: Run, shop_index: int) -> void:
 	_build_pack_meshes()
 	_mark_furniture()
 	_build_disguise()
+	# F senza niente da afferrare: il giocatore posa quello che ha in mano.
+	add_to_group(Player.PUT_DOWN_GROUP)
 	EventBus.coin_landed.connect(_on_coin_landed)
 	_sync()
 
@@ -230,6 +237,13 @@ static func shelf_transforms(size: Vector2, count: int) -> Array[Transform3D]:
 	return spots.slice(0, count)
 
 
+## Dove vanno le vetrinette dei box (§3.6): hanno l'ingombro degli scaffali e prendono i posti
+## subito dopo di loro.
+static func cabinet_transforms(shop_data: ShopData) -> Array[Transform3D]:
+	var shelves := shop_data.shelf_count()
+	return shelf_transforms(shop_data.size, shelves + shop_data.cabinet_count()).slice(shelves)
+
+
 ## Il bancone, dove si paga la bustina afferrata.
 func counter_body() -> StaticBody3D:
 	return _counter
@@ -247,7 +261,8 @@ func _run_state() -> Array:
 			run.shops[index].old_set,
 			run.money, run.is_banned(index), run.shops_open(), _player_inside,
 			Perks.steal_seconds(run), run.cart_paid.size(), run.can_whole_shelf(index),
-			run.can_disguise(index), run.day]
+			run.can_disguise(index), run.day, run.key_shop, run.boxes.size(), run.hands_used(),
+			run.has_to_pay(index), run.can_ask_box(index), boxes.state()]
 
 
 ## Se la porta va tenuta chiusa per te: cacciato (§4.2), o a negozi chiusi (§3.2). Chi è
@@ -298,11 +313,17 @@ func _sync() -> void:
 	(_interior.get_node("Lamp") as OmniLight3D).visible = run.shops_open()
 
 	var pay := _counter.get_node("Interactable") as Interactable
-	var holding := run.held != null and run.held_shop == index
-	pay.enabled = holding or run.can_whole_shelf(index)
-	if not holding:
+	var holding := run.has_to_pay(index)
+	var whole := run.can_whole_shelf(index)
+	pay.enabled = holding or whole or run.can_ask_box(index)
+	# Il box chiesto al commesso si paga subito: il tasto va tenuto, così non si compra per sbaglio.
+	pay.hold_seconds = ASK_BOX_SECONDS if not holding and not whole else 0.0
+	if not holding and whole:
 		pay.prompt_key = "WHOLE_SHELF"
 		pay.prompt_args = []
+	elif not holding:
+		pay.prompt_key = "ASK_BOX"
+		pay.prompt_args = [MoneyText.text(run.box_price_at(index))]
 	elif run.money >= run.held_price():
 		pay.prompt_key = "PAY"
 		pay.prompt_args = [MoneyText.text(run.held_price())]
@@ -310,6 +331,7 @@ func _sync() -> void:
 		pay.prompt_key = "PAY_NOT_ENOUGH"
 		pay.prompt_args = [MoneyText.text(run.held_price()), MoneyText.text(run.money)]
 
+	boxes.sync()
 	var disguise := _door.get_node("Panel/Disguise") as Interactable
 	disguise.enabled = run.can_disguise(index) and not _player_inside
 
@@ -329,19 +351,25 @@ func _on_pack_grabbed(_by: Node, spot: int) -> void:
 	_sync()
 
 
-## Al bancone: si pagano le bustine in mano; a mani vuote, con Tutto lo scaffale, si chiede la
-## sua schermata (§3.5).
+## Al bancone: si pagano bustine e box in mano; a mani vuote, con Tutto lo scaffale, si chiede la
+## sua schermata (§3.5), senza si chiede un box al commesso (§3.6).
 func _on_counter_used(_by: Node) -> void:
-	if run.held == null or run.held_shop != index:
+	if not run.has_to_pay(index):
 		if run.can_whole_shelf(index):
 			whole_shelf_asked.emit(index)
+		elif run.ask_box(index):
+			EventBus.box_bought.emit(index)
+			_sync()
 		return
+	var bought_boxes := run.unpaid_boxes(index).size()
 	var spots: Array[int] = []
 	for item in run.held_items:
 		spots.append(item.spot)
 	if run.pay_held(index):
 		for spot in spots:
 			EventBus.pack_bought.emit(index, spot)
+		for i in bought_boxes:
+			EventBus.box_bought.emit(index)
 	_sync()
 
 
@@ -448,6 +476,10 @@ func _build() -> void:
 				var at := shelf.get_node("PackSpot%d" % i) as Node3D
 				shelf.add_child(_pack(spot, at.position))
 			spot += 1
+	boxes = ShopBoxes.new()
+	boxes.name = "Boxes"
+	add_child(boxes)
+	boxes.setup(self)
 	_build_paths(placed)
 	_build_mirrors(placed)
 	_build_old_editions_sign(placed)
@@ -545,6 +577,11 @@ func _build_paths(shelves: Array[Transform3D]) -> void:
 	var obstacles: Array[Rect2] = []
 	for t in shelves:
 		obstacles.append(_footprint(t, Vector2(1.2, SHELF_DEPTH)))
+	for t in cabinet_transforms(data):
+		obstacles.append(_footprint(t, Vector2(1.2, SHELF_DEPTH)))
+	for spot in data.key_spots:
+		if spot.footprint != Vector2.ZERO:
+			obstacles.append(_footprint(spot.transform(), spot.footprint))
 	var counter := counter_position(data.size)
 	obstacles.append(_footprint(Transform3D(Basis.IDENTITY, counter), Vector2(COUNTER_SIZE.x, COUNTER_SIZE.z)))
 	var half := data.size / 2.0
@@ -629,6 +666,9 @@ func _on_clerk_caught(clerk: Clerk) -> void:
 		return
 	var spot := _packs.find(player.focused.get_parent()) if player.focused != null else -1
 	player.cancel_steal()
+	boxes.stop_picking()
+	# I box non pagati che avevi in mano tornano nella vetrinetta (§4.2).
+	var lost := run.unpaid_boxes(index)
 	_catch_left = ClerkBrain.CAUGHT_SECONDS
 	if run.catch_red_handed(index):
 		EventBus.caught_red_handed.emit(index, run.shops[index].strikes)
@@ -637,6 +677,8 @@ func _on_clerk_caught(clerk: Clerk) -> void:
 		EventBus.receipt_saved.emit(index)
 	if spot >= 0:
 		_fly_back(spot, player, clerk)
+	for carried in lost:
+		boxes.fly_back(carried.spot, player, clerk)
 	if run.is_banned(index) and ejection == null and contains(player.global_position):
 		_eject(player, clerk)
 
@@ -702,25 +744,47 @@ func set_door_closed(closed: bool, seconds := 0.0) -> void:
 
 
 func _fly_back(spot: int, player: Player, clerk: Clerk) -> void:
-	var real := _packs[spot].get_node("Mesh") as MeshInstance3D
+	_flying[spot] = true
+	_show_pack(spot)
+	fly_from_hand(_packs[spot].get_node("Mesh") as MeshInstance3D, player, clerk, func() -> void:
+		_flying.erase(spot)
+		_show_pack(spot))
+
+
+## Una copia di `real` ti scappa di mano, vola al commesso e poi al posto di `real`, dove
+## sparisce e chiama `landed`.
+func fly_from_hand(real: MeshInstance3D, player: Player, clerk: Clerk, landed: Callable) -> void:
 	var ghost := real.duplicate() as MeshInstance3D
 	ghost.name = "FlyingPack"
 	ghost.visible = true
-	ghost.top_level = true
 	add_child(ghost)
+	ghost.top_level = true
+	ghost.global_basis = real.global_basis
 	var look := -player.global_basis.z
 	ghost.global_position = player.eyes() + look * 0.45 + Vector3(0, -0.15, 0)
-	_flying[spot] = true
-	_show_pack(spot)
 	var tween := create_tween()
 	tween.tween_property(ghost, "global_position", clerk.hand_position(), FLY_TO_CLERK) \
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(ghost, "global_position", real.global_position, FLY_TO_SHELF) \
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_callback(func() -> void:
-		_flying.erase(spot)
-		_show_pack(spot)
+		landed.call()
 		ghost.queue_free())
+
+
+## Il giocatore posa quello che ha in mano (F): la chiave torna al suo nascondiglio, l'ultimo box
+## non pagato nella sua vetrinetta. Solo se è qui dentro.
+func put_down(player: Player) -> void:
+	if run != null and contains(player.global_position):
+		if not (run.key_shop == index and run.put_back_key()):
+			run.put_back_box(index)
+		_sync()
+
+
+## Un rumore in `point`: i commessi entro `heard_from` metri si girano a guardare lì (§9.1).
+func make_noise(point: Vector3, heard_from: float) -> void:
+	for clerk in clerks:
+		clerk.hear_noise(point, heard_from)
 
 
 ## Disegna le bustine: per ogni colore una `MultiMesh` con un'istanza per posto, dove sta la

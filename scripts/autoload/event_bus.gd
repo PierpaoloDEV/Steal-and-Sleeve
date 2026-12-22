@@ -10,6 +10,19 @@ signal pack_stolen(shop: int, spot: int)
 ## in tasca come "comprata". Comprare non è un furto: niente sospetto né `pack_stolen`.
 @warning_ignore("unused_signal")
 signal pack_bought(shop: int, spot: int)
+## Un box è stato preso dal posto `spot` della vetrinetta del negozio `shop` (§3.6): è in mano, non
+## ancora pagato.
+@warning_ignore("unused_signal")
+signal box_taken(shop: int, spot: int)
+## Un box del negozio `shop` è stato pagato al bancone ed è in mano come "comprata".
+@warning_ignore("unused_signal")
+signal box_bought(shop: int)
+## La chiave della vetrinetta del negozio `shop` è stata rubata dal suo nascondiglio.
+@warning_ignore("unused_signal")
+signal key_stolen(shop: int)
+## Le vetrinette del negozio `shop` sono aperte; `picked` se col Grimaldello.
+@warning_ignore("unused_signal")
+signal cabinet_opened(shop: int, picked: bool)
 ## Il giocatore è entrato nel negozio `shop` (l'HUD mostra i richiami di quel negozio).
 @warning_ignore("unused_signal")
 signal shop_entered(shop: int)
@@ -24,7 +37,7 @@ signal caught_red_handed(shop: int, strikes: int)
 ## `escorted` se è la scena accompagnata (la prima della giornata), false per quella lampo.
 @warning_ignore("unused_signal")
 signal ejected(shop: int, escorted: bool)
-## "[E] Svuota tasche" allo Scivolo (§3.4): `count` bustine sono scese nel Deposito.
+## "[E] Svuota tasche" allo Scivolo (§3.4): `count` cose, bustine e box, sono scese nel Deposito.
 @warning_ignore("unused_signal")
 signal pockets_emptied(count: int)
 ## Girato il Cartello su APERTO, o cominciata la partita: è iniziata la giornata `day`.

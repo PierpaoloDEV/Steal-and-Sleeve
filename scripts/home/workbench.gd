@@ -1,7 +1,7 @@
 class_name Workbench
 extends Node3D
 ## Il banco da lavoro del retrobottega (SPEC §6.2): di sera ci si siede e si aprono a mano le
-## bustine del Deposito.
+## bustine del Deposito. Finite quelle sfuse, "[E] Apri un box" ne tira fuori 12 da un box (§3.6).
 ## - **Lo strappo:** la bustina arriva davanti; trascinando il mouse verso destra la pellicola
 ##   resiste un attimo, poi cede e si strappa da sola insieme al suono. Un clic secco fa lo
 ##   strappo da solo.
@@ -496,7 +496,8 @@ func _reveal(node: Node3D) -> bool:
 func _sync() -> void:
 	if _wait_release and not Input.is_action_pressed("interact"):
 		_wait_release = false
-	_table_use.enabled = not is_seated() and not _wait_release and run.can_open_packs()
+	_table_use.enabled = not is_seated() and not _wait_release and (run.can_open_packs() or run.can_open_box())
+	_table_use.prompt_key = "OPEN_BOX" if run.can_open_box() else "OPEN_PACKS"
 	_tray_use.enabled = not is_seated() and not _wait_release and run.is_evening() \
 			and not (run.tray.is_empty() and run.bundle.is_empty())
 	_tray_use.prompt_key = "TAKE_BUNDLE" if not run.tray.is_empty() else "PUT_BACK_BUNDLE"
@@ -506,6 +507,8 @@ func _sync() -> void:
 		_fill_crate(maxi(waiting, 0))
 	if _left != null:
 		_left.text = tr("BENCH_LEFT") % run.deposit.size()
+		if not run.deposit_boxes.is_empty():
+			_left.text += " · " + tr("BENCH_BOXES") % run.deposit_boxes.size()
 	if _flying == 0 and _tray_nodes.size() != mini(run.tray.size(), TRAY_PILE) \
 			and not (state in [State.OPENING, State.SHOWN]):
 		_fill_tray()
@@ -521,6 +524,8 @@ func radar_note() -> String:
 
 func _on_table_used(by: Node) -> void:
 	if by is Player:
+		if run.can_open_box():
+			run.open_box()
 		sit(by as Player)
 
 
@@ -919,7 +924,7 @@ func _hint_for_state() -> String:
 		State.SHOWN:
 			lines.append(tr("BENCH_COLLECT"))
 		State.EMPTY:
-			lines.append(tr("BENCH_EMPTY"))
+			lines.append(tr("BENCH_EMPTY" if run.deposit_boxes.is_empty() else "BENCH_ONLY_BOXES"))
 	if PackOpening.can_burst(run.sleight_level) and state != State.EMPTY:
 		lines.append(tr("BENCH_BURST_STOPPED") % key if need_release and Input.is_action_pressed("jump") \
 				else tr("BENCH_BURST") % key)

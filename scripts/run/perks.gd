@@ -36,12 +36,21 @@ const HANDS := 1
 const CART_HANDS := 10
 ## Scontrino falso: la probabilità di cavartela senza richiamo dopo un flagrante (§9.1).
 const FAKE_RECEIPT_CHANCE := 0.5
+## Prendere la chiave della vetrinetta è un furto più lento: tante volte la barra normale (§3.6).
+const KEY_FACTOR := 2.5
+## Con un box in mano si va al 60%: è ingombrante (§3.6).
+const BOX_SPEED := 0.6
 
 
 ## Quanti secondi dura la barra del furto: 0,8 s meno il 15% per ogni livello di Mani veloci,
 ## che valgono anche per i Guanti calamita (§9.1.4).
 static func steal_seconds(run: Run) -> float:
 	return BASE_STEAL_SECONDS * pow(QUICK_HANDS_FACTOR, _level(run, "quick_hands"))
+
+
+## Quanti secondi dura la barra per prendere la chiave della vetrinetta (§3.6).
+static func key_seconds(run: Run) -> float:
+	return steal_seconds(run) * KEY_FACTOR
 
 
 ## Quante tasche: le 4 di partenza (§3.3) più due per livello di Giacca.
@@ -52,6 +61,11 @@ static func pocket_slots(run: Run) -> int:
 ## La velocità di camminata e corsa rispetto alle ciabatte, col tier di Scarpe comprato.
 static func speed_factor(run: Run) -> float:
 	return SHOE_SPEEDS[mini(_level(run, "shoes"), SHOE_SPEEDS.size() - 1)]
+
+
+## Quanto rallenta quello che hai in mano: un box fa andare al 60% (§3.6), nel Borsone no.
+static func load_factor(run: Run) -> float:
+	return BOX_SPEED if run != null and not run.boxes_in_hand().is_empty() else 1.0
 
 
 ## Quanti secondi dura uno scatto da pieno: di più dalle scarpe da corsa professionali.
@@ -101,6 +115,16 @@ static func hands(run: Run) -> int:
 ## Quanti box si nascondono nel Borsone, che così non contano come "in mano" (§3.6).
 static func hidden_boxes(run: Run) -> int:
 	return 1 if _level(run, "duffel_bag") > 0 else 0
+
+
+## Se col Grimaldello si aprono le vetrinette senza chiave (§9.1).
+static func has_lockpick(run: Run) -> bool:
+	return _level(run, "lockpick") > 0
+
+
+## Se la Soffiata dice ogni mattina dov'è la chiave di un negozio (§9.3).
+static func has_tip_off(run: Run) -> bool:
+	return _level(run, "tip_off") > 0
 
 
 ## Il livello degli Occhiali speciali (§9.1.3): 0 senza, poi cono diretto, periferia,

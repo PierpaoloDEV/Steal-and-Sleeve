@@ -18,6 +18,9 @@ const BUILDING := "res://scenes/home/visual/your_shop_building.tscn"
 const WORKBENCH := "res://scenes/home/visual/workbench.tscn"
 const PICKUP := "res://scenes/home/visual/pickup.tscn"
 const STUDIO := "res://scenes/ui/visual/creature_studio.tscn"
+const BOX := "res://scenes/city/visual/box.tscn"
+const KEY := "res://scenes/city/visual/key.tscn"
+const CABINET := "res://scenes/city/visual/cabinet.tscn"
 const SHOP_LEVELS: Array[String] = [
 	"res://data/shops/shop_level_1.tres", "res://data/shops/shop_level_2.tres",
 	"res://data/shops/shop_level_3.tres",
@@ -45,6 +48,14 @@ const NAMED := {
 	BUILDING: ["ChuteSpot", "SignSpot", "HomeSpot", "InteriorMin", "InteriorMax",
 			"WorkbenchSpot", "LecternSpot", "BackroomSpot"],
 	OLD_EDITIONS: ["Words"],
+	BOX: ["Mesh"],
+	KEY: ["Mesh"],
+	CABINET: ["Door", "Door/Lock", "BoxSpot0", "BoxSpot1", "BoxSpot2", "BoxSpot3"],
+	"res://scenes/city/visual/key_spot_register.tscn": ["KeySpot"],
+	"res://scenes/city/visual/key_spot_jacket.tscn": ["KeySpot"],
+	"res://scenes/city/visual/key_spot_vase.tscn": ["KeySpot"],
+	"res://scenes/city/visual/key_spot_drawer.tscn": ["KeySpot"],
+	"res://scenes/city/visual/key_spot_doormat.tscn": ["KeySpot"],
 	PICKUP: ["Bed", "Bed/Cargo", "Cab", "StatusSpot"],
 	WORKBENCH: ["Table", "Tray", "CrateSpot", "TraySpot", "ViewSpot", "LookSpot", "StandSpot"],
 	STUDIO: ["Parts", "Creature", "Camera", "WorldEnvironment"],

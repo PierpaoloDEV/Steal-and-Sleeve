@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/rubber_dark.tres" id="1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = ExtResource("1")
+size = Vector3(0.42, 0.012, 0.16)
+
+[node name="KeySpotRegister" type="Node3D"]
+editor_description = "Il tappetino sotto la cassa, sul bancone (§3.6): origine sul piano del bancone."
+
+[node name="Mat" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("BoxMesh_1")
+
+[node name="KeySpot" type="Marker3D" parent="."]
+editor_description = "Dove sta la chiave quando oggi è nascosta qui."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.025, 0.03)

@@ -20,7 +20,7 @@ const NO_RECORD := -1
 
 ## Il numero della giornata finita.
 var day := 1
-## BOTTINO: bustine buttate nello Scivolo oggi; box, quando arriveranno.
+## BOTTINO: bustine buttate nello Scivolo oggi, e box.
 var packs_home := 0
 var boxes_home := 0
 ## INCASSI, in centesimi: veicolo, clienti, asta illegale (§5.4); speso al bancone (§3.5).

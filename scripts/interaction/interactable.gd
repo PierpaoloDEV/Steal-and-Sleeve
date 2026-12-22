@@ -30,6 +30,8 @@ var prompt_note := Callable()
 ## Acceso, usarlo è un furto: mentre la barra si riempie i commessi possono coglierti sul
 ## fatto (§4.1).
 @export var is_theft := false
+## Acceso, serve arrivarci con la mano: i Guanti calamita non lo prendono da lontano (§9.1.4).
+@export var by_hand := false
 
 
 ## Il tasto attuale dell'azione, "E" con i comandi di default.

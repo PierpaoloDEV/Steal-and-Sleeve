@@ -163,6 +163,10 @@ func _build_todo_note() -> void:
 	hud.add_child(todo_note)
 	todo_note.setup(run)
 	todo_note.finished.connect(SaveSystem.save_now)
+	var tip := TipNote.new()
+	tip.name = "TipNote"
+	hud.add_child(tip)
+	tip.setup(run)
 
 
 ## L'inizio della partita (§2.2): si comincia nel retrobottega davanti alla Bacheca, e il

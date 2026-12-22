@@ -146,6 +146,14 @@ static func advance(layout: BackroomLayout, deposit: Array[Pack], unpackers: int
 	sim._tick()
 
 
+## Se un macchinario di `layout` potrebbe pescare una bustina dal Deposito adesso: una baia vuota
+## o una linea con una stazione libera. Serve a sapere quando aprire un box (`Run.open_box`).
+static func wants_packs(layout: BackroomLayout) -> bool:
+	return layout.pieces.any(func(p: BackroomLayout.Piece) -> bool:
+		return (p.id == LOADING_BAY_ID and p.goods.is_empty()) \
+				or (p.id == LINE_ID and p.goods.size() - _cards_ahead(p.goods) < LINE_STATIONS))
+
+
 ## Bustine al minuto di uno sbustatore al tier `tier` di "Velocità sbustatori".
 static func unpack_rate(tier: int) -> int:
 	return UNPACK_RATES[clampi(tier, 0, UNPACK_RATES.size() - 1)]

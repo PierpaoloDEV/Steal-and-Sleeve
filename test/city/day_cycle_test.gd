@@ -244,3 +244,18 @@ func test_hud_shows_weekday_day_number_and_time() -> void:
 	assert_str(hud.time_text(_run)).is_equal("Rientra! 30 s")
 	_run.arrive_home()
 	assert_str(hud.time_text(_run)).is_equal("Sera")
+
+
+## Un box non entra in tasca ma scende dallo stesso Scivolo, e nel Deposito resta un box (§3.6).
+func test_the_chute_takes_a_box() -> void:
+	await _load()
+	_run.boxes.append(CarriedBox.new(Box.new(CardSets.base_set(), 5), 0, 0))
+	await _runner.simulate_frames(3)
+	var chute := _interactable(_city.your_shop.chute)
+	assert_bool(chute.enabled).is_true()
+	assert_str(chute.prompt_key).is_equal("DROP_BOX")
+	chute.interact(_player)
+	await _runner.simulate_frames(3)
+	assert_int(_run.deposit_boxes.size()).is_equal(1)
+	assert_array(_run.deposit).is_empty()
+	assert_bool(chute.enabled).is_false()

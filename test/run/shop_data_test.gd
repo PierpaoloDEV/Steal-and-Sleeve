@@ -81,3 +81,45 @@ func test_upgrade_prices_follow_the_price_list() -> void:
 	growing.upgrade_prices = PackedInt64Array([8_000_00])
 	growing.upgrade_growth = 1.15
 	assert_int(growing.upgrade_price(1)).is_equal(9_200_00)
+
+
+## I punti della chiave (§3.6) stanno nei dati: da 3 a 5 dove ci sono box, dentro al negozio e
+## senza finire in uno scaffale, in una vetrinetta o nel bancone.
+func test_shops_with_boxes_have_three_to_five_key_spots() -> void:
+	for level in ShopData.LEVELS:
+		var data := ShopData.for_level(level)
+		if data.boxes == 0:
+			assert_array(data.key_spots).is_empty()
+			continue
+		assert_int(data.key_spots.size()).is_between(3, 5)
+		var room := Rect2(-data.size / 2.0, data.size).grow(0.01)
+		var taken: Array[Rect2] = []
+		var shelves := Shop.shelf_transforms(data.size, data.shelf_count())
+		shelves.append_array(Shop.cabinet_transforms(data))
+		for t in shelves:
+			taken.append(_ground(t, Vector2(1.2, Shop.SHELF_DEPTH)))
+		assert_int(shelves.size()).is_equal(data.shelf_count() + data.cabinet_count())
+		var counter := Shop.counter_position(data.size)
+		taken.append(_ground(Transform3D(Basis.IDENTITY, counter),
+				Vector2(Shop.COUNTER_SIZE.x, Shop.COUNTER_SIZE.z)))
+		var names := {}
+		for spot in data.key_spots:
+			names[spot.name_key] = true
+			assert_str(tr(spot.name_key)).is_not_equal(spot.name_key)
+			assert_bool(ResourceLoader.exists(spot.scene)).is_true()
+			var at := Vector2(spot.position.x, spot.position.z)
+			assert_bool(room.has_point(at)).override_failure_message(spot.name_key).is_true()
+			if spot.footprint == Vector2.ZERO:
+				continue
+			var mine := _ground(spot.transform(), spot.footprint)
+			assert_bool(room.encloses(mine)).override_failure_message(spot.name_key).is_true()
+			for other in taken:
+				assert_bool(other.intersects(mine)).override_failure_message(
+						"%s, livello %d" % [spot.name_key, level]).is_false()
+		assert_int(names.size()).is_equal(data.key_spots.size())
+
+
+## Il rettangolo a terra di un mobile largo `size.x` e profondo `size.y` messo in `t`.
+func _ground(t: Transform3D, size: Vector2) -> Rect2:
+	var half := (t.basis * Vector3(size.x, 0, size.y)).abs() / 2.0
+	return Rect2(t.origin.x - half.x, t.origin.z - half.z, half.x * 2.0, half.z * 2.0)
