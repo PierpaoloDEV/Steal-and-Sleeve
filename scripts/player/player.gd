@@ -62,6 +62,8 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var _collision: CollisionShape3D = $Collision
 @onready var _head: Node3D = $Head
 @onready var _ray: RayCast3D = $Head/Camera/InteractRay
+## La mira della Granata risucchiatutto (§3.8 B).
+@onready var grenade_aim: GrenadeAim = $GrenadeAim
 
 
 func _ready() -> void:
@@ -104,6 +106,16 @@ func _on_setting_changed(key: String) -> void:
 ## da accovacciati.
 func eyes() -> Vector3:
 	return _head.global_position
+
+
+## Dove guarda, nel mondo.
+func look_direction() -> Vector3:
+	return -_head.global_basis.z
+
+
+## La camera della prima persona.
+func camera() -> Camera3D:
+	return $Head/Camera
 
 
 ## Se sta rubando: la barra del furto sulla bustina mirata si sta riempiendo.
@@ -176,6 +188,7 @@ func lock() -> void:
 	velocity = Vector3.ZERO
 	is_sprinting = false
 	cancel_steal()
+	grenade_aim.cancel()
 	_hidden.clear()
 	if focused != null:
 		focused = null
@@ -232,6 +245,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, target.x, ACCELERATION * delta)
 	velocity.z = move_toward(velocity.z, target.z, ACCELERATION * delta)
 	move_and_slide()
+	grenade_aim.update()
 
 	_update_focus()
 	_update_use(delta)

@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/plastic_purple.tres" id="1_purple"]
+[ext_resource type="Material" path="res://assets/materials/plastic_glossy_yellow.tres" id="2_yellow"]
+[ext_resource type="Material" path="res://assets/materials/plastic_dark.tres" id="3_dark"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_body"]
+material = ExtResource("1_purple")
+radius = 0.09
+height = 0.18
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_band"]
+material = ExtResource("2_yellow")
+top_radius = 0.095
+bottom_radius = 0.095
+height = 0.03
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cap"]
+material = ExtResource("3_dark")
+top_radius = 0.03
+bottom_radius = 0.04
+height = 0.06
+
+[node name="Grenade" type="Node3D"]
+editor_description = "La Granata risucchiatutto (§3.8 B). L'origine è al centro della palla."
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_body")
+
+[node name="Band" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_band")
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("CylinderMesh_cap")

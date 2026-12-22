@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "grenade_silent"
+name_key = "UPG_GRENADE_SILENT"
+effect_key = "UPG_GRENADE_SILENT_EFFECT"
+category = 1
+requires = "grenade"
+unlock_levels = PackedInt32Array(4, 5, 5, 6)
+prices = PackedInt64Array(3000000, 10000000, 25000000, 100000000)
+base_price = 3000000
+gives_keys = PackedStringArray("UPG_GRENADE_SILENT_1", "UPG_GRENADE_SILENT_2", "UPG_GRENADE_SILENT_3", "UPG_GRENADE_SILENT_4")
