@@ -33,6 +33,13 @@ signal shop_left(shop: int)
 ## negozio ha `strikes` richiami su 3. Le bustine in tasca restano tue.
 @warning_ignore("unused_signal")
 signal caught_red_handed(shop: int, strikes: int)
+## Una telecamera del negozio `shop` ti ha ripreso mentre rubavi (§4.4): il commesso più vicino ti
+## corre incontro.
+@warning_ignore("unused_signal")
+signal alarm_started(shop: int)
+## L'allarme del negozio `shop` è finito; `caught` se ti hanno preso, false se sei uscito prima.
+@warning_ignore("unused_signal")
+signal alarm_ended(shop: int, caught: bool)
 ## Cacciato dal negozio `shop` al terzo richiamo: chiuso per te fino a fine giornata.
 ## `escorted` se è la scena accompagnata (la prima della giornata), false per quella lampo.
 @warning_ignore("unused_signal")

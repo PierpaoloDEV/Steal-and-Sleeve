@@ -11,6 +11,9 @@ extends Node3D
 const VIEW_PIXELS := 256
 ## Il grandangolo dello specchio convesso.
 const FOV := 115.0
+## Lo specchio riprende solo quando sei abbastanza vicino da guardarci dentro: nei negozi grandi
+## ce ne sono tanti, e ognuno ridisegna tutto il negozio.
+const SEEN_FROM := 12.0
 
 var _viewport: SubViewport
 var _camera: Camera3D
@@ -20,7 +23,7 @@ func _ready() -> void:
 	_viewport = SubViewport.new()
 	_viewport.name = "View"
 	_viewport.size = Vector2i(VIEW_PIXELS, VIEW_PIXELS)
-	_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(_viewport)
 	_camera = Camera3D.new()
 	_camera.fov = FOV
@@ -32,3 +35,11 @@ func _ready() -> void:
 	_camera.current = true
 	var glass := get_node("Glass") as MeshInstance3D
 	(glass.material_override as ShaderMaterial).set_shader_parameter("view", _viewport.get_texture())
+
+
+func _process(_delta: float) -> void:
+	var viewer := get_viewport().get_camera_3d()
+	var seen := viewer != null and viewer.global_position.distance_to(global_position) <= SEEN_FROM
+	var mode := SubViewport.UPDATE_ALWAYS if seen else SubViewport.UPDATE_DISABLED
+	if _viewport.render_target_update_mode != mode:
+		_viewport.render_target_update_mode = mode

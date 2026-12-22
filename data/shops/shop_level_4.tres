@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/shop_data.gd" id="1_shop"]
+[ext_resource type="Script" path="res://scripts/run/key_spot.gd" id="2_key"]
+
+[sub_resource type="Resource" id="Key_0"]
+script = ExtResource("2_key")
+name_key = "KEY_SPOT_REGISTER"
+scene = "res://scenes/city/visual/key_spot_register.tscn"
+position = Vector3(-6.45, 1, 7.78)
+turn_degrees = 180.0
+
+[sub_resource type="Resource" id="Key_1"]
+script = ExtResource("2_key")
+name_key = "KEY_SPOT_JACKET"
+scene = "res://scenes/city/visual/key_spot_jacket.tscn"
+position = Vector3(-3.2, 0, 9)
+turn_degrees = 180.0
+
+[sub_resource type="Resource" id="Key_2"]
+script = ExtResource("2_key")
+name_key = "KEY_SPOT_VASE"
+scene = "res://scenes/city/visual/key_spot_vase.tscn"
+position = Vector3(-1.5, 0, 8.6)
+turn_degrees = 180.0
+footprint = Vector2(0.4, 0.4)
+
+[sub_resource type="Resource" id="Key_3"]
+script = ExtResource("2_key")
+name_key = "KEY_SPOT_DRAWER"
+scene = "res://scenes/city/visual/key_spot_drawer.tscn"
+position = Vector3(0.5, 0, 8.78)
+turn_degrees = 180.0
+footprint = Vector2(0.5, 0.4)
+
+[sub_resource type="Resource" id="Key_4"]
+script = ExtResource("2_key")
+name_key = "KEY_SPOT_DOORMAT"
+scene = "res://scenes/city/visual/key_spot_doormat.tscn"
+position = Vector3(5.6, 0, 7.7)
+turn_degrees = 0.0
+
+[resource]
+script = ExtResource("1_shop")
+level = 4
+size = Vector2(14, 18)
+packs = 400
+boxes = 5
+key_spots = Array[ExtResource("2_key")]([SubResource("Key_0"), SubResource("Key_1"), SubResource("Key_2"), SubResource("Key_3"), SubResource("Key_4")])
+pack_price = 6000
+clerks = Array[int]([1, 2])
+guards = 1
+cameras = 2
+interior_scene = "res://scenes/city/visual/shop_interior_l4.tscn"
+facade_scene = "res://scenes/city/visual/shop_facade_l4.tscn"
+upgrade_prices = PackedInt64Array(800000)
+upgrade_growth = 1.15

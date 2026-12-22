@@ -189,7 +189,7 @@ func begin_day() -> void:
 	for shop in shops:
 		shop.reset_strikes()
 		var stock_seed := rng.randi()
-		shop.restock(stock_seed, _pick_old_set(shop.level()))
+		shop.restock(stock_seed, _pick_old_set(shop.level(), shop.card_set))
 	market.begin_day(day)
 	ejections_today = 0
 	disguise_used_today = false
@@ -937,22 +937,24 @@ func level_up_shop(shop: int) -> bool:
 	money -= shop_level_up_price(shop)
 	var next := shops[shop].level() + 1
 	var sets := CardSets.for_level(next)
+	# Il Megastore non ha set suoi: tiene quello che il negozio aveva al livello 5.
 	var new_set: CardSetData = sets[shops_at_level(next) % sets.size()] if not sets.is_empty() \
-			else CardSets.base_set()
-	shops[shop].level_up(ShopData.for_level(next), new_set, _pick_old_set(next))
+			else shops[shop].card_set
+	shops[shop].level_up(ShopData.for_level(next), new_set, _pick_old_set(next, new_set))
 	return true
 
 
 ## Il set delle Vecchie edizioni per un negozio di livello `level` (§7.1): uno a caso tra quelli
 ## già usciti dei livelli più bassi. Null se a quel livello lo scaffale non c'è (e allora non
-## tira il dado).
-func _pick_old_set(level: int) -> CardSetData:
+## tira il dado). Mai `sold`, quello che già vende come nuovo: il Megastore ne ha uno del 5.
+func _pick_old_set(level: int, sold: CardSetData) -> CardSetData:
 	var shop_data := ShopData.for_level(level)
 	if shop_data == null or shop_data.old_edition_packs() == 0:
 		return null
 	var choices: Array[CardSetData] = []
 	for lower in range(1, level):
 		choices.append_array(released_sets(lower))
+	choices.erase(sold)
 	if choices.is_empty():
 		return null
 	return choices[rng.randi_range(0, choices.size() - 1)]

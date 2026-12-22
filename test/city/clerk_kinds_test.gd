@@ -96,6 +96,16 @@ func test_the_wanderer_walks_his_round_at_his_pace() -> void:
 	assert_bool(_shop.contains(clerk.global_position)).is_true()
 
 
+## Il corpo che ti ferma, e che copre la vista agli altri, sta dove sta il commesso.
+func test_the_body_follows_the_clerk() -> void:
+	await _open(load(LEVEL_2))
+	var clerk := _shop.clerks[0]
+	await _seconds(1.5)
+	var body := clerk.get_node("Body") as PhysicsBody3D
+	var at := PhysicsServer3D.body_get_state(body.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM) as Transform3D
+	assert_float(at.origin.distance_to(clerk.global_position)).is_less(0.1)
+
+
 func test_the_wanderer_tidies_facing_the_shelf() -> void:
 	await _open(load(LEVEL_2))
 	var clerk := _shop.clerks[0]
