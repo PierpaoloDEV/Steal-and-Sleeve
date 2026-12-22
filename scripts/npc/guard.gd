@@ -37,11 +37,35 @@ func patrol_shop(shop: Shop, stops: PackedVector3Array) -> void:
 ## Il giro di un'altra mattina: riparte dal suo inizio, senza sospetti.
 func new_round(stops: PackedVector3Array) -> void:
 	tour = GuardRound.new(stops)
+	_hat().visible = true
 	brain.reset()
 	_path.clear()
 	_path_goal = Vector3.INF
 	global_position = stops[0]
 	_post = stops[0]
+
+
+## Dove ha il cappello, nel mondo.
+func hat_place() -> Transform3D:
+	return _hat().global_transform
+
+
+## Una Granata risucchiatutto gli porta via il cappello (§3.8 B): lo restituisce, da far volare, e
+## lui resta senza fino a domattina. Null se l'ha già perso.
+func lose_hat() -> Node3D:
+	var hat := _hat()
+	if not hat.visible:
+		return null
+	hat.visible = false
+	var loose := Node3D.new()
+	loose.name = "Hat"
+	for piece in hat.get_children():
+		loose.add_child(piece.duplicate())
+	return loose
+
+
+func _hat() -> Node3D:
+	return _visual.get_node("Model/armature/Skeleton3D/Hat")
 
 
 ## Un commesso si è insospettito ("Ehi, occhio a quello!"): devia il giro verso `point`.

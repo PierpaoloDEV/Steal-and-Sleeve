@@ -71,6 +71,10 @@ signal packs_opened(count: int)
 ## Il veicolo è partito e ha venduto tutto al grossista (§5.2): `income` centesimi, già in cassa.
 @warning_ignore("unused_signal")
 signal vehicle_sold(income: int)
+## L'asta illegale è finita (§5.4): `income` centesimi, già in cassa. Traguardo e Polaroid lo
+## ascolteranno.
+@warning_ignore("unused_signal")
+signal auction_sold(income: int)
 ## La carta numero `index` del set `set_id` è entrata nell'Album (§7.4), a mano o col
 ## Raccoglitore.
 @warning_ignore("unused_signal")
@@ -102,3 +106,19 @@ signal backroom_expanded(level: int)
 ## Il negozio `shop` della strada è salito al livello `level` (§9.4): la città lo rifà più grande.
 @warning_ignore("unused_signal")
 signal shop_leveled(shop: int, level: int)
+## Nel negozio `shop` si è aperto il vortice di una Granata risucchiatutto (§3.8 B): `packs`
+## bustine e `boxes` box sono già nel Deposito.
+@warning_ignore("unused_signal")
+signal vortex_opened(shop: int, packs: int, boxes: int)
+## Qualcuno nel negozio `shop` ha sentito la granata, o te l'ha vista lanciare: suona la sirena e
+## la saracinesca scende.
+@warning_ignore("unused_signal")
+signal siren_started(shop: int)
+## La sirena del negozio `shop` è finita; `escaped` se sei uscito in tempo e il negozio resta
+## aperto.
+@warning_ignore("unused_signal")
+signal siren_ended(shop: int, escaped: bool)
+## Chiuso per granata: non sei uscito in tempo e il negozio `shop` resta chiuso per te fino a
+## domani.
+@warning_ignore("unused_signal")
+signal closed_by_grenade(shop: int)

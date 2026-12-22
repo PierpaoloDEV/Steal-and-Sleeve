@@ -54,8 +54,9 @@ extends RefCounted
 ##   una per tick a ognuna. Con 3 nastri express la fermano i nastri: 24 carte/s.
 ## - **L'Overclock** (§9.6) dà +10% a livello a bracci e linee; quello che avanza di un tick passa
 ##   alla bustina dopo, così il ritmo è esatto anche quando non è un numero intero di tick.
-## - L'alimentatore espositori arriverà col suo ticket: fino ad allora non prende merce e il
-##   nastro che ci punta si ferma.
+## - L'**Alimentatore espositori** (§5.4) mette ogni carta che riceve, da qualunque lato, negli
+##   espositori del tuo negozio (`YourShopSales`), e le bustine nello Scaffale sigillati se c'è.
+##   Se gli espositori sono pieni il nastro si ferma: il rimedio è uno Splitter (§6.4).
 ## **Colli di bottiglia solo a vista** (§6.1): la merce si accumula, lo sbustatore dorme senza
 ## bustine o si guarda intorno se l'uscita è bloccata (`desk_state`).
 
@@ -91,6 +92,7 @@ const RARITY_SORTER_ID := "rarity_sorter"
 const COLLECTOR_ID := "collector"
 const PROGRAMMABLE_SORTER_ID := "programmable_sorter"
 const VEHICLE_BELT_ID := "vehicle_belt"
+const DISPLAY_FEEDER_ID := "display_feeder"
 const SHIPPING_HUB_ID := "shipping_hub"
 const DUPLICATOR_ID := "duplicator"
 const ARM_ID := "robot_arm"
@@ -111,6 +113,7 @@ var _filed: Array[Card] = []
 var _completed: Array[String] = []
 var _market: Market
 var _fleet: Fleet
+var _shop: YourShopSales
 var _duplicator: Duplicator
 var _arm_rate := ARM_RATES[0] * FINE
 var _line_rate := LINE_RATE * FINE
@@ -122,17 +125,19 @@ var _line_rate := LINE_RATE * FINE
 ## set che hanno completato in `completed`. Gli adesivi sul prezzo guardano `market`. I Nastri
 ## al veicolo caricano `fleet`. I Duplicatori lavorano come dice `duplicator`; senza, non
 ## prendono carte. I bracci meccanici sono al tier `arm_tier` (0 = Mk1), e bracci e linee hanno
-## `overclock` livelli di Overclock.
+## `overclock` livelli di Overclock. Gli Alimentatori espositori riempiono `shop`.
 static func advance(layout: BackroomLayout, deposit: Array[Pack], unpackers: int,
 		speed_tier: int, album: Album = null, filed: Array[Card] = [],
 		completed: Array[String] = [], market: Market = null, fleet: Fleet = null,
-		duplicator: Duplicator = null, arm_tier := 0, overclock := 0) -> void:
+		duplicator: Duplicator = null, arm_tier := 0, overclock := 0,
+		shop: YourShopSales = null) -> void:
 	if layout.pieces.is_empty():
 		return
 	var sim := BackroomSim.new()
 	sim._layout = layout
 	sim._market = market
 	sim._fleet = fleet
+	sim._shop = shop
 	sim._duplicator = duplicator
 	sim._deposit = deposit
 	sim._rate = unpack_rate(speed_tier)
@@ -440,6 +445,11 @@ func _offer(from: Vector2i, cell: Vector2i, goods: Goods) -> bool:
 				return true
 		VEHICLE_BELT_ID:
 			if _fleet != null and _fleet.load_goods(goods):
+				_arrive(goods)
+				return true
+		DISPLAY_FEEDER_ID:
+			if _shop != null and (_shop.show_pack(goods.pack) if goods.is_pack() \
+					else _shop.show_card(goods.card)):
 				_arrive(goods)
 				return true
 		COLLECTOR_ID:

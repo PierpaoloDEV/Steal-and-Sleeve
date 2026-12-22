@@ -22,7 +22,7 @@ static func player(parent: Node3D, name: String, stream: AudioStream, heard_from
 
 ## Il mazzo di chiavi che tintinna a ogni passo.
 static func keys() -> AudioStreamWAV:
-	return _sound("keys", 0.18, false, func(t: float) -> float:
+	return sound("keys", 0.18, false, func(t: float) -> float:
 		var late := maxf(0.0, t - 0.06)
 		return (sin(TAU * 4300.0 * t) * exp(-t * 45.0)
 				+ (sin(TAU * 5600.0 * late) * exp(-late * 40.0) if t > 0.06 else 0.0)) * 0.22)
@@ -30,30 +30,32 @@ static func keys() -> AudioStreamWAV:
 
 ## Il fischietto: una nota che trilla.
 static func whistle() -> AudioStreamWAV:
-	return _sound("whistle", 0.6, false, func(t: float) -> float:
+	return sound("whistle", 0.6, false, func(t: float) -> float:
 		var trill := 0.65 + 0.35 * sin(TAU * 32.0 * t)
 		return sin(TAU * 2700.0 * t) * trill * minf(1.0, (0.6 - t) * 12.0) * 0.5)
 
 
 ## Il ronzio leggero della telecamera accesa.
 static func hum() -> AudioStreamWAV:
-	return _sound("hum", 0.5, true, func(t: float) -> float:
+	return sound("hum", 0.5, true, func(t: float) -> float:
 		return (sin(TAU * 100.0 * t) + 0.5 * sin(TAU * 200.0 * t)) * 0.06)
 
 
 ## "Bip bip": quattro colpi in 0,8 s.
 static func beep() -> AudioStreamWAV:
-	return _sound("beep", CameraEye.BEEP_SECONDS, false, func(t: float) -> float:
+	return sound("beep", CameraEye.BEEP_SECONDS, false, func(t: float) -> float:
 		return sin(TAU * 1760.0 * t) * 0.5 if fmod(t, 0.2) < 0.1 else 0.0)
 
 
 ## L'allarme: due note che si alternano finché dura.
 static func alarm() -> AudioStreamWAV:
-	return _sound("alarm", 0.8, true, func(t: float) -> float:
+	return sound("alarm", 0.8, true, func(t: float) -> float:
 		return signf(sin(TAU * (880.0 if t < 0.4 else 660.0) * t)) * 0.22)
 
 
-static func _sound(id: String, seconds: float, loops: bool, wave: Callable) -> AudioStreamWAV:
+## Il suono `id`, lungo `seconds`: `wave` dà il volume (da -1 a 1) a ogni istante. Si genera la prima
+## volta che serve.
+static func sound(id: String, seconds: float, loops: bool, wave: Callable) -> AudioStreamWAV:
 	if _made.has(id):
 		return _made[id]
 	var samples := int(RATE * seconds)
@@ -61,12 +63,12 @@ static func _sound(id: String, seconds: float, loops: bool, wave: Callable) -> A
 	data.resize(samples * 2)
 	for i in samples:
 		data.encode_s16(i * 2, int(clampf(wave.call(float(i) / RATE), -1.0, 1.0) * 30000.0))
-	var sound := AudioStreamWAV.new()
-	sound.format = AudioStreamWAV.FORMAT_16_BITS
-	sound.mix_rate = RATE
-	sound.data = data
+	var made := AudioStreamWAV.new()
+	made.format = AudioStreamWAV.FORMAT_16_BITS
+	made.mix_rate = RATE
+	made.data = data
 	if loops:
-		sound.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		sound.loop_end = samples
-	_made[id] = sound
-	return sound
+		made.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		made.loop_end = samples
+	_made[id] = made
+	return made

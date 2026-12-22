@@ -4,8 +4,8 @@ extends RefCounted
 ## finché lo scontrino non viene strappato: se esci prima, lo ritrovi al rientro.
 ## Sa quali righe stampare e in che ordine (`lines`); come si stampano lo decide lo scontrino.
 ## L'incasso del veicolo è quello dall'ultimo resoconto: si vende di sera, quindi entra nello
-## scontrino della sera dopo. I gruppi che dipendono da sistemi non ancora fatti (clienti,
-## asta, Bustine d'oro, tendenze) restano vuoti finché nessuno li riempie, e i gruppi vuoti non si stampano.
+## scontrino della sera dopo; quello dei clienti e dell'asta illegale è della giornata appena
+## finita. I gruppi che dipendono da sistemi non ancora fatti (Bustine d'oro, tendenze) restano vuoti finché nessuno li riempie, e i gruppi vuoti non si stampano.
 
 ## Che riga è: titoletto del gruppo, riga normale, riga doppia sopra il totale, TOTALE,
 ## riquadro a stelle degli eventi speciali, saluto in fondo.
@@ -23,6 +23,8 @@ var day := 1
 ## BOTTINO: bustine buttate nello Scivolo oggi, e box.
 var packs_home := 0
 var boxes_home := 0
+## Bustine portate nel Deposito dalla Banda (§3.8 C), a parte dalle tue.
+var gang_packs := 0
 ## INCASSI, in centesimi: veicolo, clienti, asta illegale (§5.4); speso al bancone (§3.5).
 var vehicle_income := 0
 var customers_income := 0
@@ -30,6 +32,8 @@ var auction_income := 0
 var spent_at_counter := 0
 ## NOTIZIE: i nomi dei negozi da cui sei stato cacciato oggi, nell'ordine delle cacciate.
 var ejected_from: Array[String] = []
+## Quanti ladri della Banda sono stati beccati oggi, tornati a mani vuote.
+var thieves_caught := 0
 ## Eventi speciali dopo l'ultimo resoconto: la carta migliore di ogni Bustina d'oro
 ## ({"card": nome, "rarity": chiave di traduzione}) e i set completati nell'album, come id
 ## ("CON"), così il nome si legge nella lingua di quando lo scontrino si stampa.
@@ -57,6 +61,8 @@ func lines() -> Array[Dictionary]:
 	out.append(_row("REPORT_PACKS_HOME", packs_home, Value.COUNT, packs_record_before))
 	if boxes_home > 0:
 		out.append(_row("REPORT_BOXES", boxes_home, Value.COUNT))
+	if gang_packs > 0:
+		out.append(_row("REPORT_GANG_PACKS", gang_packs, Value.COUNT))
 	out.append(_head("REPORT_INCOME"))
 	if vehicle_income > 0:
 		out.append(_row("REPORT_VEHICLE", vehicle_income, Value.MONEY))
@@ -70,12 +76,14 @@ func lines() -> Array[Dictionary]:
 	var line := _row("REPORT_TOTAL", total(), Value.MONEY, total_record_before)
 	line.kind = Kind.TOTAL
 	out.append(line)
-	if not ejected_from.is_empty():
+	if not ejected_from.is_empty() or thieves_caught > 0:
 		out.append(_head("REPORT_NEWS"))
-		for shop in ejected_from:
-			var line_shop := _row("REPORT_EJECTED_FROM", 0, Value.TEXT)
-			line_shop.value_text = shop
-			out.append(line_shop)
+	for shop in ejected_from:
+		var line_shop := _row("REPORT_EJECTED_FROM", 0, Value.TEXT)
+		line_shop.value_text = shop
+		out.append(line_shop)
+	if thieves_caught > 0:
+		out.append(_row("REPORT_THIEVES_CAUGHT", thieves_caught, Value.COUNT))
 	for gold in gold_packs:
 		out.append({"kind": Kind.STAR, "text": "REPORT_GOLD_PACK",
 				"detail": [gold.get("card", ""), gold.get("rarity", "")]})
@@ -109,6 +117,8 @@ func to_dict() -> Dictionary:
 		"day": day,
 		"packs_home": packs_home,
 		"boxes_home": boxes_home,
+		"gang_packs": gang_packs,
+		"thieves_caught": thieves_caught,
 		"vehicle_income": vehicle_income,
 		"customers_income": customers_income,
 		"auction_income": auction_income,
@@ -130,6 +140,10 @@ static func from_reader(saved: SaveReader) -> DayReport:
 	out.day = saved.integer("day")
 	out.packs_home = saved.integer("packs_home")
 	out.boxes_home = saved.integer("boxes_home")
+	# La Banda è arrivata dopo: i resoconti di prima non ne parlano.
+	if saved.optional("gang_packs") != null:
+		out.gang_packs = saved.integer("gang_packs")
+		out.thieves_caught = saved.integer("thieves_caught")
 	out.vehicle_income = saved.integer("vehicle_income")
 	out.customers_income = saved.integer("customers_income")
 	out.auction_income = saved.integer("auction_income")

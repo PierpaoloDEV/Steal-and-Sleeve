@@ -79,6 +79,8 @@ var supplies := {}
 var disguise_used_today := false
 ## L'ultimo flagrante è finito senza richiamo grazie allo Scontrino falso (§9.1).
 var last_catch_excused := false
+## Le Granate risucchiatutto lanciate oggi (§3.8 B): le cariche si ricaricano la mattina.
+var grenades_used_today := 0
 ## Quante volte oggi sei stato cacciato da un negozio: la prima cacciata della giornata ha la
 ## scena completa, le altre quella lampo (§4.2).
 var ejections_today := 0
@@ -109,6 +111,10 @@ var vehicle: Vehicle:
 ## Quanto ha incassato il veicolo dall'ultimo resoconto, in centesimi: si vende di sera, quindi
 ## l'incasso entra nel resoconto della sera dopo (§5.5).
 var vehicle_income_since_report := 0
+## Il tuo negozio (§5.4): espositori e clienti, al livello del potenziamento "Il tuo negozio".
+var your_shop := YourShopSales.new()
+## La Banda (§3.8 C): i colpi di oggi dei ladri assunti, che rubano da soli dentro il tick.
+var gang := Gang.new()
 ## Il livello di Mani da prestigiatore (§6.2), da 0 (nessuno) a 4: è il livello comprato del
 ## potenziamento `Upgrades.SLEIGHT_ID`, tenuto qui perché il banco lo legge spesso.
 var sleight_level := 0
@@ -152,6 +158,11 @@ var best_day_total := 0
 ## Il resoconto della giornata appena finita, dall'inizio della sera finché lo scontrino non
 ## viene strappato (`close_report`); null se non ce n'è uno da leggere.
 var report: DayReport = null
+## L'asta illegale di stasera (§5.4), decisa a inizio sera e da guardare prima del resoconto; null
+## se non c'è o è già finita (`close_auction`).
+var auction: IllegalAuction = null
+## Il giorno dell'ultima asta illegale; 0 se non ce n'è mai stata una.
+var last_auction_day := 0
 ## Il seed della partita e il generatore casuale che ne viene (§12.2, §12.4): tutta la
 ## casualità passa da `rng`, così ricaricare non cambia la fortuna.
 var game_seed := 0
@@ -197,8 +208,10 @@ func begin_day() -> void:
 		var stock_seed := rng.randi()
 		shop.restock(stock_seed, _pick_old_set(shop.level(), shop.card_set))
 	market.begin_day(day)
+	your_shop.begin_day(rng)
 	ejections_today = 0
 	disguise_used_today = false
+	grenades_used_today = 0
 	packs_home_today = 0
 	boxes_home_today = 0
 	key_shop = -1
@@ -209,6 +222,7 @@ func begin_day() -> void:
 	bell_rung = false
 	ticks_left = day_ticks
 	phase = Phase.DAY
+	gang.begin_day(self)
 
 
 ## Fa avanzare la simulazione di un tick (1/10 di secondo di gioco): di giorno corre
@@ -227,7 +241,7 @@ func advance_tick() -> void:
 	BackroomSim.advance(layout, deposit, upgrade_level(Upgrades.UNPACKER_ID),
 			upgrade_level(Upgrades.UNPACKER_SPEED_ID), album, collector_filed, completed, market,
 			fleet, duplicator(), upgrade_level(Upgrades.ARM_SPEED_ID),
-			upgrade_level(Upgrades.OVERCLOCK_ID))
+			upgrade_level(Upgrades.OVERCLOCK_ID), your_shop)
 	sets_completed_since_report.append_array(completed)
 	collector_completed.append_array(completed)
 	match phase:
@@ -236,7 +250,10 @@ func advance_tick() -> void:
 			var first := first_day_here()
 			if first != null and first.clock_held:
 				return
+			# I clienti entrano solo di giorno, col cartello su APERTO (§5.4).
+			money += your_shop.advance_tick(rng, market)
 			ticks_left -= 1
+			gang.advance_tick(self, day_ticks - ticks_left)
 			if ticks_left <= BELL_TICKS:
 				bell_rung = true
 			if ticks_left <= 0:
@@ -306,6 +323,7 @@ func arrive_home() -> void:
 func open_shop() -> bool:
 	if phase != Phase.EVENING:
 		return false
+	close_auction()
 	day += 1
 	# La Segreta garantita vale solo la prima sera (§2.2).
 	if first_day != null:
@@ -453,6 +471,46 @@ func put_in_album(card: Card) -> AlbumResult:
 	return AlbumResult.ADDED
 
 
+## Se si possono riempire a mano gli espositori del tuo negozio (§5.4): di sera, col bancone aperto.
+func can_fill_displays() -> bool:
+	return is_evening() and your_shop.is_open()
+
+
+## Mette negli espositori la carta `card` del mazzetto (§5.4). False, senza cambiare niente, se
+## non è nel mazzetto, non è sera o gli espositori sono pieni.
+func show_card(card: Card) -> bool:
+	if not can_fill_displays() or not bundle.has(card) or not your_shop.show_card(card):
+		return false
+	bundle.erase(card)
+	return true
+
+
+## "Riempi con le più care" (§5.4): le carte più care del mazzetto vanno negli espositori finché
+## c'è posto. Restituisce quante ne sono andate; 0 se non si può.
+func fill_displays_with_priciest() -> int:
+	if not can_fill_displays():
+		return 0
+	return your_shop.fill_with_priciest(bundle, market)
+
+
+## Mette nello Scaffale sigillati (§5.4, livello 3) la prima bustina del Deposito. False, senza
+## cambiare niente, se non si può.
+func show_deposit_pack() -> bool:
+	if not can_fill_displays() or deposit.is_empty() or not your_shop.show_pack(deposit[0]):
+		return false
+	deposit.pop_front()
+	return true
+
+
+## Mette nello Scaffale sigillati il primo box del Deposito. False se non si può.
+func show_deposit_box() -> bool:
+	if not can_fill_displays() or deposit_boxes.is_empty() \
+			or not your_shop.show_box(deposit_boxes[0]):
+		return false
+	deposit_boxes.pop_front()
+	return true
+
+
 ## Il veicolo numero `index` della flotta; -1 (o un numero che non c'è) è quello che si sta
 ## caricando.
 func vehicle_at(index := -1) -> Vehicle:
@@ -543,6 +601,7 @@ func _apply_fleet_upgrades() -> void:
 	fleet.set_tier(upgrade_level(Upgrades.VEHICLE_ID))
 	fleet.set_count(1 + upgrade_level(Upgrades.SECOND_VEHICLE_ID))
 	market.copy_quality = duplicator().quality
+	your_shop.level = upgrade_level(Upgrades.YOUR_SHOP_ID)
 
 
 ## Come lavorano i Duplicatori di carte coi potenziamenti comprati (§6.8, §9.6); la fortuna
@@ -1032,6 +1091,74 @@ func vacuum_box(shop: int, spot: int) -> bool:
 	return true
 
 
+# --- la Granata risucchiatutto (§3.8 B) ---------------------------------------------------
+
+## Quante granate puoi ancora lanciare oggi.
+func grenades_left() -> int:
+	return maxi(0, Perks.grenade_charges(self) - grenades_used_today)
+
+
+## Se nel negozio `shop` si può lanciare una granata adesso: hai una carica, il negozio è aperto
+## per te e oggi non l'hai ancora granatato.
+func can_throw_grenade(shop: int) -> bool:
+	return grenades_left() > 0 and _open_for_you(shop) and not shops[shop].grenaded
+
+
+## Lancia una granata nel negozio `shop`: la carica è spesa. False, senza cambiare niente, se non
+## si può. Il bottino arriva quando si apre il vortice (`open_vortex`).
+func throw_grenade(shop: int) -> bool:
+	if not can_throw_grenade(shop):
+		return false
+	grenades_used_today += 1
+	shops[shop].grenaded = true
+	return true
+
+
+## Quanto prenderebbe adesso il vortice nel negozio `shop`. I box chiusi in vetrinetta contano solo
+## col Risucchio potenziato.
+func grenade_haul(shop: int) -> GrenadeHaul:
+	var here := shops[shop]
+	var free_boxes := here.cabinet_open or Perks.grenade_breaks_glass(self)
+	return GrenadeHaul.of(here.stock(), here.box_stock() if free_boxes else 0,
+			Perks.grenade_radius(self), here.data.size.x * here.data.size.y)
+
+
+## Si apre il vortice nel negozio `shop`: bustine e box vanno dritti nel Deposito dallo Scivolo,
+## senza passare dalle tasche. `pack_order` e `box_order` sono i posti dal più vicino al vortice:
+## si prendono i primi. Restituisce quelli presi: `{"packs": [posto…], "boxes": [posto…]}`.
+func open_vortex(shop: int, pack_order: Array[int], box_order: Array[int]) -> Dictionary:
+	var here := shops[shop]
+	var haul := grenade_haul(shop)
+	var packs := pack_order.filter(here.has_pack).slice(0, haul.packs)
+	var taken_boxes := box_order.filter(here.has_box).slice(0, haul.boxes)
+	for spot: int in packs:
+		deposit.append(here.take(spot))
+	for spot: int in taken_boxes:
+		deposit_boxes.append(here.take_box(spot))
+	if not taken_boxes.is_empty() and not here.cabinet_open:
+		# Il vetro è rotto: la chiave non serve più.
+		here.cabinet_open = true
+		if key_shop == shop:
+			put_back_key()
+	packs_home_today += packs.size()
+	boxes_home_today += taken_boxes.size()
+	if first_day_here() != null:
+		first_day_here().release_clock()
+	return {"packs": packs, "boxes": taken_boxes}
+
+
+## Non sei uscito in tempo dopo una granata sentita: il negozio `shop` resta chiuso per te fino a
+## domani, come dopo una cacciata ma senza richiami. Tasche e bottino della granata restano tuoi;
+## quello che avevi in mano e non hai pagato torna al suo posto. False se era già chiuso per te.
+func close_for_grenade(shop: int) -> bool:
+	if shop < 0 or shop >= shops.size() or shops[shop].banned:
+		return false
+	for carried in unpaid_boxes(shop):
+		_return_box(carried)
+	_ban(shop)
+	return true
+
+
 # --- box, chiave e vetrinetta (§3.6) ------------------------------------------------------
 
 ## I box che si vedono: tutti, tranne quelli che stanno nel Borsone (§9.1). Si nascondono prima
@@ -1401,16 +1528,22 @@ func catch_red_handed(shop: int) -> bool:
 		return false
 	shops[shop].add_strike()
 	if shops[shop].strikes >= RunShop.MAX_STRIKES:
-		shops[shop].banned = true
 		ejections_today += 1
-		if first_day_here() != null:
-			first_day_here().release_clock()
-		ejected_today.append(shop)
-		while held != null and held_shop == shop:
-			put_back_held()
-		if key_shop == shop:
-			put_back_key()
+		_ban(shop)
 	return true
+
+
+## Il negozio `shop` chiude per te fino a domani: quello che hai in mano e non hai pagato torna al
+## suo posto.
+func _ban(shop: int) -> void:
+	shops[shop].banned = true
+	if first_day_here() != null:
+		first_day_here().release_clock()
+	ejected_today.append(shop)
+	while held != null and held_shop == shop:
+		put_back_held()
+	if key_shop == shop:
+		put_back_key()
 
 
 ## Se oggi sei stato cacciato dal negozio `shop`.
@@ -1444,6 +1577,7 @@ func to_dict() -> Dictionary:
 		"boxes_home_today": boxes_home_today,
 		"supplies": supplies.duplicate(),
 		"disguise_used_today": disguise_used_today,
+		"grenades_used_today": grenades_used_today,
 		"ejections_today": ejections_today,
 		"deposit": deposit.map(func(p: Pack) -> Dictionary: return p.to_dict()),
 		"tray": tray.map(func(c: Card) -> Dictionary: return c.to_dict()),
@@ -1459,6 +1593,8 @@ func to_dict() -> Dictionary:
 		"news_level": news_level,
 		"fleet": fleet.to_dict(),
 		"vehicle_income_since_report": vehicle_income_since_report,
+		"your_shop": your_shop.to_dict(),
+		"gang": gang.to_list(),
 		"day": day,
 		"phase": Phase.keys()[phase],
 		"day_ticks": day_ticks,
@@ -1471,6 +1607,8 @@ func to_dict() -> Dictionary:
 		"best_packs_home": best_packs_home,
 		"best_day_total": best_day_total,
 		"report": report.to_dict() if report != null else null,
+		"auction": auction.to_dict() if auction != null else null,
+		"last_auction_day": last_auction_day,
 		"seed": str(game_seed),
 		"rng_state": str(rng.state),
 		"market": market.to_dict(),
@@ -1509,6 +1647,11 @@ static func from_dict(source: Variant) -> Run:
 			data.fail()
 	if data.optional("report") != null:
 		run.report = DayReport.from_reader(data.child(data.optional("report")))
+	# L'asta illegale è arrivata dopo: i salvataggi di prima non ne hanno mai avuta una.
+	if data.optional("auction") != null:
+		run.auction = IllegalAuction.from_reader(data.child(data.optional("auction")))
+	if data.optional("last_auction_day") != null:
+		run.last_auction_day = data.integer("last_auction_day")
 	run.game_seed = data.big_integer("seed")
 	run.rng.seed = run.game_seed
 	run.rng.state = data.big_integer("rng_state")
@@ -1587,12 +1730,18 @@ static func from_dict(source: Variant) -> Run:
 		run.vehicle_income_since_report = data.integer("vehicle_income_since_report")
 	if run.fleet.vehicles.size() > 1 + run.upgrade_level(Upgrades.SECOND_VEHICLE_ID):
 		data.fail()
+	# Il tuo negozio è arrivato dopo: i salvataggi di prima hanno gli espositori vuoti.
+	if data.optional("your_shop") != null:
+		run.your_shop = YourShopSales.from_reader(data.child(data.optional("your_shop")),
+				run.upgrade_level(Upgrades.YOUR_SHOP_ID))
 	run._apply_fleet_upgrades()
 	for item in data.list("shops"):
 		var shop := RunShop.from_reader(data.child(item))
 		# Il nome non si salva: è sempre quello della lista, dal posto in città (§9.4).
 		shop.shop_name = RunShop.name_for(run.shops.size())
 		run.shops.append(shop)
+	# La Banda è arrivata dopo: i salvataggi di prima non hanno colpi in corso.
+	run.gang = Gang.from_list(data, _optional_list(data, "gang"), run.shops)
 	# Più bustine in mano e il Carrello sono arrivati coi potenziamenti del giocatore: i
 	# salvataggi di prima hanno al massimo una bustina in mano, con negozio e posto a parte.
 	if data.optional("held_items") != null:
@@ -1629,6 +1778,9 @@ static func from_dict(source: Variant) -> Run:
 		data.fail()
 	if data.optional("disguise_used_today") != null:
 		run.disguise_used_today = data.boolean("disguise_used_today")
+	# La Granata è arrivata dopo: i salvataggi di prima non ne hanno lanciate.
+	if data.optional("grenades_used_today") != null:
+		run.grenades_used_today = data.integer("grenades_used_today")
 	run.pocket_slots = maxi(run.pocket_slots, Perks.pocket_slots(run))
 	# Il primo giorno è arrivato col Foglietto: i salvataggi di prima non hanno né Foglietto
 	# né aiuti.
@@ -1652,10 +1804,13 @@ static func from_dict(source: Variant) -> Run:
 	if data.broken or run.day < 1 or run.city < 1 or run.money < 0 or run.pocket_slots < 0 \
 			or run.vehicle_income_since_report < 0:
 		return null
+	if run.last_auction_day < 0 or run.last_auction_day > run.day \
+			or (run.auction != null and run.phase != Phase.EVENING):
+		return null
 	for item in run.held_items:
 		if item.shop < 0 or item.shop >= run.shops.size() or item.shop != run.held_shop:
 			return null
-	if run.key_shop < -1 or run.key_shop >= run.shops.size() or run.boxes_home_today < 0 \
+	if run.grenades_used_today < 0 or run.key_shop < -1 or run.key_shop >= run.shops.size() or run.boxes_home_today < 0 \
 			or run.boxes.any(func(c: CarriedBox) -> bool:
 				return c.shop < 0 or c.shop >= run.shops.size() or c.spot < 0):
 		return null
@@ -1695,7 +1850,36 @@ func _stranded() -> void:
 func _begin_evening() -> void:
 	ticks_left = 0
 	phase = Phase.EVENING
+	_hold_auction()
 	report = _make_report()
+
+
+## Stasera bussano gli incappucciati (§5.4)? Se sì la carta lascia gli espositori e com'è andata è
+## già deciso; i soldi arrivano quando la scena finisce (`close_auction`). La fortuna viene dal
+## seed della partita e dal giorno, non da `rng`: rifare la giornata non cambia la sera.
+func _hold_auction() -> void:
+	auction = null
+	var card := IllegalAuction.wanted(your_shop.cards, market)
+	if card == null or not IllegalAuction.far_enough(day, last_auction_day):
+		return
+	var dice := RandomNumberGenerator.new()
+	dice.seed = hash([game_seed, city, day, "auction"])
+	if dice.randf() >= IllegalAuction.EVENING_CHANCE:
+		return
+	your_shop.cards.erase(card)
+	auction = IllegalAuction.hold(card, market.price(card), dice)
+	last_auction_day = day
+
+
+## L'asta di stasera è finita: gli incappucciati pagano. Restituisce quanto, in centesimi; 0,
+## senza cambiare niente, se non c'è un'asta.
+func close_auction() -> int:
+	if auction == null:
+		return 0
+	var paid := auction.final_price()
+	money += paid
+	auction = null
+	return paid
 
 
 ## Lo scontrino è stato strappato: il resoconto è letto e non ricompare più.
@@ -1710,9 +1894,15 @@ func _make_report() -> DayReport:
 	out.day = day
 	out.packs_home = packs_home_today
 	out.boxes_home = boxes_home_today
+	# Le bustine della Banda hanno la loro riga: quelle portate a casa, e il record, sono solo tue.
+	out.thieves_caught = gang.caught_count()
+	out.gang_packs = gang.deliver(self, deposit)
 	out.spent_at_counter = spent_at_counter_today
 	out.vehicle_income = vehicle_income_since_report
 	vehicle_income_since_report = 0
+	out.customers_income = your_shop.take_income()
+	if auction != null:
+		out.auction_income = auction.final_price()
 	out.sets_completed = sets_completed_since_report.duplicate()
 	sets_completed_since_report.clear()
 	for shop in ejected_today:

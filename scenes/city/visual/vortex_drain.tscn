@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/vortex_drain.gdshader" id="1_drain"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_drain"]
+shader = ExtResource("1_drain")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_whirl"]
+material = SubResource("ShaderMaterial_drain")
+size = Vector2(2, 2)
+
+[node name="Drain" type="Node3D"]
+editor_description = "Il vortice della Granata risucchiatutto con raggio 8 e 12 m (§3.8 B): lo Sciacquone, un gorgo sul pavimento. L'origine è a terra, al centro; è largo 1 m di raggio e lo ingrandisce `Vortex`."
+
+[node name="Whirl" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_whirl")

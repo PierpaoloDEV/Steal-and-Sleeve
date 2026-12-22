@@ -84,3 +84,14 @@ func test_records_sit_on_the_packs_and_total_rows() -> void:
 func test_without_records_no_row_has_one() -> void:
 	for line in DayReport.new().lines():
 		assert_int(line.get("record_before", DayReport.NO_RECORD)).is_equal(DayReport.NO_RECORD)
+
+
+func test_the_gang_has_its_own_rows() -> void:
+	var report := DayReport.new()
+	report.packs_home = 12
+	report.gang_packs = 36
+	report.thieves_caught = 2
+	assert_array(_texts(report)).contains_exactly([
+		"REPORT_LOOT", "REPORT_PACKS_HOME", "REPORT_GANG_PACKS", "REPORT_INCOME", "", "REPORT_TOTAL",
+		"REPORT_NEWS", "REPORT_THIEVES_CAUGHT", "REPORT_THANKS",
+	])

@@ -36,6 +36,12 @@ var old_set: CardSetData
 ## Oggi le vetrinette sono state aperte, con la chiave o col Grimaldello: restano aperte fino a
 ## domattina.
 var cabinet_open := false
+## Oggi qui è già stata lanciata una Granata risucchiatutto (§3.8 B): se ne lancia una al giorno.
+var grenaded := false
+
+## Quante volte gli scaffali sono cambiati: la scena si rimette in pari anche se una bustina va via e
+## un'altra torna nello stesso momento. Non si salva.
+var shelf_changes := 0
 
 var _on_shelf := PackedByteArray()
 ## I posti delle vetrinette che hanno ancora il box.
@@ -127,12 +133,14 @@ func pack_at(spot: int) -> Pack:
 ## `has_pack`.
 func take(spot: int) -> Pack:
 	_on_shelf[spot] = 0
+	shelf_changes += 1
 	return pack_at(spot)
 
 
 ## Rimette la bustina al posto `spot`, rimasto vuoto quando è stata afferrata.
 func put_back(spot: int) -> void:
 	_on_shelf[spot] = 1
+	shelf_changes += 1
 
 
 ## Box ancora nelle vetrinette.
@@ -186,6 +194,7 @@ func restock(p_stock_seed: int, p_old_set: CardSetData = null) -> void:
 	_on_shelf.fill(1)
 	_boxes.fill(1)
 	cabinet_open = false
+	grenaded = false
 
 
 ## Il negozio sale al livello di `new_data` (§9.4): più grande, con più scaffali, e vende il
@@ -215,6 +224,7 @@ func to_dict() -> Dictionary:
 		"on_shelf": "".join(Array(_on_shelf).map(func(b: int) -> String: return str(b))),
 		"boxes": "".join(Array(_boxes).map(func(b: int) -> String: return str(b))),
 		"cabinet_open": cabinet_open,
+		"grenaded": grenaded,
 		"stock_seed": str(stock_seed),
 		"card_set": card_set.id if card_set != null else "",
 		"old_set": old_set.id if old_set != null else "",
@@ -257,6 +267,9 @@ static func from_reader(saved: SaveReader) -> RunShop:
 	if saved.optional("boxes") != null:
 		_read_spots(saved, "boxes", shop._boxes)
 		shop.cabinet_open = saved.boolean("cabinet_open")
+	# La Granata è arrivata dopo: nei salvataggi di prima non è stata lanciata.
+	if saved.optional("grenaded") != null:
+		shop.grenaded = saved.boolean("grenaded")
 	return shop
 
 

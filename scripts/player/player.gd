@@ -64,6 +64,8 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var _ray: RayCast3D = $Head/Camera/InteractRay
 ## L'Aspiratore a spalla (§3.8 A): si usa col tasto destro, se ce l'hai.
 @onready var vacuum: Vacuum = $Head/Camera/Vacuum
+## La mira della Granata risucchiatutto (§3.8 B).
+@onready var grenade_aim: GrenadeAim = $GrenadeAim
 
 
 func _ready() -> void:
@@ -111,6 +113,11 @@ func eyes() -> Vector3:
 ## Dove guarda, nel mondo.
 func look_direction() -> Vector3:
 	return -_head.global_basis.z
+
+
+## La camera della prima persona.
+func camera() -> Camera3D:
+	return $Head/Camera
 
 
 ## Se sta rubando: la barra del furto sulla bustina mirata si sta riempiendo, o sta aspirando.
@@ -184,6 +191,7 @@ func lock() -> void:
 	velocity = Vector3.ZERO
 	is_sprinting = false
 	cancel_steal()
+	grenade_aim.cancel()
 	_hidden.clear()
 	if focused != null:
 		focused = null
@@ -240,6 +248,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, target.x, ACCELERATION * delta)
 	velocity.z = move_toward(velocity.z, target.z, ACCELERATION * delta)
 	move_and_slide()
+	grenade_aim.update()
 
 	_update_focus()
 	vacuum.update(delta, self)

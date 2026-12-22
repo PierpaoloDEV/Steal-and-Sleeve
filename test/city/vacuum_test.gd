@@ -296,3 +296,22 @@ func test_the_hud_shows_the_bag_beside_the_pockets() -> void:
 	await _runner.simulate_frames(2)
 	assert_bool(hud.shows_full()).is_true()
 	TranslationServer.set_locale(locale)
+
+
+## Aspirare non rimette in pari tutto il negozio a ogni bustina; se però un ladro della Banda ne
+## prende una nello stesso momento (§3.8 C), il negozio se ne accorge.
+func test_a_thief_taking_a_pack_while_you_suck_is_still_noticed() -> void:
+	await _open()
+	await _face_pack(2)
+	_suck(0.55)
+	assert_int(_run.pockets.size()).is_equal(1)
+	assert_array(_shop._shown_state).is_equal(_shop._run_state())
+	var far := _run.shops[0].filled_spots()[-1]
+	_run.shops[0].take(far)
+	_suck(0.5)
+	assert_int(_run.pockets.size()).is_equal(2)
+	assert_array(_shop._shown_state).is_not_equal(_shop._run_state())
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_bool(_shop.pack_body(far).visible).is_false()
+	assert_int(_shop.visible_packs()).is_equal(_run.shops[0].stock())

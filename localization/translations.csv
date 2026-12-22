@@ -35,6 +35,7 @@ REPORT_TITLE,resoconto del giorno %d,report for day %d,resumen del día %d,compt
 REPORT_LOOT,BOTTINO,LOOT,BOTÍN,BUTIN,BEUTE,ESPÓLIO
 REPORT_PACKS_HOME,Bustine portate a casa,Packs brought home,Sobres llevados a casa,Boosters rapportés,Booster heimgebracht,Pacotes levados para casa
 REPORT_BOXES,Box,Boxes,Cajas,Boîtes,Displays,Caixas
+REPORT_GANG_PACKS,Portate dalla Banda,Brought by the Gang,Traídos por la Banda,Rapportés par la Bande,Von der Bande gebracht,Trazidos pela Gangue
 REPORT_INCOME,INCASSI,TAKINGS,INGRESOS,RECETTES,EINNAHMEN,RECEITAS
 REPORT_VEHICLE,Veicolo,Vehicle,Vehículo,Véhicule,Fahrzeug,Veículo
 REPORT_CUSTOMERS,Clienti,Customers,Clientes,Clients,Kunden,Clientes
@@ -43,6 +44,7 @@ REPORT_SPENT_AT_COUNTER,Speso al bancone,Spent at the counter,Gastado en el most
 REPORT_TOTAL,TOTALE,TOTAL,TOTAL,TOTAL,GESAMT,TOTAL
 REPORT_NEWS,NOTIZIE,NEWS,NOTICIAS,NOUVELLES,NEUIGKEITEN,NOTÍCIAS
 REPORT_EJECTED_FROM,Cacciato da,Thrown out of,Expulsado de,Chassé de,Rausgeworfen aus,Expulso de
+REPORT_THIEVES_CAUGHT,Ladri beccati,Thieves caught,Ladrones pillados,Voleurs attrapés,Erwischte Diebe,Ladrões pegos
 REPORT_GOLD_PACK,BUSTINA D'ORO!,GOLDEN PACK!,¡SOBRE DE ORO!,BOOSTER EN OR !,GOLDENER BOOSTER!,PACOTE DE OURO!
 REPORT_SET_COMPLETED,SET COMPLETATO,SET COMPLETED,SET COMPLETADO,SET COMPLÉTÉ,SET KOMPLETT,SET COMPLETO
 REPORT_TRENDING,IN TENDENZA,TRENDING,EN TENDENCIA,TENDANCES,IM TREND,EM ALTA
@@ -211,3 +213,26 @@ BENCH_ONLY_BOXES,Bustine finite: alzati e apri un box,No packs left: stand up an
 LOAD_BOX,Carica un box dal deposito,Load a box from storage,Cargar una caja del depósito,Charger une boîte du dépôt,Ein Display aus dem Lager aufladen,Carregar uma caixa do depósito
 LOAD_BOX_NOTE,[%s] un box,[%s] a box,[%s] una caja,[%s] une boîte,[%s] ein Display,[%s] uma caixa
 DEPART_CONFIRM_BOXES,"A bordo: %d carte, %d bustine e %d box sigillati. Valore stimato: %s. Partire a vendere?","On board: %d cards, %d sealed packs and %d sealed boxes. Estimated value: %s. Go and sell?","A bordo: %d cartas, %d sobres y %d cajas cerrados. Valor estimado: %s. ¿Ir a vender?","À bord : %d cartes, %d boosters et %d boîtes scellés. Valeur estimée : %s. Partir vendre ?","An Bord: %d Karten, %d versiegelte Packs und %d Displays. Geschätzter Wert: %s. Losfahren und verkaufen?","A bordo: %d cartas, %d pacotes e %d caixas lacrados. Valor estimado: %s. Partir para vender?"
+FILL_DISPLAYS,Riempi gli espositori,Fill the displays,Llenar los expositores,Remplir les présentoirs,Vitrinen befüllen,Encher os expositores
+DISPLAYS_TITLE,Gli espositori del negozio,Your shop's displays,Los expositores de la tienda,Les présentoirs de la boutique,Die Vitrinen deines Ladens,Os expositores da loja
+DISPLAYS_CARDS,Carte in mostra: %d / %d,Cards on show: %d / %d,Cartas expuestas: %d / %d,Cartes exposées : %d / %d,Ausgestellte Karten: %d / %d,Cartas expostas: %d / %d
+DISPLAYS_SEALED,Scaffale sigillati: %d / %d posti,Sealed shelf: %d / %d spots,Estante de sellados: %d / %d huecos,Étagère scellés : %d / %d places,Regal für Versiegeltes: %d / %d Plätze,Prateleira de lacrados: %d / %d lugares
+DISPLAYS_FILL_PRICIEST,Riempi con le più care,Fill with the priciest,Llenar con las más caras,Remplir avec les plus chères,Mit den teuersten füllen,Encher com as mais caras
+DISPLAYS_ADD_PACK,Metti una bustina (%d),Add a pack (%d),Poner un sobre (%d),Mettre un booster (%d),Ein Pack hinstellen (%d),Pôr um pacote (%d)
+DISPLAYS_ADD_BOX,Metti un box (%d),Add a box (%d),Poner una caja (%d),Mettre une boîte (%d),Ein Display hinstellen (%d),Pôr uma caixa (%d)
+DISPLAYS_NO_BUNDLE,"Il mazzetto è vuoto: prendilo dal vassoio del banco.","Your bundle is empty: take it from the workbench tray.","El montón está vacío: cógelo de la bandeja del banco.","La pile est vide : prends-la sur le plateau de l'établi.","Der Stapel ist leer: Nimm ihn aus der Ablage der Werkbank.","O maço está vazio: pegue-o na bandeja da bancada."
+AUCTION_TITLE,Asta illegale,Illegal auction,Subasta ilegal,Enchère illégale,Illegale Auktion,Leilão ilegal
+AUCTION_START,si parte dal mercato,starting at market price,se parte del mercado,départ au prix du marché,Start zum Marktpreis,começa no preço de mercado
+AUCTION_RAISE,rilancio n. %d,raise no. %d,puja n.º %d,surenchère n° %d,Gebot Nr. %d,lance n.º %d
+AUCTION_SOLD,VENDUTA!,SOLD!,¡VENDIDA!,VENDUE !,VERKAUFT!,VENDIDA!
+AUCTION_FASTER,[%s] più veloce,[%s] faster,[%s] más rápido,[%s] plus vite,[%s] schneller,[%s] mais rápido
+GRENADE_AIM_HAUL,Bustine: %d,Packs: %d,Sobres: %d,Boosters : %d,Packs: %d,Pacotes: %d
+GRENADE_AIM_HEARD,Ti sentiranno: %d su %d,They will hear you: %d of %d,Te oirán: %d de %d,On t'entendra : %d sur %d,Dich hören: %d von %d,Vão ouvir você: %d de %d
+GRENADE_NOBODY,Non ti sentirà nessuno,Nobody will hear you,No te oirá nadie,Personne ne t'entendra,Niemand wird dich hören,Ninguém vai ouvir você
+GRENADE_CHARGES,Granate di oggi: %d su %d,Grenades today: %d of %d,Granadas de hoy: %d de %d,Grenades du jour : %d sur %d,Granaten heute: %d von %d,Granadas de hoje: %d de %d
+GRENADE_CANCEL,[%s] lascia perdere,[%s] never mind,[%s] déjalo,[%s] laisser tomber,[%s] doch nicht,[%s] deixa pra lá
+GRENADE_OUTSIDE,Lanciala dentro un negozio,Throw it inside a shop,Lánzala dentro de una tienda,Lance-la dans une boutique,Wirf sie in einen Laden,Jogue dentro de uma loja
+GRENADE_EMPTY,Granate finite: si ricaricano domattina,No grenades left: they recharge tomorrow morning,Sin granadas: se recargan mañana por la mañana,Plus de grenades : elles se rechargent demain matin,Keine Granaten mehr: morgen früh gibt es neue,Sem granadas: recarregam amanhã de manhã
+GRENADE_USED_HERE,Qui l'hai già lanciata oggi,You already threw one here today,Hoy ya lanzaste una aquí,Tu en as déjà lancé une ici aujourd'hui,Hier hast du heute schon eine geworfen,Você já jogou uma aqui hoje
+GRENADE_DONE,+%d bustine nello Scivolo,+%d packs in the Chute,+%d sobres en el Tobogán,+%d boosters dans la Goulotte,+%d Packs in der Rutsche,+%d pacotes no Escorregador
+SIREN_RUN,Scappa! La saracinesca chiude tra %d s,Run! The shutter closes in %d s,¡Corre! La persiana se cierra en %d s,File ! Le rideau se ferme dans %d s,Lauf! Das Rolltor schließt in %d s,Corra! A porta de aço fecha em %d s

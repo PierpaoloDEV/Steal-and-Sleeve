@@ -52,7 +52,10 @@ const NAMED := {
 	CHUTE: [],
 	SIGN: ["Inside", "Outside"],
 	BUILDING: ["ChuteSpot", "SignSpot", "HomeSpot", "InteriorMin", "InteriorMax",
-			"WorkbenchSpot", "LecternSpot", "BackroomSpot"],
+			"WorkbenchSpot", "LecternSpot", "BackroomSpot", "DisplaySpot0", "DisplaySpot11",
+			"SealedSpot", "ClerkSpot", "CounterFront", "NamePlateSpot", "DoorInside", "DoorOutside",
+			"DecorSpot", "AuctionSpot0", "AuctionSpot1", "AuctionSpot2", "AuctionCardSpot",
+			"AuctionViewSpot", "AuctionLookSpot"],
 	OLD_EDITIONS: ["Words"],
 	BOX: ["Mesh"],
 	KEY: ["Mesh"],
@@ -66,6 +69,26 @@ const NAMED := {
 	PICKUP: ["Bed", "Bed/Cargo", "Cab", "StatusSpot"],
 	WORKBENCH: ["Table", "Tray", "CrateSpot", "TraySpot", "ViewSpot", "LookSpot", "StandSpot"],
 	STUDIO: ["Parts", "Creature", "Camera", "WorldEnvironment"],
+	"res://scenes/home/visual/display_case.tscn": ["Stand", "Cards", "CardSpot0", "CardSpot19",
+			"BrowseSpot"],
+	"res://scenes/home/visual/sealed_shelf.tscn": ["Stand", "PackSpot0", "PackSpot19", "BoxSpot0",
+			"BoxSpot3", "BrowseSpot"],
+	"res://scenes/home/visual/your_shop_decor.tscn": ["NeonSign", "Luxury", "Boutique"],
+	"res://scenes/home/visual/name_plate.tscn": ["Words"],
+	"res://scenes/home/visual/auction_stand.tscn": ["Card"],
+	"res://scenes/city/visual/grenade.tscn": ["Body"],
+	"res://scenes/city/visual/shutter.tscn": ["Roll", "Slats/Slat0", "Slats/Slat10"],
+	"res://scenes/city/visual/vortex_tornado.tscn": ["Outer", "Inner"],
+	"res://scenes/city/visual/vortex_drain.tscn": ["Whirl"],
+	"res://scenes/city/visual/vortex_black_hole.tscn": ["Void", "Ring"],
+	"res://scenes/npc/visual/hooded_model.tscn": ["Model", "AnimationTree", "Head", "Bid",
+			"Model/armature/Skeleton3D/Hood/Rim0", "Model/armature/Skeleton3D/Hood/Rim1",
+			"Model/armature/Skeleton3D/Hood/Rim2"],
+	"res://scenes/npc/visual/thief_model.tscn": ["Model", "AnimationTree", "Head", "Hand"],
+	"res://scenes/npc/visual/customer_model.tscn": ["Model", "AnimationTree", "Head", "Hand",
+			"Model/armature/Skeleton3D/Looks/Cap", "Model/armature/Skeleton3D/Looks/Beanie",
+			"Model/armature/Skeleton3D/Looks/TopHat", "Model/armature/Skeleton3D/Looks/Shades",
+			"Model/armature/Skeleton3D/Carry/Bag", "MarkSpot", "BubbleSpot"],
 }
 const SHOP_NAMED := {
 	"interior_scene": ["Floor", "Lamp"],
@@ -163,6 +186,16 @@ func test_door_hinges_at_its_origin() -> void:
 	assert_float(box.position.y).is_equal_approx(0.0, EPS)
 	assert_float(box.end.x).is_equal_approx(0.0, EPS)
 	assert_float(box.size.x).is_between(1.0, 1.4)
+
+
+## La saracinesca è disegnata chiusa: copre tutta la porta (§3.8 B).
+func test_shutter_covers_the_door() -> void:
+	var slats := _instance("res://scenes/city/visual/shutter.tscn").get_node("Slats") as Node3D
+	var box := _aabb(slats)
+	assert_int(slats.get_child_count()).is_equal(roundi(Shutter.HEIGHT / Shutter.SLAT))
+	assert_float(box.position.y).is_equal_approx(0.0, EPS)
+	assert_float(box.end.y).is_equal_approx(Shutter.HEIGHT, EPS)
+	assert_float(box.size.x).is_greater_equal(Shop.DOOR_WIDTH)
 
 
 func test_counter_fits_its_footprint() -> void:

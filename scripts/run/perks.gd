@@ -49,6 +49,16 @@ const VACUUM_RATES: Array[float] = [2.0, 4.0, 8.0, 15.0]
 const VACUUM_BAGS: Array[int] = [10, 25, 60, 150, 400]
 ## Quante volte più in fretta sale il sospetto in periferia mentre aspiri, col Silenziatore meno.
 const VACUUM_NOISES: Array[float] = [3.0, 2.0, 1.5]
+## La Granata risucchiatutto (§3.8 B), livello per livello: raggio del vortice in metri, cariche al
+## giorno e fin dove la sentono commessi e controllori (all'inizio tutto il negozio, alla fine
+## nessuno).
+const GRENADE_RADII: Array[float] = [3.0, 5.0, 8.0, 12.0, 18.0]
+const GRENADE_CHARGES: Array[int] = [1, 2, 3, 5, 8, 12]
+const GRENADE_HEARD_FROM: Array[float] = [INF, 12.0, 8.0, 4.0, 0.0]
+## La Banda (§3.8 C): bustine al minuto di ogni ladro con la Banda addestrata, e la probabilità che
+## in una giornata si faccia beccare con la Banda furtiva.
+const THIEF_RATES: Array[int] = [3, 6, 10, 15]
+const THIEF_CAUGHT_CHANCES: Array[float] = [0.20, 0.10, 0.05]
 
 
 ## Quanti secondi dura la barra del furto: 0,8 s meno il 15% per ogni livello di Mani veloci,
@@ -183,6 +193,52 @@ static func vacuum_noise(run: Run) -> float:
 ## Se il Bocchettone largo aspira anche i box.
 static func vacuums_boxes(run: Run) -> bool:
 	return has_vacuum(run) and _level(run, "vacuum_wide") > 0
+
+
+## Se hai la Granata risucchiatutto (§3.8 B).
+static func has_grenade(run: Run) -> bool:
+	return _level(run, "grenade") > 0
+
+
+## Il raggio del vortice, in metri; 0 senza granata.
+static func grenade_radius(run: Run) -> float:
+	return GRENADE_RADII[_level(run, "grenade_radius")] if has_grenade(run) else 0.0
+
+
+## Quante granate si lanciano al giorno; 0 senza.
+static func grenade_charges(run: Run) -> int:
+	return GRENADE_CHARGES[_level(run, "grenade_charges")] if has_grenade(run) else 0
+
+
+## Fin dove si sente la granata, in metri: ovunque senza Granata silenziosa, 0 se non la sente
+## nessuno.
+static func grenade_heard_from(run: Run) -> float:
+	return GRENADE_HEARD_FROM[_level(run, "grenade_silent")]
+
+
+## Se il Risucchio potenziato rompe il vetro delle vetrinette chiuse e prende anche i loro box.
+static func grenade_breaks_glass(run: Run) -> bool:
+	return _level(run, "grenade_power") > 0
+
+
+## Quanti ladri hai assunto (§3.8 C).
+static func thieves(run: Run) -> int:
+	return _level(run, "thief")
+
+
+## Quante bustine al minuto ruba ogni ladro.
+static func thief_rate(run: Run) -> int:
+	return THIEF_RATES[_level(run, "gang_training")]
+
+
+## La probabilità che un ladro si faccia beccare in una giornata.
+static func thief_caught_chance(run: Run) -> float:
+	return THIEF_CAUGHT_CHANCES[_level(run, "gang_stealth")]
+
+
+## Se col Capobanda ogni ladro ha la sua mini-granata al giorno.
+static func has_gang_leader(run: Run) -> bool:
+	return _level(run, "gang_leader") > 0
 
 
 static func _level(run: Run, id: String) -> int:

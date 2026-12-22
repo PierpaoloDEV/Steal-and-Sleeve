@@ -68,6 +68,10 @@ func test_level_two_has_a_wanderer_among_the_shelves() -> void:
 func test_the_wanderer_walks_his_round_at_his_pace() -> void:
 	await _open(load(LEVEL_2))
 	var clerk := _shop.clerks[0]
+	# Dado fisso: a caso può tornare indietro così spesso da non vedere quattro scaffali in 30 s.
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 49
+	clerk.patrol = WandererPatrol.new(clerk.patrol.stops, 0, dice)
 	var steps := [0]
 	clerk.stepped.connect(func() -> void: steps[0] += 1)
 	var walked := 0.0

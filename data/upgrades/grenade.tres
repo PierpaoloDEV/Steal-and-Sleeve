@@ -11,3 +11,4 @@ category = 1
 unlock_levels = PackedInt32Array(4)
 prices = PackedInt64Array(1200000)
 base_price = 1200000
+gives_keys = PackedStringArray("UPG_GRENADE_1")

@@ -91,6 +91,21 @@ UPG_VACUUM_WIDE_EFFECT,aspira anche i box (5 posti nel sacco),sucks up boxes too
 UPG_GIVES_NOISE,rumore ×%s,noise ×%s,ruido ×%s,bruit ×%s,Lärm ×%s,barulho ×%s
 UPG_GRENADE,Granata risucchiatutto,Suck-it-all grenade,Granada aspiratodo,Grenade aspire-tout,Saug-alles-Granate,Granada suga-tudo
 UPG_GRENADE_EFFECT,risucchia tutto e lo manda allo Scivolo,sucks up everything and sends it down the Chute,lo aspira todo y lo manda al Tobogán,aspire tout et l'envoie au Toboggan,saugt alles ein und schickt es in die Rutsche,suga tudo e manda para o Escorregador
+UPG_GRENADE_1,una al giorno: vortice di 3 m,one a day: a 3 m vortex,una al día: vórtice de 3 m,une par jour : vortex de 3 m,eine pro Tag: 3-m-Wirbel,uma por dia: vórtice de 3 m
+UPG_GRENADE_RADIUS,Raggio della granata,Grenade radius,Radio de la granada,Rayon de la grenade,Granatenradius,Raio da granada
+UPG_GRENADE_RADIUS_EFFECT,un vortice più grande,a bigger vortex,un vórtice más grande,un vortex plus grand,ein größerer Wirbel,um vórtice maior
+UPG_GRENADE_CHARGES,Cariche della granata,Grenade charges,Cargas de la granada,Charges de la grenade,Granatenladungen,Cargas da granada
+UPG_GRENADE_CHARGES_EFFECT,"più granate al giorno, una per negozio","more grenades a day, one per shop","más granadas al día, una por tienda","plus de grenades par jour, une par boutique","mehr Granaten pro Tag, eine pro Laden","mais granadas por dia, uma por loja"
+UPG_GRENADE_POWER,Risucchio potenziato,Power suction,Succión potenciada,Aspiration renforcée,Verstärkter Sog,Sucção reforçada
+UPG_GRENADE_POWER_EFFECT,rompe il vetro e prende anche i box chiusi a chiave,breaks the glass and takes the locked boxes too,rompe el cristal y se lleva también las cajas bajo llave,brise la vitre et prend aussi les boîtes sous clé,zerbricht das Glas und nimmt auch die verschlossenen Displays,quebra o vidro e leva também as caixas trancadas
+UPG_GRENADE_SILENT,Granata silenziosa,Silent grenade,Granada silenciosa,Grenade silencieuse,Leise Granate,Granada silenciosa
+UPG_GRENADE_SILENT_EFFECT,la sentono in meno,fewer people hear it,la oye menos gente,moins de gens l'entendent,weniger Leute hören sie,menos gente ouve
+UPG_GRENADE_SILENT_1,si sente entro 12 m,heard within 12 m,se oye a menos de 12 m,s'entend à moins de 12 m,hörbar bis 12 m,ouve-se até 12 m
+UPG_GRENADE_SILENT_2,si sente entro 8 m,heard within 8 m,se oye a menos de 8 m,s'entend à moins de 8 m,hörbar bis 8 m,ouve-se até 8 m
+UPG_GRENADE_SILENT_3,si sente entro 4 m,heard within 4 m,se oye a menos de 4 m,s'entend à moins de 4 m,hörbar bis 4 m,ouve-se até 4 m
+UPG_GRENADE_SILENT_4,non la sente nessuno,nobody hears it,no la oye nadie,personne ne l'entend,niemand hört sie,ninguém ouve
+UPG_GIVES_RADIUS,raggio %s m,%s m radius,radio de %s m,rayon de %s m,%s m Radius,raio de %s m
+UPG_GIVES_PER_DAY,%s al giorno,%s a day,%s al día,%s par jour,%s pro Tag,%s por dia
 UPG_EARLY_ALARM,Sveglia presto,Early alarm,Madrugar,Réveil matinal,Früh aufstehen,Acordar cedo
 UPG_EARLY_ALARM_EFFECT,+30 s alla giornata,+30 s to the day,+30 s a la jornada,+30 s à la journée,+30 s pro Tag,+30 s no dia
 UPG_THURSDAY_SALE,Saldi del giovedì,Thursday sale,Rebajas del jueves,Soldes du jeudi,Donnerstagsrabatt,Liquidação de quinta
@@ -99,6 +114,15 @@ UPG_TIP_OFF,Soffiata,Tip-off,Chivatazo,Tuyau,Tipp,Dica quente
 UPG_TIP_OFF_EFFECT,sai dov'è la chiave di un negozio,you know where a shop's key is,sabes dónde está la llave de una tienda,tu sais où est la clé d'une boutique,"weißt, wo der Schlüssel eines Ladens ist",sabe onde está a chave de uma loja
 UPG_THIEF,Assumi un ladro,Hire a thief,Contrata a un ladrón,Engage un voleur,Heuer einen Dieb an,Contrate um ladrão
 UPG_THIEF_EFFECT,ruba da solo nei negozi aperti,steals on their own in open shops,roba solo en las tiendas abiertas,vole seul dans les boutiques ouvertes,klaut allein in offenen Läden,rouba sozinho nas lojas abertas
+UPG_GANG_TRAINING,Banda addestrata,Trained gang,Banda entrenada,Bande entraînée,Trainierte Bande,Gangue treinada
+UPG_GANG_TRAINING_EFFECT,ogni ladro ruba più in fretta,every thief steals faster,cada ladrón roba más rápido,chaque voleur vole plus vite,jeder Dieb klaut schneller,cada ladrão rouba mais rápido
+UPG_GANG_STEALTH,Banda furtiva,Stealthy gang,Banda sigilosa,Bande furtive,Schleichende Bande,Gangue furtiva
+UPG_GANG_STEALTH_EFFECT,i ladri si fanno beccare meno,thieves get caught less often,pillan menos a los ladrones,les voleurs se font moins attraper,Diebe werden seltener erwischt,os ladrões são pegos menos vezes
+UPG_GANG_LEADER,Capobanda,Gang boss,Jefe de la banda,Chef de bande,Bandenboss,Chefe da gangue
+UPG_GANG_LEADER_EFFECT,una mini-granata al giorno per ogni ladro,a mini grenade a day for every thief,una minigranada al día para cada ladrón,une mini-grenade par jour pour chaque voleur,eine Mini-Granate pro Tag für jeden Dieb,uma minigranada por dia para cada ladrão
+UPG_GANG_LEADER_1,vortice di 3 m,a 3 m vortex,vórtice de 3 m,vortex de 3 m,3-m-Wirbel,vórtice de 3 m
+UPG_GIVES_PER_MINUTE,%s bustine al minuto,%s packs a minute,%s sobres por minuto,%s boosters par minute,%s Päckchen pro Minute,%s pacotes por minuto
+UPG_GIVES_CAUGHT,beccati al %s%%,caught %s%% of the time,pillados el %s%%,attrapés à %s%%,zu %s%% erwischt,pegos em %s%%
 UPG_COURIER,Corriere e droni,Courier and drones,Mensajero y drones,Coursier et drones,Kurier und Drohnen,Entregador e drones
 UPG_COURIER_EFFECT,portano il carico allo Scivolo,carry the loot to the Chute,llevan el botín al Tobogán,portent le butin au Toboggan,bringen die Beute zur Rutsche,levam o saque ao Escorregador
 UPG_COURIER_1,"in bicicletta, 75 s","by bike, 75 s","en bici, 75 s","à vélo, 75 s","mit dem Fahrrad, 75 s","de bicicleta, 75 s"

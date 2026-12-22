@@ -91,13 +91,15 @@ func test_damaged_data_gives_no_run() -> void:
 	# (run_vehicle_test), per i set completati nell'album (run_album_test) e per retrobottega e
 	# potenziamenti (run_upgrades_test), e per carrello, consumabili e Travestimento
 	# (run_perks_test), per il primo giorno (run_first_day_test) e per le regole degli
-	# smistatori smontati (programmable_sorter_test), e per box e chiave (run_boxes_test), e per
-	# il sacco dell'Aspiratore (run_vacuum_test).
+	# smistatori smontati (programmable_sorter_test), per box e chiave (run_boxes_test) e per
+	# gli espositori del tuo negozio (your_shop_test) e per l'asta illegale (illegal_auction_test)
+	# e per la Banda (gang_test), e per il sacco dell'Aspiratore (run_vacuum_test).
 	var optional := ["tray", "bundle", "album", "sleight_level", "fleet",
 			"vehicle_income_since_report", "sets_completed_since_report", "backroom_level",
 			"upgrades", "news_level", "held_items", "cart_paid", "supplies", "disguise_used_today",
 			"first_day", "parts", "layout", "sorter_memory",
-			"boxes", "key_shop", "deposit_boxes", "boxes_home_today", "bag_boxes"]
+			"boxes", "key_shop", "deposit_boxes", "boxes_home_today", "your_shop",
+			"last_auction_day", "grenades_used_today", "gang", "bag_boxes"]
 	for key in good.keys():
 		if good[key] == null or key in optional:
 			continue

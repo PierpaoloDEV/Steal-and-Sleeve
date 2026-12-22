@@ -11,7 +11,10 @@ const DIR := "res://data/upgrades/"
 const IDS: Array[String] = ["jacket", "quick_hands", "shoes", "silent_shoes", "duffel_bag",
 		"smooth_talk", "shopping_cart", "angel_face", "lockpick", "fake_receipt", "whole_shelf",
 		"magnet_gloves", "special_glasses", "rare_radar", "vacuum", "vacuum_range", "vacuum_power",
-		"vacuum_bag", "vacuum_silencer", "vacuum_wide", "grenade", "early_alarm", "thursday_sale", "tip_off", "thief", "courier",
+		"vacuum_bag", "vacuum_silencer", "vacuum_wide", "grenade",
+		"grenade_radius", "grenade_charges", "grenade_power", "grenade_silent",
+		"early_alarm", "thursday_sale", "tip_off", "thief", "gang_training",
+		"gang_stealth", "gang_leader", "courier",
 		"unpacker", "unpacker_speed", "sleight", "online_catalog", "your_shop", "vehicle",
 		"second_vehicle", "wholesale_contacts", "coin", "disguise", "new_shop", "shop_level",
 		"duplicator_chance", "duplicator_quality", "duplicator_speed", "holo_ink",
@@ -49,6 +52,8 @@ const WHOLESALE_BONUS_PER_LEVEL := 5
 ## partenza; "Potenzia un negozio" è una riga sola che si apre con un pulsante per negozio, e il
 ## suo prezzo dipende dal negozio scelto (`Run.level_up_shop`).
 const NEW_SHOP_ID := "new_shop"
+## Il tuo negozio (§5.4, §9.7): da "Apri il bancone" a Boutique, letto da `YourShopSales`.
+const YOUR_SHOP_ID := "your_shop"
 const SHOP_LEVEL_ID := "shop_level"
 
 ## Il Capannone (§6.1): da qui in poi ogni espansione ("Capannone +1…") costa ×5 la precedente.

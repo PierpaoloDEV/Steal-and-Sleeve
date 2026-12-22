@@ -364,7 +364,7 @@ bustine al giorno  = min( minuti dedicati ÷ durata di un giro × bustine per gi
 Esempio di fine partita: sacco +400 con tasche 20 (420 bustine), 15 bustine/s → 28 s per riempirlo, più ~15 s tra uscire, consegnare ai droni e rientrare: **~570 bustine al minuto** finché ci sono bustine sugli scaffali.
 
 #### B) Granata risucchiatutto (gadget)
-- La lanci dentro un negozio (tasto G, si vede l'arco di lancio). Dopo 1,5 s si apre un **vortice** per 3 s: tutte le bustine e i box liberi nel **raggio** volano dentro e vengono teletrasportati direttamente nello **Scivolo** del tuo negozio (stessa tecnologia strana dell'UFO). Non passano dalle tasche.
+- La lanci stando dentro un negozio, e deve cadere lì: tenendo premuto G si vedono l'arco di lancio e il cerchio del vortice, mollando parte, con Q si rinuncia. Dopo 1,5 s si apre un **vortice** per 3 s: tutte le bustine e i box liberi nel **raggio** volano dentro e vengono teletrasportati direttamente nello **Scivolo** del tuo negozio (stessa tecnologia strana dell'UFO). Non passano dalle tasche.
 - **L'aspetto del vortice cambia con il raggio**, così ogni potenziamento si vede:
 
   | Raggio | Vortice | Cosa si vede |
@@ -373,7 +373,7 @@ Esempio di fine partita: sacco +400 con tasche 20 (420 bustine), 15 bustine/s �
   | 8 e 12 m | **Sciacquone** | un gorgo sul pavimento le trascina a spirale verso il centro |
   | 18 m | **Buco nero** | una sfera nera con un anello di luce inghiotte tutto il negozio |
 
-- Volano via anche cartacce e cappelli dei commessi.
+- Volano via anche cartacce e cappelli dei controllori, che restano senza fino a domattina.
 - I box chiusi in vetrinetta li risucchia solo il potenziamento **Risucchio potenziato** (rompe il vetro).
 - **Il rumore decide cosa succede dopo.** All'inizio la sente tutto il negozio; la **Granata silenziosa** accorcia la distanza a cui la sentono commessi e controllori:
 
@@ -385,13 +385,13 @@ Esempio di fine partita: sacco +400 con tasche 20 (420 bustine), 15 bustine/s �
   | livello 3 | chi è entro 4 m |
   | livello 4 | nessuno |
 
-  Chi ti vede lanciarla (cono diretto) se ne accorge comunque, anche al livello 4.
+  Chi ti vede lanciarla (cono diretto) se ne accorge comunque, anche al livello 4. Se quando si apre sei già fuori, la sirena non parte.
 - **Se qualcuno la sente:** suona la **sirena**. Chi ha sentito resta di sasso per 1 s, poi ti insegue a ~5,5 m/s, e in **7 s** scende la saracinesca.
   - **Se scappi in tempo** il negozio non chiude: la sirena finisce, la saracinesca risale e puoi rientrare subito.
-  - **Se ti prendono**, o la saracinesca si chiude con te dentro, finisci fuori e il negozio resta chiuso per te fino a domani, come dopo una cacciata.
+  - **Se ti prendono**, o la saracinesca si chiude con te dentro, finisci fuori e il negozio resta chiuso per te fino a domani, come dopo una cacciata. La scena è quella lampo (§4.2); non prendi richiami e non conta come cacciata della giornata.
   - In entrambi i casi ti tieni le bustine in tasca e nel sacco, e quello che la granata ha mandato nello Scivolo. Se non riesci a scappare, il box rubato che hai in mano torna sullo scaffale.
 - **Se nessuno la sente:** niente sirena, il negozio resta aperto e puoi continuare a rubare. I commessi trovano gli scaffali vuoti e restano a bocca aperta.
-- Mentre miri, lo schermo dice quante bustine prenderai e in quanti ti sentiranno.
+- Mentre miri, lo schermo dice quante bustine prenderai e in quanti ti sentiranno. Conta solo chi **sente**: che qualcuno ti stia guardando devi accorgertene tu, come sempre (§4.1).
 - Ogni negozio si può granatare una volta al giorno.
 - Le **cariche** si ricaricano ogni mattina.
 
@@ -399,7 +399,7 @@ Esempio di fine partita: sacco +400 con tasche 20 (420 bustine), 15 bustine/s �
 
 `bustine risucchiate = scorta rimasta nel negozio × min(1, π × raggio² ÷ superficie del negozio)`
 
-(cioè la parte di negozio coperta dal vortice, al massimo tutto).
+(cioè la parte di negozio coperta dal vortice, al massimo tutto). Spariscono le bustine più vicine al vortice, fino a quel numero. Un box vale 12 bustine e si prende solo intero: il resto si prende in bustine sfuse. Al Megastore il vortice passa da un piano all'altro, quindi conta la superficie della pianta.
 
 | Potenziamento | Livelli | Costo indicativo |
 |---|---|---|
@@ -415,6 +415,8 @@ Esempi: raggio 3 m in un negozio di livello 3 → 174 × (28 ÷ 168) ≈ **29 bu
 - Assumi dei **ladri** (una tantum, senza stipendio come gli sbustatori), fino a 20.
 - Durante la giornata ogni ladro va da solo in un negozio aperto e ruba dalla sua scorta, a un ritmo fisso; a fine giornata porta tutto nel deposito.
 - Ogni ladro ha una probabilità di farsi beccare: in quel caso torna a casa a mani vuote per quel giorno.
+- Chi verrà beccato, e quando, si decide la mattina: finché non succede ruba come gli altri, poi le sue bustine tornano sugli scaffali. Il resoconto serale dice quante bustine ha portato la Banda e quanti ladri sono stati beccati (§5.5).
+- I ladri si spargono tra i negozi, anche quelli da cui sei stato cacciato; se un negozio resta vuoto passano a un altro. Si vedono nei negozi vicini a te: sono solo da guardare, commessi e controllori con loro se la vedono da soli.
 - Ruba dalla stessa scorta da cui rubi tu: se mandi la banda in un negozio e poi ci tiri una granata, la granata ne trova di meno.
 
 `bustine della banda al giorno = ladri × ritmo × durata della giornata (min) × (1 − probabilità di essere beccati)`
@@ -424,7 +426,7 @@ Esempi: raggio 3 m in un negozio di livello 3 → 174 × (28 ÷ 168) ≈ **29 bu
 | **Assumi ladro** (ognuno costa di più: 1.500 €, 2.500 €…) | +1 ladro (base: 3 bustine/min, 20% di essere beccato) |
 | **Banda addestrata** (livelli) | ritmo 3 → 6 → 10 → 15 bustine/min |
 | **Banda furtiva** (livelli) | probabilità di essere beccati 20% → 10% → 5% |
-| **Capobanda** | ogni ladro ha anche una mini-granata al giorno (raggio 3 m) |
+| **Capobanda** | ogni ladro ha anche una mini-granata al giorno (raggio 3 m): stessa formula della tua, solo bustine sfuse, senza sirena e senza occupare la tua granata in quel negozio; chi viene beccato non la lancia |
 
 Esempio di fine partita: 20 ladri × 15 bustine/min × 10 min × 95% ≈ **2.850 bustine al giorno**.
 
@@ -600,9 +602,10 @@ Un **guadagno in più**: rispetto a vendere tutto al grossista, +12–19% fino a
 
 A fine partita: 20 clienti × 2 carte × 10 minuti = **400 carte al giorno**. Con i Contatti all'ingrosso al massimo (+20%) il loro +30% vale meno: a fine partita il guadagno in più è circa +4–8%.
 
-**Riempire gli espositori.** Ognuno tiene **20 carte**; bustine e box vanno solo nello Scaffale sigillati.
+**Riempire gli espositori.** Ognuno tiene **20 carte**; bustine e box vanno solo nello Scaffale sigillati, che ha **20 posti**: una bustina ne occupa uno, un box 5, come sul veicolo. I clienti pagano bustine e box al **prezzo in negozio** (il Riccone il doppio), senza il +30%: altrimenti venderle chiuse renderebbe più che aprirle.
 - **A mano, la sera:** E sull'espositore apre il tuo **mazzetto** (§7.4); clicchi quelle da esporre, oppure **"Riempi con le più care"**.
-- **In automatico:** l'uscita **Negozio** dello smistatore e l'**Alimentatore espositori** (§6.3, §6.4).
+- **Bustine e box, a mano la sera:** dallo Scaffale sigillati si prendono dal Deposito, dalla prima.
+- **In automatico:** l'uscita **Negozio** dello smistatore e l'**Alimentatore espositori** (§6.3, §6.4), che porta negli espositori le carte e, con lo Scaffale sigillati, anche le bustine.
 - Le carte non vendute restano esposte per il giorno dopo.
 
 #### L'asta illegale
@@ -611,7 +614,10 @@ Un evento raro. A fine giornata, prima del resoconto, bussano alla porta **tre t
 - **Quando:** ogni sera c'è il **10%** di probabilità, ma mai due aste in 5 giorni: in pratica una ogni due settimane circa.
 - **Su cosa:** la carta **più cara rimasta negli espositori**, se è almeno Ultra rara. Altrimenti l'asta non parte.
 - **Come va:** si parte dal prezzo di mercato e ogni rilancio vale **+25%** sul precedente. I primi 2 rilanci ci sono sempre; dopo ognuno c'è il 75% di probabilità che ne arrivi un altro, fino a 10 in tutto.
-- Il giocatore guarda la scena e può velocizzarla, ma non decide niente. L'incasso entra nel resoconto.
+- Il giocatore guarda la scena e può velocizzarla (Spazio, 4 volte più svelta), ma non decide niente. L'incasso entra nel resoconto; i soldi arrivano in cassa a scena finita.
+- **La carta più cara deve essere lei almeno Ultra rara:** se in mostra la più cara è una Rara con una variante di valore, quella sera non bussa nessuno.
+- **È tutto deciso a inizio sera**, dal seed della partita e dal giorno: rifare la giornata o interrompere l'asta non cambia chi rilancia né il prezzo finale. "Mai due aste in 5 giorni": dopo un'asta il giorno 10 la prossima può arrivare dal 15.
+- **Come si vede:** la camera passa dietro il bancone, i tre entrano dalla porta e si mettono in fila davanti alla carta sul suo piedistallo. Li distingue il colore del bordo del cappuccio; chi rilancia ha il prezzo sopra la testa. Escono mentre si stampa lo scontrino.
 
 | Esito | La carta viene pagata |
 |---|---|
@@ -628,9 +634,9 @@ A inizio sera compare il resoconto della giornata: bustine e box portati a casa,
 **Com'è fatto: uno scontrino unico.** Al centro dello schermo, sopra il negozio scurito, esce uno scontrino da cassa (carattere da scontrino, §10) che si stampa **riga per riga** e si allunga mentre stampa. Prototipo: branch `prototype/evening-report`, cartella `prototypes/evening_report`.
 
 - **Ordine delle righe**, a gruppi con un titoletto:
-  1. **BOTTINO:** bustine portate a casa; box, solo se ce ne sono.
+  1. **BOTTINO:** bustine portate a casa; box, solo se ce ne sono; bustine portate dalla Banda (§3.8 C), che non contano nel record.
   2. **INCASSI:** veicolo, clienti, asta illegale (solo se c'è stata); se hai comprato al bancone, **"Speso al bancone"** con il meno davanti (§3.5). Poi una riga doppia e il **TOTALE** della giornata, più grande.
-  3. **NOTIZIE:** "Cacciato da" con il nome del negozio, una riga per negozio; il gruppo c'è solo se sei stato cacciato.
+  3. **NOTIZIE:** "Cacciato da" con il nome del negozio, una riga per negozio; "Ladri beccati" con quanti (§3.8 C). Il gruppo c'è solo se è successo qualcosa.
   4. **Eventi speciali**, ognuno in un riquadro con le stelle: "★ BUSTINA D'ORO! ★" con la carta migliore e la sua rarità, "★ SET COMPLETATO ★" con il nome del set. Solo se sono successi.
   5. **IN TENDENZA:** le 3 carte che cambiano di più per domani, con ▲/▼ e la percentuale (§7.3).
   6. In fondo, "grazie e a domani".
@@ -1939,7 +1945,15 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `city/visual/city_scenery.tscn` | il fondale fisso della città, nelle sue coordinate: terreno, strada, Ferramenta, traverse chiuse, edifici ai bordi, cancello, collinetta e villa; segue la pianta di `City` | `Hill/Villa` (il corpo che si vede dalla tua porta); `Edges/Gate`; `Edges/HomeWest` e `Edges/HomeSouth` gli edifici che si spostano per far posto al retrobottega |
 | `npc/visual/clerk_model.tscn` | il commesso; guarda -Z | perni animati `LegLeft`, `LegRight`, `ArmRight` (con `Phone`), `Head` (perno al collo, con `BrowLeft`/`BrowRight`); `Head/Eyes` gli occhi, da cui parte il cono visivo (a `Clerk.EYES_HEIGHT`); `Hand` la mano che riprende la bustina; `MarkSpot` l'icona ?/!; `BubbleSpot` la battuta |
 | `npc/visual/guard_model.tscn` | il controllore: eredita `clerk_model.tscn` e aggiunge divisa scura, cappello, spalline e mazzo di chiavi | gli stessi del commesso |
-| `home/visual/your_shop_building.tscn` | il locale, fino al muro di mezzo col passaggio verso il retrobottega; origine al centro della porta sul lato strada, il negozio si allunga verso -Z | `ChuteSpot`, `SignSpot` (il suo +Z guarda il locale), `HomeSpot` dove ti ritrovi la sera; `InteriorMin`/`InteriorMax` gli angoli del locale dentro i muri; `WorkbenchSpot`, `LecternSpot` banco e leggio contro il muro di mezzo, dentro la Stanzetta; `BackroomSpot` dove si attacca il retrobottega |
+| `home/visual/your_shop_building.tscn` | il locale, fino al muro di mezzo col passaggio verso il retrobottega; origine al centro della porta sul lato strada, il negozio si allunga verso -Z | `ChuteSpot`, `SignSpot` (il suo +Z guarda il locale), `HomeSpot` dove ti ritrovi la sera; `InteriorMin`/`InteriorMax` gli angoli del locale dentro i muri; `WorkbenchSpot`, `LecternSpot` banco e leggio contro il muro di mezzo, dentro la Stanzetta; `BackroomSpot` dove si attacca il retrobottega; `DisplaySpot0`…`DisplaySpot11` gli espositori del tuo negozio (§5.4) nell'ordine in cui si accendono coi livelli, il loro +Z guarda chi guarda; `SealedSpot` lo Scaffale sigillati; `ClerkSpot` il tuo commesso dietro il bancone e `CounterFront` dove paga il cliente; `NamePlateSpot` la targhetta sul bancone; `DoorInside`/`DoorOutside` da dove entrano ed escono i clienti; `DecorSpot` dove si attacca l'arredo dei livelli; per l'asta illegale (§5.4) `AuctionSpot0`…`AuctionSpot2` gli incappucciati, `AuctionCardSpot` la carta sul bancone, `AuctionViewSpot` e `AuctionLookSpot` la camera e dove guarda |
+| `home/visual/display_case.tscn` | un espositore del tuo negozio (§5.4), 1,2 × 0,45 m: 4 gradini da 5 carte; le carte sono un MultiMesh colorato per rarità (`assets/meshes/display_card.tres`) | `Stand` il corpo; `Cards` il MultiMesh; `CardSpot0`…`CardSpot19` il centro di ogni carta; `BrowseSpot` dove si ferma il cliente |
+| `home/visual/sealed_shelf.tscn` | lo Scaffale sigillati (§5.4, dal livello 3): 4 ripiani da 5 bustine, un box prende un ripiano intero | `Stand`; `PackSpot0`…`PackSpot19`; `BoxSpot0`…`BoxSpot3`; `BrowseSpot` |
+| `home/visual/your_shop_decor.tscn` | quello che cambia nel tuo negozio coi livelli, nelle coordinate dell'edificio | `NeonSign` (livello 2), `Luxury` (4), `Boutique` (5): il codice li accende |
+| `home/visual/name_plate.tscn` | la targhetta col nome del tuo commesso | `Words` |
+| `npc/visual/customer_model.tscn` | un cliente del tuo negozio: eredita `clerk_model.tscn` con gli accessori nascosti | gli stessi del commesso; sotto `Model/armature/Skeleton3D/`: `Looks/Cap`, `Looks/Beanie`, `Looks/TopHat` (il Riccone), `Looks/Shades` (l'Influencer), `Carry/Bag` la borsa dopo aver pagato |
+| `npc/visual/hooded_model.tscn` | un incappucciato dell'asta illegale (§5.4): eredita `clerk_model.tscn` con cappuccio, tunica e occhi che brillano | gli stessi del commesso; `Bid` il prezzo sopra la testa; sotto `Model/armature/Skeleton3D/Hood/`: `Rim0`…`Rim2` il bordo colorato, uno per incappucciato |
+| `npc/visual/thief_model.tscn` | un ladro della Banda (§3.8 C): eredita `clerk_model.tscn` vestito di scuro, con berretto, bandana e sacco | gli stessi del commesso |
+| `home/visual/auction_stand.tscn` | il piedistallo della carta all'asta, sul bancone | `Card` la carta, il cui materiale riceve l'immagine |
 | `home/visual/backroom_l<n>.tscn` | la stanza del retrobottega di livello n, grande quanto `Backroom.size` (§6.1), col garage dietro il muro di fondo; origine al centro del muro di mezzo, si allunga verso -Z | `LeftWall`, `RightWall`, `BackWall` (col garage dentro) i muri che si spostano all'espansione, e `FrontWallLeft`/`FrontWallRight` dove la stanza è più larga del locale; oltre il 6 il codice allunga la stanza del Capannone (`Backroom.build`); `BackWall/Garage/GarageSpot` il veicolo, con `Twin0`/`Twin1` dove stanno i due gemelli col Secondo veicolo; `GarageMin`/`GarageMax`; `InteriorMin`/`InteriorMax` |
 | `home/visual/pickup.tscn`, `van.tscn`, `truck.tscn`, `semi.tscn`, `helicopter.tscn`, `ufo.tscn`, `spaceship.tscn` | i veicoli della scala (§5.2), uno per tier; la cabina guarda -Z, il carico +Z verso il varco; larghi al massimo metà garage, così due gemelli stanno affiancati. Il Tir sporge dalla saracinesca | `Cab`, `Bed`, `Bed/Cargo` (il carico, che il codice alza tenendo fermo il fondo), `StatusSpot` il cartellino; `Rotor` (elicottero), `Beam` (UFO) e `Flame` (Astronave) per la partenza |
 | `city/visual/old_editions_sign.tscn` | la targa "Vecchie edizioni" in cima al primo scaffale delle Vecchie edizioni (§7.1) | `Words` |

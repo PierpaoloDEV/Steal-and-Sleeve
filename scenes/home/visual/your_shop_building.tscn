@@ -220,3 +220,102 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.55, 0, -8.42)
 [node name="BackroomSpot" type="Marker3D" parent="." unique_id=1125138999]
 editor_description = "Dove comincia il retrobottega: a terra al centro del muro di mezzo, sul lato del retrobottega. Qui si attacca la stanza del livello del retrobottega (backroom_l<n>.tscn), che si allunga verso -Z."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.4)
+
+[node name="DisplaySpot0" type="Marker3D" parent="."]
+editor_description = "L'espositore 1 di 12 (SPEC §5.4), contro il muro sinistro: a terra, al centro del suo retro; il suo +Z guarda chi lo guarda. Gli espositori si accendono in quest'ordine coi livelli del negozio."
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.8, 0, -1.6)
+
+[node name="DisplaySpot1" type="Marker3D" parent="."]
+editor_description = "L'espositore 2 di 12 (SPEC §5.4), contro il muro destro, vicino alla vetrina: a terra, al centro del suo retro; il suo +Z guarda chi lo guarda. Gli espositori si accendono in quest'ordine coi livelli del negozio."
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.8, 0, -1.4)
+
+[node name="DisplaySpot2" type="Marker3D" parent="."]
+editor_description = "L'espositore 3 di 12 (SPEC §5.4), contro il muro sinistro: a terra, al centro del suo retro; il suo +Z guarda chi lo guarda. Gli espositori si accendono in quest'ordine coi livelli del negozio."
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.8, 0, -3.4)
+
+[node name="DisplaySpot3" type="Marker3D" parent="."]
+editor_description = "L'espositore 4 di 12 (SPEC §5.4), contro il muro destro, prima del bancone: a terra, al centro del suo retro; il suo +Z guarda chi lo guarda. Gli espositori si accendono in quest'ordine coi livelli del negozio."
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.8, 0, -2.8)
+
+[node name="DisplaySpot4" type="Marker3D" parent="."]
+editor_description = "L'espositore 5 di 12 (SPEC §5.4), in mezzo al locale, a sinistra: a terra, al centro del suo retro; il suo +Z guarda chi lo guarda. Gli espositori si accendono in quest'ordine coi livelli del negozio."
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.6, 0, -2.5)
+
+[node name="DisplaySpot5" type="Marker3D" parent="."]
+editor_description = "L'espositore 6 di 12 (SPEC §5.4), contro il muro di mezzo: a terra, al centro del suo retro; il suo +Z guarda chi lo guarda. Gli espositori si accendono in quest'ordine coi livelli del negozio."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, -8.2)
+
+[node name="DisplaySpot6" type="Marker3D" parent="."]
+editor_description = "L'espositore 7 di 12 (SPEC §5.4), contro il muro sinistro: a terra, al centro del suo retro; il suo +Z guarda chi lo guarda. Gli espositori si accendono in quest'ordine coi livelli del negozio."
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.8, 0, -5.5)
+
+[node name="DisplaySpot7" type="Marker3D" parent="."]
+editor_description = "L'espositore 8 di 12 (SPEC §5.4), contro il muro di mezzo: a terra, al centro del suo retro; il suo +Z guarda chi lo guarda. Gli espositori si accendono in quest'ordine coi livelli del negozio."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -8.2)
+
+[node name="DisplaySpot8" type="Marker3D" parent="."]
+editor_description = "L'espositore 9 di 12 (SPEC §5.4), in mezzo al locale, a sinistra: a terra, al centro del suo retro; il suo +Z guarda chi lo guarda. Gli espositori si accendono in quest'ordine coi livelli del negozio."
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.6, 0, -4.3)
+
+[node name="DisplaySpot9" type="Marker3D" parent="."]
+editor_description = "L'espositore 10 di 12 (SPEC §5.4), contro il muro sinistro, in fondo: a terra, al centro del suo retro; il suo +Z guarda chi lo guarda. Gli espositori si accendono in quest'ordine coi livelli del negozio."
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.8, 0, -7.2)
+
+[node name="DisplaySpot10" type="Marker3D" parent="."]
+editor_description = "L'espositore 11 di 12 (SPEC §5.4), contro il muro di mezzo, a sinistra del passaggio: a terra, al centro del suo retro; il suo +Z guarda chi lo guarda. Gli espositori si accendono in quest'ordine coi livelli del negozio."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -8.2)
+
+[node name="DisplaySpot11" type="Marker3D" parent="."]
+editor_description = "L'espositore 12 di 12 (SPEC §5.4), in mezzo al locale, a sinistra, in fondo: a terra, al centro del suo retro; il suo +Z guarda chi lo guarda. Gli espositori si accendono in quest'ordine coi livelli del negozio."
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.6, 0, -6.3)
+
+[node name="SealedSpot" type="Marker3D" parent="."]
+editor_description = "Lo Scaffale sigillati (livello 3), contro la vetrina a destra della porta: a terra, al centro del suo retro; il suo +Z guarda dentro il locale."
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.2, 0, -0.25)
+
+[node name="ClerkSpot" type="Marker3D" parent="."]
+editor_description = "Dove sta il tuo commesso, a terra dietro il bancone; il suo -Z guarda i clienti."
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, -4.9)
+
+[node name="CounterFront" type="Marker3D" parent="."]
+editor_description = "Dove paga il cliente, a terra davanti al bancone; il suo -Z guarda il commesso."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, -3.25)
+
+[node name="NamePlateSpot" type="Marker3D" parent="."]
+editor_description = "La targhetta col nome del commesso, sul piano del bancone; il suo +Z guarda i clienti."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1, -3.85)
+
+[node name="DoorInside" type="Marker3D" parent="."]
+editor_description = "A terra appena dentro la porta: da qui i clienti scendono il corridoio in mezzo al locale."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9)
+
+[node name="DoorOutside" type="Marker3D" parent="."]
+editor_description = "A terra sul marciapiede davanti alla porta: da qui arrivano e qui spariscono i clienti."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.6)
+
+[node name="DecorSpot" type="Marker3D" parent="."]
+editor_description = "Dove si attacca l'arredo dei livelli (your_shop_decor.tscn): l'origine dell'edificio."
+
+[node name="AuctionSpot0" type="Marker3D" parent="."]
+editor_description = "Il primo incappucciato dell'asta illegale (SPEC §5.4), a terra davanti al bancone; il suo -Z guarda il bancone."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 0, -2.95)
+
+[node name="AuctionSpot1" type="Marker3D" parent="."]
+editor_description = "Il secondo incappucciato dell'asta illegale, a terra davanti al bancone; il suo -Z guarda il bancone."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 0, -2.75)
+
+[node name="AuctionSpot2" type="Marker3D" parent="."]
+editor_description = "Il terzo incappucciato dell'asta illegale, a terra davanti al bancone; il suo -Z guarda il bancone."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0, -2.95)
+
+[node name="AuctionCardSpot" type="Marker3D" parent="."]
+editor_description = "Il piedistallo della carta all'asta, sul piano del bancone; il suo +Z guarda AuctionViewSpot."
+transform = Transform3D(-0.766, 0, -0.643, 0, 1, 0, 0.643, 0, -0.766, 3.2, 1, -4)
+
+[node name="AuctionViewSpot" type="Marker3D" parent="."]
+editor_description = "Da dove si guarda l'asta illegale: la camera, dietro il bancone di lato al commesso."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.85, -6)
+
+[node name="AuctionLookSpot" type="Marker3D" parent="."]
+editor_description = "Dove guarda la camera dell'asta illegale: tra la carta e gli incappucciati."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.35, -3.3)

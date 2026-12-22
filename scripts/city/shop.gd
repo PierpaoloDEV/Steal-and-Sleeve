@@ -22,7 +22,7 @@ extends Node3D
 ## scaffale, bustina, specchio e targa delle Vecchie edizioni. Porta, posti delle bustine e del commesso si trovano coi loro
 ## `Marker3D`; qui restano solo le misure che servono alle regole (ingombri e disposizione).
 
-## Il gruppo dei negozi: l'Aspiratore ci trova quello in cui sei.
+## Il gruppo dei negozi: l'Aspiratore e la mira della granata ci trovano quello in cui sei.
 const GROUP := &"shops"
 const SHELF_SCENE := preload("res://scenes/city/visual/shelf.tscn")
 const PACK_SCENE := preload("res://scenes/city/visual/pack.tscn")
@@ -86,6 +86,7 @@ const FLY_TO_CLERK := 0.35
 const FLY_TO_SHELF := 0.5
 ## La porta: un battente che si apre verso fuori, cardini sul lato destro.
 const DOOR_OPEN := PI / 2.0
+const DOOR_WIDTH := 1.2
 ## Quanto si tiene premuto al bancone per chiedere un box al commesso (§3.6).
 const ASK_BOX_SECONDS := 0.8
 ## Coi Guanti calamita la bustina vola dallo scaffale a te (§9.1.4).
@@ -97,8 +98,9 @@ const SUCK_SECONDS_PER_METER := 0.07
 const SUCK_WOBBLE := 0.04
 ## Dove si guarda se una bustina è libera: un po' davanti a lei, fuori dallo scaffale.
 const SUCK_CLEAR := 0.1
-## Dove sta la scorta in `_run_state`.
+## Dove stanno la scorta e i cambi degli scaffali in `_run_state`.
 const STOCK_STATE := 1
+const SHELF_CHANGES_STATE := 2
 
 ## Al bancone, a mani vuote e con Tutto lo scaffale, hai chiesto la sua schermata (§3.5).
 signal whole_shelf_asked(shop: int)
@@ -113,6 +115,10 @@ var cameras: Array[SecurityCamera] = []
 var alarm_clerk: Clerk
 ## Le vetrinette coi box e la chiave (§3.6); vuote se il negozio non vende box.
 var boxes: ShopBoxes
+## La Granata risucchiatutto lanciata qui dentro, con la sirena e la saracinesca (§3.8 B).
+var grenade: ShopGrenade
+## I ladri della Banda che si vedono qui (§3.8 C).
+var thieves: ShopThieves
 
 var _packs: Array[StaticBody3D] = []
 var _counter: StaticBody3D
@@ -168,6 +174,7 @@ func setup(p_run: Run, shop_index: int) -> void:
 	_build_pack_meshes()
 	_mark_furniture()
 	_build_disguise()
+	add_to_group(GROUP)
 	# F senza niente da afferrare: il giocatore posa quello che ha in mano.
 	add_to_group(Player.PUT_DOWN_GROUP)
 	add_to_group(GROUP)
@@ -282,7 +289,10 @@ func _clear_spot(spot: int) -> void:
 	(body.get_node("Interactable") as Interactable).enabled = false
 	(body.get_node("Grab") as Interactable).enabled = false
 	_show_pack(spot)
-	_shown_state[STOCK_STATE] = run.shops[index].stock()
+	# Si conta solo questa bustina: se intanto un ladro della Banda ne ha presa un'altra (§3.8 C), lo
+	# stato resta diverso e il negozio si rimette in pari.
+	_shown_state[STOCK_STATE] -= 1
+	_shown_state[SHELF_CHANGES_STATE] += 1
 
 
 ## Una copia di `real` va dritta alla bocca dell'Aspiratore ondeggiando appena, senza ruotare.
@@ -310,10 +320,10 @@ func _fly_to_mouth(real: MeshInstance3D, player: Player) -> void:
 ## False se non parte: c'è già un allarme, ti hanno appena preso o nel negozio non c'è un commesso.
 func start_alarm(camera: SecurityCamera) -> bool:
 	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
-	if alarm_clerk != null or _catch_left > 0.0 or ejection != null or player == null \
+	if alarm_clerk != null or grenade.siren_on() or _catch_left > 0.0 or ejection != null or player == null \
 			or not contains(player.global_position):
 		return false
-	alarm_clerk = _nearest(clerks, player.global_position) as Clerk
+	alarm_clerk = nearest_to(clerks, player.global_position) as Clerk
 	if alarm_clerk == null:
 		return false
 	_alarm_camera = camera
@@ -335,7 +345,7 @@ func end_alarm(caught: bool) -> void:
 
 
 ## Chi tra `people` ha la strada più corta fino a `point`; null se non c'è nessuno.
-func _nearest(people: Array, point: Vector3) -> Clerk:
+func nearest_to(people: Array, point: Vector3) -> Clerk:
 	var best: Clerk = null
 	var best_length := INF
 	for someone: Clerk in people:
@@ -352,7 +362,7 @@ func _nearest(people: Array, point: Vector3) -> Clerk:
 
 ## Un commesso si è insospettito: avvisa il controllore più vicino, che viene a vedere (§4.4).
 func _on_clerk_suspicious(clerk: Clerk) -> void:
-	var guard := _nearest(guards, clerk.global_position) as Guard
+	var guard := nearest_to(guards, clerk.global_position) as Guard
 	if guard != null:
 		guard.warn(clerk.brain.last_seen)
 
@@ -597,7 +607,7 @@ static func counter_position(shop_data: ShopData) -> Vector3:
 
 
 func _run_state() -> Array:
-	return [run.pockets_full(), run.shops[index].stock(), run.held_items.size(), run.held_shop,
+	return [run.pockets_full(), run.shops[index].stock(), run.shops[index].shelf_changes, run.held_items.size(), run.held_shop,
 			run.shops[index].old_set,
 			run.money, run.is_banned(index), run.shops_open(), _player_inside,
 			Perks.steal_seconds(run), run.cart_paid.size(), run.can_whole_shelf(index),
@@ -652,6 +662,8 @@ func _sync() -> void:
 	# la porta la sbatte la scena.
 	if ejection == null and _shut_for_player() != is_door_closed():
 		set_door_closed(_shut_for_player())
+	if not grenade.siren_on() and not run.is_banned(index):
+		grenade.open_shutter()
 	for lamp in _interior.find_children("Lamp*", "OmniLight3D"):
 		(lamp as OmniLight3D).visible = run.shops_open()
 
@@ -677,6 +689,32 @@ func _sync() -> void:
 	boxes.sync()
 	var disguise := _door.get_node("Panel/Disguise") as Interactable
 	disguise.enabled = run.can_disguise(index) and not _player_inside
+
+
+## Rimette subito la scena in pari col Run.
+func refresh() -> void:
+	_sync()
+
+
+## Dove sta la bustina del posto `spot`, nel mondo: il suo centro.
+func pack_place(spot: int) -> Transform3D:
+	return global_transform * _pack_at[spot]
+
+
+## Dà in pasto a `vortex` le bustine dei posti `spots`, ognuna con la sua confezione, da dove stavano
+## (`places`, per posto).
+func feed_vortex(vortex: Vortex, spots: Array, places: Dictionary) -> void:
+	for color in _pack_meshes.size():
+		var from: Array[Transform3D] = []
+		for spot: int in spots:
+			if _color_of(spot) == color:
+				from.append(places[spot])
+		vortex.swallow(_pack_meshes[color].mesh, _pack_materials[color], from)
+
+
+## Dove sta la saracinesca (§3.8 B): appena dentro la porta, al centro.
+func shutter_place() -> Vector3:
+	return _door.position + Vector3(-DOOR_WIDTH / 2.0, 0, -WALL_THICKNESS / 2.0 - 0.03)
 
 
 func _on_pack_used(by: Node, spot: int) -> void:
@@ -823,6 +861,14 @@ func _build() -> void:
 	boxes.name = "Boxes"
 	add_child(boxes)
 	boxes.setup(self)
+	grenade = ShopGrenade.new()
+	grenade.name = "Grenade"
+	add_child(grenade)
+	grenade.setup(self)
+	thieves = ShopThieves.new()
+	thieves.name = "Thieves"
+	add_child(thieves)
+	thieves.setup(self)
 	_build_paths(placed)
 	_build_mirrors(placed)
 	_build_old_editions_sign(placed)
@@ -910,8 +956,7 @@ func patrol_stops(level := 0) -> Array[Transform3D]:
 	for shelf in _shelves:
 		if _floor_of(shelf.origin) != level:
 			continue
-		var at := shelf.origin + shelf.basis.z * (SHELF_DEPTH / 2.0 + PATROL_AISLE_GAP)
-		stops.append(Transform3D(shelf.basis, at))
+		stops.append(_in_front_of(shelf))
 	var rows := _island_rows()
 	stops.sort_custom(func(a: Transform3D, b: Transform3D) -> bool:
 		if rows.is_empty():
@@ -927,6 +972,17 @@ func patrol_stops(level := 0) -> Array[Transform3D]:
 	for stop in stops:
 		world.append(global_transform * stop)
 	return world
+
+
+## Dove si sta in piedi davanti allo scaffale `shelf`, guardandolo (-Z), nello spazio del negozio.
+func _in_front_of(shelf: Transform3D) -> Transform3D:
+	return Transform3D(shelf.basis, shelf.origin + shelf.basis.z * (SHELF_DEPTH / 2.0 + PATROL_AISLE_GAP))
+
+
+## Dove si mette chi prende la bustina al posto `spot`, nel mondo: davanti al suo scaffale.
+func shelf_front(spot: int) -> Transform3D:
+	@warning_ignore("integer_division")
+	return global_transform * _in_front_of(_shelves[spot / ShopData.PACKS_PER_SHELF])
 
 
 ## Dove stanno le file di isole nella profondità del negozio, dal fondo.
@@ -1160,6 +1216,10 @@ func _track_player() -> void:
 ## richiami (§4.4).
 func _on_clerk_caught(clerk: Clerk) -> void:
 	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
+	if player != null and grenade.is_chasing(clerk):
+		# La sirena della granata (§3.8 B): niente richiamo, ma il negozio chiude.
+		grenade.caught_by(clerk)
+		return
 	if player == null or _catch_left > 0.0:
 		return
 	var chased := clerk == alarm_clerk and not player.is_stealing()
@@ -1191,7 +1251,13 @@ func _on_clerk_caught(clerk: Clerk) -> void:
 ## la scena accompagnata, le altre quella lampo.
 func _eject(player: Player, clerk: Clerk) -> void:
 	var escorted := run.ejections_today <= 1
+	grenade.end_siren(false)
 	EventBus.ejected.emit(index, escorted)
+	throw_out(player, clerk, escorted)
+
+
+## La scena che ti porta fuori, accompagnata o lampo: `clerk` è chi lo fa.
+func throw_out(player: Player, clerk: Clerk, escorted: bool) -> void:
 	ejection = Ejection.new()
 	ejection.name = "Ejection"
 	add_child(ejection)
