@@ -190,7 +190,22 @@ func _inside(piece: BackroomLayout.Piece, index: int) -> Transform3D:
 		var height := maxf(1.0, count * 0.5)
 		return Transform3D(Basis().scaled(Vector3(1, height, 1)),
 				top + Vector3(0, -0.2 + CARD_SIZE.y * height / 2.0, 0))
+	if piece.id == BackroomSim.LINE_ID:
+		return _on_line(piece, index, top)
 	return Transform3D(Basis(Vector3.UP, index * 0.3), top + Vector3(0, index * 0.012, 0.25))
+
+
+## Sulla linea automatica (§6.5) le bustine in lavorazione stanno in fila dal fondo verso le
+## uscite, le carte che escono in tre mazzetti sopra le tre aperture.
+func _on_line(piece: BackroomLayout.Piece, index: int, top: Vector3) -> Transform3D:
+	var turned := Basis(Vector3.UP, MachineView.yaw(piece.turns))
+	var size := Vector2(piece.data().footprint) * Backroom.CELL
+	if not piece.goods[index].is_pack():
+		var lane := (index % 3 - 1) * Backroom.CELL
+		return Transform3D(turned, top + turned * Vector3(lane, index / 3 * 0.012, -size.y * 0.4))
+	# L'ultima bustina è la più indietro.
+	var back := piece.goods.size() - 1 - index
+	return Transform3D(turned, top + turned * Vector3(0, 0, size.y * 0.4 - back * Backroom.CELL * 0.8))
 
 
 func _player_inside() -> bool:

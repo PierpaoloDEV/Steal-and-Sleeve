@@ -207,7 +207,8 @@ func advance_tick() -> void:
 	var completed: Array[String] = []
 	BackroomSim.advance(layout, deposit, upgrade_level(Upgrades.UNPACKER_ID),
 			upgrade_level(Upgrades.UNPACKER_SPEED_ID), album, collector_filed, completed, market,
-			fleet, duplicator())
+			fleet, duplicator(), upgrade_level(Upgrades.ARM_SPEED_ID),
+			upgrade_level(Upgrades.OVERCLOCK_ID))
 	sets_completed_since_report.append_array(completed)
 	collector_completed.append_array(completed)
 	match phase:
@@ -498,6 +499,14 @@ func owns_machine(id: String) -> bool:
 		return p.id == id)
 
 
+## Se hai ciò che `data` potenzia (`UpgradeData.requires`): un potenziamento comprato o un
+## macchinario; se ne nomina più d'uno ne basta uno. Vero se non serve niente.
+func owns_required(data: UpgradeData) -> bool:
+	var needed := data.requirements()
+	return needed.is_empty() or Array(needed).any(func(id: String) -> bool:
+		return owns_machine(id) if Machines.find(id) != null else upgrade_level(id) > 0)
+
+
 ## Quanti livelli hai comprato del potenziamento `id`; 0 per un consumabile. Di "Nuovo negozio"
 ## sono i negozi aperti oltre a quelli di partenza (§9.4).
 func upgrade_level(id: String) -> int:
@@ -533,11 +542,8 @@ func upgrade_open(id: String) -> bool:
 	var data := Upgrades.find(id)
 	if data == null:
 		return false
-	if not data.requires.is_empty():
-		var owned := owns_machine(data.requires) if Machines.find(data.requires) != null \
-				else upgrade_level(data.requires) > 0
-		if not owned:
-			return false
+	if not owns_required(data):
+		return false
 	if data.consumable:
 		return data.first_backroom() <= backroom_level
 	if id == Upgrades.SHOP_LEVEL_ID:
@@ -616,7 +622,7 @@ func can_expand() -> bool:
 
 
 ## Espande il retrobottega di un livello: si apre il gruppo dopo, con le sue novità da mostrare.
-## Lo spazio che cresce davvero arriva col ticket delle espansioni. False se non si può.
+## La stanza cresce con lei (`Backroom`), i pezzi piazzati restano dove sono. False se non si può.
 func expand_backroom() -> bool:
 	if not can_expand():
 		return false
@@ -742,6 +748,12 @@ func dismantle(cell: Vector2i) -> String:
 	var piece := layout.piece_at(cell)
 	if piece == null or not can_build():
 		return ""
+	_take_apart(piece)
+	return piece.id
+
+
+## Il pezzo `piece` torna nei Pezzi da montare e la sua merce nel Deposito e nel vassoio.
+func _take_apart(piece: BackroomLayout.Piece) -> void:
 	layout.remove(piece)
 	parts[piece.id] = part_count(piece.id) + 1
 	if piece.rules != null:
@@ -752,7 +764,6 @@ func dismantle(cell: Vector2i) -> String:
 		else:
 			tray.append(goods.card)
 	piece.goods.clear()
-	return piece.id
 
 
 ## Che cosa sta facendo la scrivania sbustatore `piece` (§6.1): senza sbustatore, dorme senza
@@ -1308,6 +1319,11 @@ static func from_dict(source: Variant) -> Run:
 	if run.backroom_level < 1 or run.backroom_level > Upgrades.MAX_BACKROOM \
 			or run.news_level < 0 or run.news_level > run.backroom_level:
 		return null
+	# Dal livello 4 la porta del garage è più larga e dal 5 la stanza cresce verso ovest: i pezzi
+	# dei salvataggi di prima che stavano dove ora non si può tornano nei Pezzi da montare.
+	for piece in run.layout.pieces.duplicate():
+		if Backroom.was_buildable(run.backroom_level, piece.cells()):
+			run._take_apart(piece)
 	if not run.layout.is_valid(run.backroom_level):
 		return null
 	if data.broken or run.day < 1 or run.city < 1 or run.money < 0 or run.pocket_slots < 0 \

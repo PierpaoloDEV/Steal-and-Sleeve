@@ -8,10 +8,10 @@ albedo_color = Color(0.55, 0.62, 0.42, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8pvo3"]
 material = SubResource("StandardMaterial3D_cpcwa")
-size = Vector3(207, 0.2, 115)
+size = Vector3(295, 0.2, 230)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7nexb"]
-size = Vector3(207, 0.2, 115)
+size = Vector3(295, 0.2, 230)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c85ib"]
 albedo_color = Color(0.36, 0.36, 0.39, 1)
@@ -181,17 +181,17 @@ size = Vector3(133, 9, 8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ehnkb"]
 material = SubResource("StandardMaterial3D_t8j7j")
-size = Vector3(133, 9, 8)
+size = Vector3(97, 9, 60)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yal75"]
-size = Vector3(133, 9, 8)
+size = Vector3(97, 9, 60)
 
 [sub_resource type="BoxMesh" id="BoxMesh_gtyry"]
 material = SubResource("StandardMaterial3D_t8j7j")
-size = Vector3(8, 9, 111)
+size = Vector3(8, 9, 71)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3k2n1"]
-size = Vector3(8, 9, 111)
+size = Vector3(8, 9, 71)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fhbl4"]
 albedo_color = Color(0.25, 0.45, 0.22, 1)
@@ -320,13 +320,27 @@ albedo_color = Color(0.7, 0.3, 0.22, 1)
 material = SubResource("StandardMaterial3D_gjcsl")
 size = Vector3(13, 3.5, 17)
 
+[sub_resource type="BoxMesh" id="BoxMesh_homew"]
+material = SubResource("StandardMaterial3D_t8j7j")
+size = Vector3(8, 9, 120)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_homew"]
+size = Vector3(8, 9, 120)
+
+[sub_resource type="BoxMesh" id="BoxMesh_homes"]
+material = SubResource("StandardMaterial3D_t8j7j")
+size = Vector3(120, 9, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_homes"]
+size = Vector3(120, 9, 8)
+
 [node name="CityScenery" type="Node3D" unique_id=1430417115]
 editor_description = "Il fondale fisso della città: terreno, strada, Ferramenta, traverse chiuse, edifici ai bordi, cancello e collinetta con la villa. Coordinate della città."
 
 [node name="Ground" type="Node3D" parent="." unique_id=1151067495]
 
 [node name="Lots" type="StaticBody3D" parent="Ground" unique_id=1155385487]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.5, -0.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, -0.1, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Ground/Lots" unique_id=1372777939]
 mesh = SubResource("BoxMesh_8pvo3")
@@ -561,7 +575,7 @@ mesh = SubResource("BoxMesh_sm0wl")
 shape = SubResource("BoxShape3D_sy4an")
 
 [node name="BackRow2" type="StaticBody3D" parent="Edges" unique_id=1114064411]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.5, 4.5, 51.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.5, 4.5, 77.5)
 
 [node name="Mesh" type="MeshInstance3D" parent="Edges/BackRow2" unique_id=109747595]
 mesh = SubResource("BoxMesh_ehnkb")
@@ -570,13 +584,33 @@ mesh = SubResource("BoxMesh_ehnkb")
 shape = SubResource("BoxShape3D_yal75")
 
 [node name="WestRow" type="StaticBody3D" parent="Edges" unique_id=2128541577]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4.5, -20)
 
 [node name="Mesh" type="MeshInstance3D" parent="Edges/WestRow" unique_id=556045980]
 mesh = SubResource("BoxMesh_gtyry")
 
 [node name="Shape" type="CollisionShape3D" parent="Edges/WestRow" unique_id=1802673047]
 shape = SubResource("BoxShape3D_3k2n1")
+
+[node name="HomeWest" type="StaticBody3D" parent="Edges"]
+editor_description = "Gli edifici a ovest del tuo retrobottega: la città li sposta verso -X quando la stanza si allarga."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4.5, 75.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Edges/HomeWest"]
+mesh = SubResource("BoxMesh_homew")
+
+[node name="Shape" type="CollisionShape3D" parent="Edges/HomeWest"]
+shape = SubResource("BoxShape3D_homew")
+
+[node name="HomeSouth" type="StaticBody3D" parent="Edges"]
+editor_description = "Gli edifici dietro il tuo garage: la città li sposta verso +Z quando il retrobottega si allunga."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 4.5, 51.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Edges/HomeSouth"]
+mesh = SubResource("BoxMesh_homes")
+
+[node name="Shape" type="CollisionShape3D" parent="Edges/HomeSouth"]
+shape = SubResource("BoxShape3D_homes")
 
 [node name="Hedge" type="StaticBody3D" parent="Edges" unique_id=699575879]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 1.5, -27.5)

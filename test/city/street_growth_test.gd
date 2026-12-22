@@ -98,6 +98,42 @@ func test_expanding_the_backroom_moves_its_walls() -> void:
 	assert_bool(home.contains(home.workbench.global_position)).is_true()
 
 
+## Dal Grande magazzino la stanza va oltre il bordo della città di partenza: gli edifici le fanno
+## posto, il primo negozio non viene toccato, e oltre il Capannone la stanza continua a crescere.
+func test_the_city_makes_room_for_the_big_rooms() -> void:
+	await _load()
+	var home := _city.your_shop
+	for level in [5, 6, 7, Upgrades.MAX_BACKROOM]:
+		_run.backroom_level = level
+		await _frames(1)
+		await get_tree().create_timer(YourShop.GROW_SECONDS + 0.3).timeout
+		var size := Backroom.size(level)
+		assert_vector(Vector3(home.backroom_size().x, 0, home.backroom_size().y)) \
+				.is_equal_approx(Vector3(size.x, 0, size.y), Vector3.ONE * 0.01)
+		var room := _box_of(home.backroom)
+		assert_float(room.size.x).is_equal_approx(size.x + 0.6, 0.2)
+		assert_float(room.end.x).is_less(City.lot_front(1).x - City.LOT_WIDTH / 2.0)
+		var edges := _city.get_node("Scenery/Edges")
+		for row in ["WestRow", "HomeWest", "HomeSouth", "BackRow2"]:
+			assert_bool(_box_of(edges.get_node(row)).intersects(room.grow(-0.05))) \
+					.override_failure_message("%d: %s" % [level, row]).is_false()
+		# Sotto la stanza c'è il terreno.
+		var ground := _box_of(_city.get_node("Scenery/Ground/Lots"))
+		assert_float(ground.position.x).is_less(room.position.x)
+		assert_float(ground.end.z).is_greater(room.end.z)
+
+
+## L'ingombro nel mondo di tutte le mesh sotto `node`, senza i veicoli del garage.
+func _box_of(node: Node) -> AABB:
+	var out := AABB()
+	for mesh: MeshInstance3D in node.find_children("*", "MeshInstance3D", true, false):
+		if _city.your_shop.garage.is_ancestor_of(mesh):
+			continue
+		var box := mesh.global_transform * mesh.get_aabb()
+		out = box if out.size == Vector3.ZERO else out.merge(box)
+	return out
+
+
 func test_the_piccolo_magazzino_is_wider_than_the_shop_floor() -> void:
 	await _load()
 	_run.expand_backroom()

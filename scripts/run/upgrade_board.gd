@@ -63,7 +63,7 @@ static func row_for(run: Run, data: UpgradeData) -> Row:
 		row.section = Section.NEXT
 		row.price = data.price(0)
 		return row
-	if not data.requires.is_empty() and run.upgrade_level(data.requires) == 0:
+	if not run.owns_required(data):
 		return null
 	row.ticks = _ticks(data, row.level, backroom)
 	if not run.upgrade_open(data.id):

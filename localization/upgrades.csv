@@ -161,3 +161,10 @@ UPG_DUPLICATOR_SPEED_1,"Mk2, 15/min","Mk2, 15/min","Mk2, 15/min","Mk2, 15/min","
 UPG_DUPLICATOR_SPEED_2,"Mk3, 30/min","Mk3, 30/min","Mk3, 30/min","Mk3, 30/min","Mk3, 30/Min.","Mk3, 30/min"
 UPG_HOLO_INK,Inchiostro olografico,Holographic ink,Tinta holográfica,Encre holographique,Holografische Tinte,Tinta holográfica
 UPG_HOLO_INK_EFFECT,le copie mantengono olografica e Full art,copies keep holo and full art,las copias mantienen holográfica y Full art,les copies gardent holo et Full art,Kopien behalten Holo und Full Art,as cópias mantêm holográfica e Full art
+UPG_ROBOT_ARM_SPEED,Bracci meccanici,Robot arms,Brazos mecánicos,Bras mécaniques,Roboterarme,Braços mecânicos
+UPG_ROBOT_ARM_SPEED_EFFECT,tutti i bracci aprono più bustine al minuto,every arm opens more packs per minute,todos los brazos abren más sobres por minuto,tous les bras ouvrent plus de boosters par minute,alle Arme öffnen mehr Packungen pro Minute,todos os braços abrem mais pacotes por minuto
+UPG_ROBOT_ARM_SPEED_1,"Mk2, 40/min","Mk2, 40/min","Mk2, 40/min","Mk2, 40/min","Mk2, 40/Min.","Mk2, 40/min"
+UPG_ROBOT_ARM_SPEED_2,"Mk3, 60/min","Mk3, 60/min","Mk3, 60/min","Mk3, 60/min","Mk3, 60/Min.","Mk3, 60/min"
+UPG_OVERCLOCK,Overclock,Overclock,Overclock,Overclock,Overclock,Overclock
+UPG_OVERCLOCK_EFFECT,bracci e linee automatiche più veloci,faster robot arms and automatic lines,brazos y líneas automáticas más rápidos,bras et lignes automatiques plus rapides,schnellere Arme und automatische Linien,braços e linhas automáticas mais rápidos
+UPG_GIVES_OVERCLOCK,+%s%% di velocità,+%s%% speed,+%s%% de velocidad,+%s%% de vitesse,+%s%% Tempo,+%s%% de velocidade

@@ -30,6 +30,8 @@ extends Node3D
 signal open_requested
 ## Il giocatore vuole far partire il veicolo: la città chiede conferma col riepilogo.
 signal depart_requested(index: int)
+## Il retrobottega è di un altro livello: la città gli fa posto (`backroom_reach`).
+signal backroom_changed
 
 const BUILDING_SCENE := preload("res://scenes/home/visual/your_shop_building.tscn")
 const CHUTE_SCENE := preload("res://scenes/home/visual/chute.tscn")
@@ -47,7 +49,7 @@ var workbench: Workbench
 var lectern: AlbumLectern
 var pin_board: PinBoard
 var garage: Garage
-## La stanza del retrobottega che si vede adesso, e il suo livello (`Backroom.scene_level`).
+## La stanza del retrobottega che si vede adesso, e il suo livello.
 var backroom: Node3D
 var backroom_level := 0
 ## Il costruttore del retrobottega (§6.1, `BackroomBuilder`), nello spazio della stanza.
@@ -86,7 +88,7 @@ func setup(p_run: Run) -> void:
 func _process(_delta: float) -> void:
 	if run != null:
 		_sync()
-		if Backroom.scene_level(run.backroom_level) != backroom_level:
+		if run.backroom_level != backroom_level:
 			_grow_backroom()
 
 
@@ -109,6 +111,16 @@ func backroom_size() -> Vector2:
 	var a := to_local((backroom.get_node("InteriorMin") as Node3D).global_position)
 	var b := to_local((backroom.get_node("InteriorMax") as Node3D).global_position)
 	return Vector2(absf(b.x - a.x), absf(b.z - a.z))
+
+
+## Fin dove arrivano, a muri fermi, il retrobottega e il garage, nello spazio di questo nodo: `x`
+## il fianco destro della stanza, `y` quanto è lontano dalla strada il fondo del garage.
+func backroom_reach() -> Vector2:
+	var size := Backroom.size(run.backroom_level)
+	var start := _marker("BackroomSpot").position
+	var garage_depth := -(_garage_marker("GarageMin").position.z)
+	return Vector2(start.x + Backroom.center_x(run.backroom_level) + size.x / 2.0,
+			-start.z + size.y + garage_depth)
 
 
 func _inside_markers(local: Vector3, a: Node3D, b: Node3D) -> bool:
@@ -232,8 +244,8 @@ func _build_builder() -> void:
 
 ## La stanza del retrobottega del livello che hai, dietro il muro di mezzo (`BackroomSpot`).
 func _build_backroom() -> void:
-	backroom_level = Backroom.scene_level(run.backroom_level)
-	backroom = Backroom.scene(run.backroom_level).instantiate()
+	backroom_level = run.backroom_level
+	backroom = Backroom.build(run.backroom_level)
 	backroom.name = "Backroom"
 	backroom.transform = _marker("BackroomSpot").transform
 	add_child(backroom)
@@ -253,6 +265,7 @@ func _grow_backroom() -> void:
 	garage.transform = Transform3D.IDENTITY
 	remove_child(old)
 	old.queue_free()
+	backroom_changed.emit()
 	_growing = create_tween().set_parallel()
 	var targets := {}
 	for wall in Backroom.MOVING_WALLS:

@@ -104,6 +104,46 @@ func test_parts_and_layout_are_saved() -> void:
 	assert_array(back.layout.to_list()).is_equal(run.layout.to_list())
 
 
+## Le stanze dal livello 4 (§6.1): dimensioni, e i pezzi piazzati restano dove sono a ogni
+## espansione, anche oltre il Capannone.
+func test_placed_machines_stay_put_through_every_expansion() -> void:
+	var sizes := {4: Vector2i(14, 11), 5: Vector2i(20, 15), 6: Vector2i(24, 19), 7: Vector2i(28, 23),
+			8: Vector2i(32, 27)}
+	var run := _evening(0, 3)
+	run.layout.add("unpacker_desk", Vector2i(-5, 6), 1)
+	run.layout.add("belt", Vector2i(4, 7), 0)
+	run.layout.add("belt", Vector2i(-2, 7), 0)
+	var before := run.layout.to_list()
+	for level: int in sizes:
+		run.money = run.expansion_price()
+		assert_bool(run.expand_backroom()).is_true()
+		assert_that(Backroom.cells(level)).is_equal(sizes[level])
+		var inside := 0
+		for x in range(-60, 60):
+			for z in range(-2, 60):
+				inside += int(Backroom.in_room(level, Vector2i(x, z)))
+		assert_int(inside).is_equal(sizes[level].x * sizes[level].y)
+		assert_array(run.layout.to_list()).is_equal(before)
+		assert_bool(run.layout.is_valid(level)).is_true()
+		assert_int(Backroom.fixed_cells(level).size()).is_equal(8)
+
+
+## Un salvataggio di prima, con pezzi davanti alla porta del garage larga o oltre il confine del
+## lotto: tornano nei Pezzi da montare con la merce salva, e gli altri restano.
+func test_old_saves_get_back_the_pieces_that_no_longer_fit() -> void:
+	var run := _evening(0, 5)
+	run.layout.add("card_box", Vector2i(-2, 14), 0).goods.append(
+			Goods.of_card(Card.new(CardSets.base_set(), 3)))
+	run.layout.add("belt", Vector2i(-10, 5), 0)
+	run.layout.add("belt", Vector2i(3, 3), 0)
+	var back := _round_trip(run)
+	assert_object(back).is_not_null()
+	assert_int(back.layout.pieces.size()).is_equal(1)
+	assert_int(back.part_count("card_box")).is_equal(1)
+	assert_int(back.part_count("belt")).is_equal(1)
+	assert_int(back.tray.size()).is_equal(1)
+
+
 func test_a_broken_layout_spoils_the_save() -> void:
 	var run := _evening(0)
 	var data := run.to_dict()

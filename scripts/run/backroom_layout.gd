@@ -32,9 +32,11 @@ class Piece:
 	var turns := 0
 	## La merce dentro (§6.7): sui nastri dalla più avanti alla più indietro, al massimo
 	## `BackroomSim.BELT_SLOTS`; nella baia la bustina che aspetta di uscire; nella scrivania la
-	## bustina che si apre o le sue carte che escono; nella cassetta le carte raccolte.
+	## bustina che si apre o le sue carte che escono (il braccio lo stesso, e la linea ne ha di più);
+	## nella cassetta le carte raccolte.
 	var goods: Array[Goods] = []
-	## Il lavoro fatto sulla bustina della scrivania, in unità di `BackroomSim.WORK_PER_PACK`.
+	## Il lavoro fatto sulla bustina della scrivania, in unità di `BackroomSim.WORK_PER_PACK`; per
+	## bracci e linee, di `BackroomSim.FINE_WORK_PER_PACK`.
 	var work := 0
 	## La prossima uscita a cui la scrivania, lo splitter o lo smistatore danno la merce, a turno
 	## (§6.1); per l'unione, il lato da cui ha preso l'ultima volta.
@@ -45,6 +47,7 @@ class Piece:
 	var threshold := CardSetData.Rarity.RARE
 	## Le regole dello Smistatore programmabile (§6.4); null per gli altri pezzi.
 	var rules: SorterRules
+	var _data: MachineData
 
 	func _init(p_id := "", p_origin := Vector2i.ZERO, p_turns := 0) -> void:
 		id = p_id
@@ -54,7 +57,9 @@ class Piece:
 			rules = SorterRules.new()
 
 	func data() -> MachineData:
-		return Machines.find(id)
+		if _data == null:
+			_data = Machines.find(id)
+		return _data
 
 	## Le celle che occupa.
 	func cells() -> Array[Vector2i]:
@@ -74,6 +79,9 @@ var _by_cell := {}
 var _by_cell_version := -1
 var _flow: Array[Piece] = []
 var _flow_version := -1
+## Pezzo → le sue uscite (`handoffs_of`), rifatte solo quando `version` cambia.
+var _handoffs := {}
+var _handoffs_version := -1
 
 
 ## Le celle occupate da `data` con la cella in alto a sinistra in `origin`, girato di `turns`.
@@ -139,6 +147,15 @@ func piece_at(cell: Vector2i) -> Piece:
 ## alla cella davanti, un macchinario alle sue uscite, la scrivania sbustatore a ogni nastro
 ## accanto che non punta dentro di lei.
 func handoffs_of(piece: Piece) -> Array[Array]:
+	if _handoffs_version != version:
+		_handoffs.clear()
+		_handoffs_version = version
+	if not _handoffs.has(piece):
+		_handoffs[piece] = _find_handoffs(piece)
+	return _handoffs[piece]
+
+
+func _find_handoffs(piece: Piece) -> Array[Array]:
 	var out: Array[Array] = []
 	var data := piece.data()
 	if data.belt:

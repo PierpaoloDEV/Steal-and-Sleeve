@@ -147,6 +147,23 @@ func test_maxed_rows_say_how_they_go_on() -> void:
 	assert_int(UpgradeBoard.row_for(run, Upgrades.find("magnet_gloves")).continues_with).is_equal(0)
 
 
+## Ciò che potenzia un macchinario si vede solo se il macchinario c'è; l'Overclock vuole bracci
+## o linee, uno dei due basta.
+func test_machine_upgrades_show_once_you_own_the_machine() -> void:
+	var run := _evening(100_000_000_00)
+	run.backroom_level = 7
+	for case in [["duplicator", "duplicator_chance"], ["robot_arm", "robot_arm_speed"],
+			["robot_arm", "overclock"], ["unpacking_line", "overclock"]]:
+		run.parts.clear()
+		assert_object(UpgradeBoard.row_for(run, Upgrades.find(case[1]))).is_null()
+		assert_bool(run.can_buy_upgrade(case[1])).is_false()
+		run.parts[case[0]] = 1
+		var row := UpgradeBoard.row_for(run, Upgrades.find(case[1]))
+		assert_object(row).override_failure_message(str(case)).is_not_null()
+		assert_int(row.section).is_equal(Section.AFFORD)
+		assert_bool(run.can_buy_upgrade(case[1])).is_true()
+
+
 func test_filters_keep_one_category() -> void:
 	var run := _evening(0)
 	run.backroom_level = 3
@@ -180,7 +197,7 @@ func test_old_saves_start_in_the_small_room() -> void:
 
 
 func test_damaged_upgrades_give_no_run() -> void:
-	for broken: Dictionary in [{"backroom_level": 0}, {"backroom_level": 9},
+	for broken: Dictionary in [{"backroom_level": 0}, {"backroom_level": 99},
 			{"upgrades": {"jacket": 99}}, {"upgrades": {"nope": 1}}, {"upgrades": [1]},
 			{"news_level": 4}]:
 		var data := Run.new_game(3).to_dict()
