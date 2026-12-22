@@ -172,12 +172,9 @@ func test_the_influencer_brings_thirty_percent_more_customers_the_day_after() ->
 	for card in _cards(80):
 		shop.show_card(card)
 	shop.influencer_due = true
-	var came := false
 	for i in 6000:
 		shop.advance_tick(rng, market)
-	for visit in shop.take_visits():
-		came = came or visit.kind == YourShopSales.Kind.INFLUENCER
-	assert_bool(came).is_true()
+	assert_bool(shop.influencer_came).is_true()
 	assert_float(shop.arrival_chance()).is_equal_approx(6.0 / 600.0, 0.0001)
 	shop.begin_day(rng)
 	assert_bool(shop.boosted).is_true()

@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/npc/visual/clerk_model.tscn" id="1_clerk"]
+[ext_resource type="Material" path="res://assets/materials/plastic_red.tres" id="2_red"]
+[ext_resource type="Material" path="res://assets/materials/plastic_dark.tres" id="3_dark"]
+[ext_resource type="Material" path="res://assets/materials/plastic_cyan.tres" id="4_cyan"]
+[ext_resource type="Material" path="res://assets/materials/metal_gold.tres" id="5_gold"]
+[ext_resource type="Material" path="res://assets/materials/plastic_orange.tres" id="6_orange"]
+[ext_resource type="Material" path="res://assets/materials/plastic_pink.tres" id="7_pink"]
+
+[sub_resource type="CylinderMesh" id="Mesh_CapCrown"]
+material = ExtResource("2_red")
+top_radius = 0.27
+bottom_radius = 0.3
+height = 0.12
+
+[sub_resource type="BoxMesh" id="Mesh_Visor"]
+material = ExtResource("2_red")
+size = Vector3(0.36, 0.025, 0.22)
+
+[sub_resource type="SphereMesh" id="Mesh_Beanie"]
+material = ExtResource("4_cyan")
+radius = 0.31
+height = 0.4
+
+[sub_resource type="SphereMesh" id="Mesh_Pompom"]
+material = ExtResource("6_orange")
+radius = 0.07
+height = 0.14
+
+[sub_resource type="CylinderMesh" id="Mesh_TopHat"]
+material = ExtResource("3_dark")
+top_radius = 0.22
+bottom_radius = 0.22
+height = 0.36
+
+[sub_resource type="CylinderMesh" id="Mesh_Brim"]
+material = ExtResource("3_dark")
+top_radius = 0.36
+bottom_radius = 0.36
+height = 0.02
+
+[sub_resource type="BoxMesh" id="Mesh_Band"]
+material = ExtResource("5_gold")
+size = Vector3(0.45, 0.05, 0.45)
+
+[sub_resource type="BoxMesh" id="Mesh_Lens"]
+material = ExtResource("7_pink")
+size = Vector3(0.14, 0.08, 0.02)
+
+[sub_resource type="BoxMesh" id="Mesh_Bridge"]
+material = ExtResource("3_dark")
+size = Vector3(0.32, 0.02, 0.02)
+
+[sub_resource type="BoxMesh" id="Mesh_Bag"]
+material = ExtResource("6_orange")
+size = Vector3(0.08, 0.26, 0.3)
+
+[node name="CustomerModel" instance=ExtResource("1_clerk")]
+editor_description = "Un cliente del tuo negozio, a terra, guarda verso -Z: il modello del commesso con gli accessori buffi sotto Looks, che il codice accende a seconda del cliente. Il Riccone ha il cilindro (TopHat), l'Influencer gli occhiali (Shades). Stessi nodi col nome fisso di clerk_model.tscn."
+
+[node name="Looks" type="BoneAttachment3D" parent="Model/armature/Skeleton3D"]
+bone_name = "head"
+bone_idx = 3
+
+[node name="Cap" type="Node3D" parent="Model/armature/Skeleton3D/Looks"]
+visible = false
+
+[node name="Crown" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Looks/Cap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("Mesh_CapCrown")
+
+[node name="Visor" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Looks/Cap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.3)
+mesh = SubResource("Mesh_Visor")
+
+[node name="Beanie" type="Node3D" parent="Model/armature/Skeleton3D/Looks"]
+visible = false
+
+[node name="Wool" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Looks/Beanie"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+mesh = SubResource("Mesh_Beanie")
+
+[node name="Pompom" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Looks/Beanie"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0)
+mesh = SubResource("Mesh_Pompom")
+
+[node name="TopHat" type="Node3D" parent="Model/armature/Skeleton3D/Looks"]
+visible = false
+
+[node name="Brim" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Looks/TopHat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+mesh = SubResource("Mesh_Brim")
+
+[node name="Crown" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Looks/TopHat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("Mesh_TopHat")
+
+[node name="Band" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Looks/TopHat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+mesh = SubResource("Mesh_Band")
+
+[node name="Shades" type="Node3D" parent="Model/armature/Skeleton3D/Looks"]
+visible = false
+
+[node name="LensLeft" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Looks/Shades"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.22, 0.31)
+mesh = SubResource("Mesh_Lens")
+
+[node name="LensRight" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Looks/Shades"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.22, 0.31)
+mesh = SubResource("Mesh_Lens")
+
+[node name="Bridge" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Looks/Shades"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0.31)
+mesh = SubResource("Mesh_Bridge")
+
+[node name="Carry" type="BoneAttachment3D" parent="Model/armature/Skeleton3D"]
+bone_name = "hips"
+bone_idx = 1
+
+[node name="Bag" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Carry"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.05, 0)
+mesh = SubResource("Mesh_Bag")
+
+[editable path="Model"]

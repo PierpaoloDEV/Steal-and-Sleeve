@@ -49,6 +49,9 @@ const INFLUENCER_BOOST := 1.3
 const MIN_PICKS := 1
 const MAX_PICKS := 3
 const TICKS_PER_MINUTE := 60 * TickClock.TICKS_PER_SECOND
+## Quante visite aspettano al massimo di essere recitate: se nessuno le guarda, le vecchie si
+## perdono (i soldi no).
+const MAX_PENDING_VISITS := 16
 
 ## Il livello del potenziamento "Il tuo negozio": lo tiene in pari il `Run`.
 var level := 0
@@ -75,6 +78,9 @@ class Visit:
 	var packs: Array[Pack] = []
 	var boxes: Array[Box] = []
 	var paid := 0
+	## Davanti a quale espositore si è fermato, da 0: quello della prima carta che ha preso; -1 lo
+	## Scaffale sigillati.
+	var display := -1
 
 
 ## Quanti espositori ci sono al livello `p_level`.
@@ -194,6 +200,9 @@ func advance_tick(rng: RandomNumberGenerator, market: Market) -> int:
 			break
 		var pick := rng.randi_range(0, count - 1)
 		if pick < cards.size():
+			if i == 0:
+				@warning_ignore("integer_division")
+				visit.display = pick / DISPLAY_SLOTS
 			var card: Card = cards.pop_at(pick)
 			visit.cards.append(card)
 			visit.paid += roundi(market.price(card) * markup)
@@ -207,6 +216,8 @@ func advance_tick(rng: RandomNumberGenerator, market: Market) -> int:
 			visit.paid += roundi(Box.price_for(box.card_set.pack_price()) * sealed_markup)
 	income_since_report += visit.paid
 	visits.append(visit)
+	if visits.size() > MAX_PENDING_VISITS:
+		visits.pop_front()
 	return visit.paid
 
 
