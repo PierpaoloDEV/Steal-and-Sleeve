@@ -20,6 +20,9 @@ const ARROW_LIFT := 0.03
 ## destra, dietro, sinistra.
 const SIDES: Array[Vector3] = [Vector3(0, 0, -1), Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3(-1, 0, 0)]
 
+## Mesh e materiali in comune fra tutte le viste (`_shared`).
+static var _made := {}
+
 
 ## La rotazione attorno a Y che fa guardare a un pezzo girato di `turns` il suo verso.
 static func yaw(turns: int) -> float:
@@ -126,8 +129,13 @@ static func _machine(root: Node3D, data: MachineData) -> void:
 	if data.ports in [MachineData.Ports.STRAIGHT, MachineData.Ports.SPLIT,
 			MachineData.Ports.MERGE, MachineData.Ports.OUT_ONLY]:
 		var slot_height := minf(0.3, data.height * 0.5)
-		_box(root, "Slot", Vector3(block.x * 0.6, slot_height, 0.04),
-				Vector3(0, slot_height / 2.0 + 0.08, -block.z / 2.0 - 0.01), SLOT_DARK)
+		# La linea automatica ne ha una per cella, affiancate (§6.1).
+		var slots := data.footprint.x if data.ports == MachineData.Ports.OUT_ONLY else 1
+		for i in slots:
+			var across := (i - (slots - 1) / 2.0) * Backroom.CELL
+			_box(root, "Slot%d" % i if i > 0 else "Slot",
+					Vector3(block.x * 0.6 / slots, slot_height, 0.04),
+					Vector3(across, slot_height / 2.0 + 0.08, -block.z / 2.0 - 0.01), SLOT_DARK)
 
 
 static func _belt(root: Node3D, data: MachineData, shape: BackroomLayout.BeltShape) -> void:
@@ -166,30 +174,45 @@ static func _belt(root: Node3D, data: MachineData, shape: BackroomLayout.BeltSha
 
 static func _box(root: Node3D, box_name: String, size: Vector3, at: Vector3,
 		color: Color) -> MeshInstance3D:
-	var mesh := BoxMesh.new()
-	mesh.size = size
 	var node := MeshInstance3D.new()
 	node.name = box_name
-	node.mesh = mesh
+	node.mesh = _shared("box %s" % size, func() -> Resource:
+		var mesh := BoxMesh.new()
+		mesh.size = size
+		return mesh)
 	node.position = at
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	material.roughness = 0.7
-	node.material_override = material
+	node.material_override = _shared("paint %s" % color.to_html(), func() -> Resource:
+		var material := StandardMaterial3D.new()
+		material.albedo_color = color
+		material.roughness = 0.7
+		return material)
 	root.add_child(node)
 	return node
 
 
 static func _flat(color: Color) -> StandardMaterial3D:
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	return material
+	return _shared("flat %s" % color.to_html(), func() -> Resource:
+		var material := StandardMaterial3D.new()
+		material.albedo_color = color
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		material.cull_mode = BaseMaterial3D.CULL_DISABLED
+		return material)
+
+
+## La mesh o il materiale `key`, uguale per tutti i pezzi: lo fa `make` la prima volta. Con le
+## risorse in comune centinaia di nastri si disegnano in pochi colpi. Nessuno le modifica.
+static func _shared(key: String, make: Callable) -> Resource:
+	if not _made.has(key):
+		_made[key] = make.call()
+	return _made[key]
 
 
 ## La freccia d'uscita: un'asta e una punta piena, sdraiate per terra, verso -Z.
 static func _arrow_mesh() -> ArrayMesh:
+	return _shared("arrow", _make_arrow)
+
+
+static func _make_arrow() -> ArrayMesh:
 	var points := PackedVector3Array([
 		# L'asta.
 		Vector3(-0.08, 0, 0.22), Vector3(0.08, 0, 0.22), Vector3(0.08, 0, -0.02),
@@ -202,6 +225,10 @@ static func _arrow_mesh() -> ArrayMesh:
 
 ## Il chevron d'ingresso (e quello dei nastri): una V vuota sdraiata per terra, verso -Z.
 static func _chevron_mesh(size := 0.5) -> ArrayMesh:
+	return _shared("chevron %s" % size, _make_chevron.bind(size))
+
+
+static func _make_chevron(size: float) -> ArrayMesh:
 	var s := size
 	var w := s * 0.22
 	var tip := Vector3(0, 0, -s * 0.35)

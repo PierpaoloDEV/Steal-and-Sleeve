@@ -38,7 +38,7 @@ const NAMED := {
 	PACK: ["Mesh"],
 	MIRROR: ["Glass"],
 	FOR_RENT: ["Words"],
-	SCENERY: ["Hill/Villa", "Edges/Gate"],
+	SCENERY: ["Hill/Villa", "Edges/Gate", "Edges/HomeWest", "Edges/HomeSouth"],
 	CLERK: ["Model", "AnimationTree", "Head", "Head/Eyes", "Hand", "MarkSpot", "BubbleSpot"],
 	CHUTE: [],
 	SIGN: ["Inside", "Outside"],
@@ -327,13 +327,16 @@ func test_backroom_rooms_are_as_big_as_their_level() -> void:
 		assert_float(absf(b.x - a.x)).is_equal_approx(size.x, EPS)
 		assert_float(absf(b.z - a.z)).is_equal_approx(size.y, EPS)
 		assert_float(maxf(a.z, b.z)).is_equal_approx(0.0, EPS)
-		assert_float(a.x + b.x).is_equal_approx(0.0, EPS)
+		var middle := Backroom.center_x(level)
+		assert_float((a.x + b.x) / 2.0).is_equal_approx(middle, EPS)
+		assert_float(minf(a.x, b.x)).is_equal_approx(-Backroom.left_cells(level) * Backroom.CELL, EPS)
+		assert_float((room_scene.get_node("Floor") as Node3D).position.x).is_equal_approx(middle, EPS)
 		var floor_box := ((room_scene.get_node("Floor") as MeshInstance3D).mesh as BoxMesh).size
 		assert_float(floor_box.x).is_equal_approx(size.x, EPS)
 		assert_float(floor_box.z).is_equal_approx(size.y, EPS)
 		# I muri che si spostano stanno appena fuori dallo spazio dentro.
-		assert_float((room_scene.get_node("LeftWall") as Node3D).position.x).is_less(-size.x / 2.0)
-		assert_float((room_scene.get_node("RightWall") as Node3D).position.x).is_greater(size.x / 2.0)
+		assert_float((room_scene.get_node("LeftWall") as Node3D).position.x).is_less(middle - size.x / 2.0)
+		assert_float((room_scene.get_node("RightWall") as Node3D).position.x).is_greater(middle + size.x / 2.0)
 		assert_float((room_scene.get_node("BackWall") as Node3D).position.z).is_less(-size.y)
 
 

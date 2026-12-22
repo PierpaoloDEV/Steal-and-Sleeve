@@ -14,7 +14,8 @@ const IDS: Array[String] = ["jacket", "quick_hands", "shoes", "silent_shoes", "d
 		"vacuum_bag", "grenade", "early_alarm", "thursday_sale", "tip_off", "thief", "courier",
 		"unpacker", "unpacker_speed", "sleight", "online_catalog", "your_shop", "vehicle",
 		"second_vehicle", "wholesale_contacts", "coin", "disguise", "new_shop", "shop_level",
-		"duplicator_chance", "duplicator_quality", "duplicator_speed", "holo_ink"]
+		"duplicator_chance", "duplicator_quality", "duplicator_speed", "holo_ink",
+		"robot_arm_speed", "overclock"]
 ## Il potenziamento che il banco da lavoro legge come `Run.sleight_level` (§6.2).
 const SLEIGHT_ID := "sleight"
 ## I consumabili (§9.1): si comprano uno alla volta e si usano.
@@ -34,6 +35,10 @@ const DUPLICATOR_CHANCE_ID := "duplicator_chance"
 const DUPLICATOR_QUALITY_ID := "duplicator_quality"
 const DUPLICATOR_SPEED_ID := "duplicator_speed"
 const HOLO_INK_ID := "holo_ink"
+## I bracci meccanici Mk2 e Mk3, per tutti i bracci, e l'Overclock di bracci e linee (§9.6): si
+## comprano solo se hai i macchinari.
+const ARM_SPEED_ID := "robot_arm_speed"
+const OVERCLOCK_ID := "overclock"
 ## La vendita all'ingrosso (§9.2): la scala dei veicoli, il gemello e i Contatti, che alzano
 ## del 5% a livello quello che paga il grossista.
 const VEHICLE_ID := "vehicle"
@@ -46,9 +51,12 @@ const WHOLESALE_BONUS_PER_LEVEL := 5
 const NEW_SHOP_ID := "new_shop"
 const SHOP_LEVEL_ID := "shop_level"
 
-## Il livello più alto del retrobottega in questa versione (il Capannone, §6.1); i livelli
-## infiniti dal 7 arriveranno col loro ticket.
-const MAX_BACKROOM := 6
+## Il Capannone (§6.1): da qui in poi ogni espansione ("Capannone +1…") costa ×5 la precedente.
+const WAREHOUSE := 6
+const WAREHOUSE_GROWTH := 5
+## Le espansioni non finiscono mai per chi gioca: l'ultima costa più di mille miliardi di euro. Un
+## tetto serve perché la città ha un bordo (`City`) e i conti restino esatti.
+const MAX_BACKROOM := 14
 ## Quanto costa espandere il retrobottega al livello indicato, in centesimi (§8.2, §8.3).
 const BACKROOM_PRICES := {2: 100_00, 3: 500_00, 4: 15_000_00, 5: 90_000_00, 6: 4_000_000_00}
 
@@ -80,4 +88,12 @@ static func all() -> Array[UpgradeData]:
 
 ## Quanto costa espandere il retrobottega dal livello `from` al successivo; 0 se non si può.
 static func expansion_price(from: int) -> int:
-	return BACKROOM_PRICES.get(from + 1, 0)
+	var next := from + 1
+	if next <= WAREHOUSE:
+		return BACKROOM_PRICES.get(next, 0)
+	if next > MAX_BACKROOM:
+		return 0
+	var price: int = BACKROOM_PRICES[WAREHOUSE]
+	for i in next - WAREHOUSE:
+		price *= WAREHOUSE_GROWTH
+	return price

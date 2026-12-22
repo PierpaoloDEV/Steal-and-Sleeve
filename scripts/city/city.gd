@@ -55,6 +55,10 @@ const BACK_Z := STREET_HALF + LOT_DEPTH
 const WEST_X := -12.0
 ## Il tuo negozio: il locale sulla strada e il retrobottega dietro (§3.1, §6).
 const YOUR_SHOP_WIDTH := 12.0
+## Quanto resta libero tra i muri del retrobottega e gli edifici che gli fanno posto: a ovest
+## niente, dietro il garage lo spazio per uscire.
+const HOME_WEST_GAP := 0.3
+const HOME_SOUTH_GAP := 4.0
 ## La Ferramenta Industriale, di fronte (§6.3): per ora chiusa e al buio.
 const HARDWARE_SIZE := Vector2(16, 12)
 ## I commessi ragionano nel negozio dove sei e in quelli accanto: quelli entro questa
@@ -689,6 +693,23 @@ func _build_scenery() -> void:
 	hardware.counter_used.connect(func() -> void: open_tablet(Tablet.Tab.HARDWARE, true))
 
 
+## Gli edifici a ovest e dietro il tuo negozio si spostano quanto serve al retrobottega (§6.1):
+## dal Grande magazzino in poi la stanza va oltre il bordo di partenza della città.
+func _make_room_for_backroom() -> void:
+	var reach := your_shop.backroom_reach()
+	# Il tuo negozio guarda la strada: la sua destra è l'ovest, il suo fondo il sud.
+	var corner := your_shop.to_global(Vector3(reach.x, 0, -reach.y))
+	var edges := get_node("Scenery/Edges")
+	var west := edges.get_node("HomeWest") as Node3D
+	var south := edges.get_node("HomeSouth") as Node3D
+	west.position.x = minf(WEST_X, corner.x - HOME_WEST_GAP) - _half_size(west).x
+	south.position.z = maxf(BACK_Z, corner.z + HOME_SOUTH_GAP) + _half_size(south).z
+
+
+static func _half_size(building: Node3D) -> Vector3:
+	return ((building.get_node("Mesh") as MeshInstance3D).mesh as BoxMesh).size / 2.0
+
+
 ## Il tuo negozio (§3.1, `YourShop`): il locale con la porta sulla strada, sempre aperta, e dietro il
 ## retrobottega, collegato da un passaggio; dentro lo Scivolo e il Cartello. Arredi e magazzino arrivano
 ## coi loro ticket. Sta sul lato sud con la porta su `YOUR_DOOR`, girato verso la strada.
@@ -701,6 +722,8 @@ func _build_your_shop() -> void:
 	home.open_requested.connect(_ask_to_open)
 	home.depart_requested.connect(_ask_to_depart)
 	your_shop = home
+	home.backroom_changed.connect(_make_room_for_backroom)
+	_make_room_for_backroom()
 
 
 ## La minimappa disegnata a mano, in alto a destra nell'HUD.

@@ -25,14 +25,15 @@ func test_levels_unlock_in_backroom_order() -> void:
 		if data.requires.is_empty():
 			continue
 		# Si potenzia un altro potenziamento o un macchinario (il Duplicatore, §6.8).
-		var machine := Machines.find(data.requires)
-		if machine != null:
-			assert_int(data.first_backroom()).override_failure_message(data.id) \
-					.is_greater_equal(machine.backroom)
-			continue
-		var parent := Upgrades.find(data.requires)
-		assert_object(parent).override_failure_message(data.id).is_not_null()
-		assert_int(data.first_backroom()).is_greater_equal(parent.first_backroom())
+		for needed in data.requirements():
+			var machine := Machines.find(needed)
+			if machine != null:
+				assert_int(data.first_backroom()).override_failure_message(data.id) \
+						.is_greater_equal(machine.backroom)
+				continue
+			var parent := Upgrades.find(needed)
+			assert_object(parent).override_failure_message(data.id).is_not_null()
+			assert_int(data.first_backroom()).is_greater_equal(parent.first_backroom())
 
 
 func test_names_and_effects_are_translated() -> void:
@@ -94,4 +95,25 @@ func test_backroom_expansions_cost_as_the_price_list() -> void:
 	assert_int(Upgrades.expansion_price(1)).is_equal(100_00)
 	assert_int(Upgrades.expansion_price(2)).is_equal(500_00)
 	assert_int(Upgrades.expansion_price(3)).is_equal(15_000_00)
+	assert_int(Upgrades.expansion_price(4)).is_equal(90_000_00)
+	assert_int(Upgrades.expansion_price(5)).is_equal(4_000_000_00)
+	# Capannone +1…: ×5 a livello (§6.1).
+	assert_int(Upgrades.expansion_price(6)).is_equal(20_000_000_00)
+	assert_int(Upgrades.expansion_price(7)).is_equal(100_000_000_00)
 	assert_int(Upgrades.expansion_price(Upgrades.MAX_BACKROOM)).is_equal(0)
+
+
+func test_arms_and_overclock_follow_the_price_list() -> void:
+	var arms := Upgrades.find(Upgrades.ARM_SPEED_ID)
+	assert_array(Array(arms.unlock_levels)).is_equal([5, 5])
+	assert_int(arms.price(0)).is_equal(100_000_00)
+	assert_int(arms.price(1)).is_equal(250_000_00)
+	# 2 M €, poi ×1,5 a livello (§8.3).
+	var overclock := Upgrades.find(Upgrades.OVERCLOCK_ID)
+	assert_int(overclock.first_backroom()).is_equal(7)
+	assert_int(overclock.price(0)).is_equal(2_000_000_00)
+	for level in range(1, overclock.max_level()):
+		assert_int(overclock.price(level)).is_between(roundi(overclock.price(level - 1) * 1.5) - 100,
+				roundi(overclock.price(level - 1) * 1.5) + 100)
+	TranslationServer.set_locale("it")
+	assert_str(overclock.gives(1)).is_equal("+20% di velocità")

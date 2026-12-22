@@ -46,7 +46,15 @@ extends RefCounted
 ##   passano e basta, senza aspettare. Dà via un oggetto per tick, prima l'originale e poi la
 ##   copia, a turno alle sue uscite (davanti e ai lati) come lo splitter; prende la carta dopo
 ##   solo quando è vuoto.
-## - Gli altri macchinari arriveranno coi loro ticket: fino ad allora non prendono merce e il
+## - Il **braccio meccanico** (§6.5) apre le bustine come la scrivania ma da solo, al ritmo della
+##   sua scala (§9.6): prende da dietro e dà le carte davanti, una per tick a ognuna delle sue due
+##   celle. Mentre le carte escono apre già la bustina dopo.
+## - La **linea di spacchettamento automatica** (§6.5) pesca da sola dal Deposito: ha
+##   `LINE_STATIONS` bustine in lavorazione insieme e dà le carte alle sue 3 uscite affiancate,
+##   una per tick a ognuna. Con 3 nastri express la fermano i nastri: 24 carte/s.
+## - **L'Overclock** (§9.6) dà +10% a livello a bracci e linee; quello che avanza di un tick passa
+##   alla bustina dopo, così il ritmo è esatto anche quando non è un numero intero di tick.
+## - L'alimentatore espositori arriverà col suo ticket: fino ad allora non prende merce e il
 ##   nastro che ci punta si ferma.
 ## **Colli di bottiglia solo a vista** (§6.1): la merce si accumula, lo sbustatore dorme senza
 ## bustine o si guarda intorno se l'uscita è bloccata (`desk_state`).
@@ -61,6 +69,16 @@ const BELT_SLOTS := 2
 const WORK_PER_PACK := 60 * TickClock.TICKS_PER_SECOND
 ## Bustine al minuto per scrivania a ogni tier di "Velocità sbustatori" (§9.6).
 const UNPACK_RATES: Array[int] = [4, 6, 8, 11, 15]
+## Bustine al minuto per braccio meccanico: Mk1, Mk2, Mk3 (§9.6), e per linea automatica.
+const ARM_RATES: Array[int] = [25, 40, 60]
+const LINE_RATE := 300
+## I ritmi di bracci e linee sono in decimi di bustina al minuto, perché l'Overclock ne aggiunge
+## un decimo a livello: anche il lavoro per bustina è in decimi.
+const FINE := 10
+const FINE_WORK_PER_PACK := WORK_PER_PACK * FINE
+## Quante bustine lavora insieme la linea, e con quante carte in uscita smette di aprirne.
+const LINE_STATIONS := 5
+const LINE_BUFFER := 10
 ## Quante carte tiene una cassetta prima di fermare il nastro.
 const CARD_BOX_SLOTS := 100
 
@@ -75,6 +93,8 @@ const PROGRAMMABLE_SORTER_ID := "programmable_sorter"
 const VEHICLE_BELT_ID := "vehicle_belt"
 const SHIPPING_HUB_ID := "shipping_hub"
 const DUPLICATOR_ID := "duplicator"
+const ARM_ID := "robot_arm"
+const LINE_ID := "unpacking_line"
 ## I macchinari che tengono un oggetto alla volta e lo passano avanti.
 const RELAYS: Array[String] = [SPLITTER_ID, MERGER_ID, RARITY_SORTER_ID, COLLECTOR_ID,
 		PROGRAMMABLE_SORTER_ID]
@@ -92,6 +112,8 @@ var _completed: Array[String] = []
 var _market: Market
 var _fleet: Fleet
 var _duplicator: Duplicator
+var _arm_rate := ARM_RATES[0] * FINE
+var _line_rate := LINE_RATE * FINE
 
 
 ## Un tick di logistica sulla disposizione `layout`: le baie pescano da `deposit`, le prime
@@ -99,11 +121,12 @@ var _duplicator: Duplicator
 ## Raccoglitori mettono le carte in `album`. Le carte entrate nell'album finiscono in `filed`, i
 ## set che hanno completato in `completed`. Gli adesivi sul prezzo guardano `market`. I Nastri
 ## al veicolo caricano `fleet`. I Duplicatori lavorano come dice `duplicator`; senza, non
-## prendono carte.
+## prendono carte. I bracci meccanici sono al tier `arm_tier` (0 = Mk1), e bracci e linee hanno
+## `overclock` livelli di Overclock.
 static func advance(layout: BackroomLayout, deposit: Array[Pack], unpackers: int,
 		speed_tier: int, album: Album = null, filed: Array[Card] = [],
 		completed: Array[String] = [], market: Market = null, fleet: Fleet = null,
-		duplicator: Duplicator = null) -> void:
+		duplicator: Duplicator = null, arm_tier := 0, overclock := 0) -> void:
 	if layout.pieces.is_empty():
 		return
 	var sim := BackroomSim.new()
@@ -113,6 +136,8 @@ static func advance(layout: BackroomLayout, deposit: Array[Pack], unpackers: int
 	sim._duplicator = duplicator
 	sim._deposit = deposit
 	sim._rate = unpack_rate(speed_tier)
+	sim._arm_rate = arm_rate(arm_tier, overclock)
+	sim._line_rate = line_rate(overclock)
 	sim._album = album if album != null else Album.new()
 	sim._filed = filed
 	sim._completed = completed
@@ -124,6 +149,17 @@ static func advance(layout: BackroomLayout, deposit: Array[Pack], unpackers: int
 ## Bustine al minuto di uno sbustatore al tier `tier` di "Velocità sbustatori".
 static func unpack_rate(tier: int) -> int:
 	return UNPACK_RATES[clampi(tier, 0, UNPACK_RATES.size() - 1)]
+
+
+## Decimi di bustina al minuto di un braccio meccanico al tier `tier` (0 = Mk1) con `overclock`
+## livelli di Overclock.
+static func arm_rate(tier: int, overclock := 0) -> int:
+	return ARM_RATES[clampi(tier, 0, ARM_RATES.size() - 1)] * (FINE + overclock)
+
+
+## Decimi di bustina al minuto di una linea automatica con `overclock` livelli di Overclock.
+static func line_rate(overclock := 0) -> int:
+	return LINE_RATE * (FINE + overclock)
 
 
 ## Quanti passi fa in un tick la merce sul nastro `data`.
@@ -156,19 +192,25 @@ static func desk_state(piece: BackroomLayout.Piece, staffed: bool) -> DeskState:
 
 ## Se la merce dentro `piece` è possibile, per controllare un salvataggio: i nastri non oltre i
 ## loro posti, la baia con una bustina al massimo, la scrivania con le carte di una bustina e
-## dietro al massimo la prossima, la cassetta con sole carte e non oltre la sua capienza.
+## dietro al massimo la prossima (il braccio lo stesso), la linea con le carte davanti e le
+## bustine in lavorazione dietro, la cassetta con sole carte e non oltre la sua capienza.
 static func holds_valid(piece: BackroomLayout.Piece) -> bool:
 	var data := piece.data()
 	var goods := piece.goods
 	var packs := goods.filter(func(g: Goods) -> bool: return g.is_pack()).size()
-	if piece.work < 0 or piece.work > WORK_PER_PACK or piece.next_output < 0:
+	var most_work := FINE_WORK_PER_PACK if piece.id in [ARM_ID, LINE_ID] else WORK_PER_PACK
+	if piece.work < 0 or piece.work > most_work or piece.next_output < 0:
 		return false
 	if data.belt:
 		return goods.size() <= BELT_SLOTS
 	match piece.id:
 		LOADING_BAY_ID:
 			return goods.size() == packs and packs <= 1
-		DESK_ID:
+		LINE_ID:
+			return packs <= LINE_STATIONS \
+					and goods.size() - packs < LINE_BUFFER + Pack.CARD_COUNT \
+					and _cards_ahead(goods) == goods.size() - packs
+		DESK_ID, ARM_ID:
 			return packs <= 1 and goods.size() - packs <= Pack.CARD_COUNT \
 					and (packs == 0 or goods.back().is_pack())
 		CARD_BOX_ID:
@@ -210,6 +252,10 @@ func _tick() -> void:
 					piece.goods.append(Goods.of_pack(_deposit.pop_front()))
 			DESK_ID:
 				_work(piece)
+			ARM_ID:
+				_work_arm(piece)
+			LINE_ID:
+				_work_line(piece)
 			DUPLICATOR_ID:
 				_photocopy(piece)
 
@@ -238,6 +284,8 @@ func _hand_off(piece: BackroomLayout.Piece) -> void:
 					piece.next_output = (pick + 1) % outputs.size()
 					piece.stuck = false
 					return
+		ARM_ID, LINE_ID:
+			_give_side_by_side(piece, _layout.handoffs_of(piece))
 		SPLITTER_ID:
 			_pass_in_turn(piece, _layout.handoffs_of(piece))
 		MERGER_ID, COLLECTOR_ID:
@@ -305,6 +353,18 @@ func _pass_in_turn(piece: BackroomLayout.Piece, outputs: Array) -> void:
 			return
 
 
+## Il braccio o la linea `piece` dà le sue carte alle uscite affiancate `outputs`: al massimo una
+## per uscita a ogni tick, cominciando ogni volta da un'uscita diversa.
+func _give_side_by_side(piece: BackroomLayout.Piece, outputs: Array) -> void:
+	for i in outputs.size():
+		if piece.goods.is_empty() or piece.goods[0].is_pack():
+			break
+		var pick := (piece.next_output + i) % outputs.size()
+		if _offer(outputs[pick][0], outputs[pick][1], piece.goods[0]):
+			piece.goods.pop_front()
+	piece.next_output = (piece.next_output + 1) % maxi(1, outputs.size())
+
+
 ## Offre `goods` dalla cella `from` alla cella accanto `cell`: true se lì c'è chi la prende, e
 ## allora ce l'ha già.
 func _offer(from: Vector2i, cell: Vector2i, goods: Goods) -> bool:
@@ -316,9 +376,12 @@ func _offer(from: Vector2i, cell: Vector2i, goods: Goods) -> bool:
 		# Un nastro prende da dietro e dai lati, non dalla cella verso cui va.
 		if cell + piece.facing() == from or piece.goods.size() >= BELT_SLOTS:
 			return false
-		if not piece.goods.is_empty() and piece.goods.back().progress < SPACING:
+		# Appena c'è lo spazio la merce entra di quel poco che è già avanzato: così anche chi
+		# esce da un macchinario riempie il nastro fino alla sua portata esatta.
+		var room: int = SPACING if piece.goods.is_empty() else piece.goods.back().progress - SPACING
+		if room < 0:
 			return false
-		goods.progress = 0
+		goods.progress = room if room < steps_per_tick(data) else 0
 		goods.last_progress = 0
 		goods.entered = BackroomLayout.turns_of(cell - from)
 		piece.goods.append(goods)
@@ -329,6 +392,11 @@ func _offer(from: Vector2i, cell: Vector2i, goods: Goods) -> bool:
 					and (piece.goods.is_empty() or not piece.goods.back().is_pack()):
 				piece.goods.append(goods)
 				piece.work = 0
+				return true
+		ARM_ID:
+			if goods.is_pack() and _layout.takes_from(piece, from, cell) \
+					and (piece.goods.is_empty() or not piece.goods.back().is_pack()):
+				piece.goods.append(goods)
 				return true
 		CARD_BOX_ID:
 			if not goods.is_pack() and piece.goods.size() < CARD_BOX_SLOTS:
@@ -460,6 +528,54 @@ func _work(piece: BackroomLayout.Piece) -> void:
 	piece.stuck = false
 	for card in pack.cards:
 		piece.goods.append(Goods.of_card(card))
+
+
+## Il braccio meccanico `piece` lavora sulla sua bustina; finita, dietro alle carte non c'è più
+## niente e può prendere la prossima. Il lavoro che avanza resta per lei.
+func _work_arm(piece: BackroomLayout.Piece) -> void:
+	if piece.goods.is_empty() or not piece.goods.back().is_pack():
+		return
+	piece.work += _arm_rate
+	if piece.work < FINE_WORK_PER_PACK:
+		return
+	# Le carte di prima stanno ancora uscendo: aspetta con la bustina pronta.
+	if piece.goods.size() > 1:
+		piece.work = FINE_WORK_PER_PACK
+		return
+	piece.work = mini(piece.work - FINE_WORK_PER_PACK, FINE_WORK_PER_PACK)
+	_open(piece, 0)
+
+
+## La linea automatica `piece` riempie le sue stazioni dal Deposito e apre le bustine una dopo
+## l'altra, finché le carte in uscita non sono troppe.
+func _work_line(piece: BackroomLayout.Piece) -> void:
+	var ahead := _cards_ahead(piece.goods)
+	piece.work += _line_rate
+	while true:
+		while piece.goods.size() - ahead < LINE_STATIONS and not _deposit.is_empty():
+			piece.goods.append(Goods.of_pack(_deposit.pop_front()))
+		if piece.work < FINE_WORK_PER_PACK or ahead >= LINE_BUFFER or piece.goods.size() == ahead:
+			break
+		piece.work -= FINE_WORK_PER_PACK
+		_open(piece, ahead)
+		ahead += Pack.CARD_COUNT
+	piece.work = mini(piece.work, FINE_WORK_PER_PACK)
+
+
+## La bustina al posto `at` dentro `piece` diventa le sue carte.
+static func _open(piece: BackroomLayout.Piece, at: int) -> void:
+	var pack: Pack = piece.goods[at].pack
+	piece.goods.remove_at(at)
+	for i in pack.cards.size():
+		piece.goods.insert(at + i, Goods.of_card(pack.cards[i]))
+
+
+## Quante carte ci sono in `goods` prima della prima bustina.
+static func _cards_ahead(goods: Array[Goods]) -> int:
+	for i in goods.size():
+		if goods[i].is_pack():
+			return i
+	return goods.size()
 
 
 ## Se `goods` ha finito col Duplicatore e può uscire: è una bustina, una copia o un originale

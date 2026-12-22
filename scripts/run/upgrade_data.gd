@@ -30,6 +30,7 @@ const CATEGORY_KEYS: Array[String] = ["UPG_FILTER_YOU", "UPG_FILTER_GADGET", "UP
 @export var effect_key := ""
 @export var category := Category.YOU
 ## L'id di ciò che bisogna avere per comprarlo (i potenziamenti dell'Aspiratore); vuoto se niente.
+## Con più id separati da `|` ne basta uno (l'Overclock: bracci o linee).
 @export var requires := ""
 ## Il livello del retrobottega che sblocca ogni livello, in ordine: quanti sono, tanti livelli.
 @export var unlock_levels: PackedInt32Array = []
@@ -46,6 +47,11 @@ const CATEGORY_KEYS: Array[String] = ["UPG_FILTER_YOU", "UPG_FILTER_GADGET", "UP
 @export var gives_keys: PackedStringArray = []
 @export var gives_format := ""
 @export var gives_values: PackedStringArray = []
+
+
+## Gli id di `requires`: basta averne uno. Vuoto se non serve niente.
+func requirements() -> PackedStringArray:
+	return requires.split("|", false)
 
 
 ## Quanti livelli ha in tutto.

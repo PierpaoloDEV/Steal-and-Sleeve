@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "overclock"
+name_key = "UPG_OVERCLOCK"
+effect_key = "UPG_OVERCLOCK_EFFECT"
+category = 4
+requires = "robot_arm|unpacking_line"
+unlock_levels = PackedInt32Array(7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7)
+prices = PackedInt64Array(200000000, 300000000, 450000000, 675000000, 1012500000, 1518750000, 2278125000, 3417187500, 5125781300, 7688671900, 11533007800, 17299511700, 25949267600, 38923901400, 58385852100, 87578778100, 131368167100, 197052250700, 295578376000, 443367564000, 665051346000, 997577019000, 1496365528500, 2244548292800, 3366822439200, 5050233658800, 7575350488200, 11363025732300, 17044538598500, 25566807897700)
+base_price = 200000000
+growth = 1.5
+gives_format = "UPG_GIVES_OVERCLOCK"
+gives_values = PackedStringArray("10", "20", "30", "40", "50", "60", "70", "80", "90", "100", "110", "120", "130", "140", "150", "160", "170", "180", "190", "200", "210", "220", "230", "240", "250", "260", "270", "280", "290", "300")

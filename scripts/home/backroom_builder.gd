@@ -59,6 +59,8 @@ var _pieces: Node3D
 var _views := {}
 ## La E delle cassette carte, per pezzo: si accende quando c'è qualcosa da prendere.
 var _box_uses := {}
+## Com'è ogni pezzo che si vede (cella, verso, curva): se non cambia, la sua vista resta.
+var _looks := {}
 var _shown_version := -1
 var _shown_level := -1
 var _grid: MeshInstance3D
@@ -337,22 +339,32 @@ func _after_use() -> void:
 
 # --- cosa si vede --------------------------------------------------------------------------
 
-## Ridisegna i pezzi quando la disposizione cambia; i nastri si rifanno tutti, perché la curva
-## di uno dipende dai vicini.
+## Ridisegna i pezzi quando la disposizione cambia. Si rifanno solo quelli cambiati (un nastro
+## anche quando i vicini gli cambiano la curva): nel capannone sono centinaia.
 func _sync_pieces() -> void:
 	if run.layout.version == _shown_version and run.backroom_level == _shown_level:
 		return
 	_shown_version = run.layout.version
 	_shown_level = run.backroom_level
-	for view: Node3D in _views.values():
-		_pieces.remove_child(view)
-		view.queue_free()
-	_views.clear()
-	_box_uses.clear()
+	var old := _views
+	var old_looks := _looks
+	_views = {}
+	_looks = {}
 	for piece in run.layout.pieces:
-		var view := _view_of(piece)
-		_pieces.add_child(view)
-		_views[piece] = view
+		var look := [piece.origin, piece.turns,
+				run.layout.belt_shape(piece) if piece.data().belt else 0]
+		_looks[piece] = look
+		if old_looks.get(piece) == look:
+			_views[piece] = old[piece]
+			old.erase(piece)
+	for piece: BackroomLayout.Piece in old:
+		_box_uses.erase(piece)
+		_pieces.remove_child(old[piece])
+		(old[piece] as Node).queue_free()
+	for piece in run.layout.pieces:
+		if not _views.has(piece):
+			_views[piece] = _view_of(piece)
+			_pieces.add_child(_views[piece])
 	_resize_grid()
 
 
@@ -529,8 +541,9 @@ func _resize_grid() -> void:
 		return
 	var size := Backroom.size(run.backroom_level)
 	(_grid.mesh as PlaneMesh).size = size
-	_grid.position = Vector3(0, 0.025, -size.y / 2.0)
-	_grid_material.set_shader_parameter("offset", Vector2(0, -size.y / 2.0))
+	var middle := Vector2(Backroom.center_x(run.backroom_level), -size.y / 2.0)
+	_grid.position = Vector3(middle.x, 0.025, middle.y)
+	_grid_material.set_shader_parameter("offset", middle)
 
 
 ## Il promemoria dei tasti col pezzo in mano: nome, quanti ne restano e cosa fanno i tasti.
