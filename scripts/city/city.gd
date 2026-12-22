@@ -83,6 +83,8 @@ var villa: StaticBody3D
 var gate: Node3D
 var minimap: Minimap
 var your_shop: YourShop
+## Corriere e droni che ti seguono per strada (§9.5.1).
+var couriers: StreetCouriers
 ## La Ferramenta Industriale (§6.3), di fronte al tuo negozio.
 var hardware: HardwareStore
 ## La domanda "Apri il negozio e inizia la giornata?", aperta quando giri il Cartello, o la
@@ -136,6 +138,7 @@ func setup(p_run: Run) -> void:
 	_build_tablet()
 	_build_todo_note()
 	_place_player()
+	_build_couriers()
 	_start_first_day()
 	_update_clerks()
 	_watch_day()
@@ -619,6 +622,12 @@ func shop_with_player() -> Shop:
 	return null
 
 
+## Se `point` è per strada: fuori dai negozi, dalla Ferramenta e dal tuo negozio.
+func is_on_street(point: Vector3) -> bool:
+	return not your_shop.contains(point) and not hardware.contains(point) \
+			and not shops.any(func(shop: Shop) -> bool: return shop.contains(point))
+
+
 ## Commessi, controllori e telecamere accesi nel negozio dove sei e in quelli accanto, fermi al loro posto negli altri.
 func _update_clerks() -> void:
 	var player := _find_player()
@@ -754,6 +763,14 @@ func _build_your_shop() -> void:
 	your_shop = home
 	home.backroom_changed.connect(_make_room_for_backroom)
 	_make_room_for_backroom()
+
+
+## Corriere e droni, per strada con te.
+func _build_couriers() -> void:
+	couriers = StreetCouriers.new()
+	couriers.name = "Couriers"
+	add_child(couriers)
+	couriers.setup(self)
 
 
 ## La minimappa disegnata a mano, in alto a destra nell'HUD.

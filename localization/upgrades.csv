@@ -130,6 +130,7 @@ UPG_COURIER_2,"in motorino, 45 s","by scooter, 45 s","en moto, 45 s","en scooter
 UPG_COURIER_3,"Drone, 20 s","Drone, 20 s","Dron, 20 s","Drone, 20 s","Drohne, 20 s","Drone, 20 s"
 UPG_COURIER_4,Sciame di 2 droni,Swarm of 2 drones,Enjambre de 2 drones,Essaim de 2 drones,Schwarm aus 2 Drohnen,Enxame de 2 drones
 UPG_COURIER_5,Drone cargo,Cargo drone,Dron de carga,Drone cargo,Lastdrohne,Drone de carga
+UPG_GIVES_DRONES,"%s droni, −10%% di tempo","%s drones, −10%% time","%s drones, −10%% de tiempo","%s drones, −10%% de temps","%s Drohnen, −10%% Zeit","%s drones, −10%% de tempo"
 UPG_UNPACKER,Assumi uno sbustatore,Hire an unpacker,Contrata a un desempaquetador,Engage un ouvreur,Heuer einen Auspacker an,Contrate um abridor
 UPG_UNPACKER_EFFECT,apre bustine alla scrivania,opens packs at the desk,abre sobres en el escritorio,ouvre des boosters au bureau,öffnet Päckchen am Schreibtisch,abre pacotes na escrivaninha
 UPG_UNPACKER_SPEED,Velocità sbustatori,Unpacker speed,Velocidad de los desempaquetadores,Vitesse des ouvreurs,Auspacker-Tempo,Velocidade dos abridores

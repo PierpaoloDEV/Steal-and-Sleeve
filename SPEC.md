@@ -1485,21 +1485,27 @@ Due cose separate, che lavorano da sole senza che tu le chiami; nel tablet stann
 | Aiuto | Effetto |
 |---|---|
 | **La Banda** | **ladri** che rubano da soli nei negozi aperti; si potenzia con Assumi ladro, Banda addestrata, Banda furtiva e Capobanda (§3.8 C) |
-| **Corriere → Droni** | una sola scala di trasporto: ti aspettano fuori dal negozio, prendono tasche e sacco e li portano allo Scivolo (§9.5.1) |
+| **Corriere → Droni** | una sola scala di trasporto: ti aspettano fuori dal negozio, gli consegni tasche e sacco con [E] e li portano allo Scivolo (§9.5.1) |
 
 Non ci sono complici da chiamare: Palo, Hacker e Compratore sono stati tolti (forse ritorneranno dopo la prima versione).
 
 #### 9.5.1 Corriere e Droni (scala a tier)
-Servono a non dover tornare al tuo negozio ogni volta che hai le tasche piene. Corriere e droni sono **una sola scala**: salendo di tier portano più roba e fanno prima. Tutti **ti seguono per strada e aspettano fuori dalla porta**; nessuno si chiama con un tasto e nessuno **entra nei negozi**. Esci, e prendono il carico da soli.
+Servono a non dover tornare al tuo negozio ogni volta che hai le tasche piene. Corriere e droni sono **una sola scala**: salendo di tier portano più roba e fanno prima. Tutti **ti seguono per strada e aspettano fuori dalla porta**; nessuno si chiama con un tasto e nessuno **entra nei negozi**. Quando esci miri uno di loro e premi **"[E] Consegna il carico"**, come allo Scivolo: decidi tu quando farlo partire.
 
 | Tier | Nome | Come funziona | Capienza per viaggio | Tempo di andata/ritorno |
 |---|---|---|---|---|
-| 1 | **Corriere** in bicicletta | ti segue pedalando e aspetta fuori; quando esci prende tasche e sacco e torna allo Scivolo | tasche + 1 box | 75 s (cooldown) |
+| 1 | **Corriere** in bicicletta | ti segue pedalando e aspetta fuori; quando esci gli consegni tasche e sacco con [E] e torna allo Scivolo | tasche + 1 box | 75 s (cooldown) |
 | 2 | Corriere in motorino | come sopra, più veloce | tasche + 2 box | 45 s |
 | 3 | **Drone** | come sopra, ma vola allo Scivolo | tasche + 1 box | 20 s |
 | 4 | Sciame di 2 droni | due droni a turno: mentre uno torna, l'altro è già disponibile | tasche + 2 box ciascuno | 15 s |
 | 5 | Drone cargo | sollevano anche i box più grossi; 3 droni | tasche + 4 box ciascuno | 10 s |
 | 6+ | +1 drone, +velocità (900.000 €, poi ×1,5 a livello) | — | — | −10% a livello |
+
+**Come funziona in pratica:**
+- **Quando si consegna:** per strada, con qualcosa addosso, a chi è lì con te; da dentro un negozio no. Lavorano di giorno e nei 30 s per rientrare; la sera non ci sono, e la mattina dopo sono tutti pronti.
+- **Cosa prendono:** tutte le bustine di tasche e sacco e quelle pagate nel Carrello, più i box fino alla capienza (prima quelli in vista, che ti rallentano, poi Borsone e sacco). I box che avanzano restano a te: puoi darli a un altro drone.
+- **La merce entra subito nel Deposito** e conta tra le bustine portate a casa; il tempo di andata e ritorno dice solo quando quel corriere è di nuovo disponibile. Se sono tutti in viaggio, accanto alle tasche si legge tra quanto torna il primo.
+- **Livelli infiniti:** dal retrobottega 7, dal quarto drone in poi, con la capienza del Drone cargo.
 
 ### 9.6 Retrobottega / magazzino
 I **macchinari** si comprano alla Ferramenta (§6.3); qui ci sono i potenziamenti.
@@ -2097,7 +2103,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Ordine di sblocco: il livello del retrobottega apre tutti i gruppi di potenziamenti, dentro un gruppo si compra liberamente e per espandere bastano i soldi; si vede solo il prossimo gruppo. Aspiratore → Banda → granata. Un negozio non supera mai il livello del retrobottega (§9.0).
 - Un solo tablet per comprare tutto: I miei pezzi, Ferramenta e Potenziamenti. Si apre sempre, ma di giorno si guarda soltanto; potenziamenti in una lista sola dal meno caro, con le cose mai viste in cima e quelle al massimo chiuse in fondo; al bancone della Ferramenta si usa lo stesso tablet (§6.3, §9.0).
 - Guanti calamita: primo gadget, rubano a distanza una bustina alla volta e in silenzio (§9.1.4).
-- Corriere e droni sono una sola scala di trasporto: ti seguono e aspettano fuori dai negozi, senza tasto per chiamarli; Sciame e Drone cargo restano comodità (§9.5.1).
+- Corriere e droni sono una sola scala di trasporto: ti seguono e aspettano fuori dai negozi, senza tasto per chiamarli; il carico glielo consegni tu con [E]; Sciame e Drone cargo restano comodità (§9.5.1).
 - Niente complici: Palo, Hacker e Compratore tolti per ora. La Banda resta un'automazione a parte, con ladri, Banda addestrata, Banda furtiva e Capobanda (§9.5).
 - Primi 20 giorni: retrobottega 2 verso il giorno 5–6, primo sbustatore al 7, retrobottega 3 al 13–14, aspiratore al 15–16, retrobottega 4 al 22–25; listino completo dei livelli 1–3 (§8.2).
 - Box da 12 bustine: un bonus, non una tappa obbligata (§3.6).

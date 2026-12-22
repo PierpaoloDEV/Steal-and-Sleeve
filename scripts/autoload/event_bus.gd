@@ -52,6 +52,10 @@ signal ejected(shop: int, escorted: bool)
 ## "[E] Svuota tasche" allo Scivolo (§3.4): `count` cose, bustine e box, sono scese nel Deposito.
 @warning_ignore("unused_signal")
 signal pockets_emptied(count: int)
+## "[E] Consegna il carico" a un corriere o drone (§9.5.1): `count` cose, bustine e box, sono già nel
+## Deposito.
+@warning_ignore("unused_signal")
+signal load_collected(count: int)
 ## Girato il Cartello su APERTO, o cominciata la partita: è iniziata la giornata `day`.
 @warning_ignore("unused_signal")
 signal day_started(day: int)

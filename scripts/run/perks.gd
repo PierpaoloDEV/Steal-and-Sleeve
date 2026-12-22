@@ -59,6 +59,13 @@ const GRENADE_HEARD_FROM: Array[float] = [INF, 12.0, 8.0, 4.0, 0.0]
 ## in una giornata si faccia beccare con la Banda furtiva.
 const THIEF_RATES: Array[int] = [3, 6, 10, 15]
 const THIEF_CAUGHT_CHANCES: Array[float] = [0.20, 0.10, 0.05]
+## Corriere e droni (§9.5.1), livello per livello: quanti sono, secondi di andata e ritorno e quanti
+## box porta ognuno oltre alle tasche. Dopo il Drone cargo ogni livello dà un drone in più e il 10% di
+## tempo in meno.
+const COURIER_COUNTS: Array[int] = [1, 1, 1, 2, 3]
+const COURIER_SECONDS: Array[float] = [75.0, 45.0, 20.0, 15.0, 10.0]
+const COURIER_BOXES: Array[int] = [1, 2, 1, 2, 4]
+const COURIER_TRIP_FACTOR := 0.9
 
 
 ## Quanti secondi dura la barra del furto: 0,8 s meno il 15% per ogni livello di Mani veloci,
@@ -239,6 +246,39 @@ static func thief_caught_chance(run: Run) -> float:
 ## Se col Capobanda ogni ladro ha la sua mini-granata al giorno.
 static func has_gang_leader(run: Run) -> bool:
 	return _level(run, "gang_leader") > 0
+
+
+## Il tier di Corriere e droni: 0 senza, 1 bicicletta, 2 motorino, 3 Drone, 4 Sciame, 5 Drone cargo;
+## poi i livelli infiniti.
+static func courier_tier(run: Run) -> int:
+	return _level(run, "courier")
+
+
+## Quanti corrieri o droni hai.
+static func couriers(run: Run) -> int:
+	var tier := courier_tier(run)
+	return COURIER_COUNTS[mini(tier, COURIER_COUNTS.size()) - 1] + _extra_drones(tier) if tier > 0 else 0
+
+
+## Quanti box porta ognuno in un viaggio, oltre a tutto quello che hai in tasca e nel sacco.
+static func courier_boxes(run: Run) -> int:
+	var tier := courier_tier(run)
+	return COURIER_BOXES[mini(tier, COURIER_BOXES.size()) - 1] if tier > 0 else 0
+
+
+## Quanti tick dura un viaggio di andata e ritorno, almeno uno; 0 senza corrieri.
+static func courier_trip_ticks(run: Run) -> int:
+	var tier := courier_tier(run)
+	if tier == 0:
+		return 0
+	var seconds := COURIER_SECONDS[mini(tier, COURIER_SECONDS.size()) - 1] \
+			* pow(COURIER_TRIP_FACTOR, _extra_drones(tier))
+	return maxi(1, roundi(seconds * TickClock.TICKS_PER_SECOND))
+
+
+## I livelli comprati oltre il Drone cargo.
+static func _extra_drones(tier: int) -> int:
+	return maxi(0, tier - COURIER_COUNTS.size())
 
 
 static func _level(run: Run, id: String) -> int:

@@ -1,0 +1,232 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/rubber_dark.tres" id="1_76kn7"]
+[ext_resource type="Material" path="res://assets/materials/metal_steel.tres" id="2_v1pxj"]
+[ext_resource type="Material" path="res://assets/materials/plastic_dark.tres" id="3_moha5"]
+[ext_resource type="Material" path="res://assets/materials/plastic_red.tres" id="4_grrn5"]
+[ext_resource type="Material" path="res://assets/materials/emissive_warm.tres" id="5_qpx3n"]
+[ext_resource type="Material" path="res://assets/materials/plastic_glossy_yellow.tres" id="6_0amv5"]
+[ext_resource type="Material" path="res://assets/materials/fabric_cream.tres" id="7_wdc5w"]
+[ext_resource type="PackedScene" path="res://scenes/npc/visual/courier_model.tscn" id="8_a1jyd"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_mqrh7"]
+material = ExtResource("1_76kn7")
+inner_radius = 0.13
+outer_radius = 0.24
+rings = 24
+ring_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lpdvi"]
+material = ExtResource("2_v1pxj")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.12
+radial_segments = 16
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_sk30d"]
+material = ExtResource("1_76kn7")
+inner_radius = 0.13
+outer_radius = 0.24
+rings = 24
+ring_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_oba7c"]
+material = ExtResource("2_v1pxj")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.12
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_4014u"]
+material = ExtResource("3_moha5")
+size = Vector3(0.42, 0.08, 0.62)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mg6uc"]
+material = ExtResource("4_grrn5")
+radius = 0.24
+height = 0.86
+radial_segments = 20
+rings = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_tgv5a"]
+material = ExtResource("3_moha5")
+size = Vector3(0.32, 0.1, 0.62)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tt7f6"]
+material = ExtResource("4_grrn5")
+size = Vector3(0.52, 0.72, 0.07)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vc31l"]
+material = ExtResource("4_grrn5")
+radius = 0.13
+height = 0.5
+radial_segments = 20
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4nhej"]
+material = ExtResource("2_v1pxj")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.33837843
+radial_segments = 16
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_bwr35"]
+material = ExtResource("5_qpx3n")
+radius = 0.1
+height = 0.18
+radial_segments = 20
+rings = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0cg4i"]
+material = ExtResource("1_76kn7")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.16
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_765mg"]
+material = ExtResource("1_76kn7")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.16
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_otrwa"]
+material = ExtResource("2_v1pxj")
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.72
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_e63cl"]
+material = ExtResource("6_0amv5")
+size = Vector3(0.5, 0.42, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_udqsq"]
+material = ExtResource("3_moha5")
+size = Vector3(0.54, 0.04, 0.5)
+
+[sub_resource type="SphereMesh" id="SphereMesh_m6hng"]
+material = ExtResource("7_wdc5w")
+radius = 0.2645
+height = 0.46
+radial_segments = 20
+rings = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_utdd8"]
+material = ExtResource("7_wdc5w")
+top_radius = 0.115
+bottom_radius = 0.0575
+height = 0.138
+radial_segments = 16
+rings = 1
+
+[node name="CourierScooter" type="Node3D" unique_id=764975385]
+editor_description = "Il Corriere in motorino (SPEC §9.5.1), a terra, guarda verso -Z. Le ruote girano su X; il codice cerca Rider, Cargo, FootL/R e GripL/R."
+
+[node name="WheelFront" type="Node3D" parent="." unique_id=371176777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, -0.68)
+
+[node name="Tyre" type="MeshInstance3D" parent="WheelFront" unique_id=1961658520]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("TorusMesh_mqrh7")
+
+[node name="Hub" type="MeshInstance3D" parent="WheelFront" unique_id=775379739]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_lpdvi")
+
+[node name="WheelBack" type="Node3D" parent="." unique_id=2097091693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0.5)
+
+[node name="Tyre" type="MeshInstance3D" parent="WheelBack" unique_id=1467173714]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("TorusMesh_sk30d")
+
+[node name="Hub" type="MeshInstance3D" parent="WheelBack" unique_id=1457137041]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_oba7c")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=260648709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, -0.25)
+mesh = SubResource("BoxMesh_4014u")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=800008332]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.5, 0.36)
+mesh = SubResource("CapsuleMesh_mg6uc")
+
+[node name="Saddle" type="MeshInstance3D" parent="." unique_id=1280368935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.73, 0.2)
+mesh = SubResource("BoxMesh_tgv5a")
+
+[node name="Shield" type="MeshInstance3D" parent="." unique_id=1051936469]
+transform = Transform3D(1, 0, 0, 0, 0.98722726, -0.15931821, 0, 0.15931821, 0.98722726, 0, 0.64, -0.56)
+mesh = SubResource("BoxMesh_tt7f6")
+
+[node name="Mudguard" type="MeshInstance3D" parent="." unique_id=935168275]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.46, -0.7)
+mesh = SubResource("CapsuleMesh_vc31l")
+
+[node name="Stem" type="MeshInstance3D" parent="." unique_id=1845466136]
+transform = Transform3D(1, 0, 0, 0, 0.8274757, -0.56150144, 0, 0.56150144, 0.8274757, 0, 1.04, -0.435)
+mesh = SubResource("CylinderMesh_4nhej")
+
+[node name="Lamp" type="MeshInstance3D" parent="." unique_id=44133481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, -0.5)
+mesh = SubResource("SphereMesh_bwr35")
+
+[node name="GripL" type="Marker3D" parent="." unique_id=440461021]
+editor_description = "Dove il Corriere tiene la mano sinistra."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 1.18, -0.34)
+
+[node name="HandleL" type="MeshInstance3D" parent="." unique_id=1573221730]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.36, 1.18, -0.34)
+mesh = SubResource("CylinderMesh_0cg4i")
+
+[node name="GripR" type="Marker3D" parent="." unique_id=164290022]
+editor_description = "Dove il Corriere tiene la mano destra."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 1.18, -0.34)
+
+[node name="HandleR" type="MeshInstance3D" parent="." unique_id=1313405254]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.36, 1.18, -0.34)
+mesh = SubResource("CylinderMesh_765mg")
+
+[node name="Handlebar" type="MeshInstance3D" parent="." unique_id=1556995100]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 1.18, -0.34)
+mesh = SubResource("CylinderMesh_otrwa")
+
+[node name="FootL" type="Marker3D" parent="." unique_id=445483357]
+editor_description = "La pedana a sinistra: ci va il piede."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 0.33, -0.24)
+
+[node name="FootR" type="Marker3D" parent="." unique_id=287059629]
+editor_description = "La pedana a destra: ci va il piede."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0.33, -0.24)
+
+[node name="Crate" type="MeshInstance3D" parent="." unique_id=1183767047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0.68)
+mesh = SubResource("BoxMesh_e63cl")
+
+[node name="CrateLid" type="MeshInstance3D" parent="." unique_id=1895842912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.21, 0.68)
+mesh = SubResource("BoxMesh_udqsq")
+
+[node name="Cargo" type="Node3D" parent="." unique_id=2147354956]
+editor_description = "Il carico: si vede solo mentre lo porta allo Scivolo."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.21, 0.68)
+
+[node name="Sack" type="MeshInstance3D" parent="Cargo" unique_id=1390398908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1955, 0)
+mesh = SubResource("SphereMesh_m6hng")
+
+[node name="Knot" type="MeshInstance3D" parent="Cargo" unique_id=186151689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+mesh = SubResource("CylinderMesh_utdd8")
+
+[node name="Rider" parent="." unique_id=2094614401 instance=ExtResource("8_a1jyd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.1)
