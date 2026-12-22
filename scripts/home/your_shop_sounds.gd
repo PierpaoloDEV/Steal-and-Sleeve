@@ -1,8 +1,9 @@
 class_name YourShopSounds
 extends RefCounted
-## I suoni dei due clienti speciali del tuo negozio (SPEC §5.4), fatti qui finché non arrivano
-## quelli veri: il Riccone entra con una cassa che fa "ka-ching" e una pioggia di monete,
-## l'Influencer con gli scatti di una fotocamera e un luccichio. Ogni suono è un
+## I suoni dei due clienti speciali e dell'asta illegale nel tuo negozio (SPEC §5.4), fatti qui
+## finché non arrivano quelli veri: il Riccone entra con una cassa che fa "ka-ching" e una pioggia
+## di monete, l'Influencer con gli scatti di una fotocamera e un luccichio; all'asta si bussa, ogni
+## rilancio è una nota più alta e alla fine batte il martelletto. Ogni suono è un
 ## `AudioStreamWAV` a 16 bit, sempre uguale, come quelli del garage (`GarageSounds`).
 
 const RATE := 22050
@@ -42,6 +43,39 @@ static func influencer() -> AudioStreamWAV:
 			var pitch := 1800.0 + 2400.0 * dt
 			sparkle = sin(TAU * pitch * dt) * 0.3 * exp(-dt * 4.0) * (0.6 + 0.4 * sin(TAU * 24.0 * dt))
 		return clicks + sparkle)
+
+
+## Gli incappucciati bussano: tre colpi sordi sul legno.
+static func knock() -> AudioStreamWAV:
+	return _cached("knock", 1.1, func(t: float, noise: RandomNumberGenerator) -> float:
+		return _knocks(t, noise, [0.0, 0.28, 0.56], 140.0))
+
+
+## Il rilancio numero `count` (da 1): due note, più alte a ogni rilancio.
+static func bid(count: int) -> AudioStreamWAV:
+	var pitch := 330.0 * pow(2.0, count / 12.0 * 2.0)
+	return _cached("bid%d" % count, 0.4, func(t: float, _noise: RandomNumberGenerator) -> float:
+		var out := sin(TAU * pitch * t) * exp(-t * 9.0) * 0.35
+		if t > 0.09:
+			out += sin(TAU * pitch * 1.5 * (t - 0.09)) * exp(-(t - 0.09) * 9.0) * 0.35
+		return out)
+
+
+## Venduta: due colpi di martelletto.
+static func gavel() -> AudioStreamWAV:
+	return _cached("gavel", 0.8, func(t: float, noise: RandomNumberGenerator) -> float:
+		return _knocks(t, noise, [0.0, 0.2], 420.0))
+
+
+## Colpi sul legno agli istanti `starts`, di nota `pitch`.
+static func _knocks(t: float, noise: RandomNumberGenerator, starts: Array, pitch: float) -> float:
+	var out := 0.0
+	for start: float in starts:
+		var dt := t - start
+		if dt >= 0.0:
+			out += sin(TAU * pitch * dt) * exp(-dt * 28.0) * 0.7
+			out += noise.randf_range(-1.0, 1.0) * exp(-dt * 120.0) * 0.3
+	return out
 
 
 ## Il suono `key`, lungo `seconds`, campione per campione da `wave(t, noise)`.

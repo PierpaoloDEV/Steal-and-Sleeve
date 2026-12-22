@@ -13,7 +13,7 @@ extends Node3D
 ## libero più vicino al posto del cartello, uno potenziato viene rifatto più grande (§3.1, §9.4).
 ## Commessi attivi solo nel negozio dove sei e in quelli accanto (`ACTIVE_SPAN`).
 ## Segue il ciclo della giornata del Run (§2, §3.2): campanella, chiusura, rientro nel tuo
-## negozio o ritorno a casa a tempo scaduto, resoconto serale, luce del giorno e della sera,
+## negozio o ritorno a casa a tempo scaduto, asta illegale, resoconto serale, luce del giorno e della sera,
 ## conferma del Cartello.
 ##
 ## Le distanze di §3.1 non stanno tutte insieme sulla pianta (con lotti da 20 m e vicoletti
@@ -264,9 +264,9 @@ func _watch_day() -> void:
 		_seen_bell = run.bell_rung
 		_apply_light()
 		if first:
-			# Un resoconto lasciato a metà si ritrova al rientro (§5.5).
+			# Un'asta o un resoconto lasciati a metà si ritrovano al rientro (§5.4, §5.5).
 			if run.phase == Run.Phase.EVENING:
-				_show_report()
+				_open_evening()
 			return
 		match run.phase:
 			Run.Phase.DAY:
@@ -279,7 +279,7 @@ func _watch_day() -> void:
 						and not your_shop.contains(player.global_position):
 					_bring_home(player)
 				else:
-					_show_report()
+					_open_evening()
 	elif run.bell_rung and not _seen_bell:
 		_seen_bell = true
 		_ring_bell()
@@ -311,7 +311,7 @@ func _update_place() -> void:
 ## Girato il Cartello (§2): prima di aprire si chiede conferma.
 func _ask_to_open() -> void:
 	var player := _find_player()
-	if confirm.visible or receipt.visible or player == null:
+	if confirm.visible or receipt.visible or your_shop.auction_stage.is_playing() or player == null:
 		return
 	player.lock()
 	_asking = Asking.OPEN_SHOP
@@ -356,13 +356,38 @@ func _bring_home(player: Player) -> void:
 		player.velocity = Vector3.ZERO
 		player.face(spot + Vector3(0, Player.STAND_EYES, -1.0)))
 	tween.tween_interval(0.3)
-	tween.tween_callback(_show_report)
+	tween.tween_callback(_open_evening)
 	tween.tween_property(_fade, "color:a", 0.0, 0.5)
 	tween.tween_callback(func() -> void:
-		if not receipt.visible:
+		if not receipt.visible and not your_shop.auction_stage.is_playing():
 			player.unlock())
 	# Il salvataggio di inizio sera ti trovava ancora in strada: ora sei a casa.
 	tween.tween_callback(SaveSystem.save_now)
+
+
+## La sera si apre con l'asta illegale, se stasera c'è (§5.4), e poi col resoconto.
+func _open_evening() -> void:
+	if run.auction == null:
+		_show_report()
+		return
+	var player := _find_player()
+	if player != null:
+		player.lock()
+	your_shop.play_auction()
+
+
+## Gli incappucciati hanno pagato: i soldi in cassa, si salva e si stampa lo scontrino.
+func _on_auction_finished() -> void:
+	var paid := run.close_auction()
+	if paid > 0:
+		EventBus.auction_sold.emit(paid)
+	SaveSystem.save_now()
+	if run.report != null:
+		_show_report()
+		return
+	var player := _find_player()
+	if player != null:
+		player.unlock()
 
 
 ## A inizio sera lo scontrino del resoconto (§5.5): il giocatore resta fermo finché non lo
@@ -725,6 +750,7 @@ func _build_your_shop() -> void:
 	home.setup(run)
 	home.open_requested.connect(_ask_to_open)
 	home.depart_requested.connect(_ask_to_depart)
+	home.auction_stage.finished.connect(_on_auction_finished)
 	your_shop = home
 	home.backroom_changed.connect(_make_room_for_backroom)
 	_make_room_for_backroom()

@@ -4,8 +4,8 @@ extends RefCounted
 ## finché lo scontrino non viene strappato: se esci prima, lo ritrovi al rientro.
 ## Sa quali righe stampare e in che ordine (`lines`); come si stampano lo decide lo scontrino.
 ## L'incasso del veicolo è quello dall'ultimo resoconto: si vende di sera, quindi entra nello
-## scontrino della sera dopo; quello dei clienti è della giornata appena finita. I gruppi che
-## dipendono da sistemi non ancora fatti (asta, Bustine d'oro, tendenze) restano vuoti finché nessuno li riempie, e i gruppi vuoti non si stampano.
+## scontrino della sera dopo; quello dei clienti e dell'asta illegale è della giornata appena
+## finita. I gruppi che dipendono da sistemi non ancora fatti (Bustine d'oro, tendenze) restano vuoti finché nessuno li riempie, e i gruppi vuoti non si stampano.
 
 ## Che riga è: titoletto del gruppo, riga normale, riga doppia sopra il totale, TOTALE,
 ## riquadro a stelle degli eventi speciali, saluto in fondo.
