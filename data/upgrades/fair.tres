@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "fair"
+name_key = "UPG_FAIR"
+effect_key = "UPG_FAIR_EFFECT"
+category = 2
+unlock_levels = PackedInt32Array(6)
+prices = PackedInt64Array(100000000)
+base_price = 100000000

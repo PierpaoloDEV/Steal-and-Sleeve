@@ -35,7 +35,7 @@ func setup(shop: Shop) -> void:
 	var data := shop.data
 	if data.boxes <= 0:
 		return
-	_open = shop.run.shops[shop.index].cabinet_open
+	_open = shop.run.shop_at(shop.index).cabinet_open
 	for t in Shop.cabinet_transforms(data):
 		_build_cabinet(t)
 	for spot in data.key_spots:
@@ -53,7 +53,7 @@ func setup(shop: Shop) -> void:
 ## Quello che cambia qui dentro senza che cambino i conteggi del Run: il negozio lo guarda per
 ## sapere quando rimettersi in pari.
 func state() -> Array:
-	var here := _shop.run.shops[_shop.index]
+	var here := _shop.run.shop_at(_shop.index)
 	return [here.box_stock(), here.cabinet_open, here.stock_seed, _shop.run.can_pick_lock(_shop.index)]
 
 
@@ -84,7 +84,7 @@ func sync() -> void:
 		return
 	var run := _shop.run
 	var index := _shop.index
-	var here := run.shops[index]
+	var here := run.shop_at(index)
 	for spot in _boxes.size():
 		var body := _boxes[spot]
 		body.visible = here.has_box(spot) and not _flying.has(spot)
@@ -137,7 +137,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _on_key_taken(_by: Node) -> void:
-	if _shop.run.take_key(_shop.index, _shop.run.shops[_shop.index].key_spot()):
+	if _shop.run.take_key(_shop.index, _shop.run.shop_at(_shop.index).key_spot()):
 		EventBus.key_stolen.emit(_shop.index)
 	sync()
 
@@ -215,7 +215,7 @@ func _build_cabinet(at: Transform3D) -> void:
 		body.position = (cabinet.get_node("BoxSpot%d" % i) as Node3D).position
 		cabinet.add_child(body)
 		(body.get_node("Mesh") as MeshInstance3D).material_override = \
-				CardArt.pack_material(_shop.run.shops[_shop.index].card_set)
+				CardArt.pack_material(_shop.run.shop_at(_shop.index).card_set)
 		var take := _use(body, "TAKE_BOX", _on_box_taken.bind(spot))
 		take.is_theft = true
 		take.by_hand = true

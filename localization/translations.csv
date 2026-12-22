@@ -238,3 +238,7 @@ GRENADE_EMPTY,Granate finite: si ricaricano domattina,No grenades left: they rec
 GRENADE_USED_HERE,Qui l'hai già lanciata oggi,You already threw one here today,Hoy ya lanzaste una aquí,Tu en as déjà lancé une ici aujourd'hui,Hier hast du heute schon eine geworfen,Você já jogou uma aqui hoje
 GRENADE_DONE,+%d bustine nello Scivolo,+%d packs in the Chute,+%d sobres en el Tobogán,+%d boosters dans la Goulotte,+%d Packs in der Rutsche,+%d pacotes no Escorregador
 SIREN_RUN,Scappa! La saracinesca chiude tra %d s,Run! The shutter closes in %d s,¡Corre! La persiana se cierra en %d s,File ! Le rideau se ferme dans %d s,Lauf! Das Rolltor schließt in %d s,Corra! A porta de aço fecha em %d s
+FAIR_NAME,Fiera del collezionismo,Collectors' Fair,Feria del coleccionismo,Foire des collectionneurs,Sammlermesse,Feira de colecionadores
+FAIR_NEXT,Prossima Fiera: domenica,Next Fair: Sunday,Próxima Feria: domingo,Prochaine Foire : dimanche,Nächste Messe: Sonntag,Próxima Feira: domingo
+COMICS_STREET,Via delle fumetterie,Comic Shop Street,Calle de los Cómics,Rue des Comics,Comicladen-Gasse,Rua das Gibiterias
+GALLERY,Galleria,Arcade,Galería,Galerie,Passage,Galeria

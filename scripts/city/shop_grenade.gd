@@ -142,7 +142,7 @@ func _open() -> void:
 	_ball.queue_free()
 	_ball = null
 	var run := _shop.run
-	var here := run.shops[_shop.index]
+	var here := run.shop_at(_shop.index)
 	var pack_at := {}
 	var pack_order: Array[int] = []
 	for spot in _shop.data.packs:

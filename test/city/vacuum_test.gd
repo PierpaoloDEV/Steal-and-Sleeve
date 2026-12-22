@@ -303,6 +303,9 @@ func test_the_hud_shows_the_bag_beside_the_pockets() -> void:
 func test_a_thief_taking_a_pack_while_you_suck_is_still_noticed() -> void:
 	await _open()
 	await _face_pack(2)
+	# Il negozio si accorge di chi entra nel suo `_process`.
+	await get_tree().process_frame
+	await get_tree().process_frame
 	_suck(0.55)
 	assert_int(_run.pockets.size()).is_equal(1)
 	assert_array(_shop._shown_state).is_equal(_shop._run_state())

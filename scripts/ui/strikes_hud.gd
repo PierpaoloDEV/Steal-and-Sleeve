@@ -28,10 +28,10 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	var run: Run = Game.run
-	if run == null or _shop < 0 or _shop >= run.shops.size():
+	if run == null or not run.has_shop(_shop):
 		show_strikes(-1)
 	else:
-		show_strikes(run.shops[_shop].strikes)
+		show_strikes(run.shop_at(_shop).strikes)
 
 
 ## Barra `strikes` caselle su 3; con un numero negativo il foglietto è nascosto.

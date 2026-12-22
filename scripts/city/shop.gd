@@ -164,8 +164,8 @@ var _radar_for := []
 func setup(p_run: Run, shop_index: int) -> void:
 	run = p_run
 	index = shop_index
-	data = run.shops[index].data
-	var here := run.shops[index]
+	data = run.shop_at(index).data
+	var here := run.shop_at(index)
 	_pack_materials = [CardArt.pack_material(here.card_set)]
 	if data.old_edition_packs() > 0:
 		_shown_old_set = here.old_set if here.old_set != null else here.card_set
@@ -239,11 +239,11 @@ func vacuum_next(player: Player) -> bool:
 		var along := to.dot(look)
 		if distance <= reach and along >= distance * narrow:
 			found.append([2.0 * distance - along, at * Vector3(0, 0, SUCK_CLEAR), spot, is_box])
-	for spot in run.shops[index].filled_spots():
+	for spot in run.shop_at(index).filled_spots():
 		consider.call(space * _pack_at[spot], spot, false)
 	if run.can_vacuum_boxes(index):
 		for spot in data.boxes:
-			if run.shops[index].has_box(spot):
+			if run.shop_at(index).has_box(spot):
 				consider.call(boxes.box_center(spot), spot, true)
 	found.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	for target: Array in found:
@@ -607,12 +607,12 @@ static func counter_position(shop_data: ShopData) -> Vector3:
 
 
 func _run_state() -> Array:
-	return [run.pockets_full(), run.shops[index].stock(), run.shops[index].shelf_changes, run.held_items.size(), run.held_shop,
-			run.shops[index].old_set,
+	return [run.pockets_full(), run.shop_at(index).stock(), run.shop_at(index).shelf_changes, run.held_items.size(), run.held_shop,
+			run.shop_at(index).old_set,
 			run.money, run.is_banned(index), run.shops_open(), _player_inside,
 			Perks.steal_seconds(run), run.cart_paid.size(), run.can_whole_shelf(index),
 			run.can_disguise(index), run.day, run.key_shop, run.boxes.size(), run.hands_used(),
-			run.shops[index].stock_seed,
+			run.shop_at(index).stock_seed,
 			run.has_to_pay(index), run.can_ask_box(index), boxes.state()]
 
 
@@ -629,7 +629,7 @@ func _color_of(spot: int) -> int:
 
 ## Ogni mattina le Vecchie edizioni cambiano set: le loro confezioni si rifanno.
 func _sync_old_editions() -> void:
-	var old := run.shops[index].old_set
+	var old := run.shop_at(index).old_set
 	if _pack_materials.size() < 2 or old == null or old == _shown_old_set:
 		return
 	_shown_old_set = old
@@ -645,7 +645,7 @@ func _sync() -> void:
 	_shown_state = _run_state()
 	_sync_old_editions()
 	_sync_guards()
-	var shop := run.shops[index]
+	var shop := run.shop_at(index)
 	var steal_seconds := Perks.steal_seconds(run)
 	for spot in _packs.size():
 		var present := shop.has_pack(spot)
@@ -785,9 +785,9 @@ func _on_coin_landed(point: Vector3) -> void:
 ## che funziona nei negozi; dal 4 dice anche se è la migliore del suo scaffale.
 func radar_note(spot: int) -> String:
 	var level := Perks.radar(run)
-	if not RareRadar.works_in_shops(level) or not run.shops[index].has_pack(spot):
+	if not RareRadar.works_in_shops(level) or not run.shop_at(index).has_pack(spot):
 		return ""
-	var pack := run.shops[index].pack_at(spot)
+	var pack := run.shop_at(index).pack_at(spot)
 	var text := RareRadar.text(pack, level)
 	if level >= RareRadar.BEST_ON_SHELF_FROM and _best_on_shelf(spot, level):
 		text += " · " + tr("RADAR_BEST")
@@ -796,7 +796,7 @@ func radar_note(spot: int) -> String:
 
 ## Se la bustina al posto `spot` è quella che il Radar legge più alta sul suo scaffale.
 func _best_on_shelf(spot: int, level: int) -> bool:
-	var shop := run.shops[index]
+	var shop := run.shop_at(index)
 	var key := [shop.stock_seed, level]
 	if key != _radar_for:
 		_radar_for = key
@@ -979,6 +979,12 @@ func _in_front_of(shelf: Transform3D) -> Transform3D:
 	return Transform3D(shelf.basis, shelf.origin + shelf.basis.z * (SHELF_DEPTH / 2.0 + PATROL_AISLE_GAP))
 
 
+
+## La scena visiva della facciata, che le traverse vestono a tema (`ShopFront`).
+func facade() -> Node3D:
+	return _facade
+
+
 ## Dove si mette chi prende la bustina al posto `spot`, nel mondo: davanti al suo scaffale.
 func shelf_front(spot: int) -> Transform3D:
 	@warning_ignore("integer_division")
@@ -1054,7 +1060,7 @@ static func _tour(points: PackedVector3Array, rng: RandomNumberGenerator, least:
 
 
 func _build_guards() -> void:
-	_guards_seed = run.shops[index].stock_seed
+	_guards_seed = run.shop_at(index).stock_seed
 	for i in data.guards:
 		var guard := Guard.new()
 		guard.name = "Guard%d" % i
@@ -1066,7 +1072,7 @@ func _build_guards() -> void:
 
 ## Ogni mattina i controllori hanno un giro nuovo (§4.4).
 func _sync_guards() -> void:
-	var morning := run.shops[index].stock_seed
+	var morning := run.shop_at(index).stock_seed
 	if morning == _guards_seed:
 		return
 	_guards_seed = morning
@@ -1082,6 +1088,12 @@ static func camera_transforms(shop_data: ShopData) -> Array[Transform3D]:
 		Transform3D(Basis.looking_at(Vector3(1, 0, 1)), Vector3(-half.x + 1.0, 0, -half.y + 1.0)),
 		Transform3D(Basis.looking_at(Vector3(-1, 0, 1)), Vector3(half.x - 1.0, 0, -half.y + 1.0)),
 		Transform3D(Basis.looking_at(Vector3(0, 0, -1)), Vector3(0, 0, half.y - 1.2)),
+		# La Fiera ne ha di più: a metà dei tre muri e accanto alla porta e al bancone.
+		Transform3D(Basis.looking_at(Vector3(1, 0, 0)), Vector3(-half.x + 1.0, 0, 0)),
+		Transform3D(Basis.looking_at(Vector3(-1, 0, 0)), Vector3(half.x - 1.0, 0, 0)),
+		Transform3D(Basis.looking_at(Vector3(0, 0, 1)), Vector3(0, 0, -half.y + 1.0)),
+		Transform3D(Basis.looking_at(Vector3(1, 0, -1)), Vector3(-half.x / 2.0, 0, half.y - 1.2)),
+		Transform3D(Basis.looking_at(Vector3(-1, 0, -1)), Vector3(half.x / 2.0, 0, half.y - 1.2)),
 	]
 	var out: Array[Transform3D] = []
 	var per_floor := ceili(float(shop_data.cameras) / shop_data.floors)
@@ -1235,7 +1247,7 @@ func _on_clerk_caught(clerk: Clerk) -> void:
 	var lost := run.unpaid_boxes(index)
 	_catch_left = ClerkBrain.CAUGHT_SECONDS
 	if run.catch_red_handed(index):
-		EventBus.caught_red_handed.emit(index, run.shops[index].strikes)
+		EventBus.caught_red_handed.emit(index, run.shop_at(index).strikes)
 	elif run.last_catch_excused:
 		clerk.apologize()
 		EventBus.receipt_saved.emit(index)

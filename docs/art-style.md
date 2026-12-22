@@ -166,12 +166,12 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 - interno `shop_interior_l<n>` ✅ e facciata `shop_facade_l<n>` ✅ per ogni livello, porta del negozio ✅
 - scaffale piccolo ✅, scaffale grande, bancone con cassa ✅, vetrinetta con anta e serratura, specchio antitaccheggio ✅, telecamera ✅, bustina ✅, box, chiave
 - arredo esterno: dehors con tavolini, aiuola, parcheggetto, tende, insegne (normale, luminosa, neon)
-- Fiera: tendone, bancarelle, manifesto "Prossima Fiera"
+- Fiera: tendone ✅ (dentro usa scaffali e bancone dei negozi), bancarelle, manifesto "Prossima Fiera" ✅
 
 **Città** (un set di esterni per tema: provincia, mare, montagna, tropicale)
-- strada, marciapiedi, lampioni, vicoletti, cartello Affittasi ✅, recinzione "Lavori in corso", nastro con palloncini
+- strada, marciapiedi, lampioni, vicoletti, cartello Affittasi ✅, recinzione "Lavori in corso" ✅, nastro con palloncini ✅
 - edifici di bordo, collinetta e villa ✅ (e yacht, castello, isola per gli altri temi), cancello con agente e cartellone a termometro
-- Ferramenta Industriale, Via delle fumetterie (facciate piccole e colorate), Galleria coperta, piazza della Fiera
+- Ferramenta Industriale, Via delle fumetterie (facciate piccole e colorate) ✅, Galleria coperta ✅, piazza della Fiera ✅
 - veicoli: pickup, furgone, camion, tir, elicottero, UFO, astronave; drone ✅ e drone cargo ✅
 
 **Il tuo negozio** ✅ (locale e retrobottega, da rifare)

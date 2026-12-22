@@ -63,13 +63,23 @@ func spot(i: int, player: Player, door := Vector3.INF) -> Vector3:
 	if door != Vector3.INF:
 		@warning_ignore("integer_division")
 		var side := (DOOR_SIDE + DOOR_GAP * (i / 2)) * (1.0 if i % 2 == 0 else -1.0)
-		at = door + Vector3(side, 0, 0)
+		at = door + _along(door) * side
 	else:
 		var angle := TAU * i / actors.size() + PI / 4.0
 		at += Vector3(cos(angle), 0, sin(angle)) * (CARGO_RING if _tier >= StreetCourier.SCENES.size() else RING)
 		height = HIGH_ROW if i >= LOW_DRONES else 0.0
+	var street := City.street_at(at if door == Vector3.INF else door)
+	if street >= 0:
+		return CrossStreet.clamp_to_street(street, Vector3(at.x, height, at.z), FACADE_GAP)
 	var edge := City.STREET_HALF - FACADE_GAP
 	return Vector3(clampf(at.x, City.WEST_X + 1.0, City.GATE_X - 1.0), height, clampf(at.z, -edge, edge))
+
+
+## Da che parte ci si allinea davanti alla porta `door`: lungo la sua facciata.
+static func _along(door: Vector3) -> Vector3:
+	var street := City.street_at(door)
+	return Vector3.BACK if street >= 0 and CrossStreet.depth(street, door) < CrossStreet.SQUARE_Z \
+			else Vector3.RIGHT
 
 
 ## La porta del tuo negozio, dove portano il carico.

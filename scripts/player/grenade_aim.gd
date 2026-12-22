@@ -90,7 +90,7 @@ func problem() -> String:
 		return "GRENADE_OUTSIDE"
 	if Game.run.grenades_left() <= 0:
 		return "GRENADE_EMPTY"
-	if Game.run.shops[shop.index].grenaded:
+	if Game.run.shop_at(shop.index).grenaded:
 		return "GRENADE_USED_HERE"
 	if not Game.run.can_throw_grenade(shop.index) or shop.grenade.is_busy() or shop.ejection != null:
 		return "GRENADE_OUTSIDE"

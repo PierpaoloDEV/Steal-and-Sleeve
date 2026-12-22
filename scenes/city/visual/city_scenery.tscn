@@ -8,10 +8,10 @@ albedo_color = Color(0.55, 0.62, 0.42, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8pvo3"]
 material = SubResource("StandardMaterial3D_cpcwa")
-size = Vector3(295, 0.2, 230)
+size = Vector3(295, 0.2, 330)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7nexb"]
-size = Vector3(295, 0.2, 230)
+size = Vector3(295, 0.2, 330)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c85ib"]
 albedo_color = Color(0.36, 0.36, 0.39, 1)
@@ -334,13 +334,58 @@ size = Vector3(120, 9, 8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_homes"]
 size = Vector3(120, 9, 8)
 
+[sub_resource type="StandardMaterial3D" id="GapPaint"]
+albedo_color = Color(0.72, 0.58, 0.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_NorthWest"]
+material = SubResource("StandardMaterial3D_t8j7j")
+size = Vector3(73, 9, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_NorthWest"]
+size = Vector3(73, 9, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_NorthEast"]
+material = SubResource("StandardMaterial3D_t8j7j")
+size = Vector3(56, 9, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_NorthEast"]
+size = Vector3(56, 9, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_SouthWest"]
+material = SubResource("StandardMaterial3D_t8j7j")
+size = Vector3(40, 9, 60)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_SouthWest"]
+size = Vector3(40, 9, 60)
+
+[sub_resource type="BoxMesh" id="BoxMesh_SouthMiddle"]
+material = SubResource("StandardMaterial3D_t8j7j")
+size = Vector3(43, 9, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_SouthMiddle"]
+size = Vector3(43, 9, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_SouthEast"]
+material = SubResource("StandardMaterial3D_t8j7j")
+size = Vector3(10, 9, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_SouthEast"]
+size = Vector3(10, 9, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_Gap"]
+material = SubResource("GapPaint")
+size = Vector3(4.4, 6, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_Gap"]
+size = Vector3(4.4, 6, 40)
+
 [node name="CityScenery" type="Node3D" unique_id=1430417115]
-editor_description = "Il fondale fisso della città: terreno, strada, Ferramenta, traverse chiuse, edifici ai bordi, cancello e collinetta con la villa. Coordinate della città."
+editor_description = "Il fondale fisso della città: terreno, strada, Ferramenta, edifici ai bordi, cancello e collinetta con la villa. Coordinate della città."
 
 [node name="Ground" type="Node3D" parent="." unique_id=1151067495]
 
 [node name="Lots" type="StaticBody3D" parent="Ground" unique_id=1155385487]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, -0.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, -0.1, 22.5)
 
 [node name="Mesh" type="MeshInstance3D" parent="Ground/Lots" unique_id=1372777939]
 mesh = SubResource("BoxMesh_8pvo3")
@@ -363,225 +408,72 @@ mesh = SubResource("BoxMesh_8un14")
 [node name="HardwareStore" parent="." unique_id=696393343 instance=ExtResource("2_hardware")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.5)
 
-[node name="CrossStreet59" type="Node3D" parent="." unique_id=38041459]
-
-[node name="Roadworks" type="Node3D" parent="CrossStreet59" unique_id=293638516]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59, 0, -7.5)
-
-[node name="Hoarding" type="StaticBody3D" parent="CrossStreet59/Roadworks" unique_id=1402566704]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
-
-[node name="Mesh" type="MeshInstance3D" parent="CrossStreet59/Roadworks/Hoarding" unique_id=365900129]
-mesh = SubResource("BoxMesh_kkt78")
-
-[node name="Shape" type="CollisionShape3D" parent="CrossStreet59/Roadworks/Hoarding" unique_id=828987553]
-shape = SubResource("BoxShape3D_nsdqr")
-
-[node name="Stripe" type="MeshInstance3D" parent="CrossStreet59/Roadworks" unique_id=1242492776]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.06)
-mesh = SubResource("BoxMesh_pq1os")
-
-[node name="Stripe2" type="MeshInstance3D" parent="CrossStreet59/Roadworks" unique_id=605911573]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.06)
-mesh = SubResource("BoxMesh_bm1hx")
-
-[node name="Stripe3" type="MeshInstance3D" parent="CrossStreet59/Roadworks" unique_id=841454826]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.06)
-mesh = SubResource("BoxMesh_por0m")
-
-[node name="Words" type="Label3D" parent="CrossStreet59/Roadworks" unique_id=1760362378]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.08)
-modulate = Color(0.2, 0.17, 0.14, 1)
-text = "ROADWORKS"
-font_size = 72
-outline_size = 0
-
-[node name="SideHoarding" type="StaticBody3D" parent="CrossStreet59" unique_id=1706443898]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57, 1.3, -27.5)
-
-[node name="Mesh" type="MeshInstance3D" parent="CrossStreet59/SideHoarding" unique_id=355589032]
-mesh = SubResource("BoxMesh_u6c74")
-
-[node name="Shape" type="CollisionShape3D" parent="CrossStreet59/SideHoarding" unique_id=573189822]
-shape = SubResource("BoxShape3D_6cc4a")
-
-[node name="SideHoarding2" type="StaticBody3D" parent="CrossStreet59" unique_id=698302385]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 1.3, -27.5)
-
-[node name="Mesh" type="MeshInstance3D" parent="CrossStreet59/SideHoarding2" unique_id=1569610670]
-mesh = SubResource("BoxMesh_07eax")
-
-[node name="Shape" type="CollisionShape3D" parent="CrossStreet59/SideHoarding2" unique_id=1393238090]
-shape = SubResource("BoxShape3D_iwru7")
-
-[node name="Roadworks2" type="Node3D" parent="CrossStreet59" unique_id=854717550]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 59, 0, 7.5)
-
-[node name="Hoarding" type="StaticBody3D" parent="CrossStreet59/Roadworks2" unique_id=1547721080]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
-
-[node name="Mesh" type="MeshInstance3D" parent="CrossStreet59/Roadworks2/Hoarding" unique_id=604117350]
-mesh = SubResource("BoxMesh_rv20w")
-
-[node name="Shape" type="CollisionShape3D" parent="CrossStreet59/Roadworks2/Hoarding" unique_id=267894776]
-shape = SubResource("BoxShape3D_dvfeg")
-
-[node name="Stripe" type="MeshInstance3D" parent="CrossStreet59/Roadworks2" unique_id=1817911568]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.06)
-mesh = SubResource("BoxMesh_2ykhm")
-
-[node name="Stripe2" type="MeshInstance3D" parent="CrossStreet59/Roadworks2" unique_id=851871802]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.06)
-mesh = SubResource("BoxMesh_l8lib")
-
-[node name="Stripe3" type="MeshInstance3D" parent="CrossStreet59/Roadworks2" unique_id=735273937]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.06)
-mesh = SubResource("BoxMesh_bhckn")
-
-[node name="Words" type="Label3D" parent="CrossStreet59/Roadworks2" unique_id=1182364516]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.08)
-modulate = Color(0.2, 0.17, 0.14, 1)
-text = "ROADWORKS"
-font_size = 72
-outline_size = 0
-
-[node name="SideHoarding3" type="StaticBody3D" parent="CrossStreet59" unique_id=1889645430]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57, 1.3, 27.5)
-
-[node name="Mesh" type="MeshInstance3D" parent="CrossStreet59/SideHoarding3" unique_id=804831859]
-mesh = SubResource("BoxMesh_ofj53")
-
-[node name="Shape" type="CollisionShape3D" parent="CrossStreet59/SideHoarding3" unique_id=269198170]
-shape = SubResource("BoxShape3D_pxd1b")
-
-[node name="SideHoarding4" type="StaticBody3D" parent="CrossStreet59" unique_id=1968143462]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 1.3, 27.5)
-
-[node name="Mesh" type="MeshInstance3D" parent="CrossStreet59/SideHoarding4" unique_id=643419163]
-mesh = SubResource("BoxMesh_7k38t")
-
-[node name="Shape" type="CollisionShape3D" parent="CrossStreet59/SideHoarding4" unique_id=328599583]
-shape = SubResource("BoxShape3D_nlcvp")
-
-[node name="CrossStreet105" type="Node3D" parent="." unique_id=1990772627]
-
-[node name="Roadworks" type="Node3D" parent="CrossStreet105" unique_id=385057834]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105, 0, -7.5)
-
-[node name="Hoarding" type="StaticBody3D" parent="CrossStreet105/Roadworks" unique_id=1168608762]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
-
-[node name="Mesh" type="MeshInstance3D" parent="CrossStreet105/Roadworks/Hoarding" unique_id=1282183775]
-mesh = SubResource("BoxMesh_b06vh")
-
-[node name="Shape" type="CollisionShape3D" parent="CrossStreet105/Roadworks/Hoarding" unique_id=1650271150]
-shape = SubResource("BoxShape3D_m5a8r")
-
-[node name="Stripe" type="MeshInstance3D" parent="CrossStreet105/Roadworks" unique_id=1167977612]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.06)
-mesh = SubResource("BoxMesh_yk7b6")
-
-[node name="Stripe2" type="MeshInstance3D" parent="CrossStreet105/Roadworks" unique_id=1741499447]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.06)
-mesh = SubResource("BoxMesh_iurl5")
-
-[node name="Stripe3" type="MeshInstance3D" parent="CrossStreet105/Roadworks" unique_id=2117162604]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.06)
-mesh = SubResource("BoxMesh_mdxli")
-
-[node name="Words" type="Label3D" parent="CrossStreet105/Roadworks" unique_id=108072617]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.08)
-modulate = Color(0.2, 0.17, 0.14, 1)
-text = "ROADWORKS"
-font_size = 72
-outline_size = 0
-
-[node name="SideHoarding" type="StaticBody3D" parent="CrossStreet105" unique_id=445765382]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103, 1.3, -27.5)
-
-[node name="Mesh" type="MeshInstance3D" parent="CrossStreet105/SideHoarding" unique_id=328218204]
-mesh = SubResource("BoxMesh_4yw2l")
-
-[node name="Shape" type="CollisionShape3D" parent="CrossStreet105/SideHoarding" unique_id=1831438430]
-shape = SubResource("BoxShape3D_mcu22")
-
-[node name="SideHoarding2" type="StaticBody3D" parent="CrossStreet105" unique_id=56939102]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 1.3, -27.5)
-
-[node name="Mesh" type="MeshInstance3D" parent="CrossStreet105/SideHoarding2" unique_id=1175897534]
-mesh = SubResource("BoxMesh_nbhx4")
-
-[node name="Shape" type="CollisionShape3D" parent="CrossStreet105/SideHoarding2" unique_id=1153010221]
-shape = SubResource("BoxShape3D_pc6le")
-
-[node name="Roadworks2" type="Node3D" parent="CrossStreet105" unique_id=759544858]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 105, 0, 7.5)
-
-[node name="Hoarding" type="StaticBody3D" parent="CrossStreet105/Roadworks2" unique_id=1249446467]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
-
-[node name="Mesh" type="MeshInstance3D" parent="CrossStreet105/Roadworks2/Hoarding" unique_id=1016142424]
-mesh = SubResource("BoxMesh_wdcew")
-
-[node name="Shape" type="CollisionShape3D" parent="CrossStreet105/Roadworks2/Hoarding" unique_id=1354996922]
-shape = SubResource("BoxShape3D_105tt")
-
-[node name="Stripe" type="MeshInstance3D" parent="CrossStreet105/Roadworks2" unique_id=1366651722]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.06)
-mesh = SubResource("BoxMesh_rreqy")
-
-[node name="Stripe2" type="MeshInstance3D" parent="CrossStreet105/Roadworks2" unique_id=250813720]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.06)
-mesh = SubResource("BoxMesh_wmg81")
-
-[node name="Stripe3" type="MeshInstance3D" parent="CrossStreet105/Roadworks2" unique_id=846958239]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.06)
-mesh = SubResource("BoxMesh_od4bm")
-
-[node name="Words" type="Label3D" parent="CrossStreet105/Roadworks2" unique_id=460991442]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.08)
-modulate = Color(0.2, 0.17, 0.14, 1)
-text = "ROADWORKS"
-font_size = 72
-outline_size = 0
-
-[node name="SideHoarding3" type="StaticBody3D" parent="CrossStreet105" unique_id=1399757985]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103, 1.3, 27.5)
-
-[node name="Mesh" type="MeshInstance3D" parent="CrossStreet105/SideHoarding3" unique_id=2014123508]
-mesh = SubResource("BoxMesh_okd8j")
-
-[node name="Shape" type="CollisionShape3D" parent="CrossStreet105/SideHoarding3" unique_id=1961749926]
-shape = SubResource("BoxShape3D_x2i5m")
-
-[node name="SideHoarding4" type="StaticBody3D" parent="CrossStreet105" unique_id=1611166490]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 1.3, 27.5)
-
-[node name="Mesh" type="MeshInstance3D" parent="CrossStreet105/SideHoarding4" unique_id=992740316]
-mesh = SubResource("BoxMesh_xj4jr")
-
-[node name="Shape" type="CollisionShape3D" parent="CrossStreet105/SideHoarding4" unique_id=729358142]
-shape = SubResource("BoxShape3D_ypmwn")
-
 [node name="Edges" type="Node3D" parent="." unique_id=1100908263]
 
-[node name="BackRow" type="StaticBody3D" parent="Edges" unique_id=1691123945]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.5, 4.5, -51.5)
+[node name="BackRow" type="StaticBody3D" parent="Edges"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 4.5, -51.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Edges/BackRow" unique_id=1212961911]
-mesh = SubResource("BoxMesh_sm0wl")
+[node name="Mesh" type="MeshInstance3D" parent="Edges/BackRow"]
+mesh = SubResource("BoxMesh_NorthWest")
 
-[node name="Shape" type="CollisionShape3D" parent="Edges/BackRow" unique_id=1207418086]
-shape = SubResource("BoxShape3D_sy4an")
+[node name="Shape" type="CollisionShape3D" parent="Edges/BackRow"]
+shape = SubResource("BoxShape3D_NorthWest")
 
-[node name="BackRow2" type="StaticBody3D" parent="Edges" unique_id=1114064411]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.5, 4.5, 77.5)
+[node name="BackRow2" type="StaticBody3D" parent="Edges"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89, 4.5, -51.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Edges/BackRow2" unique_id=109747595]
-mesh = SubResource("BoxMesh_ehnkb")
+[node name="Mesh" type="MeshInstance3D" parent="Edges/BackRow2"]
+mesh = SubResource("BoxMesh_NorthEast")
 
-[node name="Shape" type="CollisionShape3D" parent="Edges/BackRow2" unique_id=900196376]
-shape = SubResource("BoxShape3D_yal75")
+[node name="Shape" type="CollisionShape3D" parent="Edges/BackRow2"]
+shape = SubResource("BoxShape3D_NorthEast")
+
+[node name="BackRow3" type="StaticBody3D" parent="Edges"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 4.5, 77.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Edges/BackRow3"]
+mesh = SubResource("BoxMesh_SouthWest")
+
+[node name="Shape" type="CollisionShape3D" parent="Edges/BackRow3"]
+shape = SubResource("BoxShape3D_SouthWest")
+
+[node name="BackRow4" type="StaticBody3D" parent="Edges"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.5, 4.5, 51.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Edges/BackRow4"]
+mesh = SubResource("BoxMesh_SouthMiddle")
+
+[node name="Shape" type="CollisionShape3D" parent="Edges/BackRow4"]
+shape = SubResource("BoxShape3D_SouthMiddle")
+
+[node name="BackRow5" type="StaticBody3D" parent="Edges"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 4.5, 51.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Edges/BackRow5"]
+mesh = SubResource("BoxMesh_SouthEast")
+
+[node name="Shape" type="CollisionShape3D" parent="Edges/BackRow5"]
+shape = SubResource("BoxShape3D_SouthEast")
+
+[node name="GapHouse" type="StaticBody3D" parent="Edges"]
+editor_description = "Una casa stretta tra i lotti: la Via delle fumetterie parte solo dal lato nord."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59, 3, 27.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Edges/GapHouse"]
+mesh = SubResource("BoxMesh_Gap")
+
+[node name="Shape" type="CollisionShape3D" parent="Edges/GapHouse"]
+shape = SubResource("BoxShape3D_Gap")
+
+[node name="GapHouse2" type="StaticBody3D" parent="Edges"]
+editor_description = "Una casa stretta tra i lotti: la Galleria parte solo dal lato sud."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105, 3, -27.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Edges/GapHouse2"]
+mesh = SubResource("BoxMesh_Gap")
+
+[node name="Shape" type="CollisionShape3D" parent="Edges/GapHouse2"]
+shape = SubResource("BoxShape3D_Gap")
 
 [node name="WestRow" type="StaticBody3D" parent="Edges" unique_id=2128541577]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4.5, -20)

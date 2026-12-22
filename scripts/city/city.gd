@@ -6,8 +6,9 @@ extends Node3D
 ## nord, la Ferramenta (chiusa per ora). Poi 8 lotti da 20 m, 4 per lato, separati da
 ## vicoletti da 2 m: i negozi posseduti vengono dal `Run`, ognuno un'istanza di `shop.tscn`
 ## al centro del suo lotto con la facciata sul marciapiede; i lotti ancora vuoti hanno il
-## cartello "Affittasi". Gli imbocchi delle due traverse sono chiusi da recinzioni "Lavori in
-## corso"; in fondo alla strada il cancello, ai piedi della collinetta con la villa.
+## cartello "Affittasi". Le due traverse (`CrossStreet`) hanno altri 6 lotti l'una e in fondo alla
+## Galleria la piazza col tendone della Fiera, la domenica; finché sono chiuse c'è la recinzione
+## "Lavori in corso". In fondo alla strada il cancello, ai piedi della collinetta con la villa.
 ## Tutto attorno edifici, siepi e la collina chiudono la città senza muri invisibili.
 ## I lotti seguono il Run anche mentre giochi: un negozio comprato dal tablet compare al lotto
 ## libero più vicino al posto del cartello, uno potenziato viene rifatto più grande (§3.1, §9.4).
@@ -20,7 +21,8 @@ extends Node3D
 ## da 2 m le traverse a 50 e 95 m cadrebbero dentro i lotti): restano esatti i negozi di
 ## partenza (25 e 47 m) e il cancello (110 m); la Via delle fumetterie passa tra la seconda
 ## e la terza fila di lotti (~59 m) e la Galleria subito prima del cancello (~105 m), così
-## la terza e la quarta fila scivolano a 71 e 93 m.
+## la terza e la quarta fila scivolano a 71 e 93 m. I lotti delle traverse stanno dietro quelli della
+## strada: in linea d'aria a 83–118 m (Via delle fumetterie) e 120–147 m (Galleria) dalla tua porta.
 
 const SHOP_SCENE := preload("res://scenes/city/shop.tscn")
 
@@ -69,6 +71,7 @@ const ACTIVE_SPAN := 26.0
 ## fondale le rispetti.
 const SCENERY_SCENE := preload("res://scenes/city/visual/city_scenery.tscn")
 const FOR_RENT_SCENE := preload("res://scenes/city/visual/for_rent_sign.tscn")
+const FAIR_FRONT_SCENE := preload("res://scenes/city/visual/fair_front.tscn")
 
 ## Le domande del foglietto di conferma.
 enum Asking { OPEN_SHOP, DEPART }
@@ -76,6 +79,10 @@ enum Asking { OPEN_SHOP, DEPART }
 var run: Run
 ## I negozi del Run, nello stesso ordine: `shops[i]` è il negozio `i` del Run, al lotto i + 1.
 var shops: Array[Shop] = []
+## Il tendone della Fiera (§7.1), in piazza solo la domenica; null se non c'è.
+var fair: Shop
+## Le due nuove vie, nell'ordine di `Run.CrossStreets`.
+var cross_streets: Array[CrossStreet] = []
 ## I cartelli Affittasi dei lotti vuoti, per lotto.
 var _for_rent := {}
 var _lots: Node3D
@@ -127,10 +134,11 @@ func _ready() -> void:
 
 
 ## Costruisce la città del Run: strada, tuo negozio, Ferramenta, lotti coi negozi posseduti,
-## traverse chiuse, cancello e collinetta con la villa.
+## traverse, cancello e collinetta con la villa.
 func setup(p_run: Run) -> void:
 	run = p_run
 	_build_scenery()
+	_build_cross_streets()
 	_build_your_shop()
 	_build_lots()
 	_build_minimap()
@@ -197,11 +205,15 @@ func _remember_player() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	_sync_cross_streets()
 	_sync_lots()
+	_sync_fair()
 	_update_clerks()
 
 
 func _process(_delta: float) -> void:
+	# Prima dei negozi: finita la domenica il tendone non ha più dati da leggere.
+	_sync_fair()
 	_watch_day()
 	_announce_collected()
 	_announce_departures()
@@ -274,6 +286,9 @@ func _watch_day() -> void:
 		match run.phase:
 			Run.Phase.DAY:
 				EventBus.day_started.emit(run.day)
+				for street in run.cross_street_days.size():
+					if run.cross_street_days[street] == run.day:
+						EventBus.cross_street_opened.emit(street)
 			Run.Phase.CLOSING:
 				EventBus.shops_closed.emit()
 			Run.Phase.EVENING:
@@ -586,19 +601,56 @@ static func _bell_sound() -> AudioStreamWAV:
 	return sound
 
 
-## Il centro della facciata del lotto `lot` (1–8) sul marciapiede.
+## Il centro della facciata del lotto `lot` sul marciapiede: da 1 a 8 sulla strada principale, poi 6 per
+## traversa.
 static func lot_front(lot: int) -> Vector3:
+	if lot > lot_count():
+		return CrossStreet.lot_front(lot_street(lot), _cross_lot(lot))
 	var at := LOT_ORDER[lot - 1]
 	return Vector3(LOT_COLUMNS[at.x], 0, at.y * STREET_HALF)
+
+
+## Verso dove si entra nel lotto `lot`, dalla sua via.
+static func lot_inward(lot: int) -> Vector3:
+	if lot > lot_count():
+		return CrossStreet.lot_inward(_cross_lot(lot))
+	return Vector3(0, 0, LOT_ORDER[lot - 1].y)
+
+
+## In quale traversa sta il lotto `lot` (`Run.CrossStreets`); -1 sulla strada principale.
+static func lot_street(lot: int) -> int:
+	@warning_ignore("integer_division")
+	return -1 if lot <= lot_count() else (lot - lot_count() - 1) / CrossStreet.LOTS
+
+
+## Il posto del lotto `lot` nella sua traversa, da 0.
+static func _cross_lot(lot: int) -> int:
+	return (lot - lot_count() - 1) % CrossStreet.LOTS
+
+
+## Quanti lotti ha la città, traverse comprese.
+static func all_lots() -> int:
+	return lot_count() + CrossStreet.LOTS * Run.CrossStreets.size()
+
+
+## In quale traversa sta `point`; -1 se è nel resto della città.
+static func street_at(point: Vector3) -> int:
+	for street in Run.CrossStreets.size():
+		if CrossStreet.contains(street, point):
+			return street
+	return -1
 
 
 ## Dove va un negozio grande `size` (facciata × profondità) nel lotto `lot`: al centro del
 ## lotto, con la facciata (il suo +Z) sul marciapiede e verso la strada.
 static func lot_transform(lot: int, size: Vector2) -> Transform3D:
-	var side := LOT_ORDER[lot - 1].y
-	var front := lot_front(lot)
-	var facing := Basis(Vector3.UP, PI) if side > 0 else Basis.IDENTITY
-	return Transform3D(facing, front + Vector3(0, 0, side * (size.y / 2.0 + Shop.WALL_THICKNESS)))
+	var inward := lot_inward(lot)
+	return Transform3D(_facing(inward), lot_front(lot) + inward * (size.y / 2.0 + Shop.WALL_THICKNESS))
+
+
+## Girato con le spalle (-Z) verso `inward`: la facciata guarda la via.
+static func _facing(inward: Vector3) -> Basis:
+	return Basis(Vector3.UP, atan2(-inward.x, -inward.z))
 
 
 ## Quanti lotti ha la strada principale.
@@ -616,16 +668,24 @@ func shop_with_player() -> Shop:
 	var player := _find_player()
 	if player == null:
 		return null
-	for shop in shops:
+	for shop in all_shops():
 		if shop.contains(player.global_position):
 			return shop
 	return null
 
 
+## I negozi della città, la Fiera compresa quando c'è.
+func all_shops() -> Array[Shop]:
+	var out := shops.duplicate()
+	if fair != null:
+		out.append(fair)
+	return out
+
+
 ## Se `point` è per strada: fuori dai negozi, dalla Ferramenta e dal tuo negozio.
 func is_on_street(point: Vector3) -> bool:
 	return not your_shop.contains(point) and not hardware.contains(point) \
-			and not shops.any(func(shop: Shop) -> bool: return shop.contains(point))
+			and not all_shops().any(func(shop: Shop) -> bool: return shop.contains(point))
 
 
 ## Commessi, controllori e telecamere accesi nel negozio dove sei e in quelli accanto, fermi al loro posto negli altri.
@@ -634,11 +694,19 @@ func _update_clerks() -> void:
 	if player == null:
 		return
 	var at := player.global_position
+	var street := street_at(at)
 	for i in shops.size():
-		var shop := shops[i]
-		var near := absf(at.x - lot_front(i + 1).x) <= ACTIVE_SPAN or shop.contains(at)
-		if near != shop.clerks_active():
-			shop.set_clerks_active(near)
+		var front := lot_front(i + 1)
+		var away := absf(at.z - front.z) if street >= 0 else absf(at.x - front.x)
+		_set_clerks(shops[i], (lot_street(i + 1) == street and away <= ACTIVE_SPAN) or shops[i].contains(at))
+	if fair != null:
+		_set_clerks(fair, street == Run.CrossStreets.GALLERY
+				and CrossStreet.depth(street, at) >= CrossStreet.FAIR_FRONT_Z - ACTIVE_SPAN)
+
+
+func _set_clerks(shop: Shop, active: bool) -> void:
+	if active != shop.clerks_active():
+		shop.set_clerks_active(active)
 
 
 func _find_player() -> Player:
@@ -651,13 +719,14 @@ func _build_lots() -> void:
 	_lots = Node3D.new()
 	_lots.name = "Lots"
 	add_child(_lots)
-	if run.shops.size() > lot_count():
-		push_warning("La strada ha %d lotti, il Run ha %d negozi" % [lot_count(), run.shops.size()])
-	for lot in range(1, lot_count() + 1):
+	if run.shops.size() > all_lots():
+		push_warning("La città ha %d lotti, il Run ha %d negozi" % [all_lots(), run.shops.size()])
+	for lot in range(1, all_lots() + 1):
 		if lot - 1 < run.shops.size():
 			_build_shop(lot - 1)
 		else:
 			_for_rent_sign(_lots, lot)
+	_sync_fair()
 
 
 ## Il negozio `i` del Run, al lotto i + 1: la scena `shop.tscn` grande quanto il suo livello.
@@ -676,6 +745,76 @@ func _build_shop(i: int) -> void:
 	shop.transform = lot_transform(i + 1, run.shops[i].data.size)
 	shop.setup(run, i)
 	shop.whole_shelf_asked.connect(open_whole_shelf)
+	var street := lot_street(i + 1)
+	if street >= 0:
+		var front: ShopFront = CrossStreet.FRONTS[street].instantiate()
+		front.name = "Front"
+		shop.add_child(front)
+		front.setup(shop, _cross_lot(i + 1))
+	_show_lots()
+
+
+## La domenica mattina il tendone è in piazza, il lunedì mattina non c'è più (§7.1). Al suo posto resta
+## il manifesto della prossima Fiera.
+func _sync_fair() -> void:
+	if (run.fair != null) == (fair != null):
+		return
+	if fair != null:
+		remove_child(fair)
+		fair.queue_free()
+		fair = null
+	else:
+		fair = SHOP_SCENE.instantiate()
+		fair.name = "Fair"
+		add_child(fair)
+		fair.transform = CrossStreet.fair_transform(run.fair.data.size)
+		fair.setup(run, Run.FAIR)
+		fair.whole_shelf_asked.connect(open_whole_shelf)
+		var front: Node3D = FAIR_FRONT_SCENE.instantiate()
+		front.name = "Front"
+		front.position.z = run.fair.data.size.y / 2.0 + Shop.WALL_THICKNESS
+		fair.add_child(front)
+		_show_lots()
+	(cross_streets[Run.CrossStreets.GALLERY].scenery.get_node("Beyond/FairPoster") as Node3D).visible = fair == null
+	if minimap != null:
+		minimap.setup(self)
+
+
+func _build_cross_streets() -> void:
+	for which: Run.CrossStreets in Run.CrossStreets.values():
+		var street := CrossStreet.new()
+		street.name = "CrossStreet%d" % which
+		add_child(street)
+		street.setup(run, which)
+		cross_streets.append(street)
+
+
+## La mattina dopo l'espansione la traversa si apre da sola (§3.1); passandoci la prima volta si
+## spezza il nastro, e lo si dice sull'EventBus.
+func _sync_cross_streets() -> void:
+	var player := _find_player()
+	for street in cross_streets:
+		if street.sync() and minimap != null:
+			minimap.setup(self)
+		if player != null and street.pass_through(player.global_position):
+			EventBus.cross_street_visited.emit(street.which, run.cross_street_days[street.which] == run.day)
+	_show_lots()
+
+
+## Le traverse si disegnano solo da dove si possono vedere: dal resto della città le coprono gli edifici.
+func _show_lots() -> void:
+	var player := _find_player()
+	for street in cross_streets:
+		var seen := player != null and street.is_seen_from(player.global_position)
+		street.see(seen)
+		var first := lot_count() + street.which * CrossStreet.LOTS + 1
+		for lot in range(first, first + CrossStreet.LOTS):
+			if lot <= shops.size():
+				shops[lot - 1].visible = seen
+			elif _for_rent.has(lot):
+				(_for_rent[lot] as Node3D).visible = seen
+		if fair != null and street.which == Run.CrossStreets.GALLERY:
+			fair.visible = seen
 
 
 ## Rimette in pari i lotti col Run: i negozi nuovi al posto del loro cartello Affittasi, quelli
@@ -684,7 +823,7 @@ func _sync_lots() -> void:
 	if run == null or _lots == null:
 		return
 	var changed := false
-	for i in mini(run.shops.size(), lot_count()):
+	for i in mini(run.shops.size(), all_lots()):
 		if i >= shops.size():
 			var sign: Node3D = _for_rent.get(i + 1)
 			if sign != null:
@@ -703,19 +842,17 @@ func _sync_lots() -> void:
 ## Il cartello "Affittasi" (`for_rent_sign.tscn`), all'ingresso del lotto vuoto, girato verso
 ## la strada.
 func _for_rent_sign(parent: Node3D, lot: int) -> void:
-	var side := LOT_ORDER[lot - 1].y
+	var inward := lot_inward(lot)
 	var board: Node3D = FOR_RENT_SCENE.instantiate()
 	board.name = "ForRent%d" % lot
-	board.position = lot_front(lot) + Vector3(0, 0, side * 1.5)
-	board.rotation.y = PI if side > 0 else 0.0
+	board.transform = Transform3D(_facing(inward), lot_front(lot) + inward * 1.5)
 	parent.add_child(board)
 	_for_rent[lot] = board
 
 
 ## Il fondale fisso (`city_scenery.tscn`, nelle coordinate della città): terreno e strada, la
-## Ferramenta Industriale di fronte al tuo negozio (§6.3, per ora chiusa e al buio), le
-## traverse chiuse dalla recinzione "Lavori in corso" (§3.1), gli edifici e la siepe che
-## chiudono la città senza muri invisibili, il cancello e la collinetta alta 8 m con la villa
+## Ferramenta Industriale di fronte al tuo negozio (§6.3, per ora chiusa e al buio), gli edifici
+## e la siepe che chiudono la città senza muri invisibili, il cancello e la collinetta alta 8 m con la villa
 ## in vendita (§2.1), che si vede sopra i tetti già dalla tua porta.
 func _build_scenery() -> void:
 	var scenery: Node3D = SCENERY_SCENE.instantiate()
