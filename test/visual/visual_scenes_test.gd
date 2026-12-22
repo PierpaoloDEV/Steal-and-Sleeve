@@ -12,6 +12,8 @@ const MIRROR := "res://scenes/city/anti_theft_mirror.tscn"
 const FOR_RENT := "res://scenes/city/visual/for_rent_sign.tscn"
 const SCENERY := "res://scenes/city/visual/city_scenery.tscn"
 const CLERK := "res://scenes/npc/visual/clerk_model.tscn"
+const GUARD := "res://scenes/npc/visual/guard_model.tscn"
+const CAMERA := "res://scenes/city/visual/security_camera.tscn"
 const CHUTE := "res://scenes/home/visual/chute.tscn"
 const SIGN := "res://scenes/home/visual/sign.tscn"
 const BUILDING := "res://scenes/home/visual/your_shop_building.tscn"
@@ -23,7 +25,8 @@ const KEY := "res://scenes/city/visual/key.tscn"
 const CABINET := "res://scenes/city/visual/cabinet.tscn"
 const SHOP_LEVELS: Array[String] = [
 	"res://data/shops/shop_level_1.tres", "res://data/shops/shop_level_2.tres",
-	"res://data/shops/shop_level_3.tres",
+	"res://data/shops/shop_level_3.tres", "res://data/shops/shop_level_4.tres",
+	"res://data/shops/shop_level_5.tres", "res://data/shops/shop_level_6.tres",
 ]
 const OLD_EDITIONS := "res://scenes/city/visual/old_editions_sign.tscn"
 ## I nodi col nome fisso di ogni stanza del retrobottega (`backroom_l<n>.tscn`).
@@ -43,6 +46,8 @@ const NAMED := {
 	FOR_RENT: ["Words"],
 	SCENERY: ["Hill/Villa", "Edges/Gate", "Edges/HomeWest", "Edges/HomeSouth"],
 	CLERK: ["Model", "AnimationTree", "Head", "Head/Eyes", "Hand", "MarkSpot", "BubbleSpot"],
+	GUARD: ["Model", "AnimationTree", "Head", "Head/Eyes", "Hand", "MarkSpot", "BubbleSpot"],
+	CAMERA: ["Head", "Head/Case/Light", "Sight"],
 	CHUTE: [],
 	SIGN: ["Inside", "Outside"],
 	BUILDING: ["ChuteSpot", "SignSpot", "HomeSpot", "InteriorMin", "InteriorMax",
@@ -216,6 +221,17 @@ func test_clerk_model_stands_in_its_envelope() -> void:
 	var hand := _point(clerk, "Hand")
 	assert_float(hand.z).is_less(0.0)
 	assert_float(hand.y).is_between(0.9, 1.3)
+
+
+## Il controllore è più alto del commesso, ma guarda dalla stessa altezza; la telecamera misura la
+## vista a quell'altezza, così gli scaffali la fermano.
+func test_guard_and_camera_look_from_eye_height() -> void:
+	var guard := _instance(GUARD)
+	assert_float(_aabb(guard).size.y).is_greater(_aabb(_instance(CLERK)).size.y)
+	assert_float(_point(guard, "Head/Eyes").y).is_equal_approx(Clerk.EYES_HEIGHT, EPS)
+	var camera := _instance(CAMERA)
+	assert_float(_point(camera, "Sight").y).is_equal_approx(Clerk.EYES_HEIGHT, EPS)
+	assert_float(_aabb(camera).position.y).is_greater(2.2)
 
 
 func test_clerk_model_has_the_shared_skeleton_and_animations() -> void:

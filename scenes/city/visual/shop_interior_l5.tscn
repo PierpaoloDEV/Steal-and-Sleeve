@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/plaster_ceiling.tres" id="1_ceiling"]
+
+[sub_resource type="StandardMaterial3D" id="FloorPaint"]
+albedo_color = Color(0.42, 0.2, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="WallPaint"]
+albedo_color = Color(0.9, 0.83, 0.76, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_Floor"]
+material = SubResource("FloorPaint")
+size = Vector3(18, 0.2, 24)
+
+[sub_resource type="BoxShape3D" id="Shape_Floor"]
+size = Vector3(18, 0.2, 24)
+
+[sub_resource type="BoxMesh" id="Mesh_BackWall"]
+material = SubResource("WallPaint")
+size = Vector3(18.4, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_BackWall"]
+size = Vector3(18.4, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_LeftWall"]
+material = SubResource("WallPaint")
+size = Vector3(0.2, 3, 24)
+
+[sub_resource type="BoxShape3D" id="Shape_LeftWall"]
+size = Vector3(0.2, 3, 24)
+
+[sub_resource type="BoxMesh" id="Mesh_RightWall"]
+material = SubResource("WallPaint")
+size = Vector3(0.2, 3, 24)
+
+[sub_resource type="BoxShape3D" id="Shape_RightWall"]
+size = Vector3(0.2, 3, 24)
+
+[sub_resource type="BoxMesh" id="Mesh_Ceiling"]
+material = ExtResource("1_ceiling")
+size = Vector3(18.4, 0.1, 24.2)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_OccluderBack"]
+size = Vector3(18.2, 2.9, 0.05)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_OccluderLeft"]
+size = Vector3(0.05, 2.9, 23.8)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_OccluderRight"]
+size = Vector3(0.05, 2.9, 23.8)
+
+[node name="ShopInterior" type="Node3D"]
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("Mesh_Floor")
+
+[node name="Shape" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Shape_Floor")
+
+[node name="BackWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -12.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="BackWall"]
+mesh = SubResource("Mesh_BackWall")
+
+[node name="Shape" type="CollisionShape3D" parent="BackWall"]
+shape = SubResource("Shape_BackWall")
+
+[node name="LeftWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftWall"]
+mesh = SubResource("Mesh_LeftWall")
+
+[node name="Shape" type="CollisionShape3D" parent="LeftWall"]
+shape = SubResource("Shape_LeftWall")
+
+[node name="RightWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightWall"]
+mesh = SubResource("Mesh_RightWall")
+
+[node name="Shape" type="CollisionShape3D" parent="RightWall"]
+shape = SubResource("Shape_RightWall")
+
+[node name="Lamp" type="OmniLight3D" parent="." groups=["shop_lamps"]]
+editor_description = "Una luce del negozio: la scena la spegne a negozi chiusi."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -6)
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 1.6
+light_size = 0.25
+shadow_enabled = true
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_shadow = 12.0
+distance_fade_length = 4.0
+omni_range = 21.6333
+
+[node name="Lamp2" type="OmniLight3D" parent="." groups=["shop_lamps"]]
+editor_description = "Una luce del negozio: la scena la spegne a negozi chiusi."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 6)
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 1.6
+light_size = 0.25
+shadow_enabled = true
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_shadow = 12.0
+distance_fade_length = 4.0
+omni_range = 21.6333
+
+[node name="Ceiling" type="MeshInstance3D" parent="."]
+editor_description = "Il soffitto: dentro la luce viene dalle lampade, non dal sole."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, -0.1)
+mesh = SubResource("Mesh_Ceiling")
+
+[node name="OccluderBack" type="OccluderInstance3D" parent="."]
+editor_description = "Nasconde quello che sta dietro questo muro (occlusion culling): un po' più sottile e piccolo del muro, dentro di lui."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -12.1)
+occluder = SubResource("Occluder_OccluderBack")
+
+[node name="OccluderLeft" type="OccluderInstance3D" parent="."]
+editor_description = "Nasconde quello che sta dietro questo muro (occlusion culling): un po' più sottile e piccolo del muro, dentro di lui."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 1.5, 0)
+occluder = SubResource("Occluder_OccluderLeft")
+
+[node name="OccluderRight" type="OccluderInstance3D" parent="."]
+editor_description = "Nasconde quello che sta dietro questo muro (occlusion culling): un po' più sottile e piccolo del muro, dentro di lui."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 1.5, 0)
+occluder = SubResource("Occluder_OccluderRight")

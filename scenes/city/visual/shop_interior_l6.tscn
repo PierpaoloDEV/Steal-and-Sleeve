@@ -1,0 +1,426 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/plaster_ceiling.tres" id="1_ceiling"]
+
+[sub_resource type="StandardMaterial3D" id="FloorPaint"]
+albedo_color = Color(0.55, 0.56, 0.6, 1)
+
+[sub_resource type="StandardMaterial3D" id="WallPaint"]
+albedo_color = Color(0.8, 0.82, 0.86, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_Floor"]
+material = SubResource("FloorPaint")
+size = Vector3(20, 0.2, 38)
+
+[sub_resource type="BoxShape3D" id="Shape_Floor"]
+size = Vector3(20, 0.2, 38)
+
+[sub_resource type="BoxMesh" id="Mesh_BackWall"]
+material = SubResource("WallPaint")
+size = Vector3(20.4, 6.6, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_BackWall"]
+size = Vector3(20.4, 6.6, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_LeftWall"]
+material = SubResource("WallPaint")
+size = Vector3(0.2, 6.6, 38)
+
+[sub_resource type="BoxShape3D" id="Shape_LeftWall"]
+size = Vector3(0.2, 6.6, 38)
+
+[sub_resource type="BoxMesh" id="Mesh_RightWall"]
+material = SubResource("WallPaint")
+size = Vector3(0.2, 6.6, 38)
+
+[sub_resource type="BoxShape3D" id="Shape_RightWall"]
+size = Vector3(0.2, 6.6, 38)
+
+[sub_resource type="BoxMesh" id="Mesh_Ceiling"]
+material = ExtResource("1_ceiling")
+size = Vector3(20.4, 0.1, 38.2)
+
+[sub_resource type="StandardMaterial3D" id="StepPaint"]
+albedo_color = Color(0.13, 0.13, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="RailPaint"]
+albedo_color = Color(0.95, 0.76, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_SlabBack"]
+material = SubResource("FloorPaint")
+size = Vector3(20, 0.2, 16)
+
+[sub_resource type="BoxShape3D" id="Shape_SlabBack"]
+size = Vector3(20, 0.2, 16)
+
+[sub_resource type="BoxMesh" id="Mesh_SlabFront"]
+material = SubResource("FloorPaint")
+size = Vector3(20, 0.2, 16)
+
+[sub_resource type="BoxShape3D" id="Shape_SlabFront"]
+size = Vector3(20, 0.2, 16)
+
+[sub_resource type="BoxMesh" id="Mesh_SlabLeft"]
+material = SubResource("FloorPaint")
+size = Vector3(8.9, 0.2, 6)
+
+[sub_resource type="BoxShape3D" id="Shape_SlabLeft"]
+size = Vector3(8.9, 0.2, 6)
+
+[sub_resource type="BoxMesh" id="Mesh_SlabRight"]
+material = SubResource("FloorPaint")
+size = Vector3(8.9, 0.2, 6)
+
+[sub_resource type="BoxShape3D" id="Shape_SlabRight"]
+size = Vector3(8.9, 0.2, 6)
+
+[sub_resource type="BoxMesh" id="Mesh_RailLeft"]
+material = SubResource("RailPaint")
+size = Vector3(0.08, 1, 6)
+
+[sub_resource type="BoxShape3D" id="Shape_RailLeft"]
+size = Vector3(0.08, 1, 6)
+
+[sub_resource type="BoxMesh" id="Mesh_RailRight"]
+material = SubResource("RailPaint")
+size = Vector3(0.08, 1, 6)
+
+[sub_resource type="BoxShape3D" id="Shape_RailRight"]
+size = Vector3(0.08, 1, 6)
+
+[sub_resource type="BoxMesh" id="Mesh_RailFront"]
+material = SubResource("RailPaint")
+size = Vector3(2.36, 1, 0.08)
+
+[sub_resource type="BoxShape3D" id="Shape_RailFront"]
+size = Vector3(2.36, 1, 0.08)
+
+[sub_resource type="ConvexPolygonShape3D" id="Shape_Ramp"]
+points = PackedVector3Array(-1.1, 0, 3, -1.1, 0, -3, -1.1, 3.4, -3, 1.1, 0, 3, 1.1, 0, -3, 1.1, 3.4, -3)
+
+[sub_resource type="BoxMesh" id="Mesh_Step0"]
+material = SubResource("StepPaint")
+size = Vector3(2.2, 0.1, 0.3529)
+
+[sub_resource type="BoxMesh" id="Mesh_Step1"]
+material = SubResource("StepPaint")
+size = Vector3(2.2, 0.3, 0.3529)
+
+[sub_resource type="BoxMesh" id="Mesh_Step2"]
+material = SubResource("StepPaint")
+size = Vector3(2.2, 0.5, 0.3529)
+
+[sub_resource type="BoxMesh" id="Mesh_Step3"]
+material = SubResource("StepPaint")
+size = Vector3(2.2, 0.7, 0.3529)
+
+[sub_resource type="BoxMesh" id="Mesh_Step4"]
+material = SubResource("StepPaint")
+size = Vector3(2.2, 0.9, 0.3529)
+
+[sub_resource type="BoxMesh" id="Mesh_Step5"]
+material = SubResource("StepPaint")
+size = Vector3(2.2, 1.1, 0.3529)
+
+[sub_resource type="BoxMesh" id="Mesh_Step6"]
+material = SubResource("StepPaint")
+size = Vector3(2.2, 1.3, 0.3529)
+
+[sub_resource type="BoxMesh" id="Mesh_Step7"]
+material = SubResource("StepPaint")
+size = Vector3(2.2, 1.5, 0.3529)
+
+[sub_resource type="BoxMesh" id="Mesh_Step8"]
+material = SubResource("StepPaint")
+size = Vector3(2.2, 1.7, 0.3529)
+
+[sub_resource type="BoxMesh" id="Mesh_Step9"]
+material = SubResource("StepPaint")
+size = Vector3(2.2, 1.9, 0.3529)
+
+[sub_resource type="BoxMesh" id="Mesh_Step10"]
+material = SubResource("StepPaint")
+size = Vector3(2.2, 2.1, 0.3529)
+
+[sub_resource type="BoxMesh" id="Mesh_Step11"]
+material = SubResource("StepPaint")
+size = Vector3(2.2, 2.3, 0.3529)
+
+[sub_resource type="BoxMesh" id="Mesh_Step12"]
+material = SubResource("StepPaint")
+size = Vector3(2.2, 2.5, 0.3529)
+
+[sub_resource type="BoxMesh" id="Mesh_Step13"]
+material = SubResource("StepPaint")
+size = Vector3(2.2, 2.7, 0.3529)
+
+[sub_resource type="BoxMesh" id="Mesh_Step14"]
+material = SubResource("StepPaint")
+size = Vector3(2.2, 2.9, 0.3529)
+
+[sub_resource type="BoxMesh" id="Mesh_Step15"]
+material = SubResource("StepPaint")
+size = Vector3(2.2, 3.1, 0.3529)
+
+[sub_resource type="BoxMesh" id="Mesh_Step16"]
+material = SubResource("StepPaint")
+size = Vector3(2.2, 3.3, 0.3529)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_OccluderBack"]
+size = Vector3(20.2, 6.5, 0.05)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_OccluderLeft"]
+size = Vector3(0.05, 6.5, 37.8)
+
+[sub_resource type="BoxOccluder3D" id="Occluder_OccluderRight"]
+size = Vector3(0.05, 6.5, 37.8)
+
+[node name="ShopInterior" type="Node3D"]
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("Mesh_Floor")
+
+[node name="Shape" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Shape_Floor")
+
+[node name="BackWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, -19.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="BackWall"]
+mesh = SubResource("Mesh_BackWall")
+
+[node name="Shape" type="CollisionShape3D" parent="BackWall"]
+shape = SubResource("Shape_BackWall")
+
+[node name="LeftWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1, 3.3, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftWall"]
+mesh = SubResource("Mesh_LeftWall")
+
+[node name="Shape" type="CollisionShape3D" parent="LeftWall"]
+shape = SubResource("Shape_LeftWall")
+
+[node name="RightWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.1, 3.3, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightWall"]
+mesh = SubResource("Mesh_RightWall")
+
+[node name="Shape" type="CollisionShape3D" parent="RightWall"]
+shape = SubResource("Shape_RightWall")
+
+[node name="Lamp" type="OmniLight3D" parent="." groups=["shop_lamps"]]
+editor_description = "Una luce del negozio: la scena la spegne a negozi chiusi."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -10)
+light_color = Color(0.9, 0.95, 1, 1)
+light_energy = 1.6
+light_size = 0.25
+shadow_enabled = true
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_shadow = 12.0
+distance_fade_length = 4.0
+omni_range = 27.5862
+
+[node name="Lamp2" type="OmniLight3D" parent="." groups=["shop_lamps"]]
+editor_description = "Una luce del negozio: la scena la spegne a negozi chiusi."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 10)
+light_color = Color(0.9, 0.95, 1, 1)
+light_energy = 1.6
+light_size = 0.25
+shadow_enabled = true
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_shadow = 12.0
+distance_fade_length = 4.0
+omni_range = 27.5862
+
+[node name="Lamp3" type="OmniLight3D" parent="." groups=["shop_lamps"]]
+editor_description = "Una luce del negozio: la scena la spegne a negozi chiusi."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.1, -10)
+light_color = Color(0.9, 0.95, 1, 1)
+light_energy = 1.6
+light_size = 0.25
+shadow_enabled = true
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_shadow = 12.0
+distance_fade_length = 4.0
+omni_range = 27.5862
+
+[node name="Lamp4" type="OmniLight3D" parent="." groups=["shop_lamps"]]
+editor_description = "Una luce del negozio: la scena la spegne a negozi chiusi."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.1, 10)
+light_color = Color(0.9, 0.95, 1, 1)
+light_energy = 1.6
+light_size = 0.25
+shadow_enabled = true
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_shadow = 12.0
+distance_fade_length = 4.0
+omni_range = 27.5862
+
+[node name="Ceiling" type="MeshInstance3D" parent="."]
+editor_description = "Il soffitto: dentro la luce viene dalle lampade, non dal sole."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.65, -0.1)
+mesh = SubResource("Mesh_Ceiling")
+
+[node name="Upper" type="Node3D" parent="."]
+editor_description = "Il pavimento del secondo piano, col vano delle scale (ShopData.stairs), e la ringhiera attorno."
+
+[node name="SlabBack" type="StaticBody3D" parent="Upper"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, -11)
+
+[node name="Mesh" type="MeshInstance3D" parent="Upper/SlabBack"]
+mesh = SubResource("Mesh_SlabBack")
+
+[node name="Shape" type="CollisionShape3D" parent="Upper/SlabBack"]
+shape = SubResource("Shape_SlabBack")
+
+[node name="SlabFront" type="StaticBody3D" parent="Upper"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 11)
+
+[node name="Mesh" type="MeshInstance3D" parent="Upper/SlabFront"]
+mesh = SubResource("Mesh_SlabFront")
+
+[node name="Shape" type="CollisionShape3D" parent="Upper/SlabFront"]
+shape = SubResource("Shape_SlabFront")
+
+[node name="SlabLeft" type="StaticBody3D" parent="Upper"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.55, 3.3, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Upper/SlabLeft"]
+mesh = SubResource("Mesh_SlabLeft")
+
+[node name="Shape" type="CollisionShape3D" parent="Upper/SlabLeft"]
+shape = SubResource("Shape_SlabLeft")
+
+[node name="SlabRight" type="StaticBody3D" parent="Upper"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.55, 3.3, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Upper/SlabRight"]
+mesh = SubResource("Mesh_SlabRight")
+
+[node name="Shape" type="CollisionShape3D" parent="Upper/SlabRight"]
+shape = SubResource("Shape_SlabRight")
+
+[node name="RailLeft" type="StaticBody3D" parent="Upper"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.14, 3.9, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Upper/RailLeft"]
+mesh = SubResource("Mesh_RailLeft")
+
+[node name="Shape" type="CollisionShape3D" parent="Upper/RailLeft"]
+shape = SubResource("Shape_RailLeft")
+
+[node name="RailRight" type="StaticBody3D" parent="Upper"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.14, 3.9, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Upper/RailRight"]
+mesh = SubResource("Mesh_RailRight")
+
+[node name="Shape" type="CollisionShape3D" parent="Upper/RailRight"]
+shape = SubResource("Shape_RailRight")
+
+[node name="RailFront" type="StaticBody3D" parent="Upper"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9, 3.04)
+
+[node name="Mesh" type="MeshInstance3D" parent="Upper/RailFront"]
+mesh = SubResource("Mesh_RailFront")
+
+[node name="Shape" type="CollisionShape3D" parent="Upper/RailFront"]
+shape = SubResource("Shape_RailFront")
+
+[node name="Stairs" type="StaticBody3D" parent="."]
+editor_description = "Le scale: si salgono verso -Z. La collisione è una rampa liscia, i gradini si vedono soltanto."
+
+[node name="Shape" type="CollisionShape3D" parent="Stairs"]
+shape = SubResource("Shape_Ramp")
+
+[node name="Step0" type="MeshInstance3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 2.8235)
+mesh = SubResource("Mesh_Step0")
+
+[node name="Step1" type="MeshInstance3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 2.4706)
+mesh = SubResource("Mesh_Step1")
+
+[node name="Step2" type="MeshInstance3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 2.1176)
+mesh = SubResource("Mesh_Step2")
+
+[node name="Step3" type="MeshInstance3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 1.7647)
+mesh = SubResource("Mesh_Step3")
+
+[node name="Step4" type="MeshInstance3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 1.4118)
+mesh = SubResource("Mesh_Step4")
+
+[node name="Step5" type="MeshInstance3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 1.0588)
+mesh = SubResource("Mesh_Step5")
+
+[node name="Step6" type="MeshInstance3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.7059)
+mesh = SubResource("Mesh_Step6")
+
+[node name="Step7" type="MeshInstance3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.3529)
+mesh = SubResource("Mesh_Step7")
+
+[node name="Step8" type="MeshInstance3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+mesh = SubResource("Mesh_Step8")
+
+[node name="Step9" type="MeshInstance3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -0.3529)
+mesh = SubResource("Mesh_Step9")
+
+[node name="Step10" type="MeshInstance3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.7059)
+mesh = SubResource("Mesh_Step10")
+
+[node name="Step11" type="MeshInstance3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -1.0588)
+mesh = SubResource("Mesh_Step11")
+
+[node name="Step12" type="MeshInstance3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -1.4118)
+mesh = SubResource("Mesh_Step12")
+
+[node name="Step13" type="MeshInstance3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -1.7647)
+mesh = SubResource("Mesh_Step13")
+
+[node name="Step14" type="MeshInstance3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -2.1176)
+mesh = SubResource("Mesh_Step14")
+
+[node name="Step15" type="MeshInstance3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -2.4706)
+mesh = SubResource("Mesh_Step15")
+
+[node name="Step16" type="MeshInstance3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -2.8235)
+mesh = SubResource("Mesh_Step16")
+
+[node name="OccluderBack" type="OccluderInstance3D" parent="."]
+editor_description = "Nasconde quello che sta dietro questo muro (occlusion culling): un po' più sottile e piccolo del muro, dentro di lui."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, -19.1)
+occluder = SubResource("Occluder_OccluderBack")
+
+[node name="OccluderLeft" type="OccluderInstance3D" parent="."]
+editor_description = "Nasconde quello che sta dietro questo muro (occlusion culling): un po' più sottile e piccolo del muro, dentro di lui."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1, 3.3, 0)
+occluder = SubResource("Occluder_OccluderLeft")
+
+[node name="OccluderRight" type="OccluderInstance3D" parent="."]
+editor_description = "Nasconde quello che sta dietro questo muro (occlusion culling): un po' più sottile e piccolo del muro, dentro di lui."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.1, 3.3, 0)
+occluder = SubResource("Occluder_OccluderRight")

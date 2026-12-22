@@ -14,6 +14,10 @@ extends Node3D
 ## Dal livello 2 gli ultimi scaffali sono le **Vecchie edizioni** (§7.1): una targa in cima al
 ## primo e le confezioni del set vecchio di oggi, che cambiano ogni mattina.
 ## I box chiusi a chiave, la chiave nascosta e il Grimaldello (§3.6) stanno in `ShopBoxes`.
+## Dal livello 3 girano i **controllori** e dal 4 ci sono le **telecamere** (§4.4): un commesso
+## sospettoso avvisa il controllore più vicino, una telecamera che ti riprende mentre rubi fa partire
+## l'allarme e il commesso più vicino ti corre incontro. Il **Megastore** ha due piani: metà scaffali
+## per piano, una griglia dei percorsi per piano e le scale in mezzo (`ShopData.stairs`).
 ## L'aspetto sta nelle scene visive (§12.6): dentro e facciata indicate da `ShopData`, bancone,
 ## scaffale, bustina, specchio e targa delle Vecchie edizioni. Porta, posti delle bustine e del commesso si trovano coi loro
 ## `Marker3D`; qui restano solo le misure che servono alle regole (ingombri e disposizione).
@@ -33,6 +37,16 @@ const SHELF_DEPTH := 0.4
 ## Le isole a due facce: distanza tra le file e corridoio libero lungo i muri laterali.
 const ISLAND_ROW_STEP := 2.4
 const ISLAND_SIDE_AISLE := 1.6
+## Le file lunghe hanno in mezzo un corridoio largo così, da tanti scaffali in su.
+const ISLAND_CENTER_AISLE := 1.6
+const ISLAND_SPLIT_FROM := 6
+## Quanto resta libero attorno alle scale.
+const STAIRS_GAP := 1.3
+## Dal pavimento di un piano a quello sopra, e quanto sotto si è già "al piano di sopra".
+const FLOOR_HEIGHT := 3.4
+const FLOOR_MARGIN := 0.6
+## Dove si arriva e si parte ai due capi delle scale.
+const STAIRS_LANDING := 0.6
 
 ## Strato fisico delle bustine: il raggio del giocatore le vede, il suo corpo ci passa.
 const PACK_LAYER := 2
@@ -49,6 +63,9 @@ const PACK_SIZE := Vector3(0.15, 0.22, 0.025)
 const COUNTER_SIZE := Vector3(2.0, 1.0, 0.6)
 const COUNTER_WALL_GAP := 0.2
 const COUNTER_FRONT_GAP := 0.7
+## Con le vetrinette dietro al bancone (dal livello 5) il bancone sta più avanti, e l'ingresso
+## senza scaffali è più profondo di altrettanto.
+const COUNTER_BOXES_GAP := 2.2
 ## Più commessi allo stesso bancone stanno a questa distanza l'uno dall'altro.
 const COUNTER_CLERK_SPACING := 0.8
 ## Il Girovago si ferma a sistemare a questa distanza dal fronte dello scaffale.
@@ -58,6 +75,8 @@ const PATH_CELL := 0.25
 const PATH_CLEARANCE := 0.3
 ## Gli specchi: uno sopra uno scaffale ogni tre, a quest'altezza, inclinati verso il basso.
 const MIRROR_EVERY := 3
+## Nei negozi grandi sono più radi: non più di tanti in tutto.
+const MIRROR_MAX := 12
 const MIRROR_HEIGHT := 2.45
 const MIRROR_TILT := deg_to_rad(25.0)
 ## La bustina del flagrante vola dalla tua mano al commesso e poi sullo scaffale.
@@ -77,12 +96,21 @@ var run: Run
 var index := -1
 var data: ShopData
 var clerks: Array[Clerk] = []
+var guards: Array[Guard] = []
+var cameras: Array[SecurityCamera] = []
+## Il commesso che ti corre incontro per l'allarme; null se non c'è nessun allarme (§4.4).
+var alarm_clerk: Clerk
 ## Le vetrinette coi box e la chiave (§3.6); vuote se il negozio non vende box.
 var boxes: ShopBoxes
 
 var _packs: Array[StaticBody3D] = []
 var _counter: StaticBody3D
-var _grid := AStarGrid2D.new()
+## I percorsi, un piano per griglia.
+var _grids: Array[AStarGrid2D] = []
+## La telecamera che ha fatto partire l'allarme in corso.
+var _alarm_camera: SecurityCamera
+## Il seed della mattina di cui i controllori fanno il giro.
+var _guards_seed := 0
 var _shelves: Array[Transform3D] = []
 ## Dopo un flagrante, per la durata della scena nessun altro commesso dà richiami (§4.4).
 var _catch_left := 0.0
@@ -150,24 +178,156 @@ func contains(point: Vector3) -> bool:
 	return absf(local.x) < half.x and absf(local.z) < half.y
 
 
-## La strada a terra da `from` a `to` (nel mondo) che gira attorno a scaffali e bancone:
-## i punti da raggiungere uno dopo l'altro, l'ultimo il più vicino possibile a `to`.
+## L'allarme (§4.4): il commesso deve raggiungerti; se esci prima, finisce lì.
+func _physics_process(_delta: float) -> void:
+	if alarm_clerk == null:
+		return
+	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
+	if player == null or not contains(player.global_position):
+		end_alarm(false)
+
+
+## Quello che chi sorveglia vede come un furto: la barra che si riempie, o un box non pagato in mano
+## (§3.6).
+func sees_theft(player: Player) -> bool:
+	return player.is_stealing() or not run.unpaid_boxes(index).is_empty()
+
+
+## La telecamera `camera` ti ha ripreso mentre rubavi: il commesso più vicino ti corre incontro.
+## False se non parte: c'è già un allarme, ti hanno appena preso o nel negozio non c'è un commesso.
+func start_alarm(camera: SecurityCamera) -> bool:
+	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
+	if alarm_clerk != null or _catch_left > 0.0 or ejection != null or player == null \
+			or not contains(player.global_position):
+		return false
+	alarm_clerk = _nearest(clerks, player.global_position) as Clerk
+	if alarm_clerk == null:
+		return false
+	_alarm_camera = camera
+	camera.ring(true)
+	alarm_clerk.start_chase()
+	EventBus.alarm_started.emit(index)
+	return true
+
+
+## L'allarme è finito: ti hanno preso (`caught`) o sei uscito.
+func end_alarm(caught: bool) -> void:
+	if alarm_clerk == null:
+		return
+	alarm_clerk.stop_chase()
+	alarm_clerk = null
+	_alarm_camera.ring(false)
+	_alarm_camera = null
+	EventBus.alarm_ended.emit(index, caught)
+
+
+## Chi tra `people` ha la strada più corta fino a `point`; null se non c'è nessuno.
+func _nearest(people: Array, point: Vector3) -> Clerk:
+	var best: Clerk = null
+	var best_length := INF
+	for someone: Clerk in people:
+		var length := 0.0
+		var at := someone.global_position
+		for step in path(at, point):
+			length += at.distance_to(step)
+			at = step
+		if length < best_length:
+			best = someone
+			best_length = length
+	return best
+
+
+## Un commesso si è insospettito: avvisa il controllore più vicino, che viene a vedere (§4.4).
+func _on_clerk_suspicious(clerk: Clerk) -> void:
+	var guard := _nearest(guards, clerk.global_position) as Guard
+	if guard != null:
+		guard.warn(clerk.brain.last_seen)
+
+
+## A che piano sta `local` (nello spazio del negozio): 0 a terra, 1 sopra.
+func _floor_of(local: Vector3) -> int:
+	return 1 if data.floors > 1 and local.y > FLOOR_HEIGHT - FLOOR_MARGIN else 0
+
+
+## Se due punti del mondo sono allo stesso piano.
+func same_floor(a: Vector3, b: Vector3) -> bool:
+	return _floor_of(to_local(a)) == _floor_of(to_local(b))
+
+
+## L'altezza (nel mondo) di quello che c'è sotto i piedi in `point`: un piano o le scale.
+func ground_at(point: Vector3) -> float:
+	var local := to_local(point)
+	local.y = _stairs_height(local) if _on_stairs(local) else _floor_of(local) * FLOOR_HEIGHT
+	return to_global(local).y
+
+
+## Se `local` è sulla rampa delle scale.
+func _on_stairs(local: Vector3) -> bool:
+	return data.floors > 1 and data.stairs.has_point(Vector2(local.x, local.z))
+
+
+func _stairs_height(local: Vector3) -> float:
+	return FLOOR_HEIGHT * clampf((data.stairs.end.y - local.z) / data.stairs.size.y, 0.0, 1.0)
+
+
+## I due punti a un capo delle scale, al piano `level`: dove si sta in piedi e dove comincia la rampa.
+func _stairs_end(level: int) -> PackedVector3Array:
+	var x := data.stairs.get_center().x
+	if level == 0:
+		return [Vector3(x, 0, data.stairs.end.y + STAIRS_LANDING), Vector3(x, 0, data.stairs.end.y)]
+	return [Vector3(x, FLOOR_HEIGHT, data.stairs.position.y - STAIRS_LANDING),
+			Vector3(x, FLOOR_HEIGHT, data.stairs.position.y)]
+
+
+## La strada a piedi da `from` a `to` (nel mondo) che gira attorno a scaffali e bancone, e passa
+## dalle scale se serve: i punti da raggiungere uno dopo l'altro, l'ultimo il più vicino possibile
+## a `to`.
 func path(from: Vector3, to: Vector3) -> PackedVector3Array:
+	var a := to_local(from)
+	var b := to_local(to)
 	var points := PackedVector3Array()
-	var start := _nearest_free(_cell_of(to_local(from)))
-	var goal := _nearest_free(_cell_of(to_local(to)))
+	var climbing := _on_stairs(a)
+	var to_stairs := _on_stairs(b)
+	var here := _floor_of(a)
+	var there := _floor_of(b)
+	if climbing and to_stairs:
+		points.append(Vector3(b.x, _stairs_height(b), b.z))
+	elif to_stairs:
+		points = _floor_path(a, _stairs_end(here)[0], here)
+		points.append(_stairs_end(here)[1])
+		points.append(Vector3(b.x, _stairs_height(b), b.z))
+	elif climbing or here != there:
+		if not climbing:
+			points = _floor_path(a, _stairs_end(here)[0], here)
+			points.append(_stairs_end(here)[1])
+		points.append(_stairs_end(there)[1])
+		points.append(_stairs_end(there)[0])
+		points.append_array(_floor_path(_stairs_end(there)[0], b, there))
+	else:
+		points = _floor_path(a, b, here)
+	for i in points.size():
+		points[i] = to_global(points[i])
+	return points
+
+
+## La strada tra due punti del piano `level`, tutto nello spazio del negozio.
+func _floor_path(from: Vector3, to: Vector3, level: int) -> PackedVector3Array:
+	var points := PackedVector3Array()
+	var grid := _grids[level]
+	var start := _nearest_free(_cell_of(from), level)
+	var goal := _nearest_free(_cell_of(to), level)
 	if start == Vector2i(-1, -1) or goal == Vector2i(-1, -1):
 		return points
-	var cells := _grid.get_id_path(start, goal, true)
+	var cells := grid.get_id_path(start, goal, true)
 	for i in range(1, cells.size()):
-		points.append(to_global(_cell_center(cells[i])))
-	var end := to_local(to)
-	end.y = 0.0
-	if not _grid.is_point_solid(_cell_of(end)):
+		points.append(_cell_center(cells[i], level))
+	var end := Vector3(to.x, level * FLOOR_HEIGHT, to.z)
+	var end_cell := _cell_of(end)
+	if grid.region.has_point(end_cell) and not grid.is_point_solid(end_cell):
 		# L'ultima cella porta proprio dove si voleva andare.
 		if not points.is_empty():
 			points.remove_at(points.size() - 1)
-		points.append(to_global(end))
+		points.append(end)
 	return points
 
 
@@ -182,10 +342,19 @@ func pack_body(spot: int) -> StaticBody3D:
 	return _packs[spot]
 
 
-## Commessi al lavoro o fermi al loro posto (§12.4): la città li fa ragionare solo nel
+## Commessi e controllori: chi ti può dare un richiamo.
+func staff() -> Array[Clerk]:
+	var out: Array[Clerk] = clerks.duplicate()
+	out.append_array(guards)
+	return out
+
+
+## Commessi, controllori e telecamere al lavoro o fermi al loro posto (§12.4): la città li fa ragionare solo nel
 ## negozio dove sei e in quelli accanto.
 func set_clerks_active(active: bool) -> void:
-	for clerk in clerks:
+	for camera in cameras:
+		camera.set_active(active)
+	for clerk in staff():
 		clerk.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
 		if not active:
 			clerk.hide_cone()
@@ -202,9 +371,12 @@ func visible_packs() -> int:
 
 
 ## Dove vanno gli scaffali in un negozio di `size` metri: prima lungo il muro di fondo,
-## poi lungo i muri laterali lasciando libero l'ingresso, poi a isole a due facce.
+## poi lungo i muri laterali lasciando libero l'ingresso (`entrance`), poi a isole a due facce,
+## quante file bastano, distribuite nella profondità; le file lunghe hanno un corridoio in mezzo.
+## Dove sta `keep_free` (le scale) non se ne mettono.
 ## Ogni trasformazione mette l'origine dello scaffale a terra col fronte verso la corsia.
-static func shelf_transforms(size: Vector2, count: int) -> Array[Transform3D]:
+static func shelf_transforms(size: Vector2, count: int, entrance := ENTRANCE_DEPTH,
+		keep_free := Rect2()) -> Array[Transform3D]:
 	var spots: Array[Transform3D] = []
 	var half := size / 2.0
 	var wall_gap := SHELF_DEPTH / 2.0 + 0.02
@@ -215,33 +387,88 @@ static func shelf_transforms(size: Vector2, count: int) -> Array[Transform3D]:
 		spots.append(Transform3D(Basis.IDENTITY, Vector3(x, 0, -half.y + wall_gap)))
 
 	var side_start := -half.y + SHELF_DEPTH + 0.2
-	var side_end := half.y - ENTRANCE_DEPTH
+	var side_end := half.y - entrance
 	var per_side := floori((side_end - side_start) / SHELF_STEP)
 	for i in per_side:
 		var z := side_start + SHELF_STEP / 2.0 + i * SHELF_STEP
 		spots.append(Transform3D(Basis(Vector3.UP, PI / 2.0), Vector3(-half.x + wall_gap, 0, z)))
 		spots.append(Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3(half.x - wall_gap, 0, z)))
 
-	var island_width := size.x - 2.0 * ISLAND_SIDE_AISLE
-	var per_row := floori(island_width / SHELF_STEP)
-	var row_z := -half.y + SHELF_DEPTH + ISLAND_ROW_STEP
-	while per_row > 0 and row_z < half.y - ENTRANCE_DEPTH - SHELF_DEPTH:
-		for i in per_row:
-			var x := (i - (per_row - 1) / 2.0) * SHELF_STEP
-			spots.append(Transform3D(Basis(Vector3.UP, PI), Vector3(x, 0, row_z - SHELF_DEPTH / 2.0)))
-			spots.append(Transform3D(Basis.IDENTITY, Vector3(x, 0, row_z + SHELF_DEPTH / 2.0)))
-		row_z += ISLAND_ROW_STEP
+	var first := -half.y + SHELF_DEPTH + ISLAND_ROW_STEP
+	var span := half.y - entrance - SHELF_DEPTH - first
+	var columns := _island_columns(size.x - 2.0 * ISLAND_SIDE_AISLE)
+	var islands: Array[Transform3D] = []
+	var rows := 1
+	while spots.size() + islands.size() < count and span / rows >= ISLAND_ROW_STEP and not columns.is_empty():
+		islands.clear()
+		for row in rows:
+			var z := first + (row + 0.5) * span / rows
+			for x in columns:
+				if keep_free.has_area() and keep_free.grow(STAIRS_GAP).intersects(
+						Rect2(x - 0.6, z - SHELF_DEPTH, 1.2, 2.0 * SHELF_DEPTH)):
+					continue
+				islands.append(Transform3D(Basis(Vector3.UP, PI), Vector3(x, 0, z - SHELF_DEPTH / 2.0)))
+				islands.append(Transform3D(Basis.IDENTITY, Vector3(x, 0, z + SHELF_DEPTH / 2.0)))
+		rows += 1
+	spots.append_array(islands)
 
 	if spots.size() < count:
 		push_warning("Negozio %s: ci stanno %d scaffali, ne servono %d" % [size, spots.size(), count])
 	return spots.slice(0, count)
 
 
+## I centri degli scaffali di una fila larga al più `width`, col corridoio in mezzo se è lunga.
+static func _island_columns(width: float) -> Array[float]:
+	var columns: Array[float] = []
+	var count := floori(width / SHELF_STEP)
+	if count < ISLAND_SPLIT_FROM:
+		for i in count:
+			columns.append((i - (count - 1) / 2.0) * SHELF_STEP)
+		return columns
+	@warning_ignore("integer_division")
+	var per_half := floori((width - ISLAND_CENTER_AISLE) / SHELF_STEP) / 2
+	for i in range(per_half, 0, -1):
+		columns.append(-ISLAND_CENTER_AISLE / 2.0 - (i - 0.5) * SHELF_STEP)
+	for i in range(1, per_half + 1):
+		columns.append(ISLAND_CENTER_AISLE / 2.0 + (i - 0.5) * SHELF_STEP)
+	return columns
+
+
+## Gli scaffali del negozio `shop_data`: metà per piano se i piani sono due (il secondo ha i suoi più in alto).
+static func shelves_of(shop_data: ShopData) -> Array[Transform3D]:
+	return _furniture_of(shop_data).slice(0, shop_data.shelf_count())
+
+
 ## Dove vanno le vetrinette dei box (§3.6): hanno l'ingombro degli scaffali e prendono i posti
-## subito dopo di loro.
+## subito dopo di loro; dal livello 5 stanno contro la facciata, dietro al bancone (§4.4).
 static func cabinet_transforms(shop_data: ShopData) -> Array[Transform3D]:
-	var shelves := shop_data.shelf_count()
-	return shelf_transforms(shop_data.size, shelves + shop_data.cabinet_count()).slice(shelves)
+	if not shop_data.boxes_behind_counter:
+		return _furniture_of(shop_data).slice(shop_data.shelf_count())
+	var out: Array[Transform3D] = []
+	var half := shop_data.size / 2.0
+	for i in shop_data.cabinet_count():
+		out.append(Transform3D(Basis(Vector3.UP, PI),
+				Vector3(-half.x + 0.02 + 0.6 + i * SHELF_STEP, 0, half.y - SHELF_DEPTH / 2.0 - 0.02)))
+	return out
+
+
+## Gli scaffali e, dopo, le vetrinette che stanno tra loro.
+static func _furniture_of(shop_data: ShopData) -> Array[Transform3D]:
+	var count := shop_data.shelf_count()
+	if not shop_data.boxes_behind_counter:
+		count += shop_data.cabinet_count()
+	var entrance := ENTRANCE_DEPTH + _counter_gap(shop_data) - COUNTER_FRONT_GAP
+	var per_floor := ceili(float(count) / shop_data.floors)
+	var spots := shelf_transforms(shop_data.size, per_floor, entrance, shop_data.stairs)
+	var out: Array[Transform3D] = []
+	for i in count:
+		@warning_ignore("integer_division")
+		out.append(spots[i % per_floor].translated(Vector3(0, i / per_floor * FLOOR_HEIGHT, 0)))
+	return out
+
+
+static func _counter_gap(shop_data: ShopData) -> float:
+	return COUNTER_BOXES_GAP if shop_data.boxes_behind_counter else COUNTER_FRONT_GAP
 
 
 ## Il bancone, dove si paga la bustina afferrata.
@@ -249,11 +476,11 @@ func counter_body() -> StaticBody3D:
 	return _counter
 
 
-## Dove sta il bancone in un negozio di `size` metri: il centro della sua base, a terra.
-static func counter_position(size: Vector2) -> Vector3:
-	var half := size / 2.0
+## Dove sta il bancone del negozio `shop_data`: il centro della sua base, a terra.
+static func counter_position(shop_data: ShopData) -> Vector3:
+	var half := shop_data.size / 2.0
 	return Vector3(-half.x + COUNTER_WALL_GAP + COUNTER_SIZE.x / 2.0, 0,
-			half.y - COUNTER_FRONT_GAP - COUNTER_SIZE.z / 2.0)
+			half.y - _counter_gap(shop_data) - COUNTER_SIZE.z / 2.0)
 
 
 func _run_state() -> Array:
@@ -262,6 +489,7 @@ func _run_state() -> Array:
 			run.money, run.is_banned(index), run.shops_open(), _player_inside,
 			Perks.steal_seconds(run), run.cart_paid.size(), run.can_whole_shelf(index),
 			run.can_disguise(index), run.day, run.key_shop, run.boxes.size(), run.hands_used(),
+			run.shops[index].stock_seed,
 			run.has_to_pay(index), run.can_ask_box(index), boxes.state()]
 
 
@@ -293,6 +521,7 @@ func _sync_old_editions() -> void:
 func _sync() -> void:
 	_shown_state = _run_state()
 	_sync_old_editions()
+	_sync_guards()
 	var shop := run.shops[index]
 	var steal_seconds := Perks.steal_seconds(run)
 	for spot in _packs.size():
@@ -310,7 +539,8 @@ func _sync() -> void:
 	# la porta la sbatte la scena.
 	if ejection == null and _shut_for_player() != is_door_closed():
 		set_door_closed(_shut_for_player())
-	(_interior.get_node("Lamp") as OmniLight3D).visible = run.shops_open()
+	for lamp in _interior.find_children("Lamp*", "OmniLight3D"):
+		(lamp as OmniLight3D).visible = run.shops_open()
 
 	var pay := _counter.get_node("Interactable") as Interactable
 	var holding := run.has_to_pay(index)
@@ -386,7 +616,7 @@ func _build_disguise() -> void:
 
 func _on_disguise_used(_by: Node) -> void:
 	if run.use_disguise(index):
-		for clerk in clerks:
+		for clerk in staff():
 			clerk.brain.reset()
 		EventBus.disguised.emit(index)
 	_sync()
@@ -396,7 +626,7 @@ func _on_disguise_used(_by: Node) -> void:
 func _on_coin_landed(point: Vector3) -> void:
 	if not contains(point):
 		return
-	for clerk in clerks:
+	for clerk in staff():
 		clerk.hear_noise(point)
 
 
@@ -464,7 +694,7 @@ func _build() -> void:
 	shelves.name = "Shelves"
 	add_child(shelves)
 	var spot := 0
-	var placed := shelf_transforms(data.size, data.shelf_count())
+	var placed := shelves_of(data)
 	_shelves = placed
 	for t in placed:
 		var shelf: Node3D = SHELF_SCENE.instantiate()
@@ -484,6 +714,8 @@ func _build() -> void:
 	_build_mirrors(placed)
 	_build_old_editions_sign(placed)
 	_build_clerks()
+	_build_guards()
+	_build_cameras()
 
 
 ## La targa "Vecchie edizioni" in cima al primo scaffale delle Vecchie edizioni (§7.1).
@@ -500,12 +732,13 @@ func _build_old_editions_sign(shelves: Array[Transform3D]) -> void:
 	add_child(sign)
 
 
-## Dove vanno gli specchi: sopra uno scaffale ogni `MIRROR_EVERY`, contando dal secondo, alti
+## Dove vanno gli specchi: sopra uno scaffale ogni `MIRROR_EVERY` (di più se sono tanti), contando dal secondo, alti
 ## e inclinati verso la corsia. Ogni trasformazione guarda col suo +Z verso il negozio.
 static func mirror_transforms(shelves: Array[Transform3D]) -> Array[Transform3D]:
 	var spots: Array[Transform3D] = []
+	var every := maxi(MIRROR_EVERY, ceili(float(shelves.size()) / MIRROR_MAX))
 	for i in shelves.size():
-		if i % MIRROR_EVERY != 1 and not (shelves.size() == 1 and i == 0):
+		if i % every != 1 and not (shelves.size() == 1 and i == 0):
 			continue
 		var shelf := shelves[i]
 		var tilted := shelf.basis * Basis(Vector3.RIGHT, MIRROR_TILT)
@@ -533,14 +766,18 @@ func _build_clerks() -> void:
 			at_counter += 1
 	var counter_i := 0
 	var wanderer_i := 0
-	var stops := patrol_stops().size()
 	for kind in data.clerks:
 		var clerk := Clerk.new()
 		clerk.name = "Clerk%d" % clerks.size()
 		add_child(clerk)
 		if kind == ShopData.ClerkKind.WANDERER:
-			# I Girovaghi partono da punti diversi del giro, distanti tra loro.
-			clerk.setup(self, Transform3D.IDENTITY, kind, null, floori(float(wanderer_i * stops) / wanderers))
+			# Uno per piano; quelli sullo stesso piano partono da punti del giro distanti tra loro.
+			var level := wanderer_i % data.floors
+			var stops := patrol_stops(level).size()
+			@warning_ignore("integer_division")
+			var turn := wanderer_i / data.floors
+			var sharing := ceili(float(wanderers) / data.floors)
+			clerk.setup(self, Transform3D.IDENTITY, kind, null, floori(float(turn * stops) / sharing), level)
 			wanderer_i += 1
 		else:
 			var post := clerk_post()
@@ -548,53 +785,200 @@ func _build_clerks() -> void:
 			clerk.setup(self, post, kind)
 			counter_i += 1
 		clerk.caught.connect(_on_clerk_caught)
+		clerk.brain.became_suspicious.connect(_on_clerk_suspicious.bind(clerk))
 		clerks.append(clerk)
 
 
-## Le soste del giro dei Girovaghi (§4.4), nel mondo: una nella corsia davanti a ogni
-## scaffale, guardandolo (-Z), in ordine attorno al negozio così che il giro faccia un anello.
-func patrol_stops() -> Array[Transform3D]:
+## Le soste del giro dei Girovaghi (§4.4) al piano `level`, nel mondo: una nella corsia davanti a
+## ogni scaffale, guardandolo (-Z), in ordine così che il giro faccia un anello attorno al
+## negozio; dove ci sono le isole, un corridoio dopo l'altro.
+func patrol_stops(level := 0) -> Array[Transform3D]:
 	var stops: Array[Transform3D] = []
 	for shelf in _shelves:
+		if _floor_of(shelf.origin) != level:
+			continue
 		var at := shelf.origin + shelf.basis.z * (SHELF_DEPTH / 2.0 + PATROL_AISLE_GAP)
 		stops.append(Transform3D(shelf.basis, at))
+	var rows := _island_rows()
 	stops.sort_custom(func(a: Transform3D, b: Transform3D) -> bool:
-		return atan2(a.origin.x, a.origin.z) < atan2(b.origin.x, b.origin.z))
+		if rows.is_empty():
+			return atan2(a.origin.x, a.origin.z) < atan2(b.origin.x, b.origin.z)
+		var lane_a := rows.filter(func(z: float) -> bool: return z < a.origin.z).size()
+		var lane_b := rows.filter(func(z: float) -> bool: return z < b.origin.z).size()
+		if lane_a != lane_b:
+			return lane_a < lane_b
+		if not is_equal_approx(a.origin.x, b.origin.x):
+			return (a.origin.x < b.origin.x) == (lane_a % 2 == 0)
+		return a.origin.z < b.origin.z)
 	var world: Array[Transform3D] = []
 	for stop in stops:
 		world.append(global_transform * stop)
 	return world
 
 
-## La griglia dei percorsi: pavimento a celle, con scaffali, bancone e muri allargati di
-## `PATH_CLEARANCE` perché il commesso non ci strusci contro.
-func _build_paths(shelves: Array[Transform3D]) -> void:
-	var cells := Vector2i(floori(data.size.x / PATH_CELL), floori(data.size.y / PATH_CELL))
-	_grid.region = Rect2i(Vector2i.ZERO, cells)
-	_grid.cell_size = Vector2.ONE * PATH_CELL
-	_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
-	_grid.update()
-	var obstacles: Array[Rect2] = []
-	for t in shelves:
-		obstacles.append(_footprint(t, Vector2(1.2, SHELF_DEPTH)))
-	for t in cabinet_transforms(data):
-		obstacles.append(_footprint(t, Vector2(1.2, SHELF_DEPTH)))
-	for spot in data.key_spots:
-		if spot.footprint != Vector2.ZERO:
-			obstacles.append(_footprint(spot.transform(), spot.footprint))
-	var counter := counter_position(data.size)
-	obstacles.append(_footprint(Transform3D(Basis.IDENTITY, counter), Vector2(COUNTER_SIZE.x, COUNTER_SIZE.z)))
+## Dove stanno le file di isole nella profondità del negozio, dal fondo.
+func _island_rows() -> Array[float]:
+	var rows: Array[float] = []
+	for shelf in _shelves:
+		if shelf.basis.z.z < -0.5:
+			var z := snappedf(shelf.origin.z + SHELF_DEPTH / 2.0, 0.01)
+			if not rows.has(z):
+				rows.append(z)
+	rows.sort()
+	return rows
+
+
+## Gli incroci dei corridoi principali al piano `level`, a terra nel mondo: i due laterali e quello
+## di mezzo, davanti e dietro a ogni fila di isole. Senza isole, tre file di punti nello spazio libero.
+func crossings(level := 0) -> PackedVector3Array:
 	var half := data.size / 2.0
+	var back := -half.y + SHELF_DEPTH + 1.0
+	var front := counter_position(data).z - COUNTER_SIZE.z / 2.0 - 0.8
+	var rows := _island_rows()
+	var lanes: Array[float] = [back]
+	for i in range(1, rows.size()):
+		lanes.append((rows[i - 1] + rows[i]) / 2.0)
+	if rows.is_empty():
+		lanes.append((back + front) / 2.0)
+	lanes.append(front)
+	var out := PackedVector3Array()
+	for z in lanes:
+		for x: float in [-half.x + SHELF_DEPTH + 0.8, 0.0, half.x - SHELF_DEPTH - 0.8]:
+			var cell := _nearest_free(_cell_of(Vector3(x, 0, z)), level)
+			if cell != Vector2i(-1, -1):
+				out.append(to_global(_cell_center(cell, level)))
+	return out
+
+
+## Il giro del controllore `guard` nella mattina `morning` (il seed della scorta): cambia ogni giorno e
+## resta quello fino a sera (§4.4). Un controllore per piano; chi avanza fa su e giù per le scale.
+func guard_stops(guard: int, morning: int) -> PackedVector3Array:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([morning, "guard", guard])
+	if data.floors == 1:
+		return _tour(crossings(), rng, 5, 8)
+	if guard < data.floors:
+		return _tour(crossings(guard), rng, 5, 8)
+	var both := _tour(crossings(0), rng, 3, 4)
+	both.append_array(_tour(crossings(1), rng, 3, 4))
+	return both
+
+
+## Da `least` a `most` punti a caso di `points`, in ordine da uno a quello più vicino.
+static func _tour(points: PackedVector3Array, rng: RandomNumberGenerator, least: int, most: int) -> PackedVector3Array:
+	var left: Array[Vector3] = []
+	left.assign(points)
+	while left.size() > maxi(1, rng.randi_range(least, most)):
+		left.remove_at(rng.randi_range(0, left.size() - 1))
+	var out := PackedVector3Array()
+	var at := rng.randi_range(0, left.size() - 1)
+	while true:
+		out.append(left[at])
+		left.remove_at(at)
+		if left.is_empty():
+			return out
+		at = 0
+		for i in left.size():
+			if left[i].distance_squared_to(out[-1]) < left[at].distance_squared_to(out[-1]):
+				at = i
+	return out
+
+
+func _build_guards() -> void:
+	_guards_seed = run.shops[index].stock_seed
+	for i in data.guards:
+		var guard := Guard.new()
+		guard.name = "Guard%d" % i
+		add_child(guard)
+		guard.patrol_shop(self, guard_stops(i, _guards_seed))
+		guard.caught.connect(_on_clerk_caught)
+		guards.append(guard)
+
+
+## Ogni mattina i controllori hanno un giro nuovo (§4.4).
+func _sync_guards() -> void:
+	var morning := run.shops[index].stock_seed
+	if morning == _guards_seed:
+		return
+	_guards_seed = morning
+	for i in guards.size():
+		guards[i].new_round(guard_stops(i, morning))
+
+
+## Dove stanno le telecamere di `shop_data` (§4.4), a terra sotto di loro e col -Z verso il centro di
+## quello che riprendono: nei due angoli in fondo e davanti in mezzo, altrettante per piano.
+static func camera_transforms(shop_data: ShopData) -> Array[Transform3D]:
+	var half := shop_data.size / 2.0
+	var spots: Array[Transform3D] = [
+		Transform3D(Basis.looking_at(Vector3(1, 0, 1)), Vector3(-half.x + 1.0, 0, -half.y + 1.0)),
+		Transform3D(Basis.looking_at(Vector3(-1, 0, 1)), Vector3(half.x - 1.0, 0, -half.y + 1.0)),
+		Transform3D(Basis.looking_at(Vector3(0, 0, -1)), Vector3(0, 0, half.y - 1.2)),
+	]
+	var out: Array[Transform3D] = []
+	var per_floor := ceili(float(shop_data.cameras) / shop_data.floors)
+	for i in shop_data.cameras:
+		@warning_ignore("integer_division")
+		var level := i / per_floor
+		out.append(spots[i % per_floor % spots.size()].translated(Vector3(0, level * FLOOR_HEIGHT, 0)))
+	return out
+
+
+func _build_cameras() -> void:
+	for t in camera_transforms(data):
+		var camera := SecurityCamera.new()
+		camera.name = "Camera%d" % cameras.size()
+		camera.transform = t
+		add_child(camera)
+		# Ognuna è a un punto diverso del suo ritmo.
+		camera.setup(self, cameras.size() * CameraEye.PERIOD / data.cameras)
+		cameras.append(camera)
+
+
+## Le griglie dei percorsi, una per piano: pavimento a celle, con scaffali, bancone, scale e muri
+## allargati di `PATH_CLEARANCE` perché chi cammina non ci strusci contro.
+func _build_paths(shelves: Array[Transform3D]) -> void:
+	for level in data.floors:
+		_grids.append(_build_grid(shelves, level))
+
+
+func _build_grid(shelves: Array[Transform3D], level: int) -> AStarGrid2D:
+	var grid := AStarGrid2D.new()
+	var cells := Vector2i(floori(data.size.x / PATH_CELL), floori(data.size.y / PATH_CELL))
+	grid.region = Rect2i(Vector2i.ZERO, cells)
+	grid.cell_size = Vector2.ONE * PATH_CELL
+	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	grid.update()
+	var obstacles: Array[Rect2] = []
+	for t in shelves + cabinet_transforms(data):
+		if _floor_of(t.origin) == level:
+			obstacles.append(_footprint(t, Vector2(1.2, SHELF_DEPTH)))
+	for spot in data.key_spots:
+		if spot.footprint != Vector2.ZERO and _floor_of(spot.position) == level:
+			obstacles.append(_footprint(spot.transform(), spot.footprint))
+	if level == 0:
+		obstacles.append(_footprint(Transform3D(Basis.IDENTITY, counter_position(data)),
+				Vector2(COUNTER_SIZE.x, COUNTER_SIZE.z)))
+	if data.floors > 1:
+		obstacles.append(data.stairs)
+	var half := data.size / 2.0
+	grid.fill_solid_region(grid.region, true)
+	var free := Rect2(-half, data.size).grow(-PATH_CLEARANCE)
 	for x in cells.x:
 		for y in cells.y:
 			var center := _cell_center(Vector2i(x, y))
-			var p := Vector2(center.x, center.z)
-			var solid := absf(p.x) > half.x - PATH_CLEARANCE or absf(p.y) > half.y - PATH_CLEARANCE
-			for rect in obstacles:
-				if rect.grow(PATH_CLEARANCE).has_point(p):
-					solid = true
-					break
-			_grid.set_point_solid(Vector2i(x, y), solid)
+			if free.has_point(Vector2(center.x, center.z)):
+				grid.set_point_solid(Vector2i(x, y), false)
+	# Solo le celle attorno a ogni ostacolo: nel Megastore sono migliaia.
+	for rect in obstacles:
+		var wide := rect.grow(PATH_CLEARANCE)
+		var from := _cell_of(Vector3(wide.position.x, 0, wide.position.y)).clamp(Vector2i.ZERO, cells - Vector2i.ONE)
+		var to := _cell_of(Vector3(wide.end.x, 0, wide.end.y)).clamp(Vector2i.ZERO, cells - Vector2i.ONE)
+		for x in range(from.x, to.x + 1):
+			for y in range(from.y, to.y + 1):
+				var center := _cell_center(Vector2i(x, y))
+				if wide.has_point(Vector2(center.x, center.z)):
+					grid.set_point_solid(Vector2i(x, y), true)
+	return grid
 
 
 ## L'ingombro a terra (x, z) di una scatola larga `size` messa con la trasformazione `t`.
@@ -616,14 +1000,15 @@ func _cell_of(local: Vector3) -> Vector2i:
 	return Vector2i(floori((local.x + half.x) / PATH_CELL), floori((local.z + half.y) / PATH_CELL))
 
 
-func _cell_center(cell: Vector2i) -> Vector3:
+func _cell_center(cell: Vector2i, level := 0) -> Vector3:
 	var half := data.size / 2.0
-	return Vector3((cell.x + 0.5) * PATH_CELL - half.x, 0, (cell.y + 0.5) * PATH_CELL - half.y)
+	return Vector3((cell.x + 0.5) * PATH_CELL - half.x, level * FLOOR_HEIGHT, (cell.y + 0.5) * PATH_CELL - half.y)
 
 
-## La cella libera più vicina a `cell`; (-1, -1) se non ce n'è.
-func _nearest_free(cell: Vector2i) -> Vector2i:
-	var region := _grid.region
+## La cella libera del piano `level` più vicina a `cell`; (-1, -1) se non ce n'è.
+func _nearest_free(cell: Vector2i, level := 0) -> Vector2i:
+	var grid := _grids[level]
+	var region := grid.region
 	cell = cell.clamp(region.position, region.end - Vector2i.ONE)
 	for radius in maxi(region.size.x, region.size.y):
 		var best := Vector2i(-1, -1)
@@ -633,7 +1018,7 @@ func _nearest_free(cell: Vector2i) -> Vector2i:
 				if maxi(absi(dx), absi(dy)) != radius:
 					continue
 				var c := cell + Vector2i(dx, dy)
-				if region.has_point(c) and not _grid.is_point_solid(c):
+				if region.has_point(c) and not grid.is_point_solid(c):
 					var d := Vector2(dx, dy).length()
 					if d < best_distance:
 						best = c
@@ -664,7 +1049,11 @@ func _on_clerk_caught(clerk: Clerk) -> void:
 	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
 	if player == null or _catch_left > 0.0:
 		return
-	var spot := _packs.find(player.focused.get_parent()) if player.focused != null else -1
+	var chased := clerk == alarm_clerk and not player.is_stealing()
+	# Preso, dal commesso che corre o da chiunque altro: l'allarme ha fatto il suo.
+	end_alarm(true)
+	# Il commesso dell'allarme ti prende anche mentre non rubi: allora in mano non hai niente.
+	var spot := _packs.find(player.focused.get_parent()) if player.focused != null and not chased else -1
 	player.cancel_steal()
 	boxes.stop_picking()
 	# I box non pagati che avevi in mano tornano nella vetrinetta (§4.2).
@@ -783,7 +1172,7 @@ func put_down(player: Player) -> void:
 
 ## Un rumore in `point`: i commessi entro `heard_from` metri si girano a guardare lì (§9.1).
 func make_noise(point: Vector3, heard_from: float) -> void:
-	for clerk in clerks:
+	for clerk in staff():
 		clerk.hear_noise(point, heard_from)
 
 
@@ -888,7 +1277,7 @@ func _pack(spot: int, at: Vector3) -> StaticBody3D:
 func _build_counter() -> void:
 	_counter = COUNTER_SCENE.instantiate()
 	_counter.name = "Counter"
-	_counter.position = counter_position(data.size)
+	_counter.position = counter_position(data)
 	var pay := Interactable.new()
 	pay.name = "Interactable"
 	pay.prompt_key = "PAY"

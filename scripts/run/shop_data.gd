@@ -9,17 +9,17 @@ extends Resource
 ## - **Quanto costa arrivarci** (§8.2, §8.3): un listino per quanti negozi hanno già quel livello.
 ## - **I box** (§3.6): quanti ce ne sono nelle vetrinette chiuse e i punti dove può essere
 ##   nascosta la chiave, uno a caso ogni mattina.
-## Controllori e telecamere arriveranno coi loro ticket.
+## - **Chi sorveglia** (§4.4): commessi, controllori e telecamere.
+## - **Il Megastore** (livello 6) ha due piani di scaffali e le scale.
 
 ## Quante bustine sta su uno scaffale piccolo: 4 ripiani da 2.
 const PACKS_PER_SHELF := 8
 ## Quanti box sta in una vetrinetta.
 const BOXES_PER_CABINET := 4
 ## Dove stanno i livelli dei negozi: `shop_level_<n>.tres`. L'elenco è scritto qui, non letto
-## dalla cartella, così funziona anche nel gioco esportato. I livelli dal 4 al Megastore
-## arriveranno col loro ticket: finché manca il file, un negozio non sale oltre.
+## dalla cartella, così funziona anche nel gioco esportato.
 const DIR := "res://data/shops/"
-const LEVELS: Array[int] = [1, 2, 3]
+const LEVELS: Array[int] = [1, 2, 3, 4, 5, 6]
 ## Lo scaffale "Vecchie edizioni" (§7.1): da questo livello, con questa parte delle bustine.
 const OLD_EDITIONS_FROM := 2
 const OLD_EDITIONS_SHARE := 0.2
@@ -28,7 +28,6 @@ const OLD_EDITIONS_SHARE := 0.2
 enum ClerkKind { DISTRACTED, CURIOUS, WANDERER }
 
 ## Chi sorveglia a ogni livello (§4.4): più il negozio cresce, più commessi, mescolati.
-## Controllori e telecamere arriveranno coi loro ticket.
 const CLERKS_BY_LEVEL := {
 	1: [ClerkKind.DISTRACTED],
 	2: [ClerkKind.WANDERER],
@@ -37,14 +36,24 @@ const CLERKS_BY_LEVEL := {
 	5: [ClerkKind.CURIOUS, ClerkKind.WANDERER, ClerkKind.WANDERER],
 	6: [ClerkKind.CURIOUS, ClerkKind.DISTRACTED, ClerkKind.WANDERER, ClerkKind.WANDERER],
 }
+## Quanti controllori e quante telecamere a ogni livello (§4.4); nessuno dove non è scritto.
+const GUARDS_BY_LEVEL := {3: 1, 4: 1, 5: 2, 6: 3}
+const CAMERAS_BY_LEVEL := {4: 2, 5: 3, 6: 6}
 
 @export var level := 1
 ## Facciata × profondità, in metri.
 @export var size := Vector2(8, 8)
+## Quanti piani di scaffali: due al Megastore, metà scaffali per piano.
+@export var floors := 1
+## Il vano delle scale tra i due piani, visto da sopra (x e z dal centro del pavimento): si sale
+## verso -Z. Vuoto con un piano solo.
+@export var stairs := Rect2()
 ## Bustine sugli scaffali alla mattina.
 @export var packs := 40
 ## Box nella vetrinetta alla mattina.
 @export var boxes := 0
+## Se le vetrinette stanno dietro al bancone (§4.4, dal livello 5) invece che tra gli scaffali.
+@export var boxes_behind_counter := false
 ## I punti dove può essere nascosta la chiave delle vetrinette (§3.6), da 3 a 5: ogni mattina è
 ## in uno a caso. Vuoto se il negozio non ha box.
 @export var key_spots: Array[KeySpot] = []
@@ -54,6 +63,9 @@ const CLERKS_BY_LEVEL := {
 @export var card_set: CardSetData
 ## I commessi del negozio, uno per carattere elencato: di solito quelli di `CLERKS_BY_LEVEL`.
 @export var clerks: Array[ClerkKind] = [ClerkKind.DISTRACTED]
+## Controllori e telecamere: quelli di `GUARDS_BY_LEVEL` e `CAMERAS_BY_LEVEL`.
+@export var guards := 0
+@export var cameras := 0
 ## Le scene visive del negozio (SPEC §12.6): dentro (pavimento, muri, luce) e facciata (muro
 ## con la porta). Grandi quanto `size`: lo controlla un test.
 @export_file("*.tscn") var interior_scene := "res://scenes/city/visual/shop_interior_l1.tscn"

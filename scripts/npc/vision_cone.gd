@@ -18,6 +18,8 @@ const SIGHT_MASK := 1
 ## Periferia: l'anello attorno al cono diretto.
 @export var periphery_angle := 140.0
 @export var periphery_range := 9.0
+## Più vicino di così non vede: il punto cieco sotto una telecamera (§4.4).
+@export var blind_range := 0.0
 ## Quanto della lunghezza conta adesso, da 0,3 (guarda in basso) a 1.
 var reach := 1.0
 
@@ -51,6 +53,8 @@ func zone_in_shape(eyes: Vector3, look: Vector3, target: Vector3, p_reach: float
 	var to := target - eyes
 	to.y = 0.0
 	var distance := to.length()
+	if distance < blind_range:
+		return Zone.NONE
 	if distance < 1e-4:
 		return Zone.DIRECT
 	var angle := rad_to_deg(look.angle_to(to))

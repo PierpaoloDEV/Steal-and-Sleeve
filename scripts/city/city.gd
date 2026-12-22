@@ -352,7 +352,7 @@ func _bring_home(player: Player) -> void:
 	tween.tween_property(_fade, "color:a", 1.0, 0.4)
 	tween.tween_callback(func() -> void:
 		var spot := your_shop.home_spot()
-		player.global_position = Vector3(spot.x, player.global_position.y, spot.z)
+		player.global_position = spot
 		player.velocity = Vector3.ZERO
 		player.face(spot + Vector3(0, Player.STAND_EYES, -1.0)))
 	tween.tween_interval(0.3)
@@ -594,7 +594,7 @@ func shop_with_player() -> Shop:
 	return null
 
 
-## Commessi accesi nel negozio dove sei e in quelli accanto, fermi al loro posto negli altri.
+## Commessi, controllori e telecamere accesi nel negozio dove sei e in quelli accanto, fermi al loro posto negli altri.
 func _update_clerks() -> void:
 	var player := _find_player()
 	if player == null:

@@ -16,6 +16,8 @@ enum Phase { REACH, GRAB, DRAG, STEP_BACK, SLAM, SHOUT, CLOSE, DARK, OPEN, DONE 
 ## m/s del commesso che ti raggiunge, e di voi due che uscite.
 const REACH_SPEED := 2.5
 const DRAG_SPEED := 1.4
+## Dal fondo di un negozio grande si va più svelti: fuori in non più di tanti secondi.
+const DRAG_SECONDS := 9.0
 ## Quanto ti sta lontano il commesso che ti tiene per il colletto.
 const COLLAR_DISTANCE := 0.75
 const GRAB_SECONDS := 0.5
@@ -140,6 +142,7 @@ func _plan_reach() -> void:
 			away = _player.global_position - toward_door[1]
 			away.y = 0.0
 	var spot := _player.global_position + away.normalized() * COLLAR_DISTANCE
+	spot.y = _shop.ground_at(_player.global_position)
 	_reach = _shop.path(_clerk.global_position, spot)
 	_reach.append(spot)
 
@@ -150,7 +153,6 @@ func _step_reach(delta: float) -> void:
 	var at := _clerk.global_position
 	while not _reach.is_empty() and step > 0.0:
 		var to := _reach[0] - at
-		to.y = 0.0
 		if to.length() > step:
 			at += to.normalized() * step
 			step = 0.0
@@ -159,8 +161,10 @@ func _step_reach(delta: float) -> void:
 			step -= to.length()
 			_reach.remove_at(0)
 	if _time >= REACH_TIMEOUT:
-		at = _player.global_position + (_clerk.global_position - _player.global_position).normalized() \
-				* COLLAR_DISTANCE
+		var from := _clerk.global_position - _player.global_position
+		from.y = 0.0
+		at = _player.global_position + from.normalized() * COLLAR_DISTANCE
+		at.y = _shop.ground_at(_player.global_position)
 		_reach.clear()
 	var toward := _reach[0] if not _reach.is_empty() else _player.global_position
 	_clerk.pose(at, toward, false)
@@ -185,10 +189,10 @@ func _plan_route() -> void:
 
 func _step_drag(delta: float) -> void:
 	var length := _route_length()
-	_travelled = minf(length, _travelled + DRAG_SPEED * delta)
+	_travelled = minf(length, _travelled + maxf(DRAG_SPEED, length / DRAG_SECONDS) * delta)
 	var you := _point_at(_travelled)
 	var him := _point_at(_travelled - _gap)
-	_player.global_position = Vector3(you.x, _player.global_position.y, you.z)
+	_player.global_position = you
 	_clerk.pose(him, _player.global_position, true)
 	_player.face(him + Vector3(0, Clerk.EYES_HEIGHT, 0), 0.3)
 	if _travelled >= length:
@@ -224,7 +228,7 @@ static func _flat(v: Vector3) -> float:
 ## tornato dietro il bancone.
 func _land_on_sidewalk() -> void:
 	var out := _shop.sidewalk()
-	_player.global_position = Vector3(out.x, _player.global_position.y, out.z)
+	_player.global_position = out
 	_player.sit()
 	_player.face(_shop.door_point())
 	_clerk.end_escort(true)

@@ -72,7 +72,7 @@ func redraw(cone: VisionCone, floor_y: float, periphery: bool, exclude: Array[RI
 		angles.append(angle)
 		reach.append(_free_distance(space, eyes, look.rotated(Vector3.UP, angle), outer, exclude))
 	var ground := Vector3(eyes.x, floor_y + LIFT, eyes.z)
-	_fan(ground, look, angles, reach, direct_half, direct, _direct_material, true)
+	_fan(ground, look, angles, reach, direct_half, direct, _direct_material, true, cone.blind_range)
 	if periphery:
 		_fan(ground, look, angles, reach, direct_half, direct, _periphery_material, false)
 
@@ -100,10 +100,10 @@ func direct_reach() -> float:
 	return far
 
 
-## Uno spicchio per volta: il diretto da 0 al suo bordo (o all'ostacolo), la periferia fuori
+## Uno spicchio per volta: il diretto da 0 (o dal punto cieco `blind`) al suo bordo (o all'ostacolo), la periferia fuori
 ## dal diretto da 0 e, davanti, dal bordo del diretto in là.
 func _fan(ground: Vector3, look: Vector3, angles: Array[float], reach: Array[float],
-		direct_half: float, direct: float, material: Material, is_direct: bool) -> void:
+		direct_half: float, direct: float, material: Material, is_direct: bool, blind := 0.0) -> void:
 	var begun := false
 	for i in angles.size() - 1:
 		var a0 := angles[i]
@@ -119,6 +119,8 @@ func _fan(ground: Vector3, look: Vector3, angles: Array[float], reach: Array[flo
 				continue
 			far0 = minf(far0, direct)
 			far1 = minf(far1, direct)
+			near0 = minf(blind, far0)
+			near1 = minf(blind, far1)
 		elif inside:
 			near0 = minf(direct, far0)
 			near1 = minf(direct, far1)

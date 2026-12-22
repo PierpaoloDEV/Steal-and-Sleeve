@@ -40,9 +40,8 @@ func test_clerks_by_level() -> void:
 
 
 func test_shop_files_use_the_clerks_of_their_level() -> void:
-	for path in ["res://data/shops/shop_level_1.tres", "res://data/shops/shop_level_2.tres",
-			"res://data/shops/shop_level_3.tres"]:
-		var data: ShopData = load(path)
+	for level in ShopData.LEVELS:
+		var data := ShopData.for_level(level)
 		assert_array(data.clerks).contains_exactly(ShopData.clerks_for_level(data.level))
 
 
@@ -77,6 +76,10 @@ func test_upgrade_prices_follow_the_price_list() -> void:
 	assert_array(euros_two).is_equal([60, 150, 150, 300, 400, 500, 700, 900, 1500, 1500])
 	assert_array(euros_three).is_equal([500, 1000, 1800, 2500, 3500, 5000, 6000, 7000, 9000, 9000])
 	assert_int(ShopData.for_level(1).upgrade_price(0)).is_equal(0)
+	assert_int(ShopData.for_level(4).upgrade_price(0)).is_equal(8_000_00)
+	assert_int(ShopData.for_level(4).upgrade_price(1)).is_equal(9_200_00)
+	assert_int(ShopData.for_level(5).upgrade_price(1)).is_equal(112_000_00)
+	assert_int(ShopData.for_level(6).upgrade_price(1)).is_equal(648_000_00)
 	var growing := ShopData.new()
 	growing.upgrade_prices = PackedInt64Array([8_000_00])
 	growing.upgrade_growth = 1.15
@@ -94,12 +97,12 @@ func test_shops_with_boxes_have_three_to_five_key_spots() -> void:
 		assert_int(data.key_spots.size()).is_between(3, 5)
 		var room := Rect2(-data.size / 2.0, data.size).grow(0.01)
 		var taken: Array[Rect2] = []
-		var shelves := Shop.shelf_transforms(data.size, data.shelf_count())
+		var shelves := Shop.shelves_of(data)
 		shelves.append_array(Shop.cabinet_transforms(data))
 		for t in shelves:
 			taken.append(_ground(t, Vector2(1.2, Shop.SHELF_DEPTH)))
 		assert_int(shelves.size()).is_equal(data.shelf_count() + data.cabinet_count())
-		var counter := Shop.counter_position(data.size)
+		var counter := Shop.counter_position(data)
 		taken.append(_ground(Transform3D(Basis.IDENTITY, counter),
 				Vector2(Shop.COUNTER_SIZE.x, Shop.COUNTER_SIZE.z)))
 		var names := {}
@@ -123,3 +126,24 @@ func test_shops_with_boxes_have_three_to_five_key_spots() -> void:
 func _ground(t: Transform3D, size: Vector2) -> Rect2:
 	var half := (t.basis * Vector3(size.x, 0, size.y)).abs() / 2.0
 	return Rect2(t.origin.x - half.x, t.origin.z - half.z, half.x * 2.0, half.z * 2.0)
+
+
+## Superficie e scorta dei livelli 4–6 (§3.7), e gli scaffali non si toccano né si perdono.
+func test_the_big_shops_follow_the_stock_table() -> void:
+	var table := {4: [Vector2(14, 18), 400, 5, 60_00], 5: [Vector2(18, 24), 800, 10, 160_00],
+			6: [Vector2(20, 38), 1600, 20, 160_00]}
+	for level: int in table:
+		var data := ShopData.for_level(level)
+		assert_array([data.size, data.packs, data.boxes, data.pack_price]).is_equal(table[level])
+		assert_int(data.floors).is_equal(2 if level == 6 else 1)
+		var room := Rect2(-data.size / 2.0, data.size)
+		var placed: Array[AABB] = []
+		for t: Transform3D in Shop.shelves_of(data) + Shop.cabinet_transforms(data):
+			var mine := _ground(t, Vector2(1.2, Shop.SHELF_DEPTH)).grow(-0.01)
+			assert_bool(room.encloses(mine)).is_true()
+			assert_bool(data.stairs.intersects(mine)).is_false()
+			var box := AABB(Vector3(mine.position.x, t.origin.y, mine.position.y), Vector3(mine.size.x, 1.7, mine.size.y))
+			for other in placed:
+				assert_bool(other.intersects(box)).override_failure_message("livello %d: %s" % [level, t.origin]).is_false()
+			placed.append(box)
+		assert_int(placed.size()).is_equal(data.shelf_count() + data.cabinet_count())

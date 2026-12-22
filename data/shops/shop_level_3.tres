@@ -49,6 +49,7 @@ boxes = 2
 key_spots = Array[ExtResource("2_key")]([SubResource("Key_0"), SubResource("Key_1"), SubResource("Key_2"), SubResource("Key_3"), SubResource("Key_4")])
 pack_price = 2400
 clerks = Array[int]([0, 2])
+guards = 1
 interior_scene = "res://scenes/city/visual/shop_interior_l3.tscn"
 facade_scene = "res://scenes/city/visual/shop_facade_l3.tscn"
 upgrade_prices = PackedInt64Array(50000, 100000, 180000, 250000, 350000, 500000, 600000, 700000, 900000)

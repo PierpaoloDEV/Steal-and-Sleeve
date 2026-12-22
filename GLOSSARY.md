@@ -208,6 +208,10 @@ _Evita_: guardia, nemico
 L'**Osservatore** che pattuglia i **Negozi** più grandi senza mai distrarsi.
 _Evita_: guardia, vigilante
 
+**Telecamera**:
+L'**Osservatore** appeso al soffitto dei **Negozi** più grandi, che gira sempre con lo stesso ritmo; non dà **Richiami**, fa scattare l'**Allarme**.
+_Evita_: videocamera, sensore
+
 **Carattere**:
 Il modo di comportarsi di un commesso: **Distratto** (abitudini fisse al bancone), **Curioso** (ti studia dal bancone) o **Girovago** (gira tra gli scaffali).
 _Evita_: tipo, personalità, IA

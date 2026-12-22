@@ -8,6 +8,8 @@ extends RefCounted
 ## La barra del furto di base (§3.5 B) e quanto la accorcia ogni livello di Mani veloci (§9.1).
 const BASE_STEAL_SECONDS := 0.8
 const QUICK_HANDS_FACTOR := 0.85
+## Gli Occhiali speciali fanno vedere i coni di controllori e telecamere da questo livello (§9.1.3).
+const GLASSES_FOR_GUARDS := 3
 ## Due tasche in più per livello di Giacca (§9.1).
 const POCKETS_PER_JACKET := 2
 ## La velocità di ogni tier di Scarpe, dalle ciabatte alle scarpe a razzo (§9.1.1).

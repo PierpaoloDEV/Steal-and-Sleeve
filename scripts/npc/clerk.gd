@@ -19,6 +19,12 @@ const EYES_HEIGHT := 1.62
 ## Da Indaga ti raggiunge camminando svelto; dopo torna al suo posto con calma.
 const INVESTIGATE_SPEED := 2.0
 const RETURN_SPEED := 1.6
+## Durante l'allarme ti corre incontro (§4.4): un po' più di te in ciabatte.
+const CHASE_SPEED := 5.5
+## Così vicino, durante l'allarme, ti ha preso.
+const CHASE_REACH := 0.9
+## Oltre questo dislivello siete su due piani diversi: non ti può controllare né prendere.
+const SAME_FLOOR := 1.5
 ## Abbastanza vicino per controllarti, in metri.
 const WATCH_DISTANCE := 2.2
 ## Gradi al secondo con cui gira la testa: da tranquillo, all'erta e nel flagrante.
@@ -73,6 +79,8 @@ var body_yaw := 0.0
 var look_down := 0.0
 ## Durante la cacciata lo muove la scena (`pose`), non il suo cervello.
 var escorting := false
+## C'è un allarme e tocca a lui: ti corre incontro finché non ti prende o esci (§4.4).
+var chasing := false
 ## Il cono disegnato a terra, che si vede solo con gli Occhiali speciali (§9.1.3).
 var cone_view: ConeView
 
@@ -105,13 +113,11 @@ static var _step_sound: AudioStreamWAV
 
 ## Mette il commesso del carattere `p_kind` al suo posto `post` (a terra, guardando verso -Z
 ## della trasformazione) nel negozio `shop`, che gli dà la strada e dice se sei dentro.
-## Il Girovago parte dalla sosta `patrol_start` del giro del negozio, non dal posto.
+## Il Girovago parte dalla sosta `patrol_start` del giro del piano `level`, non dal posto.
 func setup(shop: Shop, post: Transform3D, p_kind := ShopData.ClerkKind.DISTRACTED,
-		rng: RandomNumberGenerator = null, patrol_start := 0) -> void:
+		rng: RandomNumberGenerator = null, patrol_start := 0, level := 0) -> void:
 	_shop = shop
 	kind = p_kind
-	# Il commesso si muove nel mondo: posto e angoli sono globali.
-	top_level = true
 	var world := shop.global_transform * post
 	match kind:
 		ShopData.ClerkKind.DISTRACTED:
@@ -120,9 +126,16 @@ func setup(shop: Shop, post: Transform3D, p_kind := ShopData.ClerkKind.DISTRACTE
 			routine = CuriousRoutine.new(rng)
 			curious = CuriousEye.new()
 		ShopData.ClerkKind.WANDERER:
-			patrol = WandererPatrol.new(shop.patrol_stops(), patrol_start, rng)
+			patrol = WandererPatrol.new(shop.patrol_stops(level), patrol_start, rng)
 			patrol.turned_back.connect(_say.bind(OOPS))
 			world = patrol.stops[patrol.target]
+	_settle(world, rng)
+
+
+## Si mette in `world`, che è il suo posto, e prende forma. Muoversi nel mondo vuol dire che posto
+## e angoli sono globali.
+func _settle(world: Transform3D, rng: RandomNumberGenerator) -> void:
+	top_level = true
 	_post = world.origin
 	_post_yaw = world.basis.get_euler().y
 	head_yaw = _post_yaw
@@ -168,7 +181,8 @@ func mark_text() -> String:
 ## tranquillo o solo sospettoso, si gira a guardare lì per `NOISE_SECONDS`. True se l'ha sentito.
 ## `heard_from` è fin dove si sente, in metri: i colpetti del Grimaldello meno della Monetina.
 func hear_noise(point: Vector3, heard_from := NOISE_HEARD_FROM) -> bool:
-	if escorting or _flat_distance(point) > heard_from:
+	if escorting or chasing or _flat_distance(point) > heard_from \
+			or not _shop.same_floor(point, global_position):
 		return false
 	if brain.state != ClerkBrain.State.CALM and brain.state != ClerkBrain.State.SUSPICIOUS:
 		return false
@@ -192,10 +206,27 @@ func hide_cone() -> void:
 	cone_view.visible = false
 
 
+## L'allarme (§4.4): lascia il suo posto e ti corre incontro.
+func start_chase() -> void:
+	chasing = true
+	_noise_left = 0.0
+	_path.clear()
+	_path_goal = Vector3.INF
+	_visual.react(CharacterModel.SHOUT)
+
+
+## L'allarme è finito: torna a quello che faceva.
+func stop_chase() -> void:
+	chasing = false
+	_path.clear()
+	_path_goal = Vector3.INF
+
+
 ## La cacciata (§4.2): da qui la muove la scena, che lo porta dove serve. Il commesso non
 ## guarda più coi coni e lascia le sue abitudini.
 func begin_escort() -> void:
 	escorting = true
+	chasing = false
 	_path.clear()
 	_path_goal = Vector3.INF
 
@@ -251,6 +282,13 @@ func _physics_process(delta: float) -> void:
 	brain.periphery_rise = Perks.periphery_rise(run)
 	brain.fall_rate = Perks.suspicion_fall(run)
 	var inside := _player != null and _shop.contains(_player.global_position)
+	if chasing:
+		if inside:
+			_chase(delta, _player.global_position)
+		_turn(delta)
+		_animate(delta)
+		_draw_cone(run)
+		return
 	var sight := VisionCone.Zone.NONE
 	var player_at := Vector3.ZERO
 	var stealing := false
@@ -261,9 +299,8 @@ func _physics_process(delta: float) -> void:
 		cone.reach = lerpf(1.0, LOOK_DOWN_REACH, look_down)
 		var exclude: Array[RID] = [_player.get_rid(), _body.get_rid()]
 		sight = cone.zone_of(_player.eyes(), exclude)
-		# Un box non pagato in mano è come rubare, finché lo tieni in vista (§3.6).
-		stealing = _player.is_stealing() or not run.unpaid_boxes(_shop.index).is_empty()
-		close = _flat_distance(player_at) <= WATCH_DISTANCE
+		stealing = _shop.sees_theft(_player)
+		close = _near(player_at, WATCH_DISTANCE)
 		if curious != null:
 			var hidden := not cone.can_see(_player.eyes(), exclude)
 			nudge = curious.update(delta, sight != VisionCone.Zone.NONE, _player.is_sprinting,
@@ -278,14 +315,32 @@ func _physics_process(delta: float) -> void:
 
 
 ## Il cono a terra si vede con gli Occhiali accesi (§9.1.3): il diretto dal livello 1, la
-## periferia dal 2. I controllori e le telecamere arriveranno coi loro ticket.
+## periferia dal 2; i controllori solo dal 3 (`_glasses_needed`).
 func _draw_cone(run: Run) -> void:
 	var level := Perks.glasses(run)
-	var shown := level > 0 and _player != null and _player.glasses_on
+	var shown := level >= _glasses_needed() and _player != null and _player.glasses_on
 	cone_view.visible = shown
 	if shown:
 		var exclude: Array[RID] = [_player.get_rid(), _body.get_rid()]
 		cone_view.redraw(cone, global_position.y, level >= 2, exclude)
+
+
+## Da che livello di Occhiali si vede il suo cono.
+func _glasses_needed() -> int:
+	return 1
+
+
+## Un passo di corsa verso di te. Se sei fermo in una schermata (il bancone) ti aspetta lì accanto:
+## prenderti a metà di una scena la romperebbe.
+func _chase(delta: float, player_at: Vector3) -> void:
+	if not _near(player_at, CHASE_REACH):
+		_walk_to(player_at, CHASE_SPEED, delta)
+		return
+	_path.clear()
+	_path_goal = Vector3.INF
+	_look_at(player_at)
+	if not _player.locked or _player.picking:
+		brain.catch_now()
 
 
 func _act(delta: float, sight: VisionCone.Zone, player_at: Vector3, inside: bool) -> void:
@@ -299,24 +354,13 @@ func _act(delta: float, sight: VisionCone.Zone, player_at: Vector3, inside: bool
 		return
 	match brain.state:
 		ClerkBrain.State.CALM:
-			if patrol != null:
-				walking = _patrol(delta)
-			elif is_at_post():
-				routine.update(delta)
-				_target_yaw = _post_yaw + routine.turn
-				_target_down = routine.look_down
-				if routine.watches_player and inside:
-					_look_at(player_at)
-			else:
-				walking = _walk_to(_post, RETURN_SPEED, delta)
-				if not walking:
-					routine.restart()
+			walking = _act_calm(delta, player_at, inside)
 			if brain.glare > 0.0 and sight != VisionCone.Zone.NONE:
 				_look_at(player_at)
 		ClerkBrain.State.SUSPICIOUS:
 			_look_at(brain.last_seen)
 		ClerkBrain.State.INVESTIGATING:
-			if not brain.is_watching() or _flat_distance(player_at) > WATCH_DISTANCE + 0.5:
+			if not brain.is_watching() or not _near(player_at, WATCH_DISTANCE + 0.5):
 				walking = _walk_to(player_at, INVESTIGATE_SPEED, delta)
 			if sight != VisionCone.Zone.NONE or brain.is_watching():
 				_look_at(player_at)
@@ -325,6 +369,23 @@ func _act(delta: float, sight: VisionCone.Zone, player_at: Vector3, inside: bool
 	if not walking:
 		_path.clear()
 		_path_goal = Vector3.INF
+
+
+## Da tranquillo segue il suo carattere (§4.4). True finché cammina.
+func _act_calm(delta: float, player_at: Vector3, inside: bool) -> bool:
+	if patrol != null:
+		return _patrol(delta)
+	if is_at_post():
+		routine.update(delta)
+		_target_yaw = _post_yaw + routine.turn
+		_target_down = routine.look_down
+		if routine.watches_player and inside:
+			_look_at(player_at)
+		return false
+	if _walk_to(_post, RETURN_SPEED, delta):
+		return true
+	routine.restart()
+	return false
 
 
 ## Il giro del Girovago: cammina fino alla sosta, poi sistema lo scaffale guardandolo.
@@ -348,8 +409,8 @@ func _walk_to(goal: Vector3, speed: float, delta: float) -> bool:
 		_path_goal = goal
 	var step := speed * delta
 	while not _path.is_empty():
+		# Anche in altezza: sulle scale del Megastore sale e scende.
 		var to := _path[0] - global_position
-		to.y = 0.0
 		if to.length() > step:
 			global_position += to.normalized() * step
 			body_yaw = rotate_toward(body_yaw, _yaw_of(to), delta * 7.0)
@@ -373,7 +434,7 @@ func _look_at(point: Vector3) -> void:
 
 func _turn(delta: float) -> void:
 	var speed := TURN_CALM
-	if brain.state == ClerkBrain.State.CAUGHT or _collar:
+	if brain.state == ClerkBrain.State.CAUGHT or _collar or chasing:
 		speed = TURN_CAUGHT
 	elif brain.state != ClerkBrain.State.CALM:
 		speed = TURN_ALERT
@@ -401,6 +462,11 @@ func _flat_distance(point: Vector3) -> float:
 	var d := point - global_position
 	d.y = 0.0
 	return d.length()
+
+
+## Se `point` è entro `distance` metri, sullo stesso piano.
+func _near(point: Vector3, distance: float) -> bool:
+	return absf(point.y - global_position.y) < SAME_FLOOR and _flat_distance(point) <= distance
 
 
 ## L'angolo che guarda verso `direction` (0 = -Z).
@@ -434,7 +500,7 @@ func _animate(delta: float) -> void:
 	_visual.look = Vector2(clampf(angle_difference(head_yaw, _target_yaw) * 0.015, -0.012, 0.012),
 			-0.01 * look_down)
 
-	var alarmed := brain.is_alarmed()
+	var alarmed := brain.is_alarmed() or chasing
 	_mark.visible = alarmed or brain.state == ClerkBrain.State.SUSPICIOUS \
 			or brain.state == ClerkBrain.State.INVESTIGATING
 	_mark.text = "!" if alarmed else "?"
@@ -460,6 +526,11 @@ func _motion(moving: bool) -> CharacterModel.Motion:
 		return CharacterModel.Motion.WALK
 	if brain.state != ClerkBrain.State.CALM:
 		return CharacterModel.Motion.IDLE
+	return _calm_motion()
+
+
+## Cosa fa il corpo da fermo e tranquillo.
+func _calm_motion() -> CharacterModel.Motion:
 	if patrol != null:
 		if patrol.step == WandererPatrol.Step.TIDY:
 			return CharacterModel.Motion.WORK
@@ -474,7 +545,7 @@ func _motion(moving: bool) -> CharacterModel.Motion:
 ## La faccia (guida di stile §2.1): arrabbiato nel flagrante e nella cacciata, sospettoso
 ## mentre il sospetto sale o indaga (e il Curioso che ti squadra), altrimenti tranquillo.
 func _mood() -> CharacterModel.Mood:
-	if brain.is_alarmed() or escorting:
+	if brain.is_alarmed() or escorting or chasing:
 		return CharacterModel.Mood.ANGRY
 	if brain.state == ClerkBrain.State.SUSPICIOUS or brain.state == ClerkBrain.State.INVESTIGATING \
 			or brain.glare > 0.0:
@@ -482,8 +553,17 @@ func _mood() -> CharacterModel.Mood:
 	return CharacterModel.Mood.CALM
 
 
+func _model_scene() -> PackedScene:
+	return MODEL_SCENE
+
+
+## Il corpo che ferma il giocatore e la vista degli altri commessi.
+func body_rid() -> RID:
+	return _body.get_rid()
+
+
 func _build() -> void:
-	_visual = MODEL_SCENE.instantiate()
+	_visual = _model_scene().instantiate()
 	_visual.name = "Visual"
 	add_child(_visual)
 	_head = _visual.get_node("Head")
@@ -514,6 +594,8 @@ func _build() -> void:
 
 	_body = AnimatableBody3D.new()
 	_body.name = "Body"
+	# Lo muove il commesso, non la fisica: con `sync_to_physics` resterebbe fermo dove è nato.
+	_body.sync_to_physics = false
 	var shape := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
 	capsule.radius = 0.25

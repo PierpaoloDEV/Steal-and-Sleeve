@@ -84,9 +84,14 @@ func test_a_shop_never_goes_above_the_backroom() -> void:
 	run.backroom_level = 3
 	assert_bool(run.level_up_shop(0)).is_true()
 	assert_int(run.shops[0].level()).is_equal(3)
-	# I livelli dal 4 arriveranno coi loro dati.
+	# Fino al Megastore, e non oltre anche se il retrobottega continua a crescere.
 	run.backroom_level = 6
-	assert_int(run.max_shop_level()).is_equal(ShopData.top_level())
+	run.money = 1_000_000_00
+	for level in [4, 5, 6]:
+		assert_bool(run.level_up_shop(0)).is_true()
+		assert_int(run.shops[0].level()).is_equal(level)
+	run.backroom_level = 8
+	assert_int(run.max_shop_level()).is_equal(ShopData.top_level()).is_equal(6)
 	assert_bool(run.level_up_shop(0)).is_false()
 
 
@@ -139,6 +144,23 @@ func test_the_first_shop_at_a_level_brings_one_set_the_second_the_other() -> voi
 	assert_str(run.shops[0].card_set.id).is_equal("ELE")
 	# Le bustine vendute sono del set del negozio.
 	assert_str(run.shops[1].pack_at(0).card_set.id).is_equal("VER")
+
+
+## Il Megastore tiene il set che il negozio aveva al livello 5 (§7.1), e non lo mette mai anche tra le
+## Vecchie edizioni.
+func test_the_megastore_keeps_its_level_5_set() -> void:
+	var run := _evening(100_000_000_00, 6)
+	for shop in 2:
+		for i in 4:
+			run.level_up_shop(shop)
+	var sold := run.shops[1].card_set
+	assert_int(sold.level).is_equal(5)
+	assert_bool(run.level_up_shop(1)).is_true()
+	assert_int(run.shops[1].stock()).is_equal(1600)
+	assert_int(run.shops[1].box_stock()).is_equal(20)
+	assert_object(run.shops[1].card_set).is_same(sold)
+	for i in 60:
+		assert_object(run._pick_old_set(6, sold)).is_not_same(sold)
 
 
 func test_level_1_shops_have_no_old_editions() -> void:

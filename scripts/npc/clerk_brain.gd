@@ -59,6 +59,8 @@ var glare := 0.0
 ## in fretta cala (Faccia d'angelo): li mette chi la usa, dai potenziamenti del giocatore.
 var periphery_rise := 1.0
 var fall_rate := 1.0
+## L'attimo di grazia di chi la usa: il controllore ne dà meno (§4.4).
+var grace_seconds := GRACE_SECONDS
 
 var _grace := 0.0
 var _timer := 0.0
@@ -110,6 +112,12 @@ func investigate() -> void:
 	_start_investigation()
 
 
+## Ti ha preso senza bisogno di vederti rubare: il commesso dell'allarme ti ha raggiunto (§4.4).
+func catch_now() -> void:
+	if state != State.CAUGHT:
+		_catch()
+
+
 ## Torna tranquillo come a inizio giornata, senza sospetto: dopo averti cacciato (§4.2)
 ## non c'è più nessuno da controllare.
 func reset() -> void:
@@ -140,7 +148,7 @@ func _perceive(delta: float, sight: VisionCone.Zone, stealing: bool, nudge: floa
 		if _grace == 0.0:
 			gasped.emit()
 		_grace += delta
-		if _grace + 1e-6 >= GRACE_SECONDS:
+		if _grace + 1e-6 >= grace_seconds:
 			_catch()
 			return true
 		rise = STEAL_RISE

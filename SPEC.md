@@ -501,14 +501,14 @@ Il commesso lavora e ogni tanto guarda; il controllore **guarda sempre**. Punisc
 - **Si riconosce** da divisa, cappello e un mazzo di chiavi che tintinna.
 
 #### Le telecamere
-- **Movimento:** 4 s verso destra, 1,5 s ferma, 4 s verso sinistra, 1,5 s ferma, sempre con lo stesso ritmo. Copre 100° con un cono di 40° lungo 9 m. Gli scaffali la bloccano e sotto di lei c'è un punto cieco.
+- **Movimento:** 4 s verso destra, 1,5 s ferma, 4 s verso sinistra, 1,5 s ferma, sempre con lo stesso ritmo. Copre 100° con un cono di 40° lungo 9 m. Scaffali e muri la bloccano, le persone no (guarda dal soffitto), e sotto di lei c'è un punto cieco di 1,5 m.
 - **Si nota** dalla lucina rossa e da un leggero ronzio. Niente periferia e niente sospetto: o vede o no.
 - **Non ti becca lei: fa scattare l'allarme.**
   1. Se ti riprende mentre rubi, o con un box rubato in mano, lampeggia e fa "bip bip" per **0,8 s**: se smetti in tempo non succede niente.
   2. Altrimenti parte l'**allarme** e il **commesso più vicino ti corre incontro**, lasciando il suo posto. Corre a ~5,5 m/s: un po' più di te in ciabatte (~5 m/s), meno di te già con le scarpe da ginnastica.
   3. Se ti raggiunge prendi **1 richiamo** e l'allarme finisce. Il box rubato che hai in mano torna sullo scaffale; le bustine in tasca e nel sacco restano tue.
   4. Se esci dal negozio prima, niente richiamo e puoi rientrare subito: l'allarme finisce.
-- Con un allarme in corso, le altre telecamere non ne fanno partire un secondo.
+- Con un allarme in corso, le altre telecamere non ne fanno partire un secondo. Se intanto ti becca un altro commesso o un controllore, il richiamo è uno solo e l'allarme finisce lì.
 
 #### Più osservatori insieme
 - Il **sospetto è di ognuno**, non del negozio. Quando però un commesso diventa Sospettoso avvisa il controllore più vicino ("Ehi, occhio a quello!"), che devia il giro verso di te.
@@ -1925,16 +1925,18 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 
 | Scena | Cosa c'è | Nodi col nome fisso |
 |---|---|---|
-| `city/visual/shop_interior_l<n>.tscn` | pavimento, muri di fondo e laterali, luce; grande quanto `ShopData.size` (la indica `ShopData.interior_scene`) | `Floor`; `Lamp`, spenta a negozi chiusi |
+| `city/visual/shop_interior_l<n>.tscn` | pavimento, muri di fondo e laterali, luce; grande quanto `ShopData.size` (la indica `ShopData.interior_scene`) | `Floor`; `Lamp` (nei grandi anche `Lamp2`…), nel gruppo `shop_lamps`, spente a negozi chiusi; al Megastore `Upper` il piano di sopra con le ringhiere (a `Shop.FLOOR_HEIGHT`) e `Stairs` le scale, dentro `ShopData.stairs` |
 | `city/visual/shop_facade_l<n>.tscn` | muro di facciata col vano porta e la porta (`ShopData.facade_scene`) | `Door` (istanza di `shop_door.tscn`); `DoorInside` a terra appena dentro la porta; `Sidewalk` il marciapiede dove finisci cacciato; `DoorSign` il centro della porta all'altezza del cartello |
 | `city/visual/shop_door.tscn` | il battente; origine sul cardine | `Panel` (il corpo che gira); `Panel/ClosedSign` il cartello CHIUSO, dondola attorno alla sua origine (il chiodo); `Panel/ClosedSign/Words` |
 | `city/visual/counter.tscn` | bancone e cassa, con la sua collisione; ingombro `Shop.COUNTER_SIZE` | `ClerkSpot` dove sta il commesso, a terra, guardando -Z |
 | `city/visual/shelf.tscn` | lo scaffale piccolo (`shelf_small.glb`), 1,2 × `Shop.SHELF_DEPTH` | `PackSpot0`…`PackSpot7` la base di ogni bustina, dall'alto a sinistra |
 | `city/visual/pack.tscn` | la bustina e il suo corpo per il raggio; ingombro `Shop.PACK_SIZE`. La confezione la mette il codice: `CardArt.pack_material(set)`, uno per set (shader `pack_face.gdshader` con la faccia fotografata da `pack_face.tscn`); la bustina in mano e quelle del banco usano la stessa `assets/meshes/pack.tres` | `Mesh` |
 | `city/anti_theft_mirror.tscn` | vetro e cornice dello specchio (shader in `assets/shaders/`) | `Glass`, il cui materiale riceve l'immagine della camera |
+| `city/visual/security_camera.tscn` | la telecamera appesa al soffitto; origine a terra sotto di lei, guarda -Z | `Head` la parte che gira; `Head/Case/Light` la lucina rossa; `Sight` da dove parte il cono, ad altezza occhi così gli scaffali lo fermano |
 | `city/visual/for_rent_sign.tscn` | il cartello Affittasi dei lotti vuoti | `Words` |
 | `city/visual/city_scenery.tscn` | il fondale fisso della città, nelle sue coordinate: terreno, strada, Ferramenta, traverse chiuse, edifici ai bordi, cancello, collinetta e villa; segue la pianta di `City` | `Hill/Villa` (il corpo che si vede dalla tua porta); `Edges/Gate`; `Edges/HomeWest` e `Edges/HomeSouth` gli edifici che si spostano per far posto al retrobottega |
 | `npc/visual/clerk_model.tscn` | il commesso; guarda -Z | perni animati `LegLeft`, `LegRight`, `ArmRight` (con `Phone`), `Head` (perno al collo, con `BrowLeft`/`BrowRight`); `Head/Eyes` gli occhi, da cui parte il cono visivo (a `Clerk.EYES_HEIGHT`); `Hand` la mano che riprende la bustina; `MarkSpot` l'icona ?/!; `BubbleSpot` la battuta |
+| `npc/visual/guard_model.tscn` | il controllore: eredita `clerk_model.tscn` e aggiunge divisa scura, cappello, spalline e mazzo di chiavi | gli stessi del commesso |
 | `home/visual/your_shop_building.tscn` | il locale, fino al muro di mezzo col passaggio verso il retrobottega; origine al centro della porta sul lato strada, il negozio si allunga verso -Z | `ChuteSpot`, `SignSpot` (il suo +Z guarda il locale), `HomeSpot` dove ti ritrovi la sera; `InteriorMin`/`InteriorMax` gli angoli del locale dentro i muri; `WorkbenchSpot`, `LecternSpot` banco e leggio contro il muro di mezzo, dentro la Stanzetta; `BackroomSpot` dove si attacca il retrobottega |
 | `home/visual/backroom_l<n>.tscn` | la stanza del retrobottega di livello n, grande quanto `Backroom.size` (§6.1), col garage dietro il muro di fondo; origine al centro del muro di mezzo, si allunga verso -Z | `LeftWall`, `RightWall`, `BackWall` (col garage dentro) i muri che si spostano all'espansione, e `FrontWallLeft`/`FrontWallRight` dove la stanza è più larga del locale; oltre il 6 il codice allunga la stanza del Capannone (`Backroom.build`); `BackWall/Garage/GarageSpot` il veicolo, con `Twin0`/`Twin1` dove stanno i due gemelli col Secondo veicolo; `GarageMin`/`GarageMax`; `InteriorMin`/`InteriorMax` |
 | `home/visual/pickup.tscn`, `van.tscn`, `truck.tscn`, `semi.tscn`, `helicopter.tscn`, `ufo.tscn`, `spaceship.tscn` | i veicoli della scala (§5.2), uno per tier; la cabina guarda -Z, il carico +Z verso il varco; larghi al massimo metà garage, così due gemelli stanno affiancati. Il Tir sporge dalla saracinesca | `Cab`, `Bed`, `Bed/Cargo` (il carico, che il codice alza tenendo fermo il fondo), `StatusSpot` il cartellino; `Rotor` (elicottero), `Beam` (UFO) e `Flame` (Astronave) per la partenza |
