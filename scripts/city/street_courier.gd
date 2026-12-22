@@ -139,19 +139,21 @@ func _travel(spot: Vector3, home: Vector3, left: float, trip: float) -> void:
 	if _back_to != Vector3.INF and not flies():
 		spot = _back_to
 	var start := Vector3(_from.x, 0, _from.z)
-	var out := start.distance_to(home)
-	var back := home.distance_to(spot)
+	var way_out := Road.between(start, home)
+	var way_back := Road.between(home, spot)
+	var out := Road.length(way_out)
+	var back := Road.length(way_back)
 	var speed := maxf(TRIP_SPEEDS[mini(tier, TRIP_SPEEDS.size()) - 1],
 			(out + back) / (trip * ON_THE_ROAD))
 	var gone := (trip - left) * speed
 	var missing := left * speed
 	_cargo.visible = gone < out
 	if gone < out:
-		_put(start.lerp(home, gone / out), gone, out - gone)
+		_put(Road.at(way_out, gone), gone, out - gone)
 	elif missing < back:
 		_back_to = spot
 		visible = true
-		_put(spot.lerp(home, missing / back), missing, back - missing)
+		_put(Road.at(way_back, back - missing), missing, back - missing)
 	else:
 		# È dentro, allo Scivolo.
 		visible = false
@@ -173,6 +175,9 @@ func _follow(delta: float, spot: Vector3) -> void:
 		goal.y += HOVER + sin(_time * 2.0) * 0.08
 		var distance := global_position.distance_to(goal)
 		speed = maxf(FOLLOW_SPEED, distance * CATCH_UP) * minf(1.0, distance / 0.3)
+	else:
+		global_position = Road.at(Road.between(global_position, goal), speed * delta)
+		return
 	global_position = global_position.move_toward(goal, speed * delta)
 
 

@@ -59,7 +59,7 @@ func test_every_level_is_in_the_list() -> void:
 		assert_int(ShopData.for_level(level).level).is_equal(level)
 	assert_object(ShopData.for_level(ShopData.top_level() + 1)).is_null()
 	for file in DirAccess.get_files_at(ShopData.DIR):
-		if file.ends_with(".tres"):
+		if file.ends_with(".tres") and file != "fair.tres":
 			assert_bool(ShopData.LEVELS.has(int(file.get_basename().get_slice("_", 2)))) \
 					.override_failure_message(file).is_true()
 

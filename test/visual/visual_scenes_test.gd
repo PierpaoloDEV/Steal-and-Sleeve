@@ -28,6 +28,7 @@ const SHOP_LEVELS: Array[String] = [
 	"res://data/shops/shop_level_1.tres", "res://data/shops/shop_level_2.tres",
 	"res://data/shops/shop_level_3.tres", "res://data/shops/shop_level_4.tres",
 	"res://data/shops/shop_level_5.tres", "res://data/shops/shop_level_6.tres",
+	"res://data/shops/fair.tres",
 ]
 const OLD_EDITIONS := "res://scenes/city/visual/old_editions_sign.tscn"
 ## I nodi col nome fisso di ogni stanza del retrobottega (`backroom_l<n>.tscn`).
@@ -91,6 +92,12 @@ const NAMED := {
 			"GripR", "WheelFront", "WheelBack"],
 	"res://scenes/npc/visual/drone.tscn": ["Cargo", "Rotor0", "Rotor3"],
 	"res://scenes/npc/visual/cargo_drone.tscn": ["Cargo", "Rotor0", "Rotor5"],
+	"res://scenes/city/visual/comics_street.tscn": ["Roadworks", "Passage", "Beyond"],
+	"res://scenes/city/visual/gallery_street.tscn": ["Roadworks", "Passage", "Beyond",
+			"Beyond/FairPoster"],
+	"res://scenes/city/visual/comics_front.tscn": ["Wide", "Wide/Awning", "Sign/Words"],
+	"res://scenes/city/visual/gallery_front.tscn": ["Wide", "Wide/Awning", "Sign/Words"],
+	"res://scenes/city/visual/opening_ribbon.tscn": ["Left", "Right", "Bow", "Balloons"],
 	"res://scenes/npc/visual/customer_model.tscn": ["Model", "AnimationTree", "Head", "Hand",
 			"Model/armature/Skeleton3D/Looks/Cap", "Model/armature/Skeleton3D/Looks/Beanie",
 			"Model/armature/Skeleton3D/Looks/TopHat", "Model/armature/Skeleton3D/Looks/Shades",
@@ -430,9 +437,12 @@ func test_city_scenery_follows_the_map() -> void:
 	var store := store_node.transform * _aabb(store_node)
 	assert_float(store.size.x).is_equal_approx(City.HARDWARE_SIZE.x, EPS)
 	assert_float(store.end.z).is_between(-City.STREET_HALF - EPS, -City.STREET_HALF + 0.2)
-	for x in [City.COMICS_STREET_X, City.GALLERY_X]:
-		var site := scenery.get_node("CrossStreet%d" % roundi(x)) as Node3D
-		assert_float(_aabb(site).get_center().x).is_equal_approx(x, EPS)
+	# La recinzione di ogni traversa sta sul suo imbocco, dal lato giusto della strada.
+	for street in CrossStreet.SCENES.size():
+		var scene := _instance(CrossStreet.SCENES[street].resource_path)
+		var site := scene.get_node("Roadworks") as Node3D
+		assert_vector(site.position).is_equal_approx(Vector3(CrossStreet.X[street], 0,
+				CrossStreet.SIDE[street] * City.STREET_HALF), Vector3.ONE * EPS)
 	var sign := _aabb(_instance(FOR_RENT))
 	assert_float(sign.position.y).is_equal_approx(0.0, EPS)
 	assert_float(sign.size.y).is_less(2.5)

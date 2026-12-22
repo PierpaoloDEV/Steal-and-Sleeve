@@ -64,11 +64,14 @@ func test_no_new_shop_in_the_stanzetta_or_by_day() -> void:
 	assert_int(day.shops.size()).is_equal(2)
 
 
-func test_the_main_street_holds_eight_shops_until_the_side_streets_open() -> void:
-	var run := _evening(100_000_00, 5)
-	while run.buy_upgrade(Upgrades.NEW_SHOP_ID):
-		pass
-	assert_int(run.shops.size()).is_equal(Run.STREET_LOTS)
+## Finite le otto della strada principale, i negozi vanno nelle traverse che il retrobottega apre: 14 in
+## tutto col 5, 20 col 6 (§9.0).
+func test_the_cross_streets_make_room_for_more_shops() -> void:
+	for backroom: int in [5, 6]:
+		var run := _evening(100_000_000_00, backroom)
+		while run.buy_upgrade(Upgrades.NEW_SHOP_ID):
+			pass
+		assert_int(run.shops.size()).is_equal(14 if backroom == 5 else 20)
 
 
 ## Il livello massimo di un negozio è quello del retrobottega (§9.0), finché ci sono i dati.

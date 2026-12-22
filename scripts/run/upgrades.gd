@@ -16,7 +16,7 @@ const IDS: Array[String] = ["jacket", "quick_hands", "shoes", "silent_shoes", "d
 		"early_alarm", "thursday_sale", "tip_off", "thief", "gang_training",
 		"gang_stealth", "gang_leader", "courier",
 		"unpacker", "unpacker_speed", "sleight", "online_catalog", "your_shop", "vehicle",
-		"second_vehicle", "wholesale_contacts", "coin", "disguise", "new_shop", "shop_level",
+		"second_vehicle", "wholesale_contacts", "coin", "disguise", "new_shop", "shop_level", "fair",
 		"duplicator_chance", "duplicator_quality", "duplicator_speed", "holo_ink",
 		"robot_arm_speed", "overclock"]
 ## Il potenziamento che il banco da lavoro legge come `Run.sleight_level` (§6.2).
@@ -55,6 +55,8 @@ const NEW_SHOP_ID := "new_shop"
 ## Il tuo negozio (§5.4, §9.7): da "Apri il bancone" a Boutique, letto da `YourShopSales`.
 const YOUR_SHOP_ID := "your_shop"
 const SHOP_LEVEL_ID := "shop_level"
+## Il negozio speciale (§9.4): la domenica monta il tendone della Fiera in piazza.
+const FAIR_ID := "fair"
 
 ## Il Capannone (§6.1): da qui in poi ogni espansione ("Capannone +1…") costa ×5 la precedente.
 const WAREHOUSE := 6

@@ -19,6 +19,8 @@ const NAMES: Array[String] = [
 	"Il Mazzo", "Carte & Co.", "Pianeta Carte", "Jolly Carte", "Il Collezionista",
 	"Mondo Figurine", "Carta Vincente", "Asso Pigliatutto", "Il Doppione", "Bottega delle Carte",
 ]
+## La Fiera non è nella lista: il suo nome si traduce.
+const FAIR_NAME := "FAIR_NAME"
 
 var data: ShopData
 ## Il nome del negozio, da `NAMES`: lo leggono resoconto serale e insegne.

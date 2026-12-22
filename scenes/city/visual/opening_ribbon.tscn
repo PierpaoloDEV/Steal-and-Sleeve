@@ -1,0 +1,289 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/metal_brass.tres" id="1_e"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = ExtResource("1_e")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 1.25
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("1_e")
+top_radius = 0.2
+bottom_radius = 0.24
+height = 0.05
+radial_segments = 16
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_3"]
+material = ExtResource("1_e")
+radius = 0.08
+height = 0.16
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+albedo_color = Color(0.851, 0.282, 0.231, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = SubResource("StandardMaterial3D_4")
+size = Vector3(1.55, 0.14, 0.015)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
+albedo_color = Color(0.722, 0.196, 0.165, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_7"]
+material = SubResource("StandardMaterial3D_6")
+radius = 0.09
+height = 0.18
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_8"]
+material = SubResource("StandardMaterial3D_4")
+radius = 0.17
+height = 0.2
+radial_segments = 16
+rings = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+material = SubResource("StandardMaterial3D_4")
+size = Vector3(0.09, 0.42, 0.012)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_10"]
+albedo_color = Color(0.31, 0.525, 0.722, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_11"]
+material = SubResource("StandardMaterial3D_10")
+radius = 0.17
+height = 0.42
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_12"]
+albedo_color = Color(1, 0.957, 0.863, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+material = SubResource("StandardMaterial3D_12")
+size = Vector3(0.008, 1.05, 0.008)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_14"]
+albedo_color = Color(0.878, 0.478, 0.604, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_15"]
+material = SubResource("StandardMaterial3D_14")
+radius = 0.17
+height = 0.42
+radial_segments = 16
+rings = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_16"]
+material = SubResource("StandardMaterial3D_12")
+size = Vector3(0.008, 0.83325, 0.008)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_17"]
+albedo_color = Color(0.373, 0.608, 0.322, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_18"]
+material = SubResource("StandardMaterial3D_17")
+radius = 0.17
+height = 0.42
+radial_segments = 16
+rings = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+material = SubResource("StandardMaterial3D_12")
+size = Vector3(0.008, 0.81213, 0.008)
+
+[sub_resource type="SphereMesh" id="SphereMesh_20"]
+material = SubResource("StandardMaterial3D_4")
+radius = 0.17
+height = 0.42
+radial_segments = 16
+rings = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_21"]
+material = SubResource("StandardMaterial3D_12")
+size = Vector3(0.008, 0.63187, 0.008)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_22"]
+albedo_color = Color(0.949, 0.78, 0.2, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_23"]
+material = SubResource("StandardMaterial3D_22")
+radius = 0.17
+height = 0.42
+radial_segments = 16
+rings = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_24"]
+material = SubResource("StandardMaterial3D_12")
+size = Vector3(0.008, 1.3081, 0.008)
+
+[node name="OpeningRibbon" type="Node3D"]
+editor_description = "Il nastro da inaugurazione tra due paletti, coi palloncini: l'origine è a terra in mezzo all'imbocco. Non ferma nessuno."
+
+[node name="PostLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0.625, 0)
+mesh = SubResource("CylinderMesh_1")
+
+[node name="FootLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0.025, 0)
+mesh = SubResource("CylinderMesh_2")
+
+[node name="KnobLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.28, 0)
+mesh = SubResource("SphereMesh_3")
+
+[node name="Left" type="Node3D" parent="."]
+editor_description = "Mezzo nastro, col perno sul paletto: cade girando su Z."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.05, 0)
+
+[node name="Ribbon" type="MeshInstance3D" parent="Left"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.775, 0, 0)
+mesh = SubResource("BoxMesh_5")
+
+[node name="PostRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.625, 0)
+mesh = SubResource("CylinderMesh_1")
+
+[node name="FootRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.025, 0)
+mesh = SubResource("CylinderMesh_2")
+
+[node name="KnobRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.28, 0)
+mesh = SubResource("SphereMesh_3")
+
+[node name="Right" type="Node3D" parent="."]
+editor_description = "Mezzo nastro, col perno sul paletto: cade girando su Z."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.05, 0)
+
+[node name="Ribbon" type="MeshInstance3D" parent="Right"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.775, 0, 0)
+mesh = SubResource("BoxMesh_5")
+
+[node name="Bow" type="Node3D" parent="."]
+editor_description = "Il fiocco in mezzo: sparisce quando il nastro si spezza."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+
+[node name="Knot" type="MeshInstance3D" parent="Bow"]
+mesh = SubResource("SphereMesh_7")
+
+[node name="LoopL" type="MeshInstance3D" parent="Bow"]
+transform = Transform3D(0.939693, 0.34202, 0, 0, 0, -1, -0.34202, 0.939693, 0, -0.2, 0.05, 0)
+mesh = SubResource("SphereMesh_8")
+
+[node name="TailL" type="MeshInstance3D" parent="Bow"]
+transform = Transform3D(0.970296, 0.241922, 0, -0.241922, 0.970296, 0, 0, 0, 1, -0.1, -0.24, 0.02)
+mesh = SubResource("BoxMesh_9")
+
+[node name="LoopR" type="MeshInstance3D" parent="Bow"]
+transform = Transform3D(0.939693, -0.34202, 0, 0, 0, -1, 0.34202, 0.939693, 0, 0.2, 0.05, 0)
+mesh = SubResource("SphereMesh_8")
+
+[node name="TailR" type="MeshInstance3D" parent="Bow"]
+transform = Transform3D(0.970296, -0.241922, 0, 0.241922, 0.970296, 0, 0, 0, 1, 0.1, -0.24, 0.02)
+mesh = SubResource("BoxMesh_9")
+
+[node name="Balloons" type="Node3D" parent="."]
+editor_description = "I mazzi di palloncini: volano via quando il nastro si spezza."
+
+[node name="Bunch1" type="Node3D" parent="Balloons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.28, 0)
+
+[node name="Balloon1" type="MeshInstance3D" parent="Balloons/Bunch1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("SphereMesh_11")
+
+[node name="String1" type="MeshInstance3D" parent="Balloons/Bunch1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0)
+mesh = SubResource("BoxMesh_13")
+cast_shadow = 0
+
+[node name="Balloon2" type="MeshInstance3D" parent="Balloons/Bunch1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 1, 0.1)
+mesh = SubResource("SphereMesh_15")
+
+[node name="String2" type="MeshInstance3D" parent="Balloons/Bunch1"]
+transform = Transform3D(0.972387, -0.233373, 0, 0.232215, 0.967562, -0.0995037, 0.0232215, 0.0967562, 0.995037, -0.1008, 0.42, 0.042)
+mesh = SubResource("BoxMesh_16")
+cast_shadow = 0
+
+[node name="Balloon3" type="MeshInstance3D" parent="Balloons/Bunch1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.98, -0.08)
+mesh = SubResource("SphereMesh_18")
+
+[node name="String3" type="MeshInstance3D" parent="Balloons/Bunch1"]
+transform = Transform3D(0.971297, 0.237869, 0, -0.23708, 0.968077, 0.081362, 0.0193535, -0.0790267, 0.996685, 0.1008, 0.4116, -0.0336)
+mesh = SubResource("BoxMesh_19")
+cast_shadow = 0
+
+[node name="Balloon4" type="MeshInstance3D" parent="Balloons/Bunch1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.8, 0.22)
+mesh = SubResource("SphereMesh_20")
+
+[node name="String4" type="MeshInstance3D" parent="Balloons/Bunch1"]
+transform = Transform3D(0.997199, 0.0747899, 0, -0.0721129, 0.961505, -0.265156, -0.019831, 0.264414, 0.964205, 0.0252, 0.336, 0.0924)
+mesh = SubResource("BoxMesh_21")
+cast_shadow = 0
+
+[node name="Balloon5" type="MeshInstance3D" parent="Balloons/Bunch1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.5, -0.12)
+mesh = SubResource("SphereMesh_23")
+
+[node name="String5" type="MeshInstance3D" parent="Balloons/Bunch1"]
+transform = Transform3D(0.997785, -0.066519, 0, 0.0663072, 0.994607, 0.0797452, -0.00530457, -0.0795686, 0.996815, -0.042, 0.63, -0.0504)
+mesh = SubResource("BoxMesh_24")
+cast_shadow = 0
+
+[node name="Bunch2" type="Node3D" parent="Balloons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.28, 0)
+
+[node name="Balloon1" type="MeshInstance3D" parent="Balloons/Bunch2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("SphereMesh_15")
+
+[node name="String1" type="MeshInstance3D" parent="Balloons/Bunch2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0)
+mesh = SubResource("BoxMesh_13")
+cast_shadow = 0
+
+[node name="Balloon2" type="MeshInstance3D" parent="Balloons/Bunch2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 1, 0.1)
+mesh = SubResource("SphereMesh_18")
+
+[node name="String2" type="MeshInstance3D" parent="Balloons/Bunch2"]
+transform = Transform3D(0.972387, -0.233373, 0, 0.232215, 0.967562, -0.0995037, 0.0232215, 0.0967562, 0.995037, -0.1008, 0.42, 0.042)
+mesh = SubResource("BoxMesh_16")
+cast_shadow = 0
+
+[node name="Balloon3" type="MeshInstance3D" parent="Balloons/Bunch2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.98, -0.08)
+mesh = SubResource("SphereMesh_20")
+
+[node name="String3" type="MeshInstance3D" parent="Balloons/Bunch2"]
+transform = Transform3D(0.971297, 0.237869, 0, -0.23708, 0.968077, 0.081362, 0.0193535, -0.0790267, 0.996685, 0.1008, 0.4116, -0.0336)
+mesh = SubResource("BoxMesh_19")
+cast_shadow = 0
+
+[node name="Balloon4" type="MeshInstance3D" parent="Balloons/Bunch2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.8, 0.22)
+mesh = SubResource("SphereMesh_23")
+
+[node name="String4" type="MeshInstance3D" parent="Balloons/Bunch2"]
+transform = Transform3D(0.997199, 0.0747899, 0, -0.0721129, 0.961505, -0.265156, -0.019831, 0.264414, 0.964205, 0.0252, 0.336, 0.0924)
+mesh = SubResource("BoxMesh_21")
+cast_shadow = 0
+
+[node name="Balloon5" type="MeshInstance3D" parent="Balloons/Bunch2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.5, -0.12)
+mesh = SubResource("SphereMesh_11")
+
+[node name="String5" type="MeshInstance3D" parent="Balloons/Bunch2"]
+transform = Transform3D(0.997785, -0.066519, 0, 0.0663072, 0.994607, 0.0797452, -0.00530457, -0.0795686, 0.996815, -0.042, 0.63, -0.0504)
+mesh = SubResource("BoxMesh_24")
+cast_shadow = 0

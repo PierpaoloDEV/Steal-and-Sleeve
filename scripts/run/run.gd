@@ -10,9 +10,13 @@ const STARTING_SHOPS := 2
 ## Quanti posti del sacco dell'Aspiratore occupa un box (§3.8 A).
 const BOX_BAG_SLOTS := 5
 const STARTING_SHOP_DATA := preload("res://data/shops/shop_level_1.tres")
-## I lotti della strada principale (§3.1): oltre l'ottavo negozio servono le traverse, che
-## arriveranno col loro ticket. Fino ad allora "Nuovo negozio" si ferma qui.
-const STREET_LOTS := 8
+const FAIR_DATA := preload("res://data/shops/fair.tres")
+## Il numero della Fiera (§7.1) dove gli altri negozi hanno il loro posto in `shops`: non è uno dei
+## negozi della strada, quindi non conta per potenziamenti, prezzi, set usciti e Banda.
+const FAIR := 1000
+## Le due traverse (§3.1), nell'ordine in cui si aprono, e il retrobottega che apre ognuna.
+enum CrossStreets { COMICS, GALLERY }
+const CROSS_STREET_BACKROOMS: Array[int] = [5, 6]
 
 ## Le fasi della giornata (§2): di giorno i negozi sono aperti e l'orologio corre; a tempo
 ## scaduto chiudono e hai `HOMECOMING_TICKS` per rientrare; la sera non ha timer.
@@ -31,6 +35,8 @@ const HOMECOMING_TICKS := 30 * TickClock.TICKS_PER_SECOND
 const OPENING_MINUTE := 9 * 60
 const CLOSING_MINUTE := 19 * 60
 const DAYS_PER_WEEK := 7
+## La Fiera apre la domenica (§3.2).
+const FAIR_WEEKDAY := 6
 ## Il prezzo della villa, l'obiettivo finale della prima città (§2.1, §8.1), in centesimi.
 const VILLA_PRICE := 60_000_000 * 100
 
@@ -50,6 +56,13 @@ var pocket_slots := BASE_POCKET_SLOTS
 var bag_boxes: Array[Box] = []
 ## I negozi della città, nell'ordine in cui sono stati aperti.
 var shops: Array[RunShop] = []
+## La Fiera montata oggi in piazza (§7.1): c'è solo la domenica, col suo potenziamento; null gli
+## altri giorni. Il suo numero, dove si chiede un negozio, è `FAIR`.
+var fair: RunShop = null
+## Il giorno in cui si è aperta ogni traversa (§3.1), per `CrossStreets`; 0 finché è chiusa.
+var cross_street_days: Array[int] = [0, 0]
+## Il nastro con i palloncini di ogni traversa è già stato spezzato.
+var ribbons_cut: Array[bool] = [false, false]
 ## Le bustine afferrate per comprarle (SPEC §3.5 A), non ancora pagate, nell'ordine in cui
 ## sono state prese: tutte dello stesso negozio, dove si pagano e dove tornano. Se ne porta una
 ## per volta, dieci col Carrello della spesa (§9.1); con qualcosa in mano non si ruba.
@@ -209,6 +222,8 @@ func begin_day() -> void:
 		shop.reset_strikes()
 		var stock_seed := rng.randi()
 		shop.restock(stock_seed, _pick_old_set(shop.level(), shop.card_set))
+	_open_cross_streets()
+	fair = _new_fair() if weekday() == FAIR_WEEKDAY and has_fair() else null
 	market.begin_day(day)
 	your_shop.begin_day(rng)
 	ejections_today = 0
@@ -699,8 +714,6 @@ func upgrade_open(id: String) -> bool:
 		return data.first_backroom() <= backroom_level
 	if id == Upgrades.SHOP_LEVEL_ID:
 		return range(shops.size()).any(shop_level_up_open)
-	if id == Upgrades.NEW_SHOP_ID and shops.size() >= STREET_LOTS:
-		return false
 	var level := upgrade_level(id)
 	return level < data.max_level() and data.unlock_level(level) <= backroom_level
 
@@ -757,7 +770,7 @@ func use_disguise(shop: int) -> bool:
 		return false
 	supplies[Upgrades.DISGUISE_ID] = supply(Upgrades.DISGUISE_ID) - 1
 	disguise_used_today = true
-	shops[shop].reset_strikes()
+	shop_at(shop).reset_strikes()
 	return true
 
 
@@ -974,6 +987,65 @@ func add_shop(data: ShopData) -> int:
 	return shops.size() - 1
 
 
+## Se `shop` è un negozio: uno della strada o, la domenica, la Fiera.
+func has_shop(shop: int) -> bool:
+	return (shop >= 0 and shop < shops.size()) or (shop == FAIR and fair != null)
+
+
+## Il negozio numero `shop`, la Fiera compresa. Chi chiama ha già controllato `has_shop`.
+func shop_at(shop: int) -> RunShop:
+	return fair if shop == FAIR else shops[shop]
+
+
+## I numeri di tutti i negozi di oggi, la Fiera per ultima.
+func shop_ids() -> Array[int]:
+	var out: Array[int] = []
+	out.assign(range(shops.size()))
+	if fair != null:
+		out.append(FAIR)
+	return out
+
+
+# --- le traverse e la Fiera (§3.1, §7.1) --------------------------------------------------
+
+## Le traverse si aprono da sole la mattina dopo l'espansione che le sblocca.
+func _open_cross_streets() -> void:
+	for street in CROSS_STREET_BACKROOMS.size():
+		if cross_street_days[street] == 0 and backroom_level >= CROSS_STREET_BACKROOMS[street]:
+			cross_street_days[street] = day
+
+
+func is_cross_street_open(street: CrossStreets) -> bool:
+	return cross_street_days[street] > 0
+
+
+## Passi per la prima volta nella traversa `street` e il nastro si spezza. False, senza cambiare
+## niente, se è chiusa o il nastro non c'è più.
+func cut_ribbon(street: CrossStreets) -> bool:
+	if not is_cross_street_open(street) or ribbons_cut[street]:
+		return false
+	ribbons_cut[street] = true
+	return true
+
+
+## Se hai comprato la Fiera (§9.4): da allora il tendone c'è ogni domenica.
+func has_fair() -> bool:
+	return upgrade_level(Upgrades.FAIR_ID) > 0
+
+
+## Il set della Fiera nella settimana di oggi (§7.1): i suoi due si alternano, uno a settimana.
+func fair_set() -> CardSetData:
+	var sets := CardSets.for_level(CardSetData.FAIR_LEVEL)
+	@warning_ignore("integer_division")
+	return sets[(day - 1) / DAYS_PER_WEEK % sets.size()]
+
+
+func _new_fair() -> RunShop:
+	var out := RunShop.new(FAIR_DATA, RunShop.FAIR_NAME, rng.randi())
+	out.card_set = fair_set()
+	return out
+
+
 ## Fin dove si può potenziare un negozio adesso (§9.0, §9.4): mai oltre il livello del
 ## retrobottega, né oltre l'ultimo livello che c'è nei dati.
 func max_shop_level() -> int:
@@ -1006,7 +1078,7 @@ func shop_level_up_open(shop: int) -> bool:
 func shop_level_up_price(shop: int) -> int:
 	if not shop_level_up_open(shop):
 		return 0
-	var next := shops[shop].level() + 1
+	var next := shop_at(shop).level() + 1
 	return ShopData.for_level(next).upgrade_price(shops_at_level(next))
 
 
@@ -1034,12 +1106,12 @@ func level_up_shop(shop: int) -> bool:
 	if not can_level_up_shop(shop):
 		return false
 	money -= shop_level_up_price(shop)
-	var next := shops[shop].level() + 1
+	var next := shop_at(shop).level() + 1
 	var sets := CardSets.for_level(next)
 	# Il Megastore non ha set suoi: tiene quello che il negozio aveva al livello 5.
 	var new_set: CardSetData = sets[shops_at_level(next) % sets.size()] if not sets.is_empty() \
-			else shops[shop].card_set
-	shops[shop].level_up(ShopData.for_level(next), new_set, _pick_old_set(next, new_set))
+			else shop_at(shop).card_set
+	shop_at(shop).level_up(ShopData.for_level(next), new_set, _pick_old_set(next, new_set))
 	return true
 
 
@@ -1089,7 +1161,7 @@ func can_steal(shop: int, spot: int) -> bool:
 func steal_pack(shop: int, spot: int) -> bool:
 	if not can_steal(shop, spot):
 		return false
-	pockets.append(shops[shop].take(spot))
+	pockets.append(shop_at(shop).take(spot))
 	return true
 
 
@@ -1110,15 +1182,15 @@ func vacuum_pack(shop: int, spot: int) -> bool:
 ## Se dal negozio `shop` si possono aspirare box adesso: col Bocchettone largo, a vetrinette aperte
 ## e con abbastanza posto nel sacco (in tasca un box non entra).
 func can_vacuum_boxes(shop: int) -> bool:
-	return can_use_vacuum(shop) and Perks.vacuums_boxes(self) and shops[shop].cabinet_open \
+	return can_use_vacuum(shop) and Perks.vacuums_boxes(self) and shop_at(shop).cabinet_open \
 			and mini(room(), bag_slots() - bag_used()) >= BOX_BAG_SLOTS
 
 
 ## Aspira nel sacco il box al posto `spot`. False, senza cambiare niente, se non si può.
 func vacuum_box(shop: int, spot: int) -> bool:
-	if not can_vacuum_boxes(shop) or not shops[shop].has_box(spot):
+	if not can_vacuum_boxes(shop) or not shop_at(shop).has_box(spot):
 		return false
-	bag_boxes.append(shops[shop].take_box(spot))
+	bag_boxes.append(shop_at(shop).take_box(spot))
 	return true
 
 
@@ -1132,7 +1204,7 @@ func grenades_left() -> int:
 ## Se nel negozio `shop` si può lanciare una granata adesso: hai una carica, il negozio è aperto
 ## per te e oggi non l'hai ancora granatato.
 func can_throw_grenade(shop: int) -> bool:
-	return grenades_left() > 0 and _open_for_you(shop) and not shops[shop].grenaded
+	return grenades_left() > 0 and _open_for_you(shop) and not shop_at(shop).grenaded
 
 
 ## Lancia una granata nel negozio `shop`: la carica è spesa. False, senza cambiare niente, se non
@@ -1141,14 +1213,14 @@ func throw_grenade(shop: int) -> bool:
 	if not can_throw_grenade(shop):
 		return false
 	grenades_used_today += 1
-	shops[shop].grenaded = true
+	shop_at(shop).grenaded = true
 	return true
 
 
 ## Quanto prenderebbe adesso il vortice nel negozio `shop`. I box chiusi in vetrinetta contano solo
 ## col Risucchio potenziato.
 func grenade_haul(shop: int) -> GrenadeHaul:
-	var here := shops[shop]
+	var here := shop_at(shop)
 	var free_boxes := here.cabinet_open or Perks.grenade_breaks_glass(self)
 	return GrenadeHaul.of(here.stock(), here.box_stock() if free_boxes else 0,
 			Perks.grenade_radius(self), here.data.size.x * here.data.size.y)
@@ -1158,7 +1230,7 @@ func grenade_haul(shop: int) -> GrenadeHaul:
 ## senza passare dalle tasche. `pack_order` e `box_order` sono i posti dal più vicino al vortice:
 ## si prendono i primi. Restituisce quelli presi: `{"packs": [posto…], "boxes": [posto…]}`.
 func open_vortex(shop: int, pack_order: Array[int], box_order: Array[int]) -> Dictionary:
-	var here := shops[shop]
+	var here := shop_at(shop)
 	var haul := grenade_haul(shop)
 	var packs := pack_order.filter(here.has_pack).slice(0, haul.packs)
 	var taken_boxes := box_order.filter(here.has_box).slice(0, haul.boxes)
@@ -1182,7 +1254,7 @@ func open_vortex(shop: int, pack_order: Array[int], box_order: Array[int]) -> Di
 ## domani, come dopo una cacciata ma senza richiami. Tasche e bottino della granata restano tuoi;
 ## quello che avevi in mano e non hai pagato torna al suo posto. False se era già chiuso per te.
 func close_for_grenade(shop: int) -> bool:
-	if shop < 0 or shop >= shops.size() or shops[shop].banned:
+	if not has_shop(shop) or shop_at(shop).banned:
 		return false
 	for carried in unpaid_boxes(shop):
 		_return_box(carried)
@@ -1218,7 +1290,7 @@ func hands_used() -> int:
 
 ## Se il negozio `shop` è aperto per te.
 func _open_for_you(shop: int) -> bool:
-	return shop >= 0 and shop < shops.size() and not shops[shop].banned and shops_open()
+	return has_shop(shop) and not shop_at(shop).banned and shops_open()
 
 
 ## Se quello che hai in mano non viene da un altro negozio: il Carrello è di un negozio solo.
@@ -1230,8 +1302,8 @@ func _same_shop(shop: int) -> bool:
 ## Se nel negozio `shop` si può prendere adesso la chiave dal punto `spot`: è lì, le vetrinette
 ## sono ancora chiuse e hai una mano libera.
 func can_take_key(shop: int, spot: int) -> bool:
-	return _open_for_you(shop) and spot >= 0 and shops[shop].key_spot() == spot \
-			and not shops[shop].cabinet_open and hands_used() < Perks.hands(self)
+	return _open_for_you(shop) and spot >= 0 and shop_at(shop).key_spot() == spot \
+			and not shop_at(shop).cabinet_open and hands_used() < Perks.hands(self)
 
 
 ## Rubata la chiave della vetrinetta (§3.6): resta in mano. False se non si può.
@@ -1252,14 +1324,14 @@ func put_back_key() -> bool:
 
 ## Se con la chiave in mano si aprono adesso le vetrinette del negozio `shop`.
 func can_unlock(shop: int) -> bool:
-	return _open_for_you(shop) and key_shop == shop and not shops[shop].cabinet_open
+	return _open_for_you(shop) and key_shop == shop and not shop_at(shop).cabinet_open
 
 
 ## Apre le vetrinette con la chiave, che resta nella serratura: la mano è di nuovo libera.
 func unlock_cabinet(shop: int) -> bool:
 	if not can_unlock(shop):
 		return false
-	shops[shop].cabinet_open = true
+	shop_at(shop).cabinet_open = true
 	key_shop = -1
 	return true
 
@@ -1267,22 +1339,22 @@ func unlock_cabinet(shop: int) -> bool:
 ## Se le vetrinette del negozio `shop` si possono scassinare adesso col Grimaldello (§9.1): sono
 ## chiuse, c'è qualcosa dentro e hai una mano libera.
 func can_pick_lock(shop: int) -> bool:
-	return Perks.has_lockpick(self) and _open_for_you(shop) and not shops[shop].cabinet_open \
-			and shops[shop].box_stock() > 0 and hands_used() < Perks.hands(self)
+	return Perks.has_lockpick(self) and _open_for_you(shop) and not shop_at(shop).cabinet_open \
+			and shop_at(shop).box_stock() > 0 and hands_used() < Perks.hands(self)
 
 
 ## Le vetrinette sono scassinate (il minigioco lo fa la scena): si aprono senza chiave.
 func pick_lock(shop: int) -> bool:
 	if not can_pick_lock(shop):
 		return false
-	shops[shop].cabinet_open = true
+	shop_at(shop).cabinet_open = true
 	return true
 
 
 ## Se il box al posto `spot` del negozio `shop` si può prendere adesso: la vetrinetta è aperta e
 ## c'è posto in mano, nel Carrello o nel Borsone.
 func can_take_box(shop: int, spot: int) -> bool:
-	if not _open_for_you(shop) or not shops[shop].cabinet_open or not shops[shop].has_box(spot) \
+	if not _open_for_you(shop) or not shop_at(shop).cabinet_open or not shop_at(shop).has_box(spot) \
 			or key_shop >= 0:
 		return false
 	# Il Borsone vuoto prende il box anche a mani occupate.
@@ -1296,7 +1368,7 @@ func can_take_box(shop: int, spot: int) -> bool:
 func take_box(shop: int, spot: int) -> bool:
 	if not can_take_box(shop, spot):
 		return false
-	boxes.append(CarriedBox.new(shops[shop].take_box(spot), shop, spot))
+	boxes.append(CarriedBox.new(shop_at(shop).take_box(spot), shop, spot))
 	return true
 
 
@@ -1314,18 +1386,18 @@ func put_back_box(shop: int) -> bool:
 
 func _return_box(carried: CarriedBox) -> void:
 	boxes.erase(carried)
-	shops[carried.shop].put_back_box(carried.spot)
+	shop_at(carried.shop).put_back_box(carried.spot)
 
 
 ## Quanto costa un box al bancone del negozio `shop` adesso, in centesimi, già scontato.
 func box_price_at(shop: int) -> int:
-	return Perks.counter_price(self, shops[shop].data.box_price())
+	return Perks.counter_price(self, shop_at(shop).data.box_price())
 
 
 ## Se si può chiedere un box al commesso (§3.6): ce n'è uno, bastano i soldi e hai una mano libera.
 ## La vetrinetta può restare chiusa: la apre lui.
 func can_ask_box(shop: int) -> bool:
-	return _open_for_you(shop) and shops[shop].box_stock() > 0 and hands_used() < Perks.hands(self) \
+	return _open_for_you(shop) and shop_at(shop).box_stock() > 0 and hands_used() < Perks.hands(self) \
 			and money >= box_price_at(shop)
 
 
@@ -1337,8 +1409,8 @@ func ask_box(shop: int) -> bool:
 	var price := box_price_at(shop)
 	money -= price
 	spent_at_counter_today += price
-	var spot := shops[shop].first_box()
-	var box := shops[shop].take_box(spot)
+	var spot := shop_at(shop).first_box()
+	var box := shop_at(shop).take_box(spot)
 	box.paid = true
 	boxes.append(CarriedBox.new(box, shop, spot))
 	return true
@@ -1350,18 +1422,18 @@ func ask_box(shop: int) -> bool:
 func tipped_shop() -> int:
 	if not Perks.has_tip_off(self) or not shops_open():
 		return -1
-	var choices := range(shops.size()).filter(func(i: int) -> bool: return shops[i].key_spot() >= 0)
+	var choices := shop_ids().filter(func(i: int) -> bool: return shop_at(i).key_spot() >= 0)
 	if choices.is_empty():
 		return -1
 	var shop: int = choices[posmod(hash([game_seed, day, "tip"]), choices.size())]
-	return -1 if shops[shop].cabinet_open or shops[shop].banned else shop
+	return -1 if shop_at(shop).cabinet_open or shop_at(shop).banned else shop
 
 
 ## Se la bustina al posto `spot` del negozio `shop` si può afferrare per comprarla: c'è, il
 ## negozio è aperto per te e hai una mano libera (dieci col Carrello, tutte dello stesso
 ## negozio). Senza Carrello serve anche un posto in tasca, dove finirà pagata.
 func can_grab(shop: int, spot: int) -> bool:
-	if shop < 0 or shop >= shops.size() or not shops[shop].has_pack(spot) or shops[shop].banned \
+	if not has_shop(shop) or not shop_at(shop).has_pack(spot) or shop_at(shop).banned \
 			or not shops_open():
 		return false
 	if hands_used() >= Perks.hands(self) or not _same_shop(shop):
@@ -1375,7 +1447,7 @@ func grab_pack(shop: int, spot: int) -> bool:
 	if not can_grab(shop, spot):
 		return false
 	var item := HeldItem.new()
-	item.pack = shops[shop].take(spot)
+	item.pack = shop_at(shop).take(spot)
 	item.shop = shop
 	item.spot = spot
 	held_items.append(item)
@@ -1387,20 +1459,20 @@ func put_back_held() -> bool:
 	if held_items.is_empty():
 		return false
 	var item: HeldItem = held_items.pop_back()
-	shops[item.shop].put_back(item.spot)
+	shop_at(item.shop).put_back(item.spot)
 	return true
 
 
 ## Quanto costa al bancone una bustina del negozio `shop` adesso, in centesimi: il prezzo pieno
 ## con lo sconto di Parlantina e Saldi del giovedì (§9.1, §9.3).
 func pack_price_at(shop: int) -> int:
-	return Perks.counter_price(self, shops[shop].data.pack_price)
+	return Perks.counter_price(self, shop_at(shop).data.pack_price)
 
 
 ## Quanto costa al bancone la bustina al posto `spot` del negozio `shop`, già scontata: quella
 ## delle Vecchie edizioni ha il prezzo del suo set (§7.1).
 func spot_price(shop: int, spot: int) -> int:
-	return Perks.counter_price(self, shops[shop].price_at(spot))
+	return Perks.counter_price(self, shop_at(shop).price_at(spot))
 
 
 ## Se al bancone del negozio `shop` c'è qualcosa da pagare: bustine o box in mano.
@@ -1454,7 +1526,7 @@ func pay_held(shop: int) -> bool:
 ## Se il negozio vende box c'è anche la loro fila, l'ultima.
 func whole_shelf_lines(shop: int) -> Array[WholeShelfLine]:
 	var lines: Array[WholeShelfLine] = []
-	var here := shops[shop]
+	var here := shop_at(shop)
 	for old in [false, true]:
 		if old and here.old_set == null:
 			continue
@@ -1478,8 +1550,8 @@ func whole_shelf_lines(shop: int) -> Array[WholeShelfLine]:
 ## Se adesso al bancone del negozio `shop` si può usare Tutto lo scaffale: l'hai comprato, il
 ## negozio è aperto per te e hai le mani libere.
 func can_whole_shelf(shop: int) -> bool:
-	return upgrade_level(Upgrades.WHOLE_SHELF_ID) > 0 and shop >= 0 and shop < shops.size() \
-			and not shops[shop].banned and shops_open() and held_items.is_empty() \
+	return upgrade_level(Upgrades.WHOLE_SHELF_ID) > 0 and has_shop(shop) \
+			and not shop_at(shop).banned and shops_open() and held_items.is_empty() \
 			and unpaid_boxes(shop).is_empty()
 
 
@@ -1523,16 +1595,16 @@ func buy_whole_shelf(shop: int, counts: Array[int]) -> bool:
 	for l in counts.size():
 		if lines[l].boxes:
 			for i in counts[l]:
-				var box := shops[shop].take_box(shops[shop].first_box())
+				var box := shop_at(shop).take_box(shop_at(shop).first_box())
 				box.paid = true
 				deposit_boxes.append(box)
 			continue
-		var spots := shops[shop].filled_spots_of(lines[l].old)
+		var spots := shop_at(shop).filled_spots_of(lines[l].old)
 		for i in counts[l]:
 			var pick := rng.randi_range(i, spots.size() - 1)
 			var spot := spots[pick]
 			spots[pick] = spots[i]
-			var pack := shops[shop].take(spot)
+			var pack := shop_at(shop).take(spot)
 			pack.paid = true
 			deposit.append(pack)
 	return true
@@ -1547,18 +1619,18 @@ func buy_whole_shelf(shop: int, counts: Array[int]) -> bool:
 ## Restituisce false, senza dare richiami, se sono già tutti presi.
 func catch_red_handed(shop: int) -> bool:
 	last_catch_excused = false
-	if shop < 0 or shop >= shops.size():
+	if not has_shop(shop):
 		return false
 	for carried in unpaid_boxes(shop):
 		_return_box(carried)
-	if shops[shop].strikes >= RunShop.MAX_STRIKES:
+	if shop_at(shop).strikes >= RunShop.MAX_STRIKES:
 		return false
 	# Lo Scontrino falso (§9.1): una volta su due te la cavi senza richiamo.
 	if Perks.receipt_chance(self) > 0.0 and rng.randf() < Perks.receipt_chance(self):
 		last_catch_excused = true
 		return false
-	shops[shop].add_strike()
-	if shops[shop].strikes >= RunShop.MAX_STRIKES:
+	shop_at(shop).add_strike()
+	if shop_at(shop).strikes >= RunShop.MAX_STRIKES:
 		ejections_today += 1
 		_ban(shop)
 	return true
@@ -1567,7 +1639,7 @@ func catch_red_handed(shop: int) -> bool:
 ## Il negozio `shop` chiude per te fino a domani: quello che hai in mano e non hai pagato torna al
 ## suo posto.
 func _ban(shop: int) -> void:
-	shops[shop].banned = true
+	shop_at(shop).banned = true
 	if first_day_here() != null:
 		first_day_here().release_clock()
 	ejected_today.append(shop)
@@ -1579,7 +1651,7 @@ func _ban(shop: int) -> void:
 
 ## Se oggi sei stato cacciato dal negozio `shop`.
 func is_banned(shop: int) -> bool:
-	return shop >= 0 and shop < shops.size() and shops[shop].banned
+	return has_shop(shop) and shop_at(shop).banned
 
 
 ## Ricorda dove sta il giocatore, per ritrovarlo lì ricaricando.
@@ -1600,6 +1672,9 @@ func to_dict() -> Dictionary:
 		"pocket_slots": pocket_slots,
 		"bag_boxes": bag_boxes.map(func(b: Box) -> Dictionary: return b.to_dict()),
 		"shops": shops.map(func(s: RunShop) -> Dictionary: return s.to_dict()),
+		"fair": fair.to_dict() if fair != null else null,
+		"cross_street_days": cross_street_days.duplicate(),
+		"ribbons_cut": ribbons_cut.duplicate(),
 		"held_items": held_items.map(func(h: HeldItem) -> Dictionary: return h.to_dict()),
 		"cart_paid": cart_paid.map(func(p: Pack) -> Dictionary: return p.to_dict()),
 		"boxes": boxes.map(func(c: CarriedBox) -> Dictionary: return c.to_dict()),
@@ -1772,6 +1847,7 @@ static func from_dict(source: Variant) -> Run:
 		# Il nome non si salva: è sempre quello della lista, dal posto in città (§9.4).
 		shop.shop_name = RunShop.name_for(run.shops.size())
 		run.shops.append(shop)
+	run._read_cross_streets(data)
 	# La Banda è arrivata dopo: i salvataggi di prima non hanno colpi in corso.
 	run.gang = Gang.from_list(data, _optional_list(data, "gang"), run.shops)
 	# Corriere e droni sono arrivati dopo: nei salvataggi di prima sono tutti lì con te.
@@ -1845,15 +1921,40 @@ static func from_dict(source: Variant) -> Run:
 			or (run.auction != null and run.phase != Phase.EVENING):
 		return null
 	for item in run.held_items:
-		if item.shop < 0 or item.shop >= run.shops.size() or item.shop != run.held_shop:
+		if not run.has_shop(item.shop) or item.shop != run.held_shop:
 			return null
-	if run.grenades_used_today < 0 or run.key_shop < -1 or run.key_shop >= run.shops.size() or run.boxes_home_today < 0 \
+	if run.grenades_used_today < 0 or (run.key_shop != -1 and not run.has_shop(run.key_shop)) or run.boxes_home_today < 0 \
 			or run.boxes.any(func(c: CarriedBox) -> bool:
-				return c.shop < 0 or c.shop >= run.shops.size() or c.spot < 0):
+				return not (run.has_shop(c.shop) or c.shop == FAIR) or c.spot < 0):
 		return null
-	if run.ejected_today.any(func(i: int) -> bool: return i < 0 or i >= run.shops.size()):
+	if run.ejected_today.any(func(i: int) -> bool: return not run.has_shop(i)):
 		return null
 	return run
+
+
+## Le traverse e la Fiera di `to_dict`. Sono arrivate dopo: nei salvataggi di prima le traverse che il
+## retrobottega sblocca si aprono oggi, col nastro ancora da spezzare, e la Fiera arriva domenica.
+func _read_cross_streets(data: SaveReader) -> void:
+	if data.optional("cross_street_days") == null:
+		if phase != Phase.EVENING:
+			_open_cross_streets()
+		return
+	var days := data.list("cross_street_days")
+	var cut := data.list("ribbons_cut")
+	if days.size() != cross_street_days.size() or cut.size() != ribbons_cut.size():
+		data.fail()
+		return
+	for street in days.size():
+		var opened: Variant = days[street]
+		if not (opened is float or opened is int) or opened != floorf(opened) or opened < 0 \
+				or opened > day or not cut[street] is bool or (cut[street] and opened == 0):
+			data.fail()
+			return
+		cross_street_days[street] = int(opened)
+		ribbons_cut[street] = cut[street]
+	if data.optional("fair") != null:
+		fair = RunShop.from_reader(data.child(data.optional("fair")))
+		fair.shop_name = RunShop.FAIR_NAME
 
 
 ## La lista `key` se c'è, vuota se manca (salvataggi di prima che esistesse); rovinato se
@@ -1868,8 +1969,8 @@ func hands_free() -> bool:
 
 
 func _hands_free_for(shop: int, spot: int) -> bool:
-	return hands_free() and shop >= 0 and shop < shops.size() and shops[shop].has_pack(spot) \
-			and not pockets_full() and not shops[shop].banned and shops_open()
+	return hands_free() and has_shop(shop) and shop_at(shop).has_pack(spot) \
+			and not pockets_full() and not shop_at(shop).banned and shops_open()
 
 
 ## Non sei rientrato in tempo (§3.2): ciò che hai in tasca e nel sacco e i box sono persi e comincia
@@ -1944,7 +2045,7 @@ func _make_report() -> DayReport:
 	out.sets_completed = sets_completed_since_report.duplicate()
 	sets_completed_since_report.clear()
 	for shop in ejected_today:
-		out.ejected_from.append(shops[shop].shop_name)
+		out.ejected_from.append(shop_at(shop).shop_name)
 	if best_packs_home > 0 and out.packs_home > best_packs_home:
 		out.packs_record_before = best_packs_home
 	best_packs_home = maxi(best_packs_home, out.packs_home)

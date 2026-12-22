@@ -2,14 +2,17 @@ class_name Minimap
 extends Control
 ## La minimappa della città nell'HUD (SPEC §3.1, §10), disegnata a mano su un foglietto
 ## Cartoleria: la strada, il tuo negozio con la stellina, la Ferramenta, i lotti (pieni i
-## negozi, a tratteggio quelli in affitto), le traverse sbarrate, il cancello e la villa
+## negozi, a tratteggio quelli in affitto), le traverse sbarrate finché sono chiuse, il cancello e la villa
 ## sulla collina. Tu sei la freccetta rossa. I tratti tremolano come a penna, ma sempre
 ## uguali: il tremolio viene da un seme fisso.
+## Entrando in una traversa il foglietto cambia pagina e mostra quella, con la strada da cui si arriva.
 
 ## Il foglietto e il pezzo di città che ci sta disegnato sopra (x lungo la strada, z).
 const CARD := Vector2(260, 170)
 const MARGIN := 24.0
 const AREA := Rect2(-14, -46, 160, 92)
+## Le pagine delle due traverse, con le stesse proporzioni.
+const CROSS_AREAS: Array[Rect2] = [Rect2(-56, -124, 230, 132.25), Rect2(-48, -8, 306, 175.95)]
 const PEN := 2.0
 ## Quanto trema la penna, in pixel, e ogni quanti pixel.
 const WOBBLE := 1.2
@@ -18,6 +21,8 @@ const TILT_DEGREES := -1.5
 const ARROW := 9.0
 
 var _city: City
+## La pagina che si vede: la traversa dove sei, -1 per la strada principale.
+var _page := -1
 ## Le linee fisse già tremolate: [punti, colore, spessore].
 var _strokes: Array = []
 
@@ -38,14 +43,26 @@ func setup(city: City) -> void:
 
 ## Dove cade sul foglietto un punto `world` della città, in pixel.
 func to_map(world: Vector3) -> Vector2:
+	var area := AREA if _page < 0 else CROSS_AREAS[_page]
 	var inner := CARD - Vector2.ONE * 2.0 * MARGIN
-	var u := (world.x - AREA.position.x) / AREA.size.x
-	var v := (world.z - AREA.position.y) / AREA.size.y
+	var u := (world.x - area.position.x) / area.size.x
+	var v := (world.z - area.position.y) / area.size.y
 	return Vector2(MARGIN, MARGIN) + Vector2(u, v) * inner
 
 
 func _process(_delta: float) -> void:
+	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
+	if player != null:
+		turn_to(City.street_at(player.global_position))
 	queue_redraw()
+
+
+## Gira il foglietto alla pagina della traversa `street`; -1 per la strada principale.
+func turn_to(street: int) -> void:
+	if street == _page:
+		return
+	_page = street
+	_sketch()
 
 
 func _draw() -> void:
@@ -84,18 +101,30 @@ func _sketch() -> void:
 	rng.seed = 3110
 	var ink := Cartoleria.INK
 	var faint := Color(ink, 0.45)
+	if _page >= 0:
+		_sketch_cross_street(rng, _page)
+		return
 	var half := City.STREET_HALF
 	var end := City.GATE_X
-	# Le due facciate della strada, interrotte dalle traverse.
+	# Le due facciate della strada, interrotte ognuna dalla sua traversa.
 	for side: float in [-1.0, 1.0]:
 		var from := City.WEST_X
-		for x: float in [City.COMICS_STREET_X, City.GALLERY_X]:
+		for street in CrossStreet.X.size():
+			if CrossStreet.SIDE[street] != side:
+				continue
+			var x := CrossStreet.X[street]
 			_line(rng, Vector3(from, 0, side * half), Vector3(x - City.CROSS_STREET_WIDTH / 2.0, 0, side * half), ink)
 			from = x + City.CROSS_STREET_WIDTH / 2.0
 		_line(rng, Vector3(from, 0, side * half), Vector3(end, 0, side * half), ink)
-	# Le traverse sbarrate: una croce a ogni imbocco.
-	for x: float in [City.COMICS_STREET_X, City.GALLERY_X]:
-		for side: float in [-1.0, 1.0]:
+	# Una croce sull'imbocco delle traverse ancora chiuse; quelle aperte si vedono cominciare.
+	for street in CrossStreet.X.size():
+		var x := CrossStreet.X[street]
+		var side := CrossStreet.SIDE[street]
+		if _city != null and _city.cross_streets[street].is_open():
+			for wall: float in [-1.0, 1.0]:
+				var corner := Vector3(x + wall * City.CROSS_STREET_WIDTH / 2.0, 0, side * half)
+				_line(rng, corner, corner + Vector3(0, 0, side * 14.0), ink)
+		else:
 			var a := Vector3(x - 1.5, 0, side * (half + 1.0))
 			var b := Vector3(x + 1.5, 0, side * (half + 5.0))
 			_line(rng, a, b, Cartoleria.STAMP_RED)
@@ -105,15 +134,7 @@ func _sketch() -> void:
 	_star(rng, to_map(Vector3(0, 0, half + 9.0)))
 	_rect(rng, Vector3(0, 0, -half - City.HARDWARE_SIZE.y / 2.0), City.HARDWARE_SIZE, faint)
 	for lot in range(1, City.lot_count() + 1):
-		var front := City.lot_front(lot)
-		var side := signf(front.z)
-		var owned := _city != null and lot - 1 < _city.shops.size()
-		if owned:
-			var shop_size: Vector2 = _city.shops[lot - 1].data.size
-			_rect(rng, front + Vector3(0, 0, side * shop_size.y / 2.0), shop_size, ink)
-			_hatch(rng, front + Vector3(0, 0, side * shop_size.y / 2.0), shop_size)
-		else:
-			_dashed_rect(front + Vector3(0, 0, side * 6.0), Vector2(City.LOT_WIDTH - 4.0, 12.0), faint)
+		_lot(rng, lot, ink, faint)
 	# Il cancello e la collinetta con la villa.
 	_line(rng, Vector3(end, 0, -half), Vector3(end, 0, half), ink)
 	var hill := PackedVector2Array()
@@ -123,6 +144,54 @@ func _sketch() -> void:
 		hill.append(to_map(p))
 	_strokes.append([_wobble(rng, hill), Color(0.3, 0.5, 0.25), PEN])
 	_rect(rng, Vector3(City.VILLA_X, 0, 0), Vector2(City.VILLA_SIZE.x, City.VILLA_SIZE.z), ink)
+
+
+## La pagina di una traversa: la strada principale all'imbocco, il passaggio, i 6 lotti e, in fondo alla
+## Galleria, la piazza col tendone quando c'è.
+func _sketch_cross_street(rng: RandomNumberGenerator, street: int) -> void:
+	var ink := Cartoleria.INK
+	var faint := Color(ink, 0.45)
+	var x := CrossStreet.X[street]
+	var side := CrossStreet.SIDE[street]
+	var near := side * City.STREET_HALF
+	var start := side * CrossStreet.START
+	var end := side * CrossStreet.SQUARE_Z
+	for wall: float in [-1.0, 1.0]:
+		var mouth := x + wall * City.CROSS_STREET_WIDTH / 2.0
+		var facade := x + wall * CrossStreet.HALF
+		_line(rng, Vector3(x + wall * 40.0, 0, near), Vector3(mouth, 0, near), ink)
+		_line(rng, Vector3(mouth, 0, near), Vector3(mouth, 0, start), ink)
+		_line(rng, Vector3(mouth, 0, start), Vector3(facade, 0, start), ink)
+		_line(rng, Vector3(facade, 0, start), Vector3(facade, 0, end), ink)
+	var first := City.lot_count() + street * CrossStreet.LOTS + 1
+	for lot in range(first, first + CrossStreet.LOTS):
+		_lot(rng, lot, ink, faint)
+	if street != Run.CrossStreets.GALLERY:
+		_line(rng, Vector3(x - CrossStreet.HALF, 0, end), Vector3(x + CrossStreet.HALF, 0, end), ink)
+		return
+	_rect(rng, Vector3(x, 0, (CrossStreet.SQUARE_Z + CrossStreet.SQUARE_END) / 2.0),
+			Vector2(52, CrossStreet.SQUARE_END - CrossStreet.SQUARE_Z), faint)
+	if _city != null and _city.fair != null:
+		var size_fair := _city.fair.data.size
+		_rect(rng, _city.fair.position, size_fair, Cartoleria.STAMP_RED)
+		_star(rng, to_map(_city.fair.position))
+
+
+## Il lotto `lot`: pieno se c'è un negozio, a tratteggio se è in affitto.
+func _lot(rng: RandomNumberGenerator, lot: int, ink: Color, faint: Color) -> void:
+	var front := City.lot_front(lot)
+	var inward := City.lot_inward(lot)
+	# Nelle traverse la facciata corre lungo z.
+	var turned := absf(inward.x) > 0.5
+	var owned := _city != null and lot - 1 < _city.shops.size()
+	var lot_size: Vector2 = _city.shops[lot - 1].data.size if owned else Vector2(City.LOT_WIDTH - 4.0, 12.0)
+	var center := front + inward * lot_size.y / 2.0
+	var drawn := Vector2(lot_size.y, lot_size.x) if turned else lot_size
+	if owned:
+		_rect(rng, center, drawn, ink)
+		_hatch(rng, center, drawn)
+	else:
+		_dashed_rect(center, drawn, faint)
 
 
 func _line(rng: RandomNumberGenerator, a: Vector3, b: Vector3, color: Color) -> void:

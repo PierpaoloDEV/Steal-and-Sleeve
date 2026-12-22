@@ -34,8 +34,8 @@ func _process(_delta: float) -> void:
 	_note.visible = shop >= 0
 	if shop < 0:
 		return
-	var here := run.shops[shop]
-	var text := tr("TIP_OFF_NOTE") % [here.shop_name, tr(here.data.key_spots[here.key_spot()].name_key)]
+	var here := run.shop_at(shop)
+	var text := tr("TIP_OFF_NOTE") % [tr(here.shop_name), tr(here.data.key_spots[here.key_spot()].name_key)]
 	if _label.text != text:
 		_label.text = text
 

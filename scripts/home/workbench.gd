@@ -681,14 +681,25 @@ func _make_pack(pack: Pack) -> Node3D:
 		var box := BoxMesh.new()
 		var strip := size.y * 0.13
 		box.size = Vector3(size.x, strip if part == "Strip" else size.y - strip, size.z)
-		mesh.mesh = box
 		mesh.material_override = material
 		mesh.position.y = (size.y - strip) / 2.0 if part == "Strip" else -strip / 2.0
-		# la confezione sta sulla bustina intera: ogni pezzo dice dove sta
-		mesh.set_instance_shader_parameter("shift_y", mesh.position.y)
+		# la confezione sta sulla bustina intera: ogni pezzo dice dove sta, in UV2
+		mesh.mesh = _piece_of_pack(box, mesh.position.y)
 		node.add_child(mesh)
 	add_child(node)
 	return node
+
+
+## Il pezzo `box` della bustina, a `shift_y` dal suo centro: ce l'ha scritto in UV2 per `pack_face.gdshader`.
+static func _piece_of_pack(box: BoxMesh, shift_y: float) -> ArrayMesh:
+	var arrays := box.get_mesh_arrays()
+	var shift := PackedVector2Array()
+	shift.resize((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size())
+	shift.fill(Vector2(0, shift_y))
+	arrays[Mesh.ARRAY_TEX_UV2] = shift
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
 
 
 ## La striscia in cima si piega e si stacca man mano che si strappa.

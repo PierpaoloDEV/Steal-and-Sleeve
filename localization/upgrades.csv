@@ -198,3 +198,5 @@ UPG_ROBOT_ARM_SPEED_2,"Mk3, 60/min","Mk3, 60/min","Mk3, 60/min","Mk3, 60/min","M
 UPG_OVERCLOCK,Overclock,Overclock,Overclock,Overclock,Overclock,Overclock
 UPG_OVERCLOCK_EFFECT,bracci e linee automatiche più veloci,faster robot arms and automatic lines,brazos y líneas automáticas más rápidos,bras et lignes automatiques plus rapides,schnellere Arme und automatische Linien,braços e linhas automáticas mais rápidos
 UPG_GIVES_OVERCLOCK,+%s%% di velocità,+%s%% speed,+%s%% de velocidad,+%s%% de vitesse,+%s%% Tempo,+%s%% de velocidade
+UPG_FAIR,Negozio speciale: Fiera,Special shop: the Fair,Tienda especial: la Feria,Boutique spéciale : la Foire,Sonderladen: die Messe,Loja especial: a Feira
+UPG_FAIR_EFFECT,la domenica un tendone con un set esclusivo,a big tent with an exclusive set every Sunday,los domingos una carpa con un set exclusivo,le dimanche un chapiteau avec un set exclusif,sonntags ein Zelt mit einem exklusiven Set,aos domingos uma tenda com um set exclusivo

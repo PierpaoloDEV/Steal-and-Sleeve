@@ -218,17 +218,21 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 
 **Le nuove vie** sono due **traverse** che incrociano la strada principale; ognuna ha **6 lotti**, 3 per lato, uguali a quelli della strada principale.
 
+**Com'è fatta una traversa.** Parte da un lato solo della strada principale: la Via delle fumetterie a nord, la Galleria a sud (sui due lati i loro lotti, profondi 40 m, finirebbero l'uno sull'altro). Un **passaggio** largo 4 m tra i lotti della strada principale porta alla via vera, larga 10 m, che comincia dietro gli edifici: 3 file di lotti a destra e a sinistra, ogni 22 m. Dalla parte opposta dell'incrocio c'è una casa stretta.
+
 | Via | Si apre con | Dove | Tema (solo estetico) |
 |---|---|---|---|
 | **Via delle fumetterie** | retrobottega 5 | a metà della strada principale | fumetterie ed edicole, facciate piccole e colorate |
 | **Galleria** | retrobottega 6 | vicino alla collina della villa | un passaggio coperto da centro commerciale; in fondo la **piazza della Fiera** |
 
 - Prima di aprirsi, l'imbocco di ogni traversa è chiuso da una recinzione **"Lavori in corso"** sull'incrocio: si capisce dove finisce la mappa, senza annunciare niente.
-- **Come si apre:** la mattina dopo l'espansione la recinzione non c'è più; al suo posto c'è un **nastro da inaugurazione con palloncini** che si spezza quando ci passi la prima volta. Nessun avviso, niente nel tablet né nel resoconto, nessuna Polaroid.
+- **Come si apre:** la mattina dopo l'espansione la recinzione non c'è più; al suo posto c'è un **nastro da inaugurazione con palloncini** che si spezza quando ci passi la prima volta (vale per il traguardo Turista solo se è il giorno stesso, §2.4). Nessun avviso, niente nel tablet né nel resoconto, nessuna Polaroid.
 - Il tema cambia solo facciate, insegne e arredo urbano: i negozi hanno le stesse regole, livelli e set di quelli della strada principale. Nelle nuove vie "Nuovo negozio" occupa il lotto libero più vicino all'incrocio.
 - **Niente Scivolo nelle nuove vie:** quando si aprono hai già Corriere e droni (retrobottega 3 e 4), che ti svuotano le tasche fuori da ogni negozio (§9.5.1).
 
 **La piazza della Fiera**, in fondo alla Galleria, si apre con la Galleria. Il giorno della Fiera ci sta un grande tendone (40×30 m, §3.7); gli altri giorni la piazza è vuota, con un manifesto "Prossima Fiera: domenica". Il potenziamento "Negozio speciale: Fiera" (§9.4) è ciò che ci monta il tendone.
+
+**Sulla minimappa**, entrando in una traversa il foglietto cambia pagina e mostra quella via, coi suoi lotti e la piazza; finché è chiusa, sulla strada principale c'è una croce rossa sull'imbocco.
 
 **Le città dopo la prima.** Ogni città ha la **stessa pianta** della prima: strada dritta da 8 lotti, Ferramenta di fronte, le due traverse con gli stessi nomi (Via delle fumetterie, Galleria, piazza della Fiera) e l'obiettivo finale in fondo, alle stesse distanze (così le durate di §9.8 restano valide). Cambia solo il **tema della città**, uno per obiettivo finale, che riguarda **solo l'esterno**: facciate, insegne, arredo urbano, cielo e luce, rumori di fondo e il brano della strada di giorno (§10.3). Interni dei negozi, Tuo negozio, retrobottega e Ferramenta sono uguali in ogni città.
 
@@ -249,8 +253,8 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 |---|---|
 | Ferramenta | ~15 m |
 | Negozi della strada principale | 25, 47, 69, 91 m |
-| Via delle fumetterie (incrocio a ~50 m) | 75–120 m |
-| Galleria (incrocio a ~95 m) | 120–165 m |
+| Via delle fumetterie (incrocio a ~59 m) | 83–118 m in linea d'aria |
+| Galleria (incrocio a ~105 m) | 120–147 m in linea d'aria; la Fiera ~160 m |
 | Cancello della villa | ~110 m, ai piedi della collina |
 
 ### 3.2 Timer della giornata
@@ -418,6 +422,7 @@ Esempi: raggio 3 m in un negozio di livello 3 → 174 × (28 ÷ 168) ≈ **29 bu
 - Chi verrà beccato, e quando, si decide la mattina: finché non succede ruba come gli altri, poi le sue bustine tornano sugli scaffali. Il resoconto serale dice quante bustine ha portato la Banda e quanti ladri sono stati beccati (§5.5).
 - I ladri si spargono tra i negozi, anche quelli da cui sei stato cacciato; se un negozio resta vuoto passano a un altro. Si vedono nei negozi vicini a te: sono solo da guardare, commessi e controllori con loro se la vedono da soli.
 - Ruba dalla stessa scorta da cui rubi tu: se mandi la banda in un negozio e poi ci tiri una granata, la granata ne trova di meno.
+- **Alla Fiera non va:** quel colpo è solo tuo, la Banda lavora nei negozi della strada e delle traverse.
 
 `bustine della banda al giorno = ladri × ritmo × durata della giornata (min) × (1 − probabilità di essere beccati)`
 
@@ -492,6 +497,7 @@ Più il negozio cresce, più commessi ci sono, mescolati:
 | 4 | Curioso + Girovago | 1 controllore, 2 **telecamere**; box dietro vetrina |
 | 5 | Curioso + 2 Girovaghi | 2 controllori, 3 telecamere; box dietro al bancone, chiave in punti più difficili |
 | 6 — Megastore | Curioso + Distratto ai banconi + 2 Girovaghi | 3 controllori (uno per piano, il terzo fa su e giù per le scale), 6 telecamere (3 per piano); due piani di scaffali |
+| Fiera | Curioso + Distratto ai banconi + 3 Girovaghi | 4 controllori, 8 telecamere; un piano solo; box dietro al bancone |
 
 I numeri di controllori e telecamere, e i valori qui sotto, sono da rifinire giocando: più osservatori insieme sono stati provati solo in un prototipo, nei livelli 3 e 5, prima di togliere la confisca e i 2 richiami del controllore.
 
@@ -1948,7 +1954,12 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `city/anti_theft_mirror.tscn` | vetro e cornice dello specchio (shader in `assets/shaders/`) | `Glass`, il cui materiale riceve l'immagine della camera |
 | `city/visual/security_camera.tscn` | la telecamera appesa al soffitto; origine a terra sotto di lei, guarda -Z | `Head` la parte che gira; `Head/Case/Light` la lucina rossa; `Sight` da dove parte il cono, ad altezza occhi così gli scaffali lo fermano |
 | `city/visual/for_rent_sign.tscn` | il cartello Affittasi dei lotti vuoti | `Words` |
-| `city/visual/city_scenery.tscn` | il fondale fisso della città, nelle sue coordinate: terreno, strada, Ferramenta, traverse chiuse, edifici ai bordi, cancello, collinetta e villa; segue la pianta di `City` | `Hill/Villa` (il corpo che si vede dalla tua porta); `Edges/Gate`; `Edges/HomeWest` e `Edges/HomeSouth` gli edifici che si spostano per far posto al retrobottega |
+| `city/visual/city_scenery.tscn` | il fondale fisso della città, nelle sue coordinate: terreno, strada, Ferramenta, edifici ai bordi e case strette di fronte alle traverse, cancello, collinetta e villa; segue la pianta di `City` | `Hill/Villa` (il corpo che si vede dalla tua porta); `Edges/Gate`; `Edges/HomeWest` e `Edges/HomeSouth` gli edifici che si spostano per far posto al retrobottega |
+| `city/visual/comics_street.tscn`, `gallery_street.tscn` | la Via delle fumetterie e la Galleria (§3.1), nelle coordinate della città; seguono la pianta di `CrossStreet` | `Roadworks` la recinzione "Lavori in corso", che sparisce all'apertura; `Passage` il passaggio, che si vede da aperta; `Beyond` la via vera, disegnata solo da dove si può vedere; nella Galleria `Beyond/FairPoster` il manifesto della prossima Fiera |
+| `city/visual/comics_front.tscn`, `gallery_front.tscn` | tenda e insegna dei negozi delle traverse, davanti alla facciata del loro livello (script `ShopFront`, coi colori di muri e tende) | `Wide` si allarga con la facciata; `Wide/Awning` la tenda da colorare; `Sign/Words` il nome del negozio |
+| `city/visual/opening_ribbon.tscn` | il nastro da inaugurazione, senza collisione | `Left` e `Right` le due metà, col perno sul paletto; `Bow` il fiocco; `Balloons` i mazzi che volano via |
+| `city/visual/fair_interior.tscn`, `fair_facade.tscn` | il tendone della Fiera, come interno e facciata di un negozio | gli stessi di `shop_interior_l<n>` e `shop_facade_l<n>` |
+| `city/visual/fair_front.tscn` | insegna, mantovana e bandiere davanti al tendone, senza nodi col nome fisso | — |
 | `npc/visual/clerk_model.tscn` | il commesso; guarda -Z | perni animati `LegLeft`, `LegRight`, `ArmRight` (con `Phone`), `Head` (perno al collo, con `BrowLeft`/`BrowRight`); `Head/Eyes` gli occhi, da cui parte il cono visivo (a `Clerk.EYES_HEIGHT`); `Hand` la mano che riprende la bustina; `MarkSpot` l'icona ?/!; `BubbleSpot` la battuta |
 | `npc/visual/guard_model.tscn` | il controllore: eredita `clerk_model.tscn` e aggiunge divisa scura, cappello, spalline e mazzo di chiavi | gli stessi del commesso |
 | `home/visual/your_shop_building.tscn` | il locale, fino al muro di mezzo col passaggio verso il retrobottega; origine al centro della porta sul lato strada, il negozio si allunga verso -Z | `ChuteSpot`, `SignSpot` (il suo +Z guarda il locale), `HomeSpot` dove ti ritrovi la sera; `InteriorMin`/`InteriorMax` gli angoli del locale dentro i muri; `WorkbenchSpot`, `LecternSpot` banco e leggio contro il muro di mezzo, dentro la Stanzetta; `BackroomSpot` dove si attacca il retrobottega; `DisplaySpot0`…`DisplaySpot11` gli espositori del tuo negozio (§5.4) nell'ordine in cui si accendono coi livelli, il loro +Z guarda chi guarda; `SealedSpot` lo Scaffale sigillati; `ClerkSpot` il tuo commesso dietro il bancone e `CounterFront` dove paga il cliente; `NamePlateSpot` la targhetta sul bancone; `DoorInside`/`DoorOutside` da dove entrano ed escono i clienti; `DecorSpot` dove si attacca l'arredo dei livelli; per l'asta illegale (§5.4) `AuctionSpot0`…`AuctionSpot2` gli incappucciati, `AuctionCardSpot` la carta sul bancone, `AuctionViewSpot` e `AuctionLookSpot` la camera e dove guarda |

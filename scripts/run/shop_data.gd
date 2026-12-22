@@ -11,6 +11,7 @@ extends Resource
 ##   nascosta la chiave, uno a caso ogni mattina.
 ## - **Chi sorveglia** (§4.4): commessi, controllori e telecamere.
 ## - **Il Megastore** (livello 6) ha due piani di scaffali e le scale.
+## - **La Fiera** (`fair.tres`, §7.1) è un negozio come gli altri nei dati, ma non è uno dei livelli.
 
 ## Quante bustine sta su uno scaffale piccolo: 4 ripiani da 2.
 const PACKS_PER_SHELF := 8
@@ -94,9 +95,15 @@ func box_price() -> int:
 	return Box.price_for(pack_price)
 
 
-## Quante bustine stanno sullo scaffale "Vecchie edizioni" (§3.7): il 20% dal livello 2.
+## Se è la Fiera (§7.1): un negozio a sé, che non si potenzia e non ha le Vecchie edizioni.
+func is_fair() -> bool:
+	return level == CardSetData.FAIR_LEVEL
+
+
+## Quante bustine stanno sullo scaffale "Vecchie edizioni" (§3.7): il 20% dal livello 2,
+## nessuna alla Fiera.
 func old_edition_packs() -> int:
-	return roundi(packs * OLD_EDITIONS_SHARE) if level >= OLD_EDITIONS_FROM else 0
+	return roundi(packs * OLD_EDITIONS_SHARE) if level >= OLD_EDITIONS_FROM and not is_fair() else 0
 
 
 ## Quanto costa portare a questo livello il negozio `nth` che ci arriva (da 0: il primo), in
