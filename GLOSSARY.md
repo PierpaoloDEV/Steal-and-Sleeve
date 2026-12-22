@@ -252,6 +252,10 @@ _Evita_: crew, complici
 Chi segue il giocatore per strada, aspetta fuori dai **Negozi** e porta allo **Scivolo** il carico che gli viene dato; salendo di livello diventa un drone, poi più droni.
 _Evita_: fattorino, complice
 
+**Aspiratore**:
+Il gadget a spalla che aspira le **Bustine** davanti al giocatore; ciò che non sta in tasca finisce nel suo **sacco**.
+_Evita_: aspirapolvere, risucchio (che è della **Granata risucchiatutto**)
+
 **Granata risucchiatutto**:
 Il gadget da lanciare in un **Negozio** che apre un **Vortice** e manda allo **Scivolo** le **Bustine** e i **Box** nel suo raggio.
 _Evita_: bomba, granata aspirante

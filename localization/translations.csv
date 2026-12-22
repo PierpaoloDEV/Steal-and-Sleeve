@@ -196,6 +196,7 @@ TAKE_BOX,Prendi il box,Take the box,Coger la caja,Prendre la boîte,Display nehm
 ASK_BOX,Compra un box (%s),Buy a box (%s),Comprar una caja (%s),Acheter une boîte (%s),Ein Display kaufen (%s),Comprar uma caixa (%s)
 DROP_BOX,Butta giù il box,Drop the box in,Tirar la caja,Jeter la boîte,Display einwerfen,Jogar a caixa
 DUFFEL_COUNT,Borsone: %d/%d,Duffel bag: %d/%d,Bolsa de deporte: %d/%d,Grand sac : %d/%d,Sporttasche: %d/%d,Bolsa grande: %d/%d
+BAG_COUNT,Sacco: %d/%d,Bag: %d/%d,Bolsa: %d/%d,Sac : %d/%d,Beutel: %d/%d,Saco: %d/%d
 LOCKPICK_HINT,[%s] quando la punta è nel verde · muoviti per smettere,[%s] when the tip is in the green · move to stop,[%s] cuando la punta esté en el verde · muévete para parar,[%s] quand la pointe est dans le vert · bouge pour arrêter,[%s] wenn die Spitze im Grünen ist · bewegen zum Aufhören,[%s] quando a ponta estiver no verde · ande para parar
 TIP_OFF_NOTE,Soffiata! %s: la chiave è %s,Tip-off! %s: the key is %s,¡Chivatazo! %s: la llave está %s,Tuyau ! %s : la clé est %s,Tipp! %s: Der Schlüssel ist %s,Dica quente! %s: a chave está %s
 KEY_SPOT_REGISTER,sotto la cassa,under the till,debajo de la caja registradora,sous la caisse,unter der Kasse,embaixo do caixa

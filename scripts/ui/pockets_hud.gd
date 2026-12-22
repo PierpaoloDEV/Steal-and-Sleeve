@@ -3,7 +3,8 @@ extends Control
 ## Le tasche in basso nell'HUD (SPEC §3.3, §10, Cartoleria): un sacchetto di carta per posto,
 ## con dentro la bustina quando è pieno. A tasche piene compare un foglietto con un timbro
 ## rosso che dice di tornare al tuo negozio (§3.4): la scritta dice la stessa cosa del colore.
-## Accanto, il Carrello e il Borsone quando c'è dentro qualcosa (§9.1).
+## Accanto, il Carrello e il Borsone quando c'è dentro qualcosa (§9.1), e il sacco dell'Aspiratore se
+## ce l'hai (§3.8 A): le tasche si riempiono per prime.
 ## Legge lo stato dal Run in corso; senza un Run è nascosto.
 
 const KRAFT := Color(0.78, 0.64, 0.45)
@@ -11,10 +12,11 @@ const SLOT_SIZE := Vector2(44, 56)
 
 var _slots: HBoxContainer
 var _full_note: PanelContainer
-## Accanto alle tasche, col Carrello della spesa (§9.1): quanti oggetti ci sono su quanti.
+## Accanto alle tasche, sacco, Carrello e Borsone: quanti oggetti ci sono su quanti.
 var _cart: Label
 var _shown_filled := -1
 var _shown_slots := -1
+var _shown_full := false
 
 
 func _ready() -> void:
@@ -30,9 +32,11 @@ func _process(_delta: float) -> void:
 		show_pockets(0, 0)
 		_cart.visible = false
 	else:
-		show_pockets(run.pockets.size(), run.pocket_slots)
+		show_pockets(mini(run.pockets.size(), run.pocket_slots), run.pocket_slots, run.pockets_full())
 		var carried := run.hands_used()
 		var lines: Array[String] = []
+		if run.bag_slots() > 0:
+			lines.append(tr("BAG_COUNT") % [run.bag_used(), run.bag_slots()])
 		if Perks.hands(run) > 1 and carried > 0:
 			lines.append(tr("CART_COUNT") % [carried, Perks.hands(run)])
 		var hidden := run.boxes.size() - run.boxes_in_hand().size()
@@ -46,15 +50,17 @@ func _process(_delta: float) -> void:
 					_slots.position.y + (_slots.size.y - _cart.size.y) / 2.0)
 
 
-## Il testo di Carrello e Borsone accanto alle tasche; vuoto se non si vede.
+## Il testo di sacco, Carrello e Borsone accanto alle tasche; vuoto se non si vede.
 func cart_text() -> String:
 	return _cart.text if _cart.visible else ""
 
 
-## Disegna `filled` bustine in `slots` posti; con 0 posti le tasche sono nascoste.
-func show_pockets(filled: int, slots: int) -> void:
-	if filled == _shown_filled and slots == _shown_slots:
+## Disegna `filled` bustine in `slots` posti; con 0 posti le tasche sono nascoste. `full` se non c'è
+## più posto nemmeno nel sacco.
+func show_pockets(filled: int, slots: int, full := false) -> void:
+	if filled == _shown_filled and slots == _shown_slots and full == _shown_full:
 		return
+	_shown_full = full
 	_shown_filled = filled
 	_shown_slots = slots
 	for child in _slots.get_children():
@@ -63,7 +69,7 @@ func show_pockets(filled: int, slots: int) -> void:
 	for i in slots:
 		_slots.add_child(_slot(i < filled))
 	_slots.visible = slots > 0
-	_full_note.visible = slots > 0 and filled >= slots
+	_full_note.visible = slots > 0 and full
 	_place.call_deferred()
 
 

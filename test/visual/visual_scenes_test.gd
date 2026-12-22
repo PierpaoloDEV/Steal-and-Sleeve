@@ -21,6 +21,7 @@ const WORKBENCH := "res://scenes/home/visual/workbench.tscn"
 const PICKUP := "res://scenes/home/visual/pickup.tscn"
 const STUDIO := "res://scenes/ui/visual/creature_studio.tscn"
 const BOX := "res://scenes/city/visual/box.tscn"
+const VACUUM := "res://scenes/player/visual/vacuum.tscn"
 const KEY := "res://scenes/city/visual/key.tscn"
 const CABINET := "res://scenes/city/visual/cabinet.tscn"
 const SHOP_LEVELS: Array[String] = [
@@ -55,6 +56,7 @@ const NAMED := {
 	OLD_EDITIONS: ["Words"],
 	BOX: ["Mesh"],
 	KEY: ["Mesh"],
+	VACUUM: ["Mouth", "Nozzle", "WideNozzle"],
 	CABINET: ["Door", "Door/Lock", "BoxSpot0", "BoxSpot1", "BoxSpot2", "BoxSpot3"],
 	"res://scenes/city/visual/key_spot_register.tscn": ["KeySpot"],
 	"res://scenes/city/visual/key_spot_jacket.tscn": ["KeySpot"],

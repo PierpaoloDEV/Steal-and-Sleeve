@@ -279,7 +279,9 @@ func _physics_process(delta: float) -> void:
 		_player = get_tree().get_first_node_in_group(Player.GROUP) as Player
 	_noise_left = maxf(0.0, _noise_left - delta)
 	var run := _shop.run
-	brain.periphery_rise = Perks.periphery_rise(run)
+	# L'Aspiratore è rumoroso: chi ti ha in periferia si insospettisce più in fretta (§3.8 A).
+	brain.periphery_rise = Perks.periphery_rise(run) \
+			* (_player.vacuum.noise() if _player != null else 1.0)
 	brain.fall_rate = Perks.suspicion_fall(run)
 	var inside := _player != null and _shop.contains(_player.global_position)
 	if chasing:

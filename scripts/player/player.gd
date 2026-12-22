@@ -62,6 +62,8 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var _collision: CollisionShape3D = $Collision
 @onready var _head: Node3D = $Head
 @onready var _ray: RayCast3D = $Head/Camera/InteractRay
+## L'Aspiratore a spalla (§3.8 A): si usa col tasto destro, se ce l'hai.
+@onready var vacuum: Vacuum = $Head/Camera/Vacuum
 
 
 func _ready() -> void:
@@ -106,9 +108,14 @@ func eyes() -> Vector3:
 	return _head.global_position
 
 
-## Se sta rubando: la barra del furto sulla bustina mirata si sta riempiendo.
+## Dove guarda, nel mondo.
+func look_direction() -> Vector3:
+	return -_head.global_basis.z
+
+
+## Se sta rubando: la barra del furto sulla bustina mirata si sta riempiendo, o sta aspirando.
 func is_stealing() -> bool:
-	return picking or focused != null and focused.is_theft and hold.fraction(focused.hold_seconds) > 0.0
+	return picking or vacuum.is_on() or focused != null and focused.is_theft and hold.fraction(focused.hold_seconds) > 0.0
 
 
 ## Se sta guardando una bustina senza rubarla, come un cliente (il Curioso si calma, §4.4).
@@ -116,9 +123,10 @@ func is_browsing() -> bool:
 	return focused != null and focused.is_theft and not is_stealing()
 
 
-## La bustina gli scappa di mano (flagrante, §4.2): la barra si svuota e per rubare
-## ancora il tasto va mollato e ripremuto.
+## La bustina gli scappa di mano (flagrante, §4.2): la barra si svuota, l'Aspiratore si spegne e
+## per rubare ancora il tasto va mollato e ripremuto.
 func cancel_steal() -> void:
+	vacuum.cancel()
 	hold.retarget(true)
 	_show_hold(0.0)
 
@@ -234,6 +242,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	_update_focus()
+	vacuum.update(delta, self)
 	_update_use(delta)
 
 
@@ -295,7 +304,8 @@ func _use_action() -> StringName:
 func _update_use(delta: float) -> void:
 	_update_hidden_use()
 	var action := _use_action()
-	var held := Input.is_action_pressed(action)
+	# Con l'Aspiratore acceso le mani sono occupate: niente barra.
+	var held := Input.is_action_pressed(action) and not vacuum.is_on()
 	if focused == null or focused.hold_seconds <= 0.0:
 		# Mollare conta anche senza mirare una barra: la prossima riparte da capo.
 		if not held:

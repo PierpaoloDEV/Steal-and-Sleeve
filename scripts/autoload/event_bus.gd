@@ -3,7 +3,8 @@ extends Node
 ## vendita, carta nell'album…), ascoltati da Polaroid, Foglietto, sottotitoli, audio e HUD.
 ## Ogni ticket aggiunge qui i segnali dei fatti che introduce. Nessuno stato.
 
-## Una bustina è passata dallo scaffale del negozio `shop` (indice nel Run) alle tasche.
+## Una bustina è passata dallo scaffale del negozio `shop` (indice nel Run) alle tasche, a mano o con
+## l'Aspiratore.
 @warning_ignore("unused_signal")
 signal pack_stolen(shop: int, spot: int)
 ## Una bustina afferrata dal posto `spot` del negozio `shop` è stata pagata al bancone ed è
@@ -14,6 +15,10 @@ signal pack_bought(shop: int, spot: int)
 ## ancora pagato.
 @warning_ignore("unused_signal")
 signal box_taken(shop: int, spot: int)
+## L'Aspiratore ha preso un box dal posto `spot` della vetrinetta del negozio `shop` (§3.8 A): è già
+## nel sacco.
+@warning_ignore("unused_signal")
+signal box_vacuumed(shop: int, spot: int)
 ## Un box del negozio `shop` è stato pagato al bancone ed è in mano come "comprata".
 @warning_ignore("unused_signal")
 signal box_bought(shop: int)

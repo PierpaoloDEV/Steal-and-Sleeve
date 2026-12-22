@@ -62,6 +62,12 @@ func box_body(spot: int) -> StaticBody3D:
 	return _boxes[spot]
 
 
+## Il centro del box al posto `spot`, nel mondo; guarda col +Z fuori dalla vetrinetta.
+func box_center(spot: int) -> Transform3D:
+	var body := _boxes[spot]
+	return Transform3D(body.global_basis, (body.get_node("Mesh") as Node3D).global_position)
+
+
 ## La chiave, dov'è nascosta oggi; null se il negozio non vende box.
 func key_body() -> StaticBody3D:
 	return _key

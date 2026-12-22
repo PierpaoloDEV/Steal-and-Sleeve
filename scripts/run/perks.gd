@@ -42,6 +42,13 @@ const FAKE_RECEIPT_CHANCE := 0.5
 const KEY_FACTOR := 2.5
 ## Con un box in mano si va al 60%: è ingombrante (§3.6).
 const BOX_SPEED := 0.6
+## L'Aspiratore (§3.8 A), livello per livello dal primo acquisto: fin dove arriva, in metri, quante
+## bustine al secondo e quanti posti ha il sacco.
+const VACUUM_RANGES: Array[float] = [1.5, 2.5, 4.0, 6.0, 9.0]
+const VACUUM_RATES: Array[float] = [2.0, 4.0, 8.0, 15.0]
+const VACUUM_BAGS: Array[int] = [10, 25, 60, 150, 400]
+## Quante volte più in fretta sale il sospetto in periferia mentre aspiri, col Silenziatore meno.
+const VACUUM_NOISES: Array[float] = [3.0, 2.0, 1.5]
 
 
 ## Quanti secondi dura la barra del furto: 0,8 s meno il 15% per ogni livello di Mani veloci,
@@ -143,6 +150,39 @@ static func radar(run: Run) -> int:
 ## La probabilità che lo Scontrino falso ti salvi da un richiamo; 0 senza.
 static func receipt_chance(run: Run) -> float:
 	return FAKE_RECEIPT_CHANCE if _level(run, "fake_receipt") > 0 else 0.0
+
+
+## Se hai l'Aspiratore (§3.8 A).
+static func has_vacuum(run: Run) -> bool:
+	return _level(run, "vacuum") > 0
+
+
+## Fin dove aspira, in metri; 0 senza Aspiratore.
+static func vacuum_range(run: Run) -> float:
+	return VACUUM_RANGES[mini(_level(run, "vacuum_range"), VACUUM_RANGES.size() - 1)] \
+			if has_vacuum(run) else 0.0
+
+
+## Quante bustine aspira al secondo; 0 senza Aspiratore.
+static func vacuum_rate(run: Run) -> float:
+	return VACUUM_RATES[mini(_level(run, "vacuum_power"), VACUUM_RATES.size() - 1)] \
+			if has_vacuum(run) else 0.0
+
+
+## Quanti posti ha il sacco, che si sommano alle tasche; 0 senza Aspiratore.
+static func bag_slots(run: Run) -> int:
+	return VACUUM_BAGS[mini(_level(run, "vacuum_bag"), VACUUM_BAGS.size() - 1)] \
+			if has_vacuum(run) else 0
+
+
+## Quante volte più in fretta sale il sospetto di chi ti ha in periferia mentre aspiri.
+static func vacuum_noise(run: Run) -> float:
+	return VACUUM_NOISES[mini(_level(run, "vacuum_silencer"), VACUUM_NOISES.size() - 1)]
+
+
+## Se il Bocchettone largo aspira anche i box.
+static func vacuums_boxes(run: Run) -> bool:
+	return has_vacuum(run) and _level(run, "vacuum_wide") > 0
 
 
 static func _level(run: Run, id: String) -> int:

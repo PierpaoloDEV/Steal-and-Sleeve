@@ -20,6 +20,12 @@ func test_actions_have_default_keys() -> void:
 		assert_array(keys).override_failure_message(action).contains_exactly_in_any_order(DEFAULTS[action])
 
 
+func test_the_vacuum_is_on_the_right_mouse_button() -> void:
+	var events := InputMap.action_get_events("vacuum")
+	assert_int(events.size()).is_equal(1)
+	assert_int((events[0] as InputEventMouseButton).button_index).is_equal(MOUSE_BUTTON_RIGHT)
+
+
 func test_prompt_shows_current_key() -> void:
 	assert_str(InputKeys.label_for("interact")).is_equal("E")
 	assert_str(InputKeys.label_for("no_such_action")).is_equal("?")

@@ -338,7 +338,9 @@ Rubando una bustina alla volta si arriva a qualche decina di bustine al giorno. 
 #### A) Aspiratore (gadget)
 - Un aspirapolvere modificato, portato a spalla. Tieni premuto il tasto destro: aspira le bustine (e più avanti i box) davanti a te, in un **cono** di 60° fino al suo **raggio d'azione**.
 - **Come si muovono le bustine:** si staccano una dopo l'altra a ritmo costante e vanno dritte verso la bocca ondeggiando appena, **senza ruotare**.
-- **La capienza dell'aspiratore si somma alle tasche**: quando è pieno devi svuotarlo nello Scivolo o darlo a Corriere/Droni, come le tasche.
+- **Quando funziona:** solo dentro un negozio aperto per te e a mani libere, come il furto a mano. Scaffali, muri e persone fermano l'aria. Il motore acceso conta come un furto anche se nel cono non c'è niente o il sacco è pieno.
+- **I box** (Bocchettone largo) si aspirano solo dalle vetrinette già aperte e stanno solo nel sacco, non nelle tasche: lì non sono "in mano", quindi non rallentano e nessuno te li toglie.
+- **La capienza dell'aspiratore si somma alle tasche**, che si riempiono per prime: quando è pieno devi svuotarlo nello Scivolo o darlo a Corriere/Droni, come le tasche.
 - **È rumoroso:** mentre aspiri, il sospetto degli osservatori che ti hanno in periferia sale **3 volte più in fretta**. Se un commesso o un controllore ti vede direttamente mentre aspiri è un flagrante: prendi 1 richiamo (§4.3), ma le bustine già aspirate restano tue.
 - Il motore ha un suono basso, sotto i "bip bip" delle telecamere (§4.4), che devono restare sempre udibili; si abbassa ancora quando qualcuno ti sta beccando.
 
