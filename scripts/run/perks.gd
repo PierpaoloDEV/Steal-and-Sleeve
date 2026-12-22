@@ -48,6 +48,10 @@ const BOX_SPEED := 0.6
 const GRENADE_RADII: Array[float] = [3.0, 5.0, 8.0, 12.0, 18.0]
 const GRENADE_CHARGES: Array[int] = [1, 2, 3, 5, 8, 12]
 const GRENADE_HEARD_FROM: Array[float] = [INF, 12.0, 8.0, 4.0, 0.0]
+## La Banda (§3.8 C): bustine al minuto di ogni ladro con la Banda addestrata, e la probabilità che
+## in una giornata si faccia beccare con la Banda furtiva.
+const THIEF_RATES: Array[int] = [3, 6, 10, 15]
+const THIEF_CAUGHT_CHANCES: Array[float] = [0.20, 0.10, 0.05]
 
 
 ## Quanti secondi dura la barra del furto: 0,8 s meno il 15% per ogni livello di Mani veloci,
@@ -175,6 +179,26 @@ static func grenade_heard_from(run: Run) -> float:
 ## Se il Risucchio potenziato rompe il vetro delle vetrinette chiuse e prende anche i loro box.
 static func grenade_breaks_glass(run: Run) -> bool:
 	return _level(run, "grenade_power") > 0
+
+
+## Quanti ladri hai assunto (§3.8 C).
+static func thieves(run: Run) -> int:
+	return _level(run, "thief")
+
+
+## Quante bustine al minuto ruba ogni ladro.
+static func thief_rate(run: Run) -> int:
+	return THIEF_RATES[_level(run, "gang_training")]
+
+
+## La probabilità che un ladro si faccia beccare in una giornata.
+static func thief_caught_chance(run: Run) -> float:
+	return THIEF_CAUGHT_CHANCES[_level(run, "gang_stealth")]
+
+
+## Se col Capobanda ogni ladro ha la sua mini-granata al giorno.
+static func has_gang_leader(run: Run) -> bool:
+	return _level(run, "gang_leader") > 0
 
 
 static func _level(run: Run, id: String) -> int:

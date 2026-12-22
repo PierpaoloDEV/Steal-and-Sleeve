@@ -413,6 +413,8 @@ Esempi: raggio 3 m in un negozio di livello 3 → 174 × (28 ÷ 168) ≈ **29 bu
 - Assumi dei **ladri** (una tantum, senza stipendio come gli sbustatori), fino a 20.
 - Durante la giornata ogni ladro va da solo in un negozio aperto e ruba dalla sua scorta, a un ritmo fisso; a fine giornata porta tutto nel deposito.
 - Ogni ladro ha una probabilità di farsi beccare: in quel caso torna a casa a mani vuote per quel giorno.
+- Chi verrà beccato, e quando, si decide la mattina: finché non succede ruba come gli altri, poi le sue bustine tornano sugli scaffali. Il resoconto serale dice quante bustine ha portato la Banda e quanti ladri sono stati beccati (§5.5).
+- I ladri si spargono tra i negozi, anche quelli da cui sei stato cacciato; se un negozio resta vuoto passano a un altro. Si vedono nei negozi vicini a te: sono solo da guardare, commessi e controllori con loro se la vedono da soli.
 - Ruba dalla stessa scorta da cui rubi tu: se mandi la banda in un negozio e poi ci tiri una granata, la granata ne trova di meno.
 
 `bustine della banda al giorno = ladri × ritmo × durata della giornata (min) × (1 − probabilità di essere beccati)`
@@ -422,7 +424,7 @@ Esempi: raggio 3 m in un negozio di livello 3 → 174 × (28 ÷ 168) ≈ **29 bu
 | **Assumi ladro** (ognuno costa di più: 1.500 €, 2.500 €…) | +1 ladro (base: 3 bustine/min, 20% di essere beccato) |
 | **Banda addestrata** (livelli) | ritmo 3 → 6 → 10 → 15 bustine/min |
 | **Banda furtiva** (livelli) | probabilità di essere beccati 20% → 10% → 5% |
-| **Capobanda** | ogni ladro ha anche una mini-granata al giorno (raggio 3 m) |
+| **Capobanda** | ogni ladro ha anche una mini-granata al giorno (raggio 3 m): stessa formula della tua, solo bustine sfuse, senza sirena e senza occupare la tua granata in quel negozio; chi viene beccato non la lancia |
 
 Esempio di fine partita: 20 ladri × 15 bustine/min × 10 min × 95% ≈ **2.850 bustine al giorno**.
 
@@ -630,9 +632,9 @@ A inizio sera compare il resoconto della giornata: bustine e box portati a casa,
 **Com'è fatto: uno scontrino unico.** Al centro dello schermo, sopra il negozio scurito, esce uno scontrino da cassa (carattere da scontrino, §10) che si stampa **riga per riga** e si allunga mentre stampa. Prototipo: branch `prototype/evening-report`, cartella `prototypes/evening_report`.
 
 - **Ordine delle righe**, a gruppi con un titoletto:
-  1. **BOTTINO:** bustine portate a casa; box, solo se ce ne sono.
+  1. **BOTTINO:** bustine portate a casa; box, solo se ce ne sono; bustine portate dalla Banda (§3.8 C), che non contano nel record.
   2. **INCASSI:** veicolo, clienti, asta illegale (solo se c'è stata); se hai comprato al bancone, **"Speso al bancone"** con il meno davanti (§3.5). Poi una riga doppia e il **TOTALE** della giornata, più grande.
-  3. **NOTIZIE:** "Cacciato da" con il nome del negozio, una riga per negozio; il gruppo c'è solo se sei stato cacciato.
+  3. **NOTIZIE:** "Cacciato da" con il nome del negozio, una riga per negozio; "Ladri beccati" con quanti (§3.8 C). Il gruppo c'è solo se è successo qualcosa.
   4. **Eventi speciali**, ognuno in un riquadro con le stelle: "★ BUSTINA D'ORO! ★" con la carta migliore e la sua rarità, "★ SET COMPLETATO ★" con il nome del set. Solo se sono successi.
   5. **IN TENDENZA:** le 3 carte che cambiano di più per domani, con ▲/▼ e la percentuale (§7.3).
   6. In fondo, "grazie e a domani".
@@ -1948,6 +1950,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `home/visual/name_plate.tscn` | la targhetta col nome del tuo commesso | `Words` |
 | `npc/visual/customer_model.tscn` | un cliente del tuo negozio: eredita `clerk_model.tscn` con gli accessori nascosti | gli stessi del commesso; sotto `Model/armature/Skeleton3D/`: `Looks/Cap`, `Looks/Beanie`, `Looks/TopHat` (il Riccone), `Looks/Shades` (l'Influencer), `Carry/Bag` la borsa dopo aver pagato |
 | `npc/visual/hooded_model.tscn` | un incappucciato dell'asta illegale (§5.4): eredita `clerk_model.tscn` con cappuccio, tunica e occhi che brillano | gli stessi del commesso; `Bid` il prezzo sopra la testa; sotto `Model/armature/Skeleton3D/Hood/`: `Rim0`…`Rim2` il bordo colorato, uno per incappucciato |
+| `npc/visual/thief_model.tscn` | un ladro della Banda (§3.8 C): eredita `clerk_model.tscn` vestito di scuro, con berretto, bandana e sacco | gli stessi del commesso |
 | `home/visual/auction_stand.tscn` | il piedistallo della carta all'asta, sul bancone | `Card` la carta, il cui materiale riceve l'immagine |
 | `home/visual/backroom_l<n>.tscn` | la stanza del retrobottega di livello n, grande quanto `Backroom.size` (§6.1), col garage dietro il muro di fondo; origine al centro del muro di mezzo, si allunga verso -Z | `LeftWall`, `RightWall`, `BackWall` (col garage dentro) i muri che si spostano all'espansione, e `FrontWallLeft`/`FrontWallRight` dove la stanza è più larga del locale; oltre il 6 il codice allunga la stanza del Capannone (`Backroom.build`); `BackWall/Garage/GarageSpot` il veicolo, con `Twin0`/`Twin1` dove stanno i due gemelli col Secondo veicolo; `GarageMin`/`GarageMax`; `InteriorMin`/`InteriorMax` |
 | `home/visual/pickup.tscn`, `van.tscn`, `truck.tscn`, `semi.tscn`, `helicopter.tscn`, `ufo.tscn`, `spaceship.tscn` | i veicoli della scala (§5.2), uno per tier; la cabina guarda -Z, il carico +Z verso il varco; larghi al massimo metà garage, così due gemelli stanno affiancati. Il Tir sporge dalla saracinesca | `Cab`, `Bed`, `Bed/Cargo` (il carico, che il codice alza tenendo fermo il fondo), `StatusSpot` il cartellino; `Rotor` (elicottero), `Beam` (UFO) e `Flame` (Astronave) per la partenza |

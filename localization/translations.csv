@@ -35,6 +35,7 @@ REPORT_TITLE,resoconto del giorno %d,report for day %d,resumen del día %d,compt
 REPORT_LOOT,BOTTINO,LOOT,BOTÍN,BUTIN,BEUTE,ESPÓLIO
 REPORT_PACKS_HOME,Bustine portate a casa,Packs brought home,Sobres llevados a casa,Boosters rapportés,Booster heimgebracht,Pacotes levados para casa
 REPORT_BOXES,Box,Boxes,Cajas,Boîtes,Displays,Caixas
+REPORT_GANG_PACKS,Portate dalla Banda,Brought by the Gang,Traídos por la Banda,Rapportés par la Bande,Von der Bande gebracht,Trazidos pela Gangue
 REPORT_INCOME,INCASSI,TAKINGS,INGRESOS,RECETTES,EINNAHMEN,RECEITAS
 REPORT_VEHICLE,Veicolo,Vehicle,Vehículo,Véhicule,Fahrzeug,Veículo
 REPORT_CUSTOMERS,Clienti,Customers,Clientes,Clients,Kunden,Clientes
@@ -43,6 +44,7 @@ REPORT_SPENT_AT_COUNTER,Speso al bancone,Spent at the counter,Gastado en el most
 REPORT_TOTAL,TOTALE,TOTAL,TOTAL,TOTAL,GESAMT,TOTAL
 REPORT_NEWS,NOTIZIE,NEWS,NOTICIAS,NOUVELLES,NEUIGKEITEN,NOTÍCIAS
 REPORT_EJECTED_FROM,Cacciato da,Thrown out of,Expulsado de,Chassé de,Rausgeworfen aus,Expulso de
+REPORT_THIEVES_CAUGHT,Ladri beccati,Thieves caught,Ladrones pillados,Voleurs attrapés,Erwischte Diebe,Ladrões pegos
 REPORT_GOLD_PACK,BUSTINA D'ORO!,GOLDEN PACK!,¡SOBRE DE ORO!,BOOSTER EN OR !,GOLDENER BOOSTER!,PACOTE DE OURO!
 REPORT_SET_COMPLETED,SET COMPLETATO,SET COMPLETED,SET COMPLETADO,SET COMPLÉTÉ,SET KOMPLETT,SET COMPLETO
 REPORT_TRENDING,IN TENDENZA,TRENDING,EN TENDENCIA,TENDANCES,IM TREND,EM ALTA

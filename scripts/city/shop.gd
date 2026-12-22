@@ -108,6 +108,8 @@ var alarm_clerk: Clerk
 var boxes: ShopBoxes
 ## La Granata risucchiatutto lanciata qui dentro, con la sirena e la saracinesca (§3.8 B).
 var grenade: ShopGrenade
+## I ladri della Banda che si vedono qui (§3.8 C).
+var thieves: ShopThieves
 
 var _packs: Array[StaticBody3D] = []
 var _counter: StaticBody3D
@@ -491,7 +493,7 @@ static func counter_position(shop_data: ShopData) -> Vector3:
 
 
 func _run_state() -> Array:
-	return [run.pockets_full(), run.shops[index].stock(), run.held_items.size(), run.held_shop,
+	return [run.pockets_full(), run.shops[index].stock(), run.shops[index].shelf_changes, run.held_items.size(), run.held_shop,
 			run.shops[index].old_set,
 			run.money, run.is_banned(index), run.shops_open(), _player_inside,
 			Perks.steal_seconds(run), run.cart_paid.size(), run.can_whole_shelf(index),
@@ -749,6 +751,10 @@ func _build() -> void:
 	grenade.name = "Grenade"
 	add_child(grenade)
 	grenade.setup(self)
+	thieves = ShopThieves.new()
+	thieves.name = "Thieves"
+	add_child(thieves)
+	thieves.setup(self)
 	_build_paths(placed)
 	_build_mirrors(placed)
 	_build_old_editions_sign(placed)
@@ -836,8 +842,7 @@ func patrol_stops(level := 0) -> Array[Transform3D]:
 	for shelf in _shelves:
 		if _floor_of(shelf.origin) != level:
 			continue
-		var at := shelf.origin + shelf.basis.z * (SHELF_DEPTH / 2.0 + PATROL_AISLE_GAP)
-		stops.append(Transform3D(shelf.basis, at))
+		stops.append(_in_front_of(shelf))
 	var rows := _island_rows()
 	stops.sort_custom(func(a: Transform3D, b: Transform3D) -> bool:
 		if rows.is_empty():
@@ -853,6 +858,17 @@ func patrol_stops(level := 0) -> Array[Transform3D]:
 	for stop in stops:
 		world.append(global_transform * stop)
 	return world
+
+
+## Dove si sta in piedi davanti allo scaffale `shelf`, guardandolo (-Z), nello spazio del negozio.
+func _in_front_of(shelf: Transform3D) -> Transform3D:
+	return Transform3D(shelf.basis, shelf.origin + shelf.basis.z * (SHELF_DEPTH / 2.0 + PATROL_AISLE_GAP))
+
+
+## Dove si mette chi prende la bustina al posto `spot`, nel mondo: davanti al suo scaffale.
+func shelf_front(spot: int) -> Transform3D:
+	@warning_ignore("integer_division")
+	return global_transform * _in_front_of(_shelves[spot / ShopData.PACKS_PER_SHELF])
 
 
 ## Dove stanno le file di isole nella profondità del negozio, dal fondo.

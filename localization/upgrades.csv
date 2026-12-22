@@ -109,6 +109,15 @@ UPG_TIP_OFF,Soffiata,Tip-off,Chivatazo,Tuyau,Tipp,Dica quente
 UPG_TIP_OFF_EFFECT,sai dov'è la chiave di un negozio,you know where a shop's key is,sabes dónde está la llave de una tienda,tu sais où est la clé d'une boutique,"weißt, wo der Schlüssel eines Ladens ist",sabe onde está a chave de uma loja
 UPG_THIEF,Assumi un ladro,Hire a thief,Contrata a un ladrón,Engage un voleur,Heuer einen Dieb an,Contrate um ladrão
 UPG_THIEF_EFFECT,ruba da solo nei negozi aperti,steals on their own in open shops,roba solo en las tiendas abiertas,vole seul dans les boutiques ouvertes,klaut allein in offenen Läden,rouba sozinho nas lojas abertas
+UPG_GANG_TRAINING,Banda addestrata,Trained gang,Banda entrenada,Bande entraînée,Trainierte Bande,Gangue treinada
+UPG_GANG_TRAINING_EFFECT,ogni ladro ruba più in fretta,every thief steals faster,cada ladrón roba más rápido,chaque voleur vole plus vite,jeder Dieb klaut schneller,cada ladrão rouba mais rápido
+UPG_GANG_STEALTH,Banda furtiva,Stealthy gang,Banda sigilosa,Bande furtive,Schleichende Bande,Gangue furtiva
+UPG_GANG_STEALTH_EFFECT,i ladri si fanno beccare meno,thieves get caught less often,pillan menos a los ladrones,les voleurs se font moins attraper,Diebe werden seltener erwischt,os ladrões são pegos menos vezes
+UPG_GANG_LEADER,Capobanda,Gang boss,Jefe de la banda,Chef de bande,Bandenboss,Chefe da gangue
+UPG_GANG_LEADER_EFFECT,una mini-granata al giorno per ogni ladro,a mini grenade a day for every thief,una minigranada al día para cada ladrón,une mini-grenade par jour pour chaque voleur,eine Mini-Granate pro Tag für jeden Dieb,uma minigranada por dia para cada ladrão
+UPG_GANG_LEADER_1,vortice di 3 m,a 3 m vortex,vórtice de 3 m,vortex de 3 m,3-m-Wirbel,vórtice de 3 m
+UPG_GIVES_PER_MINUTE,%s bustine al minuto,%s packs a minute,%s sobres por minuto,%s boosters par minute,%s Päckchen pro Minute,%s pacotes por minuto
+UPG_GIVES_CAUGHT,beccati al %s%%,caught %s%% of the time,pillados el %s%%,attrapés à %s%%,zu %s%% erwischt,pegos em %s%%
 UPG_COURIER,Corriere e droni,Courier and drones,Mensajero y drones,Coursier et drones,Kurier und Drohnen,Entregador e drones
 UPG_COURIER_EFFECT,portano il carico allo Scivolo,carry the loot to the Chute,llevan el botín al Tobogán,portent le butin au Toboggan,bringen die Beute zur Rutsche,levam o saque ao Escorregador
 UPG_COURIER_1,"in bicicletta, 75 s","by bike, 75 s","en bici, 75 s","à vélo, 75 s","mit dem Fahrrad, 75 s","de bicicleta, 75 s"
