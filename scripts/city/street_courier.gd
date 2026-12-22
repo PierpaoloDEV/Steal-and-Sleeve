@@ -1,10 +1,9 @@
 class_name StreetCourier
 extends Node3D
-## Un corriere o un drone che si vede per strada (SPEC §9.5.1). Ti segue, aspetta fuori dalle porte e,
-## quando gli consegni il carico con [E] (`asked`), va allo Scivolo e torna in tempo per quando il Run lo dà di
-## nuovo disponibile. Dove sta durante un viaggio dipende solo da quanto manca al ritorno: recita, non
-## decide niente. Si può mirare ma non toccare: non può mai
-## bloccarti.
+## Un corriere o un drone che si vede per strada (SPEC §9.5.1). Un drone ti segue,
+## chi va a terra sta fermo davanti a una porta. Quando gli consegni il carico con [E] (`asked`) va
+## allo Scivolo e torna in tempo per quando il Run lo dà di nuovo disponibile. Dove sta durante un viaggio dipende solo da quanto manca al ritorno: recita, non
+## decide niente. Si può mirare ma non toccare: non può mai bloccarti.
 
 ## Il giocatore gli consegna il carico.
 signal asked
@@ -23,8 +22,7 @@ const FIRST_DRONE := 3
 const TRIP_SPEEDS: Array[float] = [5.0, 9.0, 13.0, 13.0, 16.0]
 ## Quanto del viaggio può passare in strada: il resto è il tempo di scaricare.
 const ON_THE_ROAD := 0.9
-## A quanti metri da te si ferma chi ti segue a terra; oltre `CATCH_UP` corre quanto serve.
-const LEASH := 2.0
+## Quanto va veloce un drone che ti segue: più è lontano, più corre.
 const FOLLOW_SPEED := 5.0
 const CATCH_UP := 5.0
 ## Un drone aspetta all'altezza degli occhi, e in viaggio sale sopra i lampioni.
@@ -51,6 +49,8 @@ var _engine: AudioStreamPlayer3D
 var _taken: AudioStreamPlayer3D
 ## Da dove è partito col carico.
 var _from := Vector3.ZERO
+## Dove sta tornando: chi va a terra, una volta partito dallo Scivolo, non cambia strada.
+var _back_to := Vector3.INF
 var _travelling := false
 var _time := 0.0
 
@@ -68,13 +68,12 @@ func setup(p_tier: int, skin: Color) -> void:
 	for child in model.get_children():
 		if child.name.begins_with("Wheel") or child.name.begins_with("Rotor"):
 			_spinners.append(child)
-	_taken = WatchSounds.player(self, "Taken", CourierSounds.chirp() if flies() \
-			else (CourierSounds.bell() if tier == 1 else CourierSounds.horn()), 25.0)
-	if tier > 1:
-		_engine = WatchSounds.player(self, "Engine",
-				CourierSounds.rotors() if flies() else CourierSounds.engine(), 14.0)
+	if not flies():
+		_taken = WatchSounds.player(self, "Taken",
+				CourierSounds.bell() if tier == 1 else CourierSounds.horn(), 25.0)
+	if tier == 2:
+		_engine = WatchSounds.player(self, "Engine", CourierSounds.engine(), 14.0)
 		_engine.volume_db = -8.0
-		_engine.play()
 	if not flies():
 		_seat_rider(skin)
 	_build_target()
@@ -95,14 +94,14 @@ func shows_cargo() -> bool:
 ## Gli hanno dato il carico: parte da qui.
 func take_load() -> void:
 	_from = global_position
-	_taken.play()
+	if _taken != null:
+		_taken.play()
 
 
-## Avanti di `delta` secondi. `spot` è dove dovrebbe stare con te, `waiting` se è un posto preciso
-## fuori da una porta; `home` è la porta del tuo negozio. `seconds_left` è quanto manca al ritorno (0
-## se è con te) e `trip` quanto dura il viaggio intero.
-func advance(delta: float, spot: Vector3, waiting: bool, home: Vector3, seconds_left: float,
-		trip: float) -> void:
+## Avanti di `delta` secondi. `spot` è dove dovrebbe stare quando non è in viaggio; `home` è la porta
+## del tuo negozio. `seconds_left` è quanto manca al ritorno (0 se è disponibile) e `trip` quanto dura
+## il viaggio intero.
+func advance(delta: float, spot: Vector3, home: Vector3, seconds_left: float, trip: float) -> void:
 	_time += delta
 	# Mentre è in viaggio non copre quello che c'è dietro.
 	_body.collision_layer = 0 if seconds_left > 0.0 else Shop.PACK_LAYER
@@ -112,11 +111,17 @@ func advance(delta: float, spot: Vector3, waiting: bool, home: Vector3, seconds_
 	else:
 		if _travelling:
 			_travelling = false
+			_back_to = Vector3.INF
 			_cargo.visible = false
 			visible = true
-		_follow(delta, spot, waiting)
+		_follow(delta, spot)
 	var moved := global_position - before
 	moved.y = 0.0
+	if _engine != null:
+		# Da parcheggiato il motore è spento.
+		var running := visible and moved.length() > 0.002
+		if running != _engine.playing:
+			_engine.playing = running
 	# Ricomparendo da un'altra parte non si gira di scatto.
 	if visible and moved.length() > 0.002 and moved.length() < 8.0:
 		var yaw := atan2(-moved.x, -moved.z)
@@ -131,6 +136,8 @@ func place(spot: Vector3) -> void:
 
 func _travel(spot: Vector3, home: Vector3, left: float, trip: float) -> void:
 	_travelling = true
+	if _back_to != Vector3.INF and not flies():
+		spot = _back_to
 	var start := Vector3(_from.x, 0, _from.z)
 	var out := start.distance_to(home)
 	var back := home.distance_to(spot)
@@ -142,6 +149,7 @@ func _travel(spot: Vector3, home: Vector3, left: float, trip: float) -> void:
 	if gone < out:
 		_put(start.lerp(home, gone / out), gone, out - gone)
 	elif missing < back:
+		_back_to = spot
 		visible = true
 		_put(spot.lerp(home, missing / back), missing, back - missing)
 	else:
@@ -157,20 +165,15 @@ func _put(at: Vector3, near: float, far: float) -> void:
 	global_position = at
 
 
-func _follow(delta: float, spot: Vector3, waiting: bool) -> void:
+## Un drone ti sta dietro; chi va a terra va alla sua porta col passo di sempre e lì si ferma.
+func _follow(delta: float, spot: Vector3) -> void:
 	var goal := spot
+	var speed := TRIP_SPEEDS[mini(tier, TRIP_SPEEDS.size()) - 1]
 	if flies():
 		goal.y += HOVER + sin(_time * 2.0) * 0.08
-	elif not waiting:
-		# A terra ti viene dietro solo se ti allontani, e si ferma prima di arrivarti addosso.
-		var gap := global_position - spot
-		gap.y = 0.0
-		if gap.length() <= LEASH:
-			return
-		goal = spot + gap.normalized() * LEASH
-	var distance := global_position.distance_to(goal)
-	global_position = global_position.move_toward(goal,
-			maxf(FOLLOW_SPEED, distance * CATCH_UP) * minf(1.0, distance / 0.3) * delta)
+		var distance := global_position.distance_to(goal)
+		speed = maxf(FOLLOW_SPEED, distance * CATCH_UP) * minf(1.0, distance / 0.3)
+	global_position = global_position.move_toward(goal, speed * delta)
 
 
 func _animate(delta: float, meters: float) -> void:

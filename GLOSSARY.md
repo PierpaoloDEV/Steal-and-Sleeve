@@ -249,7 +249,7 @@ I ladri assunti dal giocatore che rubano da soli nei **Negozi** aperti durante l
 _Evita_: crew, complici
 
 **Corriere**:
-Chi segue il giocatore per strada, aspetta fuori dai **Negozi** e porta allo **Scivolo** il carico che gli viene dato; salendo di livello diventa un drone, poi più droni.
+Chi viene davanti al **Negozio** in cui entra il giocatore, aspetta fuori dai **Negozi** e porta allo **Scivolo** il carico che gli viene dato; salendo di livello diventa un drone, poi più droni.
 _Evita_: fattorino, complice
 
 **Aspiratore**:

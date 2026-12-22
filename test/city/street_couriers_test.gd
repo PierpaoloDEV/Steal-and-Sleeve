@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Corriere e droni per strada (SPEC §9.5.1): ti seguono, aspettano fuori dalle porte senza mai
+## Corriere e droni per strada (SPEC §9.5.1): i droni ti seguono, bici e motorino si parcheggiano, aspettano fuori dalle porte senza mai
 ## entrare, prendono il carico con [E] solo per strada e tornano in tempo. Il tempo lo fa scorrere il test.
 
 const CITY := "res://scenes/city/city.tscn"
@@ -13,6 +13,7 @@ var _taken: Array[int] = []
 
 
 func before_test() -> void:
+	_player = null
 	_taken.clear()
 	EventBus.load_collected.connect(_on_taken)
 
@@ -29,6 +30,9 @@ func _on_taken(count: int) -> void:
 
 
 func _open(tier: int) -> void:
+	# Aprendone un'altra nello stesso test, il giocatore della città di prima non conta più.
+	if _player != null:
+		_player.remove_from_group(Player.GROUP)
 	_run = Run.new_game(1)
 	_run.first_day = null
 	_run.upgrades = {"courier": tier}
@@ -95,7 +99,7 @@ func test_outside_e_hands_over_the_load() -> void:
 	_player.global_position = _inside()
 	_run.steal_pack(0, 0)
 	_run.steal_pack(0, 1)
-	_pass(2.0)
+	_pass(8.0)
 	assert_bool(_city.couriers.actors[0].use.enabled).is_false()
 	_player.global_position = _city.shops[0].sidewalk()
 	_pass(1.0)
@@ -137,15 +141,69 @@ func test_drones_climb_over_the_street_and_come_back_from_the_far_end() -> void:
 	assert_float(_flat(_city.couriers.actors[0].global_position, _player.global_position)).is_less(4.0)
 
 
-func test_they_keep_up_with_you_without_running_you_over() -> void:
-	await _open(1)
+func test_drones_keep_up_with_you() -> void:
+	await _open(3)
 	_player.global_position = STREET
 	_pass(1.0)
-	var actor := _city.couriers.actors[0]
 	for i in 100:
 		_player.global_position.x += 7.0 * 0.05
 		_pass(0.1)
-		assert_float(_flat(actor.global_position, _player.global_position)).is_between(1.0, 6.5)
+		assert_float(_flat(_city.couriers.actors[0].global_position, _player.global_position)) \
+				.is_between(1.0, 6.5)
+
+
+func test_bike_and_scooter_park_where_you_went_in_last() -> void:
+	for tier in [1, 2]:
+		await _open(tier)
+		var actor := _city.couriers.actors[0]
+		var parked := actor.global_position
+		assert_float(_flat(parked, City.YOUR_DOOR)).is_less(3.0)
+		# Per strada non ti segue.
+		_player.global_position = STREET
+		_pass(4.0)
+		assert_float(_flat(actor.global_position, parked)).is_less(0.01)
+		for i in [0, 1]:
+			_player.global_position = _city.shops[i].door_inside()
+			_pass(0.1)
+			# Ci va pedalando, non ci compare.
+			assert_float(_flat(actor.global_position, _city.shops[i].sidewalk())).is_greater(10.0)
+			_pass(10.0)
+			assert_float(_flat(actor.global_position, _city.shops[i].sidewalk())).is_less(3.0)
+			# Uscito, resta lì.
+			var there := actor.global_position
+			_player.global_position = STREET
+			_pass(1.0)
+			assert_float(_flat(actor.global_position, there)).is_less(0.01)
+		_player.global_position = _city.your_shop.home_spot()
+		_pass(12.0)
+		assert_float(_flat(actor.global_position, parked)).is_less(0.01)
+
+
+func test_back_from_a_trip_it_never_jumps_even_if_you_change_shop() -> void:
+	await _open(1)
+	_player.global_position = _inside()
+	_pass(8.0)
+	_player.global_position = _city.shops[0].sidewalk()
+	_run.pockets.append(_run.shops[0].take(0))
+	_pass(0.1)
+	await _aim_and_use(0)
+	var actor := _city.couriers.actors[0]
+	_pass(73.0)
+	assert_bool(actor.visible).is_true()
+	_player.global_position = _city.shops[1].door_inside()
+	var last := actor.global_position
+	for i in 100:
+		_pass(0.1)
+		assert_float(_flat(actor.global_position, last)).is_less(1.0)
+		last = actor.global_position
+	assert_float(_flat(last, _city.shops[1].sidewalk())).is_less(3.0)
+
+
+func test_drones_are_silent() -> void:
+	for tier in [3, 5]:
+		await _open(tier)
+		_pass(0.1)
+		assert_array(_city.couriers.find_children("*", "AudioStreamPlayer3D", true, false)).is_empty()
 
 
 func test_in_the_evening_nobody_is_there_and_a_new_tier_comes_in_the_morning() -> void:
@@ -198,3 +256,22 @@ func test_every_drone_of_a_big_swarm_is_within_reach_and_none_blocks_you() -> vo
 		await _aim_and_use(i)
 	assert_array(_taken).is_equal([1, 1, 1, 1, 1, 1])
 	assert_int(_player.collision_mask & Shop.PACK_LAYER).is_equal(0)
+
+
+func test_the_prompt_goes_away_with_a_courier_you_were_aiming_at() -> void:
+	await _open(3)
+	_player.global_position = STREET
+	_pass(3.0)
+	_run.pockets.append(_run.shops[0].take(0))
+	_pass(0.1)
+	await _aim_and_use(0)
+	_run.close_shops()
+	_run.arrive_home()
+	_pass(0.1)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var seen := []
+	_player.focus_changed.connect(func(i: Interactable) -> void: seen.append(i))
+	_player._update_focus()
+	assert_object(_player.focused).is_null()
+	assert_array(seen).is_equal([null])
