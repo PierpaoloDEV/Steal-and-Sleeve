@@ -49,6 +49,8 @@ const WHOLESALE_BONUS_PER_LEVEL := 5
 ## partenza; "Potenzia un negozio" è una riga sola che si apre con un pulsante per negozio, e il
 ## suo prezzo dipende dal negozio scelto (`Run.level_up_shop`).
 const NEW_SHOP_ID := "new_shop"
+## Il tuo negozio (§5.4, §9.7): da "Apri il bancone" a Boutique, letto da `YourShopSales`.
+const YOUR_SHOP_ID := "your_shop"
 const SHOP_LEVEL_ID := "shop_level"
 
 ## Il Capannone (§6.1): da qui in poi ogni espansione ("Capannone +1…") costa ×5 la precedente.

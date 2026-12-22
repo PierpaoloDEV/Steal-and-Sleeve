@@ -1,0 +1,156 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/wood_light.tres" id="1_wood"]
+[ext_resource type="Material" path="res://assets/materials/wood_dark.tres" id="2_dark"]
+[ext_resource type="Material" path="res://assets/materials/glass.tres" id="3_glass"]
+[ext_resource type="BoxMesh" path="res://assets/meshes/display_card.tres" id="4_card"]
+
+[sub_resource type="BoxMesh" id="Mesh_Base"]
+material = ExtResource("2_dark")
+size = Vector3(1.2, 0.6, 0.45)
+
+[sub_resource type="BoxMesh" id="Mesh_Back"]
+material = ExtResource("1_wood")
+size = Vector3(1.2, 1.0, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_Tier"]
+material = ExtResource("1_wood")
+size = Vector3(1.16, 0.03, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_Glass"]
+material = ExtResource("3_glass")
+size = Vector3(1.16, 0.02, 0.4)
+
+[sub_resource type="MultiMesh" id="MultiMesh_Cards"]
+transform_format = 1
+use_colors = true
+instance_count = 0
+mesh = ExtResource("4_card")
+
+[sub_resource type="BoxShape3D" id="Shape_Case"]
+size = Vector3(1.2, 1.6, 0.45)
+
+[node name="DisplayCase" type="Node3D"]
+editor_description = "Un espositore del tuo negozio (SPEC §5.4): 20 carte su 4 gradini davanti a un pannello. Origine a terra al centro del retro, contro il muro; il fronte guarda +Z, da dove arriva chi guarda. Ingombro 1,2 × 0,45 m, alto 1,6."
+
+[node name="Stand" type="StaticBody3D" parent="."]
+
+[node name="Base" type="MeshInstance3D" parent="Stand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.225)
+mesh = SubResource("Mesh_Base")
+
+[node name="Glass" type="MeshInstance3D" parent="Stand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0.225)
+mesh = SubResource("Mesh_Glass")
+
+[node name="Back" type="MeshInstance3D" parent="Stand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.02)
+mesh = SubResource("Mesh_Back")
+
+[node name="Shape" type="CollisionShape3D" parent="Stand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.225)
+shape = SubResource("Shape_Case")
+
+[node name="Tier0" type="MeshInstance3D" parent="Stand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70, 0.30)
+mesh = SubResource("Mesh_Tier")
+
+[node name="Tier1" type="MeshInstance3D" parent="Stand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0.24)
+mesh = SubResource("Mesh_Tier")
+
+[node name="Tier2" type="MeshInstance3D" parent="Stand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.14, 0.18)
+mesh = SubResource("Mesh_Tier")
+
+[node name="Tier3" type="MeshInstance3D" parent="Stand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.12)
+mesh = SubResource("Mesh_Tier")
+
+[node name="Cards" type="MultiMeshInstance3D" parent="."]
+editor_description = "Le carte esposte, colorate per rarità: il codice dà al MultiMesh i 20 posti e mette ogni carta sul suo CardSpot."
+multimesh = SubResource("MultiMesh_Cards")
+
+[node name="CardSpot0" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 1 di 20, appoggiata sul gradino 1 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, -0.48, 0.825, 0.30)
+
+[node name="CardSpot1" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 2 di 20, appoggiata sul gradino 1 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, -0.24, 0.825, 0.30)
+
+[node name="CardSpot2" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 3 di 20, appoggiata sul gradino 1 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0.00, 0.825, 0.30)
+
+[node name="CardSpot3" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 4 di 20, appoggiata sul gradino 1 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0.24, 0.825, 0.30)
+
+[node name="CardSpot4" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 5 di 20, appoggiata sul gradino 1 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0.48, 0.825, 0.30)
+
+[node name="CardSpot5" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 6 di 20, appoggiata sul gradino 2 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, -0.48, 1.045, 0.24)
+
+[node name="CardSpot6" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 7 di 20, appoggiata sul gradino 2 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, -0.24, 1.045, 0.24)
+
+[node name="CardSpot7" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 8 di 20, appoggiata sul gradino 2 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0.00, 1.045, 0.24)
+
+[node name="CardSpot8" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 9 di 20, appoggiata sul gradino 2 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0.24, 1.045, 0.24)
+
+[node name="CardSpot9" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 10 di 20, appoggiata sul gradino 2 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0.48, 1.045, 0.24)
+
+[node name="CardSpot10" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 11 di 20, appoggiata sul gradino 3 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, -0.48, 1.265, 0.18)
+
+[node name="CardSpot11" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 12 di 20, appoggiata sul gradino 3 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, -0.24, 1.265, 0.18)
+
+[node name="CardSpot12" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 13 di 20, appoggiata sul gradino 3 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0.00, 1.265, 0.18)
+
+[node name="CardSpot13" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 14 di 20, appoggiata sul gradino 3 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0.24, 1.265, 0.18)
+
+[node name="CardSpot14" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 15 di 20, appoggiata sul gradino 3 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0.48, 1.265, 0.18)
+
+[node name="CardSpot15" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 16 di 20, appoggiata sul gradino 4 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, -0.48, 1.485, 0.12)
+
+[node name="CardSpot16" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 17 di 20, appoggiata sul gradino 4 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, -0.24, 1.485, 0.12)
+
+[node name="CardSpot17" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 18 di 20, appoggiata sul gradino 4 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0.00, 1.485, 0.12)
+
+[node name="CardSpot18" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 19 di 20, appoggiata sul gradino 4 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0.24, 1.485, 0.12)
+
+[node name="CardSpot19" type="Marker3D" parent="."]
+editor_description = "Il centro della carta 20 di 20, appoggiata sul gradino 4 dal basso e un po' inclinata all'indietro."
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0.48, 1.485, 0.12)
+
+[node name="BrowseSpot" type="Marker3D" parent="."]
+editor_description = "Dove si ferma il cliente a guardare, a terra davanti all'espositore; il suo -Z guarda le carte."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.85)

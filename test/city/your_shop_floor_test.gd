@@ -1,0 +1,277 @@
+extends GdUnitTestSuite
+## Il locale del tuo negozio quando vende (SPEC §5.4): gli espositori del livello dentro i muri
+## con le carte in mostra, lo Scaffale sigillati dal livello 3, il commesso al bancone con la
+## targhetta, l'arredo dei livelli, il pannello che si apre di sera da un espositore, e i clienti
+## che entrano, guardano, pagano e se ne vanno, col suono del Riccone e dell'Influencer.
+
+const CITY := "res://scenes/city/city.tscn"
+
+var _runner: GdUnitSceneRunner
+var _city: City
+var _player: Player
+var _run: Run
+var _floor: YourShopFloor
+
+
+## La città di sera, resoconto già strappato, col tuo negozio al livello `level`.
+func _load(level := 1, cards: Array[Card] = []) -> void:
+	_run = Run.new_game(97531)
+	_run.first_day = null
+	_run.close_shops()
+	_run.arrive_home()
+	_run.report = null
+	_run.backroom_level = 6
+	for i in level:
+		_run.money += _run.upgrade_price(Upgrades.YOUR_SHOP_ID)
+		assert_bool(_run.buy_upgrade(Upgrades.YOUR_SHOP_ID)).is_true()
+	_run.money = 0
+	_run.bundle.append_array(cards)
+	Game.start(_run)
+	_runner = scene_runner(CITY)
+	_city = _runner.scene() as City
+	_player = _runner.find_child("Player") as Player
+	_floor = _city.your_shop.floor_shop
+	await _frames(3)
+
+
+func after_test() -> void:
+	Game.run = null
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await get_tree().physics_frame
+		await get_tree().process_frame
+
+
+## `count` carte Rare, tutte diverse.
+func _cards(count: int) -> Array[Card]:
+	var out: Array[Card] = []
+	var card_set := CardSets.base_set()
+	var rares := card_set.rarity_count(CardSetData.Rarity.RARE)
+	for i in count:
+		out.append(Card.new(card_set, card_set.first_index(CardSetData.Rarity.RARE) + i % rares))
+	return out
+
+
+func _use(index := 0) -> Interactable:
+	return _floor.displays[index].get_node("Stand/Interactable") as Interactable
+
+
+func _visit(kind: YourShopSales.Kind, display := 0) -> void:
+	var visit := YourShopSales.Visit.new()
+	visit.kind = kind
+	visit.display = display
+	_run.your_shop.visits.append(visit)
+
+
+func _flat(point: Vector3) -> Vector2:
+	return Vector2(point.x, point.z)
+
+
+# --- i livelli --------------------------------------------------------------------------------
+
+func test_without_the_upgrade_the_shop_stays_as_it_was() -> void:
+	await _load(0)
+	assert_int(_floor.displays.size()).is_equal(0)
+	assert_object(_floor.clerk).is_null()
+	assert_object(_floor.sealed_shelf).is_null()
+	for group in ["NeonSign", "Luxury", "Boutique"]:
+		assert_bool((_floor.decor.get_node(group) as Node3D).visible).is_false()
+
+
+func test_each_level_shows_its_displays_and_decor() -> void:
+	await _load(1)
+	assert_int(_floor.displays.size()).is_equal(2)
+	assert_object(_floor.clerk).is_not_null()
+	assert_object(_floor.sealed_shelf).is_null()
+	assert_bool((_floor.decor.get_node("NeonSign") as Node3D).visible).is_false()
+	for level in [2, 3, 4, 5]:
+		_run.money += _run.upgrade_price(Upgrades.YOUR_SHOP_ID)
+		assert_bool(_run.buy_upgrade(Upgrades.YOUR_SHOP_ID)).is_true()
+		await _frames(1)
+		assert_int(_floor.displays.size()).is_equal(YourShopSales.displays_at(level))
+		assert_bool(_floor.sealed_shelf != null).is_equal(level >= 3)
+		assert_bool((_floor.decor.get_node("NeonSign") as Node3D).visible).is_true()
+		assert_bool((_floor.decor.get_node("Luxury") as Node3D).visible).is_equal(level >= 4)
+		assert_bool((_floor.decor.get_node("Boutique") as Node3D).visible).is_equal(level >= 5)
+
+
+func test_the_displays_stand_inside_the_shop_apart_from_each_other_and_the_counter() -> void:
+	await _load(5)
+	var home := _city.your_shop
+	var spots: Array[Vector3] = []
+	for display in _floor.displays:
+		spots.append(display.global_position)
+		var browse := (display.get_node("BrowseSpot") as Node3D).global_position
+		assert_bool(home.contains(browse)).is_true()
+		# Il davanti guarda dove sta chi guarda: dentro il locale.
+		assert_bool(home.contains(display.to_global(Vector3(0, 0, 0.3)))).is_true()
+	spots.append(_floor.sealed_shelf.global_position)
+	for i in spots.size():
+		for j in range(i + 1, spots.size()):
+			assert_float(_flat(spots[i]).distance_to(_flat(spots[j]))).is_greater(1.2)
+	var counter := (_floor._marker("CounterFront") as Node3D).global_position
+	for spot in spots:
+		assert_float(_flat(spot).distance_to(_flat(counter))).is_greater(1.2)
+
+
+func test_the_clerk_has_a_funny_name_on_the_plate_that_stays_with_the_game() -> void:
+	await _load(1)
+	assert_array(YourShopFloor.CLERK_NAMES).contains([_floor.clerk_name])
+	var plate := _floor.get_node("NamePlate/Words") as Label3D
+	assert_str(plate.text).is_equal(_floor.clerk_name)
+	var counter := (_floor._marker("CounterFront") as Node3D).global_position
+	assert_float(_flat(_floor.clerk.global_position).distance_to(_flat(counter))).is_less(2.5)
+
+
+# --- le carte in mostra ---------------------------------------------------------------------
+
+func test_the_cards_shown_fill_the_first_display_and_then_the_next() -> void:
+	await _load(1, _cards(25))
+	assert_int(_floor.cards_shown(0)).is_equal(0)
+	_run.fill_displays_with_priciest()
+	await _frames(1)
+	assert_int(_floor.cards_shown(0)).is_equal(20)
+	assert_int(_floor.cards_shown(1)).is_equal(5)
+
+
+func test_the_sealed_shelf_shows_boxes_and_packs() -> void:
+	await _load(3)
+	_run.deposit.append(Pack.new(CardSets.base_set(), 1))
+	_run.deposit.append(Pack.new(CardSets.base_set(), 2))
+	_run.deposit_boxes.append(Box.new(CardSets.base_set(), 3))
+	assert_bool(_run.show_deposit_box()).is_true()
+	assert_bool(_run.show_deposit_pack()).is_true()
+	assert_bool(_run.show_deposit_pack()).is_true()
+	await _frames(1)
+	assert_object(_floor.sealed_shown()).is_equal(Vector2i(2, 1))
+
+
+# --- il pannello ----------------------------------------------------------------------------
+
+func test_a_display_opens_the_panel_only_in_the_evening() -> void:
+	await _load(1)
+	assert_bool(_use().enabled).is_true()
+	_run.open_shop()
+	await _frames(1)
+	assert_bool(_use().enabled).is_false()
+	_floor.open_for(_player)
+	assert_bool(_floor.is_open()).is_false()
+
+
+func test_the_panel_fills_the_displays_and_frees_the_player_when_closed() -> void:
+	await _load(1, _cards(45))
+	_use().interact(_player)
+	await _frames(1)
+	assert_bool(_floor.is_open()).is_true()
+	assert_bool(_player.locked).is_true()
+	var panel := _floor.panel
+	assert_int(panel.bundle_shown().size()).is_equal(45)
+	var priciest := panel.bundle_shown()[0]
+	assert_bool(panel.pick(priciest)).is_true()
+	assert_array(_run.your_shop.cards).contains([priciest])
+	assert_int(panel.fill_priciest()).is_equal(39)
+	assert_int(_run.bundle.size()).is_equal(5)
+	assert_str(panel.cards_count_text()).contains("40")
+	assert_str(panel.sealed_count_text()).is_empty()
+	panel.close()
+	await _frames(1)
+	assert_bool(_player.locked).is_false()
+
+
+func test_the_panel_puts_deposit_packs_on_the_sealed_shelf() -> void:
+	await _load(3)
+	_run.deposit.append(Pack.new(CardSets.base_set(), 1))
+	_floor.open_for(_player)
+	var panel := _floor.panel
+	assert_str(panel.sealed_count_text()).contains("0")
+	assert_bool(panel.add_pack()).is_true()
+	assert_bool(panel.add_box()).is_false()
+	assert_int(_run.your_shop.packs.size()).is_equal(1)
+	panel.close()
+
+
+# --- i clienti ------------------------------------------------------------------------------
+
+func test_a_customer_walks_to_the_display_pays_and_leaves() -> void:
+	await _load(1, _cards(20))
+	_run.fill_displays_with_priciest()
+	_visit(YourShopSales.Kind.NORMAL, 1)
+	await _frames(1)
+	assert_int(_floor.customer_count()).is_equal(1)
+	var customer := _floor.customers()[0]
+	customer.set_physics_process(false)
+	var home := _city.your_shop
+	var browse := (_floor.displays[1].get_node("BrowseSpot") as Node3D).global_position
+	var nearest := INF
+	for step in 1200:
+		customer.advance(0.05)
+		if customer.is_gone():
+			break
+		nearest = minf(nearest, _flat(customer.global_position).distance_to(_flat(browse)))
+	assert_float(nearest).is_less(0.05)
+	assert_bool(customer.has_paid()).is_true()
+	assert_bool(customer.is_gone()).is_true()
+	assert_bool(home.contains(customer.global_position)).is_false()
+	await _frames(2)
+	assert_int(_floor.customer_count()).is_equal(0)
+
+
+func test_the_clerk_rings_up_the_sale() -> void:
+	await _load(1)
+	_visit(YourShopSales.Kind.NORMAL)
+	await _frames(1)
+	var customer := _floor.customers()[0]
+	customer.set_physics_process(false)
+	while not customer.has_paid():
+		customer.advance(0.05)
+	assert_int(_floor.clerk.motion).is_equal(CharacterModel.Motion.WORK)
+
+
+func test_the_rich_customer_and_the_influencer_have_their_look_and_sound() -> void:
+	await _load(4)
+	_visit(YourShopSales.Kind.RICH)
+	await _frames(1)
+	assert_str(_floor.customers()[0].look_name()).is_equal("TopHat")
+	var sound := _floor.get_node("Sound") as AudioStreamPlayer3D
+	assert_object(sound.stream).is_same(YourShopSounds.rich())
+	_visit(YourShopSales.Kind.INFLUENCER)
+	await _frames(1)
+	assert_str(_floor.customers()[1].look_name()).is_equal("Shades")
+	assert_object(sound.stream).is_same(YourShopSounds.influencer())
+
+
+func test_a_sealed_customer_goes_to_the_shelf() -> void:
+	await _load(3)
+	_visit(YourShopSales.Kind.NORMAL, -1)
+	await _frames(1)
+	var customer := _floor.customers()[0]
+	customer.set_physics_process(false)
+	var shelf := (_floor.sealed_shelf.get_node("BrowseSpot") as Node3D).global_position
+	var nearest := INF
+	while not customer.has_paid():
+		customer.advance(0.05)
+		nearest = minf(nearest, _flat(customer.global_position).distance_to(_flat(shelf)))
+	assert_float(nearest).is_less(0.05)
+
+
+func test_no_more_than_eight_customers_at_once() -> void:
+	await _load(5)
+	for i in 12:
+		_visit(YourShopSales.Kind.NORMAL, i % 12)
+	await _frames(1)
+	assert_int(_floor.customer_count()).is_equal(YourShopFloor.MAX_CUSTOMERS)
+	assert_array(_run.your_shop.visits).is_empty()
+
+
+func test_customers_come_in_by_day_when_the_displays_have_cards() -> void:
+	await _load(5, _cards(200))
+	_run.fill_displays_with_priciest()
+	_run.open_shop()
+	for i in 6000:
+		_run.advance_tick()
+		if not _run.your_shop.visits.is_empty():
+			break
+	await _frames(1)
+	assert_int(_floor.customer_count()).is_greater(0)

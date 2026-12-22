@@ -103,6 +103,8 @@ var vehicle: Vehicle:
 ## Quanto ha incassato il veicolo dall'ultimo resoconto, in centesimi: si vende di sera, quindi
 ## l'incasso entra nel resoconto della sera dopo (§5.5).
 var vehicle_income_since_report := 0
+## Il tuo negozio (§5.4): espositori e clienti, al livello del potenziamento "Il tuo negozio".
+var your_shop := YourShopSales.new()
 ## Il livello di Mani da prestigiatore (§6.2), da 0 (nessuno) a 4: è il livello comprato del
 ## potenziamento `Upgrades.SLEIGHT_ID`, tenuto qui perché il banco lo legge spesso.
 var sleight_level := 0
@@ -191,6 +193,7 @@ func begin_day() -> void:
 		var stock_seed := rng.randi()
 		shop.restock(stock_seed, _pick_old_set(shop.level(), shop.card_set))
 	market.begin_day(day)
+	your_shop.begin_day(rng)
 	ejections_today = 0
 	disguise_used_today = false
 	packs_home_today = 0
@@ -221,7 +224,7 @@ func advance_tick() -> void:
 	BackroomSim.advance(layout, deposit, upgrade_level(Upgrades.UNPACKER_ID),
 			upgrade_level(Upgrades.UNPACKER_SPEED_ID), album, collector_filed, completed, market,
 			fleet, duplicator(), upgrade_level(Upgrades.ARM_SPEED_ID),
-			upgrade_level(Upgrades.OVERCLOCK_ID))
+			upgrade_level(Upgrades.OVERCLOCK_ID), your_shop)
 	sets_completed_since_report.append_array(completed)
 	collector_completed.append_array(completed)
 	match phase:
@@ -230,6 +233,8 @@ func advance_tick() -> void:
 			var first := first_day_here()
 			if first != null and first.clock_held:
 				return
+			# I clienti entrano solo di giorno, col cartello su APERTO (§5.4).
+			money += your_shop.advance_tick(rng, market)
 			ticks_left -= 1
 			if ticks_left <= BELL_TICKS:
 				bell_rung = true
@@ -444,6 +449,46 @@ func put_in_album(card: Card) -> AlbumResult:
 	return AlbumResult.ADDED
 
 
+## Se si possono riempire a mano gli espositori del tuo negozio (§5.4): di sera, col bancone aperto.
+func can_fill_displays() -> bool:
+	return is_evening() and your_shop.is_open()
+
+
+## Mette negli espositori la carta `card` del mazzetto (§5.4). False, senza cambiare niente, se
+## non è nel mazzetto, non è sera o gli espositori sono pieni.
+func show_card(card: Card) -> bool:
+	if not can_fill_displays() or not bundle.has(card) or not your_shop.show_card(card):
+		return false
+	bundle.erase(card)
+	return true
+
+
+## "Riempi con le più care" (§5.4): le carte più care del mazzetto vanno negli espositori finché
+## c'è posto. Restituisce quante ne sono andate; 0 se non si può.
+func fill_displays_with_priciest() -> int:
+	if not can_fill_displays():
+		return 0
+	return your_shop.fill_with_priciest(bundle, market)
+
+
+## Mette nello Scaffale sigillati (§5.4, livello 3) la prima bustina del Deposito. False, senza
+## cambiare niente, se non si può.
+func show_deposit_pack() -> bool:
+	if not can_fill_displays() or deposit.is_empty() or not your_shop.show_pack(deposit[0]):
+		return false
+	deposit.pop_front()
+	return true
+
+
+## Mette nello Scaffale sigillati il primo box del Deposito. False se non si può.
+func show_deposit_box() -> bool:
+	if not can_fill_displays() or deposit_boxes.is_empty() \
+			or not your_shop.show_box(deposit_boxes[0]):
+		return false
+	deposit_boxes.pop_front()
+	return true
+
+
 ## Il veicolo numero `index` della flotta; -1 (o un numero che non c'è) è quello che si sta
 ## caricando.
 func vehicle_at(index := -1) -> Vehicle:
@@ -534,6 +579,7 @@ func _apply_fleet_upgrades() -> void:
 	fleet.set_tier(upgrade_level(Upgrades.VEHICLE_ID))
 	fleet.set_count(1 + upgrade_level(Upgrades.SECOND_VEHICLE_ID))
 	market.copy_quality = duplicator().quality
+	your_shop.level = upgrade_level(Upgrades.YOUR_SHOP_ID)
 
 
 ## Come lavorano i Duplicatori di carte coi potenziamenti comprati (§6.8, §9.6); la fortuna
@@ -1404,6 +1450,7 @@ func to_dict() -> Dictionary:
 		"news_level": news_level,
 		"fleet": fleet.to_dict(),
 		"vehicle_income_since_report": vehicle_income_since_report,
+		"your_shop": your_shop.to_dict(),
 		"day": day,
 		"phase": Phase.keys()[phase],
 		"day_ticks": day_ticks,
@@ -1529,6 +1576,10 @@ static func from_dict(source: Variant) -> Run:
 		run.vehicle_income_since_report = data.integer("vehicle_income_since_report")
 	if run.fleet.vehicles.size() > 1 + run.upgrade_level(Upgrades.SECOND_VEHICLE_ID):
 		data.fail()
+	# Il tuo negozio è arrivato dopo: i salvataggi di prima hanno gli espositori vuoti.
+	if data.optional("your_shop") != null:
+		run.your_shop = YourShopSales.from_reader(data.child(data.optional("your_shop")),
+				run.upgrade_level(Upgrades.YOUR_SHOP_ID))
 	run._apply_fleet_upgrades()
 	for item in data.list("shops"):
 		var shop := RunShop.from_reader(data.child(item))
@@ -1647,6 +1698,7 @@ func _make_report() -> DayReport:
 	out.spent_at_counter = spent_at_counter_today
 	out.vehicle_income = vehicle_income_since_report
 	vehicle_income_since_report = 0
+	out.customers_income = your_shop.take_income()
 	out.sets_completed = sets_completed_since_report.duplicate()
 	sets_completed_since_report.clear()
 	for shop in ejected_today:

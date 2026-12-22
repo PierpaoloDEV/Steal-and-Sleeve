@@ -17,6 +17,8 @@ extends Node3D
 ## - Il **retrobottega** (§6.1) è la stanza del suo livello (`Backroom`), attaccata dietro il muro
 ##   di mezzo. Quando lo espandi i muri si spostano fin dove arriva quella nuova, col garage
 ##   attaccato al muro di fondo; banco e leggio stanno contro il muro di mezzo e restano dove sono.
+## - Il **locale che vende** (§5.4, `YourShopFloor`): gli espositori del livello del negozio, lo
+##   Scaffale sigillati, il tuo commesso al bancone e i clienti che entrano a comprare.
 ## - Il **Cartello** sulla vetrina (§2): dice APERTO di giorno e CHIUSO dalla chiusura in poi.
 ##   Di sera lo si gira su APERTO, dopo una conferma che chiede la città (`open_requested`).
 ## Di giorno nel tuo negozio si può usare solo lo Scivolo; tutto il resto è della sera e
@@ -54,6 +56,8 @@ var backroom: Node3D
 var backroom_level := 0
 ## Il costruttore del retrobottega (§6.1, `BackroomBuilder`), nello spazio della stanza.
 var builder: BackroomBuilder
+## Il locale quando vende (§5.4, `YourShopFloor`): espositori, commesso e clienti.
+var floor_shop: YourShopFloor
 
 var _building: Node3D
 ## Gli angoli opposti dello spazio dentro i muri, nello spazio di questo nodo.
@@ -82,6 +86,7 @@ func setup(p_run: Run) -> void:
 	_build_backroom()
 	_build_garage()
 	_build_builder()
+	_build_floor()
 	_sync()
 
 
@@ -231,6 +236,14 @@ func _build_garage() -> void:
 	_garage_marker("GarageSpot").add_child(garage)
 	garage.setup(run)
 	garage.depart_requested.connect(depart_requested.emit)
+
+
+## Il locale che vende: espositori, Scaffale sigillati, commesso, clienti e arredo dei livelli.
+func _build_floor() -> void:
+	floor_shop = YourShopFloor.new()
+	floor_shop.name = "Floor"
+	add_child(floor_shop)
+	floor_shop.setup(run, _building)
 
 
 ## Il costruttore del retrobottega: sta dove sta la stanza (`BackroomSpot`), così le celle
