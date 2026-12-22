@@ -82,6 +82,7 @@ const NAMED := {
 	"res://scenes/npc/visual/hooded_model.tscn": ["Model", "AnimationTree", "Head", "Bid",
 			"Model/armature/Skeleton3D/Hood/Rim0", "Model/armature/Skeleton3D/Hood/Rim1",
 			"Model/armature/Skeleton3D/Hood/Rim2"],
+	"res://scenes/npc/visual/thief_model.tscn": ["Model", "AnimationTree", "Head", "Hand"],
 	"res://scenes/npc/visual/customer_model.tscn": ["Model", "AnimationTree", "Head", "Hand",
 			"Model/armature/Skeleton3D/Looks/Cap", "Model/armature/Skeleton3D/Looks/Beanie",
 			"Model/armature/Skeleton3D/Looks/TopHat", "Model/armature/Skeleton3D/Looks/Shades",

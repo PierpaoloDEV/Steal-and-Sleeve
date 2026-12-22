@@ -39,6 +39,10 @@ var cabinet_open := false
 ## Oggi qui è già stata lanciata una Granata risucchiatutto (§3.8 B): se ne lancia una al giorno.
 var grenaded := false
 
+## Quante volte gli scaffali sono cambiati: la scena si rimette in pari anche se una bustina va via e
+## un'altra torna nello stesso momento. Non si salva.
+var shelf_changes := 0
+
 var _on_shelf := PackedByteArray()
 ## I posti delle vetrinette che hanno ancora il box.
 var _boxes := PackedByteArray()
@@ -129,12 +133,14 @@ func pack_at(spot: int) -> Pack:
 ## `has_pack`.
 func take(spot: int) -> Pack:
 	_on_shelf[spot] = 0
+	shelf_changes += 1
 	return pack_at(spot)
 
 
 ## Rimette la bustina al posto `spot`, rimasto vuoto quando è stata afferrata.
 func put_back(spot: int) -> void:
 	_on_shelf[spot] = 1
+	shelf_changes += 1
 
 
 ## Box ancora nelle vetrinette.

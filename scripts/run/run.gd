@@ -107,6 +107,8 @@ var vehicle: Vehicle:
 var vehicle_income_since_report := 0
 ## Il tuo negozio (§5.4): espositori e clienti, al livello del potenziamento "Il tuo negozio".
 var your_shop := YourShopSales.new()
+## La Banda (§3.8 C): i colpi di oggi dei ladri assunti, che rubano da soli dentro il tick.
+var gang := Gang.new()
 ## Il livello di Mani da prestigiatore (§6.2), da 0 (nessuno) a 4: è il livello comprato del
 ## potenziamento `Upgrades.SLEIGHT_ID`, tenuto qui perché il banco lo legge spesso.
 var sleight_level := 0
@@ -214,6 +216,7 @@ func begin_day() -> void:
 	bell_rung = false
 	ticks_left = day_ticks
 	phase = Phase.DAY
+	gang.begin_day(self)
 
 
 ## Fa avanzare la simulazione di un tick (1/10 di secondo di gioco): di giorno corre
@@ -244,6 +247,7 @@ func advance_tick() -> void:
 			# I clienti entrano solo di giorno, col cartello su APERTO (§5.4).
 			money += your_shop.advance_tick(rng, market)
 			ticks_left -= 1
+			gang.advance_tick(self, day_ticks - ticks_left)
 			if ticks_left <= BELL_TICKS:
 				bell_rung = true
 			if ticks_left <= 0:
@@ -1535,6 +1539,7 @@ func to_dict() -> Dictionary:
 		"fleet": fleet.to_dict(),
 		"vehicle_income_since_report": vehicle_income_since_report,
 		"your_shop": your_shop.to_dict(),
+		"gang": gang.to_list(),
 		"day": day,
 		"phase": Phase.keys()[phase],
 		"day_ticks": day_ticks,
@@ -1677,6 +1682,8 @@ static func from_dict(source: Variant) -> Run:
 		# Il nome non si salva: è sempre quello della lista, dal posto in città (§9.4).
 		shop.shop_name = RunShop.name_for(run.shops.size())
 		run.shops.append(shop)
+	# La Banda è arrivata dopo: i salvataggi di prima non hanno colpi in corso.
+	run.gang = Gang.from_list(data, _optional_list(data, "gang"), run.shops)
 	# Più bustine in mano e il Carrello sono arrivati coi potenziamenti del giocatore: i
 	# salvataggi di prima hanno al massimo una bustina in mano, con negozio e posto a parte.
 	if data.optional("held_items") != null:
@@ -1821,6 +1828,9 @@ func _make_report() -> DayReport:
 	out.day = day
 	out.packs_home = packs_home_today
 	out.boxes_home = boxes_home_today
+	# Le bustine della Banda hanno la loro riga: quelle portate a casa, e il record, sono solo tue.
+	out.thieves_caught = gang.caught_count()
+	out.gang_packs = gang.deliver(self, deposit)
 	out.spent_at_counter = spent_at_counter_today
 	out.vehicle_income = vehicle_income_since_report
 	vehicle_income_since_report = 0
