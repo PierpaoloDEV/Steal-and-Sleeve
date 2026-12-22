@@ -598,9 +598,10 @@ Un **guadagno in più**: rispetto a vendere tutto al grossista, +12–19% fino a
 
 A fine partita: 20 clienti × 2 carte × 10 minuti = **400 carte al giorno**. Con i Contatti all'ingrosso al massimo (+20%) il loro +30% vale meno: a fine partita il guadagno in più è circa +4–8%.
 
-**Riempire gli espositori.** Ognuno tiene **20 carte**; bustine e box vanno solo nello Scaffale sigillati.
+**Riempire gli espositori.** Ognuno tiene **20 carte**; bustine e box vanno solo nello Scaffale sigillati, che ha **20 posti**: una bustina ne occupa uno, un box 5, come sul veicolo. I clienti pagano bustine e box al **prezzo in negozio** (il Riccone il doppio), senza il +30%: altrimenti venderle chiuse renderebbe più che aprirle.
 - **A mano, la sera:** E sull'espositore apre il tuo **mazzetto** (§7.4); clicchi quelle da esporre, oppure **"Riempi con le più care"**.
-- **In automatico:** l'uscita **Negozio** dello smistatore e l'**Alimentatore espositori** (§6.3, §6.4).
+- **Bustine e box, a mano la sera:** dallo Scaffale sigillati si prendono dal Deposito, dalla prima.
+- **In automatico:** l'uscita **Negozio** dello smistatore e l'**Alimentatore espositori** (§6.3, §6.4), che porta negli espositori le carte e, con lo Scaffale sigillati, anche le bustine.
 - Le carte non vendute restano esposte per il giorno dopo.
 
 #### L'asta illegale
