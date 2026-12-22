@@ -115,6 +115,8 @@ var vehicle_income_since_report := 0
 var your_shop := YourShopSales.new()
 ## La Banda (§3.8 C): i colpi di oggi dei ladri assunti, che rubano da soli dentro il tick.
 var gang := Gang.new()
+## Corriere e droni (§9.5.1): chi è con te e chi sta tornando dallo Scivolo.
+var couriers := Couriers.new()
 ## Il livello di Mani da prestigiatore (§6.2), da 0 (nessuno) a 4: è il livello comprato del
 ## potenziamento `Upgrades.SLEIGHT_ID`, tenuto qui perché il banco lo legge spesso.
 var sleight_level := 0
@@ -223,6 +225,7 @@ func begin_day() -> void:
 	ticks_left = day_ticks
 	phase = Phase.DAY
 	gang.begin_day(self)
+	couriers.begin_day(self)
 
 
 ## Fa avanzare la simulazione di un tick (1/10 di secondo di gioco): di giorno corre
@@ -244,6 +247,7 @@ func advance_tick() -> void:
 			upgrade_level(Upgrades.OVERCLOCK_ID), your_shop)
 	sets_completed_since_report.append_array(completed)
 	collector_completed.append_array(completed)
+	couriers.advance_tick()
 	match phase:
 		Phase.DAY:
 			# Il primo giorno l'orologio aspetta il primo Scivolo o la prima cacciata (§2.2).
@@ -359,22 +363,49 @@ func can_empty_pockets() -> bool:
 ## Carrello, vanno nel Deposito, e con loro i box, anche quelli nel sacco, che restano box. Restituisce quante cose sono
 ## scese, bustine e box.
 func empty_pockets() -> int:
+	return _send_down(boxes.size() + bag_boxes.size())
+
+
+## Se adesso puoi dare il carico al corriere o drone numero `index` (§9.5.1): è lì con te e hai
+## qualcosa da dargli. Che tu sia per strada, dove ti aspettano, lo guarda la città.
+func can_hand_over(index: int) -> bool:
+	return phase != Phase.EVENING and couriers.is_free(index) and can_empty_pockets()
+
+
+## "Consegna il carico" al corriere o drone numero `index` (§9.5.1): porta via tutto quello che hai in
+## tasca, nel sacco e di pagato nel Carrello, più i box che riesce a portare; quelli che avanzano
+## restano a te. La roba è subito nel Deposito, lui torna dopo il suo viaggio. Restituisce quante cose
+## sono scese, bustine e box; 0 se non si può.
+func hand_over(index: int) -> int:
+	if not can_hand_over(index):
+		return 0
+	couriers.trips[index] = Perks.courier_trip_ticks(self)
+	return _send_down(Perks.courier_boxes(self))
+
+
+## Manda nel Deposito tutte le bustine che hai con te e al massimo `box_limit` box: prima quelli in
+## vista, che ingombrano, poi il Borsone e il sacco. Restituisce quante cose sono scese.
+func _send_down(box_limit: int) -> int:
 	var packs := pockets.size() + cart_paid.size()
-	var count := packs + boxes.size() + bag_boxes.size()
 	deposit.append_array(pockets)
 	deposit.append_array(cart_paid)
 	pockets.clear()
 	cart_paid.clear()
-	for carried in boxes:
-		deposit_boxes.append(carried.box)
+	var sent := 0
+	while sent < box_limit and not (boxes.is_empty() and bag_boxes.is_empty()):
+		if boxes.is_empty():
+			deposit_boxes.append(bag_boxes.pop_front())
+		else:
+			var in_hand := boxes_in_hand()
+			var carried: CarriedBox = boxes[0] if in_hand.is_empty() else in_hand[0]
+			boxes.erase(carried)
+			deposit_boxes.append(carried.box)
+		sent += 1
 	packs_home_today += packs
-	deposit_boxes.append_array(bag_boxes)
-	boxes_home_today += boxes.size() + bag_boxes.size()
-	boxes.clear()
-	bag_boxes.clear()
-	if count > 0 and first_day_here() != null:
+	boxes_home_today += sent
+	if packs + sent > 0 and first_day_here() != null:
 		first_day_here().release_clock()
-	return count
+	return packs + sent
 
 
 ## Apre il primo box del Deposito (§3.6): le sue 12 bustine si aggiungono a quelle sfuse e la
@@ -1595,6 +1626,7 @@ func to_dict() -> Dictionary:
 		"vehicle_income_since_report": vehicle_income_since_report,
 		"your_shop": your_shop.to_dict(),
 		"gang": gang.to_list(),
+		"couriers": couriers.trips.duplicate(),
 		"day": day,
 		"phase": Phase.keys()[phase],
 		"day_ticks": day_ticks,
@@ -1742,6 +1774,11 @@ static func from_dict(source: Variant) -> Run:
 		run.shops.append(shop)
 	# La Banda è arrivata dopo: i salvataggi di prima non hanno colpi in corso.
 	run.gang = Gang.from_list(data, _optional_list(data, "gang"), run.shops)
+	# Corriere e droni sono arrivati dopo: nei salvataggi di prima sono tutti lì con te.
+	if data.optional("couriers") != null:
+		run.couriers = Couriers.from_list(data, data.list("couriers"), run)
+	elif run.phase != Phase.EVENING:
+		run.couriers.begin_day(run)
 	# Più bustine in mano e il Carrello sono arrivati coi potenziamenti del giocatore: i
 	# salvataggi di prima hanno al massimo una bustina in mano, con negozio e posto a parte.
 	if data.optional("held_items") != null:
@@ -1850,6 +1887,7 @@ func _stranded() -> void:
 func _begin_evening() -> void:
 	ticks_left = 0
 	phase = Phase.EVENING
+	couriers.end_day()
 	_hold_auction()
 	report = _make_report()
 

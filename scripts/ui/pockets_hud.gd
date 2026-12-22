@@ -5,6 +5,7 @@ extends Control
 ## rosso che dice di tornare al tuo negozio (§3.4): la scritta dice la stessa cosa del colore.
 ## Accanto, il Carrello e il Borsone quando c'è dentro qualcosa (§9.1), e il sacco dell'Aspiratore se
 ## ce l'hai (§3.8 A): le tasche si riempiono per prime.
+## Se Corriere e droni sono tutti in viaggio, anche tra quanto torna il primo (§9.5.1).
 ## Legge lo stato dal Run in corso; senza un Run è nascosto.
 
 const KRAFT := Color(0.78, 0.64, 0.45)
@@ -42,6 +43,9 @@ func _process(_delta: float) -> void:
 		var hidden := run.boxes.size() - run.boxes_in_hand().size()
 		if hidden > 0:
 			lines.append(tr("DUFFEL_COUNT") % [hidden, Perks.hidden_boxes(run)])
+		# In viaggio tutti: tra quanto torna il primo (§9.5.1).
+		if run.couriers.ticks_to_next() > 0:
+			lines.append(tr("COURIER_BACK") % ceili(run.couriers.ticks_to_next() * TickClock.TICK_SECONDS))
 		_cart.visible = not lines.is_empty()
 		if _cart.visible:
 			_cart.text = "\n".join(lines)

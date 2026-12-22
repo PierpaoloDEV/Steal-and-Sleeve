@@ -301,6 +301,8 @@ func _update_focus() -> void:
 		focus_changed.emit(focused)
 	elif prompt != _prompt_shown:
 		# Stesso oggetto, verbo cambiato (il prezzo, i soldi che hai): si riscrive il foglietto.
+		# Se invece l'oggetto è stato tolto mentre lo miravi, qui diventa null e il foglietto sparisce.
+		focused = hit
 		_prompt_shown = prompt
 		focus_changed.emit(focused)
 

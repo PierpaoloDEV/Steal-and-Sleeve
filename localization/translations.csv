@@ -13,6 +13,7 @@ FOR_RENT,Affittasi,For rent,Se alquila,À louer,Zu vermieten,Aluga-se
 ROADWORKS,Lavori in corso,Roadworks,Obras en curso,Travaux en cours,Baustelle,Em obras
 HARDWARE_STORE,Ferramenta,Hardware store,Ferretería,Quincaillerie,Eisenwaren,Ferragens
 EMPTY_POCKETS,Svuota tasche,Empty pockets,Vaciar bolsillos,Vider les poches,Taschen leeren,Esvaziar bolsos
+HAND_OVER,Consegna il carico,Hand over the loot,Entregar el botín,Confier le butin,Beute übergeben,Entregar o saque
 FLIP_SIGN,Gira il cartello,Flip the sign,Girar el cartel,Retourner la pancarte,Schild umdrehen,Virar a placa
 SIGN_OPEN,APERTO,OPEN,ABIERTO,OUVERT,GEÖFFNET,ABERTO
 OPEN_SHOP_CONFIRM,Apri il negozio e inizia la giornata?,Open the shop and start the day?,¿Abrir la tienda y empezar el día?,Ouvrir la boutique et commencer la journée ?,Laden öffnen und den Tag beginnen?,Abrir a loja e começar o dia?
@@ -199,6 +200,7 @@ ASK_BOX,Compra un box (%s),Buy a box (%s),Comprar una caja (%s),Acheter une boî
 DROP_BOX,Butta giù il box,Drop the box in,Tirar la caja,Jeter la boîte,Display einwerfen,Jogar a caixa
 DUFFEL_COUNT,Borsone: %d/%d,Duffel bag: %d/%d,Bolsa de deporte: %d/%d,Grand sac : %d/%d,Sporttasche: %d/%d,Bolsa grande: %d/%d
 BAG_COUNT,Sacco: %d/%d,Bag: %d/%d,Bolsa: %d/%d,Sac : %d/%d,Beutel: %d/%d,Saco: %d/%d
+COURIER_BACK,Consegna: torna tra %d s,Delivery: back in %d s,Reparto: vuelve en %d s,Livraison : retour dans %d s,Lieferung: zurück in %d s,Entrega: volta em %d s
 LOCKPICK_HINT,[%s] quando la punta è nel verde · muoviti per smettere,[%s] when the tip is in the green · move to stop,[%s] cuando la punta esté en el verde · muévete para parar,[%s] quand la pointe est dans le vert · bouge pour arrêter,[%s] wenn die Spitze im Grünen ist · bewegen zum Aufhören,[%s] quando a ponta estiver no verde · ande para parar
 TIP_OFF_NOTE,Soffiata! %s: la chiave è %s,Tip-off! %s: the key is %s,¡Chivatazo! %s: la llave está %s,Tuyau ! %s : la clé est %s,Tipp! %s: Der Schlüssel ist %s,Dica quente! %s: a chave está %s
 KEY_SPOT_REGISTER,sotto la cassa,under the till,debajo de la caja registradora,sous la caisse,unter der Kasse,embaixo do caixa
