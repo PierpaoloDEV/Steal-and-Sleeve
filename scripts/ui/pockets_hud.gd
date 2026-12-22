@@ -3,6 +3,7 @@ extends Control
 ## Le tasche in basso nell'HUD (SPEC §3.3, §10, Cartoleria): un sacchetto di carta per posto,
 ## con dentro la bustina quando è pieno. A tasche piene compare un foglietto con un timbro
 ## rosso che dice di tornare al tuo negozio (§3.4): la scritta dice la stessa cosa del colore.
+## Accanto, il Carrello e il Borsone quando c'è dentro qualcosa (§9.1).
 ## Legge lo stato dal Run in corso; senza un Run è nascosto.
 
 const KRAFT := Color(0.78, 0.64, 0.45)
@@ -30,16 +31,22 @@ func _process(_delta: float) -> void:
 		_cart.visible = false
 	else:
 		show_pockets(run.pockets.size(), run.pocket_slots)
-		var carried := run.held_items.size() + run.cart_paid.size()
-		_cart.visible = Perks.hands(run) > 1 and carried > 0
+		var carried := run.hands_used()
+		var lines: Array[String] = []
+		if Perks.hands(run) > 1 and carried > 0:
+			lines.append(tr("CART_COUNT") % [carried, Perks.hands(run)])
+		var hidden := run.boxes.size() - run.boxes_in_hand().size()
+		if hidden > 0:
+			lines.append(tr("DUFFEL_COUNT") % [hidden, Perks.hidden_boxes(run)])
+		_cart.visible = not lines.is_empty()
 		if _cart.visible:
-			_cart.text = tr("CART_COUNT") % [carried, Perks.hands(run)]
+			_cart.text = "\n".join(lines)
 			_cart.reset_size()
 			_cart.position = Vector2(_slots.position.x + _slots.size.x + 16.0,
 					_slots.position.y + (_slots.size.y - _cart.size.y) / 2.0)
 
 
-## Il testo del Carrello accanto alle tasche; vuoto se non si vede.
+## Il testo di Carrello e Borsone accanto alle tasche; vuoto se non si vede.
 func cart_text() -> String:
 	return _cart.text if _cart.visible else ""
 

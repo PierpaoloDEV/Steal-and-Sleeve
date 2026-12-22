@@ -7,10 +7,14 @@ extends Resource
 ## - **Le Vecchie edizioni** (§3.7, §7.1): dal livello 2 il 20% delle bustine, gli ultimi posti
 ##   degli scaffali.
 ## - **Quanto costa arrivarci** (§8.2, §8.3): un listino per quanti negozi hanno già quel livello.
-## Controllori, telecamere e punti chiave arriveranno coi loro ticket.
+## - **I box** (§3.6): quanti ce ne sono nelle vetrinette chiuse e i punti dove può essere
+##   nascosta la chiave, uno a caso ogni mattina.
+## Controllori e telecamere arriveranno coi loro ticket.
 
 ## Quante bustine sta su uno scaffale piccolo: 4 ripiani da 2.
 const PACKS_PER_SHELF := 8
+## Quanti box sta in una vetrinetta.
+const BOXES_PER_CABINET := 4
 ## Dove stanno i livelli dei negozi: `shop_level_<n>.tres`. L'elenco è scritto qui, non letto
 ## dalla cartella, così funziona anche nel gioco esportato. I livelli dal 4 al Megastore
 ## arriveranno col loro ticket: finché manca il file, un negozio non sale oltre.
@@ -41,6 +45,9 @@ const CLERKS_BY_LEVEL := {
 @export var packs := 40
 ## Box nella vetrinetta alla mattina.
 @export var boxes := 0
+## I punti dove può essere nascosta la chiave delle vetrinette (§3.6), da 3 a 5: ogni mattina è
+## in uno a caso. Vuoto se il negozio non ha box.
+@export var key_spots: Array[KeySpot] = []
 ## Prezzo di una bustina al bancone, in centesimi (SPEC §7.1: 4 € al livello 1).
 @export var pack_price := 400
 ## Il set delle sue bustine (§7.1). I livelli dal 2 lo avranno con gli 11 set (#59).
@@ -63,6 +70,16 @@ static var _loaded := {}
 ## Quanti scaffali servono per esporre tutte le bustine.
 func shelf_count() -> int:
 	return ceili(float(packs) / PACKS_PER_SHELF)
+
+
+## Quante vetrinette servono per tutti i box; una chiave sola le apre tutte.
+func cabinet_count() -> int:
+	return ceili(float(boxes) / BOXES_PER_CABINET)
+
+
+## Quanto costa un box al bancone a prezzo pieno, in centesimi (§7.1).
+func box_price() -> int:
+	return Box.price_for(pack_price)
 
 
 ## Quante bustine stanno sullo scaffale "Vecchie edizioni" (§3.7): il 20% dal livello 2.

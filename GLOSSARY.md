@@ -46,6 +46,14 @@ _Evita_: god pack, bustina fortunata
 Una scatola sigillata che contiene 12 **Bustine** dello stesso **Set**.
 _Evita_: display, cassa, scatola
 
+**Vetrinetta**:
+Il mobile di vetro chiuso a chiave dove un **Negozio** tiene i **Box**; una volta aperta lo resta fino a sera.
+_Evita_: vetrina, teca, espositore (che è quello del **Tuo negozio**)
+
+**Chiave**:
+Quella che apre le **Vetrinette** di un **Negozio**; ogni mattina è nascosta in uno a caso dei suoi punti, e prenderla è un furto più lento.
+_Evita_: passepartout, chiavetta
+
 **Carta**:
 Una singola carta collezionabile, con una **Rarità** e un valore di mercato.
 _Evita_: figurina

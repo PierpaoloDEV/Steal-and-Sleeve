@@ -166,8 +166,9 @@ func mark_text() -> String:
 
 ## Un rumore in `point` (una Monetina che cade, §9.1): se è abbastanza vicino e il commesso è
 ## tranquillo o solo sospettoso, si gira a guardare lì per `NOISE_SECONDS`. True se l'ha sentito.
-func hear_noise(point: Vector3) -> bool:
-	if escorting or _flat_distance(point) > NOISE_HEARD_FROM:
+## `heard_from` è fin dove si sente, in metri: i colpetti del Grimaldello meno della Monetina.
+func hear_noise(point: Vector3, heard_from := NOISE_HEARD_FROM) -> bool:
+	if escorting or _flat_distance(point) > heard_from:
 		return false
 	if brain.state != ClerkBrain.State.CALM and brain.state != ClerkBrain.State.SUSPICIOUS:
 		return false
@@ -260,7 +261,8 @@ func _physics_process(delta: float) -> void:
 		cone.reach = lerpf(1.0, LOOK_DOWN_REACH, look_down)
 		var exclude: Array[RID] = [_player.get_rid(), _body.get_rid()]
 		sight = cone.zone_of(_player.eyes(), exclude)
-		stealing = _player.is_stealing()
+		# Un box non pagato in mano è come rubare, finché lo tieni in vista (§3.6).
+		stealing = _player.is_stealing() or not run.unpaid_boxes(_shop.index).is_empty()
 		close = _flat_distance(player_at) <= WATCH_DISTANCE
 		if curious != null:
 			var hidden := not cone.can_see(_player.eyes(), exclude)

@@ -188,3 +188,25 @@ TODO_CHUTE,Svuota le tasche nello Scivolo,Empty your pockets into the Chute,Vac�
 TODO_OPEN,Apri le bustine al banco da lavoro,Open the packs at the workbench,Abre los sobres en el banco de trabajo,Ouvre les boosters à l'établi,Öffne die Packs an der Werkbank,Abra os pacotes na bancada
 TODO_SELL,Vendi le carte con il pickup,Sell the cards with the pickup,Vende las cartas con la camioneta,Vends les cartes avec le pick-up,Verkauf die Karten mit dem Pickup,Venda as cartas com a picape
 TODO_UPGRADE,Compra il primo potenziamento,Buy your first upgrade,Compra tu primera mejora,Achète ta première amélioration,Kauf die erste Verbesserung,Compre a primeira melhoria
+STEAL_KEY,Ruba la chiave,Steal the key,Robar la llave,Voler la clé,Schlüssel klauen,Roubar a chave
+OPEN_CABINET,Apri la vetrinetta,Open the display case,Abrir la vitrina,Ouvrir la vitrine,Vitrine öffnen,Abrir a vitrine
+CABINET_LOCKED,Chiusa: serve la chiave,Locked: you need the key,Cerrada: hace falta la llave,Fermée : il faut la clé,Verschlossen: Schlüssel fehlt,Trancada: precisa da chave
+PICK_LOCK,Scassina,Pick the lock,Forzar la cerradura,Crocheter,Schloss knacken,Arrombar
+TAKE_BOX,Prendi il box,Take the box,Coger la caja,Prendre la boîte,Display nehmen,Pegar a caixa
+ASK_BOX,Compra un box (%s),Buy a box (%s),Comprar una caja (%s),Acheter une boîte (%s),Ein Display kaufen (%s),Comprar uma caixa (%s)
+DROP_BOX,Butta giù il box,Drop the box in,Tirar la caja,Jeter la boîte,Display einwerfen,Jogar a caixa
+DUFFEL_COUNT,Borsone: %d/%d,Duffel bag: %d/%d,Bolsa de deporte: %d/%d,Grand sac : %d/%d,Sporttasche: %d/%d,Bolsa grande: %d/%d
+LOCKPICK_HINT,[%s] quando la punta è nel verde · muoviti per smettere,[%s] when the tip is in the green · move to stop,[%s] cuando la punta esté en el verde · muévete para parar,[%s] quand la pointe est dans le vert · bouge pour arrêter,[%s] wenn die Spitze im Grünen ist · bewegen zum Aufhören,[%s] quando a ponta estiver no verde · ande para parar
+TIP_OFF_NOTE,Soffiata! %s: la chiave è %s,Tip-off! %s: the key is %s,¡Chivatazo! %s: la llave está %s,Tuyau ! %s : la clé est %s,Tipp! %s: Der Schlüssel ist %s,Dica quente! %s: a chave está %s
+KEY_SPOT_REGISTER,sotto la cassa,under the till,debajo de la caja registradora,sous la caisse,unter der Kasse,embaixo do caixa
+KEY_SPOT_JACKET,nella giacca appesa,in the hanging jacket,en la chaqueta colgada,dans la veste accrochée,in der aufgehängten Jacke,na jaqueta pendurada
+KEY_SPOT_VASE,nel vaso della pianta,in the plant pot,en la maceta,dans le pot de la plante,im Blumentopf,no vaso da planta
+KEY_SPOT_DRAWER,nel cassetto,in the drawer,en el cajón,dans le tiroir,in der Schublade,na gaveta
+KEY_SPOT_DOORMAT,sotto lo zerbino,under the doormat,debajo del felpudo,sous le paillasson,unter der Fußmatte,embaixo do capacho
+WHOLE_SHELF_BOXES,Box · %s,Boxes · %s,Cajas · %s,Boîtes · %s,Displays · %s,Caixas · %s
+OPEN_BOX,Apri un box,Open a box,Abrir una caja,Ouvrir une boîte,Ein Display öffnen,Abrir uma caixa
+BENCH_BOXES,box: %d,boxes: %d,cajas: %d,boîtes : %d,Displays: %d,caixas: %d
+BENCH_ONLY_BOXES,Bustine finite: alzati e apri un box,No packs left: stand up and open a box,No quedan sobres: levántate y abre una caja,Plus de boosters : lève-toi et ouvre une boîte,Keine Packs mehr: steh auf und öffne ein Display,Acabaram os pacotes: levante e abra uma caixa
+LOAD_BOX,Carica un box dal deposito,Load a box from storage,Cargar una caja del depósito,Charger une boîte du dépôt,Ein Display aus dem Lager aufladen,Carregar uma caixa do depósito
+LOAD_BOX_NOTE,[%s] un box,[%s] a box,[%s] una caja,[%s] une boîte,[%s] ein Display,[%s] uma caixa
+DEPART_CONFIRM_BOXES,"A bordo: %d carte, %d bustine e %d box sigillati. Valore stimato: %s. Partire a vendere?","On board: %d cards, %d sealed packs and %d sealed boxes. Estimated value: %s. Go and sell?","A bordo: %d cartas, %d sobres y %d cajas cerrados. Valor estimado: %s. ¿Ir a vender?","À bord : %d cartes, %d boosters et %d boîtes scellés. Valeur estimée : %s. Partir vendre ?","An Bord: %d Karten, %d versiegelte Packs und %d Displays. Geschätzter Wert: %s. Losfahren und verkaufen?","A bordo: %d cartas, %d pacotes e %d caixas lacrados. Valor estimado: %s. Partir para vender?"

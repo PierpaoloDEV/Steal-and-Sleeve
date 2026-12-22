@@ -8,6 +8,8 @@ extends RefCounted
 ## Vende un solo set nuovo (`card_set`, §7.1), lo stesso finché resta al suo livello; dal
 ## livello 2 gli ultimi posti sono lo scaffale "Vecchie edizioni", con un set vecchio diverso
 ## ogni mattina (`old_set`), scelto dal Run.
+## I box (§3.6) stanno in vetrinette chiuse finché oggi non le apri (`cabinet_open`); dov'è la
+## chiave viene da `stock_seed`, come il loro contenuto. I box sono sempre del set nuovo.
 
 ## I richiami sono sempre 3, qualunque sia il livello del negozio (§4.3).
 const MAX_STRIKES := 3
@@ -31,8 +33,13 @@ var stock_seed := 0
 var card_set: CardSetData
 ## Il set dello scaffale Vecchie edizioni di oggi; null se il negozio non ce l'ha.
 var old_set: CardSetData
+## Oggi le vetrinette sono state aperte, con la chiave o col Grimaldello: restano aperte fino a
+## domattina.
+var cabinet_open := false
 
 var _on_shelf := PackedByteArray()
+## I posti delle vetrinette che hanno ancora il box.
+var _boxes := PackedByteArray()
 
 
 func _init(shop_data: ShopData, p_name := "", p_stock_seed := 0) -> void:
@@ -40,6 +47,7 @@ func _init(shop_data: ShopData, p_name := "", p_stock_seed := 0) -> void:
 	shop_name = p_name
 	card_set = data.sold_set()
 	_on_shelf.resize(data.packs)
+	_boxes.resize(data.boxes)
 	restock(p_stock_seed)
 
 
@@ -127,6 +135,40 @@ func put_back(spot: int) -> void:
 	_on_shelf[spot] = 1
 
 
+## Box ancora nelle vetrinette.
+func box_stock() -> int:
+	return _boxes.count(1)
+
+
+## Se il posto `spot` delle vetrinette ha ancora il suo box.
+func has_box(spot: int) -> bool:
+	return spot >= 0 and spot < _boxes.size() and _boxes[spot] == 1
+
+
+## Il primo posto delle vetrinette che ha un box; -1 se sono vuote.
+func first_box() -> int:
+	return _boxes.find(1)
+
+
+## Toglie il box dal posto `spot` e lo restituisce, col contenuto deciso stamattina. Chi chiama
+## ha già controllato `has_box`.
+func take_box(spot: int) -> Box:
+	_boxes[spot] = 0
+	return Box.new(card_set, hash([stock_seed, "box", spot]))
+
+
+## Rimette il box al posto `spot` della vetrinetta.
+func put_back_box(spot: int) -> void:
+	if spot >= 0 and spot < _boxes.size():
+		_boxes[spot] = 1
+
+
+## In quale dei punti di `ShopData.key_spots` è nascosta oggi la chiave (§3.6); -1 se il negozio
+## non ne ha.
+func key_spot() -> int:
+	return -1 if data.key_spots.is_empty() else posmod(hash([stock_seed, "key"]), data.key_spots.size())
+
+
 ## Un richiamo in più (flagrante). False, senza cambiare niente, se sono già tutti presi.
 func add_strike() -> bool:
 	if strikes >= MAX_STRIKES:
@@ -142,6 +184,8 @@ func restock(p_stock_seed: int, p_old_set: CardSetData = null) -> void:
 	stock_seed = p_stock_seed
 	old_set = p_old_set if data.old_edition_packs() > 0 else null
 	_on_shelf.fill(1)
+	_boxes.fill(1)
+	cabinet_open = false
 
 
 ## Il negozio sale al livello di `new_data` (§9.4): più grande, con più scaffali, e vende il
@@ -151,6 +195,7 @@ func level_up(new_data: ShopData, new_set: CardSetData, p_old_set: CardSetData) 
 	data = new_data
 	card_set = new_set
 	_on_shelf.resize(data.packs)
+	_boxes.resize(data.boxes)
 	restock(stock_seed, p_old_set)
 
 
@@ -168,6 +213,8 @@ func to_dict() -> Dictionary:
 		"strikes": strikes,
 		"banned": banned,
 		"on_shelf": "".join(Array(_on_shelf).map(func(b: int) -> String: return str(b))),
+		"boxes": "".join(Array(_boxes).map(func(b: int) -> String: return str(b))),
+		"cabinet_open": cabinet_open,
 		"stock_seed": str(stock_seed),
 		"card_set": card_set.id if card_set != null else "",
 		"old_set": old_set.id if old_set != null else "",
@@ -203,11 +250,21 @@ static func from_reader(saved: SaveReader) -> RunShop:
 		saved.fail()
 	shop.strikes = saved.integer("strikes")
 	shop.banned = saved.boolean("banned")
-	var shelf := saved.text("on_shelf")
-	if shelf.length() != shop._on_shelf.size() or not shelf.replace("0", "").replace("1", "").is_empty() \
-			or shop.strikes < 0 or shop.strikes > MAX_STRIKES:
+	if shop.strikes < 0 or shop.strikes > MAX_STRIKES:
 		saved.fail()
-	else:
-		for i in shelf.length():
-			shop._on_shelf[i] = 1 if shelf[i] == "1" else 0
+	_read_spots(saved, "on_shelf", shop._on_shelf)
+	# I box sono arrivati con le vetrinette: i salvataggi di prima le hanno chiuse e piene.
+	if saved.optional("boxes") != null:
+		_read_spots(saved, "boxes", shop._boxes)
+		shop.cabinet_open = saved.boolean("cabinet_open")
 	return shop
+
+
+## Legge in `spots` una riga di 0 e 1 lunga quanto i posti; se non torna, segna `saved`.
+static func _read_spots(saved: SaveReader, key: String, spots: PackedByteArray) -> void:
+	var line := saved.text(key)
+	if line.length() != spots.size() or not line.replace("0", "").replace("1", "").is_empty():
+		saved.fail()
+		return
+	for i in line.length():
+		spots[i] = 1 if line[i] == "1" else 0

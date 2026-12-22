@@ -250,3 +250,21 @@ func test_the_burst_always_stops_on_a_golden_pack() -> void:
 	await _burst_into([_pack(ultra, true), _pack([R.COMMON, R.COMMON, R.COMMON, R.COMMON,
 			R.UNCOMMON])], R.LEGENDARY)
 	assert_int(_run.deposit.size()).is_equal(1)
+
+
+## Finite le bustine sfuse il tavolo propone di aprire un box (§3.6): dà 12 bustine e la promo.
+func test_the_table_opens_a_box_when_packs_run_out() -> void:
+	await _load(1)
+	_run.deposit_boxes.append(Box.new(CardSets.base_set(), 6))
+	await _frames(1)
+	var table := _use(_bench.get_node("Visual/Table"))
+	assert_str(table.prompt_key).is_equal("OPEN_PACKS")
+	_run.deposit.clear()
+	await _frames(1)
+	assert_bool(table.enabled).is_true()
+	assert_str(table.prompt_key).is_equal("OPEN_BOX")
+	table.interact(_player)
+	assert_array(_run.deposit_boxes).is_empty()
+	assert_int(_run.deposit.size()).is_equal(12)
+	assert_int(_run.tray.size()).is_equal(1)
+	await _until(Workbench.State.TEAR)

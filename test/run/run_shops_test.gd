@@ -207,13 +207,15 @@ func test_whole_shelf_has_a_line_for_the_old_editions() -> void:
 	run.open_shop()
 	run.upgrades[Upgrades.WHOLE_SHELF_ID] = 1
 	var lines := run.whole_shelf_lines(0)
-	assert_int(lines.size()).is_equal(2)
+	# L'ultima è quella dei box (§3.6), dal livello 2.
+	assert_int(lines.size()).is_equal(3)
+	assert_bool(lines[2].boxes).is_true()
 	assert_bool(lines[0].old).is_false()
 	assert_int(lines[0].stock).is_equal(64)
 	assert_bool(lines[1].old).is_true()
 	assert_int(lines[1].stock).is_equal(16)
 	assert_object(lines[1].card_set).is_same(run.shops[0].old_set)
-	var counts: Array[int] = [0, 5]
+	var counts: Array[int] = [0, 5, 0]
 	assert_bool(run.buy_whole_shelf(0, counts)).is_true()
 	assert_int(run.shops[0].stock_of(true)).is_equal(11)
 	assert_int(run.shops[0].stock_of(false)).is_equal(64)

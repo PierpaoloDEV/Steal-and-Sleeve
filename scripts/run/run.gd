@@ -62,6 +62,11 @@ var held_spot: int:
 ## Le bustine pagate che non entravano in tasca e restano nel Carrello (§9.1): si buttano nello
 ## Scivolo con le tasche, e come le tasche si perdono se non rientri in tempo (§3.2).
 var cart_paid: Array[Pack] = []
+## I box che hai con te (§3.6), rubati o comprati: in mano, nel Carrello o, il primo, nascosto nel
+## Borsone (`boxes_in_hand` dice quali si vedono). Non entrano in tasca: si buttano nello Scivolo.
+var boxes: Array[CarriedBox] = []
+## Di quale negozio è la chiave della vetrinetta che hai in mano (§3.6); -1 se non ne hai una.
+var key_shop := -1
 ## I consumabili comprati e non ancora usati (Monetina, Travestimento, §9.1), quanti per id.
 var supplies := {}
 ## Oggi hai già usato il Travestimento: si usa una volta al giorno (§9.1).
@@ -73,6 +78,8 @@ var last_catch_excused := false
 var ejections_today := 0
 ## Il Deposito del retrobottega (§5.1): bustine arrivate dallo Scivolo, senza limiti di spazio.
 var deposit: Array[Pack] = []
+## I box del Deposito, ancora sigillati: restano box finché non se ne apre uno (`open_box`).
+var deposit_boxes: Array[Box] = []
 ## Il vassoio del banco da lavoro (§6.2): le carte delle bustine aperte a mano, in ordine.
 var tray: Array[Card] = []
 ## Il mazzetto (§7.4): le carte prese in mano dal vassoio, tutte insieme e senza limite.
@@ -127,6 +134,7 @@ var bell_rung := false
 ## Bustine buttate oggi nello Scivolo e bustine perse oggi per non essere rientrato in tempo:
 ## le leggerà il resoconto serale (§5.5).
 var packs_home_today := 0
+var boxes_home_today := 0
 var packs_lost_today := 0
 ## Quanto hai pagato oggi al bancone, in centesimi: "Speso al bancone" nel resoconto (§5.5).
 var spent_at_counter_today := 0
@@ -186,6 +194,8 @@ func begin_day() -> void:
 	ejections_today = 0
 	disguise_used_today = false
 	packs_home_today = 0
+	boxes_home_today = 0
+	key_shop = -1
 	packs_lost_today = 0
 	spent_at_counter_today = 0
 	ejected_today.clear()
@@ -204,6 +214,9 @@ func advance_tick() -> void:
 	var earned := fleet.advance_tick(market, has_shipping_hub(), wholesale_bonus())
 	money += earned
 	vehicle_income_since_report += earned
+	# Finite le bustine sfuse, i macchinari aprono un box alla volta (§3.6).
+	if deposit.is_empty() and not deposit_boxes.is_empty() and BackroomSim.wants_packs(layout):
+		open_box()
 	var completed: Array[String] = []
 	BackroomSim.advance(layout, deposit, upgrade_level(Upgrades.UNPACKER_ID),
 			upgrade_level(Upgrades.UNPACKER_SPEED_ID), album, collector_filed, completed, market,
@@ -262,13 +275,14 @@ func is_evening() -> bool:
 	return phase == Phase.EVENING
 
 
-## A tempo scaduto i negozi chiudono (§3.2): la bustina in mano torna sullo scaffale e
-## parte il tempo per rientrare.
+## A tempo scaduto i negozi chiudono (§3.2): la bustina in mano torna sullo scaffale, la chiave
+## al suo posto, e parte il tempo per rientrare. I box, come le tasche, restano con te.
 func close_shops() -> void:
 	if phase != Phase.DAY:
 		return
 	while held != null:
 		put_back_held()
+	put_back_key()
 	bell_rung = true
 	ticks_left = HOMECOMING_TICKS
 	phase = Phase.CLOSING
@@ -313,21 +327,44 @@ func cross_out(task: FirstDay.Task) -> bool:
 
 ## Se lo Scivolo ha qualcosa da svuotare: le tasche, o le bustine pagate nel Carrello.
 func can_empty_pockets() -> bool:
-	return not pockets.is_empty() or not cart_paid.is_empty()
+	return not pockets.is_empty() or not cart_paid.is_empty() or not boxes.is_empty()
 
 
 ## "Svuota tasche" allo Scivolo (§3.4): tutte le bustine in tasca, e quelle pagate nel
-## Carrello, vanno nel Deposito. Restituisce quante ne sono scese.
+## Carrello, vanno nel Deposito, e con loro i box, che restano box. Restituisce quante cose sono
+## scese, bustine e box.
 func empty_pockets() -> int:
-	var count := pockets.size() + cart_paid.size()
+	var packs := pockets.size() + cart_paid.size()
+	var count := packs + boxes.size()
 	deposit.append_array(pockets)
 	deposit.append_array(cart_paid)
 	pockets.clear()
 	cart_paid.clear()
-	packs_home_today += count
+	for carried in boxes:
+		deposit_boxes.append(carried.box)
+	packs_home_today += packs
+	boxes_home_today += boxes.size()
+	boxes.clear()
 	if count > 0 and first_day_here() != null:
 		first_day_here().release_clock()
 	return count
+
+
+## Apre il primo box del Deposito (§3.6): le sue 12 bustine si aggiungono a quelle sfuse e la
+## carta promo va nel vassoio. False, senza cambiare niente, se non ce ne sono.
+func open_box() -> bool:
+	if deposit_boxes.is_empty():
+		return false
+	var box: Box = deposit_boxes.pop_front()
+	deposit.append_array(box.packs())
+	tray.append(box.promo())
+	return true
+
+
+## Se al banco si può aprire un box adesso: di sera, finite le bustine sfuse. Prima no, così i
+## box da vendere sigillati non si aprono per sbaglio.
+func can_open_box() -> bool:
+	return is_evening() and deposit.is_empty() and not deposit_boxes.is_empty()
 
 
 ## Se al banco da lavoro si possono aprire bustine adesso: di sera (di giorno nel tuo
@@ -438,6 +475,21 @@ func load_deposit_pack(index := -1) -> bool:
 	if not can_load_vehicle(index) or deposit.is_empty():
 		return false
 	vehicle_at(index).packs.append(deposit.pop_front())
+	return true
+
+
+## Se sul veicolo `index` si può caricare un box del Deposito: servono `Vehicle.BOX_SLOTS` posti.
+func can_load_box(index := -1) -> bool:
+	return can_load_vehicle(index) and not deposit_boxes.is_empty() \
+			and vehicle_at(index).free_slots() >= Vehicle.BOX_SLOTS
+
+
+## Carica sul veicolo `index` il primo box del Deposito, da vendere sigillato (§5.2). False,
+## senza cambiare niente, se non si può.
+func load_deposit_box(index := -1) -> bool:
+	if not can_load_box(index):
+		return false
+	vehicle_at(index).boxes.append(deposit_boxes.pop_front())
 	return true
 
 
@@ -924,6 +976,173 @@ func steal_pack(shop: int, spot: int) -> bool:
 	return true
 
 
+# --- box, chiave e vetrinetta (§3.6) ------------------------------------------------------
+
+## I box che si vedono: tutti, tranne quelli che stanno nel Borsone (§9.1). Si nascondono prima
+## quelli non pagati, che sono quelli che scottano.
+func boxes_in_hand() -> Array[CarriedBox]:
+	var room := Perks.hidden_boxes(self)
+	var out: Array[CarriedBox] = boxes.duplicate()
+	for paid in [false, true]:
+		for carried in boxes:
+			if room > 0 and carried.box.paid == paid:
+				out.erase(carried)
+				room -= 1
+	return out
+
+
+## I box non pagati del negozio `shop` che hai in vista: se un commesso li vede è flagrante, e al
+## bancone si pagano.
+func unpaid_boxes(shop: int) -> Array[CarriedBox]:
+	return boxes_in_hand().filter(func(c: CarriedBox) -> bool: return not c.box.paid and c.shop == shop)
+
+
+## Quante cose hai in mano o nel Carrello: bustine, box in vista e chiave.
+func hands_used() -> int:
+	return held_items.size() + cart_paid.size() + boxes_in_hand().size() + int(key_shop >= 0)
+
+
+## Se il negozio `shop` è aperto per te.
+func _open_for_you(shop: int) -> bool:
+	return shop >= 0 and shop < shops.size() and not shops[shop].banned and shops_open()
+
+
+## Se quello che hai in mano non viene da un altro negozio: il Carrello è di un negozio solo.
+func _same_shop(shop: int) -> bool:
+	return (held_items.is_empty() or held_shop == shop) \
+			and boxes_in_hand().all(func(c: CarriedBox) -> bool: return c.box.paid or c.shop == shop)
+
+
+## Se nel negozio `shop` si può prendere adesso la chiave dal punto `spot`: è lì, le vetrinette
+## sono ancora chiuse e hai una mano libera.
+func can_take_key(shop: int, spot: int) -> bool:
+	return _open_for_you(shop) and spot >= 0 and shops[shop].key_spot() == spot \
+			and not shops[shop].cabinet_open and hands_used() < Perks.hands(self)
+
+
+## Rubata la chiave della vetrinetta (§3.6): resta in mano. False se non si può.
+func take_key(shop: int, spot: int) -> bool:
+	if not can_take_key(shop, spot):
+		return false
+	key_shop = shop
+	return true
+
+
+## Rimette la chiave che hai in mano dove l'hai trovata. False se non ne hai.
+func put_back_key() -> bool:
+	if key_shop < 0:
+		return false
+	key_shop = -1
+	return true
+
+
+## Se con la chiave in mano si aprono adesso le vetrinette del negozio `shop`.
+func can_unlock(shop: int) -> bool:
+	return _open_for_you(shop) and key_shop == shop and not shops[shop].cabinet_open
+
+
+## Apre le vetrinette con la chiave, che resta nella serratura: la mano è di nuovo libera.
+func unlock_cabinet(shop: int) -> bool:
+	if not can_unlock(shop):
+		return false
+	shops[shop].cabinet_open = true
+	key_shop = -1
+	return true
+
+
+## Se le vetrinette del negozio `shop` si possono scassinare adesso col Grimaldello (§9.1): sono
+## chiuse, c'è qualcosa dentro e hai una mano libera.
+func can_pick_lock(shop: int) -> bool:
+	return Perks.has_lockpick(self) and _open_for_you(shop) and not shops[shop].cabinet_open \
+			and shops[shop].box_stock() > 0 and hands_used() < Perks.hands(self)
+
+
+## Le vetrinette sono scassinate (il minigioco lo fa la scena): si aprono senza chiave.
+func pick_lock(shop: int) -> bool:
+	if not can_pick_lock(shop):
+		return false
+	shops[shop].cabinet_open = true
+	return true
+
+
+## Se il box al posto `spot` del negozio `shop` si può prendere adesso: la vetrinetta è aperta e
+## c'è posto in mano, nel Carrello o nel Borsone.
+func can_take_box(shop: int, spot: int) -> bool:
+	if not _open_for_you(shop) or not shops[shop].cabinet_open or not shops[shop].has_box(spot) \
+			or key_shop >= 0:
+		return false
+	# Il Borsone vuoto prende il box anche a mani occupate.
+	if boxes.size() < Perks.hidden_boxes(self):
+		return true
+	return hands_used() < Perks.hands(self) and _same_shop(shop)
+
+
+## Prende il box dalla vetrinetta: finché non lo paghi, chi ti vede con lui in mano ti coglie in
+## flagrante. False, senza cambiare niente, se non si può.
+func take_box(shop: int, spot: int) -> bool:
+	if not can_take_box(shop, spot):
+		return false
+	boxes.append(CarriedBox.new(shops[shop].take_box(spot), shop, spot))
+	return true
+
+
+## Rimette nella vetrinetta l'ultimo box non pagato del negozio `shop`: prima quelli in vista, poi
+## quello nel Borsone. False se non ne hai.
+func put_back_box(shop: int) -> bool:
+	var mine := unpaid_boxes(shop)
+	if mine.is_empty():
+		mine = boxes.filter(func(c: CarriedBox) -> bool: return not c.box.paid and c.shop == shop)
+	if mine.is_empty():
+		return false
+	_return_box(mine.back())
+	return true
+
+
+func _return_box(carried: CarriedBox) -> void:
+	boxes.erase(carried)
+	shops[carried.shop].put_back_box(carried.spot)
+
+
+## Quanto costa un box al bancone del negozio `shop` adesso, in centesimi, già scontato.
+func box_price_at(shop: int) -> int:
+	return Perks.counter_price(self, shops[shop].data.box_price())
+
+
+## Se si può chiedere un box al commesso (§3.6): ce n'è uno, bastano i soldi e hai una mano libera.
+## La vetrinetta può restare chiusa: la apre lui.
+func can_ask_box(shop: int) -> bool:
+	return _open_for_you(shop) and shops[shop].box_stock() > 0 and hands_used() < Perks.hands(self) \
+			and money >= box_price_at(shop)
+
+
+## Compra un box chiedendolo al commesso: si paga subito e arriva in mano col segno "comprata".
+## False, senza cambiare niente, se non si può.
+func ask_box(shop: int) -> bool:
+	if not can_ask_box(shop):
+		return false
+	var price := box_price_at(shop)
+	money -= price
+	spent_at_counter_today += price
+	var spot := shops[shop].first_box()
+	var box := shops[shop].take_box(spot)
+	box.paid = true
+	boxes.append(CarriedBox.new(box, shop, spot))
+	return true
+
+
+## Di quale negozio la Soffiata dice oggi dov'è la chiave (§9.3): uno a caso tra quelli coi box,
+## lo stesso per tutta la giornata. -1 senza Soffiata, se nessuno ha box o se non serve più
+## (vetrinette aperte, negozio chiuso per te).
+func tipped_shop() -> int:
+	if not Perks.has_tip_off(self) or not shops_open():
+		return -1
+	var choices := range(shops.size()).filter(func(i: int) -> bool: return shops[i].key_spot() >= 0)
+	if choices.is_empty():
+		return -1
+	var shop: int = choices[posmod(hash([game_seed, day, "tip"]), choices.size())]
+	return -1 if shops[shop].cabinet_open or shops[shop].banned else shop
+
+
 ## Se la bustina al posto `spot` del negozio `shop` si può afferrare per comprarla: c'è, il
 ## negozio è aperto per te e hai una mano libera (dieci col Carrello, tutte dello stesso
 ## negozio). Senza Carrello serve anche un posto in tasca, dove finirà pagata.
@@ -931,9 +1150,7 @@ func can_grab(shop: int, spot: int) -> bool:
 	if shop < 0 or shop >= shops.size() or not shops[shop].has_pack(spot) or shops[shop].banned \
 			or not shops_open():
 		return false
-	if held_items.size() + cart_paid.size() >= Perks.hands(self):
-		return false
-	if not held_items.is_empty() and held_shop != shop:
+	if hands_used() >= Perks.hands(self) or not _same_shop(shop):
 		return false
 	return Perks.hands(self) > 1 or not pockets_full()
 
@@ -972,24 +1189,33 @@ func spot_price(shop: int, spot: int) -> int:
 	return Perks.counter_price(self, shops[shop].price_at(spot))
 
 
-## Quanto costano al bancone le bustine in mano, in centesimi, già scontate; 0 a mani vuote.
+## Se al bancone del negozio `shop` c'è qualcosa da pagare: bustine o box in mano.
+func has_to_pay(shop: int) -> bool:
+	return (held != null and held_shop == shop) or not unpaid_boxes(shop).is_empty()
+
+
+## Quanto costano al bancone le bustine e i box in mano, in centesimi, già scontati; 0 a mani
+## vuote.
 func held_price() -> int:
 	var total := 0
+	for carried in boxes_in_hand():
+		if not carried.box.paid:
+			total += box_price_at(carried.shop)
 	for item in held_items:
 		total += spot_price(item.shop, item.spot)
 	return total
 
 
-## Se al bancone del negozio `shop` si possono pagare adesso le bustine in mano: ci sono i
+## Se al bancone del negozio `shop` si può pagare adesso quello che hai in mano: ci sono i
 ## soldi, e un posto dove metterle (in tasca o, col Carrello, nel Carrello).
 func can_pay(shop: int) -> bool:
-	if held_items.is_empty() or held_shop != shop or money < held_price():
+	if not has_to_pay(shop) or money < held_price():
 		return false
 	return Perks.hands(self) > 1 or pockets.size() + held_items.size() <= pocket_slots
 
 
 ## Paga al bancone (SPEC §3.5 A): scala i soldi e le bustine vanno in tasca col segno
-## "comprata"; quelle che non ci stanno restano nel Carrello. Restituisce false, senza cambiare
+## "comprata"; quelle che non ci stanno restano nel Carrello, i box restano in mano, pagati. Restituisce false, senza cambiare
 ## niente, se non si può: senza soldi non si paga.
 func pay_held(shop: int) -> bool:
 	if not can_pay(shop):
@@ -1004,12 +1230,14 @@ func pay_held(shop: int) -> bool:
 		else:
 			pockets.append(item.pack)
 	held_items.clear()
+	for carried in unpaid_boxes(shop):
+		carried.box.paid = true
 	return true
 
 
 ## Le file di Tutto lo scaffale nel negozio `shop` (§3.5): una per set esposto (il set nuovo e,
 ## dal livello 2, le Vecchie edizioni), con quante bustine ci sono e quanto costa l'una adesso.
-## I box arriveranno con le vetrinette.
+## Se il negozio vende box c'è anche la loro fila, l'ultima.
 func whole_shelf_lines(shop: int) -> Array[WholeShelfLine]:
 	var lines: Array[WholeShelfLine] = []
 	var here := shops[shop]
@@ -1023,6 +1251,13 @@ func whole_shelf_lines(shop: int) -> Array[WholeShelfLine]:
 		line.unit_price = Perks.counter_price(self, line.card_set.pack_price() if old \
 				else here.data.pack_price)
 		lines.append(line)
+	if here.data.boxes > 0:
+		var line := WholeShelfLine.new()
+		line.boxes = true
+		line.card_set = here.card_set
+		line.stock = here.box_stock()
+		line.unit_price = box_price_at(shop)
+		lines.append(line)
 	return lines
 
 
@@ -1030,7 +1265,8 @@ func whole_shelf_lines(shop: int) -> Array[WholeShelfLine]:
 ## negozio è aperto per te e hai le mani libere.
 func can_whole_shelf(shop: int) -> bool:
 	return upgrade_level(Upgrades.WHOLE_SHELF_ID) > 0 and shop >= 0 and shop < shops.size() \
-			and not shops[shop].banned and shops_open() and held_items.is_empty()
+			and not shops[shop].banned and shops_open() and held_items.is_empty() \
+			and unpaid_boxes(shop).is_empty()
 
 
 ## Fin dove arriva il cursore della fila `line` di Tutto lo scaffale: quante bustine ci sono,
@@ -1071,6 +1307,12 @@ func buy_whole_shelf(shop: int, counts: Array[int]) -> bool:
 	money -= total
 	spent_at_counter_today += total
 	for l in counts.size():
+		if lines[l].boxes:
+			for i in counts[l]:
+				var box := shops[shop].take_box(shops[shop].first_box())
+				box.paid = true
+				deposit_boxes.append(box)
+			continue
 		var spots := shops[shop].filled_spots_of(lines[l].old)
 		for i in counts[l]:
 			var pick := rng.randi_range(i, spots.size() - 1)
@@ -1086,10 +1328,16 @@ func buy_whole_shelf(shop: int, counts: Array[int]) -> bool:
 ## Le bustine in tasca restano tue; quella che stavi rubando non ha mai lasciato lo
 ## scaffale. Al terzo richiamo sei cacciato: il negozio resta chiuso per te fino a fine
 ## giornata, né rubare né comprare, e la bustina afferrata per comprarla torna sullo scaffale.
-## Restituisce false, senza cambiare niente, se i richiami sono già tutti presi.
+## I box non pagati che avevi in mano tornano nella vetrinetta, anche se te la cavi con lo
+## Scontrino falso; quello nel Borsone resta tuo.
+## Restituisce false, senza dare richiami, se sono già tutti presi.
 func catch_red_handed(shop: int) -> bool:
 	last_catch_excused = false
-	if shop < 0 or shop >= shops.size() or shops[shop].strikes >= RunShop.MAX_STRIKES:
+	if shop < 0 or shop >= shops.size():
+		return false
+	for carried in unpaid_boxes(shop):
+		_return_box(carried)
+	if shops[shop].strikes >= RunShop.MAX_STRIKES:
 		return false
 	# Lo Scontrino falso (§9.1): una volta su due te la cavi senza richiamo.
 	if Perks.receipt_chance(self) > 0.0 and rng.randf() < Perks.receipt_chance(self):
@@ -1104,6 +1352,8 @@ func catch_red_handed(shop: int) -> bool:
 		ejected_today.append(shop)
 		while held != null and held_shop == shop:
 			put_back_held()
+		if key_shop == shop:
+			put_back_key()
 	return true
 
 
@@ -1131,6 +1381,10 @@ func to_dict() -> Dictionary:
 		"shops": shops.map(func(s: RunShop) -> Dictionary: return s.to_dict()),
 		"held_items": held_items.map(func(h: HeldItem) -> Dictionary: return h.to_dict()),
 		"cart_paid": cart_paid.map(func(p: Pack) -> Dictionary: return p.to_dict()),
+		"boxes": boxes.map(func(c: CarriedBox) -> Dictionary: return c.to_dict()),
+		"key_shop": key_shop,
+		"deposit_boxes": deposit_boxes.map(func(b: Box) -> Dictionary: return b.to_dict()),
+		"boxes_home_today": boxes_home_today,
 		"supplies": supplies.duplicate(),
 		"disguise_used_today": disguise_used_today,
 		"ejections_today": ejections_today,
@@ -1292,6 +1546,15 @@ static func from_dict(source: Variant) -> Run:
 		run.held_items.append(old)
 	for item: Variant in _optional_list(data, "cart_paid"):
 		run.cart_paid.append(Pack.from_reader(data.child(item)))
+	# I box sono arrivati con le vetrinette: i salvataggi di prima non ne hanno.
+	for item: Variant in _optional_list(data, "boxes"):
+		run.boxes.append(CarriedBox.from_reader(data.child(item)))
+	for item: Variant in _optional_list(data, "deposit_boxes"):
+		run.deposit_boxes.append(Box.from_reader(data.child(item)))
+	if data.optional("key_shop") != null:
+		run.key_shop = data.integer("key_shop")
+	if data.optional("boxes_home_today") != null:
+		run.boxes_home_today = data.integer("boxes_home_today")
 	var saved_supplies: Variant = data.optional("supplies")
 	if saved_supplies is Dictionary:
 		for id: Variant in saved_supplies:
@@ -1332,6 +1595,10 @@ static func from_dict(source: Variant) -> Run:
 	for item in run.held_items:
 		if item.shop < 0 or item.shop >= run.shops.size() or item.shop != run.held_shop:
 			return null
+	if run.key_shop < -1 or run.key_shop >= run.shops.size() or run.boxes_home_today < 0 \
+			or run.boxes.any(func(c: CarriedBox) -> bool:
+				return c.shop < 0 or c.shop >= run.shops.size() or c.spot < 0):
+		return null
 	if run.ejected_today.any(func(i: int) -> bool: return i < 0 or i >= run.shops.size()):
 		return null
 	return run
@@ -1344,13 +1611,14 @@ static func _optional_list(data: SaveReader, key: String) -> Array:
 
 
 func _hands_free_for(shop: int, spot: int) -> bool:
-	return held == null and shop >= 0 and shop < shops.size() and shops[shop].has_pack(spot) \
+	return held == null and key_shop < 0 and boxes_in_hand().is_empty() and shop >= 0 and shop < shops.size() and shops[shop].has_pack(spot) \
 			and not pockets_full() and not shops[shop].banned and shops_open()
 
 
-## Non sei rientrato in tempo (§3.2): ciò che hai in tasca è perso e comincia la sera.
+## Non sei rientrato in tempo (§3.2): ciò che hai in tasca e i box sono persi e comincia la sera.
 func _stranded() -> void:
-	packs_lost_today += pockets.size() + cart_paid.size()
+	packs_lost_today += pockets.size() + cart_paid.size() + boxes.size() * Box.PACKS
+	boxes.clear()
 	pockets.clear()
 	cart_paid.clear()
 	_begin_evening()
@@ -1373,6 +1641,7 @@ func _make_report() -> DayReport:
 	var out := DayReport.new()
 	out.day = day
 	out.packs_home = packs_home_today
+	out.boxes_home = boxes_home_today
 	out.spent_at_counter = spent_at_counter_today
 	out.vehicle_income = vehicle_income_since_report
 	vehicle_income_since_report = 0

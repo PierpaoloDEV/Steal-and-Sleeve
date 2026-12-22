@@ -119,3 +119,32 @@ func test_the_flip_sign_question_still_opens_the_shop() -> void:
 	_city.confirm.answer(true)
 	await _frames(1)
 	assert_int(_run.phase).is_equal(Run.Phase.DAY)
+
+
+## I box si caricano sigillati (§3.6): con F finché ci sono bustine sfuse, poi con E.
+func test_the_bed_loads_sealed_boxes() -> void:
+	await _load(1)
+	for i in 2:
+		_run.deposit_boxes.append(Box.new(CardSets.base_set(), i))
+	await _frames(1)
+	var bed := _garage.pickup.get_node("Bed")
+	var main := _use("Bed", "LoadBox")
+	var too := _use("Bed", "LoadBoxToo")
+	assert_bool(main.enabled).is_false()
+	assert_bool(too.enabled).is_true()
+	assert_str(_use("Bed", "LoadPack").prompt_note.call()).is_not_empty()
+	too.interact(_player)
+	_run.load_deposit_pack()
+	await _frames(1)
+	assert_bool(too.enabled).is_false()
+	assert_object(Interactable.find_on(bed)).is_same(main)
+	main.interact(_player)
+	await _frames(1)
+	assert_str(_garage.status_text()).is_equal("11/40")
+	_use("Cab", "Depart").interact(_player)
+	await _frames(1)
+	assert_str(_city.confirm.shown_text()).contains(tr("DEPART_CONFIRM_BOXES").split("%s")[0] % [0, 1, 2])
+	_city.confirm.answer(true)
+	await _frames(1)
+	# Una bustina al 40% e due box al 45% di 40 €.
+	assert_int(_run.money).is_equal(160 + 2 * 1800)

@@ -307,12 +307,13 @@ Radar e clienti (+30%) aiutano ancora.
 L'esito dipende da chi ti vede **durante** la barra di furto (vedi §4).
 
 ### 3.6 Box (merce di valore)
-- Un **box** contiene **12 bustine** dello stesso set, più una "carta promo" garantita. È un **bonus**, non una tappa obbligata: chi ne ruba circa uno al giorno arriva al retrobottega 3 un paio di giorni prima di chi li ignora, e con l'aspiratore contano sempre meno.
+- Un **box** contiene **12 bustine** dello stesso set, più una "carta promo" garantita (una Non comune del set, sempre olografica). È un **bonus**, non una tappa obbligata: chi ne ruba circa uno al giorno arriva al retrobottega 3 un paio di giorni prima di chi li ignora, e con l'aspiratore contano sempre meno.
 - I box sono in una **vetrinetta chiusa a chiave** (o dietro al bancone nei negozi potenziati).
-- La **chiave** è nascosta nel negozio, in uno tra 3–5 punti scelti a caso ogni giornata (cassetto, retrobottega, sotto il registratore, giacca del commesso appesa, vaso…). Prenderla è a sua volta un furto (stessa meccanica, ma più lenta).
-- Il box **non entra in tasca**: lo porti in mano, ingombrante (velocità −40%). Se un commesso ti vede col box in mano non pagato → flagrante.
+- La **chiave** è nascosta nel negozio, in uno tra 3–5 punti scelti a caso ogni giornata (cassetto, retrobottega, sotto il registratore, giacca del commesso appesa, vaso…). Prenderla è a sua volta un furto (stessa meccanica, ma 2,5 volte più lenta) e la chiave si tiene in mano fino alla vetrinetta, che poi resta aperta fino a sera. I punti di ogni livello sono in `ShopData.key_spots`.
+- Il box **non entra in tasca**: lo porti in mano, ingombrante (velocità −40%). Se un commesso ti vede col box in mano non pagato → flagrante, e il box torna nella vetrinetta. Con F, nel suo negozio, lo rimetti a posto.
+- Nello Scivolo resta un box: nel Deposito si apre al banco quando sono finite le bustine sfuse, o lo aprono i macchinari quando ne vogliono una e non ce ne sono più; sigillato si carica sul veicolo.
 - Il potenziamento "Borsone" permette di nascondere 1 box.
-- Il box si può anche **comprare**: lo porti al bancone dopo aver aperto la vetrinetta, oppure lo chiedi al commesso (prezzo pieno).
+- Il box si può anche **comprare**: lo porti al bancone dopo aver aperto la vetrinetta, oppure lo chiedi al commesso (prezzo pieno), che apre lui: è il modo sicuro, perché portarlo al bancone non pagato è comunque flagrante se ti vede.
 
 ### 3.7 Scorte dei negozi
 Ogni negozio ha una **scorta finita** di bustine e box, che si **rifornisce ogni mattina**. Potenziare un negozio lo rende più grande, con più scaffali, più merce e set più costosi (§7.1):
@@ -1390,7 +1391,7 @@ Tutto ciò che si compra la sera passa da un solo oggetto, il **tablet** dei Pez
 | **Carrello della spesa** | trasporti fino a **10** oggetti fisici (da comprare o box) alla volta, tutti dello stesso negozio; al bancone si pagano insieme, vanno in tasca finché c'è posto e il resto resta nel carrello, che si svuota nello Scivolo con le tasche (e si perde come loro se non rientri in tempo); è ciò che rende sostenibile giocare comprando (§3.5) |
 | **Monetina** (consumabile) | la lanci (**T**) dove guardi, fino a 10 m: i commessi entro 12 m si girano verso il rumore per 3 s |
 | **Travestimento** (consumabile) | rientri in un negozio da cui sei stato cacciato, richiami azzerati (1 volta al giorno): "[E] Travestiti" sulla porta chiusa |
-| **Grimaldello** | apri le vetrinette senza chiave (minigioco breve, rumoroso) |
+| **Grimaldello** | apri le vetrinette senza chiave (minigioco breve, rumoroso: tre colpi a tempo, quelli giusti si sentono a 4 m, quelli sbagliati a 12) |
 | **Parlantina** (3 livelli) | −10% per livello sugli acquisti al bancone |
 | **Tutto lo scaffale** | compri al bancone quante bustine e box vuoi in un colpo solo, consegnati allo Scivolo (§3.5) |
 | **Scontrino falso** | se ti beccano in flagrante, 50% di chance di cavartela senza richiamo |
@@ -1938,6 +1939,10 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `home/visual/backroom_l<n>.tscn` | la stanza del retrobottega di livello n, grande quanto `Backroom.size` (§6.1), col garage dietro il muro di fondo; origine al centro del muro di mezzo, si allunga verso -Z | `LeftWall`, `RightWall`, `BackWall` (col garage dentro) i muri che si spostano all'espansione, e `FrontWallLeft`/`FrontWallRight` dove la stanza è più larga del locale; oltre il 6 il codice allunga la stanza del Capannone (`Backroom.build`); `BackWall/Garage/GarageSpot` il veicolo, con `Twin0`/`Twin1` dove stanno i due gemelli col Secondo veicolo; `GarageMin`/`GarageMax`; `InteriorMin`/`InteriorMax` |
 | `home/visual/pickup.tscn`, `van.tscn`, `truck.tscn`, `semi.tscn`, `helicopter.tscn`, `ufo.tscn`, `spaceship.tscn` | i veicoli della scala (§5.2), uno per tier; la cabina guarda -Z, il carico +Z verso il varco; larghi al massimo metà garage, così due gemelli stanno affiancati. Il Tir sporge dalla saracinesca | `Cab`, `Bed`, `Bed/Cargo` (il carico, che il codice alza tenendo fermo il fondo), `StatusSpot` il cartellino; `Rotor` (elicottero), `Beam` (UFO) e `Flame` (Astronave) per la partenza |
 | `city/visual/old_editions_sign.tscn` | la targa "Vecchie edizioni" in cima al primo scaffale delle Vecchie edizioni (§7.1) | `Words` |
+| `city/visual/cabinet.tscn` | la vetrinetta chiusa a chiave dei box (§3.6), con l'ingombro di uno scaffale | `Door`, `Door/Lock`, `BoxSpot0`…`BoxSpot3` |
+| `city/visual/box.tscn` | un box da 12 bustine, nella vetrinetta e in mano | `Mesh` |
+| `city/visual/key.tscn` | la chiave della vetrinetta | `Mesh` |
+| `city/visual/key_spot_*.tscn` | i nascondigli della chiave: cassa, giacca, vaso, cassetto, zerbino | `KeySpot` |
 | `home/visual/chute.tscn` | lo Scivolo con la sua collisione | — |
 | `home/visual/sign.tscn` | il Cartello APERTO/CHIUSO, con le due facce ai lati della vetrina | `Inside`, `Outside` (le scritte che cambia il codice) |
 | `ui/visual/card_face.tscn` | la faccia della carta (512×716, script `CardFace`): fondo del colore della rarità, cornice dell'illustrazione nello stile del set, scritte, simbolo del tipo, stelle; la fotografa `CardArt` | `Art` (l'illustrazione), `ArtBlank`, `Frame` (una cornice per stile: `Classic`, `Comic`, `Pixel`, `Neon` con `Neon/Tube` del colore della rarità, `Museum`, `Sketch`), `Name`, `Type` (`Ring`, `Disc`, `Glyph0`…`Glyph5`), `Stats/Attack/Value`, `Stats/Defense/Value`, `Stars`, `BigStars` (Full art), `Number`, `Title`; `FullArtStatsSpot` (`Marker2D`) dove scendono le statistiche nelle Full art |

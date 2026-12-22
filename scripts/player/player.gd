@@ -15,6 +15,8 @@ signal hold_changed(fraction: float)
 
 ## Il gruppo in cui si trova il giocatore.
 const GROUP := &"player"
+## Chi riprende ciò che il giocatore posa con F (i negozi): `put_down(player)`.
+const PUT_DOWN_GROUP := &"put_down"
 const WALK_SPEED := 4.0
 const SPRINT_SPEED := 7.0
 ## Accovacciati si va a metà della camminata (§10.1).
@@ -41,6 +43,8 @@ var is_crouching := false
 var is_sprinting := false
 ## Mentre una scena lo muove (la cacciata, §4.2): niente passi, sguardo né interazioni.
 var locked := false
+## Sta scassinando una vetrinetta col Grimaldello (§9.1): chi lo vede lo vede rubare.
+var picking := false
 ## Il mouse resta libero per un pannello che si usa camminando (il tablet, §9.0): niente
 ## sguardo, e un clic non lo ricattura.
 var cursor_free := false
@@ -104,7 +108,7 @@ func eyes() -> Vector3:
 
 ## Se sta rubando: la barra del furto sulla bustina mirata si sta riempiendo.
 func is_stealing() -> bool:
-	return focused != null and focused.is_theft and hold.fraction(focused.hold_seconds) > 0.0
+	return picking or focused != null and focused.is_theft and hold.fraction(focused.hold_seconds) > 0.0
 
 
 ## Se sta guardando una bustina senza rubarla, come un cliente (il Curioso si calma, §4.4).
@@ -119,9 +123,10 @@ func cancel_steal() -> void:
 	_show_hold(0.0)
 
 
-## La velocità a terra in questo istante, in m/s: le Scarpe la alzano (§9.1.1).
+## La velocità a terra in questo istante, in m/s: le Scarpe la alzano (§9.1.1), un box in mano la
+## abbassa (§3.6).
 func current_speed() -> float:
-	var shoes := Perks.speed_factor(Game.run)
+	var shoes := Perks.speed_factor(Game.run) * Perks.load_factor(Game.run)
 	if is_crouching:
 		return WALK_SPEED * CROUCH_SPEED_FACTOR * shoes
 	return (SPRINT_SPEED if is_sprinting else WALK_SPEED) * shoes
@@ -181,6 +186,7 @@ func lock() -> void:
 ## Ridà i comandi al giocatore.
 func unlock() -> void:
 	locked = false
+	picking = false
 	hold.retarget(true)
 
 
@@ -263,7 +269,7 @@ func _update_focus() -> void:
 	var collider: Object = _ray.get_collider() if _ray.is_colliding() else null
 	var far := collider != null and _ray.get_collision_point().distance_to(_ray.global_position) > REACH
 	var hit := Interactable.find_on(collider)
-	if far and hit != null and not hit.is_theft:
+	if far and hit != null and (not hit.is_theft or hit.by_hand):
 		hit = null
 	_hidden.clear()
 	for interactable in Interactable.all_on(collider):
@@ -305,14 +311,15 @@ func _update_use(delta: float) -> void:
 
 
 ## Le azioni senza prompt si usano premendo il loro tasto. F a vuoto rimette giù la bustina
-## in mano: con una bustina in mano non se ne afferrano altre, quindi F non fa le due cose.
+## in mano, o la chiave e il box nel loro negozio: con una bustina in mano non se ne afferrano altre, quindi F non fa le due cose.
 func _update_hidden_use() -> void:
 	for target in _hidden:
 		if target.hold_seconds <= 0.0 and Input.is_action_just_pressed(target.input_action):
 			target.interact(self)
 			return
 	if Input.is_action_just_pressed("grab") and Game.run != null:
-		Game.run.put_back_held()
+		if not Game.run.put_back_held():
+			get_tree().call_group(PUT_DOWN_GROUP, &"put_down", self)
 
 
 func _show_hold(fraction: float) -> void:
