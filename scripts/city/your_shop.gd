@@ -19,6 +19,8 @@ extends Node3D
 ##   attaccato al muro di fondo; banco e leggio stanno contro il muro di mezzo e restano dove sono.
 ## - Il **locale che vende** (§5.4, `YourShopFloor`): gli espositori del livello del negozio, lo
 ##   Scaffale sigillati, il tuo commesso al bancone e i clienti che entrano a comprare.
+## - L'**asta illegale** (§5.4, `AuctionStage`): certe sere, prima del resoconto, tre incappucciati
+##   si contendono al bancone la carta più cara rimasta in mostra.
 ## - Il **Cartello** sulla vetrina (§2): dice APERTO di giorno e CHIUSO dalla chiusura in poi.
 ##   Di sera lo si gira su APERTO, dopo una conferma che chiede la città (`open_requested`).
 ## Di giorno nel tuo negozio si può usare solo lo Scivolo; tutto il resto è della sera e
@@ -58,6 +60,8 @@ var backroom_level := 0
 var builder: BackroomBuilder
 ## Il locale quando vende (§5.4, `YourShopFloor`): espositori, commesso e clienti.
 var floor_shop: YourShopFloor
+## La scena dell'asta illegale (§5.4).
+var auction_stage: AuctionStage
 
 var _building: Node3D
 ## Gli angoli opposti dello spazio dentro i muri, nello spazio di questo nodo.
@@ -87,6 +91,7 @@ func setup(p_run: Run) -> void:
 	_build_garage()
 	_build_builder()
 	_build_floor()
+	_build_auction_stage()
 	_sync()
 
 
@@ -244,6 +249,19 @@ func _build_floor() -> void:
 	floor_shop.name = "Floor"
 	add_child(floor_shop)
 	floor_shop.setup(run, _building)
+
+
+func _build_auction_stage() -> void:
+	auction_stage = AuctionStage.new()
+	auction_stage.name = "AuctionStage"
+	add_child(auction_stage)
+	auction_stage.setup(_building)
+
+
+## Recita l'asta illegale di stasera; alla fine `auction_stage` dice `finished`.
+func play_auction() -> void:
+	floor_shop.send_customers_away()
+	auction_stage.play(run.auction)
 
 
 ## Il costruttore del retrobottega: sta dove sta la stanza (`BackroomSpot`), così le celle

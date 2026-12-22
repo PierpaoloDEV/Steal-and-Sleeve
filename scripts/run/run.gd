@@ -148,6 +148,11 @@ var best_day_total := 0
 ## Il resoconto della giornata appena finita, dall'inizio della sera finché lo scontrino non
 ## viene strappato (`close_report`); null se non ce n'è uno da leggere.
 var report: DayReport = null
+## L'asta illegale di stasera (§5.4), decisa a inizio sera e da guardare prima del resoconto; null
+## se non c'è o è già finita (`close_auction`).
+var auction: IllegalAuction = null
+## Il giorno dell'ultima asta illegale; 0 se non ce n'è mai stata una.
+var last_auction_day := 0
 ## Il seed della partita e il generatore casuale che ne viene (§12.2, §12.4): tutta la
 ## casualità passa da `rng`, così ricaricare non cambia la fortuna.
 var game_seed := 0
@@ -305,6 +310,7 @@ func arrive_home() -> void:
 func open_shop() -> bool:
 	if phase != Phase.EVENING:
 		return false
+	close_auction()
 	day += 1
 	# La Segreta garantita vale solo la prima sera (§2.2).
 	if first_day != null:
@@ -1463,6 +1469,8 @@ func to_dict() -> Dictionary:
 		"best_packs_home": best_packs_home,
 		"best_day_total": best_day_total,
 		"report": report.to_dict() if report != null else null,
+		"auction": auction.to_dict() if auction != null else null,
+		"last_auction_day": last_auction_day,
 		"seed": str(game_seed),
 		"rng_state": str(rng.state),
 		"market": market.to_dict(),
@@ -1501,6 +1509,11 @@ static func from_dict(source: Variant) -> Run:
 			data.fail()
 	if data.optional("report") != null:
 		run.report = DayReport.from_reader(data.child(data.optional("report")))
+	# L'asta illegale è arrivata dopo: i salvataggi di prima non ne hanno mai avuta una.
+	if data.optional("auction") != null:
+		run.auction = IllegalAuction.from_reader(data.child(data.optional("auction")))
+	if data.optional("last_auction_day") != null:
+		run.last_auction_day = data.integer("last_auction_day")
 	run.game_seed = data.big_integer("seed")
 	run.rng.seed = run.game_seed
 	run.rng.state = data.big_integer("rng_state")
@@ -1645,6 +1658,9 @@ static func from_dict(source: Variant) -> Run:
 	if data.broken or run.day < 1 or run.city < 1 or run.money < 0 or run.pocket_slots < 0 \
 			or run.vehicle_income_since_report < 0:
 		return null
+	if run.last_auction_day < 0 or run.last_auction_day > run.day \
+			or (run.auction != null and run.phase != Phase.EVENING):
+		return null
 	for item in run.held_items:
 		if item.shop < 0 or item.shop >= run.shops.size() or item.shop != run.held_shop:
 			return null
@@ -1680,7 +1696,36 @@ func _stranded() -> void:
 func _begin_evening() -> void:
 	ticks_left = 0
 	phase = Phase.EVENING
+	_hold_auction()
 	report = _make_report()
+
+
+## Stasera bussano gli incappucciati (§5.4)? Se sì la carta lascia gli espositori e com'è andata è
+## già deciso; i soldi arrivano quando la scena finisce (`close_auction`). La fortuna viene dal
+## seed della partita e dal giorno, non da `rng`: rifare la giornata non cambia la sera.
+func _hold_auction() -> void:
+	auction = null
+	var card := IllegalAuction.wanted(your_shop.cards, market)
+	if card == null or not IllegalAuction.far_enough(day, last_auction_day):
+		return
+	var dice := RandomNumberGenerator.new()
+	dice.seed = hash([game_seed, city, day, "auction"])
+	if dice.randf() >= IllegalAuction.EVENING_CHANCE:
+		return
+	your_shop.cards.erase(card)
+	auction = IllegalAuction.hold(card, market.price(card), dice)
+	last_auction_day = day
+
+
+## L'asta di stasera è finita: gli incappucciati pagano. Restituisce quanto, in centesimi; 0,
+## senza cambiare niente, se non c'è un'asta.
+func close_auction() -> int:
+	if auction == null:
+		return 0
+	var paid := auction.final_price()
+	money += paid
+	auction = null
+	return paid
 
 
 ## Lo scontrino è stato strappato: il resoconto è letto e non ricompare più.
@@ -1699,6 +1744,8 @@ func _make_report() -> DayReport:
 	out.vehicle_income = vehicle_income_since_report
 	vehicle_income_since_report = 0
 	out.customers_income = your_shop.take_income()
+	if auction != null:
+		out.auction_income = auction.final_price()
 	out.sets_completed = sets_completed_since_report.duplicate()
 	sets_completed_since_report.clear()
 	for shop in ejected_today:

@@ -104,6 +104,13 @@ func customers() -> Array[ShopCustomer]:
 	return out
 
 
+## Il locale si svuota di colpo: arrivano gli incappucciati (§5.4) e la camera stacca.
+func send_customers_away() -> void:
+	for customer in customers():
+		_customers.remove_child(customer)
+		customer.queue_free()
+
+
 ## Se il pannello degli espositori è aperto.
 func is_open() -> bool:
 	return panel.visible

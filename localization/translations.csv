@@ -218,3 +218,8 @@ DISPLAYS_FILL_PRICIEST,Riempi con le più care,Fill with the priciest,Llenar con
 DISPLAYS_ADD_PACK,Metti una bustina (%d),Add a pack (%d),Poner un sobre (%d),Mettre un booster (%d),Ein Pack hinstellen (%d),Pôr um pacote (%d)
 DISPLAYS_ADD_BOX,Metti un box (%d),Add a box (%d),Poner una caja (%d),Mettre une boîte (%d),Ein Display hinstellen (%d),Pôr uma caixa (%d)
 DISPLAYS_NO_BUNDLE,"Il mazzetto è vuoto: prendilo dal vassoio del banco.","Your bundle is empty: take it from the workbench tray.","El montón está vacío: cógelo de la bandeja del banco.","La pile est vide : prends-la sur le plateau de l'établi.","Der Stapel ist leer: Nimm ihn aus der Ablage der Werkbank.","O maço está vazio: pegue-o na bandeja da bancada."
+AUCTION_TITLE,Asta illegale,Illegal auction,Subasta ilegal,Enchère illégale,Illegale Auktion,Leilão ilegal
+AUCTION_START,si parte dal mercato,starting at market price,se parte del mercado,départ au prix du marché,Start zum Marktpreis,começa no preço de mercado
+AUCTION_RAISE,rilancio n. %d,raise no. %d,puja n.º %d,surenchère n° %d,Gebot Nr. %d,lance n.º %d
+AUCTION_SOLD,VENDUTA!,SOLD!,¡VENDIDA!,VENDUE !,VERKAUFT!,VENDIDA!
+AUCTION_FASTER,[%s] più veloce,[%s] faster,[%s] más rápido,[%s] plus vite,[%s] schneller,[%s] mais rápido

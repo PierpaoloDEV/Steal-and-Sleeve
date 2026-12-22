@@ -66,6 +66,10 @@ signal packs_opened(count: int)
 ## Il veicolo è partito e ha venduto tutto al grossista (§5.2): `income` centesimi, già in cassa.
 @warning_ignore("unused_signal")
 signal vehicle_sold(income: int)
+## L'asta illegale è finita (§5.4): `income` centesimi, già in cassa. Traguardo e Polaroid lo
+## ascolteranno.
+@warning_ignore("unused_signal")
+signal auction_sold(income: int)
 ## La carta numero `index` del set `set_id` è entrata nell'Album (§7.4), a mano o col
 ## Raccoglitore.
 @warning_ignore("unused_signal")
