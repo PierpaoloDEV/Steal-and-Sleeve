@@ -9,6 +9,7 @@
 [ext_resource type="BoxMesh" path="res://assets/meshes/pack.tres" id="7_packmesh"]
 [ext_resource type="Material" path="res://assets/materials/pack_blue.tres" id="8_packblue"]
 [ext_resource type="Script" path="res://scripts/player/held_box.gd" id="9_heldbox"]
+[ext_resource type="Script" path="res://scripts/player/vacuum.gd" id="10_vacuum"]
 [ext_resource type="Script" path="res://scripts/player/grenade_aim.gd" id="11_grenadeaim"]
 [ext_resource type="Script" path="res://scripts/ui/grenade_hud.gd" id="12_grenadehud"]
 
@@ -45,6 +46,10 @@ script = ExtResource("4_held")
 [node name="HeldBox" type="Node3D" parent="Head/Camera"]
 visible = false
 script = ExtResource("9_heldbox")
+
+[node name="Vacuum" type="Node3D" parent="Head/Camera"]
+visible = false
+script = ExtResource("10_vacuum")
 
 [node name="GrenadeAim" type="Node3D" parent="."]
 script = ExtResource("11_grenadeaim")

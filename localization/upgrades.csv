@@ -84,6 +84,11 @@ UPG_VACUUM_POWER,Aspiratore: potenza,Vacuum: power,Aspiradora: potencia,Aspirate
 UPG_VACUUM_POWER_EFFECT,più bustine al secondo,more packs per second,más sobres por segundo,plus de boosters par seconde,mehr Päckchen pro Sekunde,mais pacotes por segundo
 UPG_VACUUM_BAG,Aspiratore: sacco,Vacuum: bag,Aspiradora: bolsa,Aspirateur : sac,Staubsauger: Beutel,Aspirador: saco
 UPG_VACUUM_BAG_EFFECT,più posto nel sacco,more room in the bag,más sitio en la bolsa,plus de place dans le sac,mehr Platz im Beutel,mais espaço no saco
+UPG_VACUUM_SILENCER,Aspiratore: silenziatore,Vacuum: silencer,Aspiradora: silenciador,Aspirateur : silencieux,Staubsauger: Schalldämpfer,Aspirador: silenciador
+UPG_VACUUM_SILENCER_EFFECT,chi ti intravede si insospettisce meno in fretta,whoever half-sees you gets suspicious more slowly,quien te ve de reojo sospecha más despacio,qui t'entrevoit se méfie moins vite,"wer dich nur halb sieht, wird langsamer misstrauisch",quem vê você de relance desconfia mais devagar
+UPG_VACUUM_WIDE,Aspiratore: bocchettone largo,Vacuum: wide nozzle,Aspiradora: boquilla ancha,Aspirateur : embout large,Staubsauger: breite Düse,Aspirador: bocal largo
+UPG_VACUUM_WIDE_EFFECT,aspira anche i box (5 posti nel sacco),sucks up boxes too (5 slots in the bag),aspira también las cajas (5 huecos en la bolsa),aspire aussi les boîtes (5 places dans le sac),saugt auch Boxen ein (5 Plätze im Beutel),aspira também as caixas (5 espaços no saco)
+UPG_GIVES_NOISE,rumore ×%s,noise ×%s,ruido ×%s,bruit ×%s,Lärm ×%s,barulho ×%s
 UPG_GRENADE,Granata risucchiatutto,Suck-it-all grenade,Granada aspiratodo,Grenade aspire-tout,Saug-alles-Granate,Granada suga-tudo
 UPG_GRENADE_EFFECT,risucchia tutto e lo manda allo Scivolo,sucks up everything and sends it down the Chute,lo aspira todo y lo manda al Tobogán,aspire tout et l'envoie au Toboggan,saugt alles ein und schickt es in die Rutsche,suga tudo e manda para o Escorregador
 UPG_GRENADE_1,una al giorno: vortice di 3 m,one a day: a 3 m vortex,una al día: vórtice de 3 m,une par jour : vortex de 3 m,eine pro Tag: 3-m-Wirbel,uma por dia: vórtice de 3 m

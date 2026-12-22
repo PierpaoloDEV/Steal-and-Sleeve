@@ -7,6 +7,8 @@ extends RefCounted
 const BASE_POCKET_SLOTS := 4
 ## I negozi da svaligiare all'inizio della partita (§3.1), di livello 1 (§9.4).
 const STARTING_SHOPS := 2
+## Quanti posti del sacco dell'Aspiratore occupa un box (§3.8 A).
+const BOX_BAG_SLOTS := 5
 const STARTING_SHOP_DATA := preload("res://data/shops/shop_level_1.tres")
 ## I lotti della strada principale (§3.1): oltre l'ottavo negozio servono le traverse, che
 ## arriveranno col loro ticket. Fino ad allora "Nuovo negozio" si ferma qui.
@@ -39,9 +41,13 @@ var tick_count := 0
 var city := 1
 ## I soldi, in centesimi di euro: all'inizio 0 (SPEC §8). Mai sotto zero: niente debiti.
 var money := 0
-## Le bustine in tasca, rubate o comprate.
+## Le bustine in tasca, rubate o comprate; quelle oltre `pocket_slots` stanno nel sacco
+## dell'Aspiratore, che si somma alle tasche (§3.8 A).
 var pockets: Array[Pack] = []
 var pocket_slots := BASE_POCKET_SLOTS
+## I box aspirati col Bocchettone largo (§3.8 A): stanno nel sacco, non si vedono e nessuno te li
+## toglie. Occupano `BOX_BAG_SLOTS` posti l'uno.
+var bag_boxes: Array[Box] = []
 ## I negozi della città, nell'ordine in cui sono stati aperti.
 var shops: Array[RunShop] = []
 ## Le bustine afferrate per comprarle (SPEC §3.5 A), non ancora pagate, nell'ordine in cui
@@ -345,15 +351,16 @@ func cross_out(task: FirstDay.Task) -> bool:
 
 ## Se lo Scivolo ha qualcosa da svuotare: le tasche, o le bustine pagate nel Carrello.
 func can_empty_pockets() -> bool:
-	return not pockets.is_empty() or not cart_paid.is_empty() or not boxes.is_empty()
+	return not pockets.is_empty() or not cart_paid.is_empty() or not boxes.is_empty() \
+			or not bag_boxes.is_empty()
 
 
 ## "Svuota tasche" allo Scivolo (§3.4): tutte le bustine in tasca, e quelle pagate nel
-## Carrello, vanno nel Deposito, e con loro i box, che restano box. Restituisce quante cose sono
+## Carrello, vanno nel Deposito, e con loro i box, anche quelli nel sacco, che restano box. Restituisce quante cose sono
 ## scese, bustine e box.
 func empty_pockets() -> int:
 	var packs := pockets.size() + cart_paid.size()
-	var count := packs + boxes.size()
+	var count := packs + boxes.size() + bag_boxes.size()
 	deposit.append_array(pockets)
 	deposit.append_array(cart_paid)
 	pockets.clear()
@@ -361,8 +368,10 @@ func empty_pockets() -> int:
 	for carried in boxes:
 		deposit_boxes.append(carried.box)
 	packs_home_today += packs
-	boxes_home_today += boxes.size()
+	deposit_boxes.append_array(bag_boxes)
+	boxes_home_today += boxes.size() + bag_boxes.size()
 	boxes.clear()
+	bag_boxes.clear()
 	if count > 0 and first_day_here() != null:
 		first_day_here().release_clock()
 	return count
@@ -1019,8 +1028,24 @@ func _pick_old_set(level: int, sold: CardSetData) -> CardSetData:
 	return choices[rng.randi_range(0, choices.size() - 1)]
 
 
+## Se non c'è più posto né in tasca né nel sacco dell'Aspiratore.
 func pockets_full() -> bool:
-	return pockets.size() >= pocket_slots
+	return room() <= 0
+
+
+## Quante bustine ci stanno ancora, tra tasche e sacco dell'Aspiratore (§3.8 A).
+func room() -> int:
+	return pocket_slots + bag_slots() - pockets.size() - bag_boxes.size() * BOX_BAG_SLOTS
+
+
+## Quanti posti ha il sacco dell'Aspiratore; 0 senza.
+func bag_slots() -> int:
+	return Perks.bag_slots(self)
+
+
+## Quanti posti del sacco sono occupati: i box, e le bustine che non stanno in tasca.
+func bag_used() -> int:
+	return bag_boxes.size() * BOX_BAG_SLOTS + maxi(0, pockets.size() - pocket_slots)
 
 
 ## Se la bustina al posto `spot` del negozio `shop` si può rubare adesso.
@@ -1034,6 +1059,35 @@ func steal_pack(shop: int, spot: int) -> bool:
 	if not can_steal(shop, spot):
 		return false
 	pockets.append(shops[shop].take(spot))
+	return true
+
+
+# --- l'Aspiratore (§3.8 A) ----------------------------------------------------------------
+
+## Se nel negozio `shop` si può tenere acceso l'Aspiratore adesso: ce l'hai, il negozio è aperto per
+## te e hai le mani libere, come per rubare. Il motore gira anche a sacco pieno.
+func can_use_vacuum(shop: int) -> bool:
+	return Perks.has_vacuum(self) and _open_for_you(shop) and hands_free()
+
+
+## Aspira la bustina al posto `spot`: da subito è tua, anche se ti beccano mentre vola. False,
+## senza cambiare niente, se non si può.
+func vacuum_pack(shop: int, spot: int) -> bool:
+	return Perks.has_vacuum(self) and steal_pack(shop, spot)
+
+
+## Se dal negozio `shop` si possono aspirare box adesso: col Bocchettone largo, a vetrinette aperte
+## e con abbastanza posto nel sacco (in tasca un box non entra).
+func can_vacuum_boxes(shop: int) -> bool:
+	return can_use_vacuum(shop) and Perks.vacuums_boxes(self) and shops[shop].cabinet_open \
+			and mini(room(), bag_slots() - bag_used()) >= BOX_BAG_SLOTS
+
+
+## Aspira nel sacco il box al posto `spot`. False, senza cambiare niente, se non si può.
+func vacuum_box(shop: int, spot: int) -> bool:
+	if not can_vacuum_boxes(shop) or not shops[shop].has_box(spot):
+		return false
+	bag_boxes.append(shops[shop].take_box(spot))
 	return true
 
 
@@ -1340,7 +1394,7 @@ func held_price() -> int:
 func can_pay(shop: int) -> bool:
 	if not has_to_pay(shop) or money < held_price():
 		return false
-	return Perks.hands(self) > 1 or pockets.size() + held_items.size() <= pocket_slots
+	return Perks.hands(self) > 1 or held_items.size() <= room()
 
 
 ## Paga al bancone (SPEC §3.5 A): scala i soldi e le bustine vanno in tasca col segno
@@ -1513,6 +1567,7 @@ func to_dict() -> Dictionary:
 		"money": money,
 		"pockets": pockets.map(func(p: Pack) -> Dictionary: return p.to_dict()),
 		"pocket_slots": pocket_slots,
+		"bag_boxes": bag_boxes.map(func(b: Box) -> Dictionary: return b.to_dict()),
 		"shops": shops.map(func(s: RunShop) -> Dictionary: return s.to_dict()),
 		"held_items": held_items.map(func(h: HeldItem) -> Dictionary: return h.to_dict()),
 		"cart_paid": cart_paid.map(func(p: Pack) -> Dictionary: return p.to_dict()),
@@ -1604,6 +1659,9 @@ static func from_dict(source: Variant) -> Run:
 	run.market = Market.from_reader(data.child(data.optional("market")), run.game_seed, run.day)
 	for item in data.list("pockets"):
 		run.pockets.append(Pack.from_reader(data.child(item)))
+	# Il sacco è arrivato con l'Aspiratore: i salvataggi di prima non l'hanno.
+	for item: Variant in _optional_list(data, "bag_boxes"):
+		run.bag_boxes.append(Box.from_reader(data.child(item)))
 	for item in data.list("deposit"):
 		run.deposit.append(Pack.from_reader(data.child(item)))
 	# Vassoio, mazzetto, Album e Mani da prestigiatore sono arrivati col banco da lavoro: i
@@ -1767,15 +1825,23 @@ static func _optional_list(data: SaveReader, key: String) -> Array:
 	return [] if data.optional(key) == null else data.list(key)
 
 
+## Se non hai in mano niente: bustine da pagare, chiave o box in vista.
+func hands_free() -> bool:
+	return held == null and key_shop < 0 and boxes_in_hand().is_empty()
+
+
 func _hands_free_for(shop: int, spot: int) -> bool:
-	return held == null and key_shop < 0 and boxes_in_hand().is_empty() and shop >= 0 and shop < shops.size() and shops[shop].has_pack(spot) \
+	return hands_free() and shop >= 0 and shop < shops.size() and shops[shop].has_pack(spot) \
 			and not pockets_full() and not shops[shop].banned and shops_open()
 
 
-## Non sei rientrato in tempo (§3.2): ciò che hai in tasca e i box sono persi e comincia la sera.
+## Non sei rientrato in tempo (§3.2): ciò che hai in tasca e nel sacco e i box sono persi e comincia
+## la sera.
 func _stranded() -> void:
-	packs_lost_today += pockets.size() + cart_paid.size() + boxes.size() * Box.PACKS
+	packs_lost_today += pockets.size() + cart_paid.size() \
+			+ (boxes.size() + bag_boxes.size()) * Box.PACKS
 	boxes.clear()
+	bag_boxes.clear()
 	pockets.clear()
 	cart_paid.clear()
 	_begin_evening()

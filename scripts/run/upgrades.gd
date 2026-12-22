@@ -11,7 +11,7 @@ const DIR := "res://data/upgrades/"
 const IDS: Array[String] = ["jacket", "quick_hands", "shoes", "silent_shoes", "duffel_bag",
 		"smooth_talk", "shopping_cart", "angel_face", "lockpick", "fake_receipt", "whole_shelf",
 		"magnet_gloves", "special_glasses", "rare_radar", "vacuum", "vacuum_range", "vacuum_power",
-		"vacuum_bag", "grenade",
+		"vacuum_bag", "vacuum_silencer", "vacuum_wide", "grenade",
 		"grenade_radius", "grenade_charges", "grenade_power", "grenade_silent",
 		"early_alarm", "thursday_sale", "tip_off", "thief", "gang_training",
 		"gang_stealth", "gang_leader", "courier",

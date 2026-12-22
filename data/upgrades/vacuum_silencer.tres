@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/upgrade_data.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "vacuum_silencer"
+name_key = "UPG_VACUUM_SILENCER"
+effect_key = "UPG_VACUUM_SILENCER_EFFECT"
+category = 1
+requires = "vacuum"
+unlock_levels = PackedInt32Array(4, 6)
+prices = PackedInt64Array(2500000, 20000000)
+base_price = 2500000
+gives_format = "UPG_GIVES_NOISE"
+gives_values = PackedStringArray("2", "1,5")

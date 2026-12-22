@@ -22,6 +22,8 @@ extends Node3D
 ## scaffale, bustina, specchio e targa delle Vecchie edizioni. Porta, posti delle bustine e del commesso si trovano coi loro
 ## `Marker3D`; qui restano solo le misure che servono alle regole (ingombri e disposizione).
 
+## Il gruppo dei negozi: l'Aspiratore e la mira della granata ci trovano quello in cui sei.
+const GROUP := &"shops"
 const SHELF_SCENE := preload("res://scenes/city/visual/shelf.tscn")
 const PACK_SCENE := preload("res://scenes/city/visual/pack.tscn")
 const COUNTER_SCENE := preload("res://scenes/city/visual/counter.tscn")
@@ -89,9 +91,16 @@ const DOOR_WIDTH := 1.2
 const ASK_BOX_SECONDS := 0.8
 ## Coi Guanti calamita la bustina vola dallo scaffale a te (§9.1.4).
 const FLY_TO_PLAYER := 0.3
-
-## Il gruppo dei negozi: l'Aspiratore ci trova quello in cui sei.
-const GROUP := &"shops"
+## Le bustine aspirate (§3.8 A) volano dritte alla bocca: quanto ci mettono, più tanto a metro, e
+## quanto ondeggiano, in metri.
+const SUCK_SECONDS := 0.25
+const SUCK_SECONDS_PER_METER := 0.07
+const SUCK_WOBBLE := 0.04
+## Dove si guarda se una bustina è libera: un po' davanti a lei, fuori dallo scaffale.
+const SUCK_CLEAR := 0.1
+## Dove stanno la scorta e i cambi degli scaffali in `_run_state`.
+const STOCK_STATE := 1
+const SHELF_CHANGES_STATE := 2
 
 ## Al bancone, a mani vuote e con Tutto lo scaffale, hai chiesto la sua schermata (§3.5).
 signal whole_shelf_asked(shop: int)
@@ -168,6 +177,7 @@ func setup(p_run: Run, shop_index: int) -> void:
 	add_to_group(GROUP)
 	# F senza niente da afferrare: il giocatore posa quello che ha in mano.
 	add_to_group(Player.PUT_DOWN_GROUP)
+	add_to_group(GROUP)
 	EventBus.coin_landed.connect(_on_coin_landed)
 	_sync()
 
@@ -196,10 +206,114 @@ func _physics_process(_delta: float) -> void:
 		end_alarm(false)
 
 
-## Quello che chi sorveglia vede come un furto: la barra che si riempie, o un box non pagato in mano
-## (§3.6).
+## Quello che chi sorveglia vede come un furto: la barra che si riempie, l'Aspiratore acceso, o un box
+## non pagato in mano (§3.6).
 func sees_theft(player: Player) -> bool:
 	return player.is_stealing() or not run.unpaid_boxes(index).is_empty()
+
+
+## Se qualcuno ti sta beccando adesso: un commesso o un controllore ti ha visto, una telecamera fa
+## "bip bip" o suona l'allarme. L'Aspiratore si abbassa, così si sente (§3.8 A).
+func is_onto_you() -> bool:
+	return alarm_clerk != null or _catch_left > 0.0 \
+			or staff().any(func(c: Clerk) -> bool: return c.brain.is_alarmed()) \
+			or cameras.any(func(c: SecurityCamera) -> bool: return c.eye.is_beeping())
+
+
+## Aspira la prossima bustina (o il prossimo box) nel cono davanti a `player` (§3.8 A): la più
+## vicina e al centro tra quelle libere. È tua appena si stacca, il volo è solo da vedere. False se
+## non c'è niente da aspirare o non c'è posto.
+func vacuum_next(player: Player) -> bool:
+	if not run.can_use_vacuum(index) or run.pockets_full():
+		return false
+	var space := global_transform
+	var eyes := player.eyes()
+	var look := player.look_direction()
+	var reach := Perks.vacuum_range(run)
+	var narrow := cos(deg_to_rad(Vacuum.CONE_ANGLE / 2.0))
+	# [quanto è lontana dal centro della bocca, dov'è libera, posto, se è un box]
+	var found := []
+	var consider := func(at: Transform3D, spot: int, is_box: bool) -> void:
+		var to := at.origin - eyes
+		var distance := to.length()
+		var along := to.dot(look)
+		if distance <= reach and along >= distance * narrow:
+			found.append([2.0 * distance - along, at * Vector3(0, 0, SUCK_CLEAR), spot, is_box])
+	for spot in run.shops[index].filled_spots():
+		consider.call(space * _pack_at[spot], spot, false)
+	if run.can_vacuum_boxes(index):
+		for spot in data.boxes:
+			if run.shops[index].has_box(spot):
+				consider.call(boxes.box_center(spot), spot, true)
+	found.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	for target: Array in found:
+		if _is_clear(eyes, target[1], player):
+			return _suck_box(target[2], player) if target[3] else _suck_pack(target[2], player)
+	return false
+
+
+## Se tra `from` e `to` non c'è niente: scaffali, muri e persone fermano l'aria.
+func _is_clear(from: Vector3, to: Vector3, player: Player) -> bool:
+	var query := PhysicsRayQueryParameters3D.create(from, to, VisionCone.SIGHT_MASK, [player.get_rid()])
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+func _suck_pack(spot: int, player: Player) -> bool:
+	if not run.vacuum_pack(index, spot):
+		return false
+	_fly_to_mouth(_packs[spot].get_node("Mesh") as MeshInstance3D, player)
+	if run.pockets_full():
+		_sync()
+	else:
+		# È cambiato solo questo posto: rimettere in pari tutto il negozio a ogni bustina, quindici
+		# volte al secondo, si vedrebbe.
+		_clear_spot(spot)
+	EventBus.pack_stolen.emit(index, spot)
+	return true
+
+
+func _suck_box(spot: int, player: Player) -> bool:
+	if not run.vacuum_box(index, spot):
+		return false
+	_fly_to_mouth(boxes.box_body(spot).get_node("Mesh") as MeshInstance3D, player)
+	_sync()
+	EventBus.box_vacuumed.emit(index, spot)
+	return true
+
+
+## La bustina al posto `spot` non c'è più, e nient'altro è cambiato.
+func _clear_spot(spot: int) -> void:
+	var body := _packs[spot]
+	body.visible = false
+	body.collision_layer = 0
+	(body.get_node("Interactable") as Interactable).enabled = false
+	(body.get_node("Grab") as Interactable).enabled = false
+	_show_pack(spot)
+	# Si conta solo questa bustina: se intanto un ladro della Banda ne ha presa un'altra (§3.8 C), lo
+	# stato resta diverso e il negozio si rimette in pari.
+	_shown_state[STOCK_STATE] -= 1
+	_shown_state[SHELF_CHANGES_STATE] += 1
+
+
+## Una copia di `real` va dritta alla bocca dell'Aspiratore ondeggiando appena, senza ruotare.
+func _fly_to_mouth(real: MeshInstance3D, player: Player) -> void:
+	var from := real.global_transform
+	var ghost := real.duplicate() as MeshInstance3D
+	ghost.name = "SuckedPack"
+	ghost.visible = true
+	ghost.top_level = true
+	add_child(ghost)
+	ghost.global_transform = from
+	var side := from.basis.x.normalized()
+	var seconds := SUCK_SECONDS + SUCK_SECONDS_PER_METER * from.origin.distance_to(player.eyes())
+	var tween := create_tween()
+	tween.tween_method(func(t: float) -> void:
+		if is_instance_valid(player):
+			var sway := side * sin(t * TAU * 1.5) * SUCK_WOBBLE * (1.0 - t)
+			ghost.global_transform = Transform3D(from.basis.scaled(Vector3.ONE * lerpf(1.0, 0.35, t * t)),
+					from.origin.lerp(player.vacuum.mouth(), t) + sway), \
+			0.0, 1.0, seconds).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_callback(ghost.queue_free)
 
 
 ## La telecamera `camera` ti ha ripreso mentre rubavi: il commesso più vicino ti corre incontro.
@@ -1112,7 +1226,9 @@ func _on_clerk_caught(clerk: Clerk) -> void:
 	# Preso, dal commesso che corre o da chiunque altro: l'allarme ha fatto il suo.
 	end_alarm(true)
 	# Il commesso dell'allarme ti prende anche mentre non rubi: allora in mano non hai niente.
-	var spot := _packs.find(player.focused.get_parent()) if player.focused != null and not chased else -1
+	# Aspirando non hai niente in mano: quello che è nel sacco, anche in volo, resta tuo (§3.8 A).
+	var spot := _packs.find(player.focused.get_parent()) \
+			if player.focused != null and not chased and not player.vacuum.is_on() else -1
 	player.cancel_steal()
 	boxes.stop_picking()
 	# I box non pagati che avevi in mano tornano nella vetrinetta (§4.2).

@@ -55,7 +55,7 @@ var suspicion := 0.0
 var last_seen := Vector3.ZERO
 ## Secondi in cui ti fissa ancora dopo il flagrante.
 var glare := 0.0
-## Quanto sale il sospetto in periferia rispetto al normale (Scarpe silenziose, §9.1) e quanto
+## Quanto sale il sospetto in periferia rispetto al normale (Scarpe silenziose, §9.1; Aspiratore, §3.8 A) e quanto
 ## in fretta cala (Faccia d'angelo): li mette chi la usa, dai potenziamenti del giocatore.
 var periphery_rise := 1.0
 var fall_rate := 1.0
