@@ -206,11 +206,16 @@ func is_distracted_by_noise() -> bool:
 ## Se ti vede adesso nel cono diretto, anche se non stai rubando: chi ti vede lanciare una granata
 ## se ne accorge sempre (§3.8 B).
 func sees(player: Player) -> bool:
+	return sees_at(player, player.eyes())
+
+
+## Come `sees`, ma con la tua testa in `eyes` (nel mondo).
+func sees_at(player: Player, eyes: Vector3) -> bool:
 	if escorting or process_mode == Node.PROCESS_MODE_DISABLED:
 		return false
 	cone.reach = lerpf(1.0, LOOK_DOWN_REACH, look_down)
 	var exclude: Array[RID] = [player.get_rid(), _body.get_rid()]
-	return cone.zone_of(player.eyes(), exclude) == VisionCone.Zone.DIRECT
+	return cone.zone_of(eyes, exclude) == VisionCone.Zone.DIRECT
 
 
 ## Ha sentito la Granata risucchiatutto (§3.8 B): resta di sasso `seconds` guardando `point`, poi ti

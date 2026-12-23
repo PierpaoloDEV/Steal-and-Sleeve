@@ -84,6 +84,9 @@ const MIRROR_TILT := deg_to_rad(25.0)
 ## La bustina del flagrante vola dalla tua mano al commesso e poi sullo scaffale.
 const FLY_TO_CLERK := 0.35
 const FLY_TO_SHELF := 0.5
+## Se ti vedono uscire si guarda da qui, un po' dentro la soglia: più in là lo stipite della porta
+## coprirebbe chi è appena passato.
+const THRESHOLD_INSIDE := 0.3
 ## La porta: un battente che si apre verso fuori, cardini sul lato destro.
 const DOOR_OPEN := PI / 2.0
 const DOOR_WIDTH := 1.2
@@ -1232,7 +1235,26 @@ func _track_player() -> void:
 	if inside:
 		EventBus.shop_entered.emit(index)
 	else:
+		_check_unpaid_exit(player)
 		EventBus.shop_left.emit(index)
+
+
+## Sei appena uscito: se hai in mano bustine non pagate e qualcuno ti vede passare la porta, è
+## flagrante (§3.5 A), senza attimo di grazia. Se nessuno ti vede le bustine restano in mano.
+func _check_unpaid_exit(player: Player) -> void:
+	if player == null or ejection != null or _catch_left > 0.0 or run.unpaid_packs(index).is_empty():
+		return
+	# Sei fuori: allarme e sirena finiscono qui, e chi ti inseguiva non ti prende per quelli.
+	end_alarm(false)
+	grenade.end_siren(true)
+	var half := data.size / 2.0 - Vector2.ONE * THRESHOLD_INSIDE
+	var eyes := to_local(player.eyes())
+	eyes.x = clampf(eyes.x, -half.x, half.x)
+	eyes.z = clampf(eyes.z, -half.y, half.y)
+	for someone in staff():
+		if someone.sees_at(player, to_global(eyes)):
+			someone.brain.catch_now()
+			return
 
 
 ## Hai mollato mentre un commesso faceva "Ah!". Se intanto ti ha preso un altro non vale.
@@ -1245,6 +1267,8 @@ func _on_got_away() -> void:
 ## sullo scaffale; il negozio prende un richiamo. Le bustine in tasca restano tue.
 ## Con più commessi conta solo chi ti becca per primo: durante la scena nessun altro dà
 ## richiami (§4.4).
+## Fuori dalla porta ti prendono solo perché uscivi con bustine non pagate in mano: volano via
+## quelle (§3.5 A).
 func _on_clerk_caught(clerk: Clerk) -> void:
 	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
 	if player != null and grenade.is_chasing(clerk):
@@ -1253,35 +1277,43 @@ func _on_clerk_caught(clerk: Clerk) -> void:
 		return
 	if player == null or _catch_left > 0.0:
 		return
+	var leaving := not contains(player.global_position)
 	var chased := clerk == alarm_clerk and not player.is_stealing()
 	# Preso, dal commesso che corre o da chiunque altro: l'allarme ha fatto il suo.
 	end_alarm(true)
 	# Il commesso dell'allarme ti prende anche mentre non rubi: allora in mano non hai niente.
 	# Aspirando non hai niente in mano: quello che è nel sacco, anche in volo, resta tuo (§3.8 A).
-	var spot := _packs.find(player.focused.get_parent()) \
-			if player.focused != null and not chased and not player.vacuum.is_on() else -1
+	var spots: Array[int] = []
+	if leaving:
+		for item in run.unpaid_packs(index):
+			spots.append(item.spot)
+	elif player.focused != null and not chased and not player.vacuum.is_on():
+		var spot := _packs.find(player.focused.get_parent())
+		if spot >= 0:
+			spots.append(spot)
 	player.cancel_steal()
 	boxes.stop_picking()
 	# I box non pagati che avevi in mano tornano nella vetrinetta (§4.2).
 	var lost := run.unpaid_boxes(index)
 	_catch_left = ClerkBrain.CAUGHT_SECONDS
-	if run.catch_red_handed(index):
+	if run.catch_red_handed(index, leaving):
 		EventBus.caught_red_handed.emit(index, run.shop_at(index).strikes)
 	elif run.last_catch_excused:
 		clerk.apologize()
 		EventBus.receipt_saved.emit(index)
-	if spot >= 0:
+	for spot in spots:
 		_fly_back(spot, player, clerk)
 	for carried in lost:
 		boxes.fly_back(carried.spot, player, clerk)
-	if run.is_banned(index) and ejection == null and contains(player.global_position):
-		_eject(player, clerk)
+	if run.is_banned(index) and ejection == null:
+		_eject(player, clerk, leaving)
 
 
 ## Cacciata (§4.2): al terzo richiamo il commesso ti porta fuori. La prima della giornata è
-## la scena accompagnata, le altre quella lampo.
-func _eject(player: Player, clerk: Clerk) -> void:
-	var escorted := run.ejections_today <= 1
+## la scena accompagnata, le altre quella lampo; lampo anche se eri già sulla porta (`leaving`),
+## perché non c'è più nessuno da accompagnare.
+func _eject(player: Player, clerk: Clerk, leaving: bool) -> void:
+	var escorted := run.ejections_today <= 1 and not leaving
 	grenade.end_siren(false)
 	EventBus.ejected.emit(index, escorted)
 	throw_out(player, clerk, escorted)

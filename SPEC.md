@@ -310,7 +310,7 @@ Radar e clienti (+30%) aiutano ancora.
 4. La bustina va in tasca come "pagata" e puoi uscire senza problemi.
 
 - Comprare **non** genera sospetto.
-- Uscire dal negozio con un oggetto **in mano non pagato** davanti a un commesso = flagrante.
+- Uscire dal negozio con un oggetto **in mano non pagato** davanti a un commesso = flagrante. Per le bustine conta il momento in cui passi la porta, senza attimo di grazia: se un commesso o un controllore ti ha nel cono diretto, tutte quelle non pagate (in mano o nel Carrello) tornano sullo scaffale. Se nessuno ti vede restano in mano.
 
 #### B) RUBARE (gratis, rischioso)
 1. Miri una bustina sullo scaffale → l'HUD mostra **"[E] Ruba"**.
@@ -476,7 +476,7 @@ Ogni "osservatore" ha due zone:
 4. **Flagrante** — "EHI!": l'oggetto ti scappa di mano, vola al commesso e torna sullo scaffale; +1 richiamo (§4.3). Le bustine che hai già in tasca o nel sacco restano tue. Dura ~1,5 s, in cui non puoi prendere un altro richiamo, poi ti fissa per 2 s. Il sospetto resta al 40% e per 20 s cala a metà velocità.
 5. **Cacciata** — al **3° richiamo**. **Il negozio resta chiuso per te fino a fine giornata** (né rubare né comprare). Due scene:
    - **Accompagnato** (la prima cacciata della giornata): il commesso ti raggiunge, ti prende per il colletto e ti porta fuori camminando all'indietro davanti alla sua faccia arrabbiata; poi porta in faccia e cartello "CHIUSO" che dondola.
-   - **Lampo** (le successive nella stessa giornata): "FUORI!", lo schermo si chiude a cerchio, sei già seduto sul marciapiede e la porta sbatte. Circa 2 secondi.
+   - **Lampo** (le successive nella stessa giornata, o se il 3° richiamo arriva uscendo dalla porta con una bustina non pagata): "FUORI!", lo schermo si chiude a cerchio, sei già seduto sul marciapiede e la porta sbatte. Circa 2 secondi.
 
 Il sospetto cala nel tempo se non fai nulla di strano: −10%/s fuori dalla vista, −5%/s se ti vede.
 

@@ -1542,6 +1542,12 @@ func unpaid_boxes(shop: int) -> Array[CarriedBox]:
 	return boxes_in_hand().filter(func(c: CarriedBox) -> bool: return not c.box.paid and c.shop == shop)
 
 
+## Le bustine del negozio `shop` che hai in mano o nel Carrello e non hai pagato: uscire davanti a un
+## commesso con loro è flagrante (§3.5 A).
+func unpaid_packs(shop: int) -> Array[HeldItem]:
+	return held_items.filter(func(h: HeldItem) -> bool: return h.shop == shop)
+
+
 ## Quante cose hai in mano o nel Carrello: bustine, box in vista e chiave.
 func hands_used() -> int:
 	return held_items.size() + cart_paid.size() + boxes_in_hand().size() + int(key_shop >= 0)
@@ -1881,14 +1887,17 @@ func buy_whole_shelf(shop: int, counts: Array[int]) -> bool:
 ## scaffale. Al terzo richiamo sei cacciato: il negozio resta chiuso per te fino a fine
 ## giornata, né rubare né comprare, e la bustina afferrata per comprarla torna sullo scaffale.
 ## I box non pagati che avevi in mano tornano nella vetrinetta, anche se te la cavi con lo
-## Scontrino falso; quello nel Borsone resta tuo.
+## Scontrino falso; quello nel Borsone resta tuo. Se ti hanno preso mentre uscivi (`leaving`,
+## §3.5 A) tornano sullo scaffale anche le bustine non pagate.
 ## Restituisce false, senza dare richiami, se sono già tutti presi.
-func catch_red_handed(shop: int) -> bool:
+func catch_red_handed(shop: int, leaving := false) -> bool:
 	last_catch_excused = false
 	if not has_shop(shop):
 		return false
 	for carried in unpaid_boxes(shop):
 		_return_box(carried)
+	if leaving:
+		_return_packs(shop)
 	if shop_at(shop).strikes >= RunShop.MAX_STRIKES:
 		return false
 	# Lo Scontrino falso (§9.1): una volta su due te la cavi senza richiamo.
@@ -1914,10 +1923,15 @@ func _ban(shop: int) -> void:
 	if first_day_here() != null:
 		first_day_here().release_clock()
 	ejected_today.append(shop)
-	while held != null and held_shop == shop:
-		put_back_held()
+	_return_packs(shop)
 	if key_shop == shop:
 		put_back_key()
+
+
+## Le bustine non pagate del negozio `shop` tornano sullo scaffale.
+func _return_packs(shop: int) -> void:
+	while held != null and held_shop == shop:
+		put_back_held()
 
 
 ## Se oggi sei stato cacciato dal negozio `shop`.
