@@ -39,6 +39,7 @@ Senza effetti, per confronto (la forma deve reggere anche così, è la qualità 
   | Oggetto piccolo (bustina, box, chiave) | ≤ 600 |
   | Kit di pareti di un angolo di negozio | ≤ 10.000 |
   | Pezzo di palazzina (piano terra o piano; tetto) | ≤ 1.100; ≤ 400 |
+  | Negozio visto da fuori (facciata, insegna, tende e arredo) | ≤ 8.000 fino al livello 3; ≤ 10.000 al 4; ≤ 12.000 al 5 e al Megastore |
   | Creatura di una carta (corpo + parti) | ≤ 3.000 |
 
 - Le cose ripetute tante volte (bustine sugli scaffali, carte a terra) vanno in `MultiMeshInstance3D` con il colore per istanza.
@@ -126,7 +127,7 @@ Ogni negozio ha **un colore principale** che sta su divisa del commesso, insegna
 | 6 — Megastore | giallo `#f2c230` su nero `#22202a` | metallo, vetro e neon; scaffali alti, luce fredda da centro commerciale |
 
 - **Mai usare come colore principale di un negozio i colori puri delle rarità** (grigio, verde, blu, viola, rosso, oro delle carte, §7.2 dello SPEC): sulla strada il colore dice il livello, sulla carta la rarità, e non si devono confondere.
-- **Due negozi vicini dello stesso livello** si distinguono per insegna, tende e arredo esterno (dehors, aiuola, parcheggetto), non per colore.
+- **Due negozi vicini dello stesso livello** si distinguono per insegna, tende e arredo esterno (dehors, aiuola, parcheggetto), non per colore. Ognuno ha tre varianti, e i negozi accanto e di fronte le hanno tutte diverse (`StreetFront.look_of`).
 - **Ferramenta Industriale:** grigio e giallo da cantiere, metallo e lamiera, l'unica con le luci accese la sera.
 - **Il tuo negozio:** crema e legno, colore d'accento **rosso pomodoro** `#d9483b` (cartello APERTO/CHIUSO, grembiule del tuo commesso). Cresce con il retrobottega ma resta riconoscibile.
 - **Temi delle città** (§3.1 dello SPEC) cambiano solo l'esterno: provincia (intonaci caldi, tegole), mare (bianco e azzurro, legno sbiancato), montagna (pietra grigia, legno scuro, tetti spioventi), tropicale (colori accesi, legno chiaro, palme).
@@ -169,9 +170,10 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 - animazioni comuni fatte in #95: `idle`, `walk`, `phone`, `work` (cassa, scaffale), `surprise`, `shout` ("EHI!"), `grab` (colletto); la testa la gira il codice. Da aggiungere quando servono: spinge fuori, spacchetta al banco
 
 **Negozi da svaligiare** (un kit per livello, 6 livelli)
-- interno `shop_interior_l<n>` ✅ e facciata `shop_facade_l<n>` ✅ per ogni livello, porta del negozio ✅
+- definitivi (#139): facciata `shop_facade_l<n>` ✅ per ogni livello, con le vetrine; porta del negozio ✅ nel colore del livello
+- interno `shop_interior_l<n>` ✅ per ogni livello
 - scaffale piccolo ✅, scaffale lungo ✅, tavolo dei giocatori ✅, ventaglio di carte ✅, bancone con cassa ✅, vetrinetta con anta e serratura, specchio antitaccheggio ✅, telecamera ✅, bustina ✅, box, chiave
-- arredo esterno: dehors con tavolini, aiuola, parcheggetto, tende, insegne (normale, luminosa, neon)
+- arredo esterno `shop_front_l<n>` ✅, definitivo (#139): dehors con tavolini, fioriere, parcheggetto delle bici, tende, insegne (con le lampade fino al livello 3, luminosa al 4, con le lampadine al 5, al neon al Megastore)
 - Fiera: tendone ✅ (dentro usa scaffali e bancone dei negozi), bancarelle, manifesto "Prossima Fiera" ✅
 
 **Città** (un set di esterni per tema: provincia, mare, montagna, tropicale)

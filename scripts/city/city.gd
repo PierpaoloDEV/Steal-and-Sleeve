@@ -1004,6 +1004,12 @@ func _build_shop(i: int) -> void:
 		front.name = "Front"
 		shop.add_child(front)
 		front.setup(shop, _cross_lot(i + 1))
+	else:
+		var at := LOT_ORDER[i]
+		var front: StreetFront = (load(shop.data.front_scene) as PackedScene).instantiate()
+		front.name = "Front"
+		shop.add_child(front)
+		front.setup(shop, at.x, at.y < 0)
 	Palazzine.spare_lamps(shop)
 	_build_houses(i + 1)
 	_show_lots()

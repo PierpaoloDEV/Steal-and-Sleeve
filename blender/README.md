@@ -36,13 +36,13 @@ Negli script usa `pipeline.material("wood_light")` (o passa il nome a `rbox`): c
 | Tessuto (divise) | `fabric_navy`, `fabric_sky` (controllore), `fabric_teal`, `fabric_red` (agente), `fabric_orange` (corriere), `fabric_tomato` (il tuo commesso) |
 | Tessuto (clienti, Banda, incappucciati) | `fabric_night`, `fabric_plum`, `fabric_burgundy`, `fabric_pink`, `fabric_petrol`, `fabric_mustard` |
 | Legno | `wood_light`, `wood_dark` (verniciato, con clearcoat) |
-| Vernice | `paint_cream` (cornici, bordi), `paint_wainscot` (boiserie) |
+| Vernice | `paint_cream` (cornici, bordi), `paint_wainscot` (boiserie), `paint_night` (nero del Megastore), `paint_gold` e `paint_steel` (cornici oro e acciaio: il metallo vero, all'aperto, prende il colore del cielo) |
 | Metallo | `metal_steel`, `metal_gold`, `metal_brass`, `metal_copper` |
 | Stagnola | `foil` (bianca: il colore è quello di vertice o d'istanza della `MultiMesh`) |
-| Vetro | `glass` (trasparente), `glass_glow` (lampade, leggermente emissivo), `window_pane` (finestre delle palazzine, opaco) |
+| Vetro | `glass` (trasparente), `glass_clear` (vetrine e porte dei negozi, quasi invisibile), `glass_glow` (lampade, leggermente emissivo), `window_pane` (finestre delle palazzine, opaco) |
 | Carta | `paper_cream`, `paper_white` |
 | Gomma | `rubber_dark` |
-| Emissivo | `emissive_warm` (lampadine), `emissive_screen` (schermi) |
+| Emissivo | `emissive_warm` (lampadine), `emissive_screen` (schermi), `emissive_sign` (insegna luminosa), `emissive_neon` (tubi gialli) |
 | Intonaco | `plaster_warm` (muri), `plaster_ceiling` (soffitti) |
 | Intonaco (facciate delle altre città) | `plaster_white`, `plaster_sky`, `plaster_coral`, `plaster_mint`, `plaster_sun`; per le palazzine anche `plaster_ochre`, `plaster_rose` |
 | Pietra e roccia | `stone_grey`, `stone_dark`, `stone_white`, `rock_grey` |
@@ -52,7 +52,7 @@ Negli script usa `pipeline.material("wood_light")` (o passa il nome a `rbox`): c
 | Capelli | `hair` (uno `ShaderMaterial`: il colore è un parametro d'istanza) |
 | Plastica (creature) | `plastic_white` (occhi, denti), `plastic_mouth` (interno della bocca), `plastic_pink` (lingua) |
 | **Creature** | `creature_body`, `creature_belly`, `creature_shade`, `creature_accent`, `creature_stage`, `creature_stage_top`, `creature_backdrop`, `creature_backdrop_dark` (sfondi dei set): i colori vengono dai parametri d'istanza, vedi "Creature delle carte" |
-| **Colore del negozio** | `paint_shop`, `fabric_shop`, `plastic_shop` |
+| **Colore del negozio** | `paint_shop`, `fabric_shop`, `plastic_shop`; per le facciate `paint_shop_2`…`_6` e `fabric_shop_2`…`_6`, uno per livello |
 
 - **Il colore del negozio** va sulle parti che lo prendono (fascia dello scaffale, grembiule, insegna): i tre materiali `*_shop` sono verde acqua, il colore del livello 1; il negozio li ridipinge per il suo livello (guida di stile §5).
 - **Serve un materiale nuovo?** Aggiungi `assets/materials/<nome>.tres` (uno `StandardMaterial3D` con `resource_name` uguale al nome del file), con il prefisso della famiglia. Poi usalo in Blender con lo stesso nome.
@@ -162,6 +162,15 @@ Le parti proprie dei set della prima città (SPEC §7.2) sono in `models/set_par
 - **Accessori:** origine sulla cima della testa (il vuoto `body_<n>_Top`), larghi al più ~1,1 m così non si incastrano con le corna. Ognuno sta nei triangoli che avanzano alla creatura più pesante (3.000 in tutto): lo script si ferma se uno li supera.
 - **Sfondi:** origine al centro della pedana; il muro sta a +Y 3,2 m e tutto resta tra x ±4,5 m e z da −3 a 5 m, cioè quello che inquadrano le carte normali e le Full art. Al più 2.000 triangoli. Muri e pavimenti usano `creature_backdrop` e `creature_backdrop_dark`, che prendono i colori dello sfondo del set.
 - Gli accessori usano i materiali colorati della libreria (`plastic_red`, `plastic_leaf`…), non la palette: un ciuffo di carota resta verde in ogni set.
+
+## Facciate dei negozi
+
+`shop_kit.py` ha i pezzi (muro coi vani, vetrina, tenda, insegna, tavolino, fioriera, bicicletta) e la tabella `LEVELS` con i materiali di ogni livello. Li montano due script:
+
+- `models/shop_facades.py` → `shop_facade_l<1-6>.glb` e `shop_door.glb`. Una facciata ha tre oggetti: `Wall` il muro (le traverse lo ridipingono), `Inside` la parete vista da dentro, `Front` vetrine e cornici. La vetrina è incassata nel muro ed è chiusa dietro: dalla strada non si vede dentro. Niente sporge più di 5 cm, lo controlla un test.
+- `models/shop_fronts.py` → `shop_front_l<1-6>.glb`: quello che sporge. `Trim` c'è sempre; `Sign0…2`, `Awning0…2` e `Decor0…2` sono varianti, e `StreetFront` ne tiene una per tipo. L'arredo porta le sue collisioni (`-convcolonly`) e si ferma prima della porta, dove si apre il battente e aspettano i corrieri.
+
+L'origine è a terra al centro del filo della facciata. Le vetrine sono in `WINDOWS`: le tende stanno sulle stesse misure, quindi si spostano insieme. Se cambi `SIGNS`, cambia anche `Words` in `shop_front_l<n>.tscn`.
 
 ## Palazzine
 

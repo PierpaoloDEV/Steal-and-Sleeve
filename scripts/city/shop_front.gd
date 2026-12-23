@@ -15,8 +15,7 @@ func setup(shop: Shop, n: int) -> void:
 	(get_node("Wide") as Node3D).scale.x = shop.data.size.x
 	(get_node("Sign/Words") as Label3D).text = shop.run.shop_at(shop.index).shop_name
 	var wall := _paint(wall_colors, n)
-	for part in ["FrontWall", "FrontWallRight", "Lintel"]:
-		(shop.facade().get_node(part + "/Mesh") as MeshInstance3D).material_override = wall
+	(shop.facade().get_node("Model/Wall") as MeshInstance3D).material_override = wall
 	(get_node("Wide/Awning") as MeshInstance3D).material_override = _paint(awning_colors, n)
 
 

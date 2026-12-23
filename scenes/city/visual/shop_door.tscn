@@ -1,13 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6weof"]
-albedo_color = Color(0.36, 0.5, 0.42, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_stxc6"]
-material = SubResource("StandardMaterial3D_6weof")
-size = Vector3(1.2, 2.2, 0.06)
+[ext_resource type="PackedScene" path="res://assets/models/shop_door.glb" id="model"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4iaif"]
 size = Vector3(1.2, 2.2, 0.06)
@@ -25,8 +19,9 @@ editor_description = "Il battente della porta del negozio. L'origine è il cardi
 [node name="Panel" type="StaticBody3D" parent="." unique_id=2112462112]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="Panel" unique_id=328142426]
-mesh = SubResource("BoxMesh_stxc6")
+[node name="Model" parent="Panel" instance=ExtResource("model")]
+editor_description = "`Paint` il telaio: la facciata gli dà il colore del livello."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -1.1, 0)
 
 [node name="Shape" type="CollisionShape3D" parent="Panel" unique_id=1003730187]
 shape = SubResource("BoxShape3D_4iaif")
