@@ -20,7 +20,8 @@ extends Node3D
 ## Sta nello spazio della stanza, come `BackroomBuilder` che la crea.
 
 const CARD_SHADER := preload("res://assets/shaders/rarity_card.gdshader")
-const PACK_SIZE := Vector3(0.22, 0.03, 0.3)
+## La bustina sdraiata, 0,22 × 0,03 × 0,3 m: la stagnola prende il colore dell'istanza.
+const PACK_MESH := preload("res://assets/meshes/pack_goods.tres")
 const CARD_SIZE := Vector3(0.16, 0.006, 0.22)
 ## Quanto è largo un vassoio e quanto sta sotto la carta.
 const TRAY_SIZE := 0.3
@@ -50,7 +51,7 @@ var _clock := 0.0
 
 func setup(p_run: Run) -> void:
 	run = p_run
-	_packs = _multi("Packs", PACK_SIZE)
+	_packs = _multi("Packs", Vector3.ZERO, PACK_MESH)
 	_cards = _multi("Cards", CARD_SIZE)
 	var face := ShaderMaterial.new()
 	face.shader = CARD_SHADER
@@ -281,17 +282,19 @@ func _show_workers() -> void:
 
 # --- disegno ---------------------------------------------------------------------------------
 
-## Una `MultiMesh` di scatole grandi `size`, o di `shape` se c'è, colorate istanza per istanza.
-func _multi(node_name: String, size: Vector3, shape: PrimitiveMesh = null) -> MultiMeshInstance3D:
+## Una `MultiMesh` di scatole grandi `size`, o di `shape` se c'è, colorate istanza per istanza. Un
+## modello tiene i suoi materiali.
+func _multi(node_name: String, size: Vector3, shape: Mesh = null) -> MultiMeshInstance3D:
 	var mesh := shape
 	if mesh == null:
 		var box := BoxMesh.new()
 		box.size = size
 		mesh = box
-	var material := StandardMaterial3D.new()
-	material.vertex_color_use_as_albedo = true
-	material.roughness = 0.6
-	mesh.material = material
+	if mesh is PrimitiveMesh:
+		var material := StandardMaterial3D.new()
+		material.vertex_color_use_as_albedo = true
+		material.roughness = 0.6
+		(mesh as PrimitiveMesh).material = material
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	multi.use_colors = true

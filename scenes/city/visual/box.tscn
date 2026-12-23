@@ -1,7 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="BoxMesh" path="res://assets/meshes/pack.tres" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/box.tres" id="1"]
 [ext_resource type="Material" path="res://assets/materials/pack_blue.tres" id="2"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/box_trim.tres" id="3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(0.24, 0.3, 0.2)
@@ -12,20 +13,25 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.3333, 0, 0, 0, 1.2727, 0, 0, 0, 6.4, 0, 0.14, 0)
+editor_description = "Scatola e coperchio, salvati nelle misure della bustina perché la confezione ci cada giusta: la scala li riporta a 0,2 × 0,28 × 0,16."
+transform = Transform3D(1.3333334, 0, 0, 0, 1.2727273, 0, 0, 0, 6.4, 0, 0.14, 0)
 material_override = ExtResource("2")
 mesh = ExtResource("1")
+
+[node name="Trim" type="MeshInstance3D" parent="Mesh"]
+editor_description = "Fascia d'oro e bollino, nelle misure vere: stanno sotto Mesh così volano via con lei."
+transform = Transform3D(0.75, 0, 0, 0, 0.78571427, 0, 0, 0, 0.15625, 0, 0, 0)
+mesh = ExtResource("3")
+
+[node name="Count" type="Label3D" parent="Mesh/Trim"]
+editor_description = "Quante bustine contiene, sul bollino: distingue il box da una bustina."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0655, -0.088, 0.0855)
+pixel_size = 0.00042
+text = "×12"
+modulate = Color(0.2, 0.12, 0.08, 1)
+font_size = 72
+outline_size = 0
 
 [node name="Shape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 shape = SubResource("BoxShape3D_1")
-
-[node name="Count" type="Label3D" parent="."]
-editor_description = "Quante bustine contiene, sul davanti: distingue il box da una bustina."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.062, 0.185, 0.083)
-pixel_size = 0.0007
-text = "×12"
-modulate = Color(1, 0.86, 0.3, 1)
-outline_modulate = Color(0.2, 0.12, 0.08, 1)
-font_size = 64
-outline_size = 22

@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/vortex_spin.gdshader" id="1"]
+
+[resource]
+resource_name = "vortex_shard"
+shader = ExtResource("1")
+shader_parameter/light = Color(0.72, 0.5, 1, 1)
+shader_parameter/shade = Color(0.26, 0.14, 0.45, 1)
+shader_parameter/speed = 2.5
+shader_parameter/swaying = 0.0
+shader_parameter/glow = 1.2
+metadata/preview_color = Color(0.6, 0.4, 0.9, 1)

@@ -36,7 +36,8 @@ Senza effetti, per confronto (la forma deve reggere anche così, è la qualità 
   |---|---|
   | Personaggio | ≤ 12.000 (LOD ~3.000 per la folla della Fiera) |
   | Mobile grande (scaffale, bancone, macchinario) | ≤ 4.000 |
-  | Oggetto piccolo (bustina, box, chiave) | ≤ 600 |
+  | Oggetto piccolo (bustina, box, chiave, granata) | ≤ 600 |
+  | Telecamera; Aspiratore coi due bocchettoni; nascondiglio della chiave; vortice | ≤ 1.100; ≤ 1.800; ≤ 1.600; ≤ 2.000 |
   | Kit di pareti di un angolo di negozio | ≤ 10.000 |
   | Pezzo di palazzina (piano terra o piano; tetto) | ≤ 1.100; ≤ 400 |
   | Negozio visto da fuori (facciata, insegna, tende e arredo) | ≤ 8.000 fino al livello 3; ≤ 10.000 al 4; ≤ 12.000 al 5 e al Megastore |
@@ -173,7 +174,11 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 **Negozi da svaligiare** (un kit per livello, 6 livelli)
 - definitivi (#139): facciata `shop_facade_l<n>` ✅ per ogni livello, con le vetrine; porta del negozio ✅ nel colore del livello
 - definitivi (#140): interno `shop_interior_l<n>` ✅ per ogni livello, con boiserie, cornici, quadri e lampade; mobili ✅ (bancone con cassa, vetrinetta con anta e serratura, specchio antitaccheggio, targa "Vecchie edizioni", serranda), un modello solo per tipo che prende i materiali del livello da `ShopLook`
-- scaffale piccolo ✅, scaffale lungo ✅, tavolo dei giocatori ✅, ventaglio di carte ✅, telecamera ✅, bustina ✅, box, chiave
+- scaffale piccolo ✅, scaffale lungo ✅, tavolo dei giocatori ✅, ventaglio di carte ✅, telecamera, bustina, box e chiave (sotto)
+- definitivi (#141): bustina ✅ di stagnola con le saldature a zigzag e la pancia gonfia; box ✅ con coperchio, fascia d'oro e bollino «×12»; chiave ✅ d'oro, una volta e mezza il vero, col cartellino rosso; nascondigli `key_spot_*` ✅ (cassetto, giacca, vaso, registratore, zerbino), dove la chiave si vede sempre almeno in parte; telecamera ✅, che dice dove guarda con la visiera, l'anello giallo attorno all'obiettivo e le frecce rosse sui fianchi e sotto
+
+**Attrezzi del ladro**
+- definitivi (#141): Aspiratore ✅ (tubo, bocchettone di serie e largo), granata ✅, vortici ✅ (tromba d'aria, gorgo, buco nero): grandi forme piatte a pochi colori, che girano con uno shader
 - arredo esterno `shop_front_l<n>` ✅, definitivo (#139): dehors con tavolini, fioriere, parcheggetto delle bici, tende, insegne (con le lampade fino al livello 3, luminosa al 4, con le lampadine al 5, al neon al Megastore)
 - Fiera: tendone ✅ (dentro usa scaffali e bancone dei negozi), bancarelle, manifesto "Prossima Fiera" ✅
 
