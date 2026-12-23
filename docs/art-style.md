@@ -185,3 +185,23 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 
 **Carte**
 - 32 parti comuni delle creature + 5 accessori e 1 sfondo per ognuno degli 11 set della prima città (§7.2 dello SPEC)
+
+## 9. Skill e asset esterni
+
+Le skill sono in `.claude/skills/` (provenienza in `CREDITS-grafica-audio.md`). **Se una skill dice una cosa diversa da questa guida o da `blender/README.md`, valgono i nostri documenti**: stile, bevel, triangoli, materiali, nomi e scheletro sono quelli scritti qui.
+
+| Lavoro | Skill |
+|---|---|
+| Decidere i passi di un modello, stile generale | `blender-director`, `cartoon-style` |
+| Oggetti, mobili, macchinari | `prop-artist`, `object-modeling` |
+| Negozi, strada, edifici | `environment-artist`, `object-modeling` |
+| Personaggi | `character-artist` |
+| Veicoli e droni | `vehicle-artist` |
+| Versioni leggere (folla della Fiera) | `lod-pipeline` |
+| Collisioni, export, controllo finale | `collision-proxy`, `godot-export`, `qa-review` |
+| Musica, voci, effetti | `audio-design`, `godot-audio` |
+| Misurare gli fps | `performance-optimization` |
+
+Contrasti già noti: `object-modeling` vuole spigoli vivi e niente bevel, noi li smussiamo sempre (§1); i nomi `SM_`, `COL_`, `UCX_` non si usano, le collisioni hanno i suffissi di Godot (`-colonly`).
+
+**Modelli scaricati:** solo riempitivi, da fonti che permettono l'uso commerciale, ricolorati con i nostri materiali e segnati nel [registro delle licenze](licenze.md). Come si importano: `blender/README.md`, "Modelli esterni".

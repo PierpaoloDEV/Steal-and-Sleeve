@@ -13,7 +13,12 @@ Lo script salva il `.blend` accanto a sé e il `.glb` in `assets/models/`. Al pr
 - `pipeline.py`: scatole smussate (`rbox`, con bevel e *Shade smooth by angle*), forme lisce per i personaggi (`ball`, `capsule`, `shell` per grembiuli e cupole, `cut` per i bordi netti), `join` per unire le parti, `material(nome)` per prendere un materiale della libreria e l'export con i parametri giusti. Stampa i triangoli del modello.
 - `character.py`: scheletro condiviso, pesi, animazioni comuni ed export dei personaggi (sotto, "Personaggi").
 - `models/`: uno script per modello.
+- `external.py` ed `external/`: i modelli scaricati da altri (sotto, "Modelli esterni").
 - `fixtures/import_check.py`: il modello di prova usato dai test in `test/import/`.
+
+## Skill
+
+Per modellare con Claude si usano le skill in `.claude/skills/`; quale per quale lavoro è scritto nella guida di stile, §9. Se una skill contraddice questo file o la guida di stile, **valgono i nostri documenti**.
 
 ## Materiali
 
@@ -140,6 +145,16 @@ Le parti proprie dei set della prima città (SPEC §7.2) sono in `models/set_par
 - **Accessori:** origine sulla cima della testa (il vuoto `body_<n>_Top`), larghi al più ~1,1 m così non si incastrano con le corna. Ognuno sta nei triangoli che avanzano alla creatura più pesante (3.000 in tutto): lo script si ferma se uno li supera.
 - **Sfondi:** origine al centro della pedana; il muro sta a +Y 3,2 m e tutto resta tra x ±4,5 m e z da −3 a 5 m, cioè quello che inquadrano le carte normali e le Full art. Al più 2.000 triangoli. Muri e pavimenti usano `creature_backdrop` e `creature_backdrop_dark`, che prendono i colori dello sfondo del set.
 - Gli accessori usano i materiali colorati della libreria (`plastic_red`, `plastic_leaf`…), non la palette: un ciuffo di carota resta verde in ogni set.
+
+## Modelli esterni
+
+I modelli riempitivi scaricati (KayKit, Kenney, Quaternius) entrano così:
+
+1. riga nel [registro delle licenze](../docs/licenze.md);
+2. originali e file di licenza in `external/<pacchetto>/` (fuori dall'import di Godot);
+3. uno script in `models/` che usa `external.py`: `load` importa, `recolor` dà a ogni casella di colore della texture un materiale della libreria e butta la texture, `resize` porta in metri. Una casella dimenticata ferma lo script con l'elenco.
+
+L'esempio è `models/kaykit_cabinet.py`. Sulle parti piccole (pomelli, cornici) meglio la vernice del metallo: da vicino il metallo, senza niente da riflettere, sembra nero. Il modello finito segue le stesse regole dei nostri: misure vere, origine alla base, budget di triangoli, collisione.
 
 ## Se modelli a mano
 

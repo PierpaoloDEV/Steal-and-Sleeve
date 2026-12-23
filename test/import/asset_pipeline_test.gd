@@ -8,6 +8,7 @@ const PostImport := preload("res://scripts/import/material_post_import.gd")
 const LIBRARY := "res://assets/materials"
 const FIXTURE := "res://test/fixtures/import_check.glb"
 const SHELF := "res://assets/models/shelf_small.glb"
+const KAYKIT := "res://assets/models/kaykit_cabinet.glb"
 const MODEL_DIRS := ["res://assets/models", "res://test/fixtures"]
 ## Le famiglie della guida di stile §3 e i materiali del colore del negozio.
 const REQUIRED := [
@@ -81,7 +82,7 @@ func test_library_has_every_family_of_the_style_guide() -> void:
 
 
 func test_every_surface_uses_a_shared_library_material() -> void:
-	for path in [FIXTURE, SHELF]:
+	for path in [FIXTURE, SHELF, KAYKIT]:
 		var materials := _materials(path)
 		assert_array(materials).override_failure_message(path).is_not_empty()
 		for material in materials:
@@ -187,3 +188,11 @@ func test_shelf_is_life_size_with_origin_at_the_base() -> void:
 func test_shelf_has_a_collision_body() -> void:
 	var shapes := _shapes(_instance(SHELF))
 	assert_array(shapes).is_not_empty()
+
+
+func test_external_model_is_life_size_with_origin_at_the_base() -> void:
+	var root := _instance(KAYKIT)
+	var box := _bounds(root, root)
+	assert_float(box.position.y).is_equal_approx(0.0, 0.001)
+	assert_float(box.size.y).is_equal_approx(0.81, 0.01)
+	assert_array(_shapes(root)).is_not_empty()

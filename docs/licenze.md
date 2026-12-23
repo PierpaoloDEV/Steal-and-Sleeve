@@ -1,0 +1,59 @@
+# Registro delle licenze
+
+> Ogni file fatto da altri che entra nel progetto ha una riga qui **nello stesso commit**. Il gioco si vende: entra solo ciò che permette l'uso commerciale.
+
+## Regole
+
+1. **Leggi la licenza sulla pagina di quel file**, non quella del sito: su OpenGameArt e Freesound ogni file ha la sua.
+2. **Vanno bene:** CC0, MIT, SIL OFL. **CC-BY** solo se non c'è un'alternativa CC0, e allora l'autore va nei crediti del gioco. Se una pagina offre più licenze, scegli la CC0 e scrivilo.
+3. **Non vanno bene:** "solo uso personale", NC (non commerciale), ND (niente modifiche), SA e GPL (obblighi su ciò che ne deriva), licenza mancante o poco chiara, personaggi e marchi esistenti.
+4. **Tieni il file di licenza originale** accanto ai file: modelli in `blender/external/<pacchetto>/`, audio in `assets/audio/<pacchetto>/`, caratteri in `assets/fonts/<carattere>/`. Se il pacchetto non ne ha uno, salva lì il testo della pagina in `LICENSE.txt`.
+5. **Aggiungi la riga** con: nome, autore, pagina (il file preciso, non la home), licenza, data in cui l'hai scaricato, dove si usa. Un file tolto dal gioco perde la sua riga.
+6. **IA:** se la pagina dice che è stata usata, scrivilo nelle note: i negozi come Steam chiedono di dichiararlo.
+
+## Modelli
+
+| Nome | Autore | Pagina | Licenza | Scaricato | Dove si usa | Note |
+|---|---|---|---|---|---|---|
+| `cabinet_small_decorated` di Furniture Bits 1.0 | Kay Lousberg (KayKit) | [GitHub](https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0) (commit `96d5930`), [itch.io](https://kaylousberg.itch.io/furniture-bits) | CC0 1.0 | 2026-12-23 | `assets/models/kaykit_cabinet.glb`, prova di #136: non è ancora in nessuna scena | ricolorato con i nostri materiali; niente IA |
+
+## Musica
+
+Nessun file per ora.
+
+## Voci, effetti e ambiente
+
+| Nome | Autore | Pagina | Licenza | Scaricato | Dove si usa | Note |
+|---|---|---|---|---|---|---|
+| `assets/audio/tear.wav` | da confermare | — | da confermare | con #57 | strappo della bustina (`BenchSounds`) | il codice la dice "registrazione vera" ma non chi l'ha fatta: **da chiarire prima di pubblicare** |
+
+## Caratteri
+
+Tutti SIL OFL 1.1: elenco e provenienza in [`assets/fonts/README.md`](../assets/fonts/README.md).
+
+## Strumenti
+
+Servono a sviluppare; il file di licenza è nella loro cartella.
+
+| Nome | Licenza | Dove |
+|---|---|---|
+| gdUnit4 | MIT | `addons/gdUnit4/` |
+| Funplay MCP for Godot | MIT | `addons/funplay_mcp/` |
+| Skill di Claude per grafica e audio | MIT e Apache 2.0 | `.claude/skills/`, provenienza in [`CREDITS-grafica-audio.md`](../.claude/skills/CREDITS-grafica-audio.md) |
+
+## Fonti scelte
+
+Da qui si parte quando serve un file nuovo. Licenze controllate il 2026-12-23 sulle pagine, tranne dove è scritto: vanno rilette comunque al momento di scaricare.
+
+| Uso | Fonte | Licenza | Note |
+|---|---|---|---|
+| Modelli riempitivi | [KayKit](https://kaylousberg.itch.io/) | CC0 | i pacchetti gratuiti sono anche su [GitHub](https://github.com/KayKit-Game-Assets) |
+| Modelli riempitivi, effetti, interfaccia | [Kenney](https://kenney.nl/assets) | CC0 | il sito blocca i controlli automatici: licenza da rileggere nel browser |
+| Modelli riempitivi | [Quaternius](https://quaternius.com/) | CC0 | controllato [Buildings Pack](https://quaternius.com/packs/buildings.html) |
+| Musica | [Tallbeard Music Loop Bundle](https://tallbeard.itch.io/music-loop-bundle) | CC0 | niente IA |
+| Musica | [Saucer Lane](https://sheetwise.itch.io/saucer-lane-cafe-bgm-loops) e [Soft Rooms](https://sheetwise.itch.io/soft-rooms-bgm-loops) | CC0 | l'autore dichiara che un assistente IA ha aiutato a scrivere il codice che le compone; nessun modello che genera audio |
+| Musica | [Bossa Shop Theme](https://opengameart.org/content/bossa-shop-theme-in-low-fi-and-hd) | CC0 o CC-BY 3.0 | prendiamo la CC0 |
+| Voci | [Babble Engine](https://github.com/wrongfloor-dev/babble-engine) | MIT | da provare (#148); l'audio creato è nostro, anche per uso commerciale |
+| Ambiente ed effetti | [OpenGameArt](https://opengameart.org/) e [Freesound](https://freesound.org/) | solo i file CC0 | da Freesound si scarica a mano dal sito, non con l'API |
+
+**Escluse:** Sonniss, Sketchfab e tutto ciò che non permette l'uso commerciale.
