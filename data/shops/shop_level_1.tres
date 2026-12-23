@@ -15,3 +15,4 @@ card_set = ExtResource("2_set")
 clerks = Array[int]([0])
 interior_scene = "res://scenes/city/visual/shop_interior_l1.tscn"
 facade_scene = "res://scenes/city/visual/shop_facade_l1.tscn"
+front_scene = "res://scenes/city/visual/shop_front_l1.tscn"

@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/city/street_front.gd" id="1_front"]
+[ext_resource type="PackedScene" path="res://assets/models/shop_front_l2.glb" id="2_model"]
+[ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="3_fitted"]
+[ext_resource type="FontVariation" path="res://assets/fonts/pack_comic.tres" id="4_font"]
+
+[node name="ShopFrontL2" type="Node3D"]
+script = ExtResource("1_front")
+editor_description = "Quello che sporge dalla facciata di un negozio di livello 2 sulla strada principale: insegna col nome, tende e arredo del marciapiede, tre varianti di ognuno (`StreetFront` ne tiene una). L'origine è a terra al centro della facciata, verso la strada (+Z)."
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="Words" type="Label3D" parent="."]
+editor_description = "Il nome del negozio, sull'insegna."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.84, 0.23)
+auto_translate_mode = 2
+pixel_size = 0.005
+modulate = Color(1, 0.965, 0.878, 1)
+shaded = true
+text = ""
+font = ExtResource("4_font")
+font_size = 104
+outline_size = 0
+script = ExtResource("3_fitted")
+max_width = 5.2
+max_height = 0.65

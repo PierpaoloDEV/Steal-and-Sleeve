@@ -154,6 +154,8 @@ const NAMED := {
 const SHOP_NAMED := {
 	"interior_scene": ["Floor", "Lamp"],
 	"facade_scene": ["Door", "DoorInside", "Sidewalk", "DoorSign"],
+	"front_scene": ["Words", "Model/Trim", "Model/Sign0", "Model/Sign2", "Model/Awning0", "Model/Awning2",
+			"Model/Decor0", "Model/Decor2"],
 }
 const EPS := 0.01
 
@@ -203,6 +205,8 @@ func test_every_visual_scene_has_its_named_nodes_and_explains_its_markers() -> v
 		var data: ShopData = load(path)
 		scenes[data.interior_scene] = SHOP_NAMED["interior_scene"]
 		scenes[data.facade_scene] = SHOP_NAMED["facade_scene"]
+		if data.front_scene != "":
+			scenes[data.front_scene] = SHOP_NAMED["front_scene"]
 	for level in Backroom.SCENE_LEVELS:
 		scenes[Backroom.SCENE % level] = BACKROOM_NAMED
 	for scene: String in scenes:

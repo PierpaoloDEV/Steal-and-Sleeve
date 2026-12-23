@@ -77,6 +77,9 @@ const CAMERAS_BY_LEVEL := {4: 2, 5: 3, 6: 6}
 ## con la porta). Grandi quanto `size`: lo controlla un test.
 @export_file("*.tscn") var interior_scene := "res://scenes/city/visual/shop_interior_l1.tscn"
 @export_file("*.tscn") var facade_scene := "res://scenes/city/visual/shop_facade_l1.tscn"
+## Insegna, tende e arredo davanti alla facciata, sulla strada principale (`StreetFront`); vuoto per la
+## Fiera. Nelle traverse li mette il tema della via (`ShopFront`).
+@export_file("*.tscn") var front_scene := ""
 ## Quanto costa portare un negozio a questo livello, in centesimi (§8.2, §8.3): il primo prezzo
 ## per il primo negozio che ci arriva, il secondo per il secondo… Dopo l'ultimo, ognuno costa
 ## `upgrade_growth` volte il precedente (1 = sempre l'ultimo prezzo). Vuoto al livello 1.
