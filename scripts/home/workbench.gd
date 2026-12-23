@@ -27,6 +27,8 @@ enum State { IDLE, ARRIVING, TEAR, OPENING, SHOWN, EMPTY }
 
 const SCENE := preload("res://scenes/home/visual/workbench.tscn")
 const PACK_MESH := preload("res://assets/meshes/pack.tres")
+## Quanto è alta la striscia che si strappa in cima alla bustina: nel modello c'è un taglio lì.
+const STRIP := 0.0286
 const CARD_SHADER := preload("res://assets/shaders/card_holo_3d.gdshader")
 const RAYS_SHADER := preload("res://assets/shaders/bench_rays.gdshader")
 ## La carta nel mondo, larga 20 cm con le proporzioni della carta (§7.2).
@@ -686,41 +688,45 @@ func _mark_new(node: Node3D) -> void:
 func _make_pack(pack: Pack) -> Node3D:
 	var node := Node3D.new()
 	var material := CardArt.pack_material(pack.card_set)
-	var size: Vector3 = (PACK_MESH as BoxMesh).size
 	for part in ["Body", "Strip"]:
 		var mesh := MeshInstance3D.new()
 		mesh.name = part
-		var box := BoxMesh.new()
-		var strip := size.y * 0.13
-		box.size = Vector3(size.x, strip if part == "Strip" else size.y - strip, size.z)
 		mesh.material_override = material
-		mesh.position.y = (size.y - strip) / 2.0 if part == "Strip" else -strip / 2.0
-		# la confezione sta sulla bustina intera: ogni pezzo dice dove sta, in UV2
-		mesh.mesh = _piece_of_pack(box, mesh.position.y)
+		mesh.position.y = (Shop.PACK_SIZE.y - STRIP) / 2.0 if part == "Strip" else -STRIP / 2.0
+		mesh.mesh = _piece_of_pack(part == "Strip", mesh.position.y)
 		node.add_child(mesh)
 	add_child(node)
 	return node
 
 
-## Il pezzo `box` della bustina, a `shift_y` dal suo centro: ce l'ha scritto in UV2 per `pack_face.gdshader`.
-static func _piece_of_pack(box: BoxMesh, shift_y: float) -> ArrayMesh:
-	var arrays := box.get_mesh_arrays()
-	var shift := PackedVector2Array()
-	shift.resize((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size())
-	shift.fill(Vector2(0, shift_y))
-	arrays[Mesh.ARRAY_TEX_UV2] = shift
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	return mesh
+## La striscia o il resto della bustina, col centro a `shift_y` da quello della bustina intera: i
+## triangoli sopra o sotto il taglio, che nel modello è una fila di spigoli. La confezione sta sulla
+## bustina intera: dove sta il pezzo lo dice UV2 a `pack_face.gdshader`.
+static func _piece_of_pack(strip: bool, shift_y: float) -> ArrayMesh:
+	var arrays := PACK_MESH.surface_get_arrays(0)
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var cut := Shop.PACK_SIZE.y / 2.0 - STRIP
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_uv2(Vector2(0, shift_y))
+	var corners: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	for i in range(0, corners.size(), 3):
+		var middle := (points[corners[i]] + points[corners[i + 1]] + points[corners[i + 2]]) / 3.0
+		if (middle.y > cut) != strip:
+			continue
+		for corner in corners.slice(i, i + 3):
+			tool.set_normal(normals[corner])
+			tool.add_vertex(points[corner] - Vector3(0, shift_y, 0))
+	return tool.commit()
 
 
 ## La striscia in cima si piega e si stacca man mano che si strappa.
 func _show_tear() -> void:
 	for node in _pack_nodes:
 		var strip := node.get_node("Strip") as Node3D
-		var size: Vector3 = (PACK_MESH as BoxMesh).size
 		strip.rotation = Vector3(0.5 * _tear, 0, -0.5 * _tear)
-		strip.position = Vector3(0.05 * _tear, size.y * 0.435 + 0.02 * _tear, 0.03 * _tear)
+		strip.position = Vector3(0.05 * _tear, (Shop.PACK_SIZE.y - STRIP) / 2.0 + 0.02 * _tear, 0.03 * _tear)
 
 
 ## La pellicola vola via e la bustina sparisce.

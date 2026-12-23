@@ -1,35 +1,15 @@
 [gd_scene format=3]
 
-[ext_resource type="Shader" path="res://assets/shaders/vortex_wind.gdshader" id="1_wind"]
+[ext_resource type="PackedScene" path="res://assets/models/vortex_tornado.glb" id="1"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_wind"]
-shader = ExtResource("1_wind")
+[node name="Tornado" instance=ExtResource("1")]
+editor_description = "Il vortice della Granata risucchiatutto con raggio 3 e 5 m (§3.8 B): un imbuto di vento, il velo (Outer), i nastri (Inner) e la polvere. L'origine è a terra, al centro; lo muove `Vortex`, lo fanno girare gli shader."
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_outer"]
-material = SubResource("ShaderMaterial_wind")
-top_radius = 1.5
-bottom_radius = 0.15
-height = 2.9
-cap_top = false
-cap_bottom = false
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_inner"]
-material = SubResource("ShaderMaterial_wind")
-top_radius = 0.9
-bottom_radius = 0.15
-height = 2.9
-cap_top = false
-cap_bottom = false
-
-[node name="Tornado" type="Node3D"]
-editor_description = "Il vortice della Granata risucchiatutto con raggio 3 e 5 m (§3.8 B): un imbuto di vento. L'origine è a terra, al centro; lo muove `Vortex`."
-
-[node name="Outer" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+[node name="Dust" parent="." index="0"]
 cast_shadow = 0
-mesh = SubResource("CylinderMesh_outer")
 
-[node name="Inner" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+[node name="Inner" parent="." index="1"]
 cast_shadow = 0
-mesh = SubResource("CylinderMesh_inner")
+
+[node name="Outer" parent="." index="2"]
+cast_shadow = 0

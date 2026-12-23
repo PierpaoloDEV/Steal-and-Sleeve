@@ -42,12 +42,13 @@ Negli script usa `pipeline.material("wood_light")` (o passa il nome a `rbox`): c
 | Vetro | `glass` (trasparente), `glass_clear` (vetrine e porte dei negozi, quasi invisibile), `glass_glow` (lampade, leggermente emissivo), `window_pane` (finestre delle palazzine, opaco) |
 | Carta | `paper_cream`, `paper_white` |
 | Gomma | `rubber_dark` |
-| Emissivo | `emissive_warm` (lampadine), `emissive_screen` (schermi), `emissive_sign` (insegna luminosa), `emissive_neon` (tubi gialli) |
+| Emissivo | `emissive_red` (lucine della telecamera), `emissive_warm` (lampadine), `emissive_screen` (schermi), `emissive_sign` (insegna luminosa), `emissive_neon` (tubi gialli) |
 | Intonaco | `plaster_warm` (muri), `plaster_ceiling` (soffitti) |
 | Intonaco (facciate delle altre città) | `plaster_white`, `plaster_sky`, `plaster_coral`, `plaster_mint`, `plaster_sun`; per le palazzine anche `plaster_ochre`, `plaster_rose` |
 | Pietra e roccia | `stone_grey`, `stone_dark`, `stone_white`, `rock_grey` |
 | Terreno e acqua (altre città) | `sand_light`, `grass_alpine`, `snow_white`, `water_sea`, `water_lagoon` |
 | Piante e tetti (altre città) | `fir_green`, `palm_green`, `thatch_straw`, `roof_slate`, `roof_terracotta`, `wood_bleached` |
+| Vortici | `vortex_wind`, `vortex_ribbon`, `vortex_dust` (tromba d'aria), `vortex_drain`, `vortex_foam` (gorgo), `vortex_void`, `vortex_ring`, `vortex_shard` (buco nero): `ShaderMaterial` che girano da soli, vedi "Merce e attrezzi del ladro" |
 | Pelle | `skin` (uno `ShaderMaterial` che dipinge anche la faccia, vedi "Pelle e faccia") |
 | Capelli | `hair` (uno `ShaderMaterial`: il colore è un parametro d'istanza) |
 | Plastica (creature) | `plastic_white` (occhi, denti), `plastic_mouth` (interno della bocca), `plastic_pink` (lingua) |
@@ -190,6 +191,21 @@ L'origine è a terra al centro del filo della facciata. Le vetrine sono in `WIND
 **Il kit del retrobottega.** `models/backroom.py` → `backroom_kit.glb`, un oggetto per pezzo, in tre stili: `home` (livelli 1–2), `store` (3–4), `hall` (dal 5). `<stile>_wall` e `<stile>_beam` sono lunghi 1,5 m come una cella e le scene li ripetono con una `MultiMesh` (nodi `Trim`, `Beams`, `Neons`); `<stile>_doorway` e `<stile>_bay…` sono i pezzi unici attorno al passaggio e al varco del garage. `backroom_kit.glb.import` salva ogni mesh in `assets/meshes/backroom/<nome>.tres` (`_subresources` → `save_to_file`) coi materiali della libreria (`use_external`): si rifanno a ogni import, non modificarli a mano. **Se un pezzo usa un materiale nuovo, aggiungilo in quel file.**
 
 I nodi ripetuti hanno due metadati: `step`, il passo dei moduli e delle file, e `count`, quanti sono. Oltre il livello 6 `Backroom` li legge per aggiungere moduli, così niente si stira.
+
+## Merce e attrezzi del ladro
+
+Quattro script fanno più modelli ciascuno, una funzione per modello col nome del `.glb`. Li esporta `pipeline.build_all`, che si ferma se uno supera il suo budget; coi nomi in fondo rifà solo quelli: `blender -b -P blender/models/goods.py -- pack key`.
+
+- `models/goods.py` → `pack`, `pack_goods` (la bustina sdraiata del retrobottega), `box`, `box_trim`, `key`.
+- `models/key_spots.py` → `key_spot_doormat`, `key_spot_drawer`, `key_spot_jacket`, `key_spot_register`, `key_spot_vase`. La chiave non è nel modello: la mette il codice su `KeySpot`, e un test controlla che non resti sepolta.
+- `models/thief_tools.py` → `security_camera_mount`, `security_camera_head`, `vacuum_tube`, `vacuum_nozzle`, `vacuum_wide_nozzle`, `grenade`.
+- `models/vortices.py` → `vortex_tornado`, `vortex_drain`, `vortex_black_hole`.
+
+**Mesh salvate a parte.** `pack`, `pack_goods`, `box` e `box_trim` servono al codice o a una `MultiMesh` come mesh e non come scena: il loro `.glb.import` le salva in `assets/meshes/<nome>.tres` (`_subresources` → `save_to_file`) coi materiali della libreria (`use_external`). Si rifanno a ogni import: non modificare i `.tres` a mano.
+
+**La faccia della bustina** la dipinge `pack_face.gdshader`, che legge la posizione del punto nella bustina (0,15 × 0,22 × 0,025 m). Per questo `box` è esportato schiacciato in quelle misure e la scena lo riallarga. Se sposti il taglio della striscia in `pack`, cambia anche `Workbench.STRIP`: un test controlla che coincidano.
+
+**I vortici** girano negli shader (`vortex_*.gdshader`; tromba d'aria e gorgo ondeggiano insieme grazie a `vortex_sway.gdshaderinc`), non con un'animazione: le UV dicono il giro (u) e la quota (v). Il `metadata/preview_color` del materiale è il colore con cui si vedono in Blender.
 
 ## Palazzine
 

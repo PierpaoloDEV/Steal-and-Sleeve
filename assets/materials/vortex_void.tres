@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/vortex_void.gdshader" id="1"]
+
+[resource]
+resource_name = "vortex_void"
+shader = ExtResource("1")
+metadata/preview_color = Color(0.05, 0.02, 0.1, 1)

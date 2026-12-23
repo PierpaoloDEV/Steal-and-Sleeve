@@ -1,84 +1,18 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/materials/plastic_terracotta.tres" id="1"]
-[ext_resource type="Material" path="res://assets/materials/wood_dark.tres" id="2"]
-[ext_resource type="Material" path="res://assets/materials/wood_light.tres" id="3"]
-[ext_resource type="Material" path="res://assets/materials/plastic_leaf.tres" id="4"]
+[ext_resource type="PackedScene" path="res://assets/models/key_spot_vase.glb" id="1"]
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
-material = ExtResource("1")
-top_radius = 0.2
-bottom_radius = 0.14
-height = 0.4
-radial_segments = 24
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
-material = ExtResource("2")
-top_radius = 0.18
-bottom_radius = 0.18
-height = 0.02
-radial_segments = 24
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
-material = ExtResource("3")
-top_radius = 0.02
-bottom_radius = 0.03
-height = 0.5
-
-[sub_resource type="SphereMesh" id="SphereMesh_4"]
-material = ExtResource("4")
-radius = 0.2
-height = 0.4
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="SphereMesh_5"]
-material = ExtResource("4")
-radius = 0.13
-height = 0.26
-radial_segments = 20
-rings = 10
-
-[sub_resource type="SphereMesh" id="SphereMesh_6"]
-material = ExtResource("4")
-radius = 0.14
-height = 0.28
-radial_segments = 20
-rings = 10
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(0.36, 0.4, 0.36)
 
 [node name="KeySpotVase" type="StaticBody3D"]
 editor_description = "Il vaso con la pianta (§3.6): origine a terra al centro."
 
-[node name="Pot" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-mesh = SubResource("CylinderMesh_1")
-
-[node name="Soil" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-mesh = SubResource("CylinderMesh_2")
-
-[node name="Trunk" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, -0.05)
-mesh = SubResource("CylinderMesh_3")
-
-[node name="Leaves0" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, -0.05)
-mesh = SubResource("SphereMesh_4")
-
-[node name="Leaves1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0.9, -0.02)
-mesh = SubResource("SphereMesh_5")
-
-[node name="Leaves2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 0.92, -0.06)
-mesh = SubResource("SphereMesh_6")
+[node name="Model" parent="." instance=ExtResource("1")]
 
 [node name="Shape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-shape = SubResource("BoxShape3D_7")
+shape = SubResource("BoxShape3D_1")
 
 [node name="KeySpot" type="Marker3D" parent="."]
 editor_description = "Dove sta la chiave quando oggi è nascosta qui."
