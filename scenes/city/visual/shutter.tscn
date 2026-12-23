@@ -1,65 +1,45 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/materials/metal_steel.tres" id="1_steel"]
-[ext_resource type="Material" path="res://assets/materials/plastic_dark.tres" id="2_dark"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_roll"]
-material = ExtResource("2_dark")
-size = Vector3(1.4, 0.24, 0.16)
-
-[sub_resource type="BoxMesh" id="BoxMesh_slat"]
-material = ExtResource("1_steel")
-size = Vector3(1.24, 0.19, 0.03)
+[ext_resource type="PackedScene" path="res://assets/models/shutter_roll.glb" id="1_roll"]
+[ext_resource type="PackedScene" path="res://assets/models/shutter_slat.glb" id="2_slat"]
 
 [node name="Shutter" type="Node3D"]
 editor_description = "La saracinesca che scende con la sirena (§3.8 B), appena dentro la porta. L'origine è a terra al centro della porta; è disegnata chiusa, le stecche (Slat0 in basso) le alza e le abbassa `Shutter`."
 
-[node name="Roll" type="MeshInstance3D" parent="."]
+[node name="Roll" parent="." instance=ExtResource("1_roll")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.32, -0.02)
-mesh = SubResource("BoxMesh_roll")
 
 [node name="Slats" type="Node3D" parent="."]
 
-[node name="Slat0" type="MeshInstance3D" parent="Slats"]
+[node name="Slat0" parent="Slats" instance=ExtResource("2_slat")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-mesh = SubResource("BoxMesh_slat")
 
-[node name="Slat1" type="MeshInstance3D" parent="Slats"]
+[node name="Slat1" parent="Slats" instance=ExtResource("2_slat")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-mesh = SubResource("BoxMesh_slat")
 
-[node name="Slat2" type="MeshInstance3D" parent="Slats"]
+[node name="Slat2" parent="Slats" instance=ExtResource("2_slat")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-mesh = SubResource("BoxMesh_slat")
 
-[node name="Slat3" type="MeshInstance3D" parent="Slats"]
+[node name="Slat3" parent="Slats" instance=ExtResource("2_slat")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
-mesh = SubResource("BoxMesh_slat")
 
-[node name="Slat4" type="MeshInstance3D" parent="Slats"]
+[node name="Slat4" parent="Slats" instance=ExtResource("2_slat")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-mesh = SubResource("BoxMesh_slat")
 
-[node name="Slat5" type="MeshInstance3D" parent="Slats"]
+[node name="Slat5" parent="Slats" instance=ExtResource("2_slat")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
-mesh = SubResource("BoxMesh_slat")
 
-[node name="Slat6" type="MeshInstance3D" parent="Slats"]
+[node name="Slat6" parent="Slats" instance=ExtResource("2_slat")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
-mesh = SubResource("BoxMesh_slat")
 
-[node name="Slat7" type="MeshInstance3D" parent="Slats"]
+[node name="Slat7" parent="Slats" instance=ExtResource("2_slat")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-mesh = SubResource("BoxMesh_slat")
 
-[node name="Slat8" type="MeshInstance3D" parent="Slats"]
+[node name="Slat8" parent="Slats" instance=ExtResource("2_slat")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
-mesh = SubResource("BoxMesh_slat")
 
-[node name="Slat9" type="MeshInstance3D" parent="Slats"]
+[node name="Slat9" parent="Slats" instance=ExtResource("2_slat")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
-mesh = SubResource("BoxMesh_slat")
 
-[node name="Slat10" type="MeshInstance3D" parent="Slats"]
+[node name="Slat10" parent="Slats" instance=ExtResource("2_slat")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
-mesh = SubResource("BoxMesh_slat")

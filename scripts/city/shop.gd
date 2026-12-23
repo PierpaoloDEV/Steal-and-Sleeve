@@ -21,7 +21,8 @@ extends Node3D
 ## Dove gli scaffali lasciano vuoto il centro ci sono i **tavoli** con chi gioca a carte (§3.7, `GameTable`).
 ## L'aspetto sta nelle scene visive (§12.6): dentro e facciata indicate da `ShopData`, bancone,
 ## scaffale, bustina, specchio e targa delle Vecchie edizioni. Porta, posti delle bustine e del commesso si trovano coi loro
-## `Marker3D`; qui restano solo le misure che servono alle regole (ingombri e disposizione).
+## `Marker3D`; qui restano solo le misure che servono alle regole (ingombri e disposizione). I mobili
+## prendono i materiali del livello da `ShopLook`.
 
 ## Il gruppo dei negozi: l'Aspiratore e la mira della granata ci trovano quello in cui sei.
 const GROUP := &"shops"
@@ -701,6 +702,9 @@ func _sync() -> void:
 		grenade.open_shutter()
 	for lamp in _interior.find_children("Lamp*", "OmniLight3D"):
 		(lamp as OmniLight3D).visible = run.shops_open()
+	var bulbs := _interior.get_node_or_null("Model/Bulbs") as Node3D
+	if bulbs != null:
+		bulbs.visible = run.shops_open()
 
 	var pay := _counter.get_node("Interactable") as Interactable
 	var holding := run.has_to_pay(index)
@@ -896,6 +900,7 @@ func _build() -> void:
 	for unit in ShelfUnit.units_of(data):
 		var model: Node3D = unit.scene().instantiate()
 		model.transform = unit.transform
+		ShopLook.dress(model, data.level)
 		shelves.add_child(model)
 		for shelf in unit.shelves:
 			units[shelf] = unit
@@ -968,6 +973,7 @@ func _build_mirrors(shelves: Array[Transform3D]) -> void:
 	for t in mirror_transforms(shelves):
 		var mirror: AntiTheftMirror = MIRROR_SCENE.instantiate()
 		mirror.transform = t
+		ShopLook.dress(mirror, data.level)
 		mirrors.add_child(mirror)
 
 
@@ -1565,6 +1571,7 @@ func _build_counter() -> void:
 	_counter = COUNTER_SCENE.instantiate()
 	_counter.name = "Counter"
 	_counter.position = counter_position(data)
+	ShopLook.dress(_counter, data.level)
 	var pay := Interactable.new()
 	pay.name = "Interactable"
 	pay.prompt_key = "PAY"

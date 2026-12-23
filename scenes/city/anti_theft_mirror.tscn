@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/city/anti_theft_mirror.gd" id="1_yheel"]
 [ext_resource type="Shader" path="res://assets/shaders/convex_mirror.gdshader" id="2_18o6u"]
+[ext_resource type="PackedScene" path="res://assets/models/mirror_frame.glb" id="3_frame"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gbehr"]
 resource_local_to_scene = true
@@ -11,15 +12,6 @@ shader = ExtResource("2_18o6u")
 [sub_resource type="QuadMesh" id="QuadMesh_y1aj5"]
 size = Vector2(0.64, 0.64)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1xow8"]
-albedo_color = Color(0.35, 0.36, 0.4, 1)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_c5doy"]
-material = SubResource("StandardMaterial3D_1xow8")
-top_radius = 0.35
-bottom_radius = 0.35
-height = 0.05
-
 [node name="AntiTheftMirror" type="Node3D" unique_id=1590473727]
 script = ExtResource("1_yheel")
 
@@ -28,6 +20,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
 material_override = SubResource("ShaderMaterial_gbehr")
 mesh = SubResource("QuadMesh_y1aj5")
 
-[node name="Frame" type="MeshInstance3D" parent="." unique_id=671867888]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
-mesh = SubResource("CylinderMesh_c5doy")
+[node name="Frame" parent="." instance=ExtResource("3_frame")]
+editor_description = "La cornice e il tirante, che sale dritto fino al soffitto quando lo specchio è appeso inclinato."

@@ -1,29 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/materials/wood_dark.tres" id="1"]
-[ext_resource type="Material" path="res://assets/materials/wood_light.tres" id="2"]
-[ext_resource type="Material" path="res://assets/materials/glass.tres" id="3"]
-[ext_resource type="Material" path="res://assets/materials/metal_brass.tres" id="4"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_1"]
-material = ExtResource("1")
-size = Vector3(1.2, 0.8, 0.4)
-
-[sub_resource type="BoxMesh" id="BoxMesh_2"]
-material = ExtResource("2")
-size = Vector3(1.2, 0.6, 0.03)
-
-[sub_resource type="BoxMesh" id="BoxMesh_3"]
-material = ExtResource("1")
-size = Vector3(0.03, 0.6, 0.4)
-
-[sub_resource type="BoxMesh" id="BoxMesh_4"]
-material = ExtResource("1")
-size = Vector3(0.03, 0.6, 0.4)
-
-[sub_resource type="BoxMesh" id="BoxMesh_5"]
-material = ExtResource("1")
-size = Vector3(1.2, 0.05, 0.4)
+[ext_resource type="PackedScene" path="res://assets/models/cabinet.glb" id="1_model"]
+[ext_resource type="PackedScene" path="res://assets/models/cabinet_door.glb" id="2_door"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6"]
 size = Vector3(1.2, 0.8, 0.4)
@@ -34,47 +12,13 @@ size = Vector3(1.2, 0.05, 0.4)
 [sub_resource type="BoxShape3D" id="BoxShape3D_8"]
 size = Vector3(1.2, 0.6, 0.03)
 
-[sub_resource type="BoxMesh" id="BoxMesh_9"]
-material = ExtResource("3")
-size = Vector3(1.1, 0.56, 0.012)
-
-[sub_resource type="BoxMesh" id="BoxMesh_10"]
-material = ExtResource("4")
-size = Vector3(1.14, 0.03, 0.03)
-
-[sub_resource type="BoxMesh" id="BoxMesh_11"]
-material = ExtResource("4")
-size = Vector3(1.14, 0.03, 0.03)
-
-[sub_resource type="BoxMesh" id="BoxMesh_12"]
-material = ExtResource("4")
-size = Vector3(0.07, 0.09, 0.03)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_13"]
 size = Vector3(1.14, 0.6, 0.03)
 
 [node name="Cabinet" type="StaticBody3D"]
 editor_description = "La vetrinetta chiusa a chiave dei box (§3.6): origine a terra come lo scaffale, stesso ingombro, il vetro guarda +Z."
 
-[node name="Base" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-mesh = SubResource("BoxMesh_1")
-
-[node name="Back" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.185)
-mesh = SubResource("BoxMesh_2")
-
-[node name="SideLeft" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.585, 1.1, 0)
-mesh = SubResource("BoxMesh_3")
-
-[node name="SideRight" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.585, 1.1, 0)
-mesh = SubResource("BoxMesh_4")
-
-[node name="Top" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.425, 0)
-mesh = SubResource("BoxMesh_5")
+[node name="Model" parent="." instance=ExtResource("1_model")]
 
 [node name="BaseShape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
@@ -108,21 +52,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.8, -0.03)
 editor_description = "L'anta di vetro: l'origine è il cardine, a sinistra; chiusa, va verso +X."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.57, 1.1, 0.185)
 
-[node name="Glass" type="MeshInstance3D" parent="Door"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57, 0, 0)
-mesh = SubResource("BoxMesh_9")
+[node name="Model" parent="Door" instance=ExtResource("2_door")]
 
-[node name="FrameTop" type="MeshInstance3D" parent="Door"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57, 0.285, 0)
-mesh = SubResource("BoxMesh_10")
-
-[node name="FrameBottom" type="MeshInstance3D" parent="Door"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57, -0.285, 0)
-mesh = SubResource("BoxMesh_11")
-
-[node name="Lock" type="MeshInstance3D" parent="Door"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 0, 0.0)
-mesh = SubResource("BoxMesh_12")
+[node name="Lock" type="Marker3D" parent="Door"]
+editor_description = "La serratura: da qui si sentono i colpi del Grimaldello."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.06, 0, 0)
 
 [node name="Shape" type="CollisionShape3D" parent="Door"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57, 0, 0)

@@ -205,6 +205,7 @@ func _rattle(door: Node3D) -> void:
 func _build_cabinet(at: Transform3D) -> void:
 	var cabinet: Node3D = CABINET_SCENE.instantiate()
 	cabinet.transform = at
+	ShopLook.dress(cabinet, _shop.data.level)
 	add_child(cabinet)
 	for i in ShopData.BOXES_PER_CABINET:
 		var spot := _boxes.size()

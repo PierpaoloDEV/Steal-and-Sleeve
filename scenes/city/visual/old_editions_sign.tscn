@@ -1,26 +1,19 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_old1"]
-albedo_color = Color(0.36, 0.25, 0.47, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_old1"]
-material = SubResource("StandardMaterial3D_old1")
-size = Vector3(1.15, 0.24, 0.03)
+[ext_resource type="PackedScene" path="res://assets/models/old_editions_board.glb" id="board"]
 
 [node name="OldEditionsSign" type="Node3D" unique_id=1904213377]
-editor_description = "La targa \"Vecchie edizioni\" in cima allo scaffale (§7.1): origine a terra come lo scaffale, la scritta guarda +Z."
+editor_description = "La targa \"Vecchie edizioni\" sulla fascia dello scaffale (§7.1): origine a terra come lo scaffale, la scritta guarda +Z."
 
-[node name="Board" type="MeshInstance3D" parent="." unique_id=1904213378]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, 0.12)
-mesh = SubResource("BoxMesh_old1")
+[node name="Board" parent="." instance=ExtResource("board")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72, 0.212)
 
 [node name="Words" type="Label3D" parent="." unique_id=1904213379]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, 0.14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72, 0.232)
 modulate = Color(1, 0.92, 0.6, 1)
 text = "OLD_EDITIONS"
 font_size = 40
 outline_size = 0
 script = ExtResource("fitted_sign")
-max_width = 1.09
+max_width = 0.86

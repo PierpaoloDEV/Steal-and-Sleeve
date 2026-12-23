@@ -172,6 +172,14 @@ Le parti proprie dei set della prima città (SPEC §7.2) sono in `models/set_par
 
 L'origine è a terra al centro del filo della facciata. Le vetrine sono in `WINDOWS`: le tende stanno sulle stesse misure, quindi si spostano insieme. Se cambi `SIGNS`, cambia anche `Words` in `shop_front_l<n>.tscn`.
 
+## Interni e mobili dei negozi
+
+- `models/shop_interiors.py` → `shop_interior_l<1-6>.glb`, un interno per livello con l'origine al centro del pavimento. Oggetti: `Kit` quello che sta su muri e soffitto, `Lamps` le lampade, `Bulbs` quello che fa luce (la scena lo spegne a negozio chiuso), `Stairs` le scale del Megastore. Muri, pavimento e soffitto pieni restano scatole della scena. `-- 3 5` rifà solo i livelli scritti.
+- `Wall` è un muro visto di fronte: `run` corre per tutta la lunghezza saltando la porta, `panels` fa i riquadri, `slab` una lastra. Gli scaffali stanno a 2 cm dal muro, quindi dietro di loro niente sporge più di `FLAT`; `MIRRORS` dice dove pendono gli specchi, da lasciare liberi. Il budget è 10.000 triangoli a interno: lo script si ferma se lo superi.
+- Le lampade stanno sotto le `Lamp*` della scena: se sposti una luce sposta anche la lampada, se no la macchia sul soffitto resta senza padrone.
+- `models/shop_furniture.py` → `counter`, `cabinet`, `cabinet_door` (origine sul cardine), `mirror_frame`, `old_editions_board`, `shutter_slat`, `shutter_roll`. Sono fatti coi materiali del livello 1; per gli altri livelli `scripts/city/shop_look.gd` li cambia **per nome** (anche negli scaffali), quindi il nome del materiale conta. Lo schienale degli scaffali è `plastic_cream`, a parte dai bordi `paint_cream`, così resta chiaro a ogni livello.
+- I pavimenti sono materiali `floor_shop_<n>` sullo shader `assets/shaders/shop_floor.gdshader` (doghe, piastrelle, moquette), disegnati in metri.
+
 ## Palazzine
 
 `models/palazzine.py` → `assets/models/palazzine.glb`: il kit delle palazzine che riempiono la strada (SPEC §3.1). Ogni pezzo è un oggetto, col numero di metri di facciata nel nome: `ground_<1-8>_<a|b>` (portone e finestre, o bottega chiusa), `storey_<1-8>_<a|b|c>` (persiane, balcone, fioriere), `roof_<1-8>_<pitched|flat>`, più `edge`, `dormer`, `chimney`. Non tutte le larghezze hanno tutte le varianti: i pezzi stretti non hanno balcone né bottega.
