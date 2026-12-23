@@ -8,7 +8,7 @@ Le **domande aperte** vanno decise prima di iniziare la voce. Le **proposte** no
 
 | # | Correzione | Stato | Issue GitHub |
 |---|---|---|---|
-| C1 | [Lo scontrino si legge al Cartello, non a inizio sera](#c1--lo-scontrino-si-legge-al-cartello-non-a-inizio-sera) | da fare | #132 |
+| C1 | [Lo scontrino si legge al Cartello, non a inizio sera](#c1--lo-scontrino-si-legge-al-cartello-non-a-inizio-sera) | fatta | #132 |
 | C2 | [Spacchettare a mano anche di giorno](#c2--spacchettare-a-mano-anche-di-giorno) | da fare | #133 |
 | C3 | [Strada piena di palazzine, senza spazi vuoti](#c3--strada-piena-di-palazzine-senza-spazi-vuoti) | da fare | #134 |
 
@@ -27,12 +27,12 @@ Le **domande aperte** vanno decise prima di iniziare la voce. Le **proposte** no
 **Restano come oggi**, salvo ripensamenti: i 30 s per rientrare dopo la chiusura, il rientro forzato anche per chi è in strada e la conferma del Cartello, che viene prima dello scontrino.
 
 **Fatto quando:**
-- [ ] all'inizio della sera non compare nessuno scontrino e il giocatore può muoversi subito;
-- [ ] chi è ancora fuori dopo i 30 s si ritrova nel proprio negozio, senza la merce che aveva in tasca;
-- [ ] da lì può aprire bustine e vendere carte;
-- [ ] girando il Cartello e confermando compare lo scontrino; quando lo strappa comincia la giornata dopo;
-- [ ] lo scontrino conta anche gli incassi della sera appena passata, una volta sola;
-- [ ] uscendo dalla partita prima di strapparlo, al rientro è ancora sera e il resoconto non è perso.
+- [x] all'inizio della sera non compare nessuno scontrino e il giocatore può muoversi subito;
+- [x] chi è ancora fuori dopo i 30 s si ritrova nel proprio negozio, senza la merce che aveva in tasca;
+- [x] da lì può aprire bustine e vendere carte;
+- [x] girando il Cartello e confermando compare lo scontrino; quando lo strappa comincia la giornata dopo;
+- [x] lo scontrino conta anche gli incassi della sera appena passata, una volta sola;
+- [x] uscendo dalla partita prima di strapparlo, al rientro è ancora sera e il resoconto non è perso.
 
 **Dove toccare:** `scripts/city/city.gd` (`_watch_day`, `_bring_home`, `_show_report`), `scripts/run/run.gd` (`close_shops`, `_stranded`, `_begin_evening`, `_make_report`, `open_shop`), `test/city/day_cycle_test.gd`, `test/run/run_report_test.gd`, `test/run/run_day_test.gd`; SPEC §2, §3.2, §5.5.
 

@@ -3,7 +3,7 @@ extends GdUnitTestSuite
 ## statistiche della città ferme al giorno dell'acquisto, poi si sceglie se continuare.
 
 
-## La sera del giorno `day`, col resoconto già letto e i soldi per la villa.
+## La sera del giorno `day`, senza un resoconto da leggere e coi soldi per la villa.
 func _evening(day := 98) -> Run:
 	var run := Run.new_game(81)
 	run.first_day = null
@@ -20,21 +20,35 @@ func _through_json(run: Run) -> Run:
 	return Run.from_dict(JSON.parse_string(JSON.stringify(run.to_dict())))
 
 
-func test_the_villa_is_sold_only_in_the_evening_after_the_report() -> void:
+func test_the_villa_is_sold_only_in_the_evening_after_the_auction() -> void:
 	var run := Run.new_game(81)
 	run.money = Balance.shared().villa_price
 	assert_bool(run.buy_villa()).is_false()
 	run.close_shops()
 	assert_bool(run.buy_villa()).is_false()
 	run.arrive_home()
-	run.close_auction()
+	run.auction = IllegalAuction.new()
 	assert_bool(run.buy_villa()).is_false()
-	run.close_report()
+	run.auction = null
 	run.money = Balance.shared().villa_price - 1
 	assert_bool(run.buy_villa()).is_false()
 	assert_array(run.deeds).is_empty()
 	run.money = Balance.shared().villa_price
+	# Il resoconto si legge al Cartello: averlo ancora da leggere non ferma né questo né il cambio città.
+	assert_object(run.report).is_not_null()
 	assert_bool(run.buy_villa()).is_true()
+	assert_bool(run.can_change_city()).is_true()
+
+
+func test_the_richest_day_on_the_deed_counts_this_evening() -> void:
+	var run := Run.new_game(81)
+	run.close_shops()
+	run.arrive_home()
+	run.close_auction()
+	run.money = Balance.shared().villa_price
+	run.vehicle_income_since_report = 4200
+	assert_bool(run.buy_villa()).is_true()
+	assert_int(run.deeds[0].stats.best_day).is_equal(4200)
 
 
 func test_buying_pays_once_and_writes_the_deed() -> void:

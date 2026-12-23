@@ -1,11 +1,11 @@
 class_name DayReport
 extends RefCounted
 ## Il resoconto di una giornata (SPEC §5.5), fatto dal Run quando comincia la sera e tenuto
-## finché lo scontrino non viene strappato: se esci prima, lo ritrovi al rientro.
+## finché lo scontrino, che si legge girando il Cartello, non viene strappato: se esci prima, lo
+## ritrovi al rientro.
 ## Sa quali righe stampare e in che ordine (`lines`); come si stampano lo decide lo scontrino.
-## L'incasso del veicolo è quello dall'ultimo resoconto: si vende di sera, quindi entra nello
-## scontrino della sera dopo; quello dei clienti e dell'asta illegale è della giornata appena
-## finita. I gruppi che dipendono da sistemi non ancora fatti (Bustine d'oro, tendenze) restano vuoti finché nessuno li riempie, e i gruppi vuoti non si stampano.
+## Gli incassi sono quelli dall'ultimo scontrino, compresi quelli della sera appena passata, che il
+## Run aggiunge prima di stamparlo (`Run.update_report`). I gruppi che dipendono da sistemi non ancora fatti (Bustine d'oro, tendenze) restano vuoti finché nessuno li riempie, e i gruppi vuoti non si stampano.
 
 ## Che riga è: titoletto del gruppo, riga normale, riga doppia sopra il totale, TOTALE,
 ## riquadro a stelle degli eventi speciali, saluto in fondo.

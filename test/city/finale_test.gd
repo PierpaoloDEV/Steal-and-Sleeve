@@ -204,6 +204,29 @@ func test_continuing_wakes_you_up_at_home_with_the_villa_open() -> void:
 	assert_int(_city.your_shop.trophy_shelf.frames.size()).is_equal(1)
 
 
+## Lo scontrino dell'ultima giornata si legge prima di svegliarsi; uscendo prima si ritrova la scelta.
+func test_continuing_with_a_report_reads_the_receipt_first() -> void:
+	var run := Run.new_game(81)
+	run.first_day = null
+	run.close_shops()
+	run.arrive_home()
+	run.close_auction()
+	run.money = Balance.shared().villa_price
+	run.buy_villa()
+	await _load(run)
+	_city.deed_sheet.press()
+	_city.deed_sheet.continue_chosen.emit()
+	assert_bool(_city.receipt.visible).is_true()
+	assert_bool(_player.locked).is_true()
+	assert_bool(run.finale_pending).is_true()
+	_city.receipt.press()
+	_city.receipt.press()
+	await await_millis(int(DayReceipt.TEAR_SECONDS * 1000) + 200)
+	assert_int(run.day).is_equal(2)
+	assert_bool(run.finale_pending).is_false()
+	assert_bool(_player.locked).is_false()
+
+
 func test_the_framed_deed_is_read_again_from_the_shelf() -> void:
 	var run := _evening(Balance.shared().villa_price)
 	run.buy_villa()

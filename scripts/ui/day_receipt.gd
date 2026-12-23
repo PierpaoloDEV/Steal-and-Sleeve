@@ -8,7 +8,7 @@ extends Control
 ## Le righe, il loro ordine e i gruppi da saltare vengono dal `DayReport`; qui solo come si
 ## stampano. Chi lo apre blocca il giocatore e lo sblocca a `torn`.
 
-## Lo scontrino è volato via: la sera può cominciare.
+## Lo scontrino è volato via: la giornata dopo può cominciare.
 signal torn
 
 ## Quanto ci mette a comparire ogni tipo di riga, in secondi (§5.5).

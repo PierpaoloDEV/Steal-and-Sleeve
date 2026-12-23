@@ -9,7 +9,7 @@ Un percorso di gioco completo e separato dagli altri, dal primo giorno attravers
 _Evita_: slot (che è lo spazio nelle tasche e nel veicolo), salvataggio, profilo
 
 **Giornata**:
-La fase a tempo in cui il giocatore ruba o compra nei **Negozi**; inizia quando gira il **Cartello** su APERTO e finisce quando i negozi chiudono.
+La fase a tempo in cui il giocatore ruba o compra nei **Negozi**; inizia quando gira il **Cartello** su APERTO e strappa lo scontrino del resoconto, e finisce quando i negozi chiudono.
 _Evita_: turno, livello
 
 **Sera**:
@@ -17,7 +17,7 @@ La fase senza tempo dopo la **Giornata**, in cui si fa tutto ciò che non è rub
 _Evita_: notte, fase magazzino
 
 **Cartello**:
-Il cartello APERTO/CHIUSO sulla vetrina del **Tuo negozio**; girarlo su APERTO fa iniziare la **Giornata**, e torna su CHIUSO da solo quando i negozi chiudono.
+Il cartello APERTO/CHIUSO sulla vetrina del **Tuo negozio**; girarlo su APERTO fa leggere il resoconto e poi iniziare la **Giornata**, e torna su CHIUSO da solo quando i negozi chiudono.
 _Evita_: saracinesca, pulsante "nuova giornata"
 
 **Cambio città**:

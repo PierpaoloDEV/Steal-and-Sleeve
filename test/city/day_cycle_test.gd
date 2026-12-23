@@ -90,7 +90,6 @@ func test_flipping_the_sign_asks_and_starts_the_next_day() -> void:
 	_run.close_shops()
 	_run.arrive_home()
 	await _frames(2)
-	await _tear_receipt()
 	var sign := _interactable(_city.your_shop.open_sign)
 	assert_bool(sign.enabled).is_true()
 	assert_str(_city.your_shop.sign_key()).is_equal("SHOP_CLOSED")
@@ -101,8 +100,20 @@ func test_flipping_the_sign_asks_and_starts_the_next_day() -> void:
 	_city.confirm.answer(false)
 	assert_bool(_run.is_evening()).is_true()
 	assert_bool(_player.locked).is_false()
+	assert_bool(_city.receipt.visible).is_false()
 	sign.interact(_player)
 	_city.confirm.answer(true)
+	# Prima della giornata dopo si legge lo scontrino: finché non lo strappi è ancora sera.
+	assert_bool(_city.receipt.visible).is_true()
+	assert_bool(_player.locked).is_true()
+	assert_bool(_run.is_evening()).is_true()
+	assert_array(started).is_empty()
+	sign.interact(_player)
+	assert_bool(_city.confirm.visible).is_false()
+	await _tear_receipt()
+	assert_bool(_city.receipt.visible).is_false()
+	assert_bool(_player.locked).is_false()
+	assert_object(_run.report).is_null()
 	assert_bool(_run.shops_open()).is_true()
 	assert_int(_run.day).is_equal(2)
 	assert_array(started).contains_exactly([2])
@@ -170,16 +181,33 @@ func test_too_late_loses_the_pockets_and_brings_you_home() -> void:
 	assert_bool(_run.is_evening()).is_true()
 	assert_array(_run.pockets).is_empty()
 	assert_array(lost).contains_exactly([2])
-	# Lo schermo si fa nero e sei a casa, davanti allo scontrino del resoconto.
+	# Lo schermo si fa nero e sei a casa, libero di muoverti e senza scontrino.
 	await await_millis(1500)
 	assert_bool(_city.your_shop.contains(_player.global_position)).is_true()
-	assert_bool(_city.receipt.visible).is_true()
-	assert_bool(_player.locked).is_true()
-	await _tear_receipt()
+	assert_bool(_city.receipt.visible).is_false()
 	assert_bool(_player.locked).is_false()
 
 
-func test_the_evening_opens_with_the_receipt_and_tearing_it_frees_you() -> void:
+func test_brought_home_you_can_open_packs_and_sell_cards() -> void:
+	await _load()
+	_run.steal_pack(0, 0)
+	_run.empty_pockets()
+	_run.steal_pack(0, 1)
+	await _put_player(_city.shops[0].sidewalk())
+	_run.close_shops()
+	await _frames(1)
+	for i in Run.HOMECOMING_TICKS:
+		_run.advance_tick()
+	await await_millis(1500)
+	assert_int(_run.deposit.size()).is_equal(1)
+	assert_bool(_run.can_open_packs()).is_true()
+	assert_bool(_run.open_packs().is_empty()).is_false()
+	assert_bool(_run.take_tray()).is_true()
+	assert_int(_run.load_bundle()).is_greater(0)
+	assert_int(_run.depart_vehicle()).is_greater(0)
+
+
+func test_the_evening_starts_free_and_the_receipt_waits_for_the_sign() -> void:
 	await _load()
 	for spot in 2:
 		_run.steal_pack(0, spot)
@@ -187,33 +215,51 @@ func test_the_evening_opens_with_the_receipt_and_tearing_it_frees_you() -> void:
 	_run.close_shops()
 	await _frames(2)
 	assert_bool(_run.is_evening()).is_true()
-	assert_bool(_city.receipt.visible).is_true()
-	assert_bool(_player.locked).is_true()
-	assert_object(_run.report).is_not_null()
-	# Col resoconto aperto il Cartello non chiede niente.
-	_interactable(_city.your_shop.open_sign).interact(_player)
-	assert_bool(_city.confirm.visible).is_false()
-	TranslationServer.set_locale("it")
-	_city.receipt.print_all()
-	assert_array(_city.receipt.shown_lines()).contains(["Bustine portate a casa  2"])
-	await _tear_receipt()
 	assert_bool(_city.receipt.visible).is_false()
 	assert_bool(_player.locked).is_false()
-	assert_object(_run.report).is_null()
-	assert_bool(_run.is_evening()).is_true()
+	assert_object(_run.report).is_not_null()
+	# Quello che vendi stasera è già sullo scontrino di stasera.
+	_run.open_packs()
+	_run.take_tray()
+	_run.load_bundle()
+	var earned := _run.depart_vehicle()
+	assert_int(earned).is_greater(0)
+	TranslationServer.set_locale("it")
+	_flip_the_sign()
+	_city.receipt.print_all()
+	assert_array(_city.receipt.shown_lines()).contains(
+			["Bustine portate a casa  2", "Veicolo  " + MoneyText.text(earned)])
 
 
-func test_a_report_left_open_is_there_again_on_return() -> void:
-	_run = Run.new_game()
+## Gira il Cartello e risponde sì.
+func _flip_the_sign() -> void:
+	_interactable(_city.your_shop.open_sign).interact(_player)
+	_city.confirm.answer(true)
+
+
+## Uscire con lo scontrino davanti: al rientro è ancora sera, e girando il Cartello è lo stesso.
+func test_leaving_before_tearing_it_finds_the_evening_and_the_same_receipt() -> void:
+	await _load()
 	_run.close_shops()
-	_run.arrive_home()
+	await _frames(2)
+	_run.vehicle_income_since_report = 700
+	_flip_the_sign()
+	assert_bool(_city.receipt.visible).is_true()
+	var lines := _run.report.lines()
+	_run = Run.from_dict(JSON.parse_string(JSON.stringify(_run.to_dict())))
 	Game.start(_run)
 	_runner = scene_runner(CITY)
 	_city = _runner.scene() as City
 	_player = _runner.find_child("Player") as Player
 	await _frames(3)
+	assert_bool(_run.is_evening()).is_true()
+	assert_int(_run.day).is_equal(1)
+	assert_bool(_city.receipt.visible).is_false()
+	assert_bool(_player.locked).is_false()
+	_flip_the_sign()
 	assert_bool(_city.receipt.visible).is_true()
-	assert_bool(_player.locked).is_true()
+	assert_array(_run.report.lines()).is_equal(lines)
+	assert_int(_run.report.vehicle_income).is_equal(700)
 
 
 func test_bell_rings_a_minute_before_closing() -> void:
