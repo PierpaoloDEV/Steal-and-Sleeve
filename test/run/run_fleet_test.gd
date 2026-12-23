@@ -3,7 +3,7 @@ extends GdUnitTestSuite
 ## all'Astronave e oltre, i Contatti all'ingrosso, il gemello che si carica un veicolo alla
 ## volta, il Nastro al veicolo e la Centralina che fa partire i veicoli da sola dentro il tick.
 
-const TRIP := Vehicle.PICKUP_TRIP_TICKS
+static var TRIP := Vehicle.trip_ticks_for(0)
 
 
 ## Un Run nel Capannone, di sera e col resoconto già letto, con `count` bustine nel Deposito.
@@ -186,11 +186,11 @@ func test_the_vehicle_belt_carries_goods_on_board_by_day_too() -> void:
 
 func test_a_full_vehicle_stops_the_vehicle_belt() -> void:
 	var run := _evening(3)
-	for i in Vehicle.PICKUP_SLOTS - 1:
+	for i in Vehicle.slots_for(0) - 1:
 		run.vehicle.cards.append(_card(i))
 	_bay_to_vehicle(run)
 	_ticks(run, 60)
-	assert_int(run.vehicle.used_slots()).is_equal(Vehicle.PICKUP_SLOTS)
+	assert_int(run.vehicle.used_slots()).is_equal(Vehicle.slots_for(0))
 	assert_int(run.deposit.size() + run.layout.piece_at(Vector2i(0, 4)).goods.size() \
 			+ run.layout.piece_at(Vector2i(0, 2)).goods.size()).is_equal(2)
 
@@ -200,7 +200,7 @@ func test_a_full_vehicle_stops_the_vehicle_belt() -> void:
 func test_with_the_shipping_hub_a_full_vehicle_leaves_by_itself_during_the_day() -> void:
 	var run := _day()
 	run.layout.add("shipping_hub", Vector2i(3, 3), 0)
-	for i in Vehicle.PICKUP_SLOTS:
+	for i in Vehicle.slots_for(0):
 		run.vehicle.cards.append(_card(i % 10))
 	var expected := run.vehicle.estimate(run.market)
 	var before := run.money
@@ -217,7 +217,7 @@ func test_with_the_shipping_hub_a_full_vehicle_leaves_by_itself_during_the_day()
 
 func test_without_the_shipping_hub_nothing_leaves_by_itself() -> void:
 	var run := _day()
-	for i in Vehicle.PICKUP_SLOTS:
+	for i in Vehicle.slots_for(0):
 		run.vehicle.cards.append(_card(i % 10))
 	_ticks(run, 50)
 	assert_bool(run.vehicle.is_away()).is_false()
@@ -282,7 +282,7 @@ func test_the_rules_apply_to_both_vehicles() -> void:
 	_buy(run, Upgrades.SECOND_VEHICLE_ID)
 	run.layout.add("shipping_hub", Vector2i(3, 3), 0)
 	for vehicle in run.fleet.vehicles:
-		for i in Vehicle.PICKUP_SLOTS:
+		for i in Vehicle.slots_for(0):
 			vehicle.cards.append(_card(i % 10))
 	run.advance_tick()
 	for vehicle in run.fleet.vehicles:

@@ -134,10 +134,10 @@ func test_one_copy_in_a_hundred_comes_out_misprinted() -> void:
 
 
 func test_the_chance_and_quality_ladders_follow_the_spec() -> void:
-	assert_array(Duplicator.CHANCES).is_equal([0.2, 0.3, 0.4, 0.5, 0.6, 0.7])
-	assert_array(Duplicator.QUALITIES).is_equal([0.4, 0.5, 0.6, 0.7])
-	assert_array(Duplicator.RATES).is_equal([6, 15, 30])
-	var duplicator := _duplicator(Duplicator.CHANCES[0], 9)
+	assert_array(Balance.shared().duplicator_chances).is_equal([0.2, 0.3, 0.4, 0.5, 0.6, 0.7])
+	assert_array(Balance.shared().duplicator_qualities).is_equal([0.4, 0.5, 0.6, 0.7])
+	assert_array(Balance.shared().duplicator_rates).is_equal([6, 15, 30])
+	var duplicator := _duplicator(Balance.shared().duplicator_chances[0], 9)
 	var copies := 0
 	for i in 5_000:
 		if duplicator.copy_of(_card(i % CardSetData.CARD_COUNT)) != null:
@@ -174,7 +174,7 @@ func test_mk1_takes_ten_seconds_a_card() -> void:
 	var fast := _run()
 	var fast_piece := _line(fast)
 	fast_piece.goods.append(Goods.of_card(_of_rarity(Rarity.RARE)))
-	duplicator.rate = Duplicator.RATES[2]
+	duplicator.rate = Balance.shared().duplicator_rates[2]
 	_ticks(fast, 20, duplicator)
 	assert_int(fast_piece.goods.size()).is_equal(2)
 

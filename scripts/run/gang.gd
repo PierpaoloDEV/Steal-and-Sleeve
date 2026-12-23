@@ -12,8 +12,6 @@ extends RefCounted
 ## cambia i colpi, e assumere un ladro non cambia il resto.
 
 const TICKS_PER_MINUTE := 60 * TickClock.TICKS_PER_SECOND
-## La mini-granata del Capobanda: raggio del vortice, in metri.
-const MINI_GRENADE_RADIUS := 3.0
 ## In che parte della giornata un ladro può essere beccato, e quando lancia la mini-granata: presto,
 ## così di solito arriva prima delle tue.
 const CAUGHT_FROM := 0.25
@@ -126,7 +124,8 @@ func _throw(run: Run, raid: Raid) -> void:
 	if not _find_next(run, raid):
 		return
 	var here := run.shops[raid.shop]
-	var haul := GrenadeHaul.of(here.stock(), 0, MINI_GRENADE_RADIUS, here.data.size.x * here.data.size.y)
+	var haul := GrenadeHaul.of(here.stock(), 0, Balance.shared().mini_grenade_radius,
+			here.data.size.x * here.data.size.y)
 	for i in haul.packs:
 		raid.next = _next_spot(here, raid.next)
 		here.take(raid.next)

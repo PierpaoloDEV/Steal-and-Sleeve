@@ -11,15 +11,10 @@ extends RefCounted
 ## a parte anche le copie del Duplicatore vendute oggi, per il traguardo "Fabbrica di doppioni"
 ## (§2.4).
 
-## Il valore base di ogni rarità nel set base, in centesimi (§7.2).
-const BASE_VALUES: Array[int] = [5, 25, 150, 800, 4_000, 25_000]
 ## Di quanto può salire o scendere la domanda di una carta (§7.3).
 const DEMAND_SWING := 0.3
 ## Ogni quanti giorni la domanda di una carta cambia direzione; in mezzo sfuma.
 const DEMAND_DAYS := 4
-## La saturazione al grossista (§7.3): -1% a copia uguale, non sotto il 40%.
-const SATURATION_STEP := 0.01
-const SATURATION_FLOOR := 0.4
 
 ## Il seed della partita, da cui viene la domanda.
 var game_seed := 0
@@ -30,7 +25,7 @@ var sold_today := {}
 ## Di quelle, quante erano copie del Duplicatore (§6.8), per carta.
 var duplicates_today := {}
 ## Quanto vale una copia del Duplicatore sull'originale (§6.8): lo decide "Duplicatore: qualità".
-var copy_quality := Duplicator.QUALITIES[0]
+var copy_quality := Balance.shared().duplicator_qualities[0]
 ## Quanto vale tutto in questa città rispetto alla prima (§9.8): lo decide il Run.
 var value_factor := 1.0
 
@@ -58,8 +53,9 @@ func shop_price(cents: int) -> int:
 
 ## Quanto vale la carta con la domanda nella media, in centesimi non arrotondati. Una copia del
 ## Duplicatore vale `quality` dell'originale (§6.8).
-static func base_price(card: Card, quality := Duplicator.QUALITIES[0]) -> float:
-	var value := BASE_VALUES[card.rarity()] * card.card_set.multiplier() * card.variant_multiplier()
+static func base_price(card: Card, quality := Balance.shared().duplicator_qualities[0]) -> float:
+	var value := Balance.shared().rarity_values[card.rarity()] * card.card_set.multiplier() \
+			* card.variant_multiplier()
 	return value * quality if card.is_copy else value
 
 
@@ -95,7 +91,7 @@ func most_duplicates_today() -> int:
 ## Quanto vale la prossima copia dopo averne vendute `sold` uguali oggi: la 2ª il 99%, la
 ## 51ª il 50%, mai sotto il 40%.
 static func saturation(sold: int) -> float:
-	return maxf(SATURATION_FLOOR, 1.0 - SATURATION_STEP * sold)
+	return maxf(Balance.shared().saturation_floor, 1.0 - Balance.shared().saturation_step * sold)
 
 
 ## La domanda della carta oggi, tra 0,7 e 1,3: un andamento che sfuma tra un valore a caso

@@ -38,9 +38,9 @@ func test_the_game_card_numbers() -> void:
 	var run := Run.new_game(3)
 	assert_int(run.city).is_equal(1)
 	assert_float(run.villa_fraction()).is_equal(0.0)
-	run.money = Run.VILLA_PRICE / 200
+	run.money = Balance.shared().villa_price / 200
 	assert_float(run.villa_fraction()).is_equal_approx(0.005, 0.000001)
-	run.money = Run.VILLA_PRICE * 2
+	run.money = Balance.shared().villa_price * 2
 	assert_float(run.villa_fraction()).is_equal(1.0)
 	for i in 125 * TickClock.TICKS_PER_SECOND:
 		run.advance_tick()

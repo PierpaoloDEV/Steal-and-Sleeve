@@ -56,7 +56,7 @@ const PACK_LAYER := 2
 ## non li usa per le ombre (`shadow_caster_mask` in city.tscn).
 const FURNITURE_LAYERS := 1 << 1
 ## La barra di furto di base (§3.5 B); "Mani veloci" la accorcia (`Perks.steal_seconds`).
-const STEAL_SECONDS := Perks.BASE_STEAL_SECONDS
+static var STEAL_SECONDS := Balance.shared().steal_seconds
 ## Quanto è grande una bustina (l'ingombro di `pack.tscn`, controllato da un test).
 const PACK_SIZE := Vector3(0.15, 0.22, 0.025)
 ## Il bancone sta nell'ingresso, a sinistra entrando, lontano dalla porta e dagli scaffali:

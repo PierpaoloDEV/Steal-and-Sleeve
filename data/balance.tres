@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="Balance" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/balance.gd" id="1_balance"]
+
+[resource]
+script = ExtResource("1_balance")
+villa_price = 6000000000
+backroom_prices = Dictionary[int, int]({
+2: 10000,
+3: 50000,
+4: 1500000,
+5: 9000000,
+6: 400000000
+})
+warehouse_growth = 5
+day_seconds = 240
+alarm_seconds = 30
+steal_seconds = 0.8
+quick_hands_factor = 0.85
+pocket_slots = 4
+jacket_pockets = 2
+shoe_speeds = Array[float]([1.0, 1.15, 1.3, 1.5, 1.75, 2.0])
+magnet_ranges = Array[float]([0.0, 3.0, 5.0, 8.0])
+smooth_talk_discount = 0.1
+thursday_discount = 0.3
+vacuum_ranges = Array[float]([1.5, 2.5, 4.0, 6.0, 9.0])
+vacuum_rates = Array[float]([2.0, 4.0, 8.0, 15.0])
+vacuum_bags = Array[int]([10, 25, 60, 150, 400])
+vacuum_noises = Array[float]([3.0, 2.0, 1.5])
+grenade_radii = Array[float]([3.0, 5.0, 8.0, 12.0, 18.0])
+grenade_charges = Array[int]([1, 2, 3, 5, 8, 12])
+grenade_heard_from = Array[float]([inf, 12.0, 8.0, 4.0, 0.0])
+thief_rates = Array[int]([3, 6, 10, 15])
+thief_caught_chances = Array[float]([0.2, 0.1, 0.05])
+mini_grenade_radius = 3.0
+courier_counts = Array[int]([1, 1, 1, 2, 3])
+courier_seconds = Array[float]([75.0, 45.0, 20.0, 15.0, 10.0])
+courier_boxes = Array[int]([1, 2, 1, 2, 4])
+courier_trip_factor = 0.9
+unpack_rates = Array[int]([4, 6, 8, 11, 15])
+arm_rates = Array[int]([25, 40, 60])
+line_rate = 300
+duplicator_chances = Array[float]([0.2, 0.3, 0.4, 0.5, 0.6, 0.7])
+duplicator_qualities = Array[float]([0.4, 0.5, 0.6, 0.7])
+duplicator_rates = Array[int]([6, 15, 30])
+rarity_values = Array[int]([5, 25, 150, 800, 4000, 25000])
+set_multipliers = Dictionary[int, float]({
+1: 1.0,
+2: 2.5,
+3: 6.0,
+4: 15.0,
+5: 40.0,
+7: 100.0
+})
+pack_prices = Dictionary[int, int]({
+1: 400,
+2: 1000,
+3: 2400,
+4: 6000,
+5: 16000,
+7: 40000
+})
+vehicle_slots = Array[int]([40, 120, 400, 1200, 3000, 10000, 40000])
+vehicle_trip_seconds = Array[int]([30, 30, 40, 50, 30, 8, 5])
+vehicle_plus_growth = 1.5
+sealed_pack_share = 0.4
+sealed_box_share = 0.45
+wholesale_bonus = 5
+saturation_step = 0.01
+saturation_floor = 0.4
+displays = Array[int]([0, 2, 4, 6, 8, 12])
+customers_per_minute = Array[int]([0, 3, 6, 10, 15, 20])
+customer_markup = 1.3
+rich_markup = 2.0

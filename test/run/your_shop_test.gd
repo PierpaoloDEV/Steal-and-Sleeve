@@ -4,7 +4,7 @@ extends GdUnitTestSuite
 ## Influencer, Scaffale sigillati, l'Alimentatore espositori che ferma la linea a negozio pieno, il
 ## riempimento a mano dal mazzetto e il salvataggio.
 
-const DAY := Run.BASE_DAY_TICKS
+static var DAY := Balance.shared().day_ticks()
 
 
 ## Un Run nel Capannone, di sera e col resoconto già letto, col tuo negozio al livello `level`.

@@ -68,11 +68,6 @@ const BELT_SLOTS := 2
 ## Il lavoro per aprire una bustina: a ogni tick la scrivania ne fa quante bustine al minuto apre
 ## il suo sbustatore, così 600 di lavoro sono un minuto diviso per quel ritmo.
 const WORK_PER_PACK := 60 * TickClock.TICKS_PER_SECOND
-## Bustine al minuto per scrivania a ogni tier di "Velocità sbustatori" (§9.6).
-const UNPACK_RATES: Array[int] = [4, 6, 8, 11, 15]
-## Bustine al minuto per braccio meccanico: Mk1, Mk2, Mk3 (§9.6), e per linea automatica.
-const ARM_RATES: Array[int] = [25, 40, 60]
-const LINE_RATE := 300
 ## I ritmi di bracci e linee sono in decimi di bustina al minuto, perché l'Overclock ne aggiunge
 ## un decimo a livello: anche il lavoro per bustina è in decimi.
 const FINE := 10
@@ -107,7 +102,7 @@ enum DeskState { NO_WORKER, SLEEPING, WORKING, BLOCKED }
 var _layout: BackroomLayout
 var _deposit: Array[Pack]
 var _staffed := {}
-var _rate := UNPACK_RATES[0]
+var _rate := Balance.shared().unpack_rates[0]
 var _album: Album
 var _filed: Array[Card] = []
 var _completed: Array[String] = []
@@ -117,8 +112,8 @@ var _polaroids: Polaroids
 var _fleet: Fleet
 var _shop: YourShopSales
 var _duplicator: Duplicator
-var _arm_rate := ARM_RATES[0] * FINE
-var _line_rate := LINE_RATE * FINE
+var _arm_rate := Balance.shared().arm_rates[0] * FINE
+var _line_rate := Balance.shared().line_rate * FINE
 
 
 ## Un tick di logistica sulla disposizione `layout`: le baie pescano da `deposit`, le prime
@@ -166,18 +161,18 @@ static func wants_packs(layout: BackroomLayout) -> bool:
 
 ## Bustine al minuto di uno sbustatore al tier `tier` di "Velocità sbustatori".
 static func unpack_rate(tier: int) -> int:
-	return UNPACK_RATES[clampi(tier, 0, UNPACK_RATES.size() - 1)]
+	return Balance.at(Balance.shared().unpack_rates, tier)
 
 
 ## Decimi di bustina al minuto di un braccio meccanico al tier `tier` (0 = Mk1) con `overclock`
 ## livelli di Overclock.
 static func arm_rate(tier: int, overclock := 0) -> int:
-	return ARM_RATES[clampi(tier, 0, ARM_RATES.size() - 1)] * (FINE + overclock)
+	return Balance.at(Balance.shared().arm_rates, tier) * (FINE + overclock)
 
 
 ## Decimi di bustina al minuto di una linea automatica con `overclock` livelli di Overclock.
 static func line_rate(overclock := 0) -> int:
-	return LINE_RATE * (FINE + overclock)
+	return Balance.shared().line_rate * (FINE + overclock)
 
 
 ## Quanti passi fa in un tick la merce sul nastro `data`.
@@ -258,12 +253,18 @@ func _tick() -> void:
 	for piece in order:
 		for goods in piece.goods:
 			goods.last_progress = goods.progress
-	# Dai pezzi più a valle: così una fila piena scorre tutta insieme, senza buchi.
+	# Dai pezzi più a valle: così una fila piena scorre tutta insieme, senza buchi. Chi è vuoto non ha
+	# niente da fare, e quasi sempre lo sono quasi tutti.
 	for piece in order:
+		if piece.goods.is_empty():
+			continue
 		if piece.data().belt:
 			_move(piece)
-		_hand_off(piece)
+		else:
+			_hand_off(piece)
 	for piece in order:
+		if piece.data().belt or (piece.goods.is_empty() and piece.id != LOADING_BAY_ID and piece.id != LINE_ID):
+			continue
 		match piece.id:
 			LOADING_BAY_ID:
 				if piece.goods.is_empty() and not _deposit.is_empty():

@@ -11,18 +11,12 @@ extends RefCounted
 ## - **La velocità** (`rate`) è in carte al minuto per Duplicatore.
 ## La fortuna viene dal generatore della partita (`Run.rng`), salvato con lei (§6.7).
 
-## La probabilità di copia, livello per livello di "Duplicatore: probabilità" (20% → 70%).
-const CHANCES: Array[float] = [0.2, 0.3, 0.4, 0.5, 0.6, 0.7]
-## Quanto vale la copia sull'originale, livello per livello di "Duplicatore: qualità" (40% → 70%).
-const QUALITIES: Array[float] = [0.4, 0.5, 0.6, 0.7]
-## Carte al minuto per Duplicatore: Mk1, Mk2, Mk3 ("Duplicatore: velocità").
-const RATES: Array[int] = [6, 15, 30]
 ## Quante copie escono stampate male (§6.8).
 const MISPRINT_CHANCE := 0.01
 
-var chance := CHANCES[0]
-var quality := QUALITIES[0]
-var rate := RATES[0]
+var chance := Balance.shared().duplicator_chances[0]
+var quality := Balance.shared().duplicator_qualities[0]
+var rate := Balance.shared().duplicator_rates[0]
 var holo_ink := false
 var misprint_chance := MISPRINT_CHANCE
 var rng: RandomNumberGenerator
@@ -34,9 +28,10 @@ var rng: RandomNumberGenerator
 static func of_levels(chance_level: int, quality_level: int, speed_level: int, p_holo_ink: bool,
 		p_rng: RandomNumberGenerator) -> Duplicator:
 	var duplicator := Duplicator.new()
-	duplicator.chance = CHANCES[clampi(chance_level, 0, CHANCES.size() - 1)]
-	duplicator.quality = QUALITIES[clampi(quality_level, 0, QUALITIES.size() - 1)]
-	duplicator.rate = RATES[clampi(speed_level, 0, RATES.size() - 1)]
+	var balance := Balance.shared()
+	duplicator.chance = Balance.at(balance.duplicator_chances, chance_level)
+	duplicator.quality = Balance.at(balance.duplicator_qualities, quality_level)
+	duplicator.rate = Balance.at(balance.duplicator_rates, speed_level)
 	duplicator.holo_ink = p_holo_ink
 	duplicator.rng = p_rng
 	return duplicator

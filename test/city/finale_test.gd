@@ -60,7 +60,7 @@ func _advance_to(stage: VillaFinale.Stage) -> void:
 
 
 func test_the_thermometer_shows_the_same_percentage_as_the_tablet() -> void:
-	await _load(_evening(roundi(Run.VILLA_PRICE * 0.1234)))
+	await _load(_evening(roundi(Balance.shared().villa_price * 0.1234)))
 	assert_str(_city.gate.shown_percent()).is_equal("12,3%").is_equal(Tablet.villa_percent(_run))
 	var fill := _city.get_node("Scenery/Edges/Gate/Thermometer/Fill") as Node3D
 	assert_float(fill.scale.y).is_equal_approx(0.1234, 0.001)
@@ -70,7 +70,7 @@ func test_the_thermometer_shows_the_same_percentage_as_the_tablet() -> void:
 func test_by_day_the_agent_mumbles_and_points_at_the_sign() -> void:
 	var run := Run.new_game(81)
 	run.first_day = null
-	run.money = Run.VILLA_PRICE
+	run.money = Balance.shared().villa_price
 	await _load(run)
 	var sign := _city.get_node("Scenery/Edges/Gate/EveningSign") as Node3D
 	assert_bool(sign.visible).is_true()
@@ -81,7 +81,7 @@ func test_by_day_the_agent_mumbles_and_points_at_the_sign() -> void:
 
 
 func test_without_the_money_the_agent_says_how_much_is_missing() -> void:
-	await _load(_evening(Run.VILLA_PRICE - 100_00))
+	await _load(_evening(Balance.shared().villa_price - 100_00))
 	assert_bool((_city.get_node("Scenery/Edges/Gate/EveningSign") as Node3D).visible).is_false()
 	_city.gate.use.interact(_player)
 	assert_str(_city.gate.said()).contains(MoneyText.text(100_00))
@@ -89,9 +89,9 @@ func test_without_the_money_the_agent_says_how_much_is_missing() -> void:
 
 
 func test_the_villa_is_bought_only_after_confirming_the_price() -> void:
-	await _load(_evening(Run.VILLA_PRICE))
+	await _load(_evening(Balance.shared().villa_price))
 	_city.gate.use.interact(_player)
-	assert_str(_city.confirm.shown_text()).contains(MoneyText.text(Run.VILLA_PRICE))
+	assert_str(_city.confirm.shown_text()).contains(MoneyText.text(Balance.shared().villa_price))
 	_city.confirm.answer(false)
 	assert_bool(_run.owns_villa()).is_false()
 	assert_bool(_player.locked).is_false()
@@ -107,7 +107,7 @@ func test_the_villa_is_bought_only_after_confirming_the_price() -> void:
 
 
 func test_the_party_walks_you_in_and_ends_with_the_dive() -> void:
-	await _load(_evening(Run.VILLA_PRICE))
+	await _load(_evening(Balance.shared().villa_price))
 	_buy()
 	_advance_to(VillaFinale.Stage.GATE)
 	assert_str(_city.gate.shown_percent()).is_empty()
@@ -146,7 +146,7 @@ func test_the_driveway_can_be_walked_up_to_the_pool() -> void:
 
 
 func test_holding_space_skips_straight_to_the_deed() -> void:
-	await _load(_evening(Run.VILLA_PRICE))
+	await _load(_evening(Balance.shared().villa_price))
 	_buy()
 	_city.finale.advance(0.1)
 	Input.action_press("jump")
@@ -158,7 +158,7 @@ func test_holding_space_skips_straight_to_the_deed() -> void:
 
 
 func test_the_credits_roll_by_themselves_only_the_first_time() -> void:
-	await _load(_evening(Run.VILLA_PRICE))
+	await _load(_evening(Balance.shared().villa_price))
 	_buy()
 	_city.finale.skip()
 	_city.deed_sheet.press()
@@ -173,7 +173,7 @@ func test_the_credits_roll_by_themselves_only_the_first_time() -> void:
 
 
 func test_leaving_during_the_party_finds_the_deed_and_the_choice_again() -> void:
-	var run := _evening(Run.VILLA_PRICE)
+	var run := _evening(Balance.shared().villa_price)
 	run.buy_villa()
 	await _load(Run.from_dict(JSON.parse_string(JSON.stringify(run.to_dict()))))
 	assert_bool(_city.finale.is_playing()).is_false()
@@ -184,7 +184,7 @@ func test_leaving_during_the_party_finds_the_deed_and_the_choice_again() -> void
 
 
 func test_continuing_wakes_you_up_at_home_with_the_villa_open() -> void:
-	var run := _evening(Run.VILLA_PRICE)
+	var run := _evening(Balance.shared().villa_price)
 	run.buy_villa()
 	await _load(run)
 	_city.deed_sheet.press()
@@ -205,7 +205,7 @@ func test_continuing_wakes_you_up_at_home_with_the_villa_open() -> void:
 
 
 func test_the_framed_deed_is_read_again_from_the_shelf() -> void:
-	var run := _evening(Run.VILLA_PRICE)
+	var run := _evening(Balance.shared().villa_price)
 	run.buy_villa()
 	run.continue_in_city()
 	await _load(run)

@@ -47,7 +47,6 @@ const OVERCLOCK_ID := "overclock"
 const VEHICLE_ID := "vehicle"
 const SECOND_VEHICLE_ID := "second_vehicle"
 const WHOLESALE_CONTACTS_ID := "wholesale_contacts"
-const WHOLESALE_BONUS_PER_LEVEL := 5
 ## I negozi della strada (§9.4): "Nuovo negozio" ha un livello per negozio aperto oltre ai due di
 ## partenza; "Potenzia un negozio" è una riga sola che si apre con un pulsante per negozio, e il
 ## suo prezzo dipende dal negozio scelto (`Run.level_up_shop`).
@@ -60,12 +59,9 @@ const FAIR_ID := "fair"
 
 ## Il Capannone (§6.1): da qui in poi ogni espansione ("Capannone +1…") costa ×5 la precedente.
 const WAREHOUSE := 6
-const WAREHOUSE_GROWTH := 5
 ## Le espansioni non finiscono mai per chi gioca: l'ultima costa più di mille miliardi di euro. Un
 ## tetto serve perché la città ha un bordo (`City`) e i conti restino esatti.
 const MAX_BACKROOM := 14
-## Quanto costa espandere il retrobottega al livello indicato, in centesimi (§8.2, §8.3).
-const BACKROOM_PRICES := {2: 100_00, 3: 500_00, 4: 15_000_00, 5: 90_000_00, 6: 4_000_000_00}
 
 static var _loaded := {}
 
@@ -97,10 +93,10 @@ static func all() -> Array[UpgradeData]:
 static func expansion_price(from: int) -> int:
 	var next := from + 1
 	if next <= WAREHOUSE:
-		return BACKROOM_PRICES.get(next, 0)
+		return Balance.shared().backroom_prices.get(next, 0)
 	if next > MAX_BACKROOM:
 		return 0
-	var price: int = BACKROOM_PRICES[WAREHOUSE]
+	var price: int = Balance.shared().backroom_prices[WAREHOUSE]
 	for i in next - WAREHOUSE:
-		price *= WAREHOUSE_GROWTH
+		price *= Balance.shared().warehouse_growth
 	return price

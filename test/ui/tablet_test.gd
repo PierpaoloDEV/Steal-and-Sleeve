@@ -76,7 +76,7 @@ func test_closing_in_the_evening_puts_news_away() -> void:
 
 
 func test_big_sums_are_short() -> void:
-	assert_str(Tablet.compact_money(Run.VILLA_PRICE)).is_equal("60 M €")
+	assert_str(Tablet.compact_money(Balance.shared().villa_price)).is_equal("60 M €")
 	assert_str(Tablet.compact_money(1_500_000_00)).is_equal("1,5 M €")
 	assert_str(Tablet.compact_money(15_000_00)).is_equal("15.000 €")
 

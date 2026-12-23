@@ -255,7 +255,7 @@ func _heard(speaker: AudioStreamPlayer3D, distance: float) -> float:
 func test_the_engine_stays_under_the_cameras() -> void:
 	await _open(4)
 	var camera := _shop.cameras[0]
-	var engine := _peak(Vacuum.motor_sound()) * db_to_linear(Vacuum.motor_db(Perks.VACUUM_NOISES[0]))
+	var engine := _peak(Vacuum.motor_sound()) * db_to_linear(Vacuum.motor_db(Balance.shared().vacuum_noises[0]))
 	# Il più lontano possibile dalla telecamera che ti riprende.
 	var beep := _heard(camera.get_node("Beep"), CameraEye.CONE_RANGE)
 	var alarm := _heard(camera.get_node("Alarm"), CameraEye.CONE_RANGE)
