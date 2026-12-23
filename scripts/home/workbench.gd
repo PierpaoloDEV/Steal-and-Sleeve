@@ -11,7 +11,7 @@ extends Node3D
 ##   sua rarità. Con più bustine insieme le carte scoperte piovono nel vassoio.
 ## - Un clic manda tutto nel **vassoio** e arriva la bustina dopo. Dal vassoio, in piedi,
 ##   **E** prende tutte le carte come **mazzetto** (e le rimette, se ne hai già uno).
-## - **La raffica:** con Mani da prestigiatore 2, tenendo premuto Spazio le bustine si aprono
+## - **La raffica:** con Mani da prestigiatore 2, tenendo premuto Spazio (l'azione `burst`) le bustine si aprono
 ##   da sole; si ferma sulle carte dalla soglia delle impostazioni in su e sempre sulla
 ##   Bustina d'oro, e riparte lasciando e ripremendo Spazio.
 ## Quali carte, in che ordine e con che tempi lo dice `PackOpening`; le carte sono già nel
@@ -53,6 +53,9 @@ const RAYS_POWER: Array[float] = [0.0, 0.0, 0.0, 0.4, 0.5, 0.6]
 const GLOW: Array[float] = [0.0, 0.0, 0.5, 0.8, 1.1, 1.5]
 ## Quanto si scurisce il banco prima di girare una carta (1 niente, 0 buio).
 const DARK: Array[float] = [1.0, 1.0, 1.0, 0.4, 0.22, 0.1]
+## Con "riduci i lampi" (§10.2): quanto resta di luce e raggi, e il buio più fondo.
+const SOFT_LIGHT := 0.3
+const SOFT_DARK := 0.6
 const GOLD := Color(1.0, 0.84, 0.35)
 
 var run: Run
@@ -61,6 +64,8 @@ var state := State.IDLE
 var opening: PackOpening = null
 ## La raffica si è fermata: per ripartire si lascia e si ripreme Spazio.
 var need_release := false
+## Con "premi una volta" (§10.2): la raffica è accesa.
+var _burst_on := false
 
 var _player: Player
 var _camera: Camera3D
@@ -158,6 +163,7 @@ func sit(player: Player) -> void:
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	need_release = false
+	_burst_on = false
 	_hud.visible = true
 	state = State.ARRIVING
 	seated.emit()
@@ -225,8 +231,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		get_viewport().set_input_as_handled()
 		stand_up()
-	elif event.is_action_pressed("jump"):
+	elif event.is_action_pressed("burst"):
 		# Lasciato e ripremuto: la raffica riparte.
+		_burst_on = need_release or not _burst_on
 		need_release = false
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
@@ -270,8 +277,13 @@ func release() -> void:
 ## Se adesso si apre a raffica: Spazio tenuto premuto, con Mani da prestigiatore 2, e la
 ## raffica non si è fermata.
 func bursting() -> bool:
-	return is_seated() and Input.is_action_pressed("jump") and not need_release \
+	return is_seated() and _burst_wanted() and not need_release \
 			and PackOpening.can_burst(run.sleight_level)
+
+
+## Se si chiede la raffica: il tasto tenuto giù o, con "premi una volta" (§10.2), acceso.
+func _burst_wanted() -> bool:
+	return _burst_on if Settings.get_value("once_burst") else Input.is_action_pressed("burst")
 
 
 ## Il clic a carte mostrate: tutto nel vassoio e arriva la bustina dopo.
@@ -784,6 +796,8 @@ func _build_effects() -> void:
 ## Il banco si scurisce fino a `light` (1 niente, 0 buio).
 func _darken(light: float) -> void:
 	_dim.global_transform = _hold(0.0, 0.0, 1.05)
+	if Settings.get_value("reduce_flashes"):
+		light = maxf(light, SOFT_DARK)
 	_dim.visible = light < 1.0
 	var material := _dim.material_override as StandardMaterial3D
 	create_tween().tween_property(material, "albedo_color:a", 1.0 - light, 0.2)
@@ -791,15 +805,20 @@ func _darken(light: float) -> void:
 
 func _glow_to(color: Color, energy: float) -> void:
 	_glow.light_color = color
+	if Settings.get_value("reduce_flashes"):
+		energy *= SOFT_LIGHT
 	create_tween().tween_property(_glow, "light_energy", energy, 0.12)
 
 
 func _shake(amount: float) -> void:
-	_shaking = maxf(_shaking, amount)
+	if Settings.get_value("camera_shake"):
+		_shaking = maxf(_shaking, amount)
 
 
 func _show_rays(node: Node3D, color: Color, power: float) -> void:
 	_rays.visible = true
+	if Settings.get_value("reduce_flashes"):
+		power *= SOFT_LIGHT
 	_rays.global_transform = node.global_transform.orthonormalized().translated_local(Vector3(0, 0, -0.05))
 	var material := _rays.material_override as ShaderMaterial
 	material.set_shader_parameter("col", color)
@@ -927,7 +946,8 @@ func _show_banner(card: Card) -> void:
 
 
 func _hint_for_state() -> String:
-	var key := InputKeys.label_for("jump")
+	var key := InputKeys.label_for("burst")
+	var once: bool = Settings.get_value("once_burst")
 	var lines: Array[String] = []
 	match state:
 		State.TEAR:
@@ -937,8 +957,9 @@ func _hint_for_state() -> String:
 		State.EMPTY:
 			lines.append(tr("BENCH_EMPTY" if run.deposit_boxes.is_empty() else "BENCH_ONLY_BOXES"))
 	if PackOpening.can_burst(run.sleight_level) and state != State.EMPTY:
-		lines.append(tr("BENCH_BURST_STOPPED") % key if need_release and Input.is_action_pressed("jump") \
-				else tr("BENCH_BURST") % key)
+		var stopped := "BENCH_BURST_STOPPED_ONCE" if once else "BENCH_BURST_STOPPED"
+		var start := "BENCH_BURST_ONCE" if once else "BENCH_BURST"
+		lines.append(tr(stopped if need_release and _burst_wanted() else start) % key)
 	lines.append(tr("BENCH_LEAVE") % InputKeys.label_for("interact"))
 	return "   ·   ".join(lines)
 

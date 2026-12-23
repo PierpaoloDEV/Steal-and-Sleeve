@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/visual/player_model.tscn" id="1_you"]
+
+[node name="Backroom" type="Node3D"]
+editor_description = "Polaroid del retrobottega all'ultimo livello (SPEC §2.3). L'origine è il varco verso il locale; la stanza va verso -Z."
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -2)
+fov = 70
+
+[node name="Look" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -9)
+
+[node name="You" parent="." instance=ExtResource("1_you")]
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, 0, 0, -5.2)
+
+[node name="HandL" type="Marker3D" parent="You"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 1.6, -0.1)
+
+[node name="HandR" type="Marker3D" parent="You"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.6, -0.1)
+
+[node name="MachineSpot0" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -10)
+metadata/machine = "unpacking_line"
+
+[node name="MachineSpot1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -10)
+metadata/machine = "unpacking_line"
+
+[node name="MachineSpot2" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -17)
+metadata/machine = "unpacking_line"
+
+[node name="MachineSpot3" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -17)
+metadata/machine = "unpacking_line"
+
+[node name="MachineSpot4" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, -14)
+metadata/machine = "robot_arm"
+
+[node name="MachineSpot5" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -14)
+metadata/machine = "robot_arm"
+
+[node name="MachineSpot6" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -24)
+metadata/machine = "duplicator"
+
+[node name="MachineSpot7" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -24)
+metadata/machine = "duplicator"

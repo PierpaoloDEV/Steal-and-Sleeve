@@ -28,6 +28,7 @@ static var _motor_sound: AudioStreamWAV
 var _on := false
 ## Interrotto (flagrante, scena): per riaccenderlo il tasto va mollato e ripremuto.
 var _blocked := false
+var _once := PressOnce.new("once_vacuum")
 ## Quante bustine deve ancora aspirare, col ritmo: a 1 se ne stacca una.
 var _due := 0.0
 var _shop: Shop
@@ -67,13 +68,14 @@ func mouth() -> Vector3:
 ## Si spegne, e resta spento finché il tasto non viene mollato.
 func cancel() -> void:
 	_on = false
+	_once.stop()
 	_blocked = true
 
 
 ## Un passo: lo chiama il giocatore quando ha i comandi.
 func update(delta: float, player: Player) -> void:
-	var held := Input.is_action_pressed("vacuum") and not player.cursor_free
-	if not held:
+	var held := _once.read(&"vacuum") and not player.cursor_free
+	if not Input.is_action_pressed("vacuum"):
 		_blocked = false
 	_shop = _shop_around(player) if held and not _blocked else null
 	var on := _shop != null and _shop.run.can_use_vacuum(_shop.index)
@@ -81,6 +83,8 @@ func update(delta: float, player: Player) -> void:
 		_due = 0.0
 	_on = on
 	if not _on:
+		# "Premi una volta": uscendo dal negozio si spegne, e rientrando non riparte da solo.
+		_once.stop()
 		return
 	var rate := Perks.vacuum_rate(_shop.run)
 	_due += rate * delta

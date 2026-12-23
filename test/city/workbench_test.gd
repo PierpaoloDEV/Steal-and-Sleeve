@@ -42,7 +42,7 @@ func _load(count := 2, sleight := 0) -> void:
 func after_test() -> void:
 	Settings.set_value("burst_stop", _old_stop)
 	Settings.path = _old_path
-	Input.action_release("jump")
+	Input.action_release("burst")
 	Input.action_release("interact")
 	Game.run = null
 
@@ -184,7 +184,7 @@ func test_e_on_the_tray_takes_the_bundle_and_puts_it_back() -> void:
 func test_without_sleight_of_hand_space_does_not_burst() -> void:
 	await _load()
 	_bench.sit(_player)
-	Input.action_press("jump")
+	Input.action_press("burst")
 	await _until(Workbench.State.TEAR)
 	await _frames(10)
 	assert_bool(_bench.bursting()).is_false()
@@ -196,7 +196,7 @@ func test_holding_space_bursts_through_the_deposit() -> void:
 	# Una soglia che nessuna carta raggiunge, se non c'è una Bustina d'oro.
 	Settings.set_value("burst_stop", R.LEGENDARY)
 	_bench.sit(_player)
-	Input.action_press("jump")
+	Input.action_press("burst")
 	await _until(Workbench.State.EMPTY, 20.0)
 	assert_array(_run.deposit).is_empty()
 	assert_int(_run.tray.size()).is_equal(3 * Pack.CARD_COUNT)
@@ -218,7 +218,7 @@ func _burst_into(packs: Array[Pack], stop_at: R) -> void:
 	_run.deposit.assign(packs)
 	Settings.set_value("burst_stop", stop_at)
 	_bench.sit(_player)
-	Input.action_press("jump")
+	Input.action_press("burst")
 	# La prima carta sotto la soglia passa da sola: si aspetta quella che ferma la raffica.
 	var waited := 0.0
 	while not (_bench.need_release and _bench.state == Workbench.State.SHOWN) and waited < 30.0:
@@ -239,7 +239,7 @@ func test_the_burst_stops_on_a_card_from_the_threshold_up() -> void:
 	assert_int(_run.deposit.size()).is_equal(1)
 	# Lasciato e ripremuto Spazio, riparte.
 	var event := InputEventAction.new()
-	event.action = "jump"
+	event.action = "burst"
 	event.pressed = true
 	_bench._unhandled_input(event)
 	await _until(Workbench.State.EMPTY, 10.0)
@@ -268,3 +268,32 @@ func test_the_table_opens_a_box_when_packs_run_out() -> void:
 	assert_int(_run.deposit.size()).is_equal(12)
 	assert_int(_run.tray.size()).is_equal(1)
 	await _until(Workbench.State.TEAR)
+
+
+func test_with_press_once_a_tap_bursts_through_the_deposit() -> void:
+	await _load(3, PackOpening.BURST_LEVEL)
+	Settings.set_value("burst_stop", R.LEGENDARY)
+	Settings.set_value("once_burst", true)
+	_bench.sit(_player)
+	await _until(Workbench.State.TEAR)
+	assert_bool(_bench.bursting()).is_false()
+	for down: bool in [true, false]:
+		var event := InputEventAction.new()
+		event.action = "burst"
+		event.pressed = down
+		_bench._unhandled_input(event)
+	assert_bool(_bench.bursting()).is_true()
+	await _until(Workbench.State.EMPTY, 20.0)
+	Settings.set_value("once_burst", false)
+	assert_array(_run.deposit).is_empty()
+
+
+func test_shake_and_flashes_can_be_turned_down() -> void:
+	await _load()
+	_bench._shake(1.0)
+	assert_float(_bench._shaking).is_greater(0.0)
+	_bench._shaking = 0.0
+	Settings.set_value("camera_shake", false)
+	_bench._shake(1.0)
+	Settings.set_value("camera_shake", true)
+	assert_float(_bench._shaking).is_equal(0.0)

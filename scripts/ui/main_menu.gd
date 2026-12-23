@@ -164,6 +164,7 @@ func _build() -> void:
 	row.add_theme_constant_override("separation", 90)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	center.add_child(row)
+	UiFit.keep_inside(center, row)
 	_build_notebook(row)
 	var column := VBoxContainer.new()
 	column.name = "Cards"

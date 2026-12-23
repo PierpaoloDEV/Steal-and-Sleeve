@@ -174,6 +174,7 @@ func _on_talk(_by: Node) -> void:
 func _say(text: String) -> void:
 	_label().text = text
 	_label().visible = true
+	EventBus.voice_heard.emit("CAPTION_AGENT", text, _voice, 14.0)
 	_bubble_left = BUBBLE_SECONDS
 
 

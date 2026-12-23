@@ -369,28 +369,110 @@ BONUS_GRENADE_EFFECT,Hai già la Granata di livello 1: una carica al giorno,You 
 BONUS_STATUE,Statua,Statue,Estatua,Statue,Statue,Estátua
 BONUS_STATUE_EFFECT,Una tua statua d'oro: mezzo metro in più ogni volta. Non serve a niente,A golden statue of you: half a meter taller each time. Totally useless,Una estatua tuya de oro: medio metro más cada vez. No sirve para nada,Une statue de toi en or : cinquante centimètres de plus à chaque fois. Ne sert à rien,Eine goldene Statue von dir: jedes Mal einen halben Meter größer. Völlig nutzlos,Uma estátua sua de ouro: meio metro a mais a cada vez. Não serve para nada
 DEED_TIME,%d h %02d min,%d h %02d min,%d h %02d min,%d h %02d min,%d Std. %02d Min.,%d h %02d min
-KEY_NAME_SPACE,Spazio,Space,Espacio,Espace,Leertaste,Espaço
-KEY_NAME_SHIFT,Maiusc,Shift,Mayús,Maj,Umschalt,Shift
-KEY_NAME_CTRL,Ctrl,Ctrl,Ctrl,Ctrl,Strg,Ctrl
-KEY_NAME_ENTER,Invio,Enter,Intro,Entrée,Eingabe,Enter
-KEY_NAME_ESCAPE,Esc,Esc,Esc,Échap,Esc,Esc
-KEY_NAME_BACKSPACE,Backspace,Backspace,Retroceso,Retour arrière,Rücktaste,Backspace
-KEY_NAME_DELETE,Canc,Delete,Supr,Suppr,Entf,Delete
-KEY_NAME_INSERT,Ins,Insert,Insert,Inser,Einfg,Insert
-KEY_NAME_HOME,Inizio,Home,Inicio,Début,Pos1,Home
-KEY_NAME_END,Fine,End,Fin,Fin,Ende,End
-KEY_NAME_PAGEUP,Pag su,Page Up,Re Pág,Page préc.,Bild auf,Page Up
-KEY_NAME_PAGEDOWN,Pag giù,Page Down,Av Pág,Page suiv.,Bild ab,Page Down
-KEY_NAME_CAPSLOCK,Bloc Maiusc,Caps Lock,Bloq Mayús,Verr. Maj,Feststelltaste,Caps Lock
-KEY_NAME_UP,Freccia su,Up arrow,Flecha arriba,Flèche haut,Pfeil hoch,Seta para cima
-KEY_NAME_DOWN,Freccia giù,Down arrow,Flecha abajo,Flèche bas,Pfeil runter,Seta para baixo
-KEY_NAME_LEFT,Freccia sinistra,Left arrow,Flecha izquierda,Flèche gauche,Pfeil links,Seta para a esquerda
-KEY_NAME_RIGHT,Freccia destra,Right arrow,Flecha derecha,Flèche droite,Pfeil rechts,Seta para a direita
-MOUSE_NAME_LEFT,Clic sinistro,Left click,Clic izquierdo,Clic gauche,Linksklick,Clique esquerdo
-MOUSE_NAME_RIGHT,Clic destro,Right click,Clic derecho,Clic droit,Rechtsklick,Clique direito
-MOUSE_NAME_MIDDLE,Clic centrale,Middle click,Clic central,Clic molette,Mittelklick,Clique do meio
-MOUSE_NAME_WHEEL_UP,Rotella su,Wheel up,Rueda arriba,Molette haut,Mausrad hoch,Roda para cima
-MOUSE_NAME_WHEEL_DOWN,Rotella giù,Wheel down,Rueda abajo,Molette bas,Mausrad runter,Roda para baixo
-MOUSE_NAME_OTHER,Tasto %d del mouse,Mouse button %d,Botón %d del ratón,Bouton %d de la souris,Maustaste %d,Botão %d do mouse
+KEYCAP_ESCAPE,Esc,Esc,Esc,Échap,Esc,Esc
+KEYCAP_BACKSPACE,Backspace,Backspace,Retroceso,Retour arrière,Rücktaste,Backspace
+KEYCAP_DELETE,Canc,Delete,Supr,Suppr,Entf,Delete
+KEYCAP_INSERT,Ins,Insert,Insert,Inser,Einfg,Insert
+KEYCAP_HOME,Inizio,Home,Inicio,Début,Pos1,Home
+KEYCAP_END,Fine,End,Fin,Fin,Ende,End
+KEYCAP_PAGEUP,Pag su,Page Up,Re Pág,Page préc.,Bild auf,Page Up
+KEYCAP_PAGEDOWN,Pag giù,Page Down,Av Pág,Page suiv.,Bild ab,Page Down
+KEYCAP_CAPSLOCK,Bloc Maiusc,Caps Lock,Bloq Mayús,Verr. Maj,Feststelltaste,Caps Lock
+KEYCAP_UP,Freccia su,Up arrow,Flecha arriba,Flèche haut,Pfeil hoch,Seta para cima
+KEYCAP_DOWN,Freccia giù,Down arrow,Flecha abajo,Flèche bas,Pfeil runter,Seta para baixo
+KEYCAP_LEFT,Freccia sinistra,Left arrow,Flecha izquierda,Flèche gauche,Pfeil links,Seta para a esquerda
+KEYCAP_RIGHT,Freccia destra,Right arrow,Flecha derecha,Flèche droite,Pfeil rechts,Seta para a direita
+KEYCAP_WHEEL_UP,Rotella su,Wheel up,Rueda arriba,Molette haut,Mausrad hoch,Roda para cima
+KEYCAP_WHEEL_DOWN,Rotella giù,Wheel down,Rueda abajo,Molette bas,Mausrad runter,Roda para baixo
+KEYCAP_MOUSE_OTHER,Tasto %d del mouse,Mouse button %d,Botón %d del ratón,Bouton %d de la souris,Maustaste %d,Botão %d do mouse
 YOUR_SHOP_BOUTIQUE,BOUTIQUE,BOUTIQUE,BOUTIQUE,BOUTIQUE,BOUTIQUE,BUTIQUE
 DEED_TIER,%s: %s,%s: %s,%s: %s,%s : %s,%s: %s,%s: %s
+PIN_BOARD_LOOK,Guarda la Bacheca,Look at the Board,Mirar el Tablón,Regarder le Tableau,Pinnwand ansehen,Ver o Mural
+PIN_BOARD_BOX,Scatola,Box,Caja,Boîte,Schachtel,Caixa
+PIN_BOARD_HINT,"Clic: guarda da vicino · Trascina: sposta, scambia o metti via · %s: chiudi","Click: look closer · Drag: move, swap or put away · %s: close","Clic: ver de cerca · Arrastrar: mover, cambiar o guardar · %s: cerrar","Clic : voir de près · Glisser : déplacer, échanger ou ranger · %s : fermer","Klick: genauer ansehen · Ziehen: verschieben, tauschen oder weglegen · %s: schließen","Clique: ver de perto · Arrastar: mover, trocar ou guardar · %s: fechar"
+POLAROID_STOLEN,"Giorno %d, l'ho solo presa in prestito","Day %d, I was only borrowing it","Día %d, solo la tomé prestada","Jour %d, je l'ai juste empruntée","Tag %d, nur ausgeliehen","Dia %d, só peguei emprestado"
+POLAROID_SECRET,"Giorno %d, questa non la dico a nessuno","Day %d, I'm not telling anyone about this one","Día %d, esta no se la cuento a nadie","Jour %d, celle-là, je la garde pour moi","Tag %d, davon erzähle ich niemandem","Dia %d, desta não conto pra ninguém"
+POLAROID_LEGENDARY,"Giorno %d, mi tremano ancora le mani","Day %d, my hands are still shaking","Día %d, aún me tiemblan las manos","Jour %d, j'en tremble encore","Tag %d, mir zittern noch die Hände","Dia %d, minhas mãos ainda tremem"
+POLAROID_FULL_ART,"Giorno %d, troppo bella per stare nei bordi","Day %d, too pretty to stay inside the borders","Día %d, demasiado bonita para tener bordes","Jour %d, trop belle pour rester dans le cadre","Tag %d, zu schön für einen Rahmen","Dia %d, bonita demais pra caber nas bordas"
+POLAROID_GOLDEN,"Giorno %d, cinque su cinque!","Day %d, five out of five!","Día %d, ¡cinco de cinco!","Jour %d, cinq sur cinq !","Tag %d, fünf von fünf!","Dia %d, cinco de cinco!"
+POLAROID_EJECTED,"Giorno %d, non volevano farmi uscire","Day %d, they didn't want me to leave","Día %d, no querían dejarme salir","Jour %d, ils ne voulaient pas me laisser partir","Tag %d, sie wollten mich nicht gehen lassen","Dia %d, não queriam me deixar sair"
+POLAROID_SIREN,"Giorno %d, la sirena non era per me","Day %d, that siren wasn't for me","Día %d, la sirena no era por mí","Jour %d, la sirène, ce n'était pas pour moi","Tag %d, die Sirene galt nicht mir","Dia %d, a sirene não era pra mim"
+POLAROID_GRENADE,"Giorno %d, c'era un po' di corrente","Day %d, it was a bit drafty in there","Día %d, había un poco de corriente","Jour %d, il y avait un léger courant d'air","Tag %d, es zog ein bisschen","Dia %d, tinha uma correntezinha de ar"
+POLAROID_MACHINE,"Giorno %d, fa tutto da solo. Quasi","Day %d, it does everything by itself. Almost","Día %d, lo hace todo solo. Casi","Jour %d, ça marche tout seul. Presque","Tag %d, läuft ganz von allein. Fast","Dia %d, faz tudo sozinho. Quase"
+POLAROID_UNPACKER,"Giorno %d, adesso siamo un'azienda","Day %d, we're a company now","Día %d, ahora somos una empresa","Jour %d, on est une entreprise maintenant","Tag %d, jetzt sind wir eine Firma","Dia %d, agora somos uma empresa"
+POLAROID_RICH,"Giorno %d, non ha chiesto il prezzo","Day %d, never even asked the price","Día %d, ni preguntó el precio","Jour %d, aucune question sur le prix","Tag %d, nach dem Preis wurde nicht gefragt","Dia %d, nem perguntou o preço"
+POLAROID_AUCTION,"Giorno %d, brava gente, molto riservata","Day %d, lovely people, very private","Día %d, buena gente, muy reservada","Jour %d, des gens charmants, très discrets","Tag %d, nette Leute, sehr diskret","Dia %d, gente boa, muito reservada"
+POLAROID_SET,"Giorno %d, ce le ho tutte","Day %d, got them all","Día %d, las tengo todas","Jour %d, je les ai toutes","Tag %d, ich hab sie alle","Dia %d, tenho todas"
+POLAROID_BACKROOM,"Giorno %d, qui c'è l'eco","Day %d, there's an echo in here","Día %d, aquí hay eco","Jour %d, ici, il y a de l'écho","Tag %d, hier hallt es","Dia %d, aqui tem eco"
+POLAROID_GOAL,"Giorno %d, è tutto mio","Day %d, it's all mine","Día %d, todo esto es mío","Jour %d, tout est à moi","Tag %d, alles meins","Dia %d, é tudo meu"
+POLAROID_GOAL_VILLA,"Giorno %d, è tutta mia","Day %d, it's all mine","Día %d, es toda mía","Jour %d, elle est toute à moi","Tag %d, alles meins","Dia %d, é toda minha"
+SETTING_SOUND_CAPTIONS,Sottotitoli dei suoni,Sound captions,Subtítulos de sonidos,Sous-titres des sons,Untertitel für Geräusche,Legendas dos sons
+SETTING_VOICE_CAPTIONS,Sottotitoli delle voci,Voice captions,Subtítulos de voces,Sous-titres des voix,Untertitel für Stimmen,Legendas das vozes
+SETTING_CROSSHAIR_ALWAYS,Mirino sempre visibile,Crosshair always visible,Mira siempre visible,Viseur toujours visible,Fadenkreuz immer sichtbar,Mira sempre visível
+SETTING_HEAD_BOB,Oscillazione della testa,Head bobbing,Balanceo de la cabeza,Balancement de la tête,Kopfwippen,Balanço da cabeça
+SETTING_CAMERA_SHAKE,Scuotimento della visuale,Camera shake,Temblor de la cámara,Tremblement de la caméra,Kamerawackeln,Tremor da câmera
+SETTING_REDUCE_FLASHES,Riduci i lampi,Reduce flashes,Reducir los destellos,Réduire les flashs,Blitze verringern,Reduzir os clarões
+SETTING_ONCE_STEAL,Premi una volta per rubare,Press once to steal,Pulsa una vez para robar,Appuie une fois pour voler,Einmal drücken: stehlen,Aperte uma vez para roubar
+SETTING_ONCE_VACUUM,Premi una volta per l'aspiratore,Press once for the vacuum,Pulsa una vez para la aspiradora,Appuie une fois pour l'aspirateur,Einmal drücken: Staubsauger,Aperte uma vez para o aspirador
+SETTING_ONCE_GRENADE,Premi una volta per mirare la granata,Press once to aim the grenade,Pulsa una vez para apuntar la granada,Appuie une fois pour viser avec la grenade,Einmal drücken: mit Granate zielen,Aperte uma vez para mirar a granada
+SETTING_ONCE_BURST,Premi una volta per la raffica,Press once for the burst,Pulsa una vez para la ráfaga,Appuie une fois pour la rafale,Einmal drücken: Serie,Aperte uma vez para a rajada
+SETTING_ONCE_BELTS,Premi una volta per stendere i nastri,Press once to lay belts,Pulsa una vez para tender cintas,Appuie une fois pour poser les tapis,Einmal drücken: Bänder legen,Aperte uma vez para estender esteiras
+SETTING_ONCE_SPRINT,Premi una volta per scattare,Press once to sprint,Pulsa una vez para correr,Appuie une fois pour sprinter,Einmal drücken: sprinten,Aperte uma vez para correr
+SETTING_ONCE_CROUCH,Premi una volta per accovacciarti,Press once to crouch,Pulsa una vez para agacharte,Appuie une fois pour t'accroupir,Einmal drücken: ducken,Aperte uma vez para se agachar
+SETTING_ONCE_SKIP,Premi una volta per saltare le scene,Press once to skip scenes,Pulsa una vez para saltar escenas,Appuie une fois pour passer les scènes,Einmal drücken: Szenen überspringen,Aperte uma vez para pular as cenas
+KEYS_TITLE,Tasti,Keys,Teclas,Touches,Tasten,Teclas
+KEYS_PRESS,Premi un tasto…,Press a key…,Pulsa una tecla…,Appuie sur une touche…,Taste drücken…,Aperte uma tecla…
+KEYS_CONFLICT,stesso tasto: %s,same key: %s,misma tecla: %s,même touche : %s,gleiche Taste: %s,mesma tecla: %s
+KEYS_RESET,Rimetti i tasti di partenza,Restore default keys,Restaurar las teclas iniciales,Rétablir les touches d'origine,Standardtasten wiederherstellen,Restaurar as teclas originais
+ACTION_MOVE_FORWARD,Avanti,Forward,Adelante,Avancer,Vorwärts,Frente
+ACTION_MOVE_BACK,Indietro,Back,Atrás,Reculer,Rückwärts,Trás
+ACTION_MOVE_LEFT,Sinistra,Left,Izquierda,Gauche,Links,Esquerda
+ACTION_MOVE_RIGHT,Destra,Right,Derecha,Droite,Rechts,Direita
+ACTION_SPRINT,Scatto,Sprint,Correr,Sprint,Sprinten,Correr
+ACTION_JUMP,Salto,Jump,Saltar,Sauter,Springen,Pular
+ACTION_CROUCH,Accovacciarsi,Crouch,Agacharse,S'accroupir,Ducken,Agachar
+ACTION_INTERACT,Usa e ruba,Use and steal,Usar y robar,Utiliser et voler,Benutzen und stehlen,Usar e roubar
+ACTION_GRAB,Prendi e carica i box,Take and load boxes,Coger y cargar cajas,Prendre et charger les boîtes,Displays nehmen und laden,Pegar e carregar caixas
+ACTION_VACUUM,Aspiratore,Vacuum,Aspiradora,Aspirateur,Staubsauger,Aspirador
+ACTION_GRENADE,Granata,Grenade,Granada,Grenade,Granate,Granada
+ACTION_GLASSES,Occhiali,Glasses,Gafas,Lunettes,Brille,Óculos
+ACTION_COIN,Lancia la moneta,Throw the coin,Lanzar la moneda,Lancer la pièce,Münze werfen,Jogar a moeda
+ACTION_TABLET,Tablet,Tablet,Tableta,Tablette,Tablet,Tablet
+ACTION_NOTE,Foglietto,Note,Nota,Pense-bête,Zettel,Bilhete
+ACTION_BUILD_PLACE,Piazza un pezzo,Place a part,Colocar una pieza,Poser une pièce,Teil setzen,Colocar uma peça
+ACTION_ROTATE,Ruota un pezzo,Rotate a part,Girar una pieza,Tourner une pièce,Teil drehen,Girar uma peça
+ACTION_PUT_AWAY,Rimetti via,Put away,Guardar,Ranger,Weglegen,Guardar
+ACTION_BUILD_REMOVE,Smonta un pezzo,Dismantle a part,Desmontar una pieza,Démonter une pièce,Teil abbauen,Desmontar uma peça
+ACTION_BURST,Raffica al banco,Burst at the bench,Ráfaga en el banco,Rafale à l'établi,Serie an der Werkbank,Rajada na bancada
+ACTION_PAUSE,Pausa,Pause,Pausa,Pause,Pause,Pausa
+ACTION_BENCH_TEAR,Strappa le bustine,Tear the packs,Rasgar los sobres,Déchirer les boosters,Booster aufreißen,Rasgar os pacotes
+KEYCAP_SPACE,Spazio,Space,Espacio,Espace,Leertaste,Espaço
+KEYCAP_SHIFT,Maiusc,Shift,Mayús,Maj,Umschalt,Shift
+KEYCAP_CTRL,Ctrl,Ctrl,Ctrl,Ctrl,Strg,Ctrl
+KEYCAP_ENTER,Invio,Enter,Intro,Entrée,Enter,Enter
+KEYCAP_MOUSE_LEFT,Clic sinistro,Left click,Clic izquierdo,Clic gauche,Linksklick,Clique esquerdo
+KEYCAP_MOUSE_RIGHT,Clic destro,Right click,Clic derecho,Clic droit,Rechtsklick,Clique direito
+KEYCAP_MOUSE_MIDDLE,Clic centrale,Middle click,Clic central,Clic central,Mittelklick,Clique do meio
+KEYCAP_MOUSE_4,Mouse 4,Mouse 4,Ratón 4,Souris 4,Maus 4,Mouse 4
+KEYCAP_MOUSE_5,Mouse 5,Mouse 5,Ratón 5,Souris 5,Maus 5,Mouse 5
+BENCH_BURST_ONCE,[%s] premi una volta: raffica,[%s] press once: burst,[%s] pulsa una vez: ráfaga,[%s] appuie une fois : rafale,[%s] einmal drücken: Serie,[%s] aperte uma vez: rajada
+BENCH_BURST_STOPPED_ONCE,Raffica fermata: premi [%s] per continuare,Burst stopped: press [%s] to go on,Ráfaga detenida: pulsa [%s] para seguir,Rafale arrêtée : appuie sur [%s] pour continuer,Serie gestoppt: [%s] drücken zum Weitermachen,Rajada parada: aperte [%s] para continuar
+BUILD_KEYS_HINT,%s piazza · tieni premuto per stendere i nastri · %s ruota · %s rimetti via · %s smonta,%s places · hold to lay belts · %s rotates · %s puts away · %s dismantles,%s coloca · mantén pulsado para tender cintas · %s gira · %s guarda · %s desmonta,%s pose · maintiens pour poser les tapis · %s tourne · %s range · %s démonte,%s setzt · gedrückt halten legt Bänder · %s dreht · %s legt weg · %s baut ab,%s coloca · segure para estender esteiras · %s gira · %s guarda · %s desmonta
+BUILD_KEYS_ONCE_HINT,%s piazza · per i nastri premi all'inizio e alla fine · %s ruota · %s rimetti via · %s smonta,%s places · for belts press at the start and at the end · %s rotates · %s puts away · %s dismantles,%s coloca · para las cintas pulsa al principio y al final · %s gira · %s guarda · %s desmonta,%s pose · pour les tapis appuie au début et à la fin · %s tourne · %s range · %s démonte,%s setzt · Bänder: am Anfang und am Ende drücken · %s dreht · %s legt weg · %s baut ab,%s coloca · para as esteiras aperte no início e no fim · %s gira · %s guarda · %s desmonta
+FINALE_SKIP_ONCE,Premi %s per saltare,Press %s to skip,Pulsa %s para saltar,Appuie sur %s pour passer,Drücke %s zum Überspringen,Aperte %s para pular
+CREDITS_FASTER_ONCE,Premi %s per andare più in fretta,Press %s to go faster,Pulsa %s para ir más rápido,Appuie sur %s pour accélérer,Drücke %s für schneller,Aperte %s para acelerar
+CAPTION_STEPS,passi,footsteps,pasos,bruits de pas,Schritte,passos
+CAPTION_GASP,Ah!,Ah!,¡Ah!,Ah !,Ah!,Ah!
+CAPTION_KEYS,chiavi,keys jingling,llaves,trousseau de clés,Schlüsselbund,chaves
+CAPTION_HUM,ronzio di telecamera,camera hum,zumbido de cámara,ronronnement de caméra,Kamerasurren,zumbido de câmera
+CAPTION_BEEP,bip bip,beep beep,bip bip,bip bip,piep piep,bip bip
+CAPTION_ALARM,allarme,alarm,alarma,alarme,Alarm,alarme
+CAPTION_SIREN,sirena,siren,sirena,sirène,Sirene,sirene
+CAPTION_RICH,arriva il Riccone,the Tycoon arrives,llega el Ricachón,le Richard arrive,der Geldsack kommt,chega o Ricaço
+CAPTION_INFLUENCER,arriva l'Influencer,the Influencer arrives,llega el Influencer,l'Influenceur arrive,der Influencer kommt,chega o Influencer
+CAPTION_CLERK,Commesso,Clerk,Dependiente,Vendeur,Verkäufer,Vendedor
+CAPTION_GUARD,Controllore,Guard,Vigilante,Vigile,Wachmann,Segurança
+CAPTION_AGENT,Agente,Agent,Agente,Agent,Makler,Corretor
+CAPTION_GUEST,Invitato,Guest,Invitado,Invité,Gast,Convidado
+CAPTION_MUMBLE,bla bla bla,blah blah blah,bla bla bla,bla bla bla,bla bla bla,blá-blá-blá
+CAPTION_VOICE,%s: %s,%s: %s,%s: %s,%s : %s,%s: %s,%s: %s

@@ -40,6 +40,8 @@ enum Tab { PARTS, HARDWARE, UPGRADES }
 const TAB_KEYS: Array[String] = ["TABLET_TAB_PARTS", "TABLET_TAB_HARDWARE", "TABLET_TAB_UPGRADES"]
 
 const WIDTH := 470.0
+## Lo spazio della spunta a sinistra del prezzo.
+const TICK_ROOM := 25.0
 const MARGIN := 18.0
 const FRAME := Color(0.13, 0.12, 0.12)
 const ROW_BG := Color(1, 1, 1, 0.75)
@@ -933,10 +935,14 @@ func _paint_button(b: Button, green: bool) -> void:
 	var style := StyleBoxFlat.new()
 	style.bg_color = BUY_GREEN if green else NO_GREY
 	style.set_corner_radius_all(8)
-	style.content_margin_left = 8
+	style.content_margin_left = TICK_ROOM if green else 8.0
 	style.content_margin_right = 8
 	style.content_margin_top = 2
 	style.content_margin_bottom = 2
+	b.set_meta("tick", green)
+	if not b.draw.is_connected(_draw_tick.bind(b)):
+		b.draw.connect(_draw_tick.bind(b))
+	b.queue_redraw()
 	var hover := style.duplicate() as StyleBoxFlat
 	hover.bg_color = style.bg_color.lightened(0.15)
 	for state in ["normal", "disabled", "focus"]:
@@ -945,6 +951,14 @@ func _paint_button(b: Button, green: bool) -> void:
 	b.add_theme_stylebox_override("pressed", hover)
 	for state in ["font_color", "font_disabled_color", "font_hover_color", "font_pressed_color"]:
 		b.add_theme_color_override(state, Color.WHITE if green else Color(1, 1, 1, 0.8))
+
+
+## La spunta sui pulsanti che si possono premere: non lo dice solo il verde (§10.2).
+func _draw_tick(b: Button) -> void:
+	if b.get_meta("tick"):
+		var y := b.size.y / 2.0
+		b.draw_polyline(PackedVector2Array([Vector2(8, y), Vector2(12, y + 5), Vector2(19, y - 6)]),
+				Color.WHITE, 2.5, true)
 
 
 func _filter_chip(key: String, color: Color) -> Button:

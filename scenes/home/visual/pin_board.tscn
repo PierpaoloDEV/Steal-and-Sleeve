@@ -1,0 +1,137 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.42, 0.29, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Cork"]
+albedo_color = Color(0.71, 0.53, 0.34, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Cardboard"]
+albedo_color = Color(0.8, 0.64, 0.43, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="Mesh_Frame"]
+material = SubResource("Wood")
+size = Vector3(1.36, 0.88, 0.025)
+
+[sub_resource type="BoxMesh" id="Mesh_Cork"]
+material = SubResource("Cork")
+size = Vector3(1.3, 0.82, 0.03)
+
+[sub_resource type="BoxMesh" id="Mesh_Shelf"]
+material = SubResource("Wood")
+size = Vector3(0.32, 0.02, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_BoxLong"]
+material = SubResource("Cardboard")
+size = Vector3(0.27, 0.13, 0.008)
+
+[sub_resource type="BoxMesh" id="Mesh_BoxShort"]
+material = SubResource("Cardboard")
+size = Vector3(0.008, 0.13, 0.15)
+
+[sub_resource type="BoxShape3D" id="Shape_Board"]
+size = Vector3(1.36, 0.88, 0.04)
+
+[sub_resource type="BoxShape3D" id="Shape_Box"]
+size = Vector3(0.32, 0.2, 0.2)
+
+[node name="PinBoard" type="Node3D"]
+editor_description = "La Bacheca di sughero sopra il banco da lavoro e la scatola delle Polaroid lì accanto (SPEC §2.2, §2.3). L'origine è al centro del pannello, il fronte guarda +Z."
+
+[node name="Board" type="StaticBody3D" parent="."]
+
+[node name="Frame" type="MeshInstance3D" parent="Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.005)
+mesh = SubResource("Mesh_Frame")
+
+[node name="Cork" type="MeshInstance3D" parent="Board"]
+mesh = SubResource("Mesh_Cork")
+
+[node name="Shape" type="CollisionShape3D" parent="Board"]
+shape = SubResource("Shape_Board")
+
+[node name="BoxShape" type="CollisionShape3D" parent="Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, -0.27, 0.09)
+shape = SubResource("Shape_Box")
+
+[node name="NoteSpot" type="Marker3D" parent="."]
+transform = Transform3D(0.9945219, 0.10452846, 0, -0.10452846, 0.9945219, 0, 0, 0, 1, -0.53, 0.24, 0.017)
+editor_description = "L'angolo del Foglietto: non è uno dei 12 posti."
+
+[node name="Box" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, -0.36, 0.09)
+editor_description = "La scatola sulla sua mensolina, a destra del pannello."
+
+[node name="Shelf" type="MeshInstance3D" parent="Box"]
+mesh = SubResource("Mesh_Shelf")
+
+[node name="Front" type="MeshInstance3D" parent="Box"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0.075)
+mesh = SubResource("Mesh_BoxLong")
+
+[node name="Back" type="MeshInstance3D" parent="Box"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, -0.075)
+mesh = SubResource("Mesh_BoxLong")
+
+[node name="Left" type="MeshInstance3D" parent="Box"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.131, 0.075, 0)
+mesh = SubResource("Mesh_BoxShort")
+
+[node name="Right" type="MeshInstance3D" parent="Box"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.131, 0.075, 0)
+mesh = SubResource("Mesh_BoxShort")
+
+[node name="BoxSpot" type="Marker3D" parent="Box"]
+transform = Transform3D(1, 0, 0, 0, 0.98, -0.2, 0, 0.2, 0.98, 0, 0.14, -0.02)
+editor_description = "Dove spunta l'ultima Polaroid messa nella scatola: il centro del foglio."
+
+[node name="PhotoSpot0" type="Marker3D" parent="."]
+transform = Transform3D(0.99905, -0.04362, 0, 0.04362, 0.99905, 0, 0, 0, 1, -0.290, 0.262, 0.017)
+editor_description = "Il posto 1 della Bacheca: il centro della Polaroid, un po' storta."
+
+[node name="PhotoSpot1" type="Marker3D" parent="."]
+transform = Transform3D(0.99966, 0.02618, 0, -0.02618, 0.99966, 0, 0, 0, 1, -0.040, 0.262, 0.017)
+editor_description = "Il posto 2 della Bacheca: il centro della Polaroid, un po' storta."
+
+[node name="PhotoSpot2" type="Marker3D" parent="."]
+transform = Transform3D(0.99985, -0.01745, 0, 0.01745, 0.99985, 0, 0, 0, 1, 0.210, 0.262, 0.017)
+editor_description = "Il posto 3 della Bacheca: il centro della Polaroid, un po' storta."
+
+[node name="PhotoSpot3" type="Marker3D" parent="."]
+transform = Transform3D(0.99905, 0.04362, 0, -0.04362, 0.99905, 0, 0, 0, 1, 0.460, 0.262, 0.017)
+editor_description = "Il posto 4 della Bacheca: il centro della Polaroid, un po' storta."
+
+[node name="PhotoSpot4" type="Marker3D" parent="."]
+transform = Transform3D(0.99939, 0.03490, 0, -0.03490, 0.99939, 0, 0, 0, 1, -0.290, 0.000, 0.017)
+editor_description = "Il posto 5 della Bacheca: il centro della Polaroid, un po' storta."
+
+[node name="PhotoSpot5" type="Marker3D" parent="."]
+transform = Transform3D(0.99966, -0.02618, 0, 0.02618, 0.99966, 0, 0, 0, 1, -0.040, 0.000, 0.017)
+editor_description = "Il posto 6 della Bacheca: il centro della Polaroid, un po' storta."
+
+[node name="PhotoSpot6" type="Marker3D" parent="."]
+transform = Transform3D(0.99985, 0.01745, 0, -0.01745, 0.99985, 0, 0, 0, 1, 0.210, 0.000, 0.017)
+editor_description = "Il posto 7 della Bacheca: il centro della Polaroid, un po' storta."
+
+[node name="PhotoSpot7" type="Marker3D" parent="."]
+transform = Transform3D(0.99939, -0.03490, 0, 0.03490, 0.99939, 0, 0, 0, 1, 0.460, 0.000, 0.017)
+editor_description = "Il posto 8 della Bacheca: il centro della Polaroid, un po' storta."
+
+[node name="PhotoSpot8" type="Marker3D" parent="."]
+transform = Transform3D(0.99985, -0.01745, 0, 0.01745, 0.99985, 0, 0, 0, 1, -0.290, -0.262, 0.017)
+editor_description = "Il posto 9 della Bacheca: il centro della Polaroid, un po' storta."
+
+[node name="PhotoSpot9" type="Marker3D" parent="."]
+transform = Transform3D(0.99905, 0.04362, 0, -0.04362, 0.99905, 0, 0, 0, 1, -0.040, -0.262, 0.017)
+editor_description = "Il posto 10 della Bacheca: il centro della Polaroid, un po' storta."
+
+[node name="PhotoSpot10" type="Marker3D" parent="."]
+transform = Transform3D(0.99939, -0.03490, 0, 0.03490, 0.99939, 0, 0, 0, 1, 0.210, -0.262, 0.017)
+editor_description = "Il posto 11 della Bacheca: il centro della Polaroid, un po' storta."
+
+[node name="PhotoSpot11" type="Marker3D" parent="."]
+transform = Transform3D(0.99985, 0.01745, 0, -0.01745, 0.99985, 0, 0, 0, 1, 0.460, -0.262, 0.017)
+editor_description = "Il posto 12 della Bacheca: il centro della Polaroid, un po' storta."

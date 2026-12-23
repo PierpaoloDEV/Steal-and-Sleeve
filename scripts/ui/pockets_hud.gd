@@ -10,6 +10,9 @@ extends Control
 
 const KRAFT := Color(0.78, 0.64, 0.45)
 const SLOT_SIZE := Vector2(44, 56)
+## Quanto spazio prendono le tasche da ogni parte del centro, e dal basso: chi sta accanto ne resta fuori.
+const HALF_WIDTH := 112.0
+const HEIGHT := 92.0
 
 var _slots: HBoxContainer
 var _full_note: PanelContainer

@@ -30,7 +30,9 @@ func patrol_shop(shop: Shop, stops: PackedVector3Array) -> void:
 	brain.grace_seconds = GRACE_SECONDS
 	_keys = WatchSounds.player(self, "Keys", WatchSounds.keys(), KEYS_HEARD_FROM)
 	_whistle = WatchSounds.player(self, "Whistle", WatchSounds.whistle(), WHISTLE_HEARD_FROM)
-	stepped.connect(func() -> void: _keys.play())
+	stepped.connect(func() -> void:
+		_keys.play()
+		EventBus.sound_heard.emit("CAPTION_KEYS", _keys, KEYS_HEARD_FROM))
 	brain.caught.connect(func() -> void: _whistle.play())
 
 
@@ -74,6 +76,10 @@ func warn(point: Vector3) -> void:
 		return
 	tour.detour_to(point)
 	_say(HM)
+
+
+func _speaker_key() -> String:
+	return "CAPTION_GUARD"
 
 
 func _model_scene() -> PackedScene:

@@ -173,7 +173,7 @@ func test_every_font_has_every_letter() -> void:
 		for language: String in LANGUAGES:
 			for letter: String in _texts()[key][language]:
 				letters[letter] = true
-	for letter in "0123456789.,:;+-−×·/%€°★▲▼✦✗✓\u00a0" + "".join(ALPHABETS.values()):
+	for letter in "0123456789.,:;+-−×·/%€°★▲▼◀▶⚠✦✗✓\u00a0" + "".join(ALPHABETS.values()):
 		letters[letter] = true
 	for path in FONTS:
 		var font := load(path) as Font
@@ -207,12 +207,26 @@ func test_numbers_follow_the_language() -> void:
 
 func test_key_names_follow_the_language() -> void:
 	TranslationServer.set_locale("de")
-	assert_str(InputKeys.key_name(KEY_SPACE)).is_equal("Leertaste")
-	assert_str(InputKeys.key_name(KEY_E)).is_equal("E")
-	assert_str(InputKeys.mouse_name(MOUSE_BUTTON_LEFT)).is_equal("Linksklick")
-	assert_str(InputKeys.mouse_name(MOUSE_BUTTON_XBUTTON1)).is_equal("Maustaste 8")
+	assert_str(_key(KEY_SPACE)).is_equal("Leertaste")
+	assert_str(_key(KEY_E)).is_equal("E")
+	assert_str(_mouse(MOUSE_BUTTON_LEFT)).is_equal("Linksklick")
+	assert_str(_key(KEY_UP)).is_equal("Pfeil hoch")
+	assert_str(_mouse(MOUSE_BUTTON_XBUTTON1)).is_equal("Maus 4")
+	assert_str(_mouse(MOUSE_BUTTON_WHEEL_UP)).is_equal("Mausrad hoch")
 	TranslationServer.set_locale("it")
-	assert_str(InputKeys.key_name(KEY_SPACE)).is_equal("Spazio")
+	assert_str(_key(KEY_SPACE)).is_equal("Spazio")
+
+
+func _key(code: Key) -> String:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	return InputKeys.event_label(event)
+
+
+func _mouse(button: MouseButton) -> String:
+	var event := InputEventMouseButton.new()
+	event.button_index = button
+	return InputKeys.event_label(event)
 
 
 # --- Il testo ci sta ---
@@ -328,6 +342,52 @@ func test_names_and_values_do_not_touch_on_the_receipt() -> void:
 	assert_array(wrong).is_empty()
 
 
+## Le Polaroid (§2.3): la scritta a penna sta sul bordo bianco, sulla Bacheca e in primo piano.
+func test_polaroid_captions_stay_on_the_white_edge() -> void:
+	var sheet: Node3D = auto_free((load("res://scenes/home/visual/polaroid.tscn") as PackedScene).instantiate())
+	var hung := sheet.get_node("Caption") as Label3D
+	var wrong: Array[String] = []
+	for language: String in LANGUAGES:
+		TranslationServer.set_locale(language)
+		for moment: Polaroid.Moment in Polaroid.CAPTIONS:
+			for city in [1, 2]:
+				var photo := Polaroid.new(moment)
+				photo.day = 128
+				photo.city = city
+				var lines := Cartoleria.hand_font().get_multiline_string_size(photo.caption(),
+						HORIZONTAL_ALIGNMENT_CENTER, hung.width, hung.font_size)
+				if lines.x > hung.width or lines.y > Cartoleria.hand_font().get_height(hung.font_size) * 2.5:
+					wrong.append("%s, appesa: %s" % [language, photo.caption()])
+				for width: float in [PinBoardPanel.BOX_PRINT_WIDTH, PinBoardPanel.PRINT_WIDTH, PinBoardPanel.ZOOM_WIDTH]:
+					var shown: PolaroidPrint = auto_free(PolaroidPrint.of(photo, null, width))
+					add_child(shown)
+					var words := shown.get_node("Caption") as Label
+					if words.get_line_count() > 2 or words.get_minimum_size().y > width * 0.27:
+						wrong.append("%s, larga %d: %s" % [language, width, photo.caption()])
+	assert_array(wrong).is_empty()
+
+
+## La scheda dell'accessibilità e i tasti, anche col testo al 150% in una finestra piccola.
+func test_new_settings_fit_in_every_language() -> void:
+	var wrong: Array[String] = []
+	for stage_size: Vector2 in [Vector2(1280, 720), Vector2(853, 480)]:
+		var stage: Control = auto_free(Control.new())
+		add_child(stage)
+		stage.size = stage_size
+		for language: String in LANGUAGES:
+			TranslationServer.set_locale(language)
+			var settings: SettingsSheet = auto_free(SettingsSheet.new())
+			stage.add_child(settings)
+			for tab in ["accessibility", "controls"]:
+				settings.open(tab)
+				if tab == "controls":
+					settings.key_list.wait_for("coin")
+				await _settle()
+				wrong.append_array(_cut_texts(settings, "%s, %s, %s" % [language, tab, stage_size]))
+			settings.close()
+	assert_array(wrong).is_empty()
+
+
 func _settle() -> void:
 	for i in 3:
 		await get_tree().process_frame
@@ -375,6 +435,20 @@ func test_settings_are_rewritten_when_the_language_changes() -> void:
 	await await_idle_frame()
 	assert_str(value.call()).ends_with("\u00a0%")
 	assert_str(sheet.current_tab()).is_equal("audio")
+
+
+func test_settings_stay_where_they_were_scrolled() -> void:
+	TranslationServer.set_locale("it")
+	var sheet: SettingsSheet = auto_free(SettingsSheet.new())
+	add_child(sheet)
+	sheet.open("controls")
+	await _settle()
+	var scroll := sheet.find_child("Scroll", true, false) as ScrollContainer
+	scroll.scroll_vertical = 200
+	assert_int(scroll.scroll_vertical).is_equal(200)
+	TranslationServer.set_locale("de")
+	await _settle()
+	assert_int(scroll.scroll_vertical).is_equal(200)
 
 
 func test_big_cards_are_made_again_in_the_new_language() -> void:

@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/city/visual/vortex_tornado.tscn" id="1_tornado"]
+[ext_resource type="PackedScene" path="res://scenes/player/visual/player_model.tscn" id="2_you"]
+
+[node name="Grenade" type="Node3D"]
+editor_description = "Polaroid della prima Granata risucchiatutto (SPEC §2.3). L'origine è a terra appena dentro la porta; il negozio è a -Z."
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.5, 0.2)
+fov = 65
+
+[node name="Look" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.1, -3)
+
+[node name="Vortex" parent="." instance=ExtResource("1_tornado")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0, -3.6)
+
+[node name="You" parent="." instance=ExtResource("2_you")]
+transform = Transform3D(-0.98481, 0, -0.17365, 0, 1, 0, 0.17365, 0, -0.98481, -0.9, 0, -1.7)
+metadata/motion = 1
+metadata/gaze = Vector3(0, 20, 0)
+
+[node name="HandL" type="Marker3D" parent="You"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.75, -0.1)
+
+[node name="HandR" type="Marker3D" parent="You"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.75, -0.1)
+
+[node name="PackSpot0" type="Marker3D" parent="."]
+transform = Transform3D(0.57341, -0.55349, 0.60402, 0.8138, 0.46985, -0.34202, -0.094493, 0.68767, 0.71985, -1.7, 0.9, -3.1)
+
+[node name="PackSpot1" type="Marker3D" parent="."]
+transform = Transform3D(0.98123, -0.18349, 0.059391, 0.11698, 0.32139, -0.93969, 0.15334, 0.929, 0.33682, -3, 1.3, -3.3)
+
+[node name="PackSpot2" type="Marker3D" parent="."]
+transform = Transform3D(0.45477, -0.25652, 0.85287, 0.85287, -0.15038, -0.5, 0.25652, 0.95477, 0.15038, -2.7, 1.8, -4.3)
+
+[node name="PackSpot3" type="Marker3D" parent="."]
+transform = Transform3D(0.97091, 0.094846, 0.21985, 0.11162, 0.63302, -0.76604, -0.21182, 0.7683, 0.60402, -1.5, 2.1, -3.9)
+
+[node name="PackSpot4" type="Marker3D" parent="."]
+transform = Transform3D(0.47969, -0.20619, 0.85287, 0.63302, 0.75441, -0.17365, -0.6076, 0.62318, 0.4924, -2.1, 2.5, -2.9)
+
+[node name="PackSpot5" type="Marker3D" parent="."]
+transform = Transform3D(0.75891, -0.64539, 0.086824, 0.16318, 0.059391, -0.98481, 0.63042, 0.76154, 0.15038, -3.3, 2.3, -3.6)
+
+[node name="PackSpot6" type="Marker3D" parent="."]
+transform = Transform3D(0.37968, -0.88724, 0.262, 0.75441, 0.13302, -0.64279, 0.53546, 0.44171, 0.71985, -1.3, 1.5, -2.7)
+
+[node name="PackSpot7" type="Marker3D" parent="."]
+transform = Transform3D(0.4178, 0.039616, 0.90767, 0.48296, 0.83652, -0.25882, -0.76954, 0.54651, 0.33037, -2.9, 0.6, -3)
+
+[node name="PackSpot8" type="Marker3D" parent="."]
+transform = Transform3D(0.64279, -0.76604, 0, 0.38302, 0.32139, -0.86603, 0.66341, 0.55667, 0.5, -3.5, 1.7, -2.8)
+
+[node name="PackSpot9" type="Marker3D" parent="."]
+transform = Transform3D(-0.43301, -0.75, 0.5, 0.86603, -0.5, 0, 0.25, 0.43301, 0.86603, -1.9, 1.6, -2.6)
+
+[node name="PackSpot10" type="Marker3D" parent="."]
+transform = Transform3D(0.73461, 0.25805, 0.62751, 0.21201, 0.79124, -0.57358, -0.64452, 0.55439, 0.52654, -2.6, 2.3, -2.7)
+
+[node name="PackSpot11" type="Marker3D" parent="."]
+transform = Transform3D(0.27165, 0.32374, 0.90631, 0.58256, 0.69427, -0.42262, -0.76604, 0.64279, 5.5495e-17, -3.8, 2.6, -4.2)

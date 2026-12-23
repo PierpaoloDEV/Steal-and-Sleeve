@@ -228,6 +228,7 @@ func _build_pin_board() -> void:
 	pin_board.transform = _marker("WorkbenchSpot").transform \
 			* Transform3D(Basis.IDENTITY, PIN_BOARD_SPOT)
 	add_child(pin_board)
+	pin_board.hold = func() -> bool: return workbench != null and workbench.state == Workbench.State.OPENING
 	pin_board.setup(run)
 
 

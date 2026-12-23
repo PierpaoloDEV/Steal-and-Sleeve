@@ -5,8 +5,10 @@ extends Node
 ## `changed`. La lingua di partenza è quella del sistema, se è tra quelle del gioco, altrimenti
 ## l'inglese.
 
-## È cambiata la voce `key`.
+## È cambiata la voce `key`; `KEYS` se sono cambiati i tasti dei comandi.
 signal changed(key: String)
+
+const KEYS := "keys"
 
 const LANGUAGES := GameSettings.LANGUAGES
 const FALLBACK_LANGUAGE := "en"
@@ -34,6 +36,32 @@ func _ready() -> void:
 		values.set_value("language", pick_language(OS.get_locale()))
 	for key: String in GameSettings.FIELDS:
 		_apply(key)
+	values.keys.apply()
+
+
+## I tasti dei comandi (§10.1); per cambiarli `rebind` e `reset_keys`.
+func keys() -> KeyBindings:
+	return values.keys
+
+
+## Cambia il tasto numero `slot` del comando `action`, da subito, e lo ricorda. False se non va bene.
+func rebind(action: String, slot: int, input: String) -> bool:
+	if not values.keys.rebind(action, slot, input):
+		return false
+	_keys_changed()
+	return true
+
+
+## Rimette i tasti di partenza.
+func reset_keys() -> void:
+	values.keys.reset()
+	_keys_changed()
+
+
+func _keys_changed() -> void:
+	values.keys.apply()
+	values.save(path)
+	changed.emit(KEYS)
 
 
 func get_value(key: String) -> Variant:

@@ -208,6 +208,8 @@ var prestige := Prestige.new()
 ## I giorni passati e le bustine rubate nelle città prima di questa, per il Rogito (§2.1).
 var past_days := 0
 var past_stolen := 0
+## Le Polaroid sulla Bacheca e nella scatola (§2.3): restano da una città all'altra.
+var polaroids := Polaroids.new()
 
 
 ## Una partita nuova (§3.1): niente soldi e i negozi di partenza in città. Senza `p_seed`
@@ -277,6 +279,7 @@ func next_city(change: CityChange) -> Run:
 	next.past_days = past_days + day
 	next.past_stolen = past_stolen + stats.packs_stolen
 	next.prestige = change.result()
+	next.polaroids = polaroids
 	next._start_city()
 	next.begin_day()
 	return next
@@ -354,10 +357,16 @@ func advance_tick() -> void:
 	BackroomSim.advance(layout, deposit, upgrade_level(Upgrades.UNPACKER_ID),
 			upgrade_level(Upgrades.UNPACKER_SPEED_ID), album, collector_filed, completed, market,
 			fleet, duplicator(), upgrade_level(Upgrades.ARM_SPEED_ID),
-			upgrade_level(Upgrades.OVERCLOCK_ID), your_shop, stats)
+			upgrade_level(Upgrades.OVERCLOCK_ID), your_shop, stats, polaroids)
 	sets_completed_since_report.append_array(completed)
 	collector_completed.append_array(completed)
 	couriers.advance_tick()
+	_advance_day()
+	_shoot()
+
+
+## La parte della giornata di un tick: orologio, clienti e Banda.
+func _advance_day() -> void:
 	match phase:
 		Phase.DAY:
 			# Il primo giorno l'orologio aspetta il primo Scivolo o la prima cacciata (§2.2).
@@ -366,6 +375,8 @@ func advance_tick() -> void:
 				return
 			# I clienti entrano solo di giorno, col cartello su APERTO (§5.4).
 			_earn(your_shop.advance_tick(rng, market))
+			if your_shop.rich_came:
+				polaroids.offer(Polaroid.new(Polaroid.Moment.RICH))
 			ticks_left -= 1
 			gang.advance_tick(self, day_ticks - ticks_left)
 			if ticks_left <= BELL_TICKS:
@@ -430,6 +441,9 @@ func buy_villa() -> bool:
 	deed.stats = stats.snapshot()
 	deeds.append(deed)
 	finale_pending = true
+	# La foto del tuffo si scatta adesso, così c'è anche saltando la festa; si appende domattina.
+	polaroids.offer(Polaroid.new(Polaroid.Moment.GOAL))
+	_shoot()
 	return true
 
 
@@ -618,6 +632,8 @@ func open_packs() -> Array[Pack]:
 		_first_evening_secret(pack)
 		tray.append_array(pack.cards)
 		stats.found(pack.cards, market.value_factor)
+		polaroids.offer_pack(pack)
+	_shoot()
 	return opened
 
 
@@ -668,6 +684,8 @@ func put_in_album(card: Card) -> AlbumResult:
 	bundle.erase(card)
 	if not was_complete and album.is_complete(card.card_set):
 		sets_completed_since_report.append(card.card_set.id)
+		polaroids.offer(Polaroid.with_cards(Polaroid.Moment.SET, [card]))
+		_shoot()
 		return AlbumResult.SET_COMPLETED
 	return AlbumResult.ADDED
 
@@ -894,7 +912,11 @@ func buy_upgrade(id: String) -> bool:
 		# Il negozio nuovo apre domattina con gli altri: stasera è già sulla strada, pieno.
 		add_shop(STARTING_SHOP_DATA)
 		return true
+	var staffed := _staffed_desks()
 	upgrades[id] = upgrade_level(id) + 1
+	if _staffed_desks() > staffed:
+		polaroids.offer(Polaroid.new(Polaroid.Moment.UNPACKER))
+		_shoot()
 	if id == Upgrades.SLEIGHT_ID:
 		sleight_level = upgrades[id]
 	_apply_fleet_upgrades()
@@ -952,6 +974,9 @@ func expand_backroom() -> bool:
 	if backroom_level == APPRENTICE_BACKROOM and prestige.level(PrestigeBonuses.APPRENTICE_ID) > 0:
 		upgrades[Upgrades.UNPACKER_ID] = upgrade_level(Upgrades.UNPACKER_ID) + 1
 		parts[BackroomSim.DESK_ID] = part_count(BackroomSim.DESK_ID) + 1
+	if backroom_level == Upgrades.MAX_BACKROOM:
+		polaroids.offer(Polaroid.new(Polaroid.Moment.BACKROOM))
+		_shoot()
 	return true
 
 
@@ -1049,11 +1074,28 @@ func place_part(id: String, origin: Vector2i, turns: int,
 	parts[id] = part_count(id) - 1
 	if parts[id] == 0:
 		parts.erase(id)
+	var staffed := _staffed_desks()
 	var piece := layout.add(id, origin, turns)
+	_photograph_placed(piece, _staffed_desks() > staffed)
 	# Uno smistatore rimontato ricorda le regole (§6.4).
 	if piece.rules != null and not sorter_memory.is_empty():
 		piece.rules = sorter_memory.pop_back()
 	return piece
+
+
+## Il pezzo `piece` è appena stato piazzato: è il primo macchinario acceso, se non è un nastro. Una
+## scrivania si accende solo quando qualcuno ci si siede (`manned`), e allora è il primo Sbustatore.
+func _photograph_placed(piece: BackroomLayout.Piece, manned: bool) -> void:
+	if manned:
+		polaroids.offer(Polaroid.new(Polaroid.Moment.UNPACKER))
+	if manned or (piece.id != BackroomSim.DESK_ID and not piece.data().belt):
+		polaroids.offer(Polaroid.of_machine(piece.id))
+	_shoot()
+
+
+## Quante scrivanie hanno uno sbustatore seduto.
+func _staffed_desks() -> int:
+	return BackroomSim.staffed_desks(layout, upgrade_level(Upgrades.UNPACKER_ID)).size()
 
 
 ## Gira di 90° il pezzo piazzato sulla cella `cell` (§6.1). False, senza cambiare niente, se lì
@@ -1335,6 +1377,7 @@ func steal_pack(shop: int, spot: int) -> bool:
 		return false
 	pockets.append(shop_at(shop).take(spot))
 	stats.packs_stolen += 1
+	_photograph_shop(Polaroid.Moment.STOLEN, shop)
 	return true
 
 
@@ -1421,7 +1464,14 @@ func open_vortex(shop: int, pack_order: Array[int], box_order: Array[int]) -> Di
 	stats.packs_stolen += packs.size() + taken_boxes.size() * Box.PACKS
 	if first_day_here() != null:
 		first_day_here().release_clock()
+	_photograph_shop(Polaroid.Moment.GRENADE, shop)
 	return {"packs": packs, "boxes": taken_boxes}
+
+
+## Sei uscito dal negozio `shop` mentre la sirena suonava (§3.8 B): ce l'hai fatta. Non cambia
+## niente, ma la prima volta è una Polaroid (§2.3).
+func escape_siren(shop: int) -> void:
+	_photograph_shop(Polaroid.Moment.SIREN, shop)
 
 
 ## Non sei uscito in tempo dopo una granata sentita: il negozio `shop` resta chiuso per te fino a
@@ -1812,6 +1862,7 @@ func catch_red_handed(shop: int) -> bool:
 		ejections_today += 1
 		stats.ejections += 1
 		_ban(shop)
+		_photograph_shop(Polaroid.Moment.EJECTED, shop)
 	return true
 
 
@@ -1831,6 +1882,28 @@ func _ban(shop: int) -> void:
 ## Se oggi sei stato cacciato dal negozio `shop`.
 func is_banned(shop: int) -> bool:
 	return has_shop(shop) and shop_at(shop).banned
+
+
+# --- le Polaroid (§2.3) -------------------------------------------------------------------
+
+## Se `photo` si può già vedere: quelle di oggi compaiono la sera, e quella dell'obiettivo finale
+## la mattina dopo la festa. Prima il gioco non dice niente.
+func can_see_polaroid(photo: Polaroid) -> bool:
+	if photo.city != city or photo.day != day:
+		return true
+	return is_evening() and not (photo.moment == Polaroid.Moment.GOAL and finale_pending)
+
+
+## Alla fine di un'azione: dei momenti successi insieme, clic sul più raro. Di sera la foto si
+## sviluppa subito, di giorno la trovi già appesa.
+func _shoot() -> void:
+	polaroids.shoot(day, city, is_evening() and not finale_pending)
+
+
+## Nel negozio `shop` è successo `moment`.
+func _photograph_shop(moment: Polaroid.Moment, shop: int) -> void:
+	polaroids.offer(Polaroid.in_shop(moment, shop, shop_at(shop).level()))
+	_shoot()
 
 
 ## Ricorda dove sta il giocatore, per ritrovarlo lì ricaricando.
@@ -1910,6 +1983,7 @@ func to_dict() -> Dictionary:
 		"prestige": prestige.to_dict(),
 		"past_days": past_days,
 		"past_stolen": past_stolen,
+		"polaroids": polaroids.to_list(),
 	}
 
 
@@ -2092,6 +2166,8 @@ static func from_dict(source: Variant) -> Run:
 	if data.optional("first_day") != null:
 		run.first_day = FirstDay.from_reader(data.child(data.optional("first_day")))
 	run._read_finale(data)
+	# Le Polaroid sono arrivate dopo: nei salvataggi di prima la Bacheca è vuota.
+	run.polaroids = Polaroids.from_list(data, _optional_list(data, "polaroids"))
 	if data.optional("player") != null:
 		var player := data.child(data.optional("player"))
 		run.remember_player(player.vector3("position"), player.number("yaw"))
@@ -2229,7 +2305,9 @@ func close_auction() -> int:
 		return 0
 	var paid := auction.final_price()
 	_earn(paid)
+	polaroids.offer(Polaroid.with_cards(Polaroid.Moment.AUCTION, [auction.card]))
 	auction = null
+	_shoot()
 	return paid
 
 

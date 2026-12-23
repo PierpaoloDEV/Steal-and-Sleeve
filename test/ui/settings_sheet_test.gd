@@ -48,7 +48,10 @@ func test_back_closes_the_sheet() -> void:
 
 
 func test_values_are_written_for_people() -> void:
+	var before := TranslationServer.get_locale()
+	TranslationServer.set_locale("it")
 	assert_str(SettingsSheet.value_text("music_volume", 0.8)).is_equal("80%")
 	assert_str(SettingsSheet.value_text("ui_scale", 1.2)).is_equal("120%")
 	assert_str(SettingsSheet.value_text("fov", 75)).is_equal("75°")
 	assert_str(SettingsSheet.value_text("mouse_sensitivity", 1.25)).is_equal("×1,25")
+	TranslationServer.set_locale(before)

@@ -1,8 +1,8 @@
 class_name CreditsRoll
 extends Control
 ## I titoli di coda (SPEC §2.1): nomi scritti a mano su strisce di nastro adesivo che scorrono sopra
-## la piscina vista dall'alto, in ~60 s; tenendo premuto Spazio vanno più in fretta. Le Polaroid che
-## passano di lato arriveranno con la Bacheca (§2.3).
+## la piscina vista dall'alto, in ~60 s; tenendo premuto Spazio vanno più in fretta. Di lato, una a
+## destra e una a sinistra, passano le tue Polaroid (§2.3), nell'ordine in cui le hai scattate.
 
 signal finished
 
@@ -24,10 +24,20 @@ const LINES: Array[Array] = [
 	["CREDITS_THANKS", 40],
 ]
 
+## Quanto ci mette una Polaroid ad attraversare lo schermo, quando parte la prima, e quanto è larga
+## (in parti dello schermo).
+const PHOTO_SECONDS := 16.0
+const PHOTO_START := 2.0
+const PHOTO_WIDTH := 0.17
+## Al massimo ogni quanto ne parte una: con poche foto non lasciano lo schermo vuoto troppo a lungo.
+const PHOTO_EVERY := 7.0
+
+var _photos: Array[PolaroidPrint] = []
 var _strips: VBoxContainer
 var _hint: Label
 var _hint_box: PanelContainer
 var _t := 0.0
+var _fast_once := PressOnce.new("once_skip")
 
 
 func _ready() -> void:
@@ -50,19 +60,45 @@ func _ready() -> void:
 	_hint = Cartoleria.ink_label(18)
 	_hint_box.add_child(_hint)
 	visible = false
+	Settings.changed.connect(func(_key: String) -> void: _write_hint())
 
 
 ## Fa partire i titoli.
 func roll() -> void:
 	_t = 0.0
 	visible = true
-	_hint.text = tr("CREDITS_FASTER") % InputKeys.label_for("jump")
+	_fast_once.stop()
+	_write_hint()
 	_place()
+
+
+## Le foto `photos` passeranno di lato; le immagini vengono da `studio`.
+func show_polaroids(photos: Array[Polaroid], studio: PolaroidStudio) -> void:
+	for shown in _photos:
+		shown.queue_free()
+	_photos.clear()
+	for i in photos.size():
+		var shown := PolaroidPrint.of(photos[i], studio, get_viewport_rect().size.x * PHOTO_WIDTH)
+		shown.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		shown.rotation_degrees = sin(i * 2.4 + 1.0) * 5.0
+		add_child(shown)
+		_photos.append(shown)
+
+
+## Quando parte la foto numero `index` di `count`, in secondi: l'ultima esce prima della fine.
+static func photo_start(index: int, count: int) -> float:
+	var room := (SECONDS - PHOTO_SECONDS - PHOTO_START) / maxf(1.0, count - 1.0)
+	return PHOTO_START + index * minf(PHOTO_EVERY, room)
+
+
+func _write_hint() -> void:
+	_hint.text = tr("CREDITS_FASTER_ONCE" if _fast_once.enabled() else "CREDITS_FASTER") \
+			% InputKeys.label_for("jump")
 
 
 func _process(delta: float) -> void:
 	if visible:
-		advance(delta * (FAST if Input.is_action_pressed("jump") else 1.0))
+		advance(delta * (FAST if _fast_once.read(&"jump") else 1.0))
 
 
 ## Va avanti di `delta` secondi di titoli (lo chiama anche il test).
@@ -79,6 +115,12 @@ func _place() -> void:
 	var room := get_viewport_rect().size
 	_strips.size = Vector2(room.x, 0)
 	_strips.position = Vector2(0, lerpf(room.y, -_strips.get_combined_minimum_size().y, _t / SECONDS))
+	for i in _photos.size():
+		var shown := _photos[i]
+		var way := (_t - photo_start(i, _photos.size())) / PHOTO_SECONDS
+		var side := 0.13 if i % 2 == 0 else 0.87
+		shown.position = Vector2(room.x * side - shown.size.x / 2.0,
+				lerpf(room.y + 20.0, -shown.size.y - 60.0, way))
 
 
 func _strip(text: String, font_size: int, index: int) -> Control:
