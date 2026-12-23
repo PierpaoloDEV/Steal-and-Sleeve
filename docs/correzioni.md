@@ -1,6 +1,6 @@
 # Correzioni: seconda parte di sviluppo
 
-> **Da non iniziare adesso.** Queste correzioni si fanno solo quando sono finite tutte le milestone del piano di sviluppo attuale (issue GitHub 89). Fino ad allora il file si può solo leggere o allungare con nuove voci.
+> **Si possono iniziare.** Le meccaniche del piano di sviluppo (issue GitHub 89) sono finite; restano l'audio (issue 85) e i modelli definitivi (issue 135), che hanno le loro issue.
 
 Elenco delle correzioni da fare dopo la prima parte di sviluppo, nate provando il gioco. Ogni voce può diventare una issue su GitHub; quando succede, si scrive il numero nella tabella.
 
@@ -8,9 +8,9 @@ Le **domande aperte** vanno decise prima di iniziare la voce. Le **proposte** no
 
 | # | Correzione | Stato | Issue GitHub |
 |---|---|---|---|
-| C1 | [Lo scontrino si legge al Cartello, non a inizio sera](#c1--lo-scontrino-si-legge-al-cartello-non-a-inizio-sera) | dopo le milestone | – |
-| C2 | [Spacchettare a mano anche di giorno](#c2--spacchettare-a-mano-anche-di-giorno) | dopo le milestone | – |
-| C3 | [Strada piena di palazzine, senza spazi vuoti](#c3--strada-piena-di-palazzine-senza-spazi-vuoti) | dopo le milestone | – |
+| C1 | [Lo scontrino si legge al Cartello, non a inizio sera](#c1--lo-scontrino-si-legge-al-cartello-non-a-inizio-sera) | da fare | #132 |
+| C2 | [Spacchettare a mano anche di giorno](#c2--spacchettare-a-mano-anche-di-giorno) | da fare | #133 |
+| C3 | [Strada piena di palazzine, senza spazi vuoti](#c3--strada-piena-di-palazzine-senza-spazi-vuoti) | da fare | #134 |
 
 ---
 
