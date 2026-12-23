@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/wood_dark.tres" id="1_c4hn3"]
+[ext_resource type="Material" path="res://assets/materials/metal_brass.tres" id="2_4hqxf"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_v7g0q"]
+material = ExtResource("1_c4hn3")
+size = Vector3(2.3, 0.05, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dnnp6"]
+material = ExtResource("2_4hqxf")
+size = Vector3(0.05, 0.2, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e2smi"]
+material = ExtResource("2_4hqxf")
+size = Vector3(0.05, 0.2, 0.2)
+
+[node name="TrophyShelf" type="Node3D" unique_id=1577046242]
+editor_description = "Un ripiano della Mensola dei trofei (SPEC §2.1): origine al centro del bordo contro il muro, il fronte guarda +Z. Tre obiettivi finali, ognuno col modellino e il Rogito incorniciato."
+
+[node name="Board" type="MeshInstance3D" parent="." unique_id=226576700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.025, 0.17)
+mesh = SubResource("BoxMesh_v7g0q")
+
+[node name="Bracket0" type="MeshInstance3D" parent="." unique_id=137135446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, -0.14, 0.1)
+mesh = SubResource("BoxMesh_dnnp6")
+
+[node name="Bracket1" type="MeshInstance3D" parent="." unique_id=301114085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, -0.14, 0.1)
+mesh = SubResource("BoxMesh_e2smi")
+
+[node name="TrophySpot0" type="Marker3D" parent="." unique_id=1992704670]
+editor_description = "Il modellino numero 0."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0, 0.18)
+
+[node name="FrameSpot0" type="Marker3D" parent="." unique_id=1317203561]
+editor_description = "Il Rogito incorniciato numero 0."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 0, 0.1)
+
+[node name="TrophySpot1" type="Marker3D" parent="." unique_id=139394785]
+editor_description = "Il modellino numero 1."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, 0, 0.18)
+
+[node name="FrameSpot1" type="Marker3D" parent="." unique_id=1745239903]
+editor_description = "Il Rogito incorniciato numero 1."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0, 0.1)
+
+[node name="TrophySpot2" type="Marker3D" parent="." unique_id=1928248302]
+editor_description = "Il modellino numero 2."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57, 0, 0.18)
+
+[node name="FrameSpot2" type="Marker3D" parent="." unique_id=1454059027]
+editor_description = "Il Rogito incorniciato numero 2."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, 0, 0.1)
