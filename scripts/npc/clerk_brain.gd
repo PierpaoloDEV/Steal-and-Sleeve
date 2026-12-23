@@ -19,6 +19,8 @@ signal warned
 signal investigation_ended(gave_up: bool)
 ## Colto in flagrante: "EHI!", +1 richiamo per il negozio.
 signal caught
+## Hai mollato durante l'attimo di grazia: niente flagrante, per un pelo.
+signal got_away
 ## Finita la scena del flagrante: torna tranquillo e ti fissa ancora un po'.
 signal calmed
 
@@ -156,7 +158,10 @@ func _perceive(delta: float, sight: VisionCone.Zone, stealing: bool, nudge: floa
 		rise = STEAL_RISE
 	else:
 		# Mollato in tempo: niente flagrante, ma il sospetto è salito.
+		var let_go := _grace > 0.0 and not stealing
 		_grace = 0.0
+		if let_go:
+			got_away.emit()
 		if stealing and sight == VisionCone.Zone.PERIPHERY:
 			rise = STEAL_RISE * periphery_rise
 	if rise == 0.0 and nudge > 0.0:

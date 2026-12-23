@@ -43,6 +43,8 @@ var away_ticks := 0
 ## Tick passati in garage dall'ultimo ritorno: la regola "parti ogni N minuti" della
 ## Centralina (§5.3) li conta.
 var waited_ticks := 0
+## Quanto dell'ultimo incasso viene da merce comprata (§3.5), in centesimi. Non si salva.
+var bought_income := 0
 
 
 ## I posti del veicolo al tier `p_tier` (§5.2).
@@ -136,16 +138,23 @@ func estimate(market: Market, bonus := 0) -> int:
 ## carico si svuota e comincia il viaggio. Restituisce l'incasso, in centesimi, coi Contatti
 ## all'ingrosso (`bonus`); 0, senza partire, se è vuoto o già in viaggio.
 func depart(market: Market, bonus := 0) -> int:
+	bought_income = 0
 	if is_away() or is_empty():
 		return 0
 	var total := 0
+	var bought := 0
 	for card in cards:
-		total += market.wholesale_price(card)
+		var price := market.wholesale_price(card)
 		market.record_wholesale(card)
+		total += price
+		bought += price if card.paid else 0
 	for pack in packs:
 		total += pack_price(pack, market)
+		bought += pack_price(pack, market) if pack.paid else 0
 	for box in boxes:
 		total += box_price(box, market)
+		bought += box_price(box, market) if box.paid else 0
+	bought_income = with_bonus(bought, bonus)
 	cards.clear()
 	packs.clear()
 	boxes.clear()
