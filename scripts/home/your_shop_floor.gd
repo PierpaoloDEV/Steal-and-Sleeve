@@ -27,6 +27,8 @@ const PACK_SCENE := preload("res://scenes/city/visual/pack.tscn")
 const BOX_SCENE := preload("res://scenes/city/visual/box.tscn")
 const MAX_CUSTOMERS := 8
 ## Da quale livello si accende ogni gruppo dell'arredo.
+## Fin dove si sente entrare un cliente speciale, in metri.
+const GUEST_HEARD_FROM := 25.0
 const DECOR_FROM := {"NeonSign": 2, "Luxury": 4, "Boutique": 5}
 ## I nomi buffi del tuo commesso: uno per partita, dal seed.
 const CLERK_NAMES: Array[String] = ["Gino Bustina", "Rita Rara", "Ugo Olografico",
@@ -234,7 +236,7 @@ func _show_cards() -> void:
 			var card := cards[d * YourShopSales.DISPLAY_SLOTS + spot]
 			multimesh.set_instance_transform(spot,
 					(case.get_node("CardSpot%d" % spot) as Node3D).transform)
-			multimesh.set_instance_color(spot, CardFace.RARITY_COLORS[card.rarity()])
+			multimesh.set_instance_color(spot, CardFace.rarity_tint(card.rarity()))
 		multimesh.visible_instance_count = count
 
 
@@ -308,8 +310,10 @@ func _arrive(visit: YourShopSales.Visit) -> void:
 	match visit.kind:
 		YourShopSales.Kind.RICH:
 			_play(YourShopSounds.rich())
+			EventBus.sound_heard.emit("CAPTION_RICH", _sound, GUEST_HEARD_FROM)
 		YourShopSales.Kind.INFLUENCER:
 			_play(YourShopSounds.influencer())
+			EventBus.sound_heard.emit("CAPTION_INFLUENCER", _sound, GUEST_HEARD_FROM)
 
 
 func _play(stream: AudioStream) -> void:

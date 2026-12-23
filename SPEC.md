@@ -453,7 +453,7 @@ Ogni "osservatore" ha due zone:
 - Il cono è bloccato dagli scaffali (raycast di linea di vista verso la testa del giocatore). **Accovacciato** (§10.1) sei coperto anche dalle cose basse: bancone, espositori, ceste.
 - **All'inizio i coni sono invisibili.** Il giocatore capisce chi lo guarda da:
   - la direzione della testa degli NPC (visiera e nasone la rendono leggibile da lontano);
-  - l'icona sopra la testa: "?" gialla sospettoso, "?" arancione indaga, "!" rossa flagrante;
+  - l'icona sopra la testa: "?" gialla sospettoso, "??" arancione indaga, "!" rossa flagrante;
   - passi e voce, che arrivano dalla posizione dell'NPC;
   - gli **specchi antitaccheggio** tondi sopra gli scaffali: mentre rubi dai le spalle al negozio, e alzando gli occhi vedi dov'è il commesso. Ci sono in tutti i negozi fin dall'inizio;
   - la lucina rossa delle telecamere.
@@ -1733,7 +1733,7 @@ Tutti i comandi passano dalle azioni dell'**Input Map** di Godot, mai da tasti s
 - Il **Curioso** si insospettisce se ti vede accovacciato (+25%/s, come quando corri): un cliente vero non gira a carponi. Gli altri osservatori non ci fanno caso (§4.4).
 - Non è nel Foglietto: come gli altri comandi di movimento, si scopre da soli.
 
-**Rimappatura:** dalle opzioni si cambia ogni tasto. Se due azioni finiscono sullo stesso tasto il gioco lo segnala, tranne quando non si usano mai insieme (salto in strada e raffica al banco). I prompt a schermo e il Foglietto mostrano sempre il tasto attuale.
+**Rimappatura:** dalle opzioni (scheda Controlli, sotto la sensibilità del mouse) si cambia ogni tasto, anche con un pulsante del mouse: si clicca il tasto e si preme quello nuovo, Esc lascia tutto com'era; accovacciarsi ha due tasti, ognuno per conto suo. Un pulsante rimette i tasti di partenza. Valgono per tutte e 3 le partite. Se due azioni finiscono sullo stesso tasto il gioco lo segnala con ⚠ e il nome dell'altra, ma lo permette, tranne quando non si usano mai insieme (salto in strada e raffica al banco). I prompt a schermo e il Foglietto mostrano sempre il tasto attuale.
 
 ### 10.2 Opzioni e accessibilità
 Le opzioni sono comuni alle 3 partite (§12.5).
@@ -1746,25 +1746,29 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 | **Controlli** | sensibilità del mouse, asse Y invertito, rimappatura (§10.1) |
 | **Accessibilità** | vedi sotto |
 
-**Dove stanno:** un solo file `user://settings.cfg`, una sezione per scheda. Valori di partenza: volumi 80% / 70% / 100% / 100%, finestra 1280 × 720, vsync acceso, fps senza limite, qualità alta, campo visivo 75°, sensibilità ×1, interfaccia 100%; la lingua è quella del sistema finché non la scegli. Un valore rovinato nel file torna al suo valore di partenza senza toccare gli altri. La rimappatura dei tasti e le opzioni di accessibilità qui sotto (tranne la dimensione dell'interfaccia) arrivano più avanti.
+**Dove stanno:** un solo file `user://settings.cfg`, una sezione per scheda. Valori di partenza: volumi 80% / 70% / 100% / 100%, finestra 1280 × 720, vsync acceso, fps senza limite, qualità alta, campo visivo 75°, sensibilità ×1, interfaccia 100%; la lingua è quella del sistema finché non la scegli. Un valore rovinato nel file torna al suo valore di partenza senza toccare gli altri. Nella sezione `keys` ci sono solo i comandi cambiati.
 
 **Mai solo colore** (regola fissa, non un'opzione): ogni informazione data da un colore ha anche una forma, così non serve una modalità per daltonici.
-- Rarità: le stelle sulla carta (§7.2).
-- Icone sopra gli NPC: "?" e "!" hanno forme diverse (§4.1).
+- Rarità: le stelle sulla carta (§7.2), anche sulle carte piccole di nastri, espositori e smistatore.
+- Icone sopra gli NPC: "?" sospettoso, "??" indaga, "!" flagrante (§4.1).
 - Coni degli Occhiali: periferia **tratteggiata**, cono diretto **pieno**.
 - Anteprima di costruzione: ✓ o ✗ oltre a verde e rosso (§6.1).
 - Ingresso e uscita dei macchinari: frecce di forma diversa oltre al colore.
 - Cassette dello smistatore: un numero 1, 2, 3 oltre al colore dell'uscita (§6.4).
+- Nastri: una, due o tre frecce alla volta per normale, veloce ed express (§6.1). Da vicino i macchinari mostrano il nome.
+- Granata: il cerchio di dove arriva è pieno, quello di chi la sente è tratteggiato (§3.8).
+- Grimaldello: la zona buona ha bordo e righe, un colpo sbagliato fa una ✗ (§9.1).
+- Pulsanti del tablet: ✓ su quelli che si possono premere, oltre al verde (§9.0). L'ora dopo la campanella ha un "!" oltre al rosso.
 
 **Opzioni di accessibilità**
 - **Sottotitoli dei suoni** (spenti di default): una riga breve con la direzione, es. "◀ passi", "▲ Ah!", solo per i suoni che servono a giocare: passi, "Ah!" della grazia, ronzio delle telecamere, chiavi del controllore, "bip bip" e allarme, sirena, arrivo del Riccone e dell'Influencer. Non è un indicatore "ti vedono": dice solo quello che sentiresti.
 - **Sottotitoli delle voci**, opzione separata.
-- **Premi una volta invece di tenere premuto**, per ognuna di queste azioni: rubare, aspiratore, raffica, stendere nastri, scatto, accovacciarsi. Nel furto, con l'opzione attiva, la grazia di 0,4 s (§4.1) si sfrutta premendo di nuovo per fermarsi.
+- **Premi una volta invece di tenere premuto**, per ognuna di queste azioni: rubare, aspiratore, raffica, stendere nastri, scatto, accovacciarsi, mirare la granata, saltare le scene. Ognuna ha la sua voce. Nel furto, con l'opzione attiva, la grazia di 0,4 s (§4.1) si sfrutta premendo di nuovo per fermarsi.
 - Oscillazione della testa camminando: sì/no.
 - Scuotimento della camera (vortice, granata, cacciata): sì/no.
 - **Riduci i lampi**: flash delle Polaroid, chiusura a cerchio della cacciata, neon.
-- Dimensione di testo e interfaccia: 100–150%.
-- Mirino sempre visibile.
+- Dimensione di testo e interfaccia: 100–150%. Un foglio che ingrandito non starebbe nella finestra si rimpicciolisce quanto basta; quello delle impostazioni scorre.
+- Mirino sempre visibile (acceso di default); spento, compare solo sopra una cosa che si può usare.
 
 **Niente opzione per rallentare il tempo:** la giornata da 4 minuti è il bilanciamento del gioco.
 

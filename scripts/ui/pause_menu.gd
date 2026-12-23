@@ -165,6 +165,7 @@ func _build() -> void:
 	_sheet.name = "Sheet"
 	_sheet.custom_minimum_size = Vector2(440, 0)
 	center.add_child(_sheet)
+	UiFit.keep_inside(center, _sheet)
 	var items := VBoxContainer.new()
 	items.add_theme_constant_override("separation", 10)
 	items.mouse_filter = Control.MOUSE_FILTER_IGNORE

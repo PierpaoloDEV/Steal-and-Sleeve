@@ -88,7 +88,10 @@ func open(p_run: Run) -> void:
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_refresh()
-	Cartoleria.drop_in([_book_panel], 0.0)
+	# Alla prima apertura il foglio va al suo posto solo dopo un fotogramma.
+	await get_tree().process_frame
+	if is_inside_tree() and visible:
+		Cartoleria.drop_in([_book_panel], 0.0)
 
 
 ## Chiude il libro. Le carte che avanzano restano nel mazzetto.
@@ -335,12 +338,13 @@ func _show_slot(cell: Control, card: Card, index: int) -> void:
 
 ## Dipinge la carta piccola `card` sul riquadro `thumb`: lo strato della pila delle carte
 ## piccole, o il colore della rarità senza scheda video.
-func _paint(thumb: ColorRect, card: Card, grey: bool) -> void:
+func _paint(thumb: RarityChip, card: Card, grey: bool) -> void:
 	thumb.set_meta("card", card)
 	if CardArt.small_cards == null:
 		thumb.material = null
-		var color := CardFace.RARITY_COLORS[card.rarity()]
-		thumb.color = color.lerp(Color(0.8, 0.8, 0.8), 0.6) if grey else color
+		thumb.show_rarity(card.rarity())
+		if grey:
+			thumb.color = thumb.color.lerp(Color(0.8, 0.8, 0.8), 0.6)
 		return
 	var paint := thumb.material as ShaderMaterial
 	if paint == null:
@@ -391,6 +395,7 @@ func _build() -> void:
 	book.add_theme_stylebox_override("panel", cover)
 	book.resized.connect(func() -> void: book.pivot_offset = book.size / 2.0)
 	center.add_child(book)
+	UiFit.keep_inside(center, book)
 	_book_panel = book
 	var spread := HBoxContainer.new()
 	spread.add_theme_constant_override("separation", 4)
@@ -543,7 +548,7 @@ func _make_slot_cell(index: int) -> Control:
 	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	number.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	cell.add_child(number)
-	var thumb := ColorRect.new()
+	var thumb := RarityChip.new()
 	thumb.name = "Thumb"
 	thumb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -565,7 +570,7 @@ func _make_bundle_cell(card: Card) -> Control:
 	var grey := is_grey(card)
 	if grey:
 		cell.set_meta("grey", true)
-	var thumb := ColorRect.new()
+	var thumb := RarityChip.new()
 	thumb.name = "Thumb"
 	thumb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -585,7 +590,8 @@ func _make_bundle_cell(card: Card) -> Control:
 		badge.add_theme_constant_override("outline_size", 5)
 		cell.add_child(badge)
 	cell.mouse_entered.connect(func() -> void:
-		_hover.text = tr("ALBUM_VALUE") % MoneyText.text(shown_value(card)))
+		_hover.text = "%s  %s" % [CardFace.stars_text(Album.apparent(card).rarity()),
+				tr("ALBUM_VALUE") % MoneyText.text(shown_value(card))])
 	cell.mouse_exited.connect(func() -> void: _hover.text = "")
 	cell.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed \
@@ -627,7 +633,7 @@ func _fly(card: Card, from: Rect2, delay := 0.0) -> void:
 	if from.size == Vector2.ZERO or card.index >= _slot_cells.size():
 		return
 	var slot := _slot_cells[card.index]
-	var flyer := ColorRect.new()
+	var flyer := RarityChip.new()
 	flyer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_flyers.add_child(flyer)
 	_paint(flyer, card, false)

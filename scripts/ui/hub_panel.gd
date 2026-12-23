@@ -140,6 +140,7 @@ func _build() -> void:
 	Cartoleria.tape(note)
 	note.add_theme_stylebox_override("panel", Cartoleria.paper(Vector2(28, 20)))
 	center.add_child(note)
+	UiFit.keep_inside(center, note)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 14)
 	note.add_child(column)

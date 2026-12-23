@@ -147,3 +147,39 @@ func test_the_hardware_store_opens_in_the_evening_and_its_counter_opens_the_tabl
 	assert_bool(hardware.is_open()).is_false()
 	assert_bool(hardware.counter.enabled).is_false()
 	assert_bool(hardware.building.get_node("Door").visible).is_true()
+
+
+func test_the_preview_says_yes_or_no_with_a_sign_too() -> void:
+	await _load()
+	_run.parts["card_box"] = 2
+	_builder.hold("card_box")
+	await _aim(Vector2i(1, 2))
+	assert_str((_builder.ghost().get_node("Sign") as Label3D).text).is_equal(BackroomBuilder.OK_SIGN)
+	await _aim(Vector2i(0, 0))
+	assert_str((_builder.ghost().get_node("Sign") as Label3D).text).is_equal(BackroomBuilder.NO_SIGN)
+
+
+func _click(action: String, down: bool) -> void:
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = down
+	_builder._unhandled_input(event)
+
+
+func test_with_press_once_a_click_starts_the_belts_and_another_ends_them() -> void:
+	var old_path: String = Settings.path
+	Settings.path = "user://test_settings/builder.cfg"
+	Settings.set_value("once_belts", true)
+	await _load()
+	_run.parts["belt"] = 10
+	_builder.hold("belt")
+	await _aim(Vector2i(-2, 2))
+	_click("build_place", true)
+	_click("build_place", false)
+	await _aim(Vector2i(0, 2))
+	_click("build_place", true)
+	_click("build_place", false)
+	await _aim(Vector2i(0, 4))
+	Settings.set_value("once_belts", false)
+	Settings.path = old_path
+	assert_int(_run.layout.pieces.size()).is_equal(3)

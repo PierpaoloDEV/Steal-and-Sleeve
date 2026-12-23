@@ -10,6 +10,7 @@ extends Node3D
 const GRENADE_SCENE := preload("res://scenes/city/visual/grenade.tscn")
 const FUSE_SECONDS := 1.5
 const SIREN_SECONDS := 7.0
+const SIREN_HEARD_FROM := 60.0
 const STUN_SECONDS := 1.0
 const GAPE_SECONDS := 3.0
 ## In volo per non più di tanto: cade prima di aprirsi.
@@ -56,7 +57,7 @@ func setup(shop: Shop) -> void:
 	_tick = WatchSounds.player(speaker, "Tick", GrenadeSounds.tick(), 20.0)
 	_wind = WatchSounds.player(speaker, "Wind", GrenadeSounds.wind(), 40.0)
 	_pop = WatchSounds.player(speaker, "Pop", GrenadeSounds.pop(), 40.0)
-	_siren = WatchSounds.player(self, "Siren", GrenadeSounds.siren(), 60.0)
+	_siren = WatchSounds.player(self, "Siren", GrenadeSounds.siren(), SIREN_HEARD_FROM)
 	_siren.position.y = 2.5
 
 
@@ -216,7 +217,7 @@ func _end_vortex() -> void:
 ## La vista trema un po' mentre il vortice gira, se sei lì.
 func _shake() -> void:
 	var player := _player()
-	if player == null or player.locked or not _shop.contains(player.global_position):
+	if not Settings.get_value("camera_shake") or player == null or player.locked or not _shop.contains(player.global_position):
 		_steady()
 		return
 	_shaken = player.camera()
@@ -245,6 +246,7 @@ func _start_siren(alerted: Array[Clerk]) -> void:
 	for clerk in _chasers:
 		clerk.startle(_center, STUN_SECONDS)
 	_siren.play()
+	EventBus.sound_heard.emit("CAPTION_SIREN", _siren, SIREN_HEARD_FROM)
 	EventBus.siren_started.emit(_shop.index)
 
 

@@ -368,3 +368,72 @@ BONUS_GRENADE,Granata della buonanotte,Goodnight grenade,Granada de las buenas n
 BONUS_GRENADE_EFFECT,Hai già la Granata di livello 1: una carica al giorno,You already have the level 1 Grenade: one charge a day,Ya tienes la Granada de nivel 1: una carga al día,Tu as déjà la Grenade de niveau 1 : une charge par jour,Du hast schon die Granate Stufe 1: eine Ladung am Tag,Você já tem a Granada nível 1: uma carga por dia
 BONUS_STATUE,Statua,Statue,Estatua,Statue,Statue,Estátua
 BONUS_STATUE_EFFECT,Una tua statua d'oro: mezzo metro in più ogni volta. Non serve a niente,A golden statue of you: half a metre taller each time. Totally useless,Una estatua tuya de oro: medio metro más cada vez. No sirve para nada,Une statue de toi en or : cinquante centimètres de plus à chaque fois. Ne sert à rien,Eine goldene Statue von dir: jedes Mal einen halben Meter größer. Völlig nutzlos,Uma estátua sua de ouro: meio metro a mais a cada vez. Não serve para nada
+SETTING_SOUND_CAPTIONS,Sottotitoli dei suoni,Sound captions,Subtítulos de sonidos,Sous-titres des sons,Untertitel für Geräusche,Legendas dos sons
+SETTING_VOICE_CAPTIONS,Sottotitoli delle voci,Voice captions,Subtítulos de voces,Sous-titres des voix,Untertitel für Stimmen,Legendas das vozes
+SETTING_CROSSHAIR_ALWAYS,Mirino sempre visibile,Crosshair always visible,Mira siempre visible,Viseur toujours visible,Fadenkreuz immer sichtbar,Mira sempre visível
+SETTING_HEAD_BOB,Oscillazione della testa,Head bobbing,Balanceo de la cabeza,Balancement de la tête,Kopfwippen,Balanço da cabeça
+SETTING_CAMERA_SHAKE,Scuotimento della visuale,Camera shake,Temblor de la cámara,Tremblement de la caméra,Kamerawackeln,Tremor da câmera
+SETTING_REDUCE_FLASHES,Riduci i lampi,Reduce flashes,Reducir los destellos,Réduire les flashs,Blitze verringern,Reduzir os clarões
+SETTING_ONCE_STEAL,Premi una volta per rubare,Press once to steal,Pulsa una vez para robar,Appuie une fois pour voler,Einmal drücken: stehlen,Aperte uma vez para roubar
+SETTING_ONCE_VACUUM,Premi una volta per l'aspiratore,Press once for the vacuum,Pulsa una vez para la aspiradora,Appuie une fois pour l'aspirateur,Einmal drücken: Staubsauger,Aperte uma vez para o aspirador
+SETTING_ONCE_GRENADE,Premi una volta per mirare la granata,Press once to aim the grenade,Pulsa una vez para apuntar la granada,Appuie une fois pour viser avec la grenade,Einmal drücken: Granate zielen,Aperte uma vez para mirar a granada
+SETTING_ONCE_BURST,Premi una volta per la raffica,Press once for the burst,Pulsa una vez para la ráfaga,Appuie une fois pour la rafale,Einmal drücken: Serie,Aperte uma vez para a rajada
+SETTING_ONCE_BELTS,Premi una volta per stendere i nastri,Press once to lay belts,Pulsa una vez para tender cintas,Appuie une fois pour poser les tapis,Einmal drücken: Bänder legen,Aperte uma vez para estender esteiras
+SETTING_ONCE_SPRINT,Premi una volta per scattare,Press once to sprint,Pulsa una vez para correr,Appuie une fois pour sprinter,Einmal drücken: sprinten,Aperte uma vez para correr
+SETTING_ONCE_CROUCH,Premi una volta per accovacciarti,Press once to crouch,Pulsa una vez para agacharte,Appuie une fois pour t'accroupir,Einmal drücken: ducken,Aperte uma vez para se agachar
+SETTING_ONCE_SKIP,Premi una volta per saltare le scene,Press once to skip scenes,Pulsa una vez para saltar escenas,Appuie une fois pour passer les scènes,Einmal drücken: Szenen überspringen,Aperte uma vez para pular as cenas
+KEYS_TITLE,Tasti,Keys,Teclas,Touches,Tasten,Teclas
+KEYS_PRESS,Premi un tasto…,Press a key…,Pulsa una tecla…,Appuie sur une touche…,Taste drücken…,Aperte uma tecla…
+KEYS_CONFLICT,stesso tasto: %s,same key: %s,misma tecla: %s,même touche : %s,gleiche Taste: %s,mesma tecla: %s
+KEYS_RESET,Rimetti i tasti di partenza,Restore default keys,Restaurar las teclas iniciales,Rétablir les touches d'origine,Standardtasten wiederherstellen,Restaurar as teclas originais
+ACTION_MOVE_FORWARD,Avanti,Forward,Adelante,Avancer,Vorwärts,Frente
+ACTION_MOVE_BACK,Indietro,Back,Atrás,Reculer,Rückwärts,Trás
+ACTION_MOVE_LEFT,Sinistra,Left,Izquierda,Gauche,Links,Esquerda
+ACTION_MOVE_RIGHT,Destra,Right,Derecha,Droite,Rechts,Direita
+ACTION_SPRINT,Scatto,Sprint,Correr,Sprint,Sprinten,Correr
+ACTION_JUMP,Salto,Jump,Saltar,Sauter,Springen,Pular
+ACTION_CROUCH,Accovacciarsi,Crouch,Agacharse,S'accroupir,Ducken,Agachar
+ACTION_INTERACT,Usa e ruba,Use and steal,Usar y robar,Utiliser et voler,Benutzen und stehlen,Usar e roubar
+ACTION_GRAB,Prendi e carica i box,Take and load boxes,Coger y cargar cajas,Prendre et charger les cartons,Kartons nehmen und laden,Pegar e carregar caixas
+ACTION_VACUUM,Aspiratore,Vacuum,Aspiradora,Aspirateur,Staubsauger,Aspirador
+ACTION_GRENADE,Granata,Grenade,Granada,Grenade,Granate,Granada
+ACTION_GLASSES,Occhiali,Glasses,Gafas,Lunettes,Brille,Óculos
+ACTION_COIN,Lancia la moneta,Throw the coin,Lanzar la moneda,Lancer la pièce,Münze werfen,Jogar a moeda
+ACTION_TABLET,Tablet,Tablet,Tableta,Tablette,Tablet,Tablet
+ACTION_NOTE,Foglietto,Note,Nota,Pense-bête,Zettel,Bilhete
+ACTION_BUILD_PLACE,Piazza un pezzo,Place a part,Colocar una pieza,Poser une pièce,Teil setzen,Colocar uma peça
+ACTION_ROTATE,Ruota un pezzo,Rotate a part,Girar una pieza,Tourner une pièce,Teil drehen,Girar uma peça
+ACTION_PUT_AWAY,Rimetti via,Put away,Guardar,Ranger,Weglegen,Guardar
+ACTION_BUILD_REMOVE,Smonta un pezzo,Dismantle a part,Desmontar una pieza,Démonter une pièce,Teil abbauen,Desmontar uma peça
+ACTION_BURST,Raffica al banco,Burst at the bench,Ráfaga en el banco,Rafale à l'établi,Serie an der Werkbank,Rajada na bancada
+ACTION_PAUSE,Pausa,Pause,Pausa,Pause,Pause,Pausa
+ACTION_BENCH_TEAR,Strappa le bustine,Tear the packs,Rasgar los sobres,Déchirer les paquets,Tütchen aufreißen,Rasgar os pacotinhos
+KEYCAP_SPACE,Spazio,Space,Espacio,Espace,Leertaste,Espaço
+KEYCAP_SHIFT,Maiusc,Shift,Mayús,Maj,Umschalt,Shift
+KEYCAP_CTRL,Ctrl,Ctrl,Ctrl,Ctrl,Strg,Ctrl
+KEYCAP_ENTER,Invio,Enter,Intro,Entrée,Enter,Enter
+KEYCAP_MOUSE_LEFT,Clic sinistro,Left click,Clic izquierdo,Clic gauche,Linksklick,Clique esquerdo
+KEYCAP_MOUSE_RIGHT,Clic destro,Right click,Clic derecho,Clic droit,Rechtsklick,Clique direito
+KEYCAP_MOUSE_MIDDLE,Clic centrale,Middle click,Clic central,Clic central,Mittelklick,Clique do meio
+KEYCAP_MOUSE_4,Mouse 4,Mouse 4,Ratón 4,Souris 4,Maus 4,Mouse 4
+KEYCAP_MOUSE_5,Mouse 5,Mouse 5,Ratón 5,Souris 5,Maus 5,Mouse 5
+BENCH_BURST_ONCE,[%s] premi una volta: raffica,[%s] press once: burst,[%s] pulsa una vez: ráfaga,[%s] appuie une fois : rafale,[%s] einmal drücken: Serie,[%s] aperte uma vez: rajada
+BENCH_BURST_STOPPED_ONCE,Raffica fermata: premi [%s] per continuare,Burst stopped: press [%s] to go on,Ráfaga detenida: pulsa [%s] para seguir,Rafale arrêtée : appuie sur [%s] pour continuer,Serie gestoppt: [%s] drücken zum Weitermachen,Rajada parada: aperte [%s] para continuar
+BUILD_KEYS_HINT,%s piazza · tieni premuto per stendere i nastri · %s ruota · %s rimetti via · %s smonta,%s places · hold to lay belts · %s rotates · %s puts away · %s dismantles,%s coloca · mantén pulsado para tender cintas · %s gira · %s guarda · %s desmonta,%s pose · maintiens pour poser les tapis · %s tourne · %s range · %s démonte,%s setzt · gedrückt halten legt Bänder · %s dreht · %s legt weg · %s baut ab,%s coloca · segure para estender esteiras · %s gira · %s guarda · %s desmonta
+BUILD_KEYS_ONCE_HINT,%s piazza · per i nastri premi all'inizio e alla fine · %s ruota · %s rimetti via · %s smonta,%s places · for belts press at the start and at the end · %s rotates · %s puts away · %s dismantles,%s coloca · para las cintas pulsa al principio y al final · %s gira · %s guarda · %s desmonta,%s pose · pour les tapis appuie au début et à la fin · %s tourne · %s range · %s démonte,%s setzt · Bänder: am Anfang und am Ende drücken · %s dreht · %s legt weg · %s baut ab,%s coloca · para as esteiras aperte no início e no fim · %s gira · %s guarda · %s desmonta
+FINALE_SKIP_ONCE,Premi %s per saltare,Press %s to skip,Pulsa %s para saltar,Appuie sur %s pour passer,Drücke %s zum Überspringen,Aperte %s para pular
+CREDITS_FASTER_ONCE,Premi %s per andare più in fretta,Press %s to go faster,Pulsa %s para ir más rápido,Appuie sur %s pour accélérer,Drücke %s für schneller,Aperte %s para acelerar
+CAPTION_STEPS,passi,footsteps,pasos,bruits de pas,Schritte,passos
+CAPTION_GASP,Ah!,Ah!,¡Ah!,Ah !,Ah!,Ah!
+CAPTION_KEYS,chiavi,keys jingling,llaves,trousseau de clés,Schlüsselbund,chaves
+CAPTION_HUM,ronzio di telecamera,camera hum,zumbido de cámara,ronronnement de caméra,Kamerasurren,zumbido de câmera
+CAPTION_BEEP,bip bip,beep beep,bip bip,bip bip,piep piep,bip bip
+CAPTION_ALARM,allarme,alarm,alarma,alarme,Alarm,alarme
+CAPTION_SIREN,sirena,siren,sirena,sirène,Sirene,sirene
+CAPTION_RICH,arriva il Riccone,the Tycoon arrives,llega el Ricachón,le Richard arrive,der Geldsack kommt,chega o Ricaço
+CAPTION_INFLUENCER,arriva l'Influencer,the Influencer arrives,llega el Influencer,l'Influenceur arrive,der Influencer kommt,chega o Influencer
+CAPTION_CLERK,Commesso,Clerk,Dependiente,Vendeur,Verkäufer,Vendedor
+CAPTION_GUARD,Controllore,Guard,Vigilante,Vigile,Wachmann,Segurança
+CAPTION_AGENT,Agente,Agent,Agente,Agent,Makler,Corretor
+CAPTION_GUEST,Invitato,Guest,Invitado,Invité,Gast,Convidado
+CAPTION_MUMBLE,bla bla bla,blah blah blah,bla bla bla,bla bla bla,bla bla bla,blá-blá-blá

@@ -10,6 +10,7 @@ extends Control
 
 ## Per quanto resta a schermo un avviso.
 const NOTICE_SECONDS := 4.0
+const NOTICE_GAP := 12.0
 const WEEKDAYS: Array[String] = [
 	"WEEKDAY_MON", "WEEKDAY_TUE", "WEEKDAY_WED", "WEEKDAY_THU", "WEEKDAY_FRI", "WEEKDAY_SAT",
 	"WEEKDAY_SUN",
@@ -53,8 +54,10 @@ func show_run(run: Run) -> void:
 	if run == null:
 		return
 	_day.text = day_text(run)
-	_time.text = time_text(run)
-	var urgent := run.phase == Run.Phase.CLOSING or (run.phase == Run.Phase.DAY and run.bell_rung)
+	var closing_soon := run.phase == Run.Phase.DAY and run.bell_rung
+	var urgent := run.phase == Run.Phase.CLOSING or closing_soon
+	# Dopo la campanella l'ora è rossa e ha anche un punto esclamativo (§10.2).
+	_time.text = time_text(run) + (" !" if closing_soon else "")
 	_time.add_theme_color_override("font_color", Cartoleria.STAMP_RED if urgent else Cartoleria.INK)
 	_show_money(run)
 
@@ -167,4 +170,11 @@ func _build() -> void:
 func _place() -> void:
 	_notice.reset_size()
 	_notice.pivot_offset = _notice.size / 2.0
-	_notice.position = Vector2((size.x - _notice.size.x) / 2.0, 22.0)
+	# Al centro, ma con l'interfaccia ingrandita (§10.2) mai sopra l'orologio o la minimappa.
+	var left := _note.position.x + _note.size.x + NOTICE_GAP
+	var right := size.x - Minimap.CARD.x - 28.0 - NOTICE_GAP
+	var fit := UiFit.scale_for(Vector2(_notice.size.x, 1.0), Vector2(maxf(right - left, 1.0), 1.0))
+	var half := _notice.size.x * fit / 2.0
+	var middle := clampf(size.x / 2.0, left + half, maxf(left + half, right - half))
+	_notice.scale = Vector2.ONE * fit
+	_notice.position = Vector2(middle - _notice.size.x / 2.0, 22.0)

@@ -26,6 +26,8 @@ const RISE_SECONDS := 3.5
 const ADMIRE_SECONDS := 3.0
 const SKIP_SECONDS := 1.0
 const FIREWORK_EVERY := 0.65
+## Con "riduci i lampi" (§10.2) i fuochi sono pochi e più scuri.
+const CALM_FIREWORK_EVERY := 2.5
 const CONFETTI_EVERY := 1.1
 const FOV := 62.0
 ## Finito il volo, la camera si gira un po' così la villa resta accanto al Rogito.
@@ -51,6 +53,7 @@ var _from := Transform3D.IDENTITY
 ## La camera è sopra la piscina, per i titoli di coda.
 var _above := false
 var _next_firework := 0.0
+var _skip_once := PressOnce.new("once_skip")
 var _next_confetti := 0.0
 var _hold := HoldProgress.new()
 var _hint: PanelContainer
@@ -82,7 +85,8 @@ func play(player: Player) -> void:
 	_gate.staged = true
 	_place_guests()
 	_place_vehicle()
-	_hold.retarget(true)
+	_hold.retarget(not _skip_once.enabled())
+	_skip_once.stop()
 	_enter(Stage.POP)
 	_hint.visible = true
 
@@ -142,7 +146,7 @@ func advance(delta: float) -> void:
 	_time += delta
 	_clock += delta
 	if is_playing():
-		if _hold.update(delta, Input.is_action_pressed("jump"), SKIP_SECONDS):
+		if _hold.update(delta, _skip_once.read(&"jump"), SKIP_SECONDS):
 			skip()
 			return
 		_bar.value = _hold.fraction(SKIP_SECONDS)
@@ -256,10 +260,11 @@ func _view(at: String, target: String) -> Transform3D:
 ## Fuochi, coriandoli e cartonati che saltellano.
 func _celebrate() -> void:
 	if _clock >= _next_firework:
-		_next_firework = _clock + FIREWORK_EVERY * _rng.randf_range(0.6, 1.5)
+		var calm: bool = Settings.get_value("reduce_flashes")
+		_next_firework = _clock + (CALM_FIREWORK_EVERY if calm else FIREWORK_EVERY) * _rng.randf_range(0.6, 1.5)
 		var at := _spot("Party/Firework%d" % _rng.randi_range(0, 7))
 		_burst(FIREWORK_SCENE, at + Vector3(_rng.randf_range(-4, 4), _rng.randf_range(-3, 3), _rng.randf_range(-4, 4)),
-				COLORS[_rng.randi_range(0, COLORS.size() - 1)])
+				COLORS[_rng.randi_range(0, COLORS.size() - 1)].darkened(0.5 if calm else 0.0))
 		_play_at(PartySounds.firework(), at, 200.0)
 	if stage == Stage.CLIMB and _clock >= _next_confetti:
 		_next_confetti = _clock + CONFETTI_EVERY
@@ -282,11 +287,15 @@ func _place_guests() -> void:
 		var voice := WatchSounds.player(figure, "Voice",
 				PartySounds.applause() if i % 3 == 0 else PartySounds.mumble(i), 16.0)
 		if i % 3 != 0:
+			var mutter := func() -> void:
+				EventBus.voice_heard.emit("CAPTION_GUEST", tr("CAPTION_MUMBLE"), voice, 16.0)
 			# Il borbottio finisce e ricomincia dopo un po', ognuno per conto suo.
 			voice.finished.connect(func() -> void:
 				var pause := voice.create_tween()
 				pause.tween_interval(0.3 + 0.2 * (i % 4))
-				pause.tween_callback(voice.play))
+				pause.tween_callback(voice.play)
+				pause.tween_callback(mutter))
+			mutter.call()
 		voice.play()
 
 
@@ -350,5 +359,10 @@ func _build_hint() -> void:
 	_bar.add_theme_stylebox_override("fill", ink)
 	column.add_child(_bar)
 	_hint.visible = false
-	_hint.visibility_changed.connect(func() -> void:
-		_hint_text.text = tr("FINALE_SKIP") % InputKeys.label_for("jump"))
+	_hint.visibility_changed.connect(_write_hint)
+	Settings.changed.connect(func(_key: String) -> void: _write_hint())
+
+
+func _write_hint() -> void:
+	_hint_text.text = tr("FINALE_SKIP_ONCE" if _skip_once.enabled() else "FINALE_SKIP") \
+			% InputKeys.label_for("jump")

@@ -127,6 +127,17 @@ func _paint(rarity: CardSetData.Rarity, with_border: bool) -> void:
 	style.bg_color = RARITY_COLORS[rarity] if with_border else Color.BLACK
 
 
+## Il colore di una carta piccola fatta come istanza (`rarity_card.gdshader`): quello della rarità, e
+## in a le stelle.
+static func rarity_tint(rarity: CardSetData.Rarity) -> Color:
+	return Color(RARITY_COLORS[rarity], (rarity + 1) / 8.0)
+
+
+## Le stelle di `rarity` in una riga di testo: "★★★".
+static func stars_text(rarity: CardSetData.Rarity) -> String:
+	return "★".repeat(rarity + 1)
+
+
 func _show_stars(rarity: CardSetData.Rarity, big: bool) -> void:
 	_stars.visible = not big
 	_big_stars.visible = big
