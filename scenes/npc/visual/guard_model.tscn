@@ -1,97 +1,45 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/npc/visual/clerk_model.tscn" id="1_clerk"]
-[ext_resource type="Material" path="res://assets/materials/metal_gold.tres" id="2_gold"]
-[ext_resource type="Material" path="res://assets/materials/metal_steel.tres" id="3_steel"]
+[ext_resource type="Script" path="res://scripts/npc/character_model.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/guard.glb" id="2_model"]
+[ext_resource type="Script" path="res://scripts/npc/head_turn.gd" id="3_head"]
+[ext_resource type="AnimationNodeBlendTree" path="res://scenes/npc/visual/character_motions.tres" id="4_motions"]
 
-[sub_resource type="StandardMaterial3D" id="Uniform"]
-albedo_color = Color(0.13, 0.17, 0.3, 1)
-roughness = 0.85
+[node name="GuardModel" type="Node3D"]
+editor_description = "Il controllore, a terra, guarda verso -Z: più alto e squadrato del commesso, in divisa blu. Il berretto (Hat) glielo porta via la Granata, le chiavi (Keys) stanno al fianco. Viene da blender/models/guard.py. Stessi nodi col nome fisso di clerk_model.tscn."
+script = ExtResource("1_script")
+hair = Color(0.13, 0.1, 0.1, 1)
 
-[sub_resource type="StandardMaterial3D" id="Shirt"]
-albedo_color = Color(0.55, 0.65, 0.8, 1)
-roughness = 0.85
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 
-[sub_resource type="CylinderMesh" id="Mesh_Crown"]
-material = SubResource("Uniform")
-top_radius = 0.32
-bottom_radius = 0.26
-height = 0.12
+[node name="HeadTurn" type="SkeletonModifier3D" parent="Model/armature/Skeleton3D" node_paths=PackedStringArray("head")]
+script = ExtResource("3_head")
+head = NodePath("../../../../Head")
 
-[sub_resource type="BoxMesh" id="Mesh_Badge"]
-material = ExtResource("2_gold")
-size = Vector3(0.09, 0.09, 0.02)
+[node name="Head" type="Node3D" parent="."]
+editor_description = "La testa: il perno è al collo. Il codice la gira, HeadTurn copia la rotazione sull'osso."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3360825, 0)
 
-[sub_resource type="BoxMesh" id="Mesh_Shoulder"]
-material = SubResource("Uniform")
-size = Vector3(0.2, 0.05, 0.22)
+[node name="Eyes" type="Marker3D" parent="Head"]
+editor_description = "Gli occhi: da qui parte il cono visivo e guarda verso -Z."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28391755, 0)
 
-[sub_resource type="TorusMesh" id="Mesh_Ring"]
-material = ExtResource("3_steel")
-inner_radius = 0.045
-outer_radius = 0.06
-rings = 16
-ring_segments = 8
+[node name="Hand" type="Marker3D" parent="."]
+editor_description = "Dove ha la mano che riprende la bustina."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.35)
 
-[sub_resource type="BoxMesh" id="Mesh_Key"]
-material = ExtResource("2_gold")
-size = Vector3(0.03, 0.13, 0.012)
-
-[node name="GuardModel" instance=ExtResource("1_clerk")]
-editor_description = "Il controllore, a terra, guarda verso -Z: il modello del commesso, più alto e squadrato, con la divisa scura, il berretto rigido e il mazzo di chiavi al fianco. Stessi nodi col nome fisso di clerk_model.tscn."
-
-[node name="Model" parent="."]
-transform = Transform3D(-1.1, 0, 0, 0, 1.05, 0, 0, 0, -1.05, 0, 0, 0)
-
-[node name="clerk" parent="Model/armature/Skeleton3D"]
-surface_material_override/2 = SubResource("Shirt")
-surface_material_override/3 = SubResource("Uniform")
-surface_material_override/4 = ExtResource("2_gold")
-
-[node name="Hat" type="BoneAttachment3D" parent="Model/armature/Skeleton3D"]
-bone_name = "head"
-bone_idx = 3
-
-[node name="Crown" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Hat"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-mesh = SubResource("Mesh_Crown")
-
-[node name="Badge" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Hat"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.3)
-mesh = SubResource("Mesh_Badge")
-
-[node name="Shoulders" type="BoneAttachment3D" parent="Model/armature/Skeleton3D"]
-bone_name = "spine"
-bone_idx = 2
-
-[node name="Left" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Shoulders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 0.31, 0)
-mesh = SubResource("Mesh_Shoulder")
-
-[node name="Right" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Shoulders"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.31, 0)
-mesh = SubResource("Mesh_Shoulder")
-
-[node name="Keys" type="BoneAttachment3D" parent="Model/armature/Skeleton3D"]
-bone_name = "hips"
-bone_idx = 1
-
-[node name="Ring" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Keys"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.2, 0.1, 0.25)
-mesh = SubResource("Mesh_Ring")
-
-[node name="Key" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Keys"]
-transform = Transform3D(0.966, -0.259, 0, 0.259, 0.966, 0, 0, 0, 1, 0.22, 0, 0.26)
-mesh = SubResource("Mesh_Key")
-
-[node name="Key2" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Keys"]
-transform = Transform3D(0.966, 0.259, 0, -0.259, 0.966, 0, 0, 0, 1, 0.18, 0, 0.27)
-mesh = SubResource("Mesh_Key")
-
-[node name="MarkSpot" parent="."]
+[node name="MarkSpot" type="Marker3D" parent="."]
+editor_description = "Dove compare l'icona ? / ! sopra la testa."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
 
-[node name="BubbleSpot" parent="."]
+[node name="BubbleSpot" type="Marker3D" parent="."]
+editor_description = "Dove compare la battuta sopra la testa."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+root_node = NodePath("../Model")
+tree_root = ExtResource("4_motions")
+anim_player = NodePath("../Model/AnimationPlayer")
 
 [editable path="Model"]

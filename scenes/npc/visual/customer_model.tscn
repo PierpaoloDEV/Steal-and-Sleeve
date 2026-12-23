@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/npc/visual/clerk_model.tscn" id="1_clerk"]
+[ext_resource type="PackedScene" path="res://scenes/npc/visual/plain_person_model.tscn" id="1_clerk"]
 [ext_resource type="Material" path="res://assets/materials/plastic_red.tres" id="2_red"]
 [ext_resource type="Material" path="res://assets/materials/plastic_dark.tres" id="3_dark"]
 [ext_resource type="Material" path="res://assets/materials/plastic_cyan.tres" id="4_cyan"]
@@ -57,7 +57,7 @@ material = ExtResource("6_orange")
 size = Vector3(0.08, 0.26, 0.3)
 
 [node name="CustomerModel" instance=ExtResource("1_clerk")]
-editor_description = "Un cliente del tuo negozio, a terra, guarda verso -Z: il modello del commesso con gli accessori buffi sotto Looks, che il codice accende a seconda del cliente. Il Riccone ha il cilindro (TopHat), l'Influencer gli occhiali (Shades). Stessi nodi col nome fisso di clerk_model.tscn."
+editor_description = "Un cliente del tuo negozio, a terra, guarda verso -Z: il personaggio segnaposto con gli accessori buffi sotto Looks, che il codice accende a seconda del cliente. Il Riccone ha il cilindro (TopHat), l'Influencer gli occhiali (Shades). Stessi nodi col nome fisso di plain_person_model.tscn."
 
 [node name="Looks" type="BoneAttachment3D" parent="Model/armature/Skeleton3D"]
 bone_name = "head"

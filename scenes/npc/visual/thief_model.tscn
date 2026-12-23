@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/npc/visual/clerk_model.tscn" id="1_clerk"]
+[ext_resource type="PackedScene" path="res://scenes/npc/visual/plain_person_model.tscn" id="1_clerk"]
 [ext_resource type="Material" path="res://assets/materials/plastic_dark.tres" id="2_dark"]
 [ext_resource type="Material" path="res://assets/materials/plastic_red.tres" id="3_red"]
 [ext_resource type="Material" path="res://assets/materials/fabric_cream.tres" id="4_cream"]
@@ -36,7 +36,7 @@ bottom_radius = 0.05
 height = 0.12
 
 [node name="ThiefModel" instance=ExtResource("1_clerk")]
-editor_description = "Un ladro della Banda (SPEC §3.8 C), a terra, guarda verso -Z: il modello del commesso vestito di scuro, con berretto, bandana sulla bocca e sacco sulla schiena. Stessi nodi col nome fisso di clerk_model.tscn."
+editor_description = "Un ladro della Banda (SPEC §3.8 C), a terra, guarda verso -Z: il personaggio segnaposto vestito di scuro, con berretto, bandana sulla bocca e sacco sulla schiena. Stessi nodi col nome fisso di plain_person_model.tscn."
 
 [node name="clerk" parent="Model/armature/Skeleton3D"]
 surface_material_override/2 = SubResource("Jumper")

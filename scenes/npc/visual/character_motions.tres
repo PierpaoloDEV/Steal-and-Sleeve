@@ -1,0 +1,81 @@
+[gd_resource type="AnimationNodeBlendTree" format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xxp10"]
+animation = &"grab"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rr67r"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_111op"]
+xfade_time = 0.2
+input_0/name = "idle"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "walk"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "phone"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+input_3/name = "work"
+input_3/auto_advance = false
+input_3/break_loop_at_end = false
+input_3/reset = true
+input_4/name = "grab"
+input_4/auto_advance = false
+input_4/break_loop_at_end = false
+input_4/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fo5ff"]
+animation = &"phone"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_ymivi"]
+fadein_time = 0.1
+fadeout_time = 0.25
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_v66xr"]
+animation = &"shout"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_28q21"]
+fadein_time = 0.1
+fadeout_time = 0.25
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7401x"]
+animation = &"surprise"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1lr53"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_5qsla"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4ruwf"]
+animation = &"work"
+
+[resource]
+nodes/output/position = Vector2(1150, 100)
+nodes/motion/node = SubResource("AnimationNodeTransition_111op")
+nodes/motion/position = Vector2(400, 100)
+nodes/idle/node = SubResource("AnimationNodeAnimation_rr67r")
+nodes/idle/position = Vector2(-100, 0)
+nodes/walk/node = SubResource("AnimationNodeAnimation_1lr53")
+nodes/walk/position = Vector2(-100, 120)
+nodes/phone/node = SubResource("AnimationNodeAnimation_fo5ff")
+nodes/phone/position = Vector2(-100, 240)
+nodes/work/node = SubResource("AnimationNodeAnimation_4ruwf")
+nodes/work/position = Vector2(-100, 360)
+nodes/grab/node = SubResource("AnimationNodeAnimation_xxp10")
+nodes/grab/position = Vector2(-100, 480)
+nodes/walk_speed/node = SubResource("AnimationNodeTimeScale_5qsla")
+nodes/walk_speed/position = Vector2(150, 120)
+nodes/surprise/node = SubResource("AnimationNodeOneShot_28q21")
+nodes/surprise/position = Vector2(650, 100)
+nodes/surprise_animation/node = SubResource("AnimationNodeAnimation_7401x")
+nodes/surprise_animation/position = Vector2(450, 400)
+nodes/shout/node = SubResource("AnimationNodeOneShot_ymivi")
+nodes/shout/position = Vector2(900, 100)
+nodes/shout_animation/node = SubResource("AnimationNodeAnimation_v66xr")
+nodes/shout_animation/position = Vector2(700, 400)
+node_connections = [&"output", 0, &"shout", &"motion", 0, &"idle", &"motion", 1, &"walk_speed", &"motion", 2, &"phone", &"motion", 3, &"work", &"motion", 4, &"grab", &"walk_speed", 0, &"walk", &"surprise", 0, &"motion", &"surprise", 1, &"surprise_animation", &"shout", 0, &"surprise", &"shout", 1, &"shout_animation"]

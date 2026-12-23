@@ -9,13 +9,16 @@
 shader_type spatial;
 
 // Tono della pelle (guida di stile §2.1: almeno 6, scelti dal seed).
-instance uniform vec3 skin : source_color = vec3(0.949, 0.761, 0.608);
+instance uniform vec3 skin : source_color, instance_index(0) = vec3(0.949, 0.761, 0.608);
+// Le sopracciglia, del colore dei capelli: stesso nome e stesso posto (`instance_index`) che in
+// hair.gdshader, perché sulla stessa mesh i due materiali leggono gli stessi parametri.
+instance uniform vec3 hair : source_color, instance_index(1) = vec3(0.537, 0.437, 0.382);
 // 0 tranquillo, 1 sospettoso, 2 arrabbiato; i valori in mezzo passano da una all'altra.
-instance uniform float expression = 0.0;
+instance uniform float expression : instance_index(2) = 0.0;
 // 0 occhi aperti, 1 chiusi.
-instance uniform float blink = 0.0;
+instance uniform float blink : instance_index(3) = 0.0;
 // Spostamento delle pupille in metri (x a sinistra del personaggio, y in su).
-instance uniform vec2 look = vec2(0.0);
+instance uniform vec2 look : instance_index(4) = vec2(0.0);
 
 const float EYE_Y = 0.255;
 const float EYE_X = 0.078;
@@ -89,8 +92,8 @@ void fragment() {
 			float by = dot(w, vec3(0.062, side > 0.0 ? 0.08 : 0.052, 0.05));
 			vec2 bp = p - vec2(0.0, by);
 			float arch = w.x * 0.006 * (1.0 - pow(clamp(bp.x / 0.024, -1.0, 1.0), 2.0));
-			float brow = seg(bp - vec2(0.0, arch), a, b) - 0.0065;
-			col = mix(col, vec3(0.25, 0.16, 0.12), fill(brow));
+			float brow_d = seg(bp - vec2(0.0, arch), a, b) - 0.0065;
+			col = mix(col, hair, fill(brow_d));
 		}
 		// Bocca sotto il nasone: sorriso, storta, broncio.
 		vec2 m = f - vec2(0.0, 0.085);

@@ -12,6 +12,7 @@ Lo script salva il `.blend` accanto a sé e il `.glb` in `assets/models/`. Al pr
 
 - `pipeline.py`: scatole smussate (`rbox`, con bevel e *Shade smooth by angle*), forme lisce per i personaggi (`ball`, `capsule`, `shell` per grembiuli e cupole, `cut` per i bordi netti), `join` per unire le parti, `material(nome)` per prendere un materiale della libreria e l'export con i parametri giusti. Stampa i triangoli del modello.
 - `character.py`: scheletro condiviso, pesi, animazioni comuni ed export dei personaggi (sotto, "Personaggi").
+- `people.py`: le forme dei personaggi in divisa, corpo e vestiti; `hair.py`: capelli, baffi, barbe e occhiali.
 - `shelf_kit.py`: gli scaffali dei negozi, larghi quanto serve (`shelf_small`, `shelf_long`), coi ripiani alle altezze dei `PackSpot`.
 - `models/`: uno script per modello.
 - `external.py` ed `external/`: i modelli scaricati da altri (sotto, "Modelli esterni").
@@ -32,6 +33,7 @@ Negli script usa `pipeline.material("wood_light")` (o passa il nome a `rbox`): c
 | Plastica | `plastic_cream`, `plastic_dark`, `plastic_glossy_cream`, `plastic_glossy_yellow` (lucida, con clearcoat) |
 | Plastica colorata (accessori e sfondi dei set) | `plastic_red`, `plastic_orange`, `plastic_terracotta`, `plastic_green`, `plastic_leaf`, `plastic_sky`, `plastic_blue`, `plastic_purple`, `plastic_magenta`, `plastic_cyan`, `plastic_grey` |
 | Tessuto | `fabric_shirt`, `fabric_pants`, `fabric_cream` |
+| Tessuto (divise) | `fabric_navy`, `fabric_sky` (controllore), `fabric_teal`, `fabric_red` (agente), `fabric_orange` (corriere), `fabric_tomato` (il tuo commesso) |
 | Legno | `wood_light`, `wood_dark` (verniciato, con clearcoat) |
 | Vernice | `paint_cream` (cornici, bordi), `paint_wainscot` (boiserie) |
 | Metallo | `metal_steel`, `metal_gold`, `metal_brass`, `metal_copper` |
@@ -46,6 +48,7 @@ Negli script usa `pipeline.material("wood_light")` (o passa il nome a `rbox`): c
 | Terreno e acqua (altre città) | `sand_light`, `grass_alpine`, `snow_white`, `water_sea`, `water_lagoon` |
 | Piante e tetti (altre città) | `fir_green`, `palm_green`, `thatch_straw`, `roof_slate`, `roof_terracotta`, `wood_bleached` |
 | Pelle | `skin` (uno `ShaderMaterial` che dipinge anche la faccia, vedi "Pelle e faccia") |
+| Capelli | `hair` (uno `ShaderMaterial`: il colore è un parametro d'istanza) |
 | Plastica (creature) | `plastic_white` (occhi, denti), `plastic_mouth` (interno della bocca), `plastic_pink` (lingua) |
 | **Creature** | `creature_body`, `creature_belly`, `creature_shade`, `creature_accent`, `creature_stage`, `creature_stage_top`, `creature_backdrop`, `creature_backdrop_dark` (sfondi dei set): i colori vengono dai parametri d'istanza, vedi "Creature delle carte" |
 | **Colore del negozio** | `paint_shop`, `fabric_shop`, `plastic_shop` |
@@ -56,7 +59,11 @@ Negli script usa `pipeline.material("wood_light")` (o passa il nome a `rbox`): c
 
 ## Personaggi
 
-Tutti i personaggi (guida di stile §2) usano **lo stesso scheletro e le stesse animazioni**, scritti una volta sola in `character.py`. Uno script di personaggio (il primo è `models/clerk.py`) fa solo le forme: costruisce le parti, dice a quale osso appartiene ogni parte, chiama `character.armature`, `character.add_animations` e `character.export`.
+Tutti i personaggi (guida di stile §2) usano **lo stesso scheletro e le stesse animazioni**, scritti una volta sola in `character.py`. Uno script di personaggio (`models/clerk.py`, `guard.py`, `agent.py`, `courier.py`) fa solo le forme, con `people.py`: crea una `Person` con il suo busto e la sua testa, le aggiunge i vestiti dicendo a quale osso appartengono, e `people.finish` la scala, la lega allo scheletro, aggiunge le animazioni, stampa i triangoli ed esporta (il budget lo controlla `test/visual/visual_scenes_test.gd`).
+
+- Busto e testa sono **superfici ad anelli** (`Skin`). Un vestito è un pezzo della stessa superficie staccato di pochi millimetri (`wrap`): segue da solo la forma che copre.
+- `models/clerk.py` contiene tutti i commessi: tre corpi (`Body0`…`Body2`) e dodici facce (`Look0`…`Look11`). In Godot `ClerkModel` accende la coppia giusta; **l'ordine di `LOOKS` è lo stesso nei due file**.
+- `models/plain_person.py` è il primo modello del commesso (#95): lo usano ancora clienti, Banda, incappucciati e giocatore.
 
 ```
 blender -b -P blender/models/clerk.py
@@ -106,23 +113,27 @@ Nomi fissi: il codice li usa (`CharacterModel.MOTIONS`, `SURPRISE`, `SHOUT`). A 
 
 ### Pelle e faccia
 
-La pelle (testa, mani, naso) usa il materiale `skin` della libreria: uno `ShaderMaterial` (`assets/shaders/skin.gdshader`) che dipinge la faccia (guida di stile §2.1). Non ci sono texture: lo shader legge la posizione dalle UV, che lo script calcola (`face_uv` in `models/clerk.py`):
+La pelle (testa, mani, naso) usa il materiale `skin` della libreria: uno `ShaderMaterial` (`assets/shaders/skin.gdshader`) che dipinge la faccia (guida di stile §2.1). Non ci sono texture: lo shader legge la posizione dalle UV, che lo script calcola (`people.face_uv`):
 
 - **UV** = (x, altezza sopra il collo) del vertice **a riposo**, in metri del personaggio di riferimento: la faccia resta ferma sulla testa anche quando lo scheletro si muove. Gli occhi stanno a 0,255 m sopra il collo, a ±0,078 m.
 - **UV2** = (profondità verso il davanti, 1 sul naso): la faccia si disegna solo davanti, il naso prende un tono più rosa della pelle.
 
-Tono, espressione, battito delle palpebre e sguardo sono **parametri d'istanza** dello shader (`skin`, `expression`, `blink`, `look`): il materiale resta uno solo per tutti i personaggi. Li imposta `CharacterModel`.
+Tono, espressione, battito delle palpebre e sguardo sono **parametri d'istanza** dello shader (`skin`, `expression`, `blink`, `look`), come il colore dei capelli (`hair`, che dipinge anche le sopracciglia): il materiale resta uno solo per tutti i personaggi. Li imposta `CharacterModel`.
+
+- `hair.gdshader` e `skin.gdshader` stanno spesso sulla stessa mesh, e lì i parametri d'istanza si dividono gli stessi posti: ognuno ha il suo `instance_index`, e `hair` ha lo stesso nei due shader. Un parametro nuovo prende un indice libero.
 
 ### In Godot
 
 La scena visiva di un personaggio (es. `scenes/npc/visual/clerk_model.tscn`, SPEC §12.6) ha lo script `CharacterModel` e:
 
 - `Model`: il `.glb`, girato di 180° perché il personaggio guardi −Z;
-- `AnimationTree`: un `BlendTree` con `motion` (una `Transition` tra `idle`, `walk`, `phone`, `work`, `grab`; `walk` passa da `walk_speed`) e sopra due `OneShot`, `surprise` e `shout`;
+- `AnimationTree`: il `BlendTree` condiviso `scenes/npc/visual/character_motions.tres`, con `motion` (una `Transition` tra `idle`, `walk`, `phone`, `work`, `grab`; `walk` passa da `walk_speed`) e sopra due `OneShot`, `surprise` e `shout`;
 - `Model/armature/Skeleton3D/HeadTurn`: il modificatore che gira la testa come `Head`;
 - `Head` (perno al collo) con `Eyes`, e i `Marker3D` che il codice cerca (`Hand`, `MarkSpot`, `BubbleSpot`).
 
-Il codice del personaggio non tocca né ossa né animazioni: chiama `set_motion`, `react`, `show_phone`, `set_skin` e imposta `mood` e `look`.
+Gli oggetti rigidi stanno sotto un nodo **col nome del loro osso**: `Model/armature/Skeleton3D/head/Hat`, `spine/Bowtie`, `hips/Keys`, `hand_r/Phone`.
+
+Il codice del personaggio non tocca né ossa né animazioni: chiama `set_motion`, `react`, `show_phone`, `set_skin`, `set_hair` (i commessi anche `set_person`) e imposta `mood` e `look`.
 
 ## Creature delle carte
 
