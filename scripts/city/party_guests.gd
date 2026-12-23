@@ -76,6 +76,8 @@ static func cutout(guest: Guest, index: int) -> Node3D:
 	model.position = (out.get_node("FigureSpot") as Marker3D).position
 	model.scale = Vector3(1, 1, FLAT)
 	model.set_skin(CharacterModel.SKIN_TONES[index * 5 % CharacterModel.SKIN_TONES.size()])
+	if model is ClerkModel:
+		(model as ClerkModel).set_person(index * 5)
 	model.motion = entry[2]
 	if entry[1] != "":
 		(model.get_node(entry[1]) as Node3D).visible = true

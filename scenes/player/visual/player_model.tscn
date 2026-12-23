@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/npc/visual/clerk_model.tscn" id="1_clerk"]
+[ext_resource type="PackedScene" path="res://scenes/npc/visual/plain_person_model.tscn" id="1_clerk"]
 [ext_resource type="Material" path="res://assets/materials/plastic_dark.tres" id="2_dark"]
 
 [sub_resource type="StandardMaterial3D" id="Hoodie"]
@@ -27,7 +27,7 @@ bottom_radius = 0.325
 height = 0.09
 
 [node name="PlayerModel" instance=ExtResource("1_clerk")]
-editor_description = "Il personaggio del giocatore visto da fuori (SPEC §2.3): c'è solo nelle Polaroid. A terra, guarda verso -Z: il modello del commesso con felpa e berretto di lana. Stessi nodi col nome fisso di clerk_model.tscn."
+editor_description = "Il personaggio del giocatore visto da fuori (SPEC §2.3): c'è solo nelle Polaroid. A terra, guarda verso -Z: il personaggio segnaposto con felpa e berretto di lana. Stessi nodi col nome fisso di plain_person_model.tscn."
 
 [node name="clerk" parent="Model/armature/Skeleton3D"]
 surface_material_override/2 = SubResource("Hoodie")

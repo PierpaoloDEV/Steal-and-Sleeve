@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/npc/visual/clerk_model.tscn" id="1_clerk"]
+[ext_resource type="PackedScene" path="res://scenes/npc/visual/plain_person_model.tscn" id="1_clerk"]
 [ext_resource type="Material" path="res://assets/materials/emissive_warm.tres" id="2_eyes"]
 [ext_resource type="Material" path="res://assets/materials/plastic_red.tres" id="3_red"]
 [ext_resource type="Material" path="res://assets/materials/plastic_cyan.tres" id="4_cyan"]
@@ -49,7 +49,7 @@ inner_radius = 0.27
 outer_radius = 0.33
 
 [node name="HoodedModel" instance=ExtResource("1_clerk")]
-editor_description = "Un incappucciato dell'asta illegale (SPEC §5.4), a terra, guarda verso -Z: il modello del commesso con cappuccio e tunica scuri. Il bordo del cappuccio (Rim0…Rim2, il codice ne accende uno) distingue i tre. Stessi nodi col nome fisso di clerk_model.tscn."
+editor_description = "Un incappucciato dell'asta illegale (SPEC §5.4), a terra, guarda verso -Z: il personaggio segnaposto con cappuccio e tunica scuri. Il bordo del cappuccio (Rim0…Rim2, il codice ne accende uno) distingue i tre. Stessi nodi col nome fisso di plain_person_model.tscn."
 
 [node name="clerk" parent="Model/armature/Skeleton3D" index="0"]
 surface_material_override/1 = SubResource("Cloth")

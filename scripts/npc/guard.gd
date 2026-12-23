@@ -58,16 +58,14 @@ func lose_hat() -> Node3D:
 	var hat := _hat()
 	if not hat.visible:
 		return null
+	var loose: Node3D = hat.duplicate()
+	loose.transform = Transform3D.IDENTITY
 	hat.visible = false
-	var loose := Node3D.new()
-	loose.name = "Hat"
-	for piece in hat.get_children():
-		loose.add_child(piece.duplicate())
 	return loose
 
 
 func _hat() -> Node3D:
-	return _visual.get_node("Model/armature/Skeleton3D/Hat")
+	return _visual.get_node("Model/armature/Skeleton3D/head/Hat")
 
 
 ## Un commesso si è insospettito ("Ehi, occhio a quello!"): devia il giro verso `point`.

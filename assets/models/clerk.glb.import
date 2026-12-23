@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dcskvvc4ibcku"
+uid="uid://r6otk23bqtmk"
 path="res://.godot/imported/clerk.glb-9fe57e7033ccd70f6045fadf81139214.scn"
 
 [deps]
@@ -35,7 +35,7 @@ animation/import=true
 animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
-animation/import_rest_as_RESET=true
+animation/import_rest_as_RESET=false
 import_script/path="res://scripts/import/material_post_import.gd"
 materials/extract=0
 materials/extract_format=0
@@ -10326,4 +10326,4 @@ _subresources={
 }
 gltf/naming_version=2
 gltf/embedded_image_handling=1
-gltf/texture_map_mode=1
+gltf/texture_map_mode=0

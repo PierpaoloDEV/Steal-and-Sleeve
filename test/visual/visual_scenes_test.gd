@@ -438,14 +438,51 @@ func test_clerk_model_has_the_shared_skeleton_and_animations() -> void:
 
 func test_clerk_face_is_the_shared_skin_shader() -> void:
 	var clerk := _instance(CLERK)
-	var face := CharacterModel._find_skin(clerk)
-	assert_object(face).is_not_null()
+	var faces := CharacterModel._with_material(clerk, "skin")
+	assert_int(faces.size()).is_equal(ClerkModel.BODIES)
+	var face := faces[0] as MeshInstance3D
 	# Il materiale è quello della libreria: le espressioni sono parametri d'istanza.
 	var found := false
 	for surface in face.mesh.get_surface_count():
 		if face.mesh.surface_get_material(surface) == load("res://assets/materials/skin.tres"):
 			found = true
 	assert_bool(found).is_true()
+
+
+## Le dodici persone: una corporatura e una faccia sola accese, dentro il budget (guida di stile §1).
+func test_every_clerk_is_one_person_within_the_budget() -> void:
+	var clerk := _instance(CLERK) as ClerkModel
+	for person in ClerkModel.LOOKS.size():
+		clerk.set_person(person)
+		var shown := clerk.find_children("Body*", "MeshInstance3D", true, false) \
+				+ clerk.find_children("Look*", "MeshInstance3D", true, false)
+		shown = shown.filter(func(part: MeshInstance3D) -> bool: return part.visible)
+		assert_int(shown.size()).is_equal(2)
+		assert_int(_triangles(clerk)).override_failure_message("persona %d" % person).is_less_equal(12000)
+
+
+func test_people_in_uniform_look_from_eye_height_within_the_budget() -> void:
+	for path in [GUARD, "res://scenes/npc/visual/agent_model.tscn",
+			"res://scenes/npc/visual/courier_model.tscn", "res://scenes/npc/visual/your_clerk_model.tscn"]:
+		var person := _instance(path)
+		assert_float(_point(person, "Head/Eyes").y).is_equal_approx(Clerk.EYES_HEIGHT, EPS)
+		assert_int(_triangles(person)).override_failure_message(path).is_less_equal(12000)
+		var skeleton := person.find_child("Skeleton3D", true, false) as Skeleton3D
+		assert_int(skeleton.get_bone_count()).is_equal(16)
+		assert_object((skeleton.get_node("HeadTurn") as HeadTurn).head).is_same(person.get_node("Head"))
+		var player := person.find_child("AnimationPlayer", true, false) as AnimationPlayer
+		for motion in CharacterModel.MOTIONS:
+			assert_int(player.get_animation(motion).loop_mode).is_equal(Animation.LOOP_LINEAR)
+
+
+## I triangoli delle mesh accese di `root`.
+func _triangles(root: Node) -> int:
+	var total := 0
+	for part: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		if part.visible:
+			for surface in part.mesh.get_surface_count():
+				total += int(part.mesh.surface_get_array_index_len(surface) / 3.0)
+	return total
 
 
 func test_chute_and_sign_fit_their_footprint() -> void:

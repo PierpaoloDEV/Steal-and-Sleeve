@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/npc/visual/clerk_model.tscn" id="1_clerk"]
+[ext_resource type="PackedScene" path="res://scenes/npc/visual/your_clerk_model.tscn" id="1_clerk"]
 
 [node name="CardUnpacker" type="Node3D"]
 editor_description = "Polaroid di una carta trovata da uno Sbustatore (SPEC §2.3). L'origine è a terra; davanti è +Z."

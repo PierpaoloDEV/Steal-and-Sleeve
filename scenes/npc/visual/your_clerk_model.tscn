@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/npc/visual/clerk_model.tscn" id="1_clerk"]
+[ext_resource type="Material" path="res://assets/materials/fabric_tomato.tres" id="2_tomato"]
+
+[node name="YourClerkModel" instance=ExtResource("1_clerk")]
+editor_description = "Il commesso del tuo negozio, a terra, guarda verso -Z: il modello del commesso col grembiule rosso pomodoro (guida di stile §5) e il papillon. Stessi nodi col nome fisso di clerk_model.tscn."
+uniform = ExtResource("2_tomato")
+bowtie = true

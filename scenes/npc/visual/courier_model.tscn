@@ -1,35 +1,49 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/npc/visual/clerk_model.tscn" id="1_clerk"]
-[ext_resource type="Script" path="res://scripts/npc/rider_pose.gd" id="2_pose"]
-[ext_resource type="Material" path="res://assets/materials/plastic_orange.tres" id="3_orange"]
+[ext_resource type="Script" path="res://scripts/npc/character_model.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/courier.glb" id="2_model"]
+[ext_resource type="Script" path="res://scripts/npc/head_turn.gd" id="3_head"]
+[ext_resource type="AnimationNodeBlendTree" path="res://scenes/npc/visual/character_motions.tres" id="4_motions"]
+[ext_resource type="Script" path="res://scripts/npc/rider_pose.gd" id="5_pose"]
 
-[sub_resource type="StandardMaterial3D" id="Jacket"]
-albedo_color = Color(0.93, 0.5, 0.2, 1)
-roughness = 0.85
+[node name="CourierModel" type="Node3D"]
+editor_description = "Il Corriere (SPEC §9.5.1), guarda verso -Z: giacca a vento arancione, casco e borsa a tracolla. In sella lo mette RiderPose. Viene da blender/models/courier.py. Stessi nodi col nome fisso di clerk_model.tscn."
+script = ExtResource("1_script")
+hair = Color(0.17, 0.1, 0.07, 1)
 
-[sub_resource type="SphereMesh" id="Mesh_Helmet"]
-material = ExtResource("3_orange")
-radius = 0.33
-height = 0.4
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 
-[node name="CourierModel" instance=ExtResource("1_clerk")]
-editor_description = "Il Corriere (SPEC §9.5.1), guarda verso -Z: il modello del commesso con giacca arancione e casco. In sella lo mette RiderPose. Stessi nodi col nome fisso di clerk_model.tscn."
-
-[node name="clerk" parent="Model/armature/Skeleton3D"]
-surface_material_override/2 = SubResource("Jacket")
-surface_material_override/3 = SubResource("Jacket")
-surface_material_override/4 = SubResource("Jacket")
+[node name="HeadTurn" type="SkeletonModifier3D" parent="Model/armature/Skeleton3D" node_paths=PackedStringArray("head")]
+script = ExtResource("3_head")
+head = NodePath("../../../../Head")
 
 [node name="RiderPose" type="SkeletonModifier3D" parent="Model/armature/Skeleton3D"]
-script = ExtResource("2_pose")
+script = ExtResource("5_pose")
 
-[node name="Outfit" type="BoneAttachment3D" parent="Model/armature/Skeleton3D"]
-bone_name = "head"
-bone_idx = 3
+[node name="Head" type="Node3D" parent="."]
+editor_description = "La testa: il perno è al collo. Il codice la gira, HeadTurn copia la rotazione sull'osso."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3360825, 0)
 
-[node name="Helmet" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Outfit"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.01)
-mesh = SubResource("Mesh_Helmet")
+[node name="Eyes" type="Marker3D" parent="Head"]
+editor_description = "Gli occhi: da qui parte il cono visivo e guarda verso -Z."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28391755, 0)
+
+[node name="Hand" type="Marker3D" parent="."]
+editor_description = "Dove ha la mano che riprende la bustina."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.35)
+
+[node name="MarkSpot" type="Marker3D" parent="."]
+editor_description = "Dove compare l'icona ? / ! sopra la testa."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
+
+[node name="BubbleSpot" type="Marker3D" parent="."]
+editor_description = "Dove compare la battuta sopra la testa."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+root_node = NodePath("../Model")
+tree_root = ExtResource("4_motions")
+anim_player = NodePath("../Model/AnimationPlayer")
 
 [editable path="Model"]

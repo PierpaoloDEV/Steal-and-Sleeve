@@ -154,6 +154,10 @@ func _settle(world: Transform3D, rng: RandomNumberGenerator) -> void:
 	# Il tono della pelle viene dal seed e dal posto, senza consumare numeri del generatore.
 	var tones := CharacterModel.SKIN_TONES
 	_visual.set_skin(tones[absi(hash([rng.seed if rng != null else 0, _post])) % tones.size()])
+	if _visual is ClerkModel:
+		# Negozi vicini hanno persone diverse, e anche i colleghi dello stesso negozio.
+		(_visual as ClerkModel).set_person(hash(_shop.run.game_seed) % ClerkModel.LOOKS.size() + _shop.index
+				+ _shop.clerks.size() * 7)
 	global_position = _post
 	brain.gasped.connect(_visual.react.bind(CharacterModel.SURPRISE))
 	brain.gasped.connect(_say.bind(GASP))

@@ -1,85 +1,46 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/npc/visual/clerk_model.tscn" id="1_clerk"]
-[ext_resource type="Material" path="res://assets/materials/plastic_red.tres" id="2_red"]
-[ext_resource type="Material" path="res://assets/materials/metal_gold.tres" id="3_gold"]
-[ext_resource type="Material" path="res://assets/materials/paper_white.tres" id="4_shirt"]
+[ext_resource type="Script" path="res://scripts/npc/character_model.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/agent.glb" id="2_model"]
+[ext_resource type="Script" path="res://scripts/npc/head_turn.gd" id="3_head"]
+[ext_resource type="AnimationNodeBlendTree" path="res://scenes/npc/visual/character_motions.tres" id="4_motions"]
 
-[sub_resource type="StandardMaterial3D" id="Suit"]
-resource_name = "agent_suit"
-albedo_color = Color(0.2, 0.36, 0.38, 1)
-roughness = 0.85
+[node name="AgentModel" type="Node3D"]
+editor_description = "L'agente immobiliare del cancello (SPEC §2.1), a terra, guarda verso -Z: abito, cravatta rossa e cappello a tesa larga. Viene da blender/models/agent.py. Stessi nodi col nome fisso di clerk_model.tscn."
+script = ExtResource("1_script")
+hair = Color(0.2, 0.13, 0.1, 1)
 
-[sub_resource type="CylinderMesh" id="Mesh_Brim"]
-material = SubResource("Suit")
-top_radius = 0.5
-bottom_radius = 0.52
-height = 0.05
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 
-[sub_resource type="CylinderMesh" id="Mesh_Crown"]
-material = SubResource("Suit")
-top_radius = 0.29
-bottom_radius = 0.36
-height = 0.3
+[node name="HeadTurn" type="SkeletonModifier3D" parent="Model/armature/Skeleton3D" node_paths=PackedStringArray("head")]
+script = ExtResource("3_head")
+head = NodePath("../../../../Head")
 
-[sub_resource type="CylinderMesh" id="Mesh_Band"]
-material = ExtResource("2_red")
-top_radius = 0.36
-bottom_radius = 0.37
-height = 0.07
+[node name="Head" type="Node3D" parent="."]
+editor_description = "La testa: il perno è al collo. Il codice la gira, HeadTurn copia la rotazione sull'osso."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3360825, 0)
 
-[sub_resource type="BoxMesh" id="Mesh_Tie"]
-material = ExtResource("2_red")
-size = Vector3(0.09, 0.34, 0.025)
+[node name="Eyes" type="Marker3D" parent="Head"]
+editor_description = "Gli occhi: da qui parte il cono visivo e guarda verso -Z."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28391755, 0)
 
-[sub_resource type="BoxMesh" id="Mesh_Knot"]
-material = ExtResource("2_red")
-size = Vector3(0.11, 0.07, 0.035)
+[node name="Hand" type="Marker3D" parent="."]
+editor_description = "Dove ha la mano che riprende la bustina."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.35)
 
-[sub_resource type="BoxMesh" id="Mesh_Badge"]
-material = ExtResource("3_gold")
-size = Vector3(0.12, 0.05, 0.02)
+[node name="MarkSpot" type="Marker3D" parent="."]
+editor_description = "Dove compare l'icona ? / ! sopra la testa."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
 
-[node name="AgentModel" instance=ExtResource("1_clerk")]
-editor_description = "L'agente immobiliare del cancello (SPEC §2.1), a terra, guarda verso -Z: il modello del commesso in giacca, cravatta rossa e cappello a tesa larga. Stessi nodi col nome fisso di clerk_model.tscn."
+[node name="BubbleSpot" type="Marker3D" parent="."]
+editor_description = "Dove compare la battuta sopra la testa."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
 
-[node name="clerk" parent="Model/armature/Skeleton3D" index="0"]
-surface_material_override/2 = SubResource("Suit")
-surface_material_override/3 = SubResource("Suit")
-surface_material_override/4 = ExtResource("4_shirt")
-surface_material_override/5 = ExtResource("3_gold")
-
-[node name="Hat" type="BoneAttachment3D" parent="Model/armature/Skeleton3D"]
-bone_name = "head"
-bone_idx = 3
-
-[node name="Brim" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Hat"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0.03)
-mesh = SubResource("Mesh_Brim")
-
-[node name="Crown" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Hat"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, -0.01)
-mesh = SubResource("Mesh_Crown")
-
-[node name="Band" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Hat"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, -0.01)
-mesh = SubResource("Mesh_Band")
-
-[node name="Chest" type="BoneAttachment3D" parent="Model/armature/Skeleton3D"]
-bone_name = "spine"
-bone_idx = 2
-
-[node name="Tie" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Chest"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0.29)
-mesh = SubResource("Mesh_Tie")
-
-[node name="Knot" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Chest"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0.27)
-mesh = SubResource("Mesh_Knot")
-
-[node name="Badge" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Chest"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.2, 0.27)
-mesh = SubResource("Mesh_Badge")
+[node name="AnimationTree" type="AnimationTree" parent="."]
+root_node = NodePath("../Model")
+tree_root = ExtResource("4_motions")
+anim_player = NodePath("../Model/AnimationPlayer")
 
 [node name="Bubble" type="Label3D" parent="."]
 editor_description = "Quello che sta dicendo, sopra la testa: lo scrive il codice."
@@ -94,5 +55,4 @@ font_size = 56
 autowrap_mode = 2
 width = 700.0
 vertical_alignment = 2
-
 [editable path="Model"]

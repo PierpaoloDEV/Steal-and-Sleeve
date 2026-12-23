@@ -32,12 +32,17 @@ const SKIN_TONES: Array[Color] = [
 	Color("#b97d55"), Color("#8d5a3b"), Color("#5e3a26"),
 ]
 
+## Il colore di capelli, baffi e sopracciglia.
+@export var hair := Color(0.537, 0.437, 0.382)
+
 ## L'espressione a cui va la faccia, e dove guardano le pupille (metri, x a sinistra).
 var mood := Mood.CALM
 var look := Vector2.ZERO
 var motion := Motion.IDLE
 
-var _face: GeometryInstance3D
+## Le mesh con la pelle (una per corporatura) e quelle coi capelli.
+var _faces: Array[GeometryInstance3D] = []
+var _hairs: Array[GeometryInstance3D] = []
 var _phone: Node3D
 var _expression_now := 0.0
 var _blink_in := 4.0
@@ -52,8 +57,10 @@ func _init_nodes() -> void:
 	if _tree != null:
 		return
 	_tree = $AnimationTree
-	_face = _find_skin(self)
+	_faces = _with_material(self, "skin")
+	_hairs = _with_material(self, "hair")
 	_phone = find_child("Phone", true, false) as Node3D
+	set_hair(hair)
 
 
 func _ready() -> void:
@@ -90,8 +97,16 @@ func show_phone(visible_now: bool) -> void:
 ## Il tono della pelle: il seed del personaggio sceglie uno di `SKIN_TONES`.
 func set_skin(color: Color) -> void:
 	_init_nodes()
-	if _face != null:
-		_face.set_instance_shader_parameter(&"skin", color)
+	for face in _faces:
+		face.set_instance_shader_parameter(&"skin", color)
+
+
+## Il colore dei capelli, e delle sopracciglia dipinte sulla faccia.
+func set_hair(color: Color) -> void:
+	_init_nodes()
+	hair = color
+	for part in _hairs + _faces:
+		part.set_instance_shader_parameter(&"hair", color)
 
 
 ## L'espressione che ha adesso, da 0 (tranquillo) a 2 (arrabbiato): segue `mood`
@@ -111,24 +126,25 @@ func _process(delta: float) -> void:
 
 
 func _apply_face() -> void:
-	if _face == null:
-		return
 	var blink := 1.0 - absf(_blink_left / BLINK_SECONDS * 2.0 - 1.0) if _blink_left > 0.0 else 0.0
-	_face.set_instance_shader_parameter(&"expression", _expression_now)
-	_face.set_instance_shader_parameter(&"blink", blink)
-	_face.set_instance_shader_parameter(&"look", look)
+	for face in _faces:
+		if not face.visible:
+			continue
+		face.set_instance_shader_parameter(&"expression", _expression_now)
+		face.set_instance_shader_parameter(&"blink", blink)
+		face.set_instance_shader_parameter(&"look", look)
 
 
-## La mesh che ha la pelle (lo shader della faccia).
-static func _find_skin(node: Node) -> GeometryInstance3D:
+## Le mesh sotto `node` che hanno il materiale `name` della libreria.
+static func _with_material(node: Node, name: String) -> Array[GeometryInstance3D]:
+	var out: Array[GeometryInstance3D] = []
 	if node is MeshInstance3D and (node as MeshInstance3D).mesh != null:
 		var mesh := (node as MeshInstance3D).mesh
 		for surface in mesh.get_surface_count():
 			var material := mesh.surface_get_material(surface)
-			if material is ShaderMaterial and material.resource_name == "skin":
-				return node
+			if material is ShaderMaterial and material.resource_name == name:
+				out.append(node)
+				break
 	for child in node.get_children():
-		var found := _find_skin(child)
-		if found != null:
-			return found
-	return null
+		out.append_array(_with_material(child, name))
+	return out
