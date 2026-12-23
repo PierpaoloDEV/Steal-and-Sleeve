@@ -1,7 +1,7 @@
 class_name Workbench
 extends Node3D
-## Il banco da lavoro del retrobottega (SPEC §6.2): di sera ci si siede e si aprono a mano le
-## bustine del Deposito. Finite quelle sfuse, "[E] Apri un box" ne tira fuori 12 da un box (§3.6).
+## Il banco da lavoro del retrobottega (SPEC §6.2): di giorno e di sera ci si siede e si
+## aprono a mano le bustine del Deposito. Finite quelle sfuse, "[E] Apri un box" ne tira fuori 12 da un box (§3.6).
 ## - **Lo strappo:** la bustina arriva davanti; trascinando il mouse verso destra la pellicola
 ##   resiste un attimo, poi cede e si strappa da sola insieme al suono. Un clic secco fa lo
 ##   strappo da solo.
@@ -9,7 +9,7 @@ extends Node3D
 ##   lo slot raro, tutte e 5 in una Bustina d'oro) fanno la **scalata**: le stelle si
 ##   accendono una alla volta con la nota che sale, poi la carta si gira con l'enfasi della
 ##   sua rarità. Con più bustine insieme le carte scoperte piovono nel vassoio.
-## - Un clic manda tutto nel **vassoio** e arriva la bustina dopo. Dal vassoio, in piedi,
+## - Un clic manda tutto nel **vassoio** e arriva la bustina dopo. Dal vassoio, in piedi e di sera,
 ##   **E** prende tutte le carte come **mazzetto** (e le rimette, se ne hai già uno).
 ## - **La raffica:** con Mani da prestigiatore 2, tenendo premuto Spazio (l'azione `burst`) le bustine si aprono
 ##   da sole; si ferma sulle carte dalla soglia delle impostazioni in su e sempre sulla

@@ -57,7 +57,7 @@ Le carte **non** si ispirano a nessun brand esistente: sono generate proceduralm
 ```
 
 **Regola delle due fasi:**
-- **Giorno = solo furti.** Durante il giorno nel tuo negozio puoi solo svuotare le tasche nello Scivolo, appena entri dalla porta. Banco da lavoro, costruzione nel retrobottega, carico del veicolo, espositori, Ferramenta e ogni acquisto di potenziamenti sono disponibili **solo di sera**. Il tablet si può aprire anche di giorno, ma solo per guardare (§9.0).
+- **Giorno = furti.** Durante il giorno nel tuo negozio puoi svuotare le tasche nello Scivolo, appena entri dalla porta, e **aprire bustine e box al banco da lavoro** (§6.2): serve solo a divertirsi, e l'orologio intanto scorre. Prendere il mazzetto dal vassoio, costruzione nel retrobottega, carico del veicolo, espositori, Ferramenta e ogni acquisto di potenziamenti sono disponibili **solo di sera**. Il tablet si può aprire anche di giorno, ma solo per guardare (§9.0).
 - **Sera = tutto il resto**, senza timer: finisci quando vuoi girando il **cartello** sulla vetrina del tuo negozio da CHIUSO ad APERTO (con conferma, "Apri il negozio e inizia la giornata?"). Confermato, si legge lo scontrino del resoconto (§5.5): quando lo strappi il tuo negozio apre come gli altri e parte l'orologio. A fine giornata, quando chiudono i negozi, il cartello torna su CHIUSO da solo.
 - Le cose **automatiche** che hai comprato (macchinari, vendita automatica, clienti col tuo commesso) continuano a lavorare anche di giorno: non richiedono la tua presenza, quindi non ti distraggono dal rubare. All'inizio della partita non ce n'è nessuna e la sera fai tutto a mano.
 
@@ -110,7 +110,7 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 
 **Aiuti nascosti, mai dichiarati**
 - **Orologio del primo giorno:** fermo sull'ora di apertura finché non svuoti le tasche nello Scivolo per la prima volta, oppure fino alla prima cacciata. Poi parte la giornata intera di 4 minuti, e da lì scorre anche con il Foglietto in mano.
-- **Segreta garantita:** la **prima sera**, una delle prime bustine aperte contiene sempre una Segreta (40 €, o di più se è una variante) nello slot raro. Solo quella sera: se torni a mani vuote, la perdi.
+- **Segreta garantita:** il **primo giorno**, una delle prime bustine aperte al banco, di giorno o la sera, contiene sempre una Segreta (40 €, o di più se è una variante) nello slot raro. Una volta sola, ed entro la fine della prima sera: se torni a mani vuote, la perdi.
 - **Il potenziamento più economico costa al massimo 40 €.** È la **Giacca con tasche interne** (35 €); la prima sera si possono permettere anche Scarpe da ginnastica o Mani veloci (§9.0). Senza la Segreta, aprendo 16 bustine si resta sotto i 50 € circa 6 volte su 10 (simulazione); con la Segreta quasi mai.
 
 **Partite successive:** una partita nuova ripete tutto uguale, senza tasto "salta" perché niente blocca il giocatore. Dopo il **cambio città** non c'è niente di tutto questo: né Foglietto, né orologio fermo, né Segreta garantita.
@@ -123,7 +123,7 @@ Il gioco fotografa da solo i momenti importanti e appende le **Polaroid** alla *
 | # | Momento |
 |---|---|
 | 1 | prima bustina rubata |
-| 2 | prima Segreta (garantita la prima sera, §2.2, se torni con delle bustine) |
+| 2 | prima Segreta (garantita il primo giorno, §2.2, se torni con delle bustine) |
 | 3 | prima Leggendaria |
 | 4 | prima Full art |
 | 5 | prima Bustina d'oro |
@@ -728,6 +728,8 @@ L'espansione si compra come potenziamento (§9.6); la stanza si allarga con un'a
 
 ### 6.2 Spacchettare a mano
 Al **banco da lavoro** apri le bustine del deposito. È lento ma divertente, ed è l'unico modo al livello 1 del retrobottega.
+
+**Quando:** di giorno e di sera, con le stesse regole, box compresi. Di giorno l'orologio continua a scorrere, e le carte aspettano nel vassoio: il **mazzetto** si prende solo di sera. Se la giornata finisce mentre sei seduto, continui ad aprire; se quella sera c'è l'asta illegale (§5.4) ti alzi da solo, e le carte già strappate sono nel vassoio.
 
 **Come si apre una bustina**
 1. **Lo strappo:** la bustina arriva davanti a te; trascini il mouse verso destra, la pellicola resiste per un attimo, poi cede e si strappa insieme al suono. Un clic secco fa lo strappo da solo.
@@ -2115,7 +2117,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Aspiratore a ritmo costante, con le bustine che ondeggiano senza ruotare; il rumore conta solo per chi ti ha in periferia (§3.8 A).
 - Vortice della granata che cambia col raggio: Tromba d'aria, Sciacquone, Buco nero (§3.8 B).
 - Dopo la granata decide il rumore: se qualcuno la sente, sirena e 7 s per uscire prima della saracinesca; se scappi il negozio resta aperto, se non ci riesci chiude fino a domani. Se nessuno la sente non succede niente. Granata silenziosa a 4 livelli (§3.8 B).
-- Giornata da 4 a 10 minuti (Sveglia presto); di giorno solo furti, tutto il resto la sera (§2, §3.2).
+- Giornata da 4 a 10 minuti (Sveglia presto); di giorno furti e, volendo, bustine al banco; tutto il resto la sera (§2, §3.2).
 - Scorte dei negozi finite, rifornite ogni mattina (§3.7).
 - 11 set per città da 120 carte, con più Segrete e Leggendarie nei set avanzati; il primo negozio che raggiunge un livello porta un set, il secondo l'altro (§7.1).
 - Set vecchi sul 20% degli scaffali, "Vecchie edizioni": un solo set al giorno per negozio, a caso (§7.1).
@@ -2144,7 +2146,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Cacciata con scena completa la prima volta nella giornata, lampo le successive (§4.2).
 - Coni invisibili all'inizio, visibili con gli Occhiali speciali; i muri li bloccano anche negli occhiali (§9.1.3).
 - Il gioco è rubare; giocare comprando è possibile ma molto più difficile e lungo circa il doppio, e il gioco non lo spiega (§3.5).
-- Primo giorno: un Foglietto con cinque cose da fare, staccato dalla Bacheca; il gioco dice cosa fare e con quale tasto, mai come. Orologio fermo fino al primo Scivolo, Segreta garantita solo la prima sera (§2.2).
+- Primo giorno: un Foglietto con cinque cose da fare, staccato dalla Bacheca; il gioco dice cosa fare e con quale tasto, mai come. Orologio fermo fino al primo Scivolo, Segreta garantita solo il primo giorno, prima sera compresa (§2.2).
 - Bacheca con 12 Polaroid scattate in automatico: 14 momenti la prima volta nella partita più ogni obiettivo finale, in posa e viste da fuori; le altre nella scatola. Nessun vantaggio, seguono il giocatore nel cambio città (§2.3).
 - I trofei delle città stanno sulla Mensola dei trofei, nel locale davanti, separata dalla Bacheca (§2.1).
 - Obiettivo finale: comprare la villa in fondo alla strada (60 M €); sblocca il cambio città; un trofeo diverso per città (§2.1).

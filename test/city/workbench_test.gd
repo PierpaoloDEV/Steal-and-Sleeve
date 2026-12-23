@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Il banco da lavoro nel retrobottega (SPEC §6.2): di sera ci si siede, si strappano le
+## Il banco da lavoro nel retrobottega (SPEC §6.2): di giorno e di sera ci si siede, si strappano le
 ## bustine trascinando o con un clic, le carte vanno nel vassoio, E prende il mazzetto, la
 ## raffica si ferma sulle carte rare e E fa alzare.
 
@@ -39,6 +39,27 @@ func _load(count := 2, sleight := 0) -> void:
 	await _frames(3)
 
 
+## La città di giorno, con `count` bustine nel Deposito.
+func _load_day(count := 2) -> void:
+	_run = Run.new_game(4321)
+	for spot in count:
+		_run.steal_pack(0, spot)
+	_run.empty_pockets()
+	Game.start(_run)
+	_runner = scene_runner(CITY)
+	_city = _runner.scene() as City
+	_player = _runner.find_child("Player") as Player
+	_bench = _city.your_shop.workbench
+	await _put_home()
+
+
+## Il giocatore nel suo negozio, dove la chiusura fa cominciare subito la sera.
+func _put_home() -> void:
+	_player.global_position = _city.your_shop.home_spot()
+	_player.velocity = Vector3.ZERO
+	await _frames(3)
+
+
 func after_test() -> void:
 	Settings.set_value("burst_stop", _old_stop)
 	Settings.path = _old_path
@@ -66,7 +87,7 @@ func _until(state: Workbench.State, seconds := 8.0) -> void:
 	assert_int(_bench.state).is_equal(state)
 
 
-func test_the_bench_is_in_the_backroom_and_works_only_in_the_evening() -> void:
+func test_the_bench_is_in_the_backroom_and_needs_packs() -> void:
 	await _load()
 	var home := _city.your_shop
 	assert_bool(home.contains(_bench.global_position)).is_true()
@@ -286,6 +307,79 @@ func test_with_press_once_a_tap_bursts_through_the_deposit() -> void:
 	await _until(Workbench.State.EMPTY, 20.0)
 	Settings.set_value("once_burst", false)
 	assert_array(_run.deposit).is_empty()
+
+
+func test_in_the_day_the_bench_opens_packs_but_the_bundle_waits() -> void:
+	await _load_day()
+	var left := _run.ticks_left
+	_use(_bench.get_node("Visual/Table")).interact(_player)
+	await _until(Workbench.State.TEAR)
+	_bench.press()
+	_bench.release()
+	await _until(Workbench.State.SHOWN)
+	assert_int(_run.tray.size()).is_equal(Pack.CARD_COUNT)
+	# L'orologio non si ferma mentre si spacchetta.
+	_run.advance_tick()
+	assert_int(_run.ticks_left).is_less(left)
+	_bench.stand_up()
+	await _frames(3)
+	assert_bool(_run.shops_open()).is_true()
+	assert_bool(_use(_bench.get_node("Visual/Tray")).enabled).is_false()
+	_run.close_shops()
+	await _frames(3)
+	assert_bool(_run.is_evening()).is_true()
+	assert_bool(_use(_bench.get_node("Visual/Tray")).enabled).is_true()
+
+
+func test_the_evening_finds_you_opening_and_nothing_breaks() -> void:
+	await _load_day()
+	_bench.sit(_player)
+	await _until(Workbench.State.TEAR)
+	_bench.press()
+	_bench.release()
+	await _until(Workbench.State.OPENING)
+	_run.close_shops()
+	await _frames(3)
+	assert_bool(_run.is_evening()).is_true()
+	assert_bool(_bench.is_seated()).is_true()
+	assert_bool(_player.locked).is_true()
+	await _until(Workbench.State.SHOWN)
+	_bench.collect()
+	await _until(Workbench.State.TEAR)
+	_bench.press()
+	_bench.release()
+	await _until(Workbench.State.SHOWN)
+	assert_array(_run.deposit).is_empty()
+	assert_int(_run.tray.size()).is_equal(2 * Pack.CARD_COUNT)
+
+
+## A inizio sera bussano gli incappucciati (§5.4) mentre sei al banco: ti alzi, si guarda l'asta e
+## alla fine la camera e i comandi tornano a te.
+func test_the_auction_stands_you_up_from_the_bench() -> void:
+	await _load_day()
+	_bench.sit(_player)
+	await _until(Workbench.State.TEAR)
+	_bench.press()
+	_bench.release()
+	await _until(Workbench.State.OPENING)
+	_run.close_shops()
+	_run.arrive_home()
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 1
+	var card := Card.new(CardSets.base_set(), CardSets.base_set().first_index(R.LEGENDARY))
+	_run.auction = IllegalAuction.hold(card, _run.market.price(card), dice)
+	await _frames(3)
+	var stage := _city.your_shop.auction_stage
+	assert_bool(stage.is_playing()).is_true()
+	assert_bool(_bench.is_seated()).is_false()
+	assert_bool(_player.locked).is_true()
+	assert_int(_run.tray.size()).is_equal(Pack.CARD_COUNT)
+	for i in 400:
+		if stage.is_playing():
+			stage.advance(0.5)
+	assert_bool(stage.is_playing()).is_false()
+	assert_bool(_player.locked).is_false()
+	assert_object(_player.get_viewport().get_camera_3d()).is_same(_player.camera())
 
 
 func test_shake_and_flashes_can_be_turned_down() -> void:

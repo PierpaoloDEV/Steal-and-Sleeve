@@ -430,6 +430,8 @@ func _open_evening() -> void:
 		return
 	if run.auction == null:
 		return
+	# La sera può trovarti seduto al banco: le carte sono già nel vassoio, ci si alza e si guarda.
+	your_shop.workbench.stand_up()
 	var player := _find_player()
 	if player != null:
 		player.lock()

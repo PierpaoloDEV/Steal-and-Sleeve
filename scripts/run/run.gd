@@ -524,7 +524,7 @@ func open_shop() -> bool:
 	close_auction()
 	close_report()
 	day += 1
-	# La Segreta garantita vale solo la prima sera (§2.2).
+	# La Segreta garantita vale solo il primo giorno e la prima sera (§2.2).
 	if first_day != null:
 		first_day.secret_pending = false
 	begin_day()
@@ -621,23 +621,21 @@ func open_box() -> bool:
 	return true
 
 
-## Se al banco si può aprire un box adesso: di sera, finite le bustine sfuse. Prima no, così i
-## box da vendere sigillati non si aprono per sbaglio.
+## Se al banco si può aprire un box adesso: di giorno e di sera, finite le bustine sfuse. Prima
+## no, così i box da vendere sigillati non si aprono per sbaglio.
 func can_open_box() -> bool:
-	return is_evening() and deposit.is_empty() and not deposit_boxes.is_empty()
+	return deposit.is_empty() and not deposit_boxes.is_empty()
 
 
-## Se al banco da lavoro si possono aprire bustine adesso: di sera (di giorno nel tuo
-## negozio c'è solo lo Scivolo) e con qualcosa nel Deposito (§6.2).
+## Se al banco da lavoro si possono aprire bustine adesso: di giorno e di sera, basta
+## avere qualcosa nel Deposito (§6.2).
 func can_open_packs() -> bool:
-	return is_evening() and not deposit.is_empty()
+	return not deposit.is_empty()
 
 
 ## Le bustine che il banco aprirà alla prossima apertura, senza toglierle dal Deposito:
 ## una, o 3 e 5 insieme con Mani da prestigiatore (§6.2), finché ce ne sono.
 func next_packs() -> Array[Pack]:
-	if not is_evening():
-		return []
 	return deposit.slice(0, PackOpening.packs_at_once(sleight_level))
 
 
@@ -648,7 +646,7 @@ func open_packs() -> Array[Pack]:
 	var opened := next_packs()
 	for pack in opened:
 		deposit.erase(pack)
-		_first_evening_secret(pack)
+		_guaranteed_secret(pack)
 		tray.append_array(pack.cards)
 		stats.found(pack.cards, market.value_factor)
 		polaroids.offer_pack(pack)
@@ -657,9 +655,9 @@ func open_packs() -> Array[Pack]:
 	return opened
 
 
-## La Segreta garantita della prima sera (§2.2): se tocca a `pack` e il suo slot raro non ha
-## già una Segreta o di più, ce ne mette una a caso del suo set, con le sue varianti.
-func _first_evening_secret(pack: Pack) -> void:
+## La Segreta garantita del primo giorno (§2.2), prima sera compresa: se tocca a `pack` e il suo
+## slot raro non ha già una Segreta o di più, ce ne mette una a caso del suo set, con le sue varianti.
+func _guaranteed_secret(pack: Pack) -> void:
 	var first := first_day_here()
 	if first == null or not first.wants_secret(deposit.is_empty()):
 		return

@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 ## Il primo giorno nel Run (SPEC §2.2): il Foglietto con le cinque cose, l'orologio fermo fino
-## al primo Scivolo o alla prima cacciata, la Segreta garantita della prima sera, e niente di
+## al primo Scivolo o alla prima cacciata, la Segreta garantita del primo giorno, e niente di
 ## tutto questo dopo il cambio città.
 
 
@@ -121,6 +121,30 @@ func test_with_fewer_packs_the_last_one_has_the_secret() -> void:
 	_evening(run)
 	var pack: Pack = run.open_packs()[0]
 	assert_int(_rare_slot(pack)).is_greater_equal(CardSetData.Rarity.SECRET)
+
+
+## Aperte alcune bustine di giorno e altre la sera, la Segreta esce lo stesso e una volta sola.
+func test_the_secret_comes_once_even_when_the_first_packs_open_in_the_day() -> void:
+	for secret_at in range(1, FirstDay.SECRET_AMONG + 1):
+		var run := Run.new_game(3)
+		run.first_day.secret_at = secret_at
+		_bring_home(run, 6)
+		var packs := run.deposit.duplicate()
+		var before := packs.map(_rare_slot)
+		for i in 2:
+			run.open_packs()
+		_evening(run)
+		while run.can_open_packs():
+			run.open_packs()
+		var changed := 0
+		for i in packs.size():
+			if _rare_slot(packs[i]) != before[i]:
+				changed += 1
+				assert_int(i).is_equal(secret_at - 1)
+				assert_int(_rare_slot(packs[i])).is_equal(CardSetData.Rarity.SECRET)
+		var already: bool = before[secret_at - 1] >= CardSetData.Rarity.SECRET
+		assert_int(changed).is_equal(0 if already else 1)
+		assert_bool(run.first_day.secret_pending).is_false()
 
 
 func test_the_secret_is_only_for_the_first_evening() -> void:
