@@ -221,21 +221,21 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 - La città è chiusa da edifici e dalla collina, senza muri invisibili a vista.
 - Visuale: **prima persona** (serve per "mirare" la bustina e per lo stealth).
 
-**Lotti.** La strada principale è dritta, con **8 lotti**, 4 per lato in alternanza. Ogni lotto è largo **20 m** e profondo ~40 m, con un **vicoletto da 2 m** tra un lotto e l'altro. I lotti ancora vuoti hanno un cartello **"Affittasi"**, così si vede dove arriveranno i prossimi negozi.
+**Lotti.** La strada principale è dritta, con **8 lotti**, 4 per lato in alternanza. Ogni lotto è largo **20 m** e profondo ~40 m, a 2 m da quello accanto. **La strada è piena di palazzine attaccate l'una all'altra dal primo giorno**: riempiono i lotti senza negozio, i 2 m tra un lotto e l'altro, i lati e i piani sopra dei negozi, gli spazi accanto al tuo negozio, alla Ferramenta e al cancello. Non c'è nessun varco da cui vedere oltre, e non ci si passa attraverso. Hanno 2 o 3 piani, con qualche palazzo di 4 o 5 (mai nella Galleria né accanto al cancello, dove si guarda la villa), e colori e tetti del tema della città; quando arriva un negozio nuovo prende il posto della palazzina del suo lotto.
 - **Il negozio è lo stesso spazio dentro e fuori**: si entra dalla porta senza caricamenti, e da fuori si vede grande com'è dentro.
-- **Cresce soprattutto in profondità**, verso il retro che dalla strada non si vede (superfici in §3.7). Un negozio piccolo sta al centro del lotto, con ai lati un po' di spazio libero (parcheggetto, dehors con i tavolini, aiuola) che salendo di livello si riempie, finché il Megastore occupa tutto il lotto: i negozi piccoli "respirano", quelli grandi si stringono l'uno all'altro. Il vicoletto resta come stacco tra le facciate.
+- **Cresce soprattutto in profondità**, verso il retro che dalla strada non si vede (superfici in §3.7). Un negozio piccolo sta al centro del lotto, con ai lati palazzine strette che salendo di livello gli lasciano il posto, finché il Megastore occupa tutto il lotto. Sopra ogni negozio ci sono i piani di una palazzina (uno solo sopra il Megastore, che è già alto due).
 
 **Le nuove vie** sono due **traverse** che incrociano la strada principale; ognuna ha **6 lotti**, 3 per lato, uguali a quelli della strada principale.
 
-**Com'è fatta una traversa.** Parte da un lato solo della strada principale: la Via delle fumetterie a nord, la Galleria a sud (sui due lati i loro lotti, profondi 40 m, finirebbero l'uno sull'altro). Un **passaggio** largo 4 m tra i lotti della strada principale porta alla via vera, larga 10 m, che comincia dietro gli edifici: 3 file di lotti a destra e a sinistra, ogni 22 m. Dalla parte opposta dell'incrocio c'è una casa stretta.
+**Com'è fatta una traversa.** Parte da un lato solo della strada principale: la Via delle fumetterie a nord, la Galleria a sud (sui due lati i loro lotti, profondi 40 m, finirebbero l'uno sull'altro). L'**incrocio** è largo **10 m**, quasi quanto la strada principale (15 m) e quanto la via: un **passaggio** della stessa larghezza, tra i lotti della strada principale, porta dritto ai suoi lotti, che cominciano dietro gli edifici: 3 file di lotti a destra e a sinistra, ogni 22 m. Anche le traverse sono piene di palazzine: nei lotti senza negozio, lungo il passaggio e attorno all'ingresso della piazza. Finché la via è chiusa una **grata** sbarra l'incrocio, e tra le sbarre si vede già tutta la via, ancora senza negozi.
 
 | Via | Si apre con | Dove | Tema (solo estetico) |
 |---|---|---|---|
 | **Via delle fumetterie** | retrobottega 5 | a metà della strada principale | fumetterie ed edicole, facciate piccole e colorate |
 | **Galleria** | retrobottega 6 | vicino alla collina della villa | un passaggio coperto da centro commerciale; in fondo la **piazza della Fiera** |
 
-- Prima di aprirsi, l'imbocco di ogni traversa è chiuso da una recinzione **"Lavori in corso"** sull'incrocio: si capisce dove finisce la mappa, senza annunciare niente.
-- **Come si apre:** la mattina dopo l'espansione la recinzione non c'è più; al suo posto c'è un **nastro da inaugurazione con palloncini** che si spezza quando ci passi la prima volta (vale per il traguardo Turista solo se è il giorno stesso, §2.4). Nessun avviso, niente nel tablet né nel resoconto, nessuna Polaroid.
+- Prima di aprirsi, l'imbocco di ogni traversa è chiuso da una **grata** col lucchetto e il cartello **"Lavori in corso"**: non si scavalca, ma si vede la via che poi si aprirà. Il nome della via non c'è ancora: l'insegna sopra l'imbocco arriva quando si apre.
+- **Come si apre:** la mattina dopo l'espansione la grata non c'è più; al suo posto c'è un **nastro da inaugurazione con palloncini** che si spezza quando ci passi la prima volta (vale per il traguardo Turista solo se è il giorno stesso, §2.4). Nessun avviso, niente nel tablet né nel resoconto, nessuna Polaroid.
 - Il tema cambia solo facciate, insegne e arredo urbano: i negozi hanno le stesse regole, livelli e set di quelli della strada principale. Nelle nuove vie "Nuovo negozio" occupa il lotto libero più vicino all'incrocio.
 - **Niente Scivolo nelle nuove vie:** quando si aprono hai già Corriere e droni (retrobottega 3 e 4), che ti svuotano le tasche fuori da ogni negozio (§9.5.1).
 
@@ -252,7 +252,7 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 | **Borgo di montagna** | 3ª | pietra e tetti spioventi; al posto della collinetta una rocca | ponte levatoio alzato ai piedi della rocca col castello |
 | **Città tropicale** | 4ª e successive | palme e colori accesi; la strada finisce sul mare | pontile con un motoscafo legato, l'isola all'orizzonte |
 
-- Il **cancello** è sempre a ~110 m dalla tua porta, con l'**agente immobiliare** e il **cartellone a termometro**: si compra lì di persona, di sera, e chi ha continuato a giocare cambia città lì di sera (§9.8). Oltre il cancello si va la prima volta nella scena del finale; dopo resta aperto e l'obiettivo si visita a piedi (§2.1).
+- Il **cancello** è sempre a ~122 m dalla tua porta, con l'**agente immobiliare** e il **cartellone a termometro**: si compra lì di persona, di sera, e chi ha continuato a giocare cambia città lì di sera (§9.8). Oltre il cancello si va la prima volta nella scena del finale; dopo resta aperto e l'obiettivo si visita a piedi (§2.1).
 - **Il nome della città** è inventato con sillabe, come i nomi delle carte, e uguale in tutte le lingue (niente da tradurre). Quello della prima città è fisso, gli altri vengono dal seed della partita.
 - I set non dipendono dal tema (§7.1).
 
@@ -261,10 +261,10 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 | Dove | Distanza |
 |---|---|
 | Ferramenta | ~15 m |
-| Negozi della strada principale | 25, 47, 69, 91 m |
-| Via delle fumetterie (incrocio a ~59 m) | 83–118 m in linea d'aria |
-| Galleria (incrocio a ~105 m) | 120–147 m in linea d'aria; la Fiera ~160 m |
-| Cancello della villa | ~110 m, ai piedi della collina |
+| Negozi della strada principale | 25, 47, 77, 99 m |
+| Via delle fumetterie (incrocio a ~62 m) | 93–135 m in linea d'aria |
+| Galleria (incrocio a ~114 m) | 124–157 m in linea d'aria; la Fiera ~169 m |
+| Cancello della villa | ~122 m, ai piedi della collina |
 
 ### 3.2 Timer della giornata
 - Il primo giorno l'orologio parte solo al primo Scivolo o alla prima cacciata (§2.2).
@@ -2000,8 +2000,8 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `city/visual/pack.tscn` | la bustina e il suo corpo per il raggio; ingombro `Shop.PACK_SIZE`. La confezione la mette il codice: `CardArt.pack_material(set)`, uno per set (shader `pack_face.gdshader` con la faccia fotografata da `pack_face.tscn`); la bustina in mano e quelle del banco usano la stessa `assets/meshes/pack.tres` | `Mesh` |
 | `city/anti_theft_mirror.tscn` | vetro e cornice dello specchio (shader in `assets/shaders/`) | `Glass`, il cui materiale riceve l'immagine della camera |
 | `city/visual/security_camera.tscn` | la telecamera appesa al soffitto; origine a terra sotto di lei, guarda -Z | `Head` la parte che gira; `Head/Case/Light` la lucina rossa; `Sight` da dove parte il cono, ad altezza occhi così gli scaffali lo fermano |
-| `city/visual/for_rent_sign.tscn` | il cartello Affittasi dei lotti vuoti | `Words` |
-| `city/visual/city_scenery.tscn` | il fondale fisso della città, nelle sue coordinate: terreno, strada, Ferramenta, edifici ai bordi e case strette di fronte alle traverse, cancello (`villa_gate.tscn`) e collinetta con la villa (`villa_hill.tscn`); segue la pianta di `City` | `Hill/Villa` (il corpo che si vede dalla tua porta); `Edges/Gate`; `StatueSidewalk` e `StatueMonument` i posti della Statua fuori dal negozio (§9.8); `Edges/HomeWest` e `Edges/HomeSouth` gli edifici che si spostano per far posto al retrobottega |
+| `city/visual/palazzine_kit.tscn` | i pezzi delle palazzine (`palazzine.glb`: piani terra, piani, tetti, spigolo, abbaino, comignolo), fronte verso +Z e origine a terra sul filo della facciata; `Palazzine` li mette in fila, ci mette i colori del tema (`CityTheme`) e ne fa una mesh sola con la collisione | le mesh, per nome: `ground_<l>_<a/b>`, `storey_<l>_<a/b/c>`, `roof_<l>_<pitched/flat>`, `edge`, `dormer`, `chimney` (`<l>` = larghezza in metri) |
+| `city/visual/city_scenery.tscn` | il fondale fisso della città, nelle sue coordinate: terreno, strada, Ferramenta, edifici ai bordi, cancello (`villa_gate.tscn`) e collinetta con la villa (`villa_hill.tscn`); segue la pianta di `City` | `Hill/Villa` (il corpo che si vede dalla tua porta); `Edges/Gate`; `StatueSidewalk` e `StatueMonument` i posti della Statua fuori dal negozio (§9.8); `Edges/HomeWest` e `Edges/HomeSouth` gli edifici che si spostano per far posto al retrobottega |
 | `city/visual/city_scenery_sea.tscn`, `_mountain`, `_tropical` | il fondale delle città dopo la prima (§3.1): ereditano `city_scenery.tscn`, cambiano i materiali e aggiungono l'arredo (`sea_decor.tscn`, `mountain_decor.tscn`, `tropical_decor.tscn`); al posto di `Edges/Gate` e `Hill` il codice mette cancello e obiettivo del `CityTheme` | gli stessi di `city_scenery.tscn` |
 | `city/visual/villa_hill.tscn` | la collinetta della villa, nelle coordinate della città: pendio, vialetto, villa con l'atrio che si attraversa, giardino con la piscina di carte, siepi e lampioni; le mesh sono fuse in `assets/meshes/villa/` | `Villa`; `SaleSign/Words` IN VENDITA/VENDUTO; `Driveway` il vialetto (`Path3D`); `Garden/PoolMin`/`PoolMax` lo spazio del tuffo; sotto `Party/`: `EntrySpot`, `Cutout0`…`Cutout9`, `VehicleSpot`, `Firework0`…`Firework7`, `Confetti0`…`Confetti3`, `ViewSpot`/`LookSpot` la camera dopo il tuffo, `AboveSpot` quella dei titoli di coda |
 | `city/visual/villa_gate.tscn` | il cancello della villa; origine a terra in mezzo alla strada, la strada è verso -X | `LeafLeft`, `LeafRight` le ante, col perno sul cardine; `Thermometer` con `Fill` (il codice la allunga), `Percent`, `PopSpot`; `AgentSpot`; `EveningSign` il cartello "Torno stasera" |
@@ -2014,7 +2014,8 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `npc/visual/agent_model.tscn` | l'agente immobiliare: eredita `clerk_model.tscn` con giacca, cravatta e cappello | gli stessi del commesso; `Bubble` quello che dice |
 | `home/visual/trophy_shelf.tscn` | un ripiano della Mensola dei trofei; origine contro il muro, il fronte guarda +Z | `TrophySpot0`…`2`, `FrameSpot0`…`2` |
 | `home/visual/trophy_villa.tscn`, `trophy_yacht.tscn`, `trophy_castle.tscn`, `trophy_island.tscn`, `deed_frame.tscn` | i modellini degli obiettivi finali e il Rogito incorniciato | `Words` (la targhetta; l'intestazione) |
-| `city/visual/comics_street.tscn`, `gallery_street.tscn` | la Via delle fumetterie e la Galleria (§3.1), nelle coordinate della città; seguono la pianta di `CrossStreet` | `Roadworks` la recinzione "Lavori in corso", che sparisce all'apertura; `Passage` il passaggio, che si vede da aperta; `Beyond` la via vera, disegnata solo da dove si può vedere; nella Galleria `Beyond/FairPoster` il manifesto della prossima Fiera |
+| `city/visual/comics_street.tscn`, `gallery_street.tscn` | la Via delle fumetterie e la Galleria (§3.1), nelle coordinate della città; seguono la pianta di `CrossStreet` | `Roadworks` la grata (`street_grate.tscn`), che sparisce all'apertura; `Passage` il primo tratto, che si vede sempre; `Sign` l'insegna col nome, da aperta; `Beyond` la via vera, disegnata solo da dove si può vedere; nella Galleria `Beyond/FairPoster` il manifesto della prossima Fiera |
+| `city/visual/street_grate.tscn` | la grata che chiude l'imbocco delle traverse (`street_grate.glb`), larga 9,4 m; origine a terra sul filo delle facciate, il fronte (+Z) guarda la strada principale | `Body/Shape` più alta della grata; `Words` il cartello |
 | `city/visual/comics_front.tscn`, `gallery_front.tscn` | tenda e insegna dei negozi delle traverse, davanti alla facciata del loro livello (script `ShopFront`, coi colori di muri e tende) | `Wide` si allarga con la facciata; `Wide/Awning` la tenda da colorare; `Sign/Words` il nome del negozio |
 | `city/visual/opening_ribbon.tscn` | il nastro da inaugurazione, senza collisione | `Left` e `Right` le due metà, col perno sul paletto; `Bow` il fiocco; `Balloons` i mazzi che volano via |
 | `city/visual/fair_interior.tscn`, `fair_facade.tscn` | il tendone della Fiera, come interno e facciata di un negozio | gli stessi di `shop_interior_l<n>` e `shop_facade_l<n>` |
@@ -2190,7 +2191,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Comodità economiche: 29.000 € in tutto al livello 4, 300.000 € al 5, 500.000 € al 6. Non allungano la partita; il Radar serve soprattutto a chi gioca comprando (§8.3, §9.1.2).
 - Secondo veicolo: un gemello che migliora insieme al primo, 150.000 € (§5.2).
 - Le nuove vie si aprono gratis e a sorpresa con i retrobottega 5 e 6 (§9.4).
-- Città: strada dritta con il tuo negozio all'inizio e la villa su una collinetta in fondo, cancello chiuso ai piedi; 8 lotti da 20 m con vicoletti da 2 m; negozi uguali dentro e fuori, che crescono soprattutto in profondità occupando lo spazio ai lati. Due traverse da 6 lotti, Via delle fumetterie e Galleria, chiuse da "Lavori in corso" fino all'apertura; la Fiera in una piazza in fondo alla Galleria. Nessuno Scivolo nelle nuove vie (§3.1).
+- Città: strada dritta con il tuo negozio all'inizio e la villa su una collinetta in fondo, cancello chiuso ai piedi; 8 lotti da 20 m, strada piena di palazzine attaccate dal primo giorno, senza varchi; negozi uguali dentro e fuori, che crescono soprattutto in profondità e ai lati prendono il posto delle palazzine. Due traverse da 6 lotti, Via delle fumetterie e Galleria, chiuse da "Lavori in corso" fino all'apertura; la Fiera in una piazza in fondo alla Galleria. Nessuno Scivolo nelle nuove vie (§3.1).
 - Livelli infiniti dal retrobottega 7: ×1,5 a livello per scarpe, droni e Overclock (§8.3).
 - Nel veicolo 1 carta occupa 1 slot, così la sua capienza conta davvero (§5.2).
 - Saturazione: ogni carta uguale venduta nello stesso giorno vale l'1% in meno della prima, minimo 40% (§7.3).

@@ -3,6 +3,15 @@
 [ext_resource type="Script" path="res://scripts/run/city_theme.gd" id="1_theme"]
 [ext_resource type="Resource" path="res://assets/environments/street_day_tropical.tres" id="2_day"]
 [ext_resource type="Resource" path="res://assets/environments/street_evening.tres" id="3_evening"]
+[ext_resource type="Material" path="res://assets/materials/plaster_coral.tres" id="m_plaster_coral"]
+[ext_resource type="Material" path="res://assets/materials/plaster_mint.tres" id="m_plaster_mint"]
+[ext_resource type="Material" path="res://assets/materials/plaster_sun.tres" id="m_plaster_sun"]
+[ext_resource type="Material" path="res://assets/materials/plaster_white.tres" id="m_plaster_white"]
+[ext_resource type="Material" path="res://assets/materials/plastic_white.tres" id="m_plastic_white"]
+[ext_resource type="Material" path="res://assets/materials/plastic_cyan.tres" id="m_plastic_cyan"]
+[ext_resource type="Material" path="res://assets/materials/wood_bleached.tres" id="m_wood_bleached"]
+[ext_resource type="Material" path="res://assets/materials/thatch_straw.tres" id="m_thatch_straw"]
+[ext_resource type="Material" path="res://assets/materials/roof_terracotta.tres" id="m_roof_terracotta"]
 
 [resource]
 script = ExtResource("1_theme")
@@ -17,3 +26,8 @@ trophy = "res://scenes/home/visual/trophy_island.tscn"
 day = ExtResource("2_day")
 evening = ExtResource("3_evening")
 map_color = Color(0.1, 0.62, 0.6, 1)
+house_walls = Array[Material]([ExtResource("m_plaster_coral"), ExtResource("m_plaster_mint"), ExtResource("m_plaster_sun"), ExtResource("m_plaster_white")])
+house_accents = Array[Material]([ExtResource("m_plastic_white"), ExtResource("m_plastic_cyan"), ExtResource("m_wood_bleached")])
+house_roofs = Array[Material]([ExtResource("m_thatch_straw"), ExtResource("m_roof_terracotta")])
+house_roof_pitch = 1.2
+house_flat_odds = 0.4

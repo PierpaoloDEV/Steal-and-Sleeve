@@ -10,28 +10,28 @@ albedo_color = Color(0.55, 0.62, 0.42, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8pvo3"]
 material = SubResource("StandardMaterial3D_cpcwa")
-size = Vector3(295, 0.2, 330)
+size = Vector3(307, 0.2, 330)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7nexb"]
-size = Vector3(295, 0.2, 330)
+size = Vector3(307, 0.2, 330)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c85ib"]
 albedo_color = Color(0.36, 0.36, 0.39, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_bkyu7"]
 material = SubResource("StandardMaterial3D_c85ib")
-size = Vector3(124, 0.01, 11)
+size = Vector3(136, 0.01, 11)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ce51k"]
 albedo_color = Color(0.66, 0.64, 0.6, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_13t1v"]
 material = SubResource("StandardMaterial3D_ce51k")
-size = Vector3(124, 0.04, 2)
+size = Vector3(136, 0.04, 2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8un14"]
 material = SubResource("StandardMaterial3D_ce51k")
-size = Vector3(124, 0.04, 2)
+size = Vector3(136, 0.04, 2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t8j7j"]
 albedo_color = Color(0.78, 0.7, 0.6, 1)
@@ -74,9 +74,6 @@ size = Vector3(120, 9, 8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_homes"]
 size = Vector3(120, 9, 8)
 
-[sub_resource type="StandardMaterial3D" id="GapPaint"]
-albedo_color = Color(0.72, 0.58, 0.5, 1)
-
 [sub_resource type="BoxMesh" id="BoxMesh_NorthWest"]
 material = SubResource("StandardMaterial3D_t8j7j")
 size = Vector3(73, 9, 8)
@@ -86,10 +83,10 @@ size = Vector3(73, 9, 8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_NorthEast"]
 material = SubResource("StandardMaterial3D_t8j7j")
-size = Vector3(56, 9, 8)
+size = Vector3(62, 9, 8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_NorthEast"]
-size = Vector3(56, 9, 8)
+size = Vector3(62, 9, 8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_SouthWest"]
 material = SubResource("StandardMaterial3D_t8j7j")
@@ -100,10 +97,10 @@ size = Vector3(40, 9, 60)
 
 [sub_resource type="BoxMesh" id="BoxMesh_SouthMiddle"]
 material = SubResource("StandardMaterial3D_t8j7j")
-size = Vector3(43, 9, 8)
+size = Vector3(49, 9, 8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_SouthMiddle"]
-size = Vector3(43, 9, 8)
+size = Vector3(49, 9, 8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_SouthEast"]
 material = SubResource("StandardMaterial3D_t8j7j")
@@ -112,12 +109,6 @@ size = Vector3(10, 9, 8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_SouthEast"]
 size = Vector3(10, 9, 8)
 
-[sub_resource type="BoxMesh" id="BoxMesh_Gap"]
-material = SubResource("GapPaint")
-size = Vector3(4.4, 6, 40)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_Gap"]
-size = Vector3(4.4, 6, 40)
 
 [node name="CityScenery" type="Node3D" unique_id=1430417115]
 editor_description = "Il fondale fisso della città: terreno, strada, Ferramenta, edifici ai bordi, cancello e collinetta con la villa. Coordinate della città."
@@ -125,7 +116,7 @@ editor_description = "Il fondale fisso della città: terreno, strada, Ferramenta
 [node name="Ground" type="Node3D" parent="." unique_id=1151067495]
 
 [node name="Lots" type="StaticBody3D" parent="Ground" unique_id=1155385487]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, -0.1, 22.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.5, -0.1, 22.5)
 
 [node name="Mesh" type="MeshInstance3D" parent="Ground/Lots" unique_id=1372777939]
 mesh = SubResource("BoxMesh_8pvo3")
@@ -134,15 +125,15 @@ mesh = SubResource("BoxMesh_8pvo3")
 shape = SubResource("BoxShape3D_7nexb")
 
 [node name="Street" type="MeshInstance3D" parent="Ground" unique_id=2083965089]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 0.005, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0.005, 0)
 mesh = SubResource("BoxMesh_bkyu7")
 
 [node name="Sidewalk" type="MeshInstance3D" parent="Ground" unique_id=271232643]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 0.02, -6.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0.02, -6.5)
 mesh = SubResource("BoxMesh_13t1v")
 
 [node name="Sidewalk2" type="MeshInstance3D" parent="Ground" unique_id=1196401250]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 0.02, 6.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0.02, 6.5)
 mesh = SubResource("BoxMesh_8un14")
 
 [node name="HardwareStore" parent="." unique_id=696393343 instance=ExtResource("2_hardware")]
@@ -160,7 +151,7 @@ mesh = SubResource("BoxMesh_NorthWest")
 shape = SubResource("BoxShape3D_NorthWest")
 
 [node name="BackRow2" type="StaticBody3D" parent="Edges"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89, 4.5, -51.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 4.5, -51.5)
 
 [node name="Mesh" type="MeshInstance3D" parent="Edges/BackRow2"]
 mesh = SubResource("BoxMesh_NorthEast")
@@ -178,7 +169,7 @@ mesh = SubResource("BoxMesh_SouthWest")
 shape = SubResource("BoxShape3D_SouthWest")
 
 [node name="BackRow4" type="StaticBody3D" parent="Edges"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.5, 4.5, 51.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84.5, 4.5, 51.5)
 
 [node name="Mesh" type="MeshInstance3D" parent="Edges/BackRow4"]
 mesh = SubResource("BoxMesh_SouthMiddle")
@@ -187,33 +178,13 @@ mesh = SubResource("BoxMesh_SouthMiddle")
 shape = SubResource("BoxShape3D_SouthMiddle")
 
 [node name="BackRow5" type="StaticBody3D" parent="Edges"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 4.5, 51.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124, 4.5, 51.5)
 
 [node name="Mesh" type="MeshInstance3D" parent="Edges/BackRow5"]
 mesh = SubResource("BoxMesh_SouthEast")
 
 [node name="Shape" type="CollisionShape3D" parent="Edges/BackRow5"]
 shape = SubResource("BoxShape3D_SouthEast")
-
-[node name="GapHouse" type="StaticBody3D" parent="Edges"]
-editor_description = "Una casa stretta tra i lotti: la Via delle fumetterie parte solo dal lato nord."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59, 3, 27.5)
-
-[node name="Mesh" type="MeshInstance3D" parent="Edges/GapHouse"]
-mesh = SubResource("BoxMesh_Gap")
-
-[node name="Shape" type="CollisionShape3D" parent="Edges/GapHouse"]
-shape = SubResource("BoxShape3D_Gap")
-
-[node name="GapHouse2" type="StaticBody3D" parent="Edges"]
-editor_description = "Una casa stretta tra i lotti: la Galleria parte solo dal lato sud."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105, 3, -27.5)
-
-[node name="Mesh" type="MeshInstance3D" parent="Edges/GapHouse2"]
-mesh = SubResource("BoxMesh_Gap")
-
-[node name="Shape" type="CollisionShape3D" parent="Edges/GapHouse2"]
-shape = SubResource("BoxShape3D_Gap")
 
 [node name="WestRow" type="StaticBody3D" parent="Edges" unique_id=2128541577]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4.5, -20)
@@ -245,7 +216,7 @@ mesh = SubResource("BoxMesh_homes")
 shape = SubResource("BoxShape3D_homes")
 
 [node name="Hedge" type="StaticBody3D" parent="Edges" unique_id=699575879]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 1.5, -27.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122, 1.5, -27.5)
 
 [node name="Mesh" type="MeshInstance3D" parent="Edges/Hedge" unique_id=1681752782]
 mesh = SubResource("BoxMesh_nfd8c")
@@ -254,7 +225,7 @@ mesh = SubResource("BoxMesh_nfd8c")
 shape = SubResource("BoxShape3D_03eky")
 
 [node name="Hedge2" type="StaticBody3D" parent="Edges" unique_id=746941157]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 1.5, 27.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122, 1.5, 27.5)
 
 [node name="Mesh" type="MeshInstance3D" parent="Edges/Hedge2" unique_id=782448723]
 mesh = SubResource("BoxMesh_pogel")
@@ -263,9 +234,10 @@ mesh = SubResource("BoxMesh_pogel")
 shape = SubResource("BoxShape3D_a1l5j")
 
 [node name="Gate" parent="Edges" instance=ExtResource("v_gate")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122, 0, 0)
 
 [node name="Hill" parent="." instance=ExtResource("v_hill")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
 
 [node name="StreetLamps" type="Node3D" parent="."]
 
@@ -288,22 +260,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0, 5.75)
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 55, 0, -5.75)
 
 [node name="South4" parent="StreetLamps" instance=ExtResource("1_lamp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63, 0, 5.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 0, 5.75)
 
 [node name="North4" parent="StreetLamps" instance=ExtResource("1_lamp")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 63, 0, -5.75)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 69, 0, -5.75)
 
 [node name="South5" parent="StreetLamps" instance=ExtResource("1_lamp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 0, 5.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, 5.75)
 
 [node name="North5" parent="StreetLamps" instance=ExtResource("1_lamp")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 82, 0, -5.75)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 88, 0, -5.75)
 
 [node name="South6" parent="StreetLamps" instance=ExtResource("1_lamp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 5.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106, 0, 5.75)
 
 [node name="North6" parent="StreetLamps" instance=ExtResource("1_lamp")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 100, 0, -5.75)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 106, 0, -5.75)
 
 [node name="StatueSidewalk" type="Marker3D" parent="."]
 editor_description = "La Statua sul marciapiede davanti alla tua porta, dal 4° al 7° acquisto (§9.8); guarda la strada."

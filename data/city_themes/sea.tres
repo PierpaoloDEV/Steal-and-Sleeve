@@ -3,6 +3,14 @@
 [ext_resource type="Script" path="res://scripts/run/city_theme.gd" id="1_theme"]
 [ext_resource type="Resource" path="res://assets/environments/street_day_sea.tres" id="2_day"]
 [ext_resource type="Resource" path="res://assets/environments/street_evening.tres" id="3_evening"]
+[ext_resource type="Material" path="res://assets/materials/plaster_white.tres" id="m_plaster_white"]
+[ext_resource type="Material" path="res://assets/materials/plaster_sky.tres" id="m_plaster_sky"]
+[ext_resource type="Material" path="res://assets/materials/plaster_warm.tres" id="m_plaster_warm"]
+[ext_resource type="Material" path="res://assets/materials/plaster_sun.tres" id="m_plaster_sun"]
+[ext_resource type="Material" path="res://assets/materials/plastic_blue.tres" id="m_plastic_blue"]
+[ext_resource type="Material" path="res://assets/materials/plastic_sky.tres" id="m_plastic_sky"]
+[ext_resource type="Material" path="res://assets/materials/paint_wainscot.tres" id="m_paint_wainscot"]
+[ext_resource type="Material" path="res://assets/materials/roof_terracotta.tres" id="m_roof_terracotta"]
 
 [resource]
 script = ExtResource("1_theme")
@@ -17,3 +25,8 @@ trophy = "res://scenes/home/visual/trophy_yacht.tscn"
 day = ExtResource("2_day")
 evening = ExtResource("3_evening")
 map_color = Color(0.15, 0.45, 0.7, 1)
+house_walls = Array[Material]([ExtResource("m_plaster_white"), ExtResource("m_plaster_sky"), ExtResource("m_plaster_warm"), ExtResource("m_plaster_sun")])
+house_accents = Array[Material]([ExtResource("m_plastic_blue"), ExtResource("m_plastic_sky"), ExtResource("m_paint_wainscot")])
+house_roofs = Array[Material]([ExtResource("m_roof_terracotta")])
+house_roof_pitch = 1.0
+house_flat_odds = 0.75

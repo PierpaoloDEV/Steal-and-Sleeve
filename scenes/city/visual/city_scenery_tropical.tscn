@@ -49,12 +49,6 @@ surface_material_override/0 = ExtResource("3_m")
 [node name="Mesh" parent="Edges/HomeSouth"]
 surface_material_override/0 = ExtResource("5_m")
 
-[node name="Mesh" parent="Edges/GapHouse"]
-surface_material_override/0 = ExtResource("4_m")
-
-[node name="Mesh" parent="Edges/GapHouse2"]
-surface_material_override/0 = ExtResource("4_m")
-
 [node name="Mesh" parent="Edges/Hedge"]
 surface_material_override/0 = ExtResource("2_m")
 

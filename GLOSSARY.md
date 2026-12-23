@@ -138,6 +138,10 @@ _Evita_: tavolo da gioco, clienti (che sono quelli del tuo negozio)
 Il posto lungo una via dove sta o starà un **Negozio**; ha una larghezza fissa e il **Negozio** cresce al suo interno.
 _Evita_: slot, terreno, parcella
 
+**Palazzina**:
+Una delle case attaccate che riempiono la strada e le **Nuove vie**: nei **Lotti** senza **Negozio**, ai lati e sopra quelli che ce l'hanno. Non ci si entra.
+_Evita_: edificio, casa, lotto vuoto
+
 **Nuova via**:
 Una traversa con nuovi **Lotti** per i **Negozi**, che si apre da sola con certe espansioni del **Retrobottega**; non si compra. Sono due: la Via delle fumetterie e la Galleria.
 _Evita_: nuova strada, zona, quartiere

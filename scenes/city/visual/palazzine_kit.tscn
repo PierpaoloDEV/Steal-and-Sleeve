@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/palazzine.glb" id="1_kit"]
+
+[node name="PalazzineKit" type="Node3D"]
+editor_description = "I pezzi delle palazzine, tutti uno sull'altro: `Palazzine` ne prende le mesh per nome (`ground_<larghezza>_<variante>`, `storey_…`, `roof_…`, `edge`, `dormer`, `chimney`) e le mette in fila. Fronte verso +Z, origine al centro della base sul filo della facciata."
+
+[node name="Model" parent="." instance=ExtResource("1_kit")]

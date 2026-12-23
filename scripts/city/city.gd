@@ -3,15 +3,15 @@ extends Node3D
 ## La città in un'unica scena, senza caricamenti (SPEC §3.1, §12.4).
 ## La strada principale corre lungo +X, dritta, con le facciate a `STREET_HALF` metri dal
 ## centro: a sud (+Z) il tuo negozio al lotto 0, con locale e retrobottega; di fronte, a
-## nord, la Ferramenta (chiusa per ora). Poi 8 lotti da 20 m, 4 per lato, separati da
-## vicoletti da 2 m: i negozi posseduti vengono dal `Run`, ognuno un'istanza di `shop.tscn`
-## al centro del suo lotto con la facciata sul marciapiede; i lotti ancora vuoti hanno il
-## cartello "Affittasi". Le due traverse (`CrossStreet`) hanno altri 6 lotti l'una e in fondo alla
-## Galleria la piazza col tendone della Fiera, la domenica; finché sono chiuse c'è la recinzione
-## "Lavori in corso". In fondo alla strada il cancello, ai piedi della collinetta con la villa.
+## nord, la Ferramenta (chiusa per ora). Poi 8 lotti da 20 m, 4 per lato: i negozi posseduti
+## vengono dal `Run`, ognuno un'istanza di `shop.tscn` al centro del suo lotto con la facciata sul
+## marciapiede. Tutto il resto della strada sono palazzine attaccate (`Palazzine`): nei lotti
+## ancora senza negozio, ai lati e sopra i negozi, accanto al tuo. Le due traverse
+## (`CrossStreet`) hanno altri 6 lotti l'una e in fondo alla Galleria la piazza col tendone della Fiera,
+## la domenica; finché sono chiuse c'è una grata, da cui la via si vede già. In fondo alla strada il cancello, ai piedi della collinetta con la villa.
 ## Tutto attorno edifici, siepi e la collina chiudono la città senza muri invisibili.
 ## I lotti seguono il Run anche mentre giochi: un negozio comprato dal tablet compare al lotto
-## libero più vicino al posto del cartello, uno potenziato viene rifatto più grande (§3.1, §9.4).
+## libero più vicino al posto delle palazzine, uno potenziato viene rifatto più grande (§3.1, §9.4).
 ## Commessi attivi solo nel negozio dove sei e in quelli accanto (`ACTIVE_SPAN`).
 ## Segue il ciclo della giornata del Run (§2, §3.2): campanella, chiusura, rientro nel tuo
 ## negozio o ritorno a casa a tempo scaduto, asta illegale, luce del giorno e della sera,
@@ -20,11 +20,11 @@ extends Node3D
 ## (`VillaFinale`), il Rogito, i titoli di coda e la scelta (§2.1). Dopo, il cancello resta aperto e
 ## vialetto e villa si visitano a piedi.
 ##
-## Le distanze di §3.1 non stanno tutte insieme sulla pianta (con lotti da 20 m e vicoletti
-## da 2 m le traverse a 50 e 95 m cadrebbero dentro i lotti): restano esatti i negozi di
-## partenza (25 e 47 m) e il cancello (110 m); la Via delle fumetterie passa tra la seconda
-## e la terza fila di lotti (~59 m) e la Galleria subito prima del cancello (~105 m), così
-## la terza e la quarta fila scivolano a 71 e 93 m. I lotti delle traverse stanno dietro quelli della
+## Le distanze di §3.1 non stanno tutte insieme sulla pianta (con lotti da 20 m e 2 m di
+## palazzine tra uno e l'altro le traverse a 50 e 95 m cadrebbero dentro i lotti): restano esatti i
+## negozi di partenza (25 e 47 m); la Via delle fumetterie passa tra la seconda e la terza fila di
+## lotti (62 m) e la Galleria subito prima del cancello (114 m), tutte e due larghe 10 m dall'incrocio in
+## poi, così la terza e la quarta fila stanno a 77 e 99 m e il cancello a 122. I lotti delle traverse stanno dietro quelli della
 ## strada: in linea d'aria a 83–118 m (Via delle fumetterie) e 120–147 m (Galleria) dalla tua porta.
 
 const SHOP_SCENE := preload("res://scenes/city/shop.tscn")
@@ -36,7 +36,7 @@ const YOUR_DOOR := Vector3(0, 0, STREET_HALF)
 const LOT_WIDTH := 20.0
 const LOT_DEPTH := 40.0
 ## Dove cadono i centri delle file di lotti lungo la strada, dalla tua porta.
-const LOT_COLUMNS: Array[float] = [25.0, 47.0, 71.0, 93.0]
+const LOT_COLUMNS: Array[float] = [25.0, 47.0, 77.0, 99.0]
 ## In che ordine si riempiono gli 8 lotti (fila, lato): in alternanza tra i lati, prima
 ## avanzando lungo la strada, poi tornando indietro sull'altro lato. Lato +1 = sud, -1 = nord.
 const LOT_ORDER: Array[Vector2i] = [
@@ -44,16 +44,16 @@ const LOT_ORDER: Array[Vector2i] = [
 	Vector2i(0, -1), Vector2i(1, 1), Vector2i(2, -1), Vector2i(3, 1),
 ]
 ## Le due traverse (§3.1): dove incrociano la strada e quanto sono larghe.
-const COMICS_STREET_X := 59.0
-const GALLERY_X := 105.0
-const CROSS_STREET_WIDTH := 4.0
+const COMICS_STREET_X := 62.0
+const GALLERY_X := 114.0
+const CROSS_STREET_WIDTH := 10.0
 ## Il cancello della villa, in fondo alla strada, e la collinetta dietro.
-const GATE_X := 110.0
-const HILL_START := 111.5
+const GATE_X := 122.0
+const HILL_START := 123.5
 const HILL_SLOPE := 15.5
-const HILL_END := 175.0
+const HILL_END := 187.0
 const HILL_HEIGHT := 8.0
-const VILLA_X := 140.0
+const VILLA_X := 152.0
 const VILLA_SIZE := Vector3(16, 7, 12)
 ## Fin dove arriva la città: edifici in fondo ai lotti e oltre il tuo negozio.
 const BACK_Z := STREET_HALF + LOT_DEPTH
@@ -67,12 +67,25 @@ const HOME_SOUTH_GAP := 4.0
 ## La Ferramenta Industriale, di fronte (§6.3): per ora chiusa e al buio.
 const HARDWARE_SIZE := Vector2(16, 12)
 ## I commessi ragionano nel negozio dove sei e in quelli accanto: quelli entro questa
-## distanza lungo la strada (la stessa fila sull'altro lato e le file vicine).
-const ACTIVE_SPAN := 26.0
-## L'aspetto (§12.6): il cartello dei lotti vuoti; il fondale fisso viene dal tema (`CityTheme`). Le misure qui sopra sono
+## distanza lungo la strada (la stessa fila sull'altro lato e le file vicine, anche di là da un incrocio).
+const ACTIVE_SPAN := 31.0
+## Le palazzine: ogni lotto ne riempie il suo tratto di strada, metà dei 2 m che lo separano dai
+## vicini compresa; sulla strada vanno dal muro a ovest al cancello.
+const LOT_REACH := 11.0
+## Quanto sono alti da fuori un negozio e il Megastore, che ha due piani: sopra ci vanno i piani
+## delle palazzine, un filo sopra la facciata per non toccare il soffitto. Lo stesso per il tuo negozio
+## e la Ferramenta, tetto compreso. Un test li controlla.
+const MEGASTORE_LEVEL := 6
+const SHOP_TOP := 3.02
+const MEGASTORE_TOP := 6.62
+const YOUR_SHOP_TOP := 3.7
+const YOUR_SHOP_OUTER := 12.4
+const HARDWARE_TOP := 5.2
+## Le palazzine accanto al cancello arrivano fino in fondo ai lotti: di fianco guardano la collina.
+const GATE_HOUSES_DEPTH := LOT_DEPTH
+## L'aspetto (§12.6): il fondale fisso viene dal tema (`CityTheme`). Le misure qui sopra sono
 ## la pianta della città (minimappa, lotti, distanze di §3.1); un test controlla che il
 ## fondale le rispetti.
-const FOR_RENT_SCENE := preload("res://scenes/city/visual/for_rent_sign.tscn")
 const FAIR_FRONT_SCENE := preload("res://scenes/city/visual/fair_front.tscn")
 
 ## Un salto nella prossima città è deciso: `next` è già alla sua prima mattina, e questa scena ha finito
@@ -89,8 +102,8 @@ var shops: Array[Shop] = []
 var fair: Shop
 ## Le due nuove vie, nell'ordine di `Run.CrossStreets`.
 var cross_streets: Array[CrossStreet] = []
-## I cartelli Affittasi dei lotti vuoti, per lotto.
-var _for_rent := {}
+## Le palazzine di ogni lotto: tutto il lotto se è senza negozio, i lati e sopra se ce l'ha.
+var houses := {}
 var _lots: Node3D
 var villa: StaticBody3D
 ## Il cancello col termometro e l'agente immobiliare.
@@ -161,6 +174,7 @@ func setup(p_run: Run) -> void:
 	_build_cross_streets()
 	_build_your_shop()
 	_build_statue()
+	_build_street_houses()
 	_build_lots()
 	_build_minimap()
 	_build_day_cycle()
@@ -814,6 +828,48 @@ static func lot_inward(lot: int) -> Vector3:
 	return Vector3(0, 0, LOT_ORDER[lot - 1].y)
 
 
+## Il tratto di facciata che il lotto `lot` riempie di negozio e palazzine, in metri dal suo centro
+## lungo la +X del lotto (`lot_basis`): arriva a quello dei vicini, agli imbocchi delle traverse e, in
+## fondo alla Galleria, alle palazzine della piazza.
+static func lot_span(lot: int) -> Vector2:
+	var front := lot_front(lot)
+	var along := lot_basis(lot).x
+	var center := 0.0
+	var ends := Vector2.ZERO
+	if lot > lot_count():
+		center = absf(front.z)
+		ends = CrossStreet.lot_ends(lot_street(lot), _cross_lot(lot))
+		along *= signf(front.z)
+	else:
+		center = front.x
+		var column := LOT_ORDER[lot - 1].x
+		ends = Vector2(center - LOT_REACH, center + LOT_REACH)
+		# Tra la seconda e la terza fila c'è posto per la Via delle fumetterie: sull'altro lato si riempie.
+		if column > 0:
+			ends.x = (LOT_COLUMNS[column - 1] + center) / 2.0
+		if column < LOT_COLUMNS.size() - 1:
+			ends.y = (center + LOT_COLUMNS[column + 1]) / 2.0
+		for street in CrossStreet.X.size():
+			if CrossStreet.SIDE[street] == signf(front.z):
+				var mouth := CrossStreet.X[street]
+				if mouth > center:
+					ends.y = minf(ends.y, mouth - CROSS_STREET_WIDTH / 2.0)
+				else:
+					ends.x = maxf(ends.x, mouth + CROSS_STREET_WIDTH / 2.0)
+	ends -= Vector2.ONE * center
+	return ends if along.x + along.z > 0.0 else Vector2(-ends.y, -ends.x)
+
+
+## Com'è girato il lotto `lot`: +Z verso la via, +X lungo la facciata.
+static func lot_basis(lot: int) -> Basis:
+	return facing(lot_inward(lot))
+
+
+## Quanto è alto da fuori un negozio di livello `level`.
+static func shop_top(level: int) -> float:
+	return MEGASTORE_TOP if level >= MEGASTORE_LEVEL else SHOP_TOP
+
+
 ## In quale traversa sta il lotto `lot` (`Run.CrossStreets`); -1 sulla strada principale.
 static func lot_street(lot: int) -> int:
 	@warning_ignore("integer_division")
@@ -842,11 +898,11 @@ static func street_at(point: Vector3) -> int:
 ## lotto, con la facciata (il suo +Z) sul marciapiede e verso la strada.
 static func lot_transform(lot: int, size: Vector2) -> Transform3D:
 	var inward := lot_inward(lot)
-	return Transform3D(_facing(inward), lot_front(lot) + inward * (size.y / 2.0 + Shop.WALL_THICKNESS))
+	return Transform3D(facing(inward), lot_front(lot) + inward * (size.y / 2.0 + Shop.WALL_THICKNESS))
 
 
 ## Girato con le spalle (-Z) verso `inward`: la facciata guarda la via.
-static func _facing(inward: Vector3) -> Basis:
+static func facing(inward: Vector3) -> Basis:
 	return Basis(Vector3.UP, atan2(-inward.x, -inward.z))
 
 
@@ -922,7 +978,7 @@ func _build_lots() -> void:
 		if lot - 1 < run.shops.size():
 			_build_shop(lot - 1)
 		else:
-			_for_rent_sign(_lots, lot)
+			_build_houses(lot)
 	_sync_fair()
 
 
@@ -948,7 +1004,70 @@ func _build_shop(i: int) -> void:
 		front.name = "Front"
 		shop.add_child(front)
 		front.setup(shop, _cross_lot(i + 1))
+	Palazzine.spare_lamps(shop)
+	_build_houses(i + 1)
 	_show_lots()
+
+
+## Le palazzine del lotto `lot`, al posto di quelle di prima: tutto il lotto se è senza negozio, se no
+## quello che il negozio lascia libero ai lati, sempre meno salendo di livello, e i piani sopra.
+func _build_houses(lot: int) -> void:
+	if houses.has(lot):
+		_lots.remove_child(houses[lot])
+		(houses[lot] as Node).queue_free()
+	var span := lot_span(lot)
+	var fill := Palazzine.new(theme, lot)
+	fill.name = "Houses%d" % lot
+	fill.transform = Transform3D(lot_basis(lot), lot_front(lot))
+	# Nella Galleria tutte alte uguali, senza gronde: ci si appoggia il tetto di vetro.
+	var gallery := lot_street(lot) == Run.CrossStreets.GALLERY
+	fill.balconies = not gallery
+	if lot <= shops.size():
+		var data := shops[lot - 1].data
+		var storeys := 1 if data.level >= MEGASTORE_LEVEL else 2 if gallery else 1 + lot % 3
+		fill.around_shop(span.x, span.y, data.size.x + 2.0 * Shop.WALL_THICKNESS, shop_top(data.level),
+				storeys, gallery)
+	else:
+		fill.row(span.x, span.y, Vector2i(3, 3) if gallery else Vector2i(2, 3), gallery)
+	houses[lot] = fill
+	_lots.add_child(fill.finish())
+
+
+## Le palazzine che non cambiano mai: attorno al tuo negozio e alla Ferramenta, in fondo a ovest e
+## accanto al cancello.
+func _build_street_houses() -> void:
+	var parent := Node3D.new()
+	parent.name = "StreetHouses"
+	add_child(parent)
+	var first_lot := LOT_COLUMNS[0] - LOT_REACH
+	var last_lot := LOT_COLUMNS[-1] + LOT_REACH
+	var north := _house_row(parent, "North", Vector3(0, 0, -STREET_HALF), Vector3.FORWARD)
+	var store := HARDWARE_SIZE.x / 2.0
+	north.row(WEST_X, -store)
+	north.above(-store, store, HARDWARE_TOP)
+	north.row(store, first_lot)
+	north.row(last_lot, GATE_X, Vector2i(2, 2), false, GATE_HOUSES_DEPTH)
+	north.finish()
+	# Il lato sud guarda dall'altra parte: qui +X è l'ovest.
+	var south := _house_row(parent, "South", Vector3(0, 0, STREET_HALF), Vector3.BACK)
+	var home := YOUR_SHOP_OUTER / 2.0
+	south.row(-GATE_X, -CrossStreet.X[Run.CrossStreets.GALLERY] - CROSS_STREET_WIDTH / 2.0, Vector2i(2, 2), false,
+			GATE_HOUSES_DEPTH)
+	south.row(-first_lot, -home)
+	south.above(-home, home, YOUR_SHOP_TOP)
+	south.row(home, -WEST_X)
+	south.finish()
+	# Un velo di facciate davanti al palazzo che chiude la strada a ovest.
+	_house_row(parent, "West", Vector3(WEST_X + 0.1, 0, 0), Vector3.LEFT) \
+			.cover(-STREET_HALF, STREET_HALF).finish()
+
+
+func _house_row(parent: Node3D, row_name: String, at: Vector3, inward: Vector3) -> Palazzine:
+	var out := Palazzine.new(theme, row_name.hash())
+	out.name = row_name
+	out.transform = Transform3D(facing(inward), at)
+	parent.add_child(out)
+	return out
 
 
 ## La domenica mattina il tendone è in piazza, il lunedì mattina non c'è più (§7.1). Al suo posto resta
@@ -982,7 +1101,7 @@ func _build_cross_streets() -> void:
 		var street := CrossStreet.new()
 		street.name = "CrossStreet%d" % which
 		add_child(street)
-		street.setup(run, which)
+		street.setup(run, which, theme)
 		cross_streets.append(street)
 
 
@@ -1008,43 +1127,25 @@ func _show_lots() -> void:
 		for lot in range(first, first + CrossStreet.LOTS):
 			if lot <= shops.size():
 				shops[lot - 1].visible = seen
-			elif _for_rent.has(lot):
-				(_for_rent[lot] as Node3D).visible = seen
+			if houses.has(lot):
+				(houses[lot] as Node3D).visible = seen
 		if fair != null and street.which == Run.CrossStreets.GALLERY:
 			fair.visible = seen
 
 
-## Rimette in pari i lotti col Run: i negozi nuovi al posto del loro cartello Affittasi, quelli
-## saliti di livello rifatti più grandi (succede di sera, a negozi chiusi e senza nessuno dentro).
+## Rimette in pari i lotti col Run: i negozi nuovi al posto delle palazzine del loro lotto, quelli
+## saliti di livello rifatti più grandi, con le palazzine ai lati più strette (succede di sera, a negozi chiusi e senza nessuno dentro).
 func _sync_lots() -> void:
 	if run == null or _lots == null:
 		return
 	var changed := false
 	for i in mini(run.shops.size(), all_lots()):
-		if i >= shops.size():
-			var sign: Node3D = _for_rent.get(i + 1)
-			if sign != null:
-				_for_rent.erase(i + 1)
-				sign.queue_free()
-			_build_shop(i)
-			changed = true
-		elif shops[i].data != run.shops[i].data:
+		if i >= shops.size() or shops[i].data != run.shops[i].data:
 			_build_shop(i)
 			changed = true
 	# La minimappa ridisegna i lotti.
 	if changed and minimap != null:
 		minimap.setup(self)
-
-
-## Il cartello "Affittasi" (`for_rent_sign.tscn`), all'ingresso del lotto vuoto, girato verso
-## la strada.
-func _for_rent_sign(parent: Node3D, lot: int) -> void:
-	var inward := lot_inward(lot)
-	var board: Node3D = FOR_RENT_SCENE.instantiate()
-	board.name = "ForRent%d" % lot
-	board.transform = Transform3D(_facing(inward), lot_front(lot) + inward * 1.5)
-	parent.add_child(board)
-	_for_rent[lot] = board
 
 
 ## Il fondale fisso del tema della città (`city_scenery.tscn` nella prima, nelle coordinate della città): terreno e strada, la
@@ -1069,6 +1170,8 @@ func _build_scenery() -> void:
 	hardware.name = "Hardware"
 	add_child(hardware)
 	hardware.setup(run, scenery.get_node("HardwareStore"))
+	Palazzine.spare_lamps(hardware)
+	Palazzine.spare_lamps(scenery.get_node("HardwareStore"))
 	# Al bancone della Ferramenta il tablet si apre sulla sua scheda, coi prezzi da bancone.
 	hardware.counter_used.connect(func() -> void: open_tablet(Tablet.Tab.HARDWARE, true))
 
@@ -1125,6 +1228,7 @@ func _build_your_shop() -> void:
 	your_shop = home
 	home.backroom_changed.connect(_make_room_for_backroom)
 	_make_room_for_backroom()
+	Palazzine.spare_lamps(home)
 
 
 ## Corriere e droni, per strada con te.

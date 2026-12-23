@@ -36,15 +36,15 @@ Negli script usa `pipeline.material("wood_light")` (o passa il nome a `rbox`): c
 | Vernice | `paint_cream` (cornici, bordi), `paint_wainscot` (boiserie) |
 | Metallo | `metal_steel`, `metal_gold`, `metal_brass`, `metal_copper` |
 | Stagnola | `foil` (bianca: il colore è quello di vertice o d'istanza della `MultiMesh`) |
-| Vetro | `glass` (trasparente), `glass_glow` (lampade, leggermente emissivo) |
+| Vetro | `glass` (trasparente), `glass_glow` (lampade, leggermente emissivo), `window_pane` (finestre delle palazzine, opaco) |
 | Carta | `paper_cream`, `paper_white` |
 | Gomma | `rubber_dark` |
 | Emissivo | `emissive_warm` (lampadine), `emissive_screen` (schermi) |
 | Intonaco | `plaster_warm` (muri), `plaster_ceiling` (soffitti) |
-| Intonaco (facciate delle altre città) | `plaster_white`, `plaster_sky`, `plaster_coral`, `plaster_mint`, `plaster_sun` |
+| Intonaco (facciate delle altre città) | `plaster_white`, `plaster_sky`, `plaster_coral`, `plaster_mint`, `plaster_sun`; per le palazzine anche `plaster_ochre`, `plaster_rose` |
 | Pietra e roccia | `stone_grey`, `stone_dark`, `stone_white`, `rock_grey` |
 | Terreno e acqua (altre città) | `sand_light`, `grass_alpine`, `snow_white`, `water_sea`, `water_lagoon` |
-| Piante e tetti (altre città) | `fir_green`, `palm_green`, `thatch_straw`, `roof_slate`, `wood_bleached` |
+| Piante e tetti (altre città) | `fir_green`, `palm_green`, `thatch_straw`, `roof_slate`, `roof_terracotta`, `wood_bleached` |
 | Pelle | `skin` (uno `ShaderMaterial` che dipinge anche la faccia, vedi "Pelle e faccia") |
 | Plastica (creature) | `plastic_white` (occhi, denti), `plastic_mouth` (interno della bocca), `plastic_pink` (lingua) |
 | **Creature** | `creature_body`, `creature_belly`, `creature_shade`, `creature_accent`, `creature_stage`, `creature_stage_top`, `creature_backdrop`, `creature_backdrop_dark` (sfondi dei set): i colori vengono dai parametri d'istanza, vedi "Creature delle carte" |
@@ -146,6 +146,14 @@ Le parti proprie dei set della prima città (SPEC §7.2) sono in `models/set_par
 - **Accessori:** origine sulla cima della testa (il vuoto `body_<n>_Top`), larghi al più ~1,1 m così non si incastrano con le corna. Ognuno sta nei triangoli che avanzano alla creatura più pesante (3.000 in tutto): lo script si ferma se uno li supera.
 - **Sfondi:** origine al centro della pedana; il muro sta a +Y 3,2 m e tutto resta tra x ±4,5 m e z da −3 a 5 m, cioè quello che inquadrano le carte normali e le Full art. Al più 2.000 triangoli. Muri e pavimenti usano `creature_backdrop` e `creature_backdrop_dark`, che prendono i colori dello sfondo del set.
 - Gli accessori usano i materiali colorati della libreria (`plastic_red`, `plastic_leaf`…), non la palette: un ciuffo di carota resta verde in ogni set.
+
+## Palazzine
+
+`models/palazzine.py` → `assets/models/palazzine.glb`: il kit delle palazzine che riempiono la strada (SPEC §3.1). Ogni pezzo è un oggetto, col numero di metri di facciata nel nome: `ground_<1-8>_<a|b>` (portone e finestre, o bottega chiusa), `storey_<1-8>_<a|b|c>` (persiane, balcone, fioriere), `roof_<1-8>_<pitched|flat>`, più `edge`, `dormer`, `chimney`. Non tutte le larghezze hanno tutte le varianti: i pezzi stretti non hanno balcone né bottega.
+
+- Un pezzo è solo ciò che sporge dal muro (il fronte è −Y, l'origine al centro della base sul filo della facciata); il muro pieno dietro lo fa `scripts/city/palazzine.gd`, che allarga i pezzi di poco per riempire giusto e fonde la fila in una mesh sola.
+- `plaster_warm`, `paint_shop` e `roof_slate` sono segnaposto: il codice ci mette muro, persiane e tetto del tema (`house_walls`, `house_accents`, `house_roofs` in `data/city_themes/`).
+- Le altezze (3,1 m il piano terra, 2,95 m i piani) sono anche costanti di `Palazzine`; un test controlla che coincidano.
 
 ## Modelli esterni
 

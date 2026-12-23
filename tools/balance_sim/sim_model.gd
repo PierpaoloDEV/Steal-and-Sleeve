@@ -29,7 +29,7 @@ const PAUSE_SECONDS := 6.0
 const INSIDE_METERS := 10.0
 ## Gli 8 negozi della strada nell'ordine in cui si riempiono i lotti (`City.LOT_ORDER`), in metri dalla tua
 ## porta: quelli di fronte hanno la strada da attraversare.
-const DISTANCES: Array[float] = [25.0, 62.0, 71.0, 108.0, 40.0, 47.0, 86.0, 93.0]
+const DISTANCES: Array[float] = [25.0, 62.0, 77.0, 114.0, 40.0, 47.0, 92.0, 99.0]
 ## STIMA: minuti di sera per sistemare e comprare, e per aprire a mano, per retrobottega.
 const EVENING_MINUTES: Array[float] = [1.0, 1.3, 1.6, 1.6, 1.5, 1.5]
 const OPENING_MINUTES: Array[float] = [3.0, 3.0, 3.0, 2.5, 1.5, 1.0]
@@ -181,9 +181,9 @@ static func pack_value() -> float:
 static func distance(shop: int) -> float:
 	var out := 0.0
 	if shop == Run.FAIR:
-		out = 160.0
+		out = 169.0
 	else:
-		out = DISTANCES[shop] if shop < DISTANCES.size() else 100.0 if shop < DISTANCES.size() + 6 else 133.0
+		out = DISTANCES[shop] if shop < DISTANCES.size() else 109.0 if shop < DISTANCES.size() + 6 else 142.0
 	return out + INSIDE_METERS
 
 
