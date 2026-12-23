@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/npc/visual/clerk_model.tscn" id="1_clerk"]
+[ext_resource type="Material" path="res://assets/materials/plastic_red.tres" id="2_red"]
+[ext_resource type="Material" path="res://assets/materials/metal_gold.tres" id="3_gold"]
+[ext_resource type="Material" path="res://assets/materials/paper_white.tres" id="4_shirt"]
+
+[sub_resource type="StandardMaterial3D" id="Suit"]
+resource_name = "agent_suit"
+albedo_color = Color(0.2, 0.36, 0.38, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="Mesh_Brim"]
+material = SubResource("Suit")
+top_radius = 0.5
+bottom_radius = 0.52
+height = 0.05
+
+[sub_resource type="CylinderMesh" id="Mesh_Crown"]
+material = SubResource("Suit")
+top_radius = 0.29
+bottom_radius = 0.36
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="Mesh_Band"]
+material = ExtResource("2_red")
+top_radius = 0.36
+bottom_radius = 0.37
+height = 0.07
+
+[sub_resource type="BoxMesh" id="Mesh_Tie"]
+material = ExtResource("2_red")
+size = Vector3(0.09, 0.34, 0.025)
+
+[sub_resource type="BoxMesh" id="Mesh_Knot"]
+material = ExtResource("2_red")
+size = Vector3(0.11, 0.07, 0.035)
+
+[sub_resource type="BoxMesh" id="Mesh_Badge"]
+material = ExtResource("3_gold")
+size = Vector3(0.12, 0.05, 0.02)
+
+[node name="AgentModel" instance=ExtResource("1_clerk")]
+editor_description = "L'agente immobiliare del cancello (SPEC §2.1), a terra, guarda verso -Z: il modello del commesso in giacca, cravatta rossa e cappello a tesa larga. Stessi nodi col nome fisso di clerk_model.tscn."
+
+[node name="clerk" parent="Model/armature/Skeleton3D" index="0"]
+surface_material_override/2 = SubResource("Suit")
+surface_material_override/3 = SubResource("Suit")
+surface_material_override/4 = ExtResource("4_shirt")
+surface_material_override/5 = ExtResource("3_gold")
+
+[node name="Hat" type="BoneAttachment3D" parent="Model/armature/Skeleton3D"]
+bone_name = "head"
+bone_idx = 3
+
+[node name="Brim" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Hat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0.03)
+mesh = SubResource("Mesh_Brim")
+
+[node name="Crown" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Hat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, -0.01)
+mesh = SubResource("Mesh_Crown")
+
+[node name="Band" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Hat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, -0.01)
+mesh = SubResource("Mesh_Band")
+
+[node name="Chest" type="BoneAttachment3D" parent="Model/armature/Skeleton3D"]
+bone_name = "spine"
+bone_idx = 2
+
+[node name="Tie" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0.29)
+mesh = SubResource("Mesh_Tie")
+
+[node name="Knot" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0.27)
+mesh = SubResource("Mesh_Knot")
+
+[node name="Badge" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.2, 0.27)
+mesh = SubResource("Mesh_Badge")
+
+[node name="Bubble" type="Label3D" parent="."]
+editor_description = "Quello che sta dicendo, sopra la testa: lo scrive il codice."
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+pixel_size = 0.003
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.98, 0.9, 1)
+outline_size = 18
+font_size = 56
+autowrap_mode = 2
+width = 700.0
+vertical_alignment = 2
+
+[editable path="Model"]

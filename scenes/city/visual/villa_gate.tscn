@@ -1,0 +1,289 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/metal_gold.tres" id="1_pxxyb"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/villa/fence0.res" id="2_bgt65"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/villa/leaf0.res" id="3_f21gk"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/villa/fence1.res" id="4_ashus"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/villa/leaf1.res" id="5_lcsda"]
+[ext_resource type="Material" path="res://assets/materials/plastic_red.tres" id="6_1etr4"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/villa/thermometer.res" id="7_o8cfj"]
+[ext_resource type="Material" path="res://assets/materials/wood_dark.tres" id="8_vqfeq"]
+[ext_resource type="Material" path="res://assets/materials/paper_white.tres" id="9_bejjr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wftuu"]
+albedo_color = Color(0.86, 0.8, 0.7, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_ehphh"]
+material = SubResource("StandardMaterial3D_wftuu")
+size = Vector3(0.8, 3.2, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uvym5"]
+size = Vector3(0.8, 3.2, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yypd5"]
+material = SubResource("StandardMaterial3D_wftuu")
+size = Vector3(0.55, 3, 0.55)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fwmxg"]
+size = Vector3(0.55, 3, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sdq37"]
+material = SubResource("StandardMaterial3D_wftuu")
+size = Vector3(0.75, 0.14, 0.75)
+
+[sub_resource type="SphereMesh" id="SphereMesh_hxam0"]
+material = ExtResource("1_pxxyb")
+radius = 0.25
+height = 0.5
+radial_segments = 16
+rings = 8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8u0h1"]
+size = Vector3(0.1, 2.5, 3.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k4f75"]
+size = Vector3(0.1, 2.6, 2.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wcfe6"]
+material = SubResource("StandardMaterial3D_wftuu")
+size = Vector3(0.8, 3.2, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g6d44"]
+size = Vector3(0.8, 3.2, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3t6mh"]
+material = SubResource("StandardMaterial3D_wftuu")
+size = Vector3(0.55, 3, 0.55)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gvwqg"]
+size = Vector3(0.55, 3, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pji86"]
+material = SubResource("StandardMaterial3D_wftuu")
+size = Vector3(0.75, 0.14, 0.75)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ugvnf"]
+material = ExtResource("1_pxxyb")
+radius = 0.25
+height = 0.5
+radial_segments = 16
+rings = 8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nwniq"]
+size = Vector3(0.1, 2.5, 3.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n2evn"]
+size = Vector3(0.1, 2.6, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1wycd"]
+size = Vector3(2.2, 3.8, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8ywu6"]
+material = ExtResource("6_1etr4")
+size = Vector3(0.26, 1.86, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_k7cva"]
+material = ExtResource("8_vqfeq")
+size = Vector3(1.1, 0.75, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_blcwb"]
+material = ExtResource("9_bejjr")
+size = Vector3(0.98, 0.63, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nh8oq"]
+material = ExtResource("8_vqfeq")
+size = Vector3(0.05, 1, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_evj2p"]
+material = ExtResource("8_vqfeq")
+size = Vector3(0.05, 1, 0.05)
+
+[node name="Gate" type="Node3D" unique_id=1409663215]
+editor_description = "Il cancello della villa (SPEC §2.1): l'origine è a terra in mezzo alla strada, il lato della strada guarda -X. Due ante che si aprono, il cartellone a termometro, il posto dell'agente e il suo cartello di giorno."
+
+[node name="Pillar" type="StaticBody3D" parent="." unique_id=441965112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -7.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Pillar" unique_id=2130744968]
+mesh = SubResource("BoxMesh_ehphh")
+
+[node name="Shape" type="CollisionShape3D" parent="Pillar" unique_id=69748237]
+shape = SubResource("BoxShape3D_uvym5")
+
+[node name="Post0" type="StaticBody3D" parent="." unique_id=1917872935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2.55)
+
+[node name="Mesh" type="MeshInstance3D" parent="Post0" unique_id=324233331]
+mesh = SubResource("BoxMesh_yypd5")
+
+[node name="Shape" type="CollisionShape3D" parent="Post0" unique_id=567097416]
+shape = SubResource("BoxShape3D_fwmxg")
+
+[node name="Cap0" type="MeshInstance3D" parent="." unique_id=922823820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, -2.55)
+mesh = SubResource("BoxMesh_sdq37")
+
+[node name="Ball0" type="MeshInstance3D" parent="." unique_id=632101406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.35, -2.55)
+mesh = SubResource("SphereMesh_hxam0")
+
+[node name="Fence0" type="StaticBody3D" parent="." unique_id=2094487000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.76)
+
+[node name="Shape" type="CollisionShape3D" parent="Fence0" unique_id=1006193834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("BoxShape3D_8u0h1")
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence0" unique_id=1253892858]
+mesh = ExtResource("2_bgt65")
+
+[node name="LeafLeft" type="StaticBody3D" parent="." unique_id=2049858714]
+editor_description = "Un'anta del cancello: gira attorno alla sua origine, sul cardine."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.27)
+
+[node name="Shape" type="CollisionShape3D" parent="LeafLeft" unique_id=622859533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 1.12)
+shape = SubResource("BoxShape3D_k4f75")
+
+[node name="Mesh" type="MeshInstance3D" parent="LeafLeft" unique_id=1041171742]
+mesh = ExtResource("3_f21gk")
+
+[node name="Pillar2" type="StaticBody3D" parent="." unique_id=1598630991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 7.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Pillar2" unique_id=168214337]
+mesh = SubResource("BoxMesh_wcfe6")
+
+[node name="Shape" type="CollisionShape3D" parent="Pillar2" unique_id=490844795]
+shape = SubResource("BoxShape3D_g6d44")
+
+[node name="Post1" type="StaticBody3D" parent="." unique_id=2059343812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 2.55)
+
+[node name="Mesh" type="MeshInstance3D" parent="Post1" unique_id=1309923829]
+mesh = SubResource("BoxMesh_3t6mh")
+
+[node name="Shape" type="CollisionShape3D" parent="Post1" unique_id=95829656]
+shape = SubResource("BoxShape3D_gvwqg")
+
+[node name="Cap1" type="MeshInstance3D" parent="." unique_id=2005880278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, 2.55)
+mesh = SubResource("BoxMesh_pji86")
+
+[node name="Ball1" type="MeshInstance3D" parent="." unique_id=1334429048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.35, 2.55)
+mesh = SubResource("SphereMesh_ugvnf")
+
+[node name="Fence1" type="StaticBody3D" parent="." unique_id=405769779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.76)
+
+[node name="Shape" type="CollisionShape3D" parent="Fence1" unique_id=234815879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("BoxShape3D_nwniq")
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence1" unique_id=577389428]
+mesh = ExtResource("4_ashus")
+
+[node name="LeafRight" type="StaticBody3D" parent="." unique_id=364196785]
+editor_description = "Un'anta del cancello: gira attorno alla sua origine, sul cardine."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.27)
+
+[node name="Shape" type="CollisionShape3D" parent="LeafRight" unique_id=131542032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -1.12)
+shape = SubResource("BoxShape3D_n2evn")
+
+[node name="Mesh" type="MeshInstance3D" parent="LeafRight" unique_id=1024623078]
+mesh = ExtResource("5_lcsda")
+
+[node name="Thermometer" type="StaticBody3D" parent="." unique_id=1974769822]
+editor_description = "Il cartellone a termometro, con la percentuale del prezzo che hai."
+transform = Transform3D(0.43496555, 0, -0.90044713, 0, 1, 0, 0.90044713, 0, 0.43496555, -1.7, 0, -4.7)
+
+[node name="Shape" type="CollisionShape3D" parent="Thermometer" unique_id=1104230018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+shape = SubResource("BoxShape3D_1wycd")
+
+[node name="Title" type="Label3D" parent="Thermometer" unique_id=471261004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.42, 0.08)
+pixel_size = 0.0034
+modulate = Color(0.2, 0.17, 0.14, 1)
+text = "TABLET_VILLA"
+font_size = 110
+outline_size = 0
+
+[node name="Price" type="Label3D" parent="Thermometer" unique_id=4477573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0.08)
+pixel_size = 0.0032
+modulate = Color(0.75, 0.12, 0.1, 1)
+text = "60 M €"
+font_size = 64
+outline_size = 0
+
+[node name="Fill" type="Node3D" parent="Thermometer" unique_id=1002219553]
+editor_description = "La colonnina rossa: il codice la allunga in altezza da 0 a 1."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.05, 0.11)
+
+[node name="Mesh" type="MeshInstance3D" parent="Thermometer/Fill" unique_id=193264481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, 0)
+mesh = SubResource("BoxMesh_8ywu6")
+
+[node name="Percent" type="Label3D" parent="Thermometer" unique_id=1545163749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 2.1, 0.08)
+pixel_size = 0.0033
+modulate = Color(0.2, 0.17, 0.14, 1)
+text = "0,0%"
+font_size = 112
+outline_size = 0
+
+[node name="Hint" type="Label3D" parent="Thermometer" unique_id=128886768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.72, 0.08)
+pixel_size = 0.0032
+modulate = Color(0.2, 0.17, 0.14, 1)
+text = "GATE_PERCENT_HINT"
+font_size = 50
+outline_size = 0
+vertical_alignment = 0
+autowrap_mode = 3
+width = 290.0
+
+[node name="PopSpot" type="Marker3D" parent="Thermometer" unique_id=1143533952]
+editor_description = "Da dove scoppia il termometro alla festa."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 3.1, 0.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Thermometer" unique_id=715939221]
+mesh = ExtResource("7_o8cfj")
+
+[node name="AgentSpot" type="Marker3D" parent="." unique_id=1238762725]
+editor_description = "Dove sta l'agente immobiliare: il suo -Z guarda la strada."
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 0, 3.7)
+
+[node name="EveningSign" type="Node3D" parent="." unique_id=1531071337]
+editor_description = "Il cartello dell'agente, solo di giorno: Torno stasera."
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.35, 0, 5.1)
+
+[node name="Board" type="MeshInstance3D" parent="EveningSign" unique_id=536090907]
+transform = Transform3D(1, 0, 0, 0, 0.99280864, 0.119712204, 0, -0.119712204, 0.99280864, 0, 1, 0)
+mesh = SubResource("BoxMesh_k7cva")
+
+[node name="Paper" type="MeshInstance3D" parent="EveningSign" unique_id=308713675]
+transform = Transform3D(1, 0, 0, 0, 0.99280864, 0.119712204, 0, -0.119712204, 0.99280864, 0, 1, 0.035)
+mesh = SubResource("BoxMesh_blcwb")
+
+[node name="Leg0" type="MeshInstance3D" parent="EveningSign" unique_id=1005029474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.5, -0.05)
+mesh = SubResource("BoxMesh_nh8oq")
+
+[node name="Leg1" type="MeshInstance3D" parent="EveningSign" unique_id=1109365403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.5, -0.05)
+mesh = SubResource("BoxMesh_evj2p")
+
+[node name="Words" type="Label3D" parent="EveningSign" unique_id=1097852173]
+transform = Transform3D(1, 0, 0, 0, 0.99280864, 0.119712204, 0, -0.119712204, 0.99280864, 0, 1, 0.055)
+pixel_size = 0.0026
+modulate = Color(0.75, 0.12, 0.1, 1)
+text = "AGENT_BACK_TONIGHT"
+font_size = 72
+outline_size = 0
+autowrap_mode = 3
+width = 350.0

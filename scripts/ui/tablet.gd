@@ -336,9 +336,16 @@ func _refresh_header() -> void:
 		_backroom_bar.value = 1.0
 		_expand.visible = false
 	_villa_bar.value = run.villa_fraction()
-	var percent := ("%.1f%%" % (run.villa_fraction() * 100.0)).replace(".", ",")
-	_villa.text = tr("TABLET_VILLA_PROGRESS") % [percent, compact_money(Run.VILLA_PRICE)]
+	if run.owns_villa():
+		_villa.text = tr("VILLA_SOLD")
+	else:
+		_villa.text = tr("TABLET_VILLA_PROGRESS") % [villa_percent(run), compact_money(Run.VILLA_PRICE)]
 	_day_notice.visible = not run.is_evening()
+
+
+## La percentuale del prezzo della villa come si legge su tablet e termometro: "12,3%".
+static func villa_percent(of_run: Run) -> String:
+	return ("%.1f%%" % (floorf(of_run.villa_fraction() * 1000.0) / 10.0)).replace(".", ",")
 
 
 func _clear_list() -> void:

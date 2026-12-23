@@ -112,6 +112,7 @@ var _album: Album
 var _filed: Array[Card] = []
 var _completed: Array[String] = []
 var _market: Market
+var _stats: CityStats
 var _fleet: Fleet
 var _shop: YourShopSales
 var _duplicator: Duplicator
@@ -125,12 +126,13 @@ var _line_rate := LINE_RATE * FINE
 ## set che hanno completato in `completed`. Gli adesivi sul prezzo guardano `market`. I Nastri
 ## al veicolo caricano `fleet`. I Duplicatori lavorano come dice `duplicator`; senza, non
 ## prendono carte. I bracci meccanici sono al tier `arm_tier` (0 = Mk1), e bracci e linee hanno
-## `overclock` livelli di Overclock. Gli Alimentatori espositori riempiono `shop`.
+## `overclock` livelli di Overclock. Gli Alimentatori espositori riempiono `shop`. Le carte che escono
+## dalle bustine si segnano in `stats`.
 static func advance(layout: BackroomLayout, deposit: Array[Pack], unpackers: int,
 		speed_tier: int, album: Album = null, filed: Array[Card] = [],
 		completed: Array[String] = [], market: Market = null, fleet: Fleet = null,
 		duplicator: Duplicator = null, arm_tier := 0, overclock := 0,
-		shop: YourShopSales = null) -> void:
+		shop: YourShopSales = null, stats: CityStats = null) -> void:
 	if layout.pieces.is_empty():
 		return
 	var sim := BackroomSim.new()
@@ -138,6 +140,7 @@ static func advance(layout: BackroomLayout, deposit: Array[Pack], unpackers: int
 	sim._market = market
 	sim._fleet = fleet
 	sim._shop = shop
+	sim._stats = stats
 	sim._duplicator = duplicator
 	sim._deposit = deposit
 	sim._rate = unpack_rate(speed_tier)
@@ -544,6 +547,8 @@ func _work(piece: BackroomLayout.Piece) -> void:
 	piece.goods.clear()
 	piece.work = 0
 	piece.stuck = false
+	if _stats != null:
+		_stats.found(pack.cards)
 	for card in pack.cards:
 		piece.goods.append(Goods.of_card(card))
 
@@ -581,9 +586,11 @@ func _work_line(piece: BackroomLayout.Piece) -> void:
 
 
 ## La bustina al posto `at` dentro `piece` diventa le sue carte.
-static func _open(piece: BackroomLayout.Piece, at: int) -> void:
+func _open(piece: BackroomLayout.Piece, at: int) -> void:
 	var pack: Pack = piece.goods[at].pack
 	piece.goods.remove_at(at)
+	if _stats != null:
+		_stats.found(pack.cards)
 	for i in pack.cards.size():
 		piece.goods.insert(at + i, Goods.of_card(pack.cards[i]))
 

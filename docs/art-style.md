@@ -159,7 +159,7 @@ Gli stili Fumetto, Pixel, Neon e Schizzo restano **filtri** sulla foto della cre
 Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visiva** (§12.6 dello SPEC): stessi nomi dei `Marker3D`, stesso ingombro, logica e test non si toccano. ✅ = c'è già un modello o una scena segnaposto da rifare nel nuovo stile.
 
 **Personaggi** (scheletro condiviso, faccia a shader)
-- commesso ✅ (#95, animato, fissa la pipeline), controllore ✅ (il commesso con divisa, cappello e chiavi), clienti (3–4 corpi × colori), membri della Banda, agente immobiliare, il tuo commesso, il corriere in bici e in motorino ✅
+- commesso ✅ (#95, animato, fissa la pipeline), controllore ✅ (il commesso con divisa, cappello e chiavi), clienti (3–4 corpi × colori), membri della Banda, agente immobiliare ✅, il tuo commesso, il corriere in bici e in motorino ✅
 - animazioni comuni fatte in #95: `idle`, `walk`, `phone`, `work` (cassa, scaffale), `surprise`, `shout` ("EHI!"), `grab` (colletto); la testa la gira il codice. Da aggiungere quando servono: spinge fuori, spacchetta al banco
 
 **Negozi da svaligiare** (un kit per livello, 6 livelli)
@@ -170,13 +170,13 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 
 **Città** (un set di esterni per tema: provincia, mare, montagna, tropicale)
 - strada, marciapiedi, lampioni, vicoletti, cartello Affittasi ✅, recinzione "Lavori in corso" ✅, nastro con palloncini ✅
-- edifici di bordo, collinetta e villa ✅ (e yacht, castello, isola per gli altri temi), cancello con agente e cartellone a termometro
+- edifici di bordo, collinetta e villa ✅ (e yacht, castello, isola per gli altri temi), giardino con la piscina di carte ✅, cancello con agente e cartellone a termometro ✅, cartonati della festa ✅
 - Ferramenta Industriale, Via delle fumetterie (facciate piccole e colorate) ✅, Galleria coperta ✅, piazza della Fiera ✅
 - veicoli: pickup, furgone, camion, tir, elicottero, UFO, astronave; drone ✅ e drone cargo ✅
 
 **Il tuo negozio** ✅ (locale e retrobottega, da rifare)
 - Scivolo ✅, Cartello APERTO/CHIUSO ✅, bancone con il tuo commesso, espositori per i clienti, Deposito
-- banco da lavoro, album su leggio, Bacheca con Polaroid e scatola delle foto, Foglietto, Lavagnetta dei traguardi, Mensola dei trofei con i modellini, tablet
+- banco da lavoro, album su leggio, Bacheca con Polaroid e scatola delle foto, Foglietto, Lavagnetta dei traguardi, Mensola dei trofei con i modellini ✅ (villa), tablet
 
 **Retrobottega / magazzino** (a moduli, cresce fino al capannone)
 - kit di pareti e pavimento a piastrelle della griglia per ogni livello, porte, baia di carico

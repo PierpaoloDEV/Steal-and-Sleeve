@@ -192,6 +192,15 @@ var player_yaw := 0.0
 ## Il primo giorno (§2.2): Foglietto, orologio fermo e Segreta garantita. Solo nelle partite
 ## nuove, e vale solo nella prima città (`first_day_here`); null nei salvataggi di prima.
 var first_day: FirstDay = null
+## Le statistiche di questa città (§2.1), dal primo giorno: finiscono sul Rogito.
+var stats := CityStats.new()
+## I Rogiti degli obiettivi finali comprati (§2.1), uno per città: stanno sulla Mensola dei trofei.
+var deeds: Array[Deed] = []
+## Hai comprato l'obiettivo finale ma non hai ancora scelto uno dei due post-it: rientrando si
+## ritrova il Rogito (§12.5).
+var finale_pending := false
+## I titoli di coda sono già partiti da soli: succede una volta sola (§2.1).
+var credits_seen := false
 
 
 ## Una partita nuova (§3.1): niente soldi e i negozi di partenza in città. Senza `p_seed`
@@ -248,9 +257,10 @@ func begin_day() -> void:
 ## macchinari del retrobottega lavorano in ogni fase (§6.7).
 func advance_tick() -> void:
 	tick_count += 1
+	stats.ticks += 1
 	# Con la Centralina i veicoli partono da soli, di giorno e di sera (§5.3).
 	var earned := fleet.advance_tick(market, has_shipping_hub(), wholesale_bonus())
-	money += earned
+	_earn(earned)
 	vehicle_income_since_report += earned
 	# Finite le bustine sfuse, i macchinari aprono un box alla volta (§3.6).
 	if deposit.is_empty() and not deposit_boxes.is_empty() and BackroomSim.wants_packs(layout):
@@ -259,7 +269,7 @@ func advance_tick() -> void:
 	BackroomSim.advance(layout, deposit, upgrade_level(Upgrades.UNPACKER_ID),
 			upgrade_level(Upgrades.UNPACKER_SPEED_ID), album, collector_filed, completed, market,
 			fleet, duplicator(), upgrade_level(Upgrades.ARM_SPEED_ID),
-			upgrade_level(Upgrades.OVERCLOCK_ID), your_shop)
+			upgrade_level(Upgrades.OVERCLOCK_ID), your_shop, stats)
 	sets_completed_since_report.append_array(completed)
 	collector_completed.append_array(completed)
 	couriers.advance_tick()
@@ -270,7 +280,7 @@ func advance_tick() -> void:
 			if first != null and first.clock_held:
 				return
 			# I clienti entrano solo di giorno, col cartello su APERTO (§5.4).
-			money += your_shop.advance_tick(rng, market)
+			_earn(your_shop.advance_tick(rng, market))
 			ticks_left -= 1
 			gang.advance_tick(self, day_ticks - ticks_left)
 			if ticks_left <= BELL_TICKS:
@@ -288,9 +298,54 @@ func play_seconds() -> int:
 	return tick_count / TickClock.TICKS_PER_SECOND
 
 
-## Quanto manca alla villa, da 0 a 1: i soldi che hai sul suo prezzo (§9.0).
+## Il grossista, i clienti o gli incappucciati pagano `cents` centesimi.
+func _earn(cents: int) -> void:
+	money += cents
+	stats.money_earned += cents
+
+
+## Quanto manca alla villa, da 0 a 1: i soldi che hai sul suo prezzo (§9.0); 1 se è già tua.
 func villa_fraction() -> float:
+	if owns_villa():
+		return 1.0
 	return clampf(float(money) / VILLA_PRICE, 0.0, 1.0)
+
+
+# --- l'obiettivo finale (§2.1) ------------------------------------------------------------
+
+## Se l'obiettivo finale di questa città è già tuo.
+func owns_villa() -> bool:
+	return not deeds.is_empty() and deeds.back().city == city
+
+
+## Se si può comprare la villa adesso: di sera, dopo asta e resoconto, e coi soldi.
+func can_buy_villa() -> bool:
+	return is_evening() and auction == null and report == null and not owns_villa() \
+			and money >= VILLA_PRICE
+
+
+## Compra la villa: si paga e il Rogito si scrive con le statistiche di oggi. Da qui manca solo la
+## scelta tra i due post-it (`finale_pending`). False, senza cambiare niente, se non si può.
+func buy_villa() -> bool:
+	if not can_buy_villa():
+		return false
+	money -= VILLA_PRICE
+	var deed := Deed.new()
+	deed.city = city
+	deed.day = day
+	deed.stats = stats.snapshot()
+	deeds.append(deed)
+	finale_pending = true
+	return true
+
+
+## "Continua in questa città": ti svegli la mattina dopo, un giorno come gli altri. False, senza
+## cambiare niente, se non c'è una scelta da fare.
+func continue_in_city() -> bool:
+	if not finale_pending or not open_shop():
+		return false
+	finale_pending = false
+	return true
 
 
 ## Il giorno della settimana, da 0 (lunedì) a 6 (domenica).
@@ -415,6 +470,9 @@ func _send_down(box_limit: int) -> int:
 			var carried: CarriedBox = boxes[0] if in_hand.is_empty() else in_hand[0]
 			boxes.erase(carried)
 			deposit_boxes.append(carried.box)
+		# Un box rubato conta quando è al sicuro: fuori dal negozio può ancora tornare indietro.
+		if not (deposit_boxes.back() as Box).paid:
+			stats.packs_stolen += Box.PACKS
 		sent += 1
 	packs_home_today += packs
 	boxes_home_today += sent
@@ -429,8 +487,10 @@ func open_box() -> bool:
 	if deposit_boxes.is_empty():
 		return false
 	var box: Box = deposit_boxes.pop_front()
+	var promo := box.promo()
 	deposit.append_array(box.packs())
-	tray.append(box.promo())
+	tray.append(promo)
+	stats.found([promo])
 	return true
 
 
@@ -463,6 +523,7 @@ func open_packs() -> Array[Pack]:
 		deposit.erase(pack)
 		_first_evening_secret(pack)
 		tray.append_array(pack.cards)
+		stats.found(pack.cards)
 	return opened
 
 
@@ -619,7 +680,7 @@ func depart_vehicle(index := -1) -> int:
 	if not can_depart(index):
 		return 0
 	var earned := fleet.depart(fleet.vehicles.find(vehicle_at(index)), market, wholesale_bonus())
-	money += earned
+	_earn(earned)
 	vehicle_income_since_report += earned
 	return earned
 
@@ -1162,6 +1223,7 @@ func steal_pack(shop: int, spot: int) -> bool:
 	if not can_steal(shop, spot):
 		return false
 	pockets.append(shop_at(shop).take(spot))
+	stats.packs_stolen += 1
 	return true
 
 
@@ -1245,6 +1307,7 @@ func open_vortex(shop: int, pack_order: Array[int], box_order: Array[int]) -> Di
 			put_back_key()
 	packs_home_today += packs.size()
 	boxes_home_today += taken_boxes.size()
+	stats.packs_stolen += packs.size() + taken_boxes.size() * Box.PACKS
 	if first_day_here() != null:
 		first_day_here().release_clock()
 	return {"packs": packs, "boxes": taken_boxes}
@@ -1412,6 +1475,7 @@ func ask_box(shop: int) -> bool:
 	var spot := shop_at(shop).first_box()
 	var box := shop_at(shop).take_box(spot)
 	box.paid = true
+	stats.packs_bought += Box.PACKS
 	boxes.append(CarriedBox.new(box, shop, spot))
 	return true
 
@@ -1509,6 +1573,7 @@ func pay_held(shop: int) -> bool:
 	var price := held_price()
 	money -= price
 	spent_at_counter_today += price
+	stats.packs_bought += held_items.size() + unpaid_boxes(shop).size() * Box.PACKS
 	for item in held_items:
 		item.pack.paid = true
 		if pockets_full():
@@ -1597,6 +1662,7 @@ func buy_whole_shelf(shop: int, counts: Array[int]) -> bool:
 			for i in counts[l]:
 				var box := shop_at(shop).take_box(shop_at(shop).first_box())
 				box.paid = true
+				stats.packs_bought += Box.PACKS
 				deposit_boxes.append(box)
 			continue
 		var spots := shop_at(shop).filled_spots_of(lines[l].old)
@@ -1606,6 +1672,7 @@ func buy_whole_shelf(shop: int, counts: Array[int]) -> bool:
 			spots[pick] = spots[i]
 			var pack := shop_at(shop).take(spot)
 			pack.paid = true
+			stats.packs_bought += 1
 			deposit.append(pack)
 	return true
 
@@ -1632,6 +1699,7 @@ func catch_red_handed(shop: int) -> bool:
 	shop_at(shop).add_strike()
 	if shop_at(shop).strikes >= RunShop.MAX_STRIKES:
 		ejections_today += 1
+		stats.ejections += 1
 		_ban(shop)
 	return true
 
@@ -1724,6 +1792,10 @@ func to_dict() -> Dictionary:
 			"yaw": player_yaw,
 		} if has_player_spot else null,
 		"first_day": first_day.to_dict() if first_day != null else null,
+		"stats": stats.to_dict(),
+		"deeds": deeds.map(func(d: Deed) -> Dictionary: return d.to_dict()),
+		"finale_pending": finale_pending,
+		"credits_seen": credits_seen,
 	}
 
 
@@ -1899,6 +1971,7 @@ static func from_dict(source: Variant) -> Run:
 	# né aiuti.
 	if data.optional("first_day") != null:
 		run.first_day = FirstDay.from_reader(data.child(data.optional("first_day")))
+	run._read_finale(data)
 	if data.optional("player") != null:
 		var player := data.child(data.optional("player"))
 		run.remember_player(player.vector3("position"), player.number("yaw"))
@@ -1955,6 +2028,23 @@ func _read_cross_streets(data: SaveReader) -> void:
 	if data.optional("fair") != null:
 		fair = RunShop.from_reader(data.child(data.optional("fair")))
 		fair.shop_name = RunShop.FAIR_NAME
+
+
+## Statistiche e Rogiti di `to_dict`. Sono arrivati dopo: nei salvataggi di prima le statistiche
+## partono da quello che il Run sapeva già, il resto si conta da adesso.
+func _read_finale(data: SaveReader) -> void:
+	if data.optional("stats") == null:
+		stats.ticks = tick_count
+		stats.best_day = best_day_total
+		stats.money_earned = money
+		return
+	stats = CityStats.from_reader(data.child(data.optional("stats")))
+	for item: Variant in data.list("deeds"):
+		deeds.append(Deed.from_reader(data.child(item)))
+	finale_pending = data.boolean("finale_pending")
+	credits_seen = data.boolean("credits_seen")
+	if finale_pending and not (owns_villa() and is_evening()):
+		data.fail()
 
 
 ## La lista `key` se c'è, vuota se manca (salvataggi di prima che esistesse); rovinato se
@@ -2016,7 +2106,7 @@ func close_auction() -> int:
 	if auction == null:
 		return 0
 	var paid := auction.final_price()
-	money += paid
+	_earn(paid)
 	auction = null
 	return paid
 
@@ -2052,5 +2142,6 @@ func _make_report() -> DayReport:
 	if best_day_total > 0 and out.total() > best_day_total:
 		out.total_record_before = best_day_total
 	best_day_total = maxi(best_day_total, out.total())
+	stats.best_day = maxi(stats.best_day, out.total())
 	return out
 

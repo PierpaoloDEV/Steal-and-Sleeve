@@ -296,6 +296,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.6)
 [node name="DecorSpot" type="Marker3D" parent="."]
 editor_description = "Dove si attacca l'arredo dei livelli (your_shop_decor.tscn): l'origine dell'edificio."
 
+[node name="TrophySpot" type="Marker3D" parent="."]
+editor_description = "La Mensola dei trofei (SPEC §2.1), sul muro di mezzo dietro il bancone: il centro del primo ripiano, contro il muro; il suo +Z guarda il locale."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 1.45, -8.2)
+
 [node name="AuctionSpot0" type="Marker3D" parent="."]
 editor_description = "Il primo incappucciato dell'asta illegale (SPEC §5.4), a terra davanti al bancone; il suo -Z guarda il bancone."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 0, -2.95)

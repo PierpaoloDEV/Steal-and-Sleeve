@@ -133,3 +133,10 @@ signal cross_street_opened(street: int)
 ## giorno stesso in cui si è aperta. Lo ascolterà il traguardo "Turista" (§2.4).
 @warning_ignore("unused_signal")
 signal cross_street_visited(street: int, opening_day: bool)
+## L'obiettivo finale della città è comprato (§2.1), al giorno `day`: comincia la festa. Lo
+## ascolteranno i traguardi.
+@warning_ignore("unused_signal")
+signal villa_bought(day: int)
+## Il tuffo nella piscina di carte, alla fine della festa (§2.1): la Polaroid lo ascolterà.
+@warning_ignore("unused_signal")
+signal villa_dived

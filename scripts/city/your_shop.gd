@@ -21,6 +21,8 @@ extends Node3D
 ##   Scaffale sigillati, il tuo commesso al bancone e i clienti che entrano a comprare.
 ## - L'**asta illegale** (§5.4, `AuctionStage`): certe sere, prima del resoconto, tre incappucciati
 ##   si contendono al bancone la carta più cara rimasta in mostra.
+## - La **Mensola dei trofei** (§2.1, `TrophyShelf`), sul muro di mezzo dietro il bancone: modellini
+##   e Rogiti incorniciati degli obiettivi finali.
 ## - Il **Cartello** sulla vetrina (§2): dice APERTO di giorno e CHIUSO dalla chiusura in poi.
 ##   Di sera lo si gira su APERTO, dopo una conferma che chiede la città (`open_requested`).
 ## Di giorno nel tuo negozio si può usare solo lo Scivolo; tutto il resto è della sera e
@@ -62,6 +64,8 @@ var builder: BackroomBuilder
 var floor_shop: YourShopFloor
 ## La scena dell'asta illegale (§5.4).
 var auction_stage: AuctionStage
+## La Mensola dei trofei (§2.1).
+var trophy_shelf: TrophyShelf
 
 var _building: Node3D
 ## Gli angoli opposti dello spazio dentro i muri, nello spazio di questo nodo.
@@ -92,6 +96,7 @@ func setup(p_run: Run) -> void:
 	_build_builder()
 	_build_floor()
 	_build_auction_stage()
+	_build_trophy_shelf()
 	_sync()
 
 
@@ -256,6 +261,14 @@ func _build_auction_stage() -> void:
 	auction_stage.name = "AuctionStage"
 	add_child(auction_stage)
 	auction_stage.setup(_building)
+
+
+func _build_trophy_shelf() -> void:
+	trophy_shelf = TrophyShelf.new()
+	trophy_shelf.name = "TrophyShelf"
+	trophy_shelf.transform = _marker("TrophySpot").transform
+	add_child(trophy_shelf)
+	trophy_shelf.setup(run)
 
 
 ## Recita l'asta illegale di stasera; alla fine `auction_stage` dice `finished`.

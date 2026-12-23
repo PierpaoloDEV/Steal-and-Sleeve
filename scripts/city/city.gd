@@ -16,6 +16,9 @@ extends Node3D
 ## Segue il ciclo della giornata del Run (§2, §3.2): campanella, chiusura, rientro nel tuo
 ## negozio o ritorno a casa a tempo scaduto, asta illegale, resoconto serale, luce del giorno e della sera,
 ## conferma del Cartello.
+## In fondo, di sera, l'agente al cancello vende la villa (`VillaGate`): da lì la festa
+## (`VillaFinale`), il Rogito, i titoli di coda e la scelta (§2.1). Dopo, il cancello resta aperto e
+## vialetto e villa si visitano a piedi.
 ##
 ## Le distanze di §3.1 non stanno tutte insieme sulla pianta (con lotti da 20 m e vicoletti
 ## da 2 m le traverse a 50 e 95 m cadrebbero dentro i lotti): restano esatti i negozi di
@@ -46,8 +49,8 @@ const GALLERY_X := 105.0
 const CROSS_STREET_WIDTH := 4.0
 ## Il cancello della villa, in fondo alla strada, e la collinetta dietro.
 const GATE_X := 110.0
-const HILL_START := 113.0
-const HILL_SLOPE := 7.0
+const HILL_START := 111.5
+const HILL_SLOPE := 15.5
 const HILL_END := 175.0
 const HILL_HEIGHT := 8.0
 const VILLA_X := 140.0
@@ -74,7 +77,7 @@ const FOR_RENT_SCENE := preload("res://scenes/city/visual/for_rent_sign.tscn")
 const FAIR_FRONT_SCENE := preload("res://scenes/city/visual/fair_front.tscn")
 
 ## Le domande del foglietto di conferma.
-enum Asking { OPEN_SHOP, DEPART }
+enum Asking { OPEN_SHOP, DEPART, VILLA }
 
 var run: Run
 ## I negozi del Run, nello stesso ordine: `shops[i]` è il negozio `i` del Run, al lotto i + 1.
@@ -87,7 +90,12 @@ var cross_streets: Array[CrossStreet] = []
 var _for_rent := {}
 var _lots: Node3D
 var villa: StaticBody3D
-var gate: Node3D
+## Il cancello col termometro e l'agente immobiliare.
+var gate: VillaGate
+## La festa dell'obiettivo finale (§2.1), poi il Rogito e i titoli di coda.
+var finale: VillaFinale
+var deed_sheet: DeedSheet
+var credits: CreditsRoll
 var minimap: Minimap
 var your_shop: YourShop
 ## Corriere e droni che ti seguono per strada (§9.5.1).
@@ -125,6 +133,7 @@ var _fade: ColorRect
 var _asking := Asking.OPEN_SHOP
 ## Il veicolo di cui si chiede la partenza.
 var _departing := 0
+var _sale_words: Label3D
 
 
 func _ready() -> void:
@@ -144,6 +153,7 @@ func setup(p_run: Run) -> void:
 	_build_minimap()
 	_build_day_cycle()
 	_build_tablet()
+	_build_finale()
 	_build_todo_note()
 	_place_player()
 	_build_couriers()
@@ -215,6 +225,7 @@ func _process(_delta: float) -> void:
 	# Prima dei negozi: finita la domenica il tendone non ha più dati da leggere.
 	_sync_fair()
 	_watch_day()
+	_sync_sale_sign()
 	_announce_collected()
 	_announce_departures()
 	_update_place()
@@ -234,7 +245,8 @@ func _unhandled_input(event: InputEvent) -> void:
 ## (-1 per quella di prima); `at_counter` se lo si apre al bancone della Ferramenta.
 func open_tablet(tab := -1, at_counter := false) -> bool:
 	var player := _find_player()
-	if player == null or player.locked or confirm.visible or receipt.visible:
+	if player == null or player.locked or confirm.visible or receipt.visible \
+			or finale.is_playing():
 		return false
 	tablet.open(run, tab, at_counter)
 	return true
@@ -361,6 +373,8 @@ func _on_confirm_answered(yes: bool) -> void:
 			var earned := run.depart_vehicle(_departing)
 			if earned > 0:
 				EventBus.vehicle_sold.emit(earned)
+		Asking.VILLA:
+			_buy_villa()
 
 
 ## La sera ti ha trovato fuori (§3.2): lo schermo si fa nero e sei di nuovo nel tuo negozio.
@@ -369,10 +383,7 @@ func _bring_home(player: Player) -> void:
 	var tween := create_tween()
 	tween.tween_property(_fade, "color:a", 1.0, 0.4)
 	tween.tween_callback(func() -> void:
-		var spot := your_shop.home_spot()
-		player.global_position = spot
-		player.velocity = Vector3.ZERO
-		player.face(spot + Vector3(0, Player.STAND_EYES, -1.0)))
+		_put_home(player))
 	tween.tween_interval(0.3)
 	tween.tween_callback(_open_evening)
 	tween.tween_property(_fade, "color:a", 0.0, 0.5)
@@ -383,8 +394,18 @@ func _bring_home(player: Player) -> void:
 	tween.tween_callback(SaveSystem.save_now)
 
 
+func _put_home(player: Player) -> void:
+	var spot := your_shop.home_spot()
+	player.global_position = spot
+	player.velocity = Vector3.ZERO
+	player.face(spot + Vector3(0, Player.STAND_EYES, -1.0))
+
+
 ## La sera si apre con l'asta illegale, se stasera c'è (§5.4), e poi col resoconto.
 func _open_evening() -> void:
+	if run.finale_pending:
+		_resume_finale()
+		return
 	if run.auction == null:
 		_show_report()
 		return
@@ -432,6 +453,112 @@ func _on_receipt_torn() -> void:
 func _ring_bell() -> void:
 	if _bell.stream != null:
 		_bell.play()
+
+
+# --- l'obiettivo finale (§2.1) ------------------------------------------------------------
+
+## L'agente vende: prima la conferma col prezzo.
+func _ask_to_buy_villa() -> void:
+	var player := _find_player()
+	if confirm.visible or player == null or player.locked or not run.can_buy_villa():
+		return
+	tablet.close()
+	player.lock()
+	_asking = Asking.VILLA
+	confirm.ask(tr("VILLA_CONFIRM") % MoneyText.text(Run.VILLA_PRICE), "VILLA_YES")
+
+
+## Comprata: si salva subito, così chi esce durante la festa ritrova il Rogito (§12.5).
+func _buy_villa() -> void:
+	if not run.buy_villa():
+		return
+	EventBus.villa_bought.emit(run.day)
+	SaveSystem.save_now()
+	finale.play(_find_player())
+
+
+## Uscito prima di scegliere: niente festa, si ritrovano il Rogito e i due post-it (§12.5).
+func _resume_finale() -> void:
+	var player := _find_player()
+	if player == null:
+		return
+	finale.show_end(player)
+	deed_sheet.show_deed(run.deeds.back(), DeedSheet.Mode.CHOICE)
+
+
+func _on_finale_finished() -> void:
+	deed_sheet.show_deed(run.deeds.back(),
+			DeedSheet.Mode.CHOICE if run.credits_seen else DeedSheet.Mode.FIRST)
+
+
+## I titoli di coda: da soli solo la prima volta, poi col tasto sul Rogito.
+func _roll_credits() -> void:
+	run.credits_seen = true
+	SaveSystem.save_now()
+	deed_sheet.close()
+	finale.look_from_above(true)
+	credits.roll()
+
+
+func _on_credits_finished() -> void:
+	finale.look_from_above(false)
+	deed_sheet.show_deed(run.deeds.back(), DeedSheet.Mode.CHOICE, true)
+
+
+## "Continua in questa città": ti svegli la mattina dopo nel tuo negozio, un giorno normale.
+func _continue_in_city() -> void:
+	if not run.finale_pending:
+		return
+	deed_sheet.close()
+	finale.clear()
+	var player := _find_player()
+	_put_home(player)
+	run.continue_in_city()
+	player.unlock()
+	_fade.color.a = 1.0
+	create_tween().tween_property(_fade, "color:a", 0.0, 0.8)
+	_watch_day()
+
+
+## Un Rogito della Mensola dei trofei, da rileggere.
+func _read_deed(deed: Deed) -> void:
+	var player := _find_player()
+	if player == null or player.locked or deed_sheet.visible:
+		return
+	tablet.close()
+	player.lock()
+	deed_sheet.show_deed(deed, DeedSheet.Mode.READ, true)
+
+
+## L'insegna sulla villa: IN VENDITA finché non la compri, poi VENDUTO (§2.1).
+func _sync_sale_sign() -> void:
+	var key := "VILLA_SOLD" if run.owns_villa() else "VILLA_FOR_SALE"
+	if _sale_words.text != key:
+		_sale_words.text = key
+
+
+func _build_finale() -> void:
+	finale = VillaFinale.new()
+	finale.name = "Finale"
+	add_child(finale)
+	finale.setup(run, gate, get_node("Scenery/Hill"))
+	finale.finished.connect(_on_finale_finished)
+	gate.buy_asked.connect(_ask_to_buy_villa)
+	var hud := CanvasLayer.new()
+	hud.name = "FinaleHud"
+	hud.layer = 13
+	add_child(hud)
+	deed_sheet = DeedSheet.new()
+	deed_sheet.name = "Deed"
+	hud.add_child(deed_sheet)
+	deed_sheet.credits_asked.connect(_roll_credits)
+	deed_sheet.continue_chosen.connect(_continue_in_city)
+	deed_sheet.closed.connect(func() -> void: _find_player().unlock())
+	credits = CreditsRoll.new()
+	credits.name = "Credits"
+	hud.add_child(credits)
+	credits.finished.connect(_on_credits_finished)
+	your_shop.trophy_shelf.read_asked.connect(_read_deed)
 
 
 ## La conferma del Cartello, il nero del rientro a casa e la campanella dei negozi.
@@ -859,7 +986,11 @@ func _build_scenery() -> void:
 	scenery.name = "Scenery"
 	add_child(scenery)
 	villa = scenery.get_node("Hill/Villa")
-	gate = scenery.get_node("Edges/Gate")
+	_sale_words = scenery.get_node("Hill/SaleSign/Words")
+	gate = VillaGate.new()
+	gate.name = "VillaGate"
+	add_child(gate)
+	gate.setup(run, scenery.get_node("Edges/Gate"))
 	hardware = HardwareStore.new()
 	hardware.name = "Hardware"
 	add_child(hardware)
