@@ -1812,7 +1812,7 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 | Villa e finale | un tema proprio |
 
 - Niente musica di tensione quando ti scoprono: la tensione la fanno i suoni del gioco.
-- **Musica royalty-free** con licenza commerciale nella prima versione; l'elenco dei brani e di dove si usano sta in un file a parte, così si possono sostituire senza toccare il gioco.
+- **Musica royalty-free** con licenza commerciale nella prima versione; l'elenco dei brani e di dove si usano sta in `docs/licenze.md`, così si possono sostituire senza toccare il gioco.
 
 **Chi si sente sopra chi** (dall'alto in basso):
 1. **Suoni che servono a giocare**, tutti in 3D dalla loro posizione: passi, "Ah!" della grazia, ronzio e "bip bip" delle telecamere, chiavi del controllore, allarme, sirena. Quando suonano, il resto si abbassa.
