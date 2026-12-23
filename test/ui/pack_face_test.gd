@@ -67,3 +67,24 @@ func test_all_packs_of_a_set_share_one_material_colored_like_the_set() -> void:
 	assert_object(con.get_shader_parameter("edge_color")).is_equal(CardSets.base_set().pack_color())
 	# senza scheda video la faccia non si fotografa: resta il colore
 	assert_bool(CardArt.is_pack_ready(CardSets.base_set())).is_false()
+
+
+## "5 KARTEN!" e "5 CARTES !" sono più larghe di "5 CARTE!": rimpiccioliscono, ma si leggono.
+func test_the_burst_of_the_comic_pack_holds_its_words_in_every_language() -> void:
+	var previous := TranslationServer.get_locale()
+	var comic: CardSetData
+	for card_set in CardSets.of_city(7, 3) + CardSets.first_city():
+		if card_set.style() == CardSetData.Style.COMIC:
+			comic = card_set
+	for language: String in GameSettings.LANGUAGES:
+		TranslationServer.set_locale(language)
+		var face: PackFace = auto_free(load("res://scenes/ui/visual/pack_face.tscn").instantiate())
+		add_child(face)
+		face.show_set(comic, null)
+		var count := face.get_node("Comic/Count") as Label
+		var font_size := count.get_theme_font_size("font_size")
+		assert_int(font_size).override_failure_message(language).is_greater_equal(20)
+		for word in count.text.split(" "):
+			assert_float(count.get_theme_font("font").get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x) \
+					.override_failure_message(language).is_less_equal(count.size.x)
+	TranslationServer.set_locale(previous)

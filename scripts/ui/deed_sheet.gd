@@ -204,8 +204,8 @@ func _value_text(value: int, kind: Deed.Value) -> String:
 			return MoneyText.text(value)
 		Deed.Value.TIME:
 			@warning_ignore("integer_division")
-			return "%d h %02d min" % [value / 3600, value / 60 % 60]
-	return MoneyText.thousands(value)
+			return tr("DEED_TIME") % [value / 3600, value / 60 % 60]
+	return NumberText.thousands(value)
 
 
 func _fill() -> void:
@@ -253,7 +253,7 @@ func _fill_total(start: float) -> void:
 		return
 	@warning_ignore("integer_division")
 	var hours := _deed.total_ticks / TickClock.TICKS_PER_SECOND / 3600
-	var line := _text(tr("DEED_TOTAL") % [_deed.total_days, hours, MoneyText.thousands(_deed.total_stolen)], 15)
+	var line := _text(tr("DEED_TOTAL") % [_deed.total_days, hours, NumberText.thousands(_deed.total_stolen)], 15)
 	line.name = "Total"
 	line.auto_translate_mode = AUTO_TRANSLATE_MODE_DISABLED
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -276,7 +276,7 @@ func _fill_speed() -> void:
 	for tier: Array in [[tr("DEED_WITHIN") % fast, Notoriety.FAST_PERCENT],
 			[tr("DEED_WITHIN") % quick, Notoriety.QUICK_PERCENT], [tr("DEED_AFTER"), 0]]:
 		var label := Cartoleria.ink_label(17)
-		label.text = "%s: +%d%%" % tier
+		label.text = tr("DEED_TIER") % [tier[0], NumberText.percent("+%d" % tier[1])]
 		if tier[1] == mine:
 			label.name = "Mine"
 			label.draw.connect(_circle.bind(label))

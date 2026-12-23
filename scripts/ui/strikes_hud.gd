@@ -46,6 +46,13 @@ func show_strikes(strikes: int) -> void:
 		_place.call_deferred()
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		var strikes := _shown
+		_shown = -2
+		show_strikes(strikes)
+
+
 ## Quello che si legge sul foglietto, "1 su 3"; vuoto se è nascosto.
 func shown_text() -> String:
 	return _count.text if _note.visible else ""

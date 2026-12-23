@@ -63,6 +63,7 @@ var _next_frame := 0
 var _flights: Array[Flight] = []
 ## I materiali delle bustine, uno per set (`_pack_key`), e i set la cui faccia va fotografata.
 var _pack_materials := {}
+var _pack_sets := {}
 var _pack_queue: Array[CardSetData] = []
 var _pack_viewport: SubViewport
 var _pack_face: PackFace
@@ -102,6 +103,14 @@ func _ready() -> void:
 	_make_placeholders()
 
 
+## Cambiata la lingua si rifanno le facce col testo leggibile: carte grandi e bustine.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_TRANSLATION_CHANGED or not _enabled:
+		return
+	_cache.redo_big()
+	_pack_queue.assign(_pack_sets.values())
+
+
 ## La carta grande da mostrare per `card`: la sua immagine, o la faccia semplificata della
 ## sua rarità mentre la si prepara (null senza scheda video).
 func big_texture(card: Card) -> Texture2D:
@@ -136,6 +145,7 @@ func pack_material(card_set: CardSetData) -> ShaderMaterial:
 	material.shader = PACK_SHADER
 	material.set_shader_parameter("edge_color", card_set.pack_color())
 	_pack_materials[key] = material
+	_pack_sets[key] = card_set
 	_pack_queue.append(card_set)
 	return material
 
@@ -196,6 +206,7 @@ func _shoot(job: CardArtCache.Job) -> void:
 	_face.show_card(card)
 	var flight := Flight.new()
 	flight.job = job
+	flight.language = TranslationServer.get_locale()
 	flight.work_usec = Time.get_ticks_usec() - start
 	_flights.append(flight)
 	_studio_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
@@ -279,7 +290,15 @@ func _finish_flights() -> void:
 		var key := flight.job.key
 		small_cards.update_layer(flight.small, _cache.take_layer(key))
 		if flight.job.big:
-			_cache.store_big(key, ImageTexture.create_from_image(flight.image))
+			# Rifatta in un'altra lingua, si riscrive la stessa texture: chi la mostra non se ne accorge.
+			var texture := _cache.big(key) as ImageTexture
+			if texture != null:
+				texture.update(flight.image)
+			else:
+				texture = ImageTexture.create_from_image(flight.image)
+			_cache.store_big(key, texture, flight.job.card)
+			if flight.language != TranslationServer.get_locale():
+				_cache.redo(key)
 		_record(flight.work_usec + Time.get_ticks_usec() - start)
 		art_ready.emit(key)
 		return
@@ -316,6 +335,8 @@ func _record(usec: int) -> void:
 class Flight:
 	extends RefCounted
 	var job: CardArtCache.Job
+	## La lingua in cui è scritta.
+	var language := ""
 	var work_usec := 0
 	var image: Image
 	var small: Image

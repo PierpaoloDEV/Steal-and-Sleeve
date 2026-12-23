@@ -109,7 +109,7 @@ func _build() -> void:
 	sheet.mesh = quad
 	sheet.material_override = _flat(Cartoleria.PAPER)
 	note.add_child(sheet)
-	var words := Label3D.new()
+	var words := FittedSign.new()
 	words.name = "Words"
 	words.text = "NOTE_TITLE"
 	words.font = Cartoleria.hand_font()
@@ -119,7 +119,10 @@ func _build() -> void:
 	words.outline_size = 0
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	words.width = NOTE_SIZE.x * 0.85 / words.pixel_size
-	words.position = Vector3(0, NOTE_SIZE.y * 0.3, 0.001)
+	words.max_width = NOTE_SIZE.x * 0.85
+	words.max_height = NOTE_SIZE.y * 0.7
+	# sotto la puntina
+	words.position = Vector3(0, -NOTE_SIZE.y * 0.06, 0.001)
 	note.add_child(words)
 	var pin := MeshInstance3D.new()
 	pin.name = "Pin"

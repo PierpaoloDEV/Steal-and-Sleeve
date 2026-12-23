@@ -259,7 +259,7 @@ func _line(line: Dictionary) -> Dictionary:
 			entry.step = TOTAL_SECONDS if total else ROW_SECONDS
 			if line.record_before != DayReport.NO_RECORD:
 				var before := MoneyText.text(line.record_before) if line.value_kind == DayReport.Value.MONEY \
-						else MoneyText.thousands(line.record_before)
+						else NumberText.thousands(line.record_before)
 				entry.stamp = _stamp(row, before, total)
 	return entry
 
@@ -271,8 +271,8 @@ func _value_text(value: int, kind: DayReport.Value) -> String:
 		DayReport.Value.SPENT:
 			return MoneyText.text(-value)
 		DayReport.Value.TREND:
-			return ("▲ +%d%%" if value >= 0 else "▼ %d%%") % value
-	return MoneyText.thousands(value)
+			return NumberText.percent(("▲ +%d" if value >= 0 else "▼ %d") % value)
+	return NumberText.thousands(value)
 
 
 ## Il timbro rosso "RECORD!" storto sulla riga, con sotto a mano il record di prima.

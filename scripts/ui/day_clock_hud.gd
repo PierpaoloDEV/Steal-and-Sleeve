@@ -39,6 +39,12 @@ func _ready() -> void:
 	show_run(null)
 
 
+## Cambiata la lingua, i soldi si riscrivono nel suo formato, senza tremolio.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_shown_run = null
+
+
 func _process(delta: float) -> void:
 	show_run(Game.run)
 	if _notice_left > 0.0:

@@ -657,7 +657,7 @@ func _mark_new(node: Node3D) -> void:
 		return
 	var badge := Label3D.new()
 	badge.name = "New"
-	badge.text = tr("NEW_CARD")
+	badge.text = "NEW_CARD"
 	badge.font = Cartoleria.hand_font()
 	badge.font_size = 64
 	badge.pixel_size = 0.0008

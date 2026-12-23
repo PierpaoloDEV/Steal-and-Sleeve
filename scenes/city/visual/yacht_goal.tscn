@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
 [ext_resource type="Material" path="res://assets/materials/water_sea.tres" id="1_44vba"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/goals/yacht_pier.res" id="2_acym0"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/goals/yacht_hull.res" id="3_mmu46"]
@@ -362,6 +363,8 @@ modulate = Color(0.75, 0.12, 0.1, 1)
 text = "VILLA_FOR_SALE"
 font_size = 150
 outline_size = 0
+script = ExtResource("fitted_sign")
+max_width = 5.3
 
 [node name="Party" type="Node3D" parent="." unique_id=1209520829]
 editor_description = "I posti della festa (SPEC §2.1)."

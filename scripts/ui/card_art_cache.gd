@@ -21,6 +21,8 @@ static func placeholder_layer(rarity: CardSetData.Rarity, style: CardSetData.Sty
 
 ## Chiave → texture grande.
 var _big := {}
+## Chiave → la carta di ogni texture grande.
+var _big_cards := {}
 ## Chiavi delle grandi, dalla usata meno di recente.
 var _big_order: Array[String] = []
 ## Chiave → strato della pila delle piccole.
@@ -63,11 +65,7 @@ func request(card: Card, big: bool, urgent := false) -> void:
 	job.big = job.big or need_big
 	if urgent or need_big:
 		# le grandi si vedono da vicino: passano davanti alle piccole
-		_jobs.erase(key)
-		var rest := _jobs.duplicate()
-		_jobs.clear()
-		_jobs[key] = job
-		_jobs.merge(rest)
+		_put_first(job)
 	else:
 		_jobs[key] = job
 
@@ -75,6 +73,23 @@ func request(card: Card, big: bool, urgent := false) -> void:
 ## Quante carte aspettano di essere preparate.
 func pending() -> int:
 	return _jobs.size()
+
+
+## Rimette in coda le grandi già pronte: è cambiata la lingua e il titolo è scritto sulla
+## carta. Intanto si vede quella di prima. Sulle piccole il titolo non si legge: restano.
+func redo_big() -> void:
+	for key: String in _big_order:
+		redo(key)
+
+
+## Rimette davanti a tutte la grande `key`: chiamata dalla meno alla più recente, per prima
+## si rifà quella che si sta guardando.
+func redo(key: String) -> void:
+	var job: Job = _jobs.get(key, Job.new())
+	job.card = _big_cards[key]
+	job.key = key
+	job.big = true
+	_put_first(job)
 
 
 ## La prossima carta da preparare, tolta dalla coda; null se non c'è niente da fare.
@@ -88,13 +103,15 @@ func next_job() -> Job:
 
 ## Tiene la texture grande della carta `key`. Se sono più di `BIG_LIMIT` butta quella usata
 ## meno di recente e ne restituisce la chiave ("" se nessuna).
-func store_big(key: String, texture: Texture2D) -> String:
+func store_big(key: String, texture: Texture2D, card: Card = null) -> String:
 	_big[key] = texture
+	_big_cards[key] = card
 	_touch(_big_order, key)
 	if _big_order.size() <= BIG_LIMIT:
 		return ""
 	var oldest: String = _big_order.pop_front()
 	_big.erase(oldest)
+	_big_cards.erase(oldest)
 	return oldest
 
 
@@ -119,6 +136,14 @@ func take_layer(key: String) -> int:
 ## Quanti strati servono alla pila delle piccole, facce semplificate comprese.
 func layers_used() -> int:
 	return _next_layer
+
+
+func _put_first(job: Job) -> void:
+	_jobs.erase(job.key)
+	var rest := _jobs.duplicate()
+	_jobs.clear()
+	_jobs[job.key] = job
+	_jobs.merge(rest)
 
 
 static func _touch(order: Array[String], key: String) -> void:

@@ -199,7 +199,7 @@ func _fill_notoriety() -> void:
 			else tr("CHANGE_SPEED_LATE") % change.bought_day
 	_print_row(tr("CHANGE_BASE"), change.base(), "%d")
 	_print_row(tr("CHANGE_DIFFICULTY"), -1, factor_text(change.difficulty_factor()))
-	_print_row(tr("DEED_SPEED"), -1, "+%d%%" % speed, why)
+	_print_row(tr("DEED_SPEED"), -1, NumberText.percent("+%d" % speed), why)
 	_content.add_child(_rule())
 	_print_row(tr("CHANGE_TOTAL"), change.earned(), "%d", "", 26)
 	_content.add_child(_rule())
@@ -419,7 +419,7 @@ func _fill_summary() -> void:
 
 ## Un moltiplicatore come si legge: "×2,5", "×0,85".
 static func factor_text(factor: float) -> String:
-	return "×" + String.num(factor, 2).replace(".", ",")
+	return NumberText.factor(factor)
 
 
 ## Testo già tradotto, a mano.

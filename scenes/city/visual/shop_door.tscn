@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6weof"]
 albedo_color = Color(0.36, 0.5, 0.42, 1)
 
@@ -45,3 +47,5 @@ modulate = Color(0.78, 0.13, 0.11, 1)
 text = "SHOP_CLOSED"
 font_size = 40
 outline_size = 0
+script = ExtResource("fitted_sign")
+max_width = 0.46

@@ -93,5 +93,5 @@ func gives(level: int) -> String:
 	if level < gives_keys.size():
 		return TranslationServer.translate(gives_keys[level])
 	if not gives_format.is_empty() and level < gives_values.size():
-		return TranslationServer.translate(gives_format) % gives_values[level]
+		return TranslationServer.translate(gives_format) % NumberText.decimal(gives_values[level])
 	return ""

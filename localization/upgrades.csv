@@ -1,9 +1,9 @@
 keys,it,en,es,fr,de,pt_BR
 TABLET_TAB_UPGRADES,Potenziamenti,Upgrades,Mejoras,Améliorations,Upgrades,Melhorias
-TABLET_DAY_ONLY_LOOK,Di giorno si guarda soltanto: si compra la sera,"By day you can only look: you buy in the evening","De día solo se mira: se compra por la noche","Le jour, on regarde seulement : on achète le soir","Tagsüber nur schauen: gekauft wird am Abend","De dia só se olha: compra-se à noite"
+TABLET_DAY_ONLY_LOOK,Di giorno si guarda soltanto: si compra la sera,"By day you can only look: you buy in the evening","De día solo se mira: se compra por la noche","Le jour, on regarde seulement : on achète le soir","Tagsüber nur schauen: gekauft wird am Abend","De dia só se olha: compra-se à noite"
 TABLET_BACKROOM,Retrobottega %d,Back room %d,Trastienda %d,Arrière-boutique %d,Hinterzimmer %d,Fundos %d
 TABLET_BACKROOM_TOP,Retrobottega al massimo,Back room maxed out,Trastienda al máximo,Arrière-boutique au maximum,Hinterzimmer ausgebaut,Fundos no máximo
-TABLET_EXPAND,Espandi %s,Expand %s,Ampliar %s,Agrandir %s,Ausbauen %s,Expandir %s
+TABLET_EXPAND,Espandi %s,Expand %s,Ampliar %s,Agrandir %s,Ausbauen: %s,Expandir %s
 TABLET_VILLA,Villa,Villa,Villa,Villa,Villa,Mansão
 TABLET_VILLA_PROGRESS,%s di %s,%s of %s,%s de %s,%s sur %s,%s von %s,%s de %s
 TABLET_SECTION_NEW,Mai viste prima · retrobottega %d,Never seen before · back room %d,Nunca vistas · trastienda %d,Jamais vues · arrière-boutique %d,Noch nie gesehen · Hinterzimmer %d,Nunca vistas · fundos %d
@@ -26,29 +26,29 @@ TABLET_CONTINUES_WITH,Continua col retrobottega %d,Continues with back room %d,S
 TABLET_LEVELS_COUNT,%d di %d,%d of %d,%d de %d,%d sur %d,%d von %d,%d de %d
 UPG_GIVES_POCKETS,%s tasche,%s pockets,%s bolsillos,%s poches,%s Taschen,%s bolsos
 UPG_GIVES_SECONDS,%s s,%s s,%s s,%s s,%s s,%s s
-UPG_GIVES_DISCOUNT,−%s%%,−%s%%,−%s%%,−%s%%,−%s%%,−%s%%
+UPG_GIVES_DISCOUNT,−%s%%,−%s%%,−%s%%,−%s %%,−%s %%,−%s%%
 UPG_GIVES_METERS,%s m,%s m,%s m,%s m,%s m,%s m
 UPG_GIVES_PER_SECOND,%s/s,%s/s,%s/s,%s/s,%s/s,%s/s
 UPG_GIVES_PLACES,+%s posti,+%s slots,+%s huecos,+%s places,+%s Plätze,+%s espaços
 UPG_GIVES_DAY,giornata fino a %s min,day up to %s min,jornada hasta %s min,journée jusqu'à %s min,Tag bis %s Min.,dia de até %s min
-UPG_GIVES_NTH_THIEF,%s° ladro,thief #%s,%s.º ladrón,%se voleur,%s. Dieb,%sº ladrão
-UPG_GIVES_NTH_UNPACKER,%s° sbustatore,unpacker #%s,%s.º desempaquetador,%se ouvreur,%s. Auspacker,%sº abridor
-UPG_GIVES_PERCENT,+%s%%,+%s%%,+%s%%,+%s%%,+%s%%,+%s%%
+UPG_GIVES_NTH_THIEF,%s° ladro,thief #%s,%s.º ladrón,voleur n° %s,%s. Dieb,%sº ladrão
+UPG_GIVES_NTH_UNPACKER,%s° sbustatore,unpacker #%s,%s.º desempaquetador,déballeur n° %s,%s. Auspacker,%sº abridor
+UPG_GIVES_PERCENT,+%s%%,+%s%%,+%s%%,+%s %%,+%s %%,+%s%%
 UPG_JACKET,Giacca con tasche interne,Jacket with inner pockets,Chaqueta con bolsillos interiores,Veste à poches intérieures,Jacke mit Innentaschen,Jaqueta com bolsos internos
 UPG_JACKET_EFFECT,+2 tasche a livello,+2 pockets per level,+2 bolsillos por nivel,+2 poches par niveau,+2 Taschen pro Stufe,+2 bolsos por nível
 UPG_QUICK_HANDS,Mani veloci,Quick hands,Manos rápidas,Mains rapides,Flinke Finger,Mãos rápidas
-UPG_QUICK_HANDS_EFFECT,rubi una bustina più in fretta,steal a pack faster,robas un sobre más rápido,tu voles un booster plus vite,klaust ein Päckchen schneller,rouba um pacote mais rápido
+UPG_QUICK_HANDS_EFFECT,rubi una bustina più in fretta,steal a pack faster,robas un sobre más rápido,tu voles un booster plus vite,klaust einen Booster schneller,rouba um pacote mais rápido
 UPG_SHOES,Scarpe,Shoes,Zapatillas,Chaussures,Schuhe,Tênis
 UPG_SHOES_EFFECT,cammini e corri più veloce,walk and run faster,caminas y corres más rápido,tu marches et cours plus vite,gehst und rennst schneller,anda e corre mais rápido
-UPG_SHOES_1,"Da ginnastica, 115%","Sneakers, 115%","De deporte, 115%","Baskets, 115%","Turnschuhe, 115%","De ginástica, 115%"
-UPG_SHOES_2,"Da running, 130%","Running shoes, 130%","De running, 130%","De running, 130%","Laufschuhe, 130%","De corrida, 130%"
-UPG_SHOES_3,"Da corsa professionali, 150%","Pro racing shoes, 150%","De competición, 150%","De course pro, 150%","Profi-Rennschuhe, 150%","De corrida profissionais, 150%"
-UPG_SHOES_4,"Con le molle, 175%","Spring shoes, 175%","Con muelles, 175%","À ressorts, 175%","Sprungfederschuhe, 175%","De molas, 175%"
-UPG_SHOES_5,"A razzo, 200%","Rocket shoes, 200%","Cohete, 200%","Fusées, 200%","Raketenschuhe, 200%","Foguete, 200%"
+UPG_SHOES_1,"Da ginnastica, 115%","Sneakers, 115%","De deporte, 115%","Baskets, 115 %","Turnschuhe, 115 %","De ginástica, 115%"
+UPG_SHOES_2,"Da running, 130%","Running shoes, 130%","De running, 130%","De running, 130 %","Laufschuhe, 130 %","De corrida, 130%"
+UPG_SHOES_3,"Da corsa professionali, 150%","Pro racing shoes, 150%","De competición, 150%","De course pro, 150 %","Profi-Rennschuhe, 150 %","De corrida profissionais, 150%"
+UPG_SHOES_4,"Con le molle, 175%","Spring shoes, 175%","Con muelles, 175%","À ressorts, 175 %","Sprungfederschuhe, 175 %","De molas, 175%"
+UPG_SHOES_5,"A razzo, 200%","Rocket shoes, 200%","Cohete, 200%","Fusées, 200 %","Raketenschuhe, 200 %","Foguete, 200%"
 UPG_SILENT_SHOES,Scarpe silenziose,Silent shoes,Zapatillas silenciosas,Chaussures silencieuses,Leise Schuhe,Tênis silenciosos
 UPG_SILENT_SHOES_EFFECT,il sospetto in periferia sale più piano,peripheral suspicion rises slower,la sospecha de reojo sube más despacio,les soupçons du coin de l'œil montent moins vite,Verdacht im Augenwinkel steigt langsamer,a suspeita na visão periférica sobe mais devagar
 UPG_DUFFEL_BAG,Borsone,Duffel bag,Bolsa de deporte,Grand sac,Sporttasche,Bolsa grande
-UPG_DUFFEL_BAG_EFFECT,nasconde 1 box,hides 1 box,esconde 1 caja,cache 1 boîte,versteckt 1 Box,esconde 1 caixa
+UPG_DUFFEL_BAG_EFFECT,nasconde 1 box,hides 1 box,esconde 1 caja,cache 1 boîte,versteckt 1 Display,esconde 1 caixa
 UPG_SMOOTH_TALK,Parlantina,Smooth talk,Labia,Bagout,Redegewandtheit,Lábia
 UPG_SMOOTH_TALK_EFFECT,sconto sugli acquisti al bancone,discount at the counter,descuento en el mostrador,remise au comptoir,Rabatt an der Kasse,desconto no balcão
 UPG_SHOPPING_CART,Carrello della spesa,Shopping cart,Carrito de la compra,Caddie,Einkaufswagen,Carrinho de compras
@@ -58,40 +58,40 @@ UPG_ANGEL_FACE_EFFECT,il sospetto cala più in fretta,suspicion fades faster,la 
 UPG_LOCKPICK,Grimaldello,Lockpick,Ganzúa,Crochet,Dietrich,Gazua
 UPG_LOCKPICK_EFFECT,apri le vetrinette senza chiave,open display cases without a key,abres las vitrinas sin llave,tu ouvres les vitrines sans clé,öffnest Vitrinen ohne Schlüssel,abre as vitrines sem chave
 UPG_FAKE_RECEIPT,Scontrino falso,Fake receipt,Tique falso,Faux ticket,Gefälschter Kassenbon,Nota fiscal falsa
-UPG_FAKE_RECEIPT_EFFECT,50% di cavartela se ti beccano,50% to get away if caught,50% de librarte si te pillan,50 % de t'en tirer si on te prend,"50 % davonzukommen, wenn man dich erwischt",50% de escapar se te pegarem
+UPG_FAKE_RECEIPT_EFFECT,50% di cavartela se ti beccano,50% to get away if caught,50% de librarte si te pillan,50 % de t'en tirer si on te prend,"50 % davonzukommen, wenn man dich erwischt",50% de escapar se te pegarem
 UPG_WHOLE_SHELF,Tutto lo scaffale,The whole shelf,Toda la estantería,Tout le rayon,Das ganze Regal,A prateleira toda
 UPG_WHOLE_SHELF_EFFECT,compri quanto vuoi in un colpo solo,buy as much as you like at once,compras lo que quieras de una vez,tu achètes ce que tu veux d'un coup,kaufst auf einmal so viel du willst,compra quanto quiser de uma vez
 UPG_MAGNET_GLOVES,Guanti calamita,Magnet gloves,Guantes imán,Gants aimantés,Magnethandschuhe,Luvas de ímã
 UPG_MAGNET_GLOVES_EFFECT,"rubi a distanza, in silenzio","steal from a distance, quietly","robas a distancia, en silencio","tu voles à distance, en silence","klaust aus der Ferne, leise","rouba à distância, em silêncio"
 UPG_SPECIAL_GLASSES,Occhiali speciali,Special glasses,Gafas especiales,Lunettes spéciales,Spezialbrille,Óculos especiais
 UPG_SPECIAL_GLASSES_EFFECT,vedi i coni visivi,see the vision cones,ves los conos de visión,tu vois les cônes de vision,siehst die Sichtkegel,vê os cones de visão
-UPG_GLASSES_1,cono dei commessi,clerks' cones,conos de los dependientes,cônes des vendeurs,Kegel der Verkäufer,cones dos atendentes
+UPG_GLASSES_1,cono dei commessi,clerks' cones,conos de los dependientes,cônes des vendeurs,Kegel der Verkäufer,cones dos vendedores
 UPG_GLASSES_2,anche la periferia,peripheral vision too,también la visión lateral,aussi le coin de l'œil,auch der Augenwinkel,a visão periférica também
-UPG_GLASSES_3,anche controllori e telecamere,inspectors and cameras too,también vigilantes y cámaras,aussi contrôleurs et caméras,auch Kontrolleure und Kameras,fiscais e câmeras também
-UPG_RARE_RADAR,Radar delle rare,Rare radar,Radar de raras,Radar à raretés,Rare-Radar,Radar de raras
+UPG_GLASSES_3,anche controllori e telecamere,guards and cameras too,también vigilantes y cámaras,aussi vigiles et caméras,auch Wachleute und Kameras,seguranças e câmeras também
+UPG_RARE_RADAR,Radar delle rare,Rare radar,Radar de raras,Radar à raretés,Seltenheitsradar,Radar de raras
 UPG_RARE_RADAR_EFFECT,quanto è probabile una carta di valore,how likely a valuable card is,lo probable que haya una carta valiosa,la probabilité d'une carte de valeur,wie wahrscheinlich eine wertvolle Karte ist,a chance de uma carta valiosa
-UPG_RADAR_1,"fascia, nel deposito","range, in the storeroom","franja, en el depósito","fourchette, dans la réserve","Spanne, im Lager","faixa, no depósito"
+UPG_RADAR_1,"fascia, nel deposito","range, in storage","franja, en el depósito","fourchette, dans le dépôt","Spanne, im Lager","faixa, no depósito"
 UPG_RADAR_2,percentuale,percentage,porcentaje,pourcentage,Prozent,porcentagem
 UPG_RADAR_3,anche nei negozi,in the shops too,también en las tiendas,aussi dans les boutiques,auch in den Läden,nas lojas também
 UPG_RADAR_4,evidenzia la migliore,highlights the best one,resalta la mejor,met en avant la meilleure,hebt die beste hervor,destaca a melhor
 UPG_RADAR_5,rarità probabile,likely rarity,rareza probable,rareté probable,wahrscheinliche Seltenheit,raridade provável
 UPG_VACUUM,Aspiratore,Vacuum,Aspiradora,Aspirateur,Staubsauger,Aspirador
-UPG_VACUUM_EFFECT,aspira le bustine davanti a te,sucks up the packs in front of you,aspira los sobres que tienes delante,aspire les boosters devant toi,saugt die Päckchen vor dir ein,aspira os pacotes à sua frente
+UPG_VACUUM_EFFECT,aspira le bustine davanti a te,sucks up the packs in front of you,aspira los sobres que tienes delante,aspire les boosters devant toi,saugt die Booster vor dir ein,aspira os pacotes à sua frente
 UPG_VACUUM_1,"raggio 1,5 m, 2/s, +10 posti","1.5 m reach, 2/s, +10 slots","alcance 1,5 m, 2/s, +10 huecos","portée 1,5 m, 2/s, +10 places","1,5 m Reichweite, 2/s, +10 Plätze","alcance 1,5 m, 2/s, +10 espaços"
-UPG_VACUUM_RANGE,Aspiratore: raggio,Vacuum: reach,Aspiradora: alcance,Aspirateur : portée,Staubsauger: Reichweite,Aspirador: alcance
+UPG_VACUUM_RANGE,Aspiratore: raggio,Vacuum: reach,Aspiradora: alcance,Aspirateur : portée,Staubsauger: Reichweite,Aspirador: alcance
 UPG_VACUUM_RANGE_EFFECT,aspira più lontano,reaches farther,aspira más lejos,aspire plus loin,saugt weiter,aspira mais longe
-UPG_VACUUM_POWER,Aspiratore: potenza,Vacuum: power,Aspiradora: potencia,Aspirateur : puissance,Staubsauger: Leistung,Aspirador: potência
-UPG_VACUUM_POWER_EFFECT,più bustine al secondo,more packs per second,más sobres por segundo,plus de boosters par seconde,mehr Päckchen pro Sekunde,mais pacotes por segundo
-UPG_VACUUM_BAG,Aspiratore: sacco,Vacuum: bag,Aspiradora: bolsa,Aspirateur : sac,Staubsauger: Beutel,Aspirador: saco
+UPG_VACUUM_POWER,Aspiratore: potenza,Vacuum: power,Aspiradora: potencia,Aspirateur : puissance,Staubsauger: Leistung,Aspirador: potência
+UPG_VACUUM_POWER_EFFECT,più bustine al secondo,more packs per second,más sobres por segundo,plus de boosters par seconde,mehr Booster pro Sekunde,mais pacotes por segundo
+UPG_VACUUM_BAG,Aspiratore: sacco,Vacuum: bag,Aspiradora: bolsa,Aspirateur : sac,Staubsauger: Beutel,Aspirador: saco
 UPG_VACUUM_BAG_EFFECT,più posto nel sacco,more room in the bag,más sitio en la bolsa,plus de place dans le sac,mehr Platz im Beutel,mais espaço no saco
-UPG_VACUUM_SILENCER,Aspiratore: silenziatore,Vacuum: silencer,Aspiradora: silenciador,Aspirateur : silencieux,Staubsauger: Schalldämpfer,Aspirador: silenciador
+UPG_VACUUM_SILENCER,Aspiratore: silenziatore,Vacuum: silencer,Aspiradora: silenciador,Aspirateur : silencieux,Staubsauger: Schalldämpfer,Aspirador: silenciador
 UPG_VACUUM_SILENCER_EFFECT,chi ti intravede si insospettisce meno in fretta,whoever half-sees you gets suspicious more slowly,quien te ve de reojo sospecha más despacio,qui t'entrevoit se méfie moins vite,"wer dich nur halb sieht, wird langsamer misstrauisch",quem vê você de relance desconfia mais devagar
-UPG_VACUUM_WIDE,Aspiratore: bocchettone largo,Vacuum: wide nozzle,Aspiradora: boquilla ancha,Aspirateur : embout large,Staubsauger: breite Düse,Aspirador: bocal largo
-UPG_VACUUM_WIDE_EFFECT,aspira anche i box (5 posti nel sacco),sucks up boxes too (5 slots in the bag),aspira también las cajas (5 huecos en la bolsa),aspire aussi les boîtes (5 places dans le sac),saugt auch Boxen ein (5 Plätze im Beutel),aspira também as caixas (5 espaços no saco)
+UPG_VACUUM_WIDE,Aspiratore: bocchettone largo,Vacuum: wide nozzle,Aspiradora: boquilla ancha,Aspirateur : embout large,Staubsauger: breite Düse,Aspirador: bocal largo
+UPG_VACUUM_WIDE_EFFECT,aspira anche i box (5 posti nel sacco),sucks up boxes too (5 slots in the bag),aspira también las cajas (5 huecos en la bolsa),aspire aussi les boîtes (5 places dans le sac),saugt auch Displays ein (5 Plätze im Beutel),aspira também as caixas (5 espaços no saco)
 UPG_GIVES_NOISE,rumore ×%s,noise ×%s,ruido ×%s,bruit ×%s,Lärm ×%s,barulho ×%s
 UPG_GRENADE,Granata risucchiatutto,Suck-it-all grenade,Granada aspiratodo,Grenade aspire-tout,Saug-alles-Granate,Granada suga-tudo
 UPG_GRENADE_EFFECT,risucchia tutto e lo manda allo Scivolo,sucks up everything and sends it down the Chute,lo aspira todo y lo manda al Tobogán,aspire tout et l'envoie au Toboggan,saugt alles ein und schickt es in die Rutsche,suga tudo e manda para o Escorregador
-UPG_GRENADE_1,una al giorno: vortice di 3 m,one a day: a 3 m vortex,una al día: vórtice de 3 m,une par jour : vortex de 3 m,eine pro Tag: 3-m-Wirbel,uma por dia: vórtice de 3 m
+UPG_GRENADE_1,una al giorno: vortice di 3 m,one a day: a 3 m vortex,una al día: vórtice de 3 m,une par jour : vortex de 3 m,eine pro Tag: 3-m-Wirbel,uma por dia: vórtice de 3 m
 UPG_GRENADE_RADIUS,Raggio della granata,Grenade radius,Radio de la granada,Rayon de la grenade,Granatenradius,Raio da granada
 UPG_GRENADE_RADIUS_EFFECT,un vortice più grande,a bigger vortex,un vórtice más grande,un vortex plus grand,ein größerer Wirbel,um vórtice maior
 UPG_GRENADE_CHARGES,Cariche della granata,Grenade charges,Cargas de la granada,Charges de la grenade,Granatenladungen,Cargas da granada
@@ -109,7 +109,7 @@ UPG_GIVES_PER_DAY,%s al giorno,%s a day,%s al día,%s par jour,%s pro Tag,%s por
 UPG_EARLY_ALARM,Sveglia presto,Early alarm,Madrugar,Réveil matinal,Früh aufstehen,Acordar cedo
 UPG_EARLY_ALARM_EFFECT,+30 s alla giornata,+30 s to the day,+30 s a la jornada,+30 s à la journée,+30 s pro Tag,+30 s no dia
 UPG_THURSDAY_SALE,Saldi del giovedì,Thursday sale,Rebajas del jueves,Soldes du jeudi,Donnerstagsrabatt,Liquidação de quinta
-UPG_THURSDAY_SALE_EFFECT,un giorno a settimana −30%,one day a week −30%,un día a la semana −30%,un jour par semaine −30 %,an einem Tag pro Woche −30 %,um dia por semana −30%
+UPG_THURSDAY_SALE_EFFECT,un giorno a settimana −30%,one day a week −30%,un día a la semana −30%,un jour par semaine −30 %,an einem Tag pro Woche −30 %,um dia por semana −30%
 UPG_TIP_OFF,Soffiata,Tip-off,Chivatazo,Tuyau,Tipp,Dica quente
 UPG_TIP_OFF_EFFECT,sai dov'è la chiave di un negozio,you know where a shop's key is,sabes dónde está la llave de una tienda,tu sais où est la clé d'une boutique,"weißt, wo der Schlüssel eines Ladens ist",sabe onde está a chave de uma loja
 UPG_THIEF,Assumi un ladro,Hire a thief,Contrata a un ladrón,Engage un voleur,Heuer einen Dieb an,Contrate um ladrão
@@ -121,8 +121,8 @@ UPG_GANG_STEALTH_EFFECT,i ladri si fanno beccare meno,thieves get caught less of
 UPG_GANG_LEADER,Capobanda,Gang boss,Jefe de la banda,Chef de bande,Bandenboss,Chefe da gangue
 UPG_GANG_LEADER_EFFECT,una mini-granata al giorno per ogni ladro,a mini grenade a day for every thief,una minigranada al día para cada ladrón,une mini-grenade par jour pour chaque voleur,eine Mini-Granate pro Tag für jeden Dieb,uma minigranada por dia para cada ladrão
 UPG_GANG_LEADER_1,vortice di 3 m,a 3 m vortex,vórtice de 3 m,vortex de 3 m,3-m-Wirbel,vórtice de 3 m
-UPG_GIVES_PER_MINUTE,%s bustine al minuto,%s packs a minute,%s sobres por minuto,%s boosters par minute,%s Päckchen pro Minute,%s pacotes por minuto
-UPG_GIVES_CAUGHT,beccati al %s%%,caught %s%% of the time,pillados el %s%%,attrapés à %s%%,zu %s%% erwischt,pegos em %s%%
+UPG_GIVES_PER_MINUTE,%s bustine al minuto,%s packs a minute,%s sobres por minuto,%s boosters par minute,%s Booster pro Minute,%s pacotes por minuto
+UPG_GIVES_CAUGHT,beccati al %s%%,caught %s%% of the time,pillados el %s%%,attrapés à %s %%,zu %s %% erwischt,pegos em %s%%
 UPG_COURIER,Corriere e droni,Courier and drones,Mensajero y drones,Coursier et drones,Kurier und Drohnen,Entregador e drones
 UPG_COURIER_EFFECT,portano il carico allo Scivolo,carry the loot to the Chute,llevan el botín al Tobogán,portent le butin au Toboggan,bringen die Beute zur Rutsche,levam o saque ao Escorregador
 UPG_COURIER_1,"in bicicletta, 75 s","by bike, 75 s","en bici, 75 s","à vélo, 75 s","mit dem Fahrrad, 75 s","de bicicleta, 75 s"
@@ -130,11 +130,11 @@ UPG_COURIER_2,"in motorino, 45 s","by scooter, 45 s","en moto, 45 s","en scooter
 UPG_COURIER_3,"Drone, 20 s","Drone, 20 s","Dron, 20 s","Drone, 20 s","Drohne, 20 s","Drone, 20 s"
 UPG_COURIER_4,Sciame di 2 droni,Swarm of 2 drones,Enjambre de 2 drones,Essaim de 2 drones,Schwarm aus 2 Drohnen,Enxame de 2 drones
 UPG_COURIER_5,Drone cargo,Cargo drone,Dron de carga,Drone cargo,Lastdrohne,Drone de carga
-UPG_GIVES_DRONES,"%s droni, −10%% di tempo","%s drones, −10%% time","%s drones, −10%% de tiempo","%s drones, −10%% de temps","%s Drohnen, −10%% Zeit","%s drones, −10%% de tempo"
-UPG_UNPACKER,Assumi uno sbustatore,Hire an unpacker,Contrata a un desempaquetador,Engage un ouvreur,Heuer einen Auspacker an,Contrate um abridor
-UPG_UNPACKER_EFFECT,apre bustine alla scrivania,opens packs at the desk,abre sobres en el escritorio,ouvre des boosters au bureau,öffnet Päckchen am Schreibtisch,abre pacotes na escrivaninha
-UPG_UNPACKER_SPEED,Velocità sbustatori,Unpacker speed,Velocidad de los desempaquetadores,Vitesse des ouvreurs,Auspacker-Tempo,Velocidade dos abridores
-UPG_UNPACKER_SPEED_EFFECT,più bustine al minuto,more packs per minute,más sobres por minuto,plus de boosters par minute,mehr Päckchen pro Minute,mais pacotes por minuto
+UPG_GIVES_DRONES,"%s droni, −10%% di tempo","%s drones, −10%% time","%s drones, −10%% de tiempo","%s drones, −10 %% de temps","%s Drohnen, −10 %% Zeit","%s drones, −10%% de tempo"
+UPG_UNPACKER,Assumi uno sbustatore,Hire an unpacker,Contrata a un desempaquetador,Engage un déballeur,Heuer einen Auspacker an,Contrate um abridor
+UPG_UNPACKER_EFFECT,apre bustine alla scrivania,opens packs at the desk,abre sobres en el escritorio,ouvre des boosters au bureau,öffnet Booster am Schreibtisch,abre pacotes na escrivaninha
+UPG_UNPACKER_SPEED,Velocità sbustatori,Unpacker speed,Velocidad de los desempaquetadores,Vitesse des déballeurs,Auspacker-Tempo,Velocidade dos abridores
+UPG_UNPACKER_SPEED_EFFECT,più bustine al minuto,more packs per minute,más sobres por minuto,plus de boosters par minute,mehr Booster pro Minute,mais pacotes por minuto
 UPG_UNPACK_SPEED_1,"Taglierino, 6/min","Box cutter, 6/min","Cúter, 6/min","Cutter, 6/min","Cuttermesser, 6/Min.","Estilete, 6/min"
 UPG_UNPACK_SPEED_2,"Guanti antiscivolo, 8/min","Grip gloves, 8/min","Guantes antideslizantes, 8/min","Gants antidérapants, 8/min","Griffhandschuhe, 8/Min.","Luvas antiderrapantes, 8/min"
 UPG_UNPACK_SPEED_3,"Corso di formazione, 11/min","Training course, 11/min","Curso de formación, 11/min","Formation, 11/min","Schulung, 11/Min.","Curso de formação, 11/min"
@@ -151,52 +151,52 @@ UPG_YOUR_SHOP,Il tuo negozio,Your shop,Tu tienda,Ta boutique,Dein Laden,Sua loja
 UPG_YOUR_SHOP_EFFECT,più clienti ed espositori,more customers and displays,más clientes y expositores,plus de clients et de présentoirs,mehr Kunden und Auslagen,mais clientes e expositores
 UPG_YOUR_SHOP_1,Apri il bancone,Open the counter,Abre el mostrador,Ouvre le comptoir,Öffne die Theke,Abra o balcão
 UPG_YOUR_SHOP_2,Insegna luminosa,Neon sign,Letrero luminoso,Enseigne lumineuse,Leuchtreklame,Letreiro luminoso
-UPG_YOUR_SHOP_3,Scaffale sigillati,Sealed shelf,Estante de precintados,Rayon scellés,Regal für Versiegeltes,Prateleira de lacrados
+UPG_YOUR_SHOP_3,Scaffale sigillati,Sealed shelf,Estante de sellados,Rayon scellés,Regal für Versiegeltes,Prateleira de lacrados
 UPG_YOUR_SHOP_4,Arredo di lusso,Luxury fittings,Mobiliario de lujo,Mobilier de luxe,Luxuseinrichtung,Mobília de luxo
 UPG_YOUR_SHOP_5,Boutique,Boutique,Boutique,Boutique,Boutique,Butique
 UPG_VEHICLE,Veicolo successivo,Next vehicle,Siguiente vehículo,Véhicule suivant,Nächstes Fahrzeug,Próximo veículo
 UPG_VEHICLE_EFFECT,più posto per le carte,more room for cards,más sitio para las cartas,plus de place pour les cartes,mehr Platz für Karten,mais espaço para as cartas
 UPG_VEHICLE_1,"Furgone, 120","Van, 120","Furgoneta, 120","Fourgon, 120","Lieferwagen, 120","Furgão, 120"
 UPG_VEHICLE_2,"Camion, 400","Truck, 400","Camión, 400","Camion, 400","Lastwagen, 400","Caminhão, 400"
-UPG_VEHICLE_3,"Tir, 1.200","Semi truck, 1,200","Tráiler, 1.200","Semi-remorque, 1 200","Sattelzug, 1.200","Carreta, 1.200"
-UPG_VEHICLE_4,"Elicottero, 3.000","Helicopter, 3,000","Helicóptero, 3.000","Hélicoptère, 3 000","Hubschrauber, 3.000","Helicóptero, 3.000"
-UPG_VEHICLE_5,"UFO, 10.000","UFO, 10,000","OVNI, 10.000","OVNI, 10 000","UFO, 10.000","OVNI, 10.000"
-UPG_VEHICLE_6,"Astronave, 40.000","Spaceship, 40,000","Nave espacial, 40.000","Vaisseau spatial, 40 000","Raumschiff, 40.000","Nave espacial, 40.000"
+UPG_VEHICLE_3,"Tir, 1.200","Semi truck, 1,200","Tráiler, 1.200","Semi-remorque, 1 200","Sattelzug, 1.200","Carreta, 1.200"
+UPG_VEHICLE_4,"Elicottero, 3.000","Helicopter, 3,000","Helicóptero, 3.000","Hélicoptère, 3 000","Hubschrauber, 3.000","Helicóptero, 3.000"
+UPG_VEHICLE_5,"UFO, 10.000","UFO, 10,000","OVNI, 10.000","OVNI, 10 000","UFO, 10.000","OVNI, 10.000"
+UPG_VEHICLE_6,"Astronave, 40.000","Spaceship, 40,000","Nave espacial, 40.000","Vaisseau spatial, 40 000","Raumschiff, 40.000","Nave espacial, 40.000"
 UPG_SECOND_VEHICLE,Secondo veicolo,Second vehicle,Segundo vehículo,Deuxième véhicule,Zweites Fahrzeug,Segundo veículo
-UPG_SECOND_VEHICLE_EFFECT,"un gemello del tuo: uno parte mentre l'altro è in viaggio","a twin of yours: one leaves while the other is on the road","un gemelo del tuyo: uno sale mientras el otro está de viaje","un jumeau du tien : l'un part pendant que l'autre roule","ein Zwilling deines Fahrzeugs: eins fährt los, während das andere unterwegs ist","um gêmeo do seu: um parte enquanto o outro está na estrada"
+UPG_SECOND_VEHICLE_EFFECT,"un gemello del tuo: uno parte mentre l'altro è in viaggio","a twin of yours: one leaves while the other is on the road","un gemelo del tuyo: uno sale mientras el otro está de viaje","un jumeau du tien : l'un part pendant que l'autre roule","ein Zwilling deines Fahrzeugs: eins fährt los, während das andere unterwegs ist","um gêmeo do seu: um parte enquanto o outro está na estrada"
 UPG_WHOLESALE_CONTACTS,Contatti all'ingrosso,Wholesale contacts,Contactos mayoristas,Contacts en gros,Großhandelskontakte,Contatos no atacado
 UPG_WHOLESALE_CONTACTS_EFFECT,il grossista paga di più,the wholesaler pays more,el mayorista paga más,le grossiste paie plus,der Großhändler zahlt mehr,o atacadista paga mais
 UPG_COIN,Monetina,Coin,Moneda,Pièce,Münze,Moedinha
-UPG_COIN_EFFECT,la lanci: chi la sente si gira a guardare per 3 s,throw it: whoever hears it turns to look for 3 s,la lanzas: quien la oye se gira a mirar 3 s,tu la lances : qui l'entend se retourne 3 s,"wirf sie: wer sie hört, dreht sich 3 s lang um",você joga: quem ouve se vira para olhar por 3 s
+UPG_COIN_EFFECT,la lanci: chi la sente si gira a guardare per 3 s,throw it: whoever hears it turns to look for 3 s,la lanzas: quien la oye se gira a mirar 3 s,tu la lances : qui l'entend se retourne 3 s,"wirf sie: wer sie hört, dreht sich 3 s lang um",você joga: quem ouve se vira para olhar por 3 s
 UPG_DISGUISE,Travestimento,Disguise,Disfraz,Déguisement,Verkleidung,Disfarce
 UPG_DISGUISE_EFFECT,"rientri dove ti hanno cacciato, una volta al giorno","get back in where you were thrown out, once a day","vuelves a entrar donde te echaron, una vez al día","tu reviens là où on t'a viré, une fois par jour","du kommst wieder rein, wo du rausgeflogen bist, einmal am Tag","você volta aonde te expulsaram, uma vez por dia"
 UPG_OWNED,ne hai %d,you have %d,tienes %d,tu en as %d,du hast %d,você tem %d
 UPG_NEW_SHOP,Nuovo negozio,New shop,Nueva tienda,Nouvelle boutique,Neuer Laden,Nova loja
 UPG_NEW_SHOP_EFFECT,un negozio di livello 1 sul lotto libero più vicino,a level 1 shop on the nearest free lot,una tienda de nivel 1 en el solar libre más cercano,une boutique de niveau 1 sur le terrain libre le plus proche,ein Laden der Stufe 1 auf dem nächsten freien Grundstück,uma loja de nível 1 no lote livre mais próximo
-UPG_GIVES_SHOP_NUMBER,%s° negozio,shop no. %s,%sª tienda,%se boutique,%s. Laden,%sª loja
+UPG_GIVES_SHOP_NUMBER,%s° negozio,shop #%s,%sª tienda,boutique n° %s,%s. Laden,%sª loja
 UPG_SHOP_LEVEL,Potenzia un negozio,Upgrade a shop,Mejorar una tienda,Améliorer une boutique,Einen Laden ausbauen,Melhorar uma loja
-UPG_SHOP_LEVEL_EFFECT,"più grande, più scorta e set più costosi, mai oltre il livello del retrobottega","bigger, more stock and pricier sets, never above the backroom level","más grande, más existencias y sets más caros, nunca por encima del nivel de la trastienda","plus grande, plus de stock et des sets plus chers, jamais au-delà du niveau de l'arrière-boutique","größer, mehr Vorrat und teurere Sets, nie über die Stufe des Hinterzimmers","maior, mais estoque e coleções mais caras, nunca acima do nível dos fundos"
+UPG_SHOP_LEVEL_EFFECT,"più grande, più scorta e set più costosi, mai oltre il livello del retrobottega","bigger, more stock and pricier sets, never above the back room level","más grande, más existencias y sets más caros, nunca por encima del nivel de la trastienda","plus grande, plus de stock et des sets plus chers, jamais au-delà du niveau de l'arrière-boutique","größer, mehr Vorrat und teurere Sets, nie über die Stufe des Hinterzimmers","maior, mais estoque e sets mais caros, nunca acima do nível dos fundos"
 TABLET_FROM,da %s,from %s,desde %s,dès %s,ab %s,a partir de %s
 TABLET_SHOP_LINE,%s · liv. %d,%s · lv. %d,%s · niv. %d,%s · niv. %d,%s · St. %d,%s · nív. %d
 TABLET_SHOP_TO_LEVEL,liv. %d · %s,lv. %d · %s,niv. %d · %s,niv. %d · %s,St. %d · %s,nív. %d · %s
-UPG_DUPLICATOR_CHANCE,Duplicatore: probabilità,Duplicator: chance,Duplicador: probabilidad,Duplicateur : probabilité,Duplikator: Chance,Duplicador: probabilidade
+UPG_DUPLICATOR_CHANCE,Duplicatore: probabilità,Duplicator: chance,Duplicador: probabilidad,Duplicateur : probabilité,Duplikator: Chance,Duplicador: probabilidade
 UPG_DUPLICATOR_CHANCE_EFFECT,più copie dal Duplicatore,more copies from the Duplicator,más copias del Duplicador,plus de copies du Duplicateur,mehr Kopien vom Duplikator,mais cópias do Duplicador
-UPG_GIVES_DUPLICATOR_CHANCE,%s%% di copie,%s%% copied,%s%% de copias,%s%% de copies,%s%% Kopien,%s%% de cópias
-UPG_DUPLICATOR_QUALITY,Duplicatore: qualità della copia,Duplicator: copy quality,Duplicador: calidad de la copia,Duplicateur : qualité de la copie,Duplikator: Kopienqualität,Duplicador: qualidade da cópia
+UPG_GIVES_DUPLICATOR_CHANCE,%s%% di copie,%s%% copied,%s%% de copias,%s %% de copies,%s %% Kopien,%s%% de cópias
+UPG_DUPLICATOR_QUALITY,Duplicatore: qualità della copia,Duplicator: copy quality,Duplicador: calidad de la copia,Duplicateur : qualité de la copie,Duplikator: Kopienqualität,Duplicador: qualidade da cópia
 UPG_DUPLICATOR_QUALITY_EFFECT,le copie valgono di più,copies are worth more,las copias valen más,les copies valent plus,Kopien sind mehr wert,as cópias valem mais
-UPG_GIVES_DUPLICATOR_QUALITY,copia al %s%% del valore,copy at %s%% of the value,copia al %s%% del valor,copie à %s%% de la valeur,Kopie mit %s%% des Werts,cópia a %s%% do valor
-UPG_DUPLICATOR_SPEED,Duplicatore: velocità,Duplicator: speed,Duplicador: velocidad,Duplicateur : vitesse,Duplikator: Tempo,Duplicador: velocidade
+UPG_GIVES_DUPLICATOR_QUALITY,copia al %s%% del valore,copy at %s%% of the value,copia al %s%% del valor,copie à %s %% de la valeur,Kopie mit %s %% des Werts,cópia a %s%% do valor
+UPG_DUPLICATOR_SPEED,Duplicatore: velocità,Duplicator: speed,Duplicador: velocidad,Duplicateur : vitesse,Duplikator: Tempo,Duplicador: velocidade
 UPG_DUPLICATOR_SPEED_EFFECT,più carte al minuto per Duplicatore,more cards per minute per Duplicator,más cartas por minuto por Duplicador,plus de cartes par minute par Duplicateur,mehr Karten pro Minute je Duplikator,mais cartas por minuto por Duplicador
 UPG_DUPLICATOR_SPEED_1,"Mk2, 15/min","Mk2, 15/min","Mk2, 15/min","Mk2, 15/min","Mk2, 15/Min.","Mk2, 15/min"
 UPG_DUPLICATOR_SPEED_2,"Mk3, 30/min","Mk3, 30/min","Mk3, 30/min","Mk3, 30/min","Mk3, 30/Min.","Mk3, 30/min"
 UPG_HOLO_INK,Inchiostro olografico,Holographic ink,Tinta holográfica,Encre holographique,Holografische Tinte,Tinta holográfica
 UPG_HOLO_INK_EFFECT,le copie mantengono olografica e Full art,copies keep holo and full art,las copias mantienen holográfica y Full art,les copies gardent holo et Full art,Kopien behalten Holo und Full Art,as cópias mantêm holográfica e Full art
 UPG_ROBOT_ARM_SPEED,Bracci meccanici,Robot arms,Brazos mecánicos,Bras mécaniques,Roboterarme,Braços mecânicos
-UPG_ROBOT_ARM_SPEED_EFFECT,tutti i bracci aprono più bustine al minuto,every arm opens more packs per minute,todos los brazos abren más sobres por minuto,tous les bras ouvrent plus de boosters par minute,alle Arme öffnen mehr Packungen pro Minute,todos os braços abrem mais pacotes por minuto
+UPG_ROBOT_ARM_SPEED_EFFECT,tutti i bracci aprono più bustine al minuto,every arm opens more packs per minute,todos los brazos abren más sobres por minuto,tous les bras ouvrent plus de boosters par minute,alle Arme öffnen mehr Booster pro Minute,todos os braços abrem mais pacotes por minuto
 UPG_ROBOT_ARM_SPEED_1,"Mk2, 40/min","Mk2, 40/min","Mk2, 40/min","Mk2, 40/min","Mk2, 40/Min.","Mk2, 40/min"
 UPG_ROBOT_ARM_SPEED_2,"Mk3, 60/min","Mk3, 60/min","Mk3, 60/min","Mk3, 60/min","Mk3, 60/Min.","Mk3, 60/min"
 UPG_OVERCLOCK,Overclock,Overclock,Overclock,Overclock,Overclock,Overclock
 UPG_OVERCLOCK_EFFECT,bracci e linee automatiche più veloci,faster robot arms and automatic lines,brazos y líneas automáticas más rápidos,bras et lignes automatiques plus rapides,schnellere Arme und automatische Linien,braços e linhas automáticas mais rápidos
-UPG_GIVES_OVERCLOCK,+%s%% di velocità,+%s%% speed,+%s%% de velocidad,+%s%% de vitesse,+%s%% Tempo,+%s%% de velocidade
-UPG_FAIR,Negozio speciale: Fiera,Special shop: the Fair,Tienda especial: la Feria,Boutique spéciale : la Foire,Sonderladen: die Messe,Loja especial: a Feira
+UPG_GIVES_OVERCLOCK,+%s%% di velocità,+%s%% speed,+%s%% de velocidad,+%s %% de vitesse,+%s %% Tempo,+%s%% de velocidade
+UPG_FAIR,Negozio speciale: Fiera,Special shop: the Fair,Tienda especial: la Feria,Boutique spéciale : la Foire,Sonderladen: die Messe,Loja especial: a Feira
 UPG_FAIR_EFFECT,la domenica un tendone con un set esclusivo,a big tent with an exclusive set every Sunday,los domingos una carpa con un set exclusivo,le dimanche un chapiteau avec un set exclusif,sonntags ein Zelt mit einem exklusiven Set,aos domingos uma tenda com um set exclusivo

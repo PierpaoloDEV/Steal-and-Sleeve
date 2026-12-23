@@ -81,7 +81,7 @@ static func cutout(guest: Guest, index: int) -> Node3D:
 		(model.get_node(entry[1]) as Node3D).visible = true
 	model.show_phone(entry[2] == CharacterModel.Motion.PHONE)
 	out.add_child(model)
-	(out.get_node("Name") as Label3D).text = entry[3]
+	(out.get_node("Name") as FittedSign).show_text(entry[3])
 	model.ready.connect(func() -> void:
 		# Il tween è del cartonato: se la festa finisce prima, sparisce con lui.
 		var pose := model.create_tween()

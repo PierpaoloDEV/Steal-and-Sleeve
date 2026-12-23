@@ -133,5 +133,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04)
 pixel_size = 0.003
 modulate = Color(0.25, 0.15, 0.05, 1)
 outline_size = 0
-text = "BOUTIQUE"
+text = "YOUR_SHOP_BOUTIQUE"
 font_size = 96

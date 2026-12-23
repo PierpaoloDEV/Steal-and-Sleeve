@@ -71,7 +71,7 @@ var _building: Node3D
 ## Gli angoli opposti dello spazio dentro i muri, nello spazio di questo nodo.
 var _inside_min := Vector3.ZERO
 var _inside_max := Vector3.ZERO
-var _sign_words: Array[Label3D] = []
+var _sign_words: Array[FittedSign] = []
 ## I muri che si stanno spostando dopo un'espansione.
 var _growing: Tween
 
@@ -170,7 +170,7 @@ func _sync() -> void:
 	var key := sign_key()
 	for words in _sign_words:
 		if words.text != key:
-			words.text = key
+			words.show_text(key)
 			words.modulate = OPEN_GREEN if run.shops_open() else Cartoleria.STAMP_RED
 
 
@@ -205,7 +205,7 @@ func _build_sign() -> void:
 	add_child(open_sign)
 	# La faccia verso il locale e, sull'altro lato della vetrina, quella verso la strada.
 	for words_name in ["Inside", "Outside"]:
-		_sign_words.append(open_sign.get_node(words_name) as Label3D)
+		_sign_words.append(open_sign.get_node(words_name) as FittedSign)
 	var use := Interactable.new()
 	use.name = "Interactable"
 	use.prompt_key = "FLIP_SIGN"

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/goals/trophy_island.res" id="1_t2wot"]
 
 [node name="TrophyIsland" type="Node3D" unique_id=632214825]
@@ -14,3 +15,5 @@ pixel_size = 0.0006
 modulate = Color(0.2, 0.13, 0.05, 1)
 font_size = 40
 outline_size = 0
+script = ExtResource("fitted_sign")
+max_width = 0.29

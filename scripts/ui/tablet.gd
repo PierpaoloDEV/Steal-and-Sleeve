@@ -297,11 +297,7 @@ func _input(event: InputEvent) -> void:
 
 ## I soldi in breve per le cifre grandi: "60 M €", "1,5 M €"; sotto il milione come sempre.
 static func compact_money(cents: int) -> String:
-	var euros := cents / 100
-	if euros < 1_000_000:
-		return MoneyText.text(cents)
-	var millions := ("%.1f" % (euros / 1_000_000.0)).trim_suffix(".0").replace(".", ",")
-	return "%s M €" % millions
+	return MoneyText.compact(cents)
 
 
 # --- rimettersi in pari col Run ---------------------------------------------------------
@@ -353,7 +349,7 @@ func _refresh_header() -> void:
 
 ## La percentuale del prezzo della villa come si legge su tablet e termometro: "12,3%".
 static func villa_percent(of_run: Run) -> String:
-	return ("%.1f%%" % (floorf(of_run.villa_fraction() * 1000.0) / 10.0)).replace(".", ",")
+	return NumberText.percent(NumberText.decimal("%.1f" % (floorf(of_run.villa_fraction() * 1000.0) / 10.0)))
 
 
 func _clear_list() -> void:

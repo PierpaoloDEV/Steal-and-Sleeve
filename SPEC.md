@@ -1669,7 +1669,7 @@ Tutte le schermate (HUD, tablet, resoconto serale, menu, pausa, impostazioni) ha
 - **Comparsa:** quando si apre una schermata i pezzi cadono uno dopo l'altro, un po' storti, e si raddrizzano.
 - **Numeri che cambiano:** il numero viene riscritto con un piccolo tremolio e accanto sale una scritta a mano ("+350 €" in verde, "−2.400 €" in rosso). Un acquisto mette un timbro rosso "COMPRATO" sulla riga; un record un timbro "RECORD!".
 - **Mai un'informazione solo col colore** (§10.2): le croci, le parole e i timbri dicono la stessa cosa del rosso e del verde.
-- **Caratteri, per ora:** finché non arrivano quelli veri (§11) si usa un carattere scritto a mano già presente nel sistema (Segoe Print, poi Comic Sans MS), tutto da `Cartoleria`.
+- **Caratteri:** tutti a licenza libera (SIL OFL) e inclusi nel gioco, con le lettere delle 6 lingue (§11): Patrick Hand per la scrittura a mano, tutta da `Cartoleria`; Courier Prime per lo scontrino; Barlow per le carte; Comic Neue, Pixelify Sans e Gelasio per le bustine. L'elenco è in `assets/fonts/README.md`.
 - **Disposizione dell'HUD:** il post-it con giorno, ora e soldi in alto a sinistra; in alto a destra la minimappa e sotto il foglietto dei richiami; tasche in basso al centro.
 
 **Fase giorno**
@@ -1819,6 +1819,8 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 - Lingua scelta automaticamente da quella del sistema, modificabile nelle impostazioni.
 - I nomi delle carte sono parole inventate (uguali in ogni lingua); si traducono solo i 110 titoli, i tipi, i nomi dei set (11 della prima città più 22 pezzi per le altre, §7.1) e le 122 frasi buffe dell'Album (§7.2).
 - Lasciare spazio nei layout: tedesco e francese sono in media 30% più lunghi dell'italiano.
+- Numeri, soldi, percentuali e nomi dei tasti seguono la lingua scelta (`NumberText`, `MoneyText`, `InputKeys`): "1.000 €" in italiano, "€1,000" in inglese. Restano uguali ovunque i nomi inventati (carte, città), i nomi dei negozi e dei commessi e le interiezioni del borbottio (§10.3).
+- `test/localization_test.gd` trova chiavi mancanti, celle vuote, segnaposto diversi tra le lingue, testi scritti fuori da `tr()` e lettere che mancano nei caratteri.
 
 ---
 

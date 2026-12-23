@@ -3,20 +3,20 @@ GAME_TITLE,Steal&Sleeve,Steal&Sleeve,Steal&Sleeve,Steal&Sleeve,Steal&Sleeve,Stea
 MENU_PLACEHOLDER,Il gioco è in costruzione,The game is under construction,El juego está en construcción,Le jeu est en construction,Das Spiel ist im Aufbau,O jogo está em construção
 INTERACT_GENERIC,Interagisci,Interact,Interactuar,Interagir,Benutzen,Interagir
 STEAL,Ruba,Steal,Robar,Voler,Klauen,Roubar
-POCKETS_FULL,Tasche piene: torna al tuo negozio,Pockets full: go back to your shop,Bolsillos llenos: vuelve a tu tienda,Poches pleines : retourne à ta boutique,Taschen voll: zurück zu deinem Laden,Bolsos cheios: volte para a sua loja
+POCKETS_FULL,Tasche piene: torna al tuo negozio,Pockets full: go back to your shop,Bolsillos llenos: vuelve a tu tienda,Poches pleines : retourne à ta boutique,Taschen voll: zurück zu deinem Laden,Bolsos cheios: volte para a sua loja
 PAY,Paga %s,Pay %s,Pagar %s,Payer %s,Bezahlen: %s,Pagar %s
 PAY_NOT_ENOUGH,Paga %s (hai solo %s),Pay %s (you only have %s),Pagar %s (solo tienes %s),Payer %s (tu n'as que %s),Bezahlen: %s (du hast nur %s),Pagar %s (você só tem %s)
 STRIKES_COUNT,%d su %d,%d of %d,%d de %d,%d sur %d,%d von %d,%d de %d
 SHOP_CLOSED,CHIUSO,CLOSED,CERRADO,FERMÉ,GESCHLOSSEN,FECHADO
 NEW_GAME,Nuova partita,New game,Nueva partida,Nouvelle partie,Neues Spiel,Novo jogo
 FOR_RENT,Affittasi,For rent,Se alquila,À louer,Zu vermieten,Aluga-se
-ROADWORKS,Lavori in corso,Roadworks,Obras en curso,Travaux en cours,Baustelle,Em obras
+ROADWORKS,Lavori in corso,Road work,Obras en curso,Travaux en cours,Baustelle,Em obras
 HARDWARE_STORE,Ferramenta,Hardware store,Ferretería,Quincaillerie,Eisenwaren,Ferragens
 EMPTY_POCKETS,Svuota tasche,Empty pockets,Vaciar bolsillos,Vider les poches,Taschen leeren,Esvaziar bolsos
 HAND_OVER,Consegna il carico,Hand over the loot,Entregar el botín,Confier le butin,Beute übergeben,Entregar o saque
 FLIP_SIGN,Gira il cartello,Flip the sign,Girar el cartel,Retourner la pancarte,Schild umdrehen,Virar a placa
 SIGN_OPEN,APERTO,OPEN,ABIERTO,OUVERT,GEÖFFNET,ABERTO
-OPEN_SHOP_CONFIRM,Apri il negozio e inizia la giornata?,Open the shop and start the day?,¿Abrir la tienda y empezar el día?,Ouvrir la boutique et commencer la journée ?,Laden öffnen und den Tag beginnen?,Abrir a loja e começar o dia?
+OPEN_SHOP_CONFIRM,Apri il negozio e inizia la giornata?,Open the shop and start the day?,¿Abrir la tienda y empezar el día?,Ouvrir la boutique et commencer la journée ?,Laden öffnen und den Tag beginnen?,Abrir a loja e começar o dia?
 CONFIRM_YES,Apri,Open,Abrir,Ouvrir,Öffnen,Abrir
 CONFIRM_NO,Non ancora,Not yet,Todavía no,Pas encore,Noch nicht,Ainda não
 WEEKDAY_MON,Lun,Mon,Lun,Lun,Mo,Seg
@@ -27,14 +27,14 @@ WEEKDAY_FRI,Ven,Fri,Vie,Ven,Fr,Sex
 WEEKDAY_SAT,Sab,Sat,Sáb,Sam,Sa,Sáb
 WEEKDAY_SUN,Dom,Sun,Dom,Dim,So,Dom
 DAY_LABEL,%s · Giorno %d,%s · Day %d,%s · Día %d,%s · Jour %d,%s · Tag %d,%s · Dia %d
-EVENING,Sera,Evening,Tarde,Soir,Abend,Noite
-GO_HOME_SECONDS,Rientra! %d s,Get back! %d s,¡Vuelve! %d s,Rentre ! %d s,Zurück! %d s,Volte! %d s
-CLOSING_BELL,Si chiude tra un minuto!,Closing in one minute!,¡Cerramos en un minuto!,On ferme dans une minute !,In einer Minute wird geschlossen!,Fechamos em um minuto!
-SHOPS_CLOSED_GO_HOME,I negozi hanno chiuso: torna al tuo negozio!,The shops are closed: go back to your shop!,Las tiendas han cerrado: ¡vuelve a tu tienda!,Les boutiques ont fermé : retourne à ta boutique !,Die Läden haben zu: zurück zu deinem Laden!,As lojas fecharam: volte para a sua loja!
-PACKS_LOST,Non sei rientrato in tempo: %d bustine perse,You didn't make it back: %d packs lost,No volviste a tiempo: %d sobres perdidos,Pas rentré à temps : %d boosters perdus,Nicht rechtzeitig zurück: %d Booster verloren,Não voltou a tempo: %d pacotes perdidos
+EVENING,Sera,Evening,Noche,Soir,Abend,Noite
+GO_HOME_SECONDS,Rientra! %d s,Get back! %d s,¡Vuelve! %d s,Rentre ! %d s,Zurück! %d s,Volte! %d s
+CLOSING_BELL,Si chiude tra un minuto!,Closing in one minute!,¡Cerramos en un minuto!,On ferme dans une minute !,In einer Minute wird geschlossen!,Fechamos em um minuto!
+SHOPS_CLOSED_GO_HOME,I negozi hanno chiuso: torna al tuo negozio!,The shops are closed: go back to your shop!,Las tiendas han cerrado: ¡vuelve a tu tienda!,Les boutiques ont fermé : retourne à ta boutique !,Die Läden haben zu: zurück zu deinem Laden!,As lojas fecharam: volte para a sua loja!
+PACKS_LOST,Non sei rientrato in tempo: %d bustine perse,You didn't make it back: %d packs lost,No volviste a tiempo: %d sobres perdidos,Pas rentré à temps : %d boosters perdus,Nicht rechtzeitig zurück: %d Booster verloren,Não voltou a tempo: %d pacotes perdidos
 REPORT_TITLE,resoconto del giorno %d,report for day %d,resumen del día %d,compte rendu du jour %d,Bericht für Tag %d,resumo do dia %d
 REPORT_LOOT,BOTTINO,LOOT,BOTÍN,BUTIN,BEUTE,ESPÓLIO
-REPORT_PACKS_HOME,Bustine portate a casa,Packs brought home,Sobres llevados a casa,Boosters rapportés,Booster heimgebracht,Pacotes levados para casa
+REPORT_PACKS_HOME,Bustine portate a casa,Packs brought home,Sobres llevados a casa,Boosters rapportés,Booster heimgebracht,Pacotes trazidos
 REPORT_BOXES,Box,Boxes,Cajas,Boîtes,Displays,Caixas
 REPORT_GANG_PACKS,Portate dalla Banda,Brought by the Gang,Traídos por la Banda,Rapportés par la Bande,Von der Bande gebracht,Trazidos pela Gangue
 REPORT_INCOME,INCASSI,TAKINGS,INGRESOS,RECETTES,EINNAHMEN,RECEITAS
@@ -46,12 +46,12 @@ REPORT_TOTAL,TOTALE,TOTAL,TOTAL,TOTAL,GESAMT,TOTAL
 REPORT_NEWS,NOTIZIE,NEWS,NOTICIAS,NOUVELLES,NEUIGKEITEN,NOTÍCIAS
 REPORT_EJECTED_FROM,Cacciato da,Thrown out of,Expulsado de,Chassé de,Rausgeworfen aus,Expulso de
 REPORT_THIEVES_CAUGHT,Ladri beccati,Thieves caught,Ladrones pillados,Voleurs attrapés,Erwischte Diebe,Ladrões pegos
-REPORT_GOLD_PACK,BUSTINA D'ORO!,GOLDEN PACK!,¡SOBRE DE ORO!,BOOSTER EN OR !,GOLDENER BOOSTER!,PACOTE DE OURO!
+REPORT_GOLD_PACK,BUSTINA D'ORO!,GOLDEN PACK!,¡SOBRE DE ORO!,BOOSTER EN OR !,GOLDENER BOOSTER!,PACOTE DE OURO!
 REPORT_SET_COMPLETED,SET COMPLETATO,SET COMPLETED,SET COMPLETADO,SET COMPLÉTÉ,SET KOMPLETT,SET COMPLETO
 REPORT_TRENDING,IN TENDENZA,TRENDING,EN TENDENCIA,TENDANCES,IM TREND,EM ALTA
 REPORT_THANKS,grazie e a domani,thanks and see you tomorrow,gracias y hasta mañana,merci et à demain,danke und bis morgen,obrigado e até amanhã
-REPORT_RECORD,RECORD!,RECORD!,¡RÉCORD!,RECORD !,REKORD!,RECORDE!
-REPORT_BEFORE,prima: %s,before: %s,antes: %s,avant : %s,vorher: %s,antes: %s
+REPORT_RECORD,RECORD!,RECORD!,¡RÉCORD!,RECORD !,REKORD!,RECORDE!
+REPORT_BEFORE,prima: %s,before: %s,antes: %s,avant : %s,vorher: %s,antes: %s
 REPORT_PRINT_ALL,[%s] stampa tutto,[%s] print it all,[%s] imprimir todo,[%s] tout imprimer,[%s] alles drucken,[%s] imprimir tudo
 REPORT_TEAR,[%s] strappa lo scontrino,[%s] tear off the receipt,[%s] arrancar el tique,[%s] arracher le ticket,[%s] Bon abreißen,[%s] destacar o recibo
 SLOT_EMPTY,Partita %d — vuota,Game %d — empty,Partida %d — vacía,Partie %d — vide,Spielstand %d — leer,Jogo %d — vazio
@@ -62,7 +62,7 @@ SLOT_PLAYED_MINUTES,giocato %d min,played %d min,jugado %d min,joué %d min,gesp
 SLOT_PLAYED_HOURS,giocato %d h %d min,played %d h %d min,jugado %d h %d min,joué %d h %d min,gespielt %d Std. %d Min.,jogado %d h %d min
 SLOT_EMPTY_HINT,comincia qui,start here,empieza aquí,commence ici,hier anfangen,comece aqui
 SLOT_ERASE,Cancella,Delete,Borrar,Effacer,Löschen,Apagar
-SLOT_ERASE_CONFIRM,Cancellare la partita %d? Non si torna indietro.,Delete game %d? There is no going back.,¿Borrar la partida %d? No hay vuelta atrás.,Effacer la partie %d ? Impossible de revenir en arrière.,Spielstand %d löschen? Das lässt sich nicht rückgängig machen.,Apagar o jogo %d? Não dá para voltar atrás.
+SLOT_ERASE_CONFIRM,Cancellare la partita %d? Non si torna indietro.,Delete game %d? There is no going back.,¿Borrar la partida %d? No hay vuelta atrás.,Effacer la partie %d ? Impossible de revenir en arrière.,Spielstand %d löschen? Das lässt sich nicht rückgängig machen.,Apagar o jogo %d? Não dá para voltar atrás.
 CONFIRM_KEEP,Tienila,Keep it,Conservarla,La garder,Behalten,Manter
 CONFIRM_STAY,Resta,Stay,Quedarse,Rester,Bleiben,Ficar
 MENU_CONTINUE,Continua,Continue,Continuar,Continuer,Fortsetzen,Continuar
@@ -73,8 +73,8 @@ PAUSE_TITLE,Pausa,Paused,Pausa,Pause,Pause,Pausa
 PAUSE_RESUME,Riprendi,Resume,Continuar,Reprendre,Weiter,Continuar
 PAUSE_TO_MENU,Esci al menu,Quit to menu,Salir al menú,Retour au menu,Zum Hauptmenü,Sair para o menu
 PAUSE_QUIT_GAME,Esci dal gioco,Quit game,Salir del juego,Quitter le jeu,Spiel beenden,Sair do jogo
-PAUSE_LAST_SAVE,Ultimo salvataggio: %s,Last save: %s,Último guardado: %s,Dernière sauvegarde : %s,Letzte Speicherung: %s,Último salvamento: %s
-PAUSE_DAY_WARNING,La giornata di oggi ricomincerà da capo. Uscire lo stesso?,Today will start over from the morning. Leave anyway?,El día de hoy volverá a empezar desde el principio. ¿Salir igualmente?,La journée d'aujourd'hui recommencera depuis le début. Quitter quand même ?,Der heutige Tag beginnt dann von vorn. Trotzdem beenden?,O dia de hoje vai recomeçar do início. Sair mesmo assim?
+PAUSE_LAST_SAVE,Ultimo salvataggio: %s,Last save: %s,Último guardado: %s,Dernière sauvegarde : %s,Letzte Speicherung: %s,Último salvamento: %s
+PAUSE_DAY_WARNING,La giornata di oggi ricomincerà da capo. Uscire lo stesso?,Today will start over from the morning. Leave anyway?,El día de hoy volverá a empezar desde el principio. ¿Salir igualmente?,La journée d'aujourd'hui recommencera depuis le début. Quitter quand même ?,Der heutige Tag beginnt dann von vorn. Trotzdem beenden?,O dia de hoje vai recomeçar do início. Sair mesmo assim?
 SAVE_NEVER,non ancora,not yet,todavía no,pas encore,noch nicht,ainda não
 SAVE_AGO_NOW,adesso,just now,ahora mismo,à l'instant,gerade eben,agora mesmo
 SAVE_AGO_SECONDS,%d secondi fa,%d seconds ago,hace %d segundos,il y a %d secondes,vor %d Sekunden,há %d segundos
@@ -105,7 +105,7 @@ QUALITY_LOW,bassa,low,baja,basse,niedrig,baixa
 QUALITY_MEDIUM,media,medium,media,moyenne,mittel,média
 QUALITY_HIGH,alta,high,alta,haute,hoch,alta
 SETTINGS_BACK,Indietro,Back,Volver,Retour,Zurück,Voltar
-ACCESSIBILITY_COLOR_NOTE,"Nessuna informazione è data solo dal colore: ci sono sempre anche croci, parole e timbri.","No information is given by colour alone: there are always crosses, words and stamps too.","Ninguna información se da solo con el color: siempre hay también cruces, palabras y sellos.","Aucune information n'est donnée par la seule couleur : il y a toujours des croix, des mots et des tampons.","Keine Information wird nur durch Farbe gezeigt: Es gibt immer auch Kreuze, Wörter und Stempel.","Nenhuma informação é dada só pela cor: sempre há também cruzes, palavras e carimbos."
+ACCESSIBILITY_COLOR_NOTE,"Nessuna informazione è data solo dal colore: ci sono sempre anche croci, parole e timbri.","No information is given by color alone: there are always crosses, words and stamps too.","Ninguna información se da solo con el color: siempre hay también cruces, palabras y sellos.","Aucune information n'est donnée par la seule couleur : il y a toujours des croix, des mots et des tampons.","Keine Information wird nur durch Farbe gezeigt: Es gibt immer auch Kreuze, Wörter und Stempel.","Nenhuma informação é dada só pela cor: sempre há também cruzes, palavras e carimbos."
 RARITY_COMMON,Comune,Common,Común,Commune,Gewöhnlich,Comum
 RARITY_UNCOMMON,Non comune,Uncommon,Poco común,Peu commune,Ungewöhnlich,Incomum
 RARITY_RARE,Rara,Rare,Rara,Rare,Selten,Rara
@@ -113,24 +113,24 @@ RARITY_ULTRA_RARE,Ultra rara,Ultra rare,Ultrarrara,Ultra rare,Ultraselten,Ultrar
 RARITY_SECRET,Segreta,Secret,Secreta,Secrète,Geheim,Secreta
 RARITY_LEGENDARY,Leggendaria,Legendary,Legendaria,Légendaire,Legendär,Lendária
 SETTING_BURST_STOP,La raffica al banco si ferma da,Burst opening at the bench stops at,La ráfaga en el banco se detiene desde,La rafale à l'établi s'arrête à partir de,Die Serie an der Werkbank stoppt ab,A rajada na bancada para a partir de
-OPEN_PACKS,Apri le bustine,Open packs,Abrir sobres,Ouvrir les boosters,Packs öffnen,Abrir pacotes
+OPEN_PACKS,Apri le bustine,Open packs,Abrir sobres,Ouvrir les boosters,Booster öffnen,Abrir pacotes
 TAKE_BUNDLE,Prendi il mazzetto,Take the bundle,Coger el montón,Prendre la pile,Stapel nehmen,Pegar o maço
 PUT_BACK_BUNDLE,Rimetti il mazzetto nel vassoio,Put the bundle back in the tray,Devolver el montón a la bandeja,Remettre la pile dans le plateau,Stapel zurück in die Ablage,Devolver o maço à bandeja
 BENCH_TEAR,Trascina il mouse verso destra per strappare (o fai clic),Drag the mouse to the right to tear (or click),Arrastra el ratón a la derecha para rasgar (o haz clic),Glisse la souris vers la droite pour déchirer (ou clique),Zieh die Maus nach rechts zum Aufreißen (oder klick),Arraste o mouse para a direita para rasgar (ou clique)
-BENCH_COLLECT,Clic: tutto nel vassoio,Click: everything into the tray,Clic: todo a la bandeja,Clic : tout dans le plateau,Klick: alles in die Ablage,Clique: tudo na bandeja
-BENCH_BURST,[%s] tieni premuto: raffica,[%s] hold: burst,[%s] mantén pulsado: ráfaga,[%s] maintiens : rafale,[%s] gedrückt halten: Serie,[%s] segure: rajada
-BENCH_BURST_STOPPED,Raffica fermata: lascia e ripremi [%s],Burst stopped: release and press [%s] again,Ráfaga detenida: suelta y vuelve a pulsar [%s],Rafale arrêtée : relâche et réappuie sur [%s],Serie gestoppt: loslassen und [%s] erneut drücken,Rajada parada: solte e aperte [%s] de novo
-BENCH_LEAVE,[%s] Alzati,[%s] Stand up,[%s] Levántate,[%s] Se lever,[%s] Aufstehen,[%s] Levantar
+BENCH_COLLECT,Clic: tutto nel vassoio,Click: everything into the tray,Clic: todo a la bandeja,Clic : tout dans le plateau,Klick: alles in die Ablage,Clique: tudo na bandeja
+BENCH_BURST,[%s] tieni premuto: raffica,[%s] hold: burst,[%s] mantén pulsado: ráfaga,[%s] maintiens : rafale,[%s] gedrückt halten: Serie,[%s] segure: rajada
+BENCH_BURST_STOPPED,Raffica fermata: lascia e ripremi [%s],Burst stopped: release and press [%s] again,Ráfaga detenida: suelta y vuelve a pulsar [%s],Rafale arrêtée : relâche et réappuie sur [%s],Serie gestoppt: loslassen und [%s] erneut drücken,Rajada parada: solte e aperte [%s] de novo
+BENCH_LEAVE,[%s] Alzati,[%s] Stand up,[%s] Levantarse,[%s] Se lever,[%s] Aufstehen,[%s] Levantar
 BENCH_EMPTY,Il deposito è vuoto,The storage is empty,El depósito está vacío,Le dépôt est vide,Das Lager ist leer,O depósito está vazio
-BENCH_LEFT,Bustine nel deposito: %d,Packs in storage: %d,Sobres en el depósito: %d,Boosters dans le dépôt : %d,Packs im Lager: %d,Pacotes no depósito: %d
-NEW_CARD,NUOVA!,NEW!,¡NUEVA!,NOUVELLE !,NEU!,NOVA!
+BENCH_LEFT,Bustine nel deposito: %d,Packs in storage: %d,Sobres en el depósito: %d,Boosters dans le dépôt : %d,Booster im Lager: %d,Pacotes no depósito: %d
+NEW_CARD,NUOVA!,NEW!,¡NUEVA!,NOUVELLE !,NEU!,NOVA!
 HOLO_CARD,olografica,holo,holográfica,holographique,holografisch,holográfica
-LOAD_BUNDLE,Carica il mazzetto,Load the bundle,Cargar el mazo,Charger la pile,Stapel aufladen,Carregar o maço
-LOAD_PACK,Carica una bustina dal deposito,Load a pack from storage,Cargar un sobre del depósito,Charger un booster du dépôt,Ein Pack aus dem Lager aufladen,Carregar um pacote do depósito
+LOAD_BUNDLE,Carica il mazzetto,Load the bundle,Cargar el montón,Charger la pile,Stapel aufladen,Carregar o maço
+LOAD_PACK,Carica una bustina dal deposito,Load a pack from storage,Cargar un sobre del depósito,Charger un booster du dépôt,Einen Booster aus dem Lager aufladen,Carregar um pacote do depósito
 DEPART_TO_SELL,Parti a vendere,Go and sell,Ir a vender,Partir vendre,Losfahren und verkaufen,Partir para vender
-DEPART_CONFIRM,"A bordo: %d carte, %d bustine sigillate. Valore stimato: %s. Partire a vendere?","On board: %d cards, %d sealed packs. Estimated value: %s. Go and sell?","A bordo: %d cartas, %d sobres cerrados. Valor estimado: %s. ¿Ir a vender?","À bord : %d cartes, %d boosters scellés. Valeur estimée : %s. Partir vendre ?","An Bord: %d Karten, %d versiegelte Packs. Geschätzter Wert: %s. Losfahren und verkaufen?","A bordo: %d cartas, %d pacotes lacrados. Valor estimado: %s. Partir para vender?"
-DEPART_YES,Parti!,Go!,¡Vamos!,En route !,Los!,Partiu!
-VEHICLE_AWAY,In viaggio: %d s,On the road: %d s,De viaje: %d s,En route : %d s,Unterwegs: %d s,Na estrada: %d s
+DEPART_CONFIRM,"A bordo: %d carte, %d bustine sigillate. Valore stimato: %s. Partire a vendere?","On board: %d cards, %d sealed packs. Estimated value: %s. Go and sell?","A bordo: %d cartas, %d sobres cerrados. Valor estimado: %s. ¿Ir a vender?","À bord : %d cartes, %d boosters scellés. Valeur estimée : %s. Partir vendre ?","An Bord: %d Karten, %d versiegelte Booster. Geschätzter Wert: %s. Losfahren und verkaufen?","A bordo: %d cartas, %d pacotes lacrados. Valor estimado: %s. Partir para vender?"
+DEPART_YES,Parti!,Go!,¡Vamos!,En route !,Los!,Partiu!
+VEHICLE_AWAY,In viaggio: %d s,On the road: %d s,De viaje: %d s,En route : %d s,Unterwegs: %d s,Na estrada: %d s
 VEHICLE_PICKUP,Pickup scassato,Beat-up pickup,Pickup destartalada,Pick-up déglingué,Klappriger Pick-up,Picape caindo aos pedaços
 VEHICLE_VAN,Furgone,Van,Furgoneta,Fourgon,Lieferwagen,Furgão
 VEHICLE_TRUCK,Camion,Truck,Camión,Camion,Lastwagen,Caminhão
@@ -140,119 +140,119 @@ VEHICLE_UFO,UFO,UFO,OVNI,OVNI,UFO,OVNI
 VEHICLE_SPACESHIP,Astronave,Spaceship,Nave espacial,Vaisseau spatial,Raumschiff,Nave espacial
 HUB_RULES,Regole di spedizione,Shipping rules,Reglas de envío,Règles d'expédition,Versandregeln,Regras de envio
 HUB_TITLE,Centralina di spedizione,Shipping hub,Central de envíos,Centrale d'expédition,Versandzentrale,Central de envios
-HUB_FILL,Parti quando il carico è pieno almeno al,Leave when the load is at least,Sal cuando la carga esté llena al menos al,Pars quand le chargement est plein au moins à,"Losfahren, wenn die Ladung mindestens voll ist zu",Parta quando a carga estiver pelo menos
-HUB_EVERY,oppure parti ogni,or leave every,o sal cada,ou pars toutes les,oder fahre los alle,ou parta a cada
-HUB_MIN_VALUE,ma non partire se il carico vale meno di,but don't leave if the load is worth less than,pero no salgas si la carga vale menos de,mais ne pars pas si le chargement vaut moins de,"aber fahr nicht los, wenn die Ladung weniger wert ist als",mas não parta se a carga valer menos de
+HUB_FILL,Parti quando il carico è pieno almeno al,Leave when the load is at least,Sal cuando la carga esté llena al menos al,Pars quand le chargement est plein au moins à,"Losfahren ab einer Beladung von",Parta quando a carga estiver pelo menos
+HUB_EVERY,oppure parti ogni,or leave every,o sal cada,ou pars toutes les,oder alle,ou parta a cada
+HUB_MIN_VALUE,ma non partire se il carico vale meno di,but don't leave if the load is worth less than,pero no salgas si la carga vale menos de,mais ne pars pas si le chargement vaut moins de,"aber nicht, wenn die Ladung weniger wert ist als",mas não parta se a carga valer menos de
 HUB_OFF,—,—,—,—,—,—
-HUB_PERCENT,%d%%,%d%%,%d%%,%d %%,%d %%,%d%%
+HUB_PERCENT,%d%%,%d%%,%d%%,%d %%,%d %%,%d%%
 HUB_MINUTES,%d min,%d min,%d min,%d min,%d Min.,%d min
 HUB_DEPART_NOW,Parti adesso,Leave now,Sal ahora,Pars maintenant,Jetzt losfahren,Partir agora
-HUB_DEPART_EVENING,"A mano si parte solo di sera","By hand you can only leave in the evening","A mano solo se sale por la tarde","À la main, on ne part que le soir","Von Hand fährt man nur abends los","Manualmente só se parte à noite"
-HUB_VEHICLE_LINE,"%s: %d/%d","%s: %d/%d","%s: %d/%d","%s : %d/%d","%s: %d/%d","%s: %d/%d"
-HUB_VEHICLE_AWAY,"%s: in viaggio, %d s","%s: on the road, %d s","%s: de viaje, %d s","%s : en route, %d s","%s: unterwegs, %d s","%s: na estrada, %d s"
+HUB_DEPART_EVENING,"A mano si parte solo di sera","By hand you can only leave in the evening","A mano solo se sale por la noche","À la main, on ne part que le soir","Von Hand fährt man nur abends los","Manualmente só se parte à noite"
+HUB_VEHICLE_LINE,"%s: %d/%d","%s: %d/%d","%s: %d/%d","%s : %d/%d","%s: %d/%d","%s: %d/%d"
+HUB_VEHICLE_AWAY,"%s: in viaggio, %d s","%s: on the road, %d s","%s: de viaje, %d s","%s : en route, %d s","%s: unterwegs, %d s","%s: na estrada, %d s"
 PACK_FIVE_CARDS,5 CARTE,5 CARDS,5 CARTAS,5 CARTES,5 KARTEN,5 CARTAS
-PACK_FIVE_CARDS_COMIC,5 CARTE!,5 CARDS!,¡5 CARTAS!,5 CARTES !,5 KARTEN!,5 CARTAS!
+PACK_FIVE_CARDS_COMIC,5 CARTE!,5 CARDS!,¡5 CARTAS!,5 CARTES !,5 KARTEN!,5 CARTAS!
 PACK_FIVE_CARDS_SKETCH,5 carte (giuro),5 cards (I swear),5 cartas (lo juro),5 cartes (promis),5 Karten (ehrlich),5 cartas (juro)
 OPEN_ALBUM,Apri l'Album,Open the Album,Abrir el Álbum,Ouvrir l'Album,Album öffnen,Abrir o Álbum
-ALBUM_BUNDLE,Mazzetto: %d carte,Bundle: %d cards,Montón: %d cartas,Pile : %d cartes,Stapel: %d Karten,Maço: %d cartas
-ALBUM_EMPTY_BUNDLE,Mani vuote: prendi il mazzetto dal vassoio del banco.,Empty hands: take the bundle from the bench tray.,Manos vacías: coge el montón de la bandeja del banco.,Mains vides : prends la pile dans le plateau de l'établi.,Leere Hände: Nimm den Stapel aus der Ablage der Werkbank.,Mãos vazias: pegue o maço na bandeja da bancada.
+ALBUM_BUNDLE,Mazzetto: %d carte,Bundle: %d cards,Montón: %d cartas,Pile : %d cartes,Stapel: %d Karten,Maço: %d cartas
+ALBUM_EMPTY_BUNDLE,Mani vuote: prendi il mazzetto dal vassoio del banco.,Empty hands: take the bundle from the bench tray.,Manos vacías: coge el montón de la bandeja del banco.,Mains vides : prends la pile dans le plateau de l'établi.,Leere Hände: Nimm den Stapel aus der Ablage der Werkbank.,Mãos vazias: pegue o maço na bandeja da bancada.
 ALBUM_PUT_ALL_NEW,Metti tutte le nuove,Put in all new ones,Poner todas las nuevas,Mettre toutes les nouvelles,Alle neuen einstecken,Colocar todas as novas
 ALBUM_CLOSE,Chiudi,Close,Cerrar,Fermer,Schließen,Fechar
-ALBUM_VALUE,Valore: %s,Value: %s,Valor: %s,Valeur : %s,Wert: %s,Valor: %s
+ALBUM_VALUE,Valore: %s,Value: %s,Valor: %s,Valeur : %s,Wert: %s,Valor: %s
 ALBUM_BROWSE,%d di %d · clic per sfogliare,%d of %d · click to browse,%d de %d · clic para hojear,%d sur %d · clic pour feuilleter,%d von %d · Klick zum Blättern,%d de %d · clique para folhear
 ALBUM_COMPLETE_STAMP,COMPLETO,COMPLETE,COMPLETO,COMPLET,KOMPLETT,COMPLETO
 MISPRINT_LABEL,ERRORE DI STAMPA,MISPRINT,ERROR DE IMPRESIÓN,ERREUR D'IMPRESSION,FEHLDRUCK,ERRO DE IMPRESSÃO
 CARD_COPY_STAMP,COPIA,COPY,COPIA,COPIE,KOPIE,CÓPIA
-MISPRINT_NAME,nome storpiato,garbled name,nombre mal escrito,nom estropié,verdrehter Name,nome trocado
-MISPRINT_STATS,Attacco/Difesa assurdi,absurd Attack/Defence,Ataque/Defensa absurdos,Attaque/Défense absurdes,absurder Angriff/Verteidigung,Ataque/Defesa absurdos
+MISPRINT_NAME,nome storpiato,garbled name,nombre mal escrito,nom estropié,verdrehter Name,nome deturpado
+MISPRINT_STATS,Attacco/Difesa assurdi,absurd Attack/Defense,Ataque/Defensa absurdos,Attaque/Défense absurdes,absurder Angriff/Verteidigung,Ataque/Defesa absurdos
 MISPRINT_ART,illustrazione capovolta,upside-down artwork,ilustración del revés,illustration à l'envers,Bild auf dem Kopf,ilustração de cabeça para baixo
-SET_COMPLETED_NOTICE,Set completato: %s!,Set completed: %s!,¡Set completado: %s!,Set complété : %s !,Set komplett: %s!,Set completo: %s!
+SET_COMPLETED_NOTICE,Set completato: %s!,Set completed: %s!,¡Set completado: %s!,Set complété : %s !,Set komplett: %s!,Set completo: %s!
 WHOLE_SHELF,Tutto lo scaffale,Whole shelf,Toda la estantería,Tout le rayon,Ganzes Regal,A prateleira toda
 WHOLE_SHELF_TITLE,Tutto lo scaffale,Whole shelf,Toda la estantería,Tout le rayon,Ganzes Regal,A prateleira toda
 WHOLE_SHELF_COUNT,%d di %d,%d of %d,%d de %d,%d sur %d,%d von %d,%d de %d
 WHOLE_SHELF_EACH,%s l'una,%s each,%s cada uno,%s l'unité,je %s,%s cada
-WHOLE_SHELF_TOTAL,Totale: %s,Total: %s,Total: %s,Total : %s,Summe: %s,Total: %s
+WHOLE_SHELF_TOTAL,Totale: %s,Total: %s,Total: %s,Total : %s,Summe: %s,Total: %s
 WHOLE_SHELF_BUY,Compra,Buy,Comprar,Acheter,Kaufen,Comprar
 WHOLE_SHELF_CANCEL,Lascia stare,Never mind,Déjalo,Laisse tomber,Lass gut sein,Deixa pra lá
-DISGUISE,Travestiti,Put on a disguise,Disfrázate,Déguise-toi,Verkleiden,Disfarce-se
-RADAR_BAND,Radar: %s,Radar: %s,Radar: %s,Radar : %s,Radar: %s,Radar: %s
-RADAR_PERCENT,Carta di valore: %d%%,Valuable card: %d%%,Carta valiosa: %d%%,Carte de valeur : %d %%,Wertvolle Karte: %d %%,Carta valiosa: %d%%
+DISGUISE,Travestiti,Put on a disguise,Disfrazarse,Se déguiser,Verkleiden,Disfarçar-se
+RADAR_BAND,Radar: %s,Radar: %s,Radar: %s,Radar : %s,Radar: %s,Radar: %s
+RADAR_PERCENT,Carta di valore: %d%%,Valuable card: %d%%,Carta valiosa: %d%%,Carte de valeur : %d %%,Wertvolle Karte: %d %%,Carta valiosa: %d%%
 RADAR_LOW,Bassa,Low,Baja,Basse,Niedrig,Baixa
 RADAR_MEDIUM,Media,Medium,Media,Moyenne,Mittel,Média
 RADAR_HIGH,Alta,High,Alta,Haute,Hoch,Alta
-RADAR_MAYBE,forse una %s!,maybe a %s!,¡quizá una %s!,peut-être une %s !,vielleicht eine %s!,talvez uma %s!
-RADAR_BEST,la migliore dello scaffale!,best on the shelf!,¡la mejor del estante!,la meilleure du rayon !,die beste im Regal!,a melhor da prateleira!
-CART_COUNT,Carrello: %d/%d,Cart: %d/%d,Carrito: %d/%d,Caddie : %d/%d,Wagen: %d/%d,Carrinho: %d/%d
+RADAR_MAYBE,forse una %s!,maybe: %s!,¡quizá una %s!,peut-être une %s !,vielleicht: %s!,talvez uma %s!
+RADAR_BEST,la migliore dello scaffale!,best on the shelf!,¡la mejor del estante!,la meilleure du rayon !,die beste im Regal!,a melhor da prateleira!
+CART_COUNT,Carrello: %d/%d,Cart: %d/%d,Carrito: %d/%d,Caddie : %d/%d,Wagen: %d/%d,Carrinho: %d/%d
 OLD_EDITIONS,Vecchie edizioni,Old editions,Ediciones antiguas,Anciennes éditions,Alte Ausgaben,Edições antigas
 OLD_EDITIONS_LINE,Vecchie edizioni · %s,Old editions · %s,Ediciones antiguas · %s,Anciennes éditions · %s,Alte Ausgaben · %s,Edições antigas · %s
 NOTE_TITLE,Cose da fare per diventare ricco,Things to do to get rich,Cosas que hacer para hacerme rico,Choses à faire pour devenir riche,"Was ich tun muss, um reich zu werden",Coisas a fazer para ficar rico
-TODO_STEAL,Ruba una bustina,Steal a pack,Roba un sobre,Vole un booster,Klau ein Pack,Roube um pacote
-TODO_CHUTE,Svuota le tasche nello Scivolo,Empty your pockets into the Chute,Vacía los bolsillos en el Tobogán,Vide tes poches dans la Goulotte,Leer die Taschen in die Rutsche,Esvazie os bolsos no Escorregador
-TODO_OPEN,Apri le bustine al banco da lavoro,Open the packs at the workbench,Abre los sobres en el banco de trabajo,Ouvre les boosters à l'établi,Öffne die Packs an der Werkbank,Abra os pacotes na bancada
-TODO_SELL,Vendi le carte con il pickup,Sell the cards with the pickup,Vende las cartas con la camioneta,Vends les cartes avec le pick-up,Verkauf die Karten mit dem Pickup,Venda as cartas com a picape
-TODO_UPGRADE,Compra il primo potenziamento,Buy your first upgrade,Compra tu primera mejora,Achète ta première amélioration,Kauf die erste Verbesserung,Compre a primeira melhoria
+TODO_STEAL,Ruba una bustina,Steal a pack,Roba un sobre,Vole un booster,Klau einen Booster,Roube um pacote
+TODO_CHUTE,Svuota le tasche nello Scivolo,Empty your pockets into the Chute,Vacía los bolsillos en el Tobogán,Vide tes poches dans le Toboggan,Leer die Taschen in die Rutsche,Esvazie os bolsos no Escorregador
+TODO_OPEN,Apri le bustine al banco da lavoro,Open the packs at the workbench,Abre los sobres en el banco de trabajo,Ouvre les boosters à l'établi,Öffne die Booster an der Werkbank,Abra os pacotes na bancada
+TODO_SELL,Vendi le carte con il pickup,Sell the cards with the pickup,Vende las cartas con la camioneta,Vends les cartes avec le pick-up,Verkauf die Karten mit dem Pick-up,Venda as cartas com a picape
+TODO_UPGRADE,Compra il primo potenziamento,Buy your first upgrade,Compra tu primera mejora,Achète ta première amélioration,Kauf dein erstes Upgrade,Compre a primeira melhoria
 STEAL_KEY,Ruba la chiave,Steal the key,Robar la llave,Voler la clé,Schlüssel klauen,Roubar a chave
 OPEN_CABINET,Apri la vetrinetta,Open the display case,Abrir la vitrina,Ouvrir la vitrine,Vitrine öffnen,Abrir a vitrine
-CABINET_LOCKED,Chiusa: serve la chiave,Locked: you need the key,Cerrada: hace falta la llave,Fermée : il faut la clé,Verschlossen: Schlüssel fehlt,Trancada: precisa da chave
+CABINET_LOCKED,Chiusa: serve la chiave,Locked: you need the key,Cerrada: hace falta la llave,Fermée : il faut la clé,Verschlossen: Schlüssel fehlt,Trancada: precisa da chave
 PICK_LOCK,Scassina,Pick the lock,Forzar la cerradura,Crocheter,Schloss knacken,Arrombar
 TAKE_BOX,Prendi il box,Take the box,Coger la caja,Prendre la boîte,Display nehmen,Pegar a caixa
 ASK_BOX,Compra un box (%s),Buy a box (%s),Comprar una caja (%s),Acheter une boîte (%s),Ein Display kaufen (%s),Comprar uma caixa (%s)
 DROP_BOX,Butta giù il box,Drop the box in,Tirar la caja,Jeter la boîte,Display einwerfen,Jogar a caixa
-DUFFEL_COUNT,Borsone: %d/%d,Duffel bag: %d/%d,Bolsa de deporte: %d/%d,Grand sac : %d/%d,Sporttasche: %d/%d,Bolsa grande: %d/%d
-BAG_COUNT,Sacco: %d/%d,Bag: %d/%d,Bolsa: %d/%d,Sac : %d/%d,Beutel: %d/%d,Saco: %d/%d
-COURIER_BACK,Consegna: torna tra %d s,Delivery: back in %d s,Reparto: vuelve en %d s,Livraison : retour dans %d s,Lieferung: zurück in %d s,Entrega: volta em %d s
+DUFFEL_COUNT,Borsone: %d/%d,Duffel bag: %d/%d,Bolsa de deporte: %d/%d,Grand sac : %d/%d,Sporttasche: %d/%d,Bolsa grande: %d/%d
+BAG_COUNT,Sacco: %d/%d,Bag: %d/%d,Bolsa: %d/%d,Sac : %d/%d,Beutel: %d/%d,Saco: %d/%d
+COURIER_BACK,Consegna: torna tra %d s,Delivery: back in %d s,Reparto: vuelve en %d s,Livraison : retour dans %d s,Lieferung: zurück in %d s,Entrega: volta em %d s
 LOCKPICK_HINT,[%s] quando la punta è nel verde · muoviti per smettere,[%s] when the tip is in the green · move to stop,[%s] cuando la punta esté en el verde · muévete para parar,[%s] quand la pointe est dans le vert · bouge pour arrêter,[%s] wenn die Spitze im Grünen ist · bewegen zum Aufhören,[%s] quando a ponta estiver no verde · ande para parar
-TIP_OFF_NOTE,Soffiata! %s: la chiave è %s,Tip-off! %s: the key is %s,¡Chivatazo! %s: la llave está %s,Tuyau ! %s : la clé est %s,Tipp! %s: Der Schlüssel ist %s,Dica quente! %s: a chave está %s
-KEY_SPOT_REGISTER,sotto la cassa,under the till,debajo de la caja registradora,sous la caisse,unter der Kasse,embaixo do caixa
+TIP_OFF_NOTE,Soffiata! %s: la chiave è %s,Tip-off! %s: the key is %s,¡Chivatazo! %s: la llave está %s,Tuyau ! %s : la clé est %s,Tipp! %s: Der Schlüssel ist %s,Dica quente! %s: a chave está %s
+KEY_SPOT_REGISTER,sotto la cassa,under the register,debajo de la caja registradora,sous la caisse,unter der Kasse,embaixo do caixa
 KEY_SPOT_JACKET,nella giacca appesa,in the hanging jacket,en la chaqueta colgada,dans la veste accrochée,in der aufgehängten Jacke,na jaqueta pendurada
 KEY_SPOT_VASE,nel vaso della pianta,in the plant pot,en la maceta,dans le pot de la plante,im Blumentopf,no vaso da planta
 KEY_SPOT_DRAWER,nel cassetto,in the drawer,en el cajón,dans le tiroir,in der Schublade,na gaveta
 KEY_SPOT_DOORMAT,sotto lo zerbino,under the doormat,debajo del felpudo,sous le paillasson,unter der Fußmatte,embaixo do capacho
 WHOLE_SHELF_BOXES,Box · %s,Boxes · %s,Cajas · %s,Boîtes · %s,Displays · %s,Caixas · %s
 OPEN_BOX,Apri un box,Open a box,Abrir una caja,Ouvrir une boîte,Ein Display öffnen,Abrir uma caixa
-BENCH_BOXES,box: %d,boxes: %d,cajas: %d,boîtes : %d,Displays: %d,caixas: %d
-BENCH_ONLY_BOXES,Bustine finite: alzati e apri un box,No packs left: stand up and open a box,No quedan sobres: levántate y abre una caja,Plus de boosters : lève-toi et ouvre une boîte,Keine Packs mehr: steh auf und öffne ein Display,Acabaram os pacotes: levante e abra uma caixa
+BENCH_BOXES,box: %d,boxes: %d,cajas: %d,boîtes : %d,Displays: %d,caixas: %d
+BENCH_ONLY_BOXES,Bustine finite: alzati e apri un box,No packs left: stand up and open a box,No quedan sobres: levántate y abre una caja,Plus de boosters : lève-toi et ouvre une boîte,Keine Booster mehr: steh auf und öffne ein Display,Acabaram os pacotes: levante e abra uma caixa
 LOAD_BOX,Carica un box dal deposito,Load a box from storage,Cargar una caja del depósito,Charger une boîte du dépôt,Ein Display aus dem Lager aufladen,Carregar uma caixa do depósito
 LOAD_BOX_NOTE,[%s] un box,[%s] a box,[%s] una caja,[%s] une boîte,[%s] ein Display,[%s] uma caixa
-DEPART_CONFIRM_BOXES,"A bordo: %d carte, %d bustine e %d box sigillati. Valore stimato: %s. Partire a vendere?","On board: %d cards, %d sealed packs and %d sealed boxes. Estimated value: %s. Go and sell?","A bordo: %d cartas, %d sobres y %d cajas cerrados. Valor estimado: %s. ¿Ir a vender?","À bord : %d cartes, %d boosters et %d boîtes scellés. Valeur estimée : %s. Partir vendre ?","An Bord: %d Karten, %d versiegelte Packs und %d Displays. Geschätzter Wert: %s. Losfahren und verkaufen?","A bordo: %d cartas, %d pacotes e %d caixas lacrados. Valor estimado: %s. Partir para vender?"
-FILL_DISPLAYS,Riempi gli espositori,Fill the displays,Llenar los expositores,Remplir les présentoirs,Vitrinen befüllen,Encher os expositores
-DISPLAYS_TITLE,Gli espositori del negozio,Your shop's displays,Los expositores de la tienda,Les présentoirs de la boutique,Die Vitrinen deines Ladens,Os expositores da loja
-DISPLAYS_CARDS,Carte in mostra: %d / %d,Cards on show: %d / %d,Cartas expuestas: %d / %d,Cartes exposées : %d / %d,Ausgestellte Karten: %d / %d,Cartas expostas: %d / %d
-DISPLAYS_SEALED,Scaffale sigillati: %d / %d posti,Sealed shelf: %d / %d spots,Estante de sellados: %d / %d huecos,Étagère scellés : %d / %d places,Regal für Versiegeltes: %d / %d Plätze,Prateleira de lacrados: %d / %d lugares
+DEPART_CONFIRM_BOXES,"A bordo: %d carte, %d bustine e %d box sigillati. Valore stimato: %s. Partire a vendere?","On board: %d cards, %d sealed packs and %d sealed boxes. Estimated value: %s. Go and sell?","A bordo: %d cartas, %d sobres y %d cajas cerrados. Valor estimado: %s. ¿Ir a vender?","À bord : %d cartes, %d boosters et %d boîtes scellés. Valeur estimée : %s. Partir vendre ?","An Bord: %d Karten, %d versiegelte Booster und %d Displays. Geschätzter Wert: %s. Losfahren und verkaufen?","A bordo: %d cartas, %d pacotes e %d caixas lacrados. Valor estimado: %s. Partir para vender?"
+FILL_DISPLAYS,Riempi gli espositori,Fill the displays,Llenar los expositores,Remplir les présentoirs,Auslagen befüllen,Encher os expositores
+DISPLAYS_TITLE,Gli espositori del negozio,Your shop's displays,Los expositores de la tienda,Les présentoirs de la boutique,Die Auslagen deines Ladens,Os expositores da loja
+DISPLAYS_CARDS,Carte in mostra: %d / %d,Cards on show: %d / %d,Cartas expuestas: %d / %d,Cartes exposées : %d / %d,Ausgestellte Karten: %d / %d,Cartas expostas: %d / %d
+DISPLAYS_SEALED,Scaffale sigillati: %d / %d posti,Sealed shelf: %d / %d spots,Estante de sellados: %d / %d huecos,Étagère scellés : %d / %d places,Regal für Versiegeltes: %d / %d Plätze,Prateleira de lacrados: %d / %d lugares
 DISPLAYS_FILL_PRICIEST,Riempi con le più care,Fill with the priciest,Llenar con las más caras,Remplir avec les plus chères,Mit den teuersten füllen,Encher com as mais caras
-DISPLAYS_ADD_PACK,Metti una bustina (%d),Add a pack (%d),Poner un sobre (%d),Mettre un booster (%d),Ein Pack hinstellen (%d),Pôr um pacote (%d)
+DISPLAYS_ADD_PACK,Metti una bustina (%d),Add a pack (%d),Poner un sobre (%d),Mettre un booster (%d),Einen Booster hinstellen (%d),Pôr um pacote (%d)
 DISPLAYS_ADD_BOX,Metti un box (%d),Add a box (%d),Poner una caja (%d),Mettre une boîte (%d),Ein Display hinstellen (%d),Pôr uma caixa (%d)
-DISPLAYS_NO_BUNDLE,"Il mazzetto è vuoto: prendilo dal vassoio del banco.","Your bundle is empty: take it from the workbench tray.","El montón está vacío: cógelo de la bandeja del banco.","La pile est vide : prends-la sur le plateau de l'établi.","Der Stapel ist leer: Nimm ihn aus der Ablage der Werkbank.","O maço está vazio: pegue-o na bandeja da bancada."
+DISPLAYS_NO_BUNDLE,"Il mazzetto è vuoto: prendilo dal vassoio del banco.","Your bundle is empty: take it from the workbench tray.","El montón está vacío: cógelo de la bandeja del banco.","La pile est vide : prends-la sur le plateau de l'établi.","Der Stapel ist leer: Nimm ihn aus der Ablage der Werkbank.","O maço está vazio: pegue-o na bandeja da bancada."
 AUCTION_TITLE,Asta illegale,Illegal auction,Subasta ilegal,Enchère illégale,Illegale Auktion,Leilão ilegal
 AUCTION_START,si parte dal mercato,starting at market price,se parte del mercado,départ au prix du marché,Start zum Marktpreis,começa no preço de mercado
-AUCTION_RAISE,rilancio n. %d,raise no. %d,puja n.º %d,surenchère n° %d,Gebot Nr. %d,lance n.º %d
-AUCTION_SOLD,VENDUTA!,SOLD!,¡VENDIDA!,VENDUE !,VERKAUFT!,VENDIDA!
+AUCTION_RAISE,rilancio n. %d,raise #%d,puja n.º %d,surenchère n° %d,Gebot Nr. %d,lance n.º %d
+AUCTION_SOLD,VENDUTA!,SOLD!,¡VENDIDA!,VENDUE !,VERKAUFT!,VENDIDA!
 AUCTION_FASTER,[%s] più veloce,[%s] faster,[%s] más rápido,[%s] plus vite,[%s] schneller,[%s] mais rápido
-GRENADE_AIM_HAUL,Bustine: %d,Packs: %d,Sobres: %d,Boosters : %d,Packs: %d,Pacotes: %d
-GRENADE_AIM_HEARD,Ti sentiranno: %d su %d,They will hear you: %d of %d,Te oirán: %d de %d,On t'entendra : %d sur %d,Dich hören: %d von %d,Vão ouvir você: %d de %d
+GRENADE_AIM_HAUL,Bustine: %d,Packs: %d,Sobres: %d,Boosters : %d,Booster: %d,Pacotes: %d
+GRENADE_AIM_HEARD,Ti sentiranno: %d su %d,They will hear you: %d of %d,Te oirán: %d de %d,On t'entendra : %d sur %d,Dich hören: %d von %d,Vão ouvir você: %d de %d
 GRENADE_NOBODY,Non ti sentirà nessuno,Nobody will hear you,No te oirá nadie,Personne ne t'entendra,Niemand wird dich hören,Ninguém vai ouvir você
-GRENADE_CHARGES,Granate di oggi: %d su %d,Grenades today: %d of %d,Granadas de hoy: %d de %d,Grenades du jour : %d sur %d,Granaten heute: %d von %d,Granadas de hoje: %d de %d
+GRENADE_CHARGES,Granate di oggi: %d su %d,Grenades today: %d of %d,Granadas de hoy: %d de %d,Grenades du jour : %d sur %d,Granaten heute: %d von %d,Granadas de hoje: %d de %d
 GRENADE_CANCEL,[%s] lascia perdere,[%s] never mind,[%s] déjalo,[%s] laisser tomber,[%s] doch nicht,[%s] deixa pra lá
 GRENADE_OUTSIDE,Lanciala dentro un negozio,Throw it inside a shop,Lánzala dentro de una tienda,Lance-la dans une boutique,Wirf sie in einen Laden,Jogue dentro de uma loja
-GRENADE_EMPTY,Granate finite: si ricaricano domattina,No grenades left: they recharge tomorrow morning,Sin granadas: se recargan mañana por la mañana,Plus de grenades : elles se rechargent demain matin,Keine Granaten mehr: morgen früh gibt es neue,Sem granadas: recarregam amanhã de manhã
+GRENADE_EMPTY,Granate finite: si ricaricano domattina,No grenades left: they recharge tomorrow morning,Sin granadas: se recargan mañana por la mañana,Plus de grenades : elles se rechargent demain matin,Keine Granaten mehr: morgen früh gibt es neue,Sem granadas: recarregam amanhã de manhã
 GRENADE_USED_HERE,Qui l'hai già lanciata oggi,You already threw one here today,Hoy ya lanzaste una aquí,Tu en as déjà lancé une ici aujourd'hui,Hier hast du heute schon eine geworfen,Você já jogou uma aqui hoje
-GRENADE_DONE,+%d bustine nello Scivolo,+%d packs in the Chute,+%d sobres en el Tobogán,+%d boosters dans la Goulotte,+%d Packs in der Rutsche,+%d pacotes no Escorregador
-SIREN_RUN,Scappa! La saracinesca chiude tra %d s,Run! The shutter closes in %d s,¡Corre! La persiana se cierra en %d s,File ! Le rideau se ferme dans %d s,Lauf! Das Rolltor schließt in %d s,Corra! A porta de aço fecha em %d s
+GRENADE_DONE,+%d bustine nello Scivolo,+%d packs in the Chute,+%d sobres en el Tobogán,+%d boosters dans le Toboggan,+%d Booster in der Rutsche,+%d pacotes no Escorregador
+SIREN_RUN,Scappa! La saracinesca chiude tra %d s,Run! The shutter closes in %d s,¡Corre! La persiana se cierra en %d s,File ! Le rideau se ferme dans %d s,Lauf! Das Rolltor schließt in %d s,Corra! A porta de aço fecha em %d s
 FAIR_NAME,Fiera del collezionismo,Collectors' Fair,Feria del coleccionismo,Foire des collectionneurs,Sammlermesse,Feira de colecionadores
-FAIR_NEXT,Prossima Fiera: domenica,Next Fair: Sunday,Próxima Feria: domingo,Prochaine Foire : dimanche,Nächste Messe: Sonntag,Próxima Feira: domingo
+FAIR_NEXT,Prossima Fiera: domenica,Next Fair: Sunday,Próxima Feria: domingo,Prochaine Foire : dimanche,Nächste Messe: Sonntag,Próxima Feira: domingo
 COMICS_STREET,Via delle fumetterie,Comic Shop Street,Calle de los Cómics,Rue des Comics,Comicladen-Gasse,Rua das Gibiterias
 GALLERY,Galleria,Arcade,Galería,Galerie,Passage,Galeria
 VILLA_SOLD,VENDUTO,SOLD,VENDIDO,VENDU,VERKAUFT,VENDIDO
 VILLA_FOR_SALE,IN VENDITA,FOR SALE,EN VENTA,À VENDRE,ZU VERKAUFEN,À VENDA
-VILLA_CONFIRM,Sei sicuro? Spenderai %s,Are you sure? You will spend %s,¿Seguro? Gastarás %s,Tu es sûr ? Tu vas dépenser %s,Bist du sicher? Du gibst %s aus,Tem certeza? Você vai gastar %s
+VILLA_CONFIRM,Sei sicuro? Spenderai %s,Are you sure? You will spend %s,¿Seguro? Gastarás %s,Tu es sûr ? Tu vas dépenser %s,Bist du sicher? Du gibst %s aus,Tem certeza? Você vai gastar %s
 GATE_PERCENT_HINT,del prezzo ce l'hai già,of the price is already yours,del precio ya lo tienes,"du prix, tu l'as déjà",des Preises hast du schon,do preço você já tem
-AGENT_TALK,Parla con l'agente,Talk to the agent,Habla con el agente,Parler à l'agent,Mit dem Makler reden,Falar com o corretor
+AGENT_TALK,Parla con l'agente,Talk to the agent,Hablar con el agente,Parler à l'agent,Mit dem Makler reden,Falar com o corretor
 AGENT_BACK_TONIGHT,Torno stasera,Back tonight,Vuelvo esta noche,De retour ce soir,Heute Abend zurück,Volto à noite
-AGENT_POOR,"Bella, eh? Le mancano solo %s","Lovely, isn't it? You're only %s short","Bonita, ¿eh? Solo le faltan %s","Belle, hein ? Il ne vous manque que %s","Schön, was? Ihnen fehlen nur noch %s","Linda, né? Só faltam %s"
-AGENT_SOLD,Affare fatto! Si cambia città?,A deal is a deal! Ready for a new city?,¡Trato hecho! ¿Cambiamos de ciudad?,Marché conclu ! On change de ville ?,Abgemacht! Auf in eine neue Stadt?,Negócio fechado! Vamos mudar de cidade?
+AGENT_POOR,"Bella, eh? Le mancano solo %s","Lovely, isn't it? You're only %s short","Bonita, ¿eh? Solo le faltan %s","Belle, hein ? Il ne vous manque que %s","Schön, was? Ihnen fehlen nur noch %s","Linda, né? Só faltam %s"
+AGENT_SOLD,Affare fatto! Si cambia città?,A deal is a deal! Ready for a new city?,¡Trato hecho! ¿Cambiamos de ciudad?,Marché conclu ! On change de ville ?,Abgemacht! Auf in eine neue Stadt?,Negócio fechado! Vamos mudar de cidade?
 FINALE_SKIP,Tieni premuto %s per saltare,Hold %s to skip,Mantén pulsado %s para saltar,Maintiens %s pour passer,Halte %s zum Überspringen,Segure %s para pular
 GUEST_CLERK,Il Distratto,The Distracted One,El Distraído,Le Distrait,Der Zerstreute,O Distraído
-GUEST_WANDERER,Il Girovago,The Wanderer,El Vagabundo,Le Vagabond,Der Umherwandler,O Andarilho
+GUEST_WANDERER,Il Girovago,The Wanderer,El Merodeador,Le Flâneur,Der Rastlose,O Andarilho
 GUEST_CURIOUS,Il Curioso,The Curious One,El Curioso,Le Curieux,Der Neugierige,O Curioso
 GUEST_GUARD,Il controllore,The guard,El vigilante,Le vigile,Der Wachmann,O segurança
 GUEST_CUSTOMER,Un cliente,A customer,Un cliente,Un client,Ein Kunde,Um cliente
@@ -260,76 +260,76 @@ GUEST_RICH,Il Riccone,The Tycoon,El Ricachón,Le Richard,Der Geldsack,O Ricaço
 GUEST_INFLUENCER,L'Influencer,The Influencer,El Influencer,L'Influenceur,Der Influencer,O Influencer
 GUEST_HOODED,L'incappucciato,The hooded one,El encapuchado,L'encapuchonné,Der Kapuzenträger,O encapuzado
 GUEST_THIEF,Uno della Banda,One of the Gang,Uno de la Banda,Un gars de la Bande,Einer von der Bande,Um da Gangue
-GUEST_COURIER,Il corriere,The courier,El mensajero,Le coursier,Der Kurier,O entregador
-GUEST_AGENT,L'agente immobiliare,The estate agent,El agente inmobiliario,L'agent immobilier,Der Immobilienmakler,O corretor de imóveis
+GUEST_COURIER,Il corriere,The Courier,El mensajero,Le coursier,Der Kurier,O entregador
+GUEST_AGENT,L'agente immobiliare,The real estate agent,El agente inmobiliario,L'agent immobilier,Der Immobilienmakler,O corretor de imóveis
 DEED_TITLE,Atto di acquisto,Deed of purchase,Escritura de compra,Acte d'achat,Kaufvertrag,Escritura de compra
 DEED_VILLA,Villa sulla collina,Villa on the hill,Villa en la colina,Villa sur la colline,Villa auf dem Hügel,Mansão na colina
 DEED_DAYS,Giorni impiegati,Days taken,Días empleados,Jours passés,Benötigte Tage,Dias gastos
 DEED_HOURS,Ore di gioco,Time played,Tiempo de juego,Temps de jeu,Spielzeit,Tempo de jogo
-DEED_STOLEN,Bustine rubate,Packs stolen,Sobres robados,Boosters volés,Gestohlene Päckchen,Pacotes roubados
-DEED_BOUGHT,Bustine comprate,Packs bought,Sobres comprados,Boosters achetés,Gekaufte Päckchen,Pacotes comprados
+DEED_STOLEN,Bustine rubate,Packs stolen,Sobres robados,Boosters volés,Gestohlene Booster,Pacotes roubados
+DEED_BOUGHT,Bustine comprate,Packs bought,Sobres comprados,Boosters achetés,Gekaufte Booster,Pacotes comprados
 DEED_EJECTED,Volte cacciato,Times thrown out,Veces expulsado,Fois mis dehors,Rauswürfe,Vezes expulso
 DEED_BEST_CARD,Carta più preziosa,Most valuable card,Carta más valiosa,Carte la plus chère,Wertvollste Karte,Carta mais valiosa
 DEED_BEST_DAY,Giornata più ricca,Richest day,Día más rico,Journée la plus riche,Bester Tag,Dia mais rico
 DEED_EARNED,Soldi guadagnati,Money earned,Dinero ganado,Argent gagné,Verdientes Geld,Dinheiro ganho
 DEED_SPEED,Bonus velocità,Speed bonus,Bonus de velocidad,Bonus de vitesse,Tempobonus,Bônus de velocidade
-DEED_WITHIN,entro il giorno %d,by day %d,hasta el día %d,avant le jour %d,bis Tag %d,até o dia %d
+DEED_WITHIN,entro il giorno %d,by day %d,hasta el día %d,jusqu'au jour %d,bis Tag %d,até o dia %d
 DEED_AFTER,dopo,later,después,après,danach,depois
-DEED_NOTORIETY,Cambiando città: %d di Notorietà,Changing city: %d Notoriety,Al cambiar de ciudad: %d de Notoriedad,En changeant de ville : %d de Notoriété,Beim Stadtwechsel: %d Bekanntheit,Mudando de cidade: %d de Notoriedade
+DEED_NOTORIETY,Cambiando città: %d di Notorietà,Changing city: %d Notoriety,Al cambiar de ciudad: %d de Notoriedad,En changeant de ville : %d de Notoriété,Beim Stadtwechsel: %d Bekanntheit,Mudando de cidade: %d de Notoriedade
 DEED_CONTINUE,Continua in questa città,Stay in this city,Seguir en esta ciudad,Rester dans cette ville,In dieser Stadt bleiben,Continuar nesta cidade
 DEED_CHANGE_CITY,Cambia città,Change city,Cambiar de ciudad,Changer de ville,Stadt wechseln,Mudar de cidade
 DEED_CREDITS,Titoli di coda,Credits,Créditos,Générique,Abspann,Créditos
-DEED_TO_CREDITS,%s: titoli di coda,%s: credits,%s: créditos,%s : générique,%s: Abspann,%s: créditos
-DEED_CLOSE,%s: rimetti a posto,%s: put it back,%s: devolver a su sitio,%s : remettre en place,%s: zurückstellen,%s: devolver ao lugar
-READ_DEED,Rileggi il rogito,Read the deed,Relee la escritura,Relire l'acte,Vertrag nochmal lesen,Reler a escritura
+DEED_TO_CREDITS,%s: titoli di coda,%s: credits,%s: créditos,%s : générique,%s: Abspann,%s: créditos
+DEED_CLOSE,%s: rimetti a posto,%s: put it back,%s: devolver a su sitio,%s : remettre en place,%s: zurückstellen,%s: devolver ao lugar
+READ_DEED,Rileggi il rogito,Read the deed,Releer la escritura,Relire l'acte,Vertrag nochmal lesen,Reler a escritura
 TROPHY_PLATE,%s · Giorno %d,%s · Day %d,%s · Día %d,%s · Jour %d,%s · Tag %d,%s · Dia %d
 CREDITS_BY,Un gioco di,A game by,Un juego de,Un jeu de,Ein Spiel von,Um jogo de
 CREDITS_CAST,Con la partecipazione di,Starring,Con la participación de,Avec la participation de,Mit,Com a participação de
 CREDITS_MADE_WITH,Fatto con,Made with,Hecho con,Fait avec,Gemacht mit,Feito com
 CREDITS_FONTS,Caratteri,Fonts,Tipografías,Polices,Schriften,Fontes
-CREDITS_JOKE,"Nessun commesso è stato maltrattato. Derubato, sì.","No clerks were harmed. Robbed, yes.","Ningún dependiente sufrió daños. Robos, sí.","Aucun vendeur n'a été maltraité. Volé, oui.",Kein Verkäufer kam zu Schaden. Bestohlen wurden alle.,"Nenhum vendedor foi maltratado. Roubado, sim."
-CREDITS_THANKS,Grazie per aver giocato!,Thanks for playing!,¡Gracias por jugar!,Merci d'avoir joué !,Danke fürs Spielen!,Obrigado por jogar!
+CREDITS_JOKE,"Nessun commesso è stato maltrattato. Derubato, sì.","No clerks were harmed. Robbed, yes.","Ningún dependiente fue maltratado. Robado, sí.","Aucun vendeur n'a été maltraité. Volé, oui.",Kein Verkäufer kam zu Schaden. Beklaut wurden sie schon.,"Nenhum vendedor foi maltratado. Roubado, sim."
+CREDITS_THANKS,Grazie per aver giocato!,Thanks for playing!,¡Gracias por jugar!,Merci d'avoir joué !,Danke fürs Spielen!,Obrigado por jogar!
 CREDITS_FASTER,Tieni premuto %s per andare più in fretta,Hold %s to go faster,Mantén pulsado %s para ir más rápido,Maintiens %s pour accélérer,Halte %s für schneller,Segure %s para acelerar
 VILLA_YES,Compra,Buy it,Comprar,Acheter,Kaufen,Comprar
 SLOT_DETAILS_GOAL,%s · %s %s,%s · %s %s,%s · %s %s,%s · %s %s,%s · %s %s,%s · %s %s
-DEED_TOTAL,"In tutta la partita: %d giorni, %d ore, %s bustine rubate","Whole game: %d days, %d hours, %s packs stolen","En toda la partida: %d días, %d horas, %s sobres robados","Sur toute la partie : %d jours, %d heures, %s boosters volés","Im ganzen Spiel: %d Tage, %d Stunden, %s Päckchen gestohlen","No jogo todo: %d dias, %d horas, %s pacotes roubados"
+DEED_TOTAL,"In tutta la partita: %d giorni, %d ore, %s bustine rubate","Whole game: %d days, %d hours, %s packs stolen","En toda la partida: %d días, %d horas, %s sobres robados","Sur toute la partie : %d jours, %d heures, %s boosters volés","Im ganzen Spiel: %d Tage, %d Stunden, %s Booster gestohlen","No jogo todo: %d dias, %d horas, %s pacotes roubados"
 THEME_PROVINCE,Cittadina di provincia,Country town,Pueblo de provincia,Petite ville de province,Kleinstadt auf dem Land,Cidade do interior
 THEME_SEA,Città di mare,Seaside town,Ciudad de mar,Ville de bord de mer,Stadt am Meer,Cidade à beira-mar
 THEME_MOUNTAIN,Città di montagna,Mountain town,Ciudad de montaña,Ville de montagne,Stadt in den Bergen,Cidade de montanha
 THEME_TROPICAL,Città tropicale,Tropical town,Ciudad tropical,Ville tropicale,Tropenstadt,Cidade tropical
-GOAL_YACHT,Yacht nel porto,Yacht in the harbour,Yate en el puerto,Yacht dans le port,Jacht im Hafen,Iate no porto
+GOAL_YACHT,Yacht nel porto,Yacht in the harbor,Yate en el puerto,Yacht dans le port,Jacht im Hafen,Iate no porto
 GOAL_YACHT_SHORT,Yacht,Yacht,Yate,Yacht,Jacht,Iate
 GOAL_CASTLE,Castello in montagna,Castle in the mountains,Castillo en la montaña,Château à la montagne,Burg in den Bergen,Castelo na montanha
 GOAL_CASTLE_SHORT,Castello,Castle,Castillo,Château,Burg,Castelo
 GOAL_ISLAND,Isola privata,Private island,Isla privada,Île privée,Privatinsel,Ilha particular
 GOAL_ISLAND_SHORT,Isola,Island,Isla,Île,Insel,Ilha
-SPEED_LIMITS,Bonus velocità: +%d%% entro il giorno %d · +%d%% entro il giorno %d,Speed bonus: +%d%% by day %d · +%d%% by day %d,Bonus de velocidad: +%d%% hasta el día %d · +%d%% hasta el día %d,Bonus de vitesse : +%d%% avant le jour %d · +%d%% avant le jour %d,Tempobonus: +%d%% bis Tag %d · +%d%% bis Tag %d,Bônus de velocidade: +%d%% até o dia %d · +%d%% até o dia %d
+SPEED_LIMITS,Bonus velocità: +%d%% entro il giorno %d · +%d%% entro il giorno %d,Speed bonus: +%d%% by day %d · +%d%% by day %d,Bonus de velocidad: +%d%% hasta el día %d · +%d%% hasta el día %d,Bonus de vitesse : +%d %% jusqu'au jour %d · +%d %% jusqu'au jour %d,Tempobonus: +%d %% bis Tag %d · +%d %% bis Tag %d,Bônus de velocidade: +%d%% até o dia %d · +%d%% até o dia %d
 STATUE_PLAQUE,Al più grande collezionista di tutti i tempi,To the greatest collector of all time,Al mayor coleccionista de todos los tiempos,Au plus grand collectionneur de tous les temps,Dem größten Sammler aller Zeiten,Ao maior colecionador de todos os tempos
 CHANGE_NOTORIETY,Notorietà guadagnata,Notoriety earned,Notoriedad ganada,Notoriété gagnée,Verdiente Bekanntheit,Notoriedade ganha
 CHANGE_PREVIEW,La prossima città,The next city,La próxima ciudad,La prochaine ville,Die nächste Stadt,A próxima cidade
 CHANGE_BONUSES,Bonus per sempre,Bonuses for good,Bonus para siempre,Bonus pour toujours,Boni für immer,Bônus para sempre
-CHANGE_SUMMARY,Si parte?,Ready to go?,¿Nos vamos?,On y va ?,Geht's los?,Vamos?
+CHANGE_SUMMARY,Si parte?,Ready to go?,¿Nos vamos?,On y va ?,Geht's los?,Vamos?
 CHANGE_LEAVE,Parti,Leave,Partir,Partir,Aufbrechen,Partir
 CHANGE_NEXT,Avanti,Next,Siguiente,Suivant,Weiter,Avançar
 CHANGE_BACK,Indietro,Back,Atrás,Retour,Zurück,Voltar
 CHANGE_CLOSE,Chiudi tutto,Close,Cerrar todo,Tout fermer,Alles schließen,Fechar tudo
 CHANGE_BASE,Obiettivo comprato,Goal bought,Objetivo comprado,Objectif acheté,Ziel gekauft,Objetivo comprado
 CHANGE_DIFFICULTY,Difficoltà della città,City difficulty,Dificultad de la ciudad,Difficulté de la ville,Schwierigkeit der Stadt,Dificuldade da cidade
-CHANGE_SPEED_WHY,"comprato al giorno %d, entro il %d","bought on day %d, by day %d","comprado el día %d, antes del %d","acheté le jour %d, avant le %d","an Tag %d gekauft, bis Tag %d","comprado no dia %d, até o dia %d"
+CHANGE_SPEED_WHY,"comprato al giorno %d, entro il %d","bought on day %d, by day %d","comprado el día %d, hasta el %d","acheté le jour %d, jusqu'au %d","an Tag %d gekauft, bis Tag %d","comprado no dia %d, até o dia %d"
 CHANGE_SPEED_LATE,comprato al giorno %d,bought on day %d,comprado el día %d,acheté le jour %d,an Tag %d gekauft,comprado no dia %d
 CHANGE_TOTAL,Totale,Total,Total,Total,Summe,Total
 CHANGE_LEFT_OVER,Punti avanzati,Points left over,Puntos sobrantes,Points restants,Übrige Punkte,Pontos que sobraram
 CHANGE_TO_SPEND,Punti da spendere,Points to spend,Puntos para gastar,Points à dépenser,Punkte zum Ausgeben,Pontos para gastar
 CHANGE_MULTIPLIER,Le tue carte varranno %s,Your cards will be worth %s,Tus cartas valdrán %s,Tes cartes vaudront %s,Deine Karten sind dann %s wert,Suas cartas vão valer %s
-CHANGE_HARDER,Potenziamenti più cari %s · si vende a %s · commessi più svegli · coni visivi più lunghi,Upgrades cost %s · you sell at %s · sharper clerks · longer sight cones,Mejoras más caras %s · se vende a %s · dependientes más atentos · conos de visión más largos,Améliorations plus chères %s · on vend à %s · vendeurs plus vifs · cônes de vision plus longs,Teurere Upgrades %s · Verkauf zu %s · wachere Verkäufer · längere Sichtkegel,Melhorias mais caras %s · vende-se a %s · vendedores mais atentos · cones de visão mais longos
-CHANGE_HARDEST,Difficoltà massima: uguale alla città prima,Maximum difficulty: same as the last city,Dificultad máxima: igual que la ciudad anterior,Difficulté maximale : comme la ville d'avant,Höchste Schwierigkeit: wie in der letzten Stadt,Dificuldade máxima: igual à da cidade anterior
-CHANGE_POINTS,Punti da spendere: %d,Points to spend: %d,Puntos para gastar: %d,Points à dépenser : %d,Punkte zum Ausgeben: %d,Pontos para gastar: %d
+CHANGE_HARDER,Potenziamenti più cari %s · si vende a %s · commessi più svegli · coni visivi più lunghi,Upgrades cost %s · you sell at %s · sharper clerks · longer vision cones,Mejoras más caras %s · se vende a %s · dependientes más atentos · conos de visión más largos,Améliorations plus chères %s · on vend à %s · vendeurs plus vifs · cônes de vision plus longs,Teurere Upgrades %s · Verkauf zu %s · wachere Verkäufer · längere Sichtkegel,Melhorias mais caras %s · vende-se a %s · vendedores mais atentos · cones de visão mais longos
+CHANGE_HARDEST,Difficoltà massima: uguale alla città prima,Maximum difficulty: same as the last city,Dificultad máxima: igual que la ciudad anterior,Difficulté maximale : comme la ville d'avant,Höchste Schwierigkeit: wie in der letzten Stadt,Dificuldade máxima: igual à da cidade anterior
+CHANGE_POINTS,Punti da spendere: %d,Points to spend: %d,Puntos para gastar: %d,Points à dépenser : %d,Punkte zum Ausgeben: %d,Pontos para gastar: %d
 CHANGE_PRICE,%d punti,%d points,%d puntos,%d points,%d Punkte,%d pontos
 CHANGE_MAX,Al massimo,Maxed,Al máximo,Au maximum,Maximum,No máximo
 CHANGE_REMOVE,Togli,Undo,Quitar,Enlever,Weg damit,Tirar
 CHANGE_TOWARDS,Da %s a %s,From %s to %s,De %s a %s,De %s à %s,Von %s nach %s,De %s para %s
 CHANGE_LOSE,Resta qui,Stays here,Se queda aquí,Reste ici,Bleibt hier,Fica aqui
-CHANGE_LOSE_SHOPS,i negozi,the shops,las tiendas,les magasins,die Läden,as lojas
+CHANGE_LOSE_SHOPS,i negozi,the shops,las tiendas,les boutiques,die Läden,as lojas
 CHANGE_LOSE_MONEY,i soldi,the money,el dinero,l'argent,das Geld,o dinheiro
 CHANGE_LOSE_STOCK,il magazzino,the stock,el almacén,le stock,das Lager,o estoque
 CHANGE_LOSE_UPGRADES,i potenziamenti,the upgrades,las mejoras,les améliorations,die Upgrades,as melhorias
@@ -343,7 +343,7 @@ CHANGE_KEEP_CHALKBOARD,la Lavagnetta dei traguardi,the Achievements Chalkboard,l
 CHANGE_KEEP_STATUE,la Statua,the Statue,la Estatua,la Statue,die Statue,a Estátua
 CHANGE_NO_RETURN,"Dopo ""Parti"" non si torna indietro, e i bonus non si rimborsano.","Once you leave there is no way back, and bonuses are not refunded.","Después de partir no hay vuelta atrás, y los bonus no se reembolsan.","Une fois parti, pas de retour, et les bonus ne sont pas remboursés.","Nach dem Aufbruch gibt es kein Zurück, und Boni werden nicht erstattet.","Depois de partir não tem volta, e os bônus não são reembolsados."
 BONUS_SUITCASE,Valigetta,Briefcase,Maletín,Mallette,Aktenkoffer,Maleta
-BONUS_SUITCASE_EFFECT,"Parti con 1.000 €, poi con 5.000 €","Start with €1,000, then €5,000","Empiezas con 1.000 €, luego con 5.000 €","Tu commences avec 1 000 €, puis 5 000 €","Du startest mit 1.000 €, dann mit 5.000 €","Comece com 1.000 €, depois com 5.000 €"
+BONUS_SUITCASE_EFFECT,"Parti con 1.000 €, poi con 5.000 €","Start with €1,000, then €5,000","Empiezas con 1.000 €, luego con 5.000 €","Tu commences avec 1 000 €, puis 5 000 €","Du startest mit 1.000 €, dann mit 5.000 €","Comece com € 1.000, depois com € 5.000"
 BONUS_LINING,Fodera doppia,Double lining,Forro doble,Double doublure,Doppeltes Futter,Forro duplo
 BONUS_LINING_EFFECT,"+2 tasche per livello, oltre il massimo della Giacca","+2 pockets per level, beyond the Jacket's maximum","+2 bolsillos por nivel, más allá del máximo de la Chaqueta","+2 poches par niveau, au-delà du maximum de la Veste","+2 Taschen pro Stufe, über das Maximum der Jacke hinaus","+2 bolsos por nível, além do máximo da Jaqueta"
 BONUS_ALARM,Sveglia del nonno,Grandpa's alarm clock,Despertador del abuelo,Réveil de papi,Opas Wecker,Despertador do vovô
@@ -355,9 +355,9 @@ BONUS_COURIER_EFFECT,Hai già il Corriere in bicicletta,You already have the Cou
 BONUS_THIEF,Cugino ladro,Thieving cousin,Primo ladrón,Cousin voleur,Diebischer Cousin,Primo ladrão
 BONUS_THIEF_EFFECT,Hai già il primo ladro della Banda,You already have the Gang's first thief,Ya tienes el primer ladrón de la Banda,Tu as déjà le premier voleur de la Bande,Du hast schon den ersten Dieb der Bande,Você já tem o primeiro ladrão da Gangue
 BONUS_FINGERS,Dita allenate,Trained fingers,Dedos entrenados,Doigts entraînés,Geübte Finger,Dedos treinados
-BONUS_FINGERS_EFFECT,Hai già Mani da prestigiatore 2: apri a raffica,You already have Magician's hands 2: open in bursts,Ya tienes Manos de prestidigitador 2: abres en ráfaga,Tu as déjà Mains de prestidigitateur 2 : ouverture en rafale,Du hast schon Zaubererhände 2: Öffnen im Akkord,Você já tem Mãos de mágico 2: abra em rajada
+BONUS_FINGERS_EFFECT,Hai già Mani da prestigiatore 2: apri a raffica,You already have Magician's hands 2: open in bursts,Ya tienes Manos de prestidigitador 2: abres en ráfaga,Tu as déjà Mains de prestidigitateur 2 : ouverture en rafale,Du hast schon Zaubererhände 2: Öffnen in Serie,Você já tem Mãos de mágico 2: abra em rajada
 BONUS_APPRENTICE,Apprendista fedele,Loyal apprentice,Aprendiz fiel,Apprenti fidèle,Treuer Lehrling,Aprendiz fiel
-BONUS_APPRENTICE_EFFECT,"Uno sbustatore con la sua scrivania, appena hai il retrobottega 2","An unpacker with a desk, as soon as you have back room 2","Un desempaquetador con su escritorio, en cuanto tengas la trastienda 2","Un ouvreur avec son bureau, dès l'arrière-boutique 2","Ein Auspacker mit Schreibtisch, sobald du Hinterzimmer 2 hast","Um abridor com sua mesa, assim que tiver os fundos 2"
+BONUS_APPRENTICE_EFFECT,"Uno sbustatore con la sua scrivania, appena hai il retrobottega 2","An unpacker with a desk, as soon as you have back room 2","Un desempaquetador con su escritorio, en cuanto tengas la trastienda 2","Un déballeur avec son bureau, dès l'arrière-boutique 2","Ein Auspacker mit Schreibtisch, sobald du Hinterzimmer 2 hast","Um abridor com sua mesa, assim que tiver os fundos 2"
 BONUS_CUSTOMERS,Clienti affezionati,Regular customers,Clientes fieles,Clients fidèles,Stammkunden,Clientes fiéis
 BONUS_CUSTOMERS_EFFECT,Hai già Apri il bancone,Your counter is already open,Ya tienes el mostrador abierto,Ton comptoir est déjà ouvert,Deine Theke ist schon offen,Seu balcão já está aberto
 BONUS_GLASSES,Occhiali di famiglia,Family glasses,Gafas de familia,Lunettes de famille,Familienbrille,Óculos de família
@@ -365,6 +365,32 @@ BONUS_GLASSES_EFFECT,Hai già gli Occhiali speciali di livello 1,You already hav
 BONUS_CATALOG,Catalogo in tasca,Pocket catalog,Catálogo de bolsillo,Catalogue de poche,Taschenkatalog,Catálogo de bolso
 BONUS_CATALOG_EFFECT,Hai già il Catalogo online,You already have the Online catalog,Ya tienes el Catálogo en línea,Tu as déjà le Catalogue en ligne,Du hast schon den Online-Katalog,Você já tem o Catálogo online
 BONUS_GRENADE,Granata della buonanotte,Goodnight grenade,Granada de las buenas noches,Grenade de bonne nuit,Gutenachtgranate,Granada de boa-noite
-BONUS_GRENADE_EFFECT,Hai già la Granata di livello 1: una carica al giorno,You already have the level 1 Grenade: one charge a day,Ya tienes la Granada de nivel 1: una carga al día,Tu as déjà la Grenade de niveau 1 : une charge par jour,Du hast schon die Granate Stufe 1: eine Ladung am Tag,Você já tem a Granada nível 1: uma carga por dia
+BONUS_GRENADE_EFFECT,Hai già la Granata di livello 1: una carica al giorno,You already have the level 1 Grenade: one charge a day,Ya tienes la Granada de nivel 1: una carga al día,Tu as déjà la Grenade de niveau 1 : une charge par jour,Du hast schon die Granate Stufe 1: eine Ladung am Tag,Você já tem a Granada nível 1: uma carga por dia
 BONUS_STATUE,Statua,Statue,Estatua,Statue,Statue,Estátua
-BONUS_STATUE_EFFECT,Una tua statua d'oro: mezzo metro in più ogni volta. Non serve a niente,A golden statue of you: half a metre taller each time. Totally useless,Una estatua tuya de oro: medio metro más cada vez. No sirve para nada,Une statue de toi en or : cinquante centimètres de plus à chaque fois. Ne sert à rien,Eine goldene Statue von dir: jedes Mal einen halben Meter größer. Völlig nutzlos,Uma estátua sua de ouro: meio metro a mais a cada vez. Não serve para nada
+BONUS_STATUE_EFFECT,Una tua statua d'oro: mezzo metro in più ogni volta. Non serve a niente,A golden statue of you: half a meter taller each time. Totally useless,Una estatua tuya de oro: medio metro más cada vez. No sirve para nada,Une statue de toi en or : cinquante centimètres de plus à chaque fois. Ne sert à rien,Eine goldene Statue von dir: jedes Mal einen halben Meter größer. Völlig nutzlos,Uma estátua sua de ouro: meio metro a mais a cada vez. Não serve para nada
+DEED_TIME,%d h %02d min,%d h %02d min,%d h %02d min,%d h %02d min,%d Std. %02d Min.,%d h %02d min
+KEY_NAME_SPACE,Spazio,Space,Espacio,Espace,Leertaste,Espaço
+KEY_NAME_SHIFT,Maiusc,Shift,Mayús,Maj,Umschalt,Shift
+KEY_NAME_CTRL,Ctrl,Ctrl,Ctrl,Ctrl,Strg,Ctrl
+KEY_NAME_ENTER,Invio,Enter,Intro,Entrée,Eingabe,Enter
+KEY_NAME_ESCAPE,Esc,Esc,Esc,Échap,Esc,Esc
+KEY_NAME_BACKSPACE,Backspace,Backspace,Retroceso,Retour arrière,Rücktaste,Backspace
+KEY_NAME_DELETE,Canc,Delete,Supr,Suppr,Entf,Delete
+KEY_NAME_INSERT,Ins,Insert,Insert,Inser,Einfg,Insert
+KEY_NAME_HOME,Inizio,Home,Inicio,Début,Pos1,Home
+KEY_NAME_END,Fine,End,Fin,Fin,Ende,End
+KEY_NAME_PAGEUP,Pag su,Page Up,Re Pág,Page préc.,Bild auf,Page Up
+KEY_NAME_PAGEDOWN,Pag giù,Page Down,Av Pág,Page suiv.,Bild ab,Page Down
+KEY_NAME_CAPSLOCK,Bloc Maiusc,Caps Lock,Bloq Mayús,Verr. Maj,Feststelltaste,Caps Lock
+KEY_NAME_UP,Freccia su,Up arrow,Flecha arriba,Flèche haut,Pfeil hoch,Seta para cima
+KEY_NAME_DOWN,Freccia giù,Down arrow,Flecha abajo,Flèche bas,Pfeil runter,Seta para baixo
+KEY_NAME_LEFT,Freccia sinistra,Left arrow,Flecha izquierda,Flèche gauche,Pfeil links,Seta para a esquerda
+KEY_NAME_RIGHT,Freccia destra,Right arrow,Flecha derecha,Flèche droite,Pfeil rechts,Seta para a direita
+MOUSE_NAME_LEFT,Clic sinistro,Left click,Clic izquierdo,Clic gauche,Linksklick,Clique esquerdo
+MOUSE_NAME_RIGHT,Clic destro,Right click,Clic derecho,Clic droit,Rechtsklick,Clique direito
+MOUSE_NAME_MIDDLE,Clic centrale,Middle click,Clic central,Clic molette,Mittelklick,Clique do meio
+MOUSE_NAME_WHEEL_UP,Rotella su,Wheel up,Rueda arriba,Molette haut,Mausrad hoch,Roda para cima
+MOUSE_NAME_WHEEL_DOWN,Rotella giù,Wheel down,Rueda abajo,Molette bas,Mausrad runter,Roda para baixo
+MOUSE_NAME_OTHER,Tasto %d del mouse,Mouse button %d,Botón %d del ratón,Bouton %d de la souris,Maustaste %d,Botão %d do mouse
+YOUR_SHOP_BOUTIQUE,BOUTIQUE,BOUTIQUE,BOUTIQUE,BOUTIQUE,BOUTIQUE,BUTIQUE
+DEED_TIER,%s: %s,%s: %s,%s: %s,%s : %s,%s: %s,%s: %s
