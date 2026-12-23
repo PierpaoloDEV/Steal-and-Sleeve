@@ -280,7 +280,7 @@ func test_hud_shows_weekday_day_number_and_time() -> void:
 	TranslationServer.set_locale("it")
 	var hud := _player.get_node("Hud/DayClockHud") as DayClockHud
 	assert_str(hud.day_text(_run)).is_equal("Lun · Giorno 1")
-	assert_str(hud.time_text(_run)).is_equal("09:00")
+	assert_str(hud.time_text(_run)).is_equal("4:00")
 	for i in 5:
 		_run.close_shops()
 		_run.arrive_home()

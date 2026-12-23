@@ -1,9 +1,9 @@
 class_name DayClockHud
 extends Control
 ## Orologio e soldi su un post-it in alto a sinistra (SPEC §3.2, §10, Cartoleria): il giorno
-## della settimana e il numero del giorno ("Lun · Giorno 6"), sotto l'ora, dalle 9:00 alle
-## 19:00, e i soldi. A negozi chiusi dice quanti secondi restano per rientrare; la sera dice
-## "Sera". Quando i soldi cambiano il numero si riscrive con un tremolio e accanto sale la
+## della settimana e il numero del giorno ("Lun · Giorno 6"), sotto il tempo che manca
+## alla chiusura ("3:42"), e i soldi. A negozi chiusi dice quanti secondi restano per rientrare;
+## la sera dice "Sera". Quando i soldi cambiano il numero si riscrive con un tremolio e accanto sale la
 ## differenza ("+350 €" in verde, "−2.400 €" in rosso). In alto al centro, per qualche
 ## secondo, gli avvisi della giornata: la campanella, la chiusura e le bustine perse.
 ## Legge lo stato dal Run in corso; senza un Run è nascosto.
@@ -64,7 +64,7 @@ func show_run(run: Run) -> void:
 	_day.text = day_text(run)
 	var closing_soon := run.phase == Run.Phase.DAY and run.bell_rung
 	var urgent := run.phase == Run.Phase.CLOSING or closing_soon
-	# Dopo la campanella l'ora è rossa e ha anche un punto esclamativo (§10.2).
+	# Dopo la campanella il tempo è rosso e ha anche un punto esclamativo (§10.2).
 	_time.text = time_text(run) + (" !" if closing_soon else "")
 	_time.add_theme_color_override("font_color", Cartoleria.STAMP_RED if urgent else Cartoleria.INK)
 	_show_money(run)
@@ -94,14 +94,14 @@ func day_text(run: Run) -> String:
 	return tr("DAY_LABEL") % [tr(WEEKDAYS[run.weekday()]), run.day]
 
 
-## La riga sotto il giorno: l'ora di giorno, i secondi per rientrare alla chiusura, "Sera".
+## La riga sotto il giorno: quanto manca alla chiusura, poi i secondi per rientrare, poi "Sera".
 func time_text(run: Run) -> String:
 	match run.phase:
 		Run.Phase.DAY:
-			var minute := run.clock_minute()
-			return "%02d:%02d" % [minute / 60, minute % 60]
+			var seconds := run.seconds_left()
+			return "%d:%02d" % [seconds / 60, seconds % 60]
 		Run.Phase.CLOSING:
-			return tr("GO_HOME_SECONDS") % ceili(float(run.ticks_left) / TickClock.TICKS_PER_SECOND)
+			return tr("GO_HOME_SECONDS") % run.seconds_left()
 	return tr("EVENING")
 
 

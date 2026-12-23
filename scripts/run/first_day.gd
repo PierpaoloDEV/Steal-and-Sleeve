@@ -26,7 +26,7 @@ const SECRET_AMONG := 3
 var done: Array[bool] = [false, false, false, false, false]
 ## Il Foglietto è già stato staccato dalla Bacheca (l'animazione d'inizio non si ripete).
 var note_taken := false
-## L'orologio è ancora fermo sull'ora di apertura.
+## L'orologio è ancora fermo sulla giornata piena.
 var clock_held := true
 ## La Segreta garantita deve ancora uscire, e la prima sera non è ancora finita.
 var secret_pending := true
