@@ -10,6 +10,7 @@ extends RefCounted
 ## ogni mattina (`old_set`), scelto dal Run.
 ## I box (§3.6) stanno in vetrinette chiuse finché oggi non le apri (`cabinet_open`); dov'è la
 ## chiave viene da `stock_seed`, come il loro contenuto. I box sono sempre del set nuovo.
+## Chi gioca ai tavoli (§3.7) ha in tasca una bustina del set nuovo, sua: non è della scorta.
 
 ## I richiami sono sempre 3, qualunque sia il livello del negozio (§4.3).
 const MAX_STRIKES := 3
@@ -48,6 +49,8 @@ var shelf_changes := 0
 var _on_shelf := PackedByteArray()
 ## I posti delle vetrinette che hanno ancora il box.
 var _boxes := PackedByteArray()
+## I giocatori ai tavoli che hanno ancora la bustina in tasca.
+var _seats := PackedByteArray()
 
 
 func _init(shop_data: ShopData, p_name := "", p_stock_seed := 0) -> void:
@@ -56,6 +59,7 @@ func _init(shop_data: ShopData, p_name := "", p_stock_seed := 0) -> void:
 	card_set = data.sold_set()
 	_on_shelf.resize(data.packs)
 	_boxes.resize(data.boxes)
+	_seats.resize(data.table_seats())
 	restock(p_stock_seed)
 
 
@@ -173,6 +177,23 @@ func put_back_box(spot: int) -> void:
 		_boxes[spot] = 1
 
 
+## Quanti giocatori ai tavoli hanno ancora la bustina in tasca.
+func seat_packs() -> int:
+	return _seats.count(1)
+
+
+## Se il giocatore al posto `seat` dei tavoli ha ancora la bustina in tasca.
+func has_seat_pack(seat: int) -> bool:
+	return seat >= 0 and seat < _seats.size() and _seats[seat] == 1
+
+
+## Toglie la bustina dalla tasca del giocatore `seat` e la restituisce, col contenuto deciso
+## stamattina. Chi chiama ha già controllato `has_seat_pack`.
+func take_seat_pack(seat: int) -> Pack:
+	_seats[seat] = 0
+	return Pack.new(card_set, hash([stock_seed, "seat", seat]))
+
+
 ## In quale dei punti di `ShopData.key_spots` è nascosta oggi la chiave (§3.6); -1 se il negozio
 ## non ne ha.
 func key_spot() -> int:
@@ -195,6 +216,7 @@ func restock(p_stock_seed: int, p_old_set: CardSetData = null) -> void:
 	old_set = p_old_set if data.old_edition_packs() > 0 else null
 	_on_shelf.fill(1)
 	_boxes.fill(1)
+	_seats.fill(1)
 	cabinet_open = false
 	grenaded = false
 
@@ -207,6 +229,7 @@ func level_up(new_data: ShopData, new_set: CardSetData, p_old_set: CardSetData) 
 	card_set = new_set
 	_on_shelf.resize(data.packs)
 	_boxes.resize(data.boxes)
+	_seats.resize(data.table_seats())
 	restock(stock_seed, p_old_set)
 
 
@@ -225,6 +248,7 @@ func to_dict() -> Dictionary:
 		"banned": banned,
 		"on_shelf": "".join(Array(_on_shelf).map(func(b: int) -> String: return str(b))),
 		"boxes": "".join(Array(_boxes).map(func(b: int) -> String: return str(b))),
+		"seats": "".join(Array(_seats).map(func(b: int) -> String: return str(b))),
 		"cabinet_open": cabinet_open,
 		"grenaded": grenaded,
 		"stock_seed": str(stock_seed),
@@ -269,6 +293,9 @@ static func from_reader(saved: SaveReader) -> RunShop:
 	if saved.optional("boxes") != null:
 		_read_spots(saved, "boxes", shop._boxes)
 		shop.cabinet_open = saved.boolean("cabinet_open")
+	# I giocatori ai tavoli sono arrivati dopo: nei salvataggi di prima hanno tutti la loro bustina.
+	if saved.optional("seats") != null:
+		_read_spots(saved, "seats", shop._seats)
 	# La Granata è arrivata dopo: nei salvataggi di prima non è stata lanciata.
 	if saved.optional("grenaded") != null:
 		shop.grenaded = saved.boolean("grenaded")

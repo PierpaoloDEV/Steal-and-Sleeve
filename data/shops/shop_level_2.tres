@@ -37,6 +37,7 @@ footprint = Vector2(0.5, 0.4)
 script = ExtResource("1_shop")
 level = 2
 size = Vector2(10, 10)
+tables = 1
 packs = 80
 boxes = 1
 key_spots = Array[ExtResource("2_key")]([SubResource("Key_0"), SubResource("Key_1"), SubResource("Key_2"), SubResource("Key_3")])

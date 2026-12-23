@@ -7,6 +7,9 @@ extends Node
 ## l'Aspiratore.
 @warning_ignore("unused_signal")
 signal pack_stolen(shop: int, spot: int)
+## Una bustina è stata sfilata dalla tasca del giocatore `seat` ai tavoli del negozio `shop` (§3.7).
+@warning_ignore("unused_signal")
+signal pocket_picked(shop: int, seat: int)
 ## Una bustina afferrata dal posto `spot` del negozio `shop` è stata pagata al bancone ed è
 ## in tasca come "comprata". Comprare non è un furto: niente sospetto né `pack_stolen`.
 @warning_ignore("unused_signal")

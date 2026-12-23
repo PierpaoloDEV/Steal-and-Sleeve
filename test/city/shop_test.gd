@@ -63,7 +63,8 @@ func _pockets_hud() -> PocketsHud:
 func test_shop_is_built_from_its_data() -> void:
 	var data: ShopData = _run().shops[_shop.index].data
 	assert_int(_shop.visible_packs()).is_equal(data.packs)
-	assert_int(_shop.get_node("Shelves").get_child_count()).is_equal(data.shelf_count())
+	# Cinque scaffali affiancati: un mobile lungo coi piccoli ai lati.
+	assert_int(_shop.get_node("Shelves").get_child_count()).is_equal(3)
 	var floor_mesh := (_shop.get_node("Interior/Floor").get_child(0) as MeshInstance3D).mesh as BoxMesh
 	assert_that(Vector2(floor_mesh.size.x, floor_mesh.size.z)).is_equal(data.size)
 

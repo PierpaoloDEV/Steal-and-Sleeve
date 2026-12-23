@@ -18,13 +18,13 @@ extends Node3D
 ## sospettoso avvisa il controllore più vicino, una telecamera che ti riprende mentre rubi fa partire
 ## l'allarme e il commesso più vicino ti corre incontro. Il **Megastore** ha due piani: metà scaffali
 ## per piano, una griglia dei percorsi per piano e le scale in mezzo (`ShopData.stairs`).
+## Dove gli scaffali lasciano vuoto il centro ci sono i **tavoli** con chi gioca a carte (§3.7, `GameTable`).
 ## L'aspetto sta nelle scene visive (§12.6): dentro e facciata indicate da `ShopData`, bancone,
 ## scaffale, bustina, specchio e targa delle Vecchie edizioni. Porta, posti delle bustine e del commesso si trovano coi loro
 ## `Marker3D`; qui restano solo le misure che servono alle regole (ingombri e disposizione).
 
 ## Il gruppo dei negozi: l'Aspiratore e la mira della granata ci trovano quello in cui sei.
 const GROUP := &"shops"
-const SHELF_SCENE := preload("res://scenes/city/visual/shelf.tscn")
 const PACK_SCENE := preload("res://scenes/city/visual/pack.tscn")
 const COUNTER_SCENE := preload("res://scenes/city/visual/counter.tscn")
 const MIRROR_SCENE := preload("res://scenes/city/anti_theft_mirror.tscn")
@@ -122,6 +122,8 @@ var boxes: ShopBoxes
 var grenade: ShopGrenade
 ## I ladri della Banda che si vedono qui (§3.8 C).
 var thieves: ShopThieves
+## I tavoli con chi gioca a carte (§3.7); vuoto se il centro è degli scaffali.
+var tables: Array[GameTable] = []
 
 var _packs: Array[StaticBody3D] = []
 var _counter: StaticBody3D
@@ -135,6 +137,8 @@ var _shelves: Array[Transform3D] = []
 ## Dopo un flagrante, per la durata della scena nessun altro commesso dà richiami (§4.4).
 var _catch_left := 0.0
 var _player_inside := false
+## Se ai tavoli si gioca: solo nei negozi dove si ragiona (`set_clerks_active`).
+var _tables_active := true
 var _door: Node3D
 var _closed_sign: Node3D
 ## La cacciata in corso, se ce n'è una.
@@ -496,6 +500,10 @@ func set_clerks_active(active: bool) -> void:
 		clerk.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
 		if not active:
 			clerk.hide_cone()
+	_tables_active = active
+	for table in tables:
+		table.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+	_sync_tables()
 
 
 ## Se i commessi stanno ragionando (vero anche in un negozio senza commessi).
@@ -605,6 +613,17 @@ static func _furniture_of(shop_data: ShopData) -> Array[Transform3D]:
 	return out
 
 
+## Dove vanno i tavoli dei giocatori (§3.7), al piano terra: in fila al centro, distribuiti tra gli
+## scaffali di fondo e il bancone.
+static func table_transforms(shop_data: ShopData) -> Array[Transform3D]:
+	var out: Array[Transform3D] = []
+	var back := -shop_data.size.y / 2.0 + SHELF_DEPTH
+	var front := counter_position(shop_data).z - COUNTER_SIZE.z / 2.0
+	for i in shop_data.tables:
+		out.append(Transform3D(Basis.IDENTITY, Vector3(0, 0, lerpf(back, front, (i + 0.5) / shop_data.tables))))
+	return out
+
+
 static func _counter_gap(shop_data: ShopData) -> float:
 	return COUNTER_BOXES_GAP if shop_data.boxes_behind_counter else COUNTER_FRONT_GAP
 
@@ -628,7 +647,8 @@ func _run_state() -> Array:
 			Perks.steal_seconds(run), run.cart_paid.size(), run.can_whole_shelf(index),
 			run.can_disguise(index), run.day, run.key_shop, run.boxes.size(), run.hands_used(),
 			run.shop_at(index).stock_seed,
-			run.has_to_pay(index), run.can_ask_box(index), boxes.state()]
+			run.has_to_pay(index), run.can_ask_box(index), boxes.state(),
+			run.shop_at(index).seat_packs()]
 
 
 ## Se la porta va tenuta chiusa per te: cacciato (§4.2), o a negozi chiusi (§3.2). Chi è
@@ -702,8 +722,15 @@ func _sync() -> void:
 		pay.prompt_args = [MoneyText.text(run.held_price()), MoneyText.text(run.money)]
 
 	boxes.sync()
+	_sync_tables()
 	var disguise := _door.get_node("Panel/Disguise") as Interactable
 	disguise.enabled = run.can_disguise(index) and not _player_inside
+
+
+## Chi gioca ai tavoli c'è a negozi aperti, e finché sei dentro anche dopo la chiusura.
+func _sync_tables() -> void:
+	for table in tables:
+		table.sync(_tables_active and (run.shops_open() or _player_inside))
 
 
 ## Rimette subito la scena in pari col Run.
@@ -859,19 +886,33 @@ func _build() -> void:
 	var shelves := Node3D.new()
 	shelves.name = "Shelves"
 	add_child(shelves)
-	var spot := 0
 	var placed := shelves_of(data)
 	_shelves = placed
-	for t in placed:
-		var shelf: Node3D = SHELF_SCENE.instantiate()
-		shelf.transform = t
-		shelves.add_child(shelf)
-		# Le bustine vanno sui posti `PackSpot0`…`PackSpot7` della scena dello scaffale.
-		for i in ShopData.PACKS_PER_SHELF:
-			if spot < data.packs:
-				var at := shelf.get_node("PackSpot%d" % i) as Node3D
-				shelf.add_child(_pack(spot, at.position))
-			spot += 1
+	# Il mobile che mostra ogni scaffale: uno lungo ne mostra tre.
+	var units: Array[ShelfUnit] = []
+	units.resize(placed.size())
+	var furniture: Array[Node3D] = []
+	furniture.resize(placed.size())
+	for unit in ShelfUnit.units_of(data):
+		var model: Node3D = unit.scene().instantiate()
+		model.transform = unit.transform
+		shelves.add_child(model)
+		for shelf in unit.shelves:
+			units[shelf] = unit
+			furniture[shelf] = model
+	# Le bustine in ordine di posto, ognuna sul suo `PackSpot`.
+	for spot in data.packs:
+		@warning_ignore("integer_division")
+		var shelf := spot / ShopData.PACKS_PER_SHELF
+		var at := furniture[shelf].get_node(units[shelf].pack_spot(shelf, spot % ShopData.PACKS_PER_SHELF)) as Node3D
+		furniture[shelf].add_child(_pack(spot, at.position))
+	for t in table_transforms(data):
+		var table := GameTable.new()
+		table.name = "GameTable%d" % tables.size()
+		table.transform = t
+		add_child(table)
+		table.setup(self, tables.size())
+		tables.append(table)
 	boxes = ShopBoxes.new()
 	boxes.name = "Boxes"
 	add_child(boxes)
@@ -1155,6 +1196,8 @@ func _build_grid(shelves: Array[Transform3D], level: int) -> AStarGrid2D:
 	if level == 0:
 		obstacles.append(_footprint(Transform3D(Basis.IDENTITY, counter_position(data)),
 				Vector2(COUNTER_SIZE.x, COUNTER_SIZE.z)))
+		for t in table_transforms(data):
+			obstacles.append(_footprint(t, Vector2.ONE * GameTable.FOOTPRINT))
 	if data.floors > 1:
 		obstacles.append(data.stairs)
 	var half := data.size / 2.0

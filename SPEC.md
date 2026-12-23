@@ -319,6 +319,8 @@ Radar e clienti (+30%) aiutano ancora.
 
 L'esito dipende da chi ti vede **durante** la barra di furto (vedi §4).
 
+Ai tavoli dei negozi più piccoli si può anche sfilare una bustina dalla tasca di chi gioca a carte (§3.7).
+
 ### 3.6 Box (merce di valore)
 - Un **box** contiene **12 bustine** dello stesso set, più una "carta promo" garantita (una Non comune del set, sempre olografica). È un **bonus**, non una tappa obbligata: chi ne ruba circa uno al giorno arriva al retrobottega 3 un paio di giorni prima di chi li ignora, e con l'aspiratore contano sempre meno.
 - I box sono in una **vetrinetta chiusa a chiave** (o dietro al bancone nei negozi potenziati).
@@ -342,6 +344,13 @@ Ogni negozio ha una **scorta finita** di bustine e box, che si **rifornisce ogni
 | Fiera (1 giorno a settimana) | 40×30 m (1.200 m²) | 2.500 | 40 | 2.980 |
 
 Dal livello 2, il **20% delle bustine sugli scaffali** è di un set più vecchio, sullo scaffale **"Vecchie edizioni"** (§7.1). I box sono sempre del set nuovo.
+
+**Scaffali:** ce n'è uno piccolo (1,2 m, 8 bustine) e uno lungo (4 m, 24 bustine). Ogni fila affiancata è fatta di scaffali lunghi, coi piccoli ai capi per i posti che avanzano. Gli scaffali riempiono prima i muri, poi il centro a isole.
+
+**Tavoli dei giocatori:** dove gli scaffali non arrivano al centro (livelli 1, 2 e 3) ci sono tavoli con quattro persone sedute che giocano a carte: uno ai livelli 1 e 2, due al livello 3.
+- Non badano a te, ma coprono la vista a chi sorveglia: dietro di loro ci si nasconde.
+- Ognuna ha una **bustina nella tasca dietro**, del set nuovo del negozio. Tieni premuto **"[E] Sfila la bustina dalla tasca"**: dura il doppio di un furto dallo scaffale e i Guanti calamita non ci arrivano da lontano. Per chi sorveglia è un furto come gli altri (§4); se ti beccano la bustina resta al giocatore.
+- Queste bustine **non sono della scorta** della tabella: sono 4 per tavolo e tornano ogni mattina.
 
 Le scorte sono il "tetto" di quanto si può rubare in una giornata: a fine partita (20 negozi, quasi tutti di livello 5–6) la città contiene fino a circa **24.000 bustine al giorno** (~18.000 per un giocatore tipico). Gli strumenti qui sotto servono a portarsene via il più possibile.
 
@@ -1986,6 +1995,8 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `city/visual/shop_door.tscn` | il battente; origine sul cardine | `Panel` (il corpo che gira); `Panel/ClosedSign` il cartello CHIUSO, dondola attorno alla sua origine (il chiodo); `Panel/ClosedSign/Words` |
 | `city/visual/counter.tscn` | bancone e cassa, con la sua collisione; ingombro `Shop.COUNTER_SIZE` | `ClerkSpot` dove sta il commesso, a terra, guardando -Z |
 | `city/visual/shelf.tscn` | lo scaffale piccolo (`shelf_small.glb`), 1,2 × `Shop.SHELF_DEPTH` | `PackSpot0`…`PackSpot7` la base di ogni bustina, dall'alto a sinistra |
+| `city/visual/shelf_long.tscn` | lo scaffale lungo (`shelf_long.glb`), 4 × `Shop.SHELF_DEPTH`: prende il posto di tre scaffali affiancati (`ShelfUnit`) | `PackSpot0`…`PackSpot23`, otto per campata da sinistra, ordinati come nel piccolo |
+| `city/visual/game_table.tscn` | il tavolo dei giocatori coi quattro sgabelli (`game_table.glb`); con chi è seduto sta in un quadrato di `GameTable.FOOTPRINT` | `Seat0`…`Seat3` a terra sotto ogni sgabello, -Z verso il tavolo |
 | `city/visual/pack.tscn` | la bustina e il suo corpo per il raggio; ingombro `Shop.PACK_SIZE`. La confezione la mette il codice: `CardArt.pack_material(set)`, uno per set (shader `pack_face.gdshader` con la faccia fotografata da `pack_face.tscn`); la bustina in mano e quelle del banco usano la stessa `assets/meshes/pack.tres` | `Mesh` |
 | `city/anti_theft_mirror.tscn` | vetro e cornice dello specchio (shader in `assets/shaders/`) | `Glass`, il cui materiale riceve l'immagine della camera |
 | `city/visual/security_camera.tscn` | la telecamera appesa al soffitto; origine a terra sotto di lei, guarda -Z | `Head` la parte che gira; `Head/Case/Light` la lucina rossa; `Sight` da dove parte il cono, ad altezza occhi così gli scaffali lo fermano |
@@ -2021,6 +2032,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `home/visual/polaroid/*.tscn` | le pose delle Polaroid, una per momento (per le carte una per chi le ha trovate): personaggi fermi nella loro posa (`PhotoPose`) e inquadratura. Il negozio, la casa e l'obiettivo intorno li mette `PolaroidSet`, dalle loro scene; per vederle tutte: `scenes/sandbox/polaroid_gallery.tscn` | `Camera`, `Look` il punto che inquadra; dove servono `CardSpot` (`CardSpot0`…`4` per la Bustina d'oro), `PackSpot<n>`, `MachineSpot<n>` |
 | `player/visual/player_model.tscn` | il giocatore visto da fuori, nelle Polaroid: eredita `clerk_model.tscn` con felpa e berretto | gli stessi del commesso |
 | `npc/visual/customer_model.tscn` | un cliente del tuo negozio: eredita `clerk_model.tscn` con gli accessori nascosti | gli stessi del commesso; sotto `Model/armature/Skeleton3D/`: `Looks/Cap`, `Looks/Beanie`, `Looks/TopHat` (il Riccone), `Looks/Shades` (l'Influencer), `Carry/Bag` la borsa dopo aver pagato |
+| `npc/visual/table_player.tscn` | chi gioca a carte ai tavoli dei negozi (§3.7): eredita `customer_model.tscn`, seduto, con le carte in mano | gli stessi del cliente; `HandL`, `HandR`, `FootL`, `FootR` dove vanno mani e piedi (`PhotoPose`); `Pocket` la base della bustina nella tasca dietro |
 | `npc/visual/hooded_model.tscn` | un incappucciato dell'asta illegale (§5.4): eredita `clerk_model.tscn` con cappuccio, tunica e occhi che brillano | gli stessi del commesso; `Bid` il prezzo sopra la testa; sotto `Model/armature/Skeleton3D/Hood/`: `Rim0`…`Rim2` il bordo colorato, uno per incappucciato |
 | `npc/visual/thief_model.tscn` | un ladro della Banda (§3.8 C): eredita `clerk_model.tscn` vestito di scuro, con berretto, bandana e sacco | gli stessi del commesso |
 | `home/visual/auction_stand.tscn` | il piedistallo della carta all'asta, sul bancone | `Card` la carta, il cui materiale riceve l'immagine |

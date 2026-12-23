@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/npc/visual/customer_model.tscn" id="1_customer"]
+[ext_resource type="PackedScene" path="res://assets/models/card_fan.glb" id="2_fan"]
+[ext_resource type="Script" path="res://scripts/home/photo_pose.gd" id="3_pose"]
+[ext_resource type="Material" path="res://assets/materials/fabric_pants.tres" id="4_pants"]
+
+[sub_resource type="BoxMesh" id="Mesh_Pocket"]
+material = ExtResource("4_pants")
+size = Vector3(0.2, 0.13, 0.05)
+
+[node name="TablePlayer" instance=ExtResource("1_customer")]
+editor_description = "Chi gioca a carte ai tavoli dei negozi (SPEC §3.7), seduto, guarda verso -Z: il cliente abbassato sullo sgabello, con mani e piedi sui segnaposto (PhotoPose) e le carte nella sinistra. Pocket è la tasca dietro, dove spunta la bustina."
+
+[node name="Model" parent="." index="0"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.13, 0)
+
+[node name="PhotoPose" type="SkeletonModifier3D" parent="Model/armature/Skeleton3D"]
+script = ExtResource("3_pose")
+
+[node name="Head" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2060825, 0)
+
+[node name="HandL" type="Marker3D" parent="."]
+editor_description = "La mano sinistra, che tiene le carte."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.92, -0.4)
+
+[node name="Fan" parent="HandL" instance=ExtResource("2_fan")]
+transform = Transform3D(-1.3, 0, 0, 0, 1.25, 0.35, 0, 0.35, -1.25, 0, 0.04, -0.03)
+
+[node name="HandR" type="Marker3D" parent="."]
+editor_description = "La mano destra a riposo sul bordo del tavolo; il codice la porta a giocare la carta."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.78, -0.38)
+
+[node name="FootL" type="Marker3D" parent="."]
+editor_description = "Il piede sinistro."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0, -0.34)
+
+[node name="FootR" type="Marker3D" parent="."]
+editor_description = "Il piede destro."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0, -0.34)
+
+[node name="Pocket" type="Marker3D" parent="."]
+editor_description = "La base della bustina che spunta dalla tasca dietro."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.255)
+
+[node name="Patch" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0.25)
+mesh = SubResource("Mesh_Pocket")
+
+[editable path="Model"]
