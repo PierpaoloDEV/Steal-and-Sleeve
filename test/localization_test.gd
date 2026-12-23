@@ -122,6 +122,10 @@ func test_keys_built_from_a_set_are_in_the_files() -> void:
 			var quip := card_set.quip_key(index)
 			if not quip.is_empty():
 				check.call(quip)
+	for id in Achievements.all():
+		if not id.begins_with(Achievements.SET_PREFIX):
+			check.call("ACHIEVEMENT_" + id.to_upper())
+		check.call("ACHIEVEMENT_%s_JOKE" % id.to_upper())
 	for key: String in GameSettings.FIELDS:
 		check.call("SETTING_" + key.to_upper())
 	assert_dict(missing).is_empty()

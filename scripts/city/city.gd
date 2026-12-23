@@ -117,6 +117,8 @@ var confirm: ConfirmNote
 var receipt: DayReceipt
 ## L'avviso "Set completato" (§7.4), che non ferma il gioco.
 var set_notice: SetCompletedNotice
+## Il post-it dei traguardi sbloccati (§2.4).
+var achievement_notice: AchievementNotice
 ## La luce dei preset (`res://assets/environments/`), secondo l'ora e dove sei.
 var lighting: CityLighting
 ## Il tablet (§9.0): Tab lo tira fuori, anche di giorno, ovunque tu sia.
@@ -238,6 +240,7 @@ func _process(_delta: float) -> void:
 	_sync_sale_sign()
 	_announce_collected()
 	_announce_departures()
+	_announce_achievements()
 	_update_place()
 	# Una scena che prende i comandi (banco, album, scontrino, cacciata) rimette via il tablet.
 	var player := _find_player()
@@ -284,6 +287,14 @@ func _announce_departures() -> void:
 			EventBus.vehicle_sold.emit(departure[1])
 
 
+## I traguardi appena sbloccati (§2.4), ovunque tu sia.
+func _announce_achievements() -> void:
+	if run == null:
+		return
+	for id in run.achievements.take_news():
+		EventBus.achievement_unlocked.emit(id)
+
+
 ## Il ciclo della giornata visto dalla città (§2, §3.2): rientrando nel tuo negozio dopo la
 ## chiusura comincia la sera; ogni cambio di fase si annuncia sull'EventBus, cambia la luce
 ## e, se la sera ti trova fuori, ti riporta a casa.
@@ -294,6 +305,8 @@ func _watch_day() -> void:
 	if run.phase == Run.Phase.CLOSING and player != null and your_shop.contains(player.global_position):
 		run.arrive_home()
 	if run.phase != _seen_phase or run.day != _seen_day:
+		# Guardata di giorno, la Lavagnetta lascia il posto al resoconto.
+		your_shop.achievements_board.close()
 		var first := _seen_phase == -1
 		var was := _seen_phase
 		_seen_phase = run.phase
@@ -638,6 +651,9 @@ func _build_day_cycle() -> void:
 	set_notice = SetCompletedNotice.new()
 	set_notice.name = "SetNotice"
 	hud.add_child(set_notice)
+	achievement_notice = AchievementNotice.new()
+	achievement_notice.name = "AchievementNotice"
+	hud.add_child(achievement_notice)
 	confirm = ConfirmNote.new()
 	confirm.name = "Confirm"
 	hud.add_child(confirm)

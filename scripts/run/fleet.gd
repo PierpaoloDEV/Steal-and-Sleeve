@@ -16,6 +16,8 @@ var rules := ShippingRules.new()
 ## Gli incassi delle partenze automatiche non ancora presi da `take_departures`, insieme a
 ## quale veicolo è partito: `[[indice, incasso]…]`.
 var departed: Array[Array] = []
+## Quanto dell'ultimo incasso (di `depart` o di `advance_tick`) viene da merce comprata (§3.5).
+var bought_income := 0
 
 
 ## Il veicolo che si sta caricando.
@@ -47,9 +49,11 @@ func load_goods(goods: Goods) -> bool:
 ## Il veicolo `index` parte e vende (§5.2). Restituisce l'incasso, coi Contatti all'ingrosso
 ## (`bonus`); 0 se non è partito.
 func depart(index: int, market: Market, bonus := 0) -> int:
+	bought_income = 0
 	if index < 0 or index >= vehicles.size():
 		return 0
 	var earned := vehicles[index].depart(market, bonus)
+	bought_income = vehicles[index].bought_income
 	_pick_loading()
 	return earned
 
@@ -59,15 +63,19 @@ func depart(index: int, market: Market, bonus := 0) -> int:
 func advance_tick(market: Market, hub: bool, bonus := 0) -> int:
 	for vehicle in vehicles:
 		vehicle.advance_tick()
+	bought_income = 0
 	_pick_loading()
 	if not hub:
 		return 0
 	var total := 0
+	var bought := 0
 	for i in vehicles.size():
 		if rules.should_depart(vehicles[i], market, bonus):
 			var earned := depart(i, market, bonus)
 			departed.append([i, earned])
 			total += earned
+			bought += bought_income
+	bought_income = bought
 	return total
 
 

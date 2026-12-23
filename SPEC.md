@@ -191,12 +191,21 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 
 - **Una volta sola per partita:** un traguardo sbloccato resta per sempre e non torna disponibile dopo il cambio città. Una partita nuova riparte da zero (§12.5). Niente traguardi di piattaforma (Steam).
 - **Si possono sovrapporre alle Polaroid:** un momento può dare sia una Polaroid (§2.3) sia un traguardo.
+- **Quando si sbloccano quelli che possono essere ambigui:**
+  - "Mani di velluto" si giudica **a fine giornata**, perché un richiamo può arrivare dopo la cinquantesima bustina. Un box vale 12 bustine, contate quando è nel Deposito.
+  - "Ma è sbagliata!" si sblocca quando l'errata **entra nell'Album** (a mano o col Raccoglitore): prima il gioco non segnala gli errori di stampa (§7.2) e il post-it li svelerebbe.
+  - "Per un pelo" vuole che molli il tasto: se il commesso ti perde di vista mentre rubi ancora non conta, e nemmeno se intanto ti becca un altro.
+  - "Pulizie di primavera": tutte le bustine di uno scaffale senza mai spegnere l'Aspiratore.
+  - "Ingorgo": un Alimentatore espositori con una carta da mettere e gli espositori pieni, o una bustina e lo Scaffale sigillati pieno.
+  - "Turista": tutte e due le traverse della stessa città.
+- **Nei salvataggi di prima** i traguardi che si leggono dalla partita (set completati, cacciate, acquisti, giorni, Statua, Rogiti) sono già sbloccati, senza post-it: un set non si completa due volte.
 
 **La Lavagnetta dei traguardi.** Una lavagnetta da bar in ardesia, scritta a gessetto, appesa nel **locale davanti** del tuo negozio accanto alla **Mensola dei trofei** (§2.1). È un'eccezione voluta alla Cartoleria (§10), ma resta un oggetto disegnato a mano.
 - **Da vicino:** con il tasto di interazione la telecamera si avvicina e la lavagnetta riempie lo schermo. Si scorre con la rotella o W/S e si esce con E o Esc. In cima c'è il conteggio ("7 / 32").
 - **Ogni riga** ha il nome a gessetto, sotto una frase buffa più piccola e una spunta a cerchio. Ci sono tutti i 32, anche quelli dei set: il timbro "COMPLETO" nell'Album resta, ma l'elenco completo sta solo qui.
 - **Quelli da sbloccare** sono una riga di **"???"** sbiadita, senza nome né indizio: si sa quanti ne mancano, ma non quali (così "Cliente onesto" non rivela che si può comprare, §3.5).
-- **Quando ne sblocchi uno**, ovunque tu sia, un post-it si appiccica storto in un angolo dello schermo ("Traguardo: Cliente onesto") con il suono del timbro e se ne va da solo, senza fermare il gioco. La riga nuova sulla lavagnetta ha un **gessetto colorato** finché non la guardi da vicino.
+- **Quando ne sblocchi uno**, ovunque tu sia, un post-it si appiccica storto in alto a sinistra, sotto l'orologio ("Traguardo: Cliente onesto"), con il suono del timbro e se ne va da solo, senza fermare il gioco. La riga nuova sulla lavagnetta ha un **gessetto colorato** finché non la guardi da vicino, e i raggi attorno alla spunta; aprendola si parte dalla prima nuova.
+- **Da lontano** si leggono il conteggio e gli ultimi 5 sbloccati. Se alla chiusura dei negozi la stai guardando, si mette via da sola per il resoconto.
 - **Cambio città:** la Lavagnetta viene con te, come la Mensola dei trofei.
 
 ---
@@ -1987,6 +1996,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `home/visual/sealed_shelf.tscn` | lo Scaffale sigillati (§5.4, dal livello 3): 4 ripiani da 5 bustine, un box prende un ripiano intero | `Stand`; `PackSpot0`…`PackSpot19`; `BoxSpot0`…`BoxSpot3`; `BrowseSpot` |
 | `home/visual/your_shop_decor.tscn` | quello che cambia nel tuo negozio coi livelli, nelle coordinate dell'edificio | `NeonSign` (livello 2), `Luxury` (4), `Boutique` (5): il codice li accende |
 | `home/visual/name_plate.tscn` | la targhetta col nome del tuo commesso | `Words` |
+| `home/visual/achievements_board.tscn` | la Lavagnetta dei traguardi (§2.4), 0,82 × 1,02 m, appesa ad `AchievementsSpot` dell'edificio; origine al centro contro il muro, il fronte guarda +Z | `Board` il corpo; `ViewSpot` dove arriva la telecamera; `Title`, `Count`, `Row0`…`Row4` le scritte |
 | `home/visual/pin_board.tscn` | la Bacheca di sughero sopra il banco da lavoro e la scatola delle Polaroid su una mensolina lì accanto (§2.3); origine al centro del pannello, il fronte guarda +Z | `Board` il corpo; `NoteSpot` l'angolo del Foglietto; `PhotoSpot0`…`PhotoSpot11` il centro di ogni Polaroid; `Box` e `Box/BoxSpot` dove spunta l'ultima messa nella scatola |
 | `home/visual/polaroid.tscn` | una Polaroid appesa; origine al centro del foglio, il fronte guarda +Z | `Paper`; `Photo` l'immagine, il cui materiale (shader `polaroid.gdshader`) si sviluppa; `Caption` la scritta a penna; `Pin` la puntina |
 | `home/visual/polaroid/*.tscn` | le pose delle Polaroid, una per momento (per le carte una per chi le ha trovate): personaggi fermi nella loro posa (`PhotoPose`) e inquadratura. Il negozio, la casa e l'obiettivo intorno li mette `PolaroidSet`, dalle loro scene; per vederle tutte: `scenes/sandbox/polaroid_gallery.tscn` | `Camera`, `Look` il punto che inquadra; dove servono `CardSpot` (`CardSpot0`…`4` per la Bustina d'oro), `PackSpot<n>`, `MachineSpot<n>` |

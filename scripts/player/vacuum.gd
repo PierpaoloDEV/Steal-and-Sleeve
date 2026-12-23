@@ -81,6 +81,7 @@ func update(delta: float, player: Player) -> void:
 	var on := _shop != null and _shop.run.can_use_vacuum(_shop.index)
 	if on and not _on:
 		_due = 0.0
+		_shop.start_sweep()
 	_on = on
 	if not _on:
 		# "Premi una volta": uscendo dal negozio si spegne, e rientrando non riparte da solo.
