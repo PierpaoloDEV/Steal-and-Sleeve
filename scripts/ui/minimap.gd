@@ -10,9 +10,9 @@ extends Control
 ## Il foglietto e il pezzo di città che ci sta disegnato sopra (x lungo la strada, z).
 const CARD := Vector2(260, 170)
 const MARGIN := 24.0
-const AREA := Rect2(-14, -46, 160, 92)
+const AREA := Rect2(-14, -49.5, 172, 99)
 ## Le pagine delle due traverse, con le stesse proporzioni.
-const CROSS_AREAS: Array[Rect2] = [Rect2(-56, -124, 230, 132.25), Rect2(-48, -8, 306, 175.95)]
+const CROSS_AREAS: Array[Rect2] = [Rect2(-53, -124, 230, 132.25), Rect2(-39, -8, 306, 175.95)]
 const PEN := 2.0
 ## Quanto trema la penna, in pixel, e ogni quanti pixel.
 const WOBBLE := 1.2
@@ -125,8 +125,8 @@ func _sketch() -> void:
 				var corner := Vector3(x + wall * City.CROSS_STREET_WIDTH / 2.0, 0, side * half)
 				_line(rng, corner, corner + Vector3(0, 0, side * 14.0), ink)
 		else:
-			var a := Vector3(x - 1.5, 0, side * (half + 1.0))
-			var b := Vector3(x + 1.5, 0, side * (half + 5.0))
+			var a := Vector3(x - 3.0, 0, side * (half + 1.0))
+			var b := Vector3(x + 3.0, 0, side * (half + 5.0))
 			_line(rng, a, b, Cartoleria.STAMP_RED)
 			_line(rng, Vector3(b.x, 0, a.z), Vector3(a.x, 0, b.z), Cartoleria.STAMP_RED)
 	# Il tuo negozio, la Ferramenta e i lotti.

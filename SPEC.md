@@ -227,15 +227,15 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 
 **Le nuove vie** sono due **traverse** che incrociano la strada principale; ognuna ha **6 lotti**, 3 per lato, uguali a quelli della strada principale.
 
-**Com'è fatta una traversa.** Parte da un lato solo della strada principale: la Via delle fumetterie a nord, la Galleria a sud (sui due lati i loro lotti, profondi 40 m, finirebbero l'uno sull'altro). Un **passaggio** largo 4 m tra i lotti della strada principale porta alla via vera, larga 10 m, che comincia dietro gli edifici: 3 file di lotti a destra e a sinistra, ogni 22 m. Anche le traverse sono piene di palazzine: nei lotti senza negozio, sopra i muri del passaggio e attorno all'ingresso della piazza. Finché la via è chiusa, dietro e sopra la recinzione "Lavori in corso" c'è una palazzina.
+**Com'è fatta una traversa.** Parte da un lato solo della strada principale: la Via delle fumetterie a nord, la Galleria a sud (sui due lati i loro lotti, profondi 40 m, finirebbero l'uno sull'altro). L'**incrocio** è largo **10 m**, quasi quanto la strada principale (15 m) e quanto la via: un **passaggio** della stessa larghezza, tra i lotti della strada principale, porta dritto ai suoi lotti, che cominciano dietro gli edifici: 3 file di lotti a destra e a sinistra, ogni 22 m. Anche le traverse sono piene di palazzine: nei lotti senza negozio, lungo il passaggio e attorno all'ingresso della piazza. Finché la via è chiusa una **grata** sbarra l'incrocio, e tra le sbarre si vede già tutta la via, ancora senza negozi.
 
 | Via | Si apre con | Dove | Tema (solo estetico) |
 |---|---|---|---|
 | **Via delle fumetterie** | retrobottega 5 | a metà della strada principale | fumetterie ed edicole, facciate piccole e colorate |
 | **Galleria** | retrobottega 6 | vicino alla collina della villa | un passaggio coperto da centro commerciale; in fondo la **piazza della Fiera** |
 
-- Prima di aprirsi, l'imbocco di ogni traversa è chiuso da una recinzione **"Lavori in corso"** sull'incrocio: si capisce dove finisce la mappa, senza annunciare niente.
-- **Come si apre:** la mattina dopo l'espansione la recinzione non c'è più; al suo posto c'è un **nastro da inaugurazione con palloncini** che si spezza quando ci passi la prima volta (vale per il traguardo Turista solo se è il giorno stesso, §2.4). Nessun avviso, niente nel tablet né nel resoconto, nessuna Polaroid.
+- Prima di aprirsi, l'imbocco di ogni traversa è chiuso da una **grata** col lucchetto e il cartello **"Lavori in corso"**: non si scavalca, ma si vede la via che poi si aprirà. Il nome della via non c'è ancora: l'insegna sopra l'imbocco arriva quando si apre.
+- **Come si apre:** la mattina dopo l'espansione la grata non c'è più; al suo posto c'è un **nastro da inaugurazione con palloncini** che si spezza quando ci passi la prima volta (vale per il traguardo Turista solo se è il giorno stesso, §2.4). Nessun avviso, niente nel tablet né nel resoconto, nessuna Polaroid.
 - Il tema cambia solo facciate, insegne e arredo urbano: i negozi hanno le stesse regole, livelli e set di quelli della strada principale. Nelle nuove vie "Nuovo negozio" occupa il lotto libero più vicino all'incrocio.
 - **Niente Scivolo nelle nuove vie:** quando si aprono hai già Corriere e droni (retrobottega 3 e 4), che ti svuotano le tasche fuori da ogni negozio (§9.5.1).
 
@@ -252,7 +252,7 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 | **Borgo di montagna** | 3ª | pietra e tetti spioventi; al posto della collinetta una rocca | ponte levatoio alzato ai piedi della rocca col castello |
 | **Città tropicale** | 4ª e successive | palme e colori accesi; la strada finisce sul mare | pontile con un motoscafo legato, l'isola all'orizzonte |
 
-- Il **cancello** è sempre a ~110 m dalla tua porta, con l'**agente immobiliare** e il **cartellone a termometro**: si compra lì di persona, di sera, e chi ha continuato a giocare cambia città lì di sera (§9.8). Oltre il cancello si va la prima volta nella scena del finale; dopo resta aperto e l'obiettivo si visita a piedi (§2.1).
+- Il **cancello** è sempre a ~122 m dalla tua porta, con l'**agente immobiliare** e il **cartellone a termometro**: si compra lì di persona, di sera, e chi ha continuato a giocare cambia città lì di sera (§9.8). Oltre il cancello si va la prima volta nella scena del finale; dopo resta aperto e l'obiettivo si visita a piedi (§2.1).
 - **Il nome della città** è inventato con sillabe, come i nomi delle carte, e uguale in tutte le lingue (niente da tradurre). Quello della prima città è fisso, gli altri vengono dal seed della partita.
 - I set non dipendono dal tema (§7.1).
 
@@ -261,10 +261,10 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 | Dove | Distanza |
 |---|---|
 | Ferramenta | ~15 m |
-| Negozi della strada principale | 25, 47, 69, 91 m |
-| Via delle fumetterie (incrocio a ~59 m) | 83–118 m in linea d'aria |
-| Galleria (incrocio a ~105 m) | 120–147 m in linea d'aria; la Fiera ~160 m |
-| Cancello della villa | ~110 m, ai piedi della collina |
+| Negozi della strada principale | 25, 47, 77, 99 m |
+| Via delle fumetterie (incrocio a ~62 m) | 93–135 m in linea d'aria |
+| Galleria (incrocio a ~114 m) | 124–157 m in linea d'aria; la Fiera ~169 m |
+| Cancello della villa | ~122 m, ai piedi della collina |
 
 ### 3.2 Timer della giornata
 - Il primo giorno l'orologio parte solo al primo Scivolo o alla prima cacciata (§2.2).
@@ -2003,7 +2003,8 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `npc/visual/agent_model.tscn` | l'agente immobiliare: eredita `clerk_model.tscn` con giacca, cravatta e cappello | gli stessi del commesso; `Bubble` quello che dice |
 | `home/visual/trophy_shelf.tscn` | un ripiano della Mensola dei trofei; origine contro il muro, il fronte guarda +Z | `TrophySpot0`…`2`, `FrameSpot0`…`2` |
 | `home/visual/trophy_villa.tscn`, `trophy_yacht.tscn`, `trophy_castle.tscn`, `trophy_island.tscn`, `deed_frame.tscn` | i modellini degli obiettivi finali e il Rogito incorniciato | `Words` (la targhetta; l'intestazione) |
-| `city/visual/comics_street.tscn`, `gallery_street.tscn` | la Via delle fumetterie e la Galleria (§3.1), nelle coordinate della città; seguono la pianta di `CrossStreet` | `Roadworks` la recinzione "Lavori in corso", che sparisce all'apertura; `Passage` il passaggio, che si vede da aperta; `Beyond` la via vera, disegnata solo da dove si può vedere; nella Galleria `Beyond/FairPoster` il manifesto della prossima Fiera |
+| `city/visual/comics_street.tscn`, `gallery_street.tscn` | la Via delle fumetterie e la Galleria (§3.1), nelle coordinate della città; seguono la pianta di `CrossStreet` | `Roadworks` la grata (`street_grate.tscn`), che sparisce all'apertura; `Passage` il primo tratto, che si vede sempre; `Sign` l'insegna col nome, da aperta; `Beyond` la via vera, disegnata solo da dove si può vedere; nella Galleria `Beyond/FairPoster` il manifesto della prossima Fiera |
+| `city/visual/street_grate.tscn` | la grata che chiude l'imbocco delle traverse (`street_grate.glb`), larga 9,4 m; origine a terra sul filo delle facciate, il fronte (+Z) guarda la strada principale | `Body/Shape` più alta della grata; `Words` il cartello |
 | `city/visual/comics_front.tscn`, `gallery_front.tscn` | tenda e insegna dei negozi delle traverse, davanti alla facciata del loro livello (script `ShopFront`, coi colori di muri e tende) | `Wide` si allarga con la facciata; `Wide/Awning` la tenda da colorare; `Sign/Words` il nome del negozio |
 | `city/visual/opening_ribbon.tscn` | il nastro da inaugurazione, senza collisione | `Left` e `Right` le due metà, col perno sul paletto; `Bow` il fiocco; `Balloons` i mazzi che volano via |
 | `city/visual/fair_interior.tscn`, `fair_facade.tscn` | il tendone della Fiera, come interno e facciata di un negozio | gli stessi di `shop_interior_l<n>` e `shop_facade_l<n>` |

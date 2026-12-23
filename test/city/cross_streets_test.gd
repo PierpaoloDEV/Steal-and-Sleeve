@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Le traverse e la Fiera nella città (SPEC §3.1, §7.1): la recinzione che sparisce, il nastro da
+## Le traverse e la Fiera nella città (SPEC §3.1, §7.1): la grata che sparisce, il nastro da
 ## spezzare, i negozi nel lotto libero più vicino all'incrocio, il tendone solo la domenica.
 
 const CITY := "res://scenes/city/city.tscn"
@@ -90,13 +90,13 @@ func test_the_street_opens_in_the_morning_with_a_ribbon_to_break() -> void:
 	# La Galleria è ancora chiusa.
 	assert_bool(_is_way_free(1, 100.0)).is_false()
 	assert_object(_city.cross_streets[1].ribbon).is_null()
-	await _go(Vector3(59, 0, -3))
+	await _go(Vector3(62, 0, -3))
 	assert_array(_visited).is_empty()
-	await _go(Vector3(59, 0, -9))
+	await _go(Vector3(62, 0, -9))
 	assert_array(_visited).contains_exactly([[Run.CrossStreets.COMICS, true]])
 	assert_object(comics.ribbon).is_null()
-	await _go(Vector3(59, 0, 0))
-	await _go(Vector3(59, 0, -9))
+	await _go(Vector3(62, 0, 0))
+	await _go(Vector3(62, 0, -9))
 	assert_int(_visited.size()).is_equal(1)
 
 
@@ -106,7 +106,7 @@ func test_visiting_later_is_not_the_opening_day() -> void:
 	await _frames(2)
 	assert_array(_opened).contains_exactly([0, 1])
 	_run.day += 1
-	await _go(Vector3(105, 0, 9))
+	await _go(Vector3(114, 0, 9))
 	assert_array(_visited).contains_exactly([[Run.CrossStreets.GALLERY, false]])
 
 
@@ -230,10 +230,41 @@ func test_the_minimap_turns_page_in_the_cross_streets() -> void:
 
 ## Chi va e viene per strada (corrieri, droni) passa dai passaggi, mai attraverso gli edifici.
 func test_roads_go_through_the_passages() -> void:
-	var points := Road.between(Vector3(10, 0, 0), Vector3(57, 0, -100))
-	assert_array(points).contains_exactly([Vector3(10, 0, 0), Vector3(59, 0, -7.5),
-			Vector3(59, 0, -55.5), Vector3(57, 0, -100)])
-	assert_int(Road.between(Vector3(57, 0, -100), Vector3(107, 0, 100)).size()).is_equal(6)
+	var points := Road.between(Vector3(10, 0, 0), Vector3(60, 0, -100))
+	assert_array(points).contains_exactly([Vector3(10, 0, 0), Vector3(62, 0, -7.5),
+			Vector3(62, 0, -55.5), Vector3(60, 0, -100)])
+	assert_int(Road.between(Vector3(60, 0, -100), Vector3(116, 0, 100)).size()).is_equal(6)
 	assert_int(Road.between(Vector3(10, 0, 0), Vector3(90, 0, 2)).size()).is_equal(2)
-	assert_vector(Road.at(points, 10_000.0)).is_equal(Vector3(57, 0, -100))
+	assert_vector(Road.at(points, 10_000.0)).is_equal(Vector3(60, 0, -100))
 	assert_vector(Road.at(points, 0.0)).is_equal(Vector3(10, 0, 0))
+
+
+## Finché è chiusa, dall'incrocio la via si vede già tutta dietro la grata, ma non ci si passa (§3.1).
+func test_a_closed_street_is_seen_through_the_grate() -> void:
+	await _evening(2, 1)
+	_run.open_shop()
+	await _frames(2)
+	for street in 2:
+		var side := CrossStreet.SIDE[street]
+		var x := CrossStreet.X[street] + 1.2
+		var cross := _city.cross_streets[street]
+		assert_bool(cross.is_open()).is_false()
+		await _go(Vector3(x, 0, side * (City.STREET_HALF - 1.0)))
+		assert_bool((cross.scenery.get_node("Passage") as Node3D).is_visible_in_tree()).is_true()
+		assert_bool((cross.scenery.get_node("Beyond") as Node3D).is_visible_in_tree()).is_true()
+		assert_bool((cross.scenery.get_node("Sign") as Node3D).is_visible_in_tree()).is_false()
+		# La prima cosa che si tocca è la grata, da un muro all'altro; dietro, la via è libera.
+		for off: float in [-4.5, 0.0, 4.5]:
+			var at := CrossStreet.X[street] + off
+			var hit := _first_hit(Vector3(at, 1.2, 0), Vector3(at, 1.2, side * 12.0)) as Node
+			assert_str(String(hit.get_parent().name)).is_equal("Grate")
+		assert_object(_first_hit(Vector3(x, 1.2, side * (City.STREET_HALF + 1.5)), Vector3(x, 1.2, side * 100.0))).is_null()
+		# Da lontano i suoi lotti non si disegnano.
+		await _go(Vector3(CrossStreet.X[street] - 20.0, 0, 0))
+		assert_bool((cross.scenery.get_node("Beyond") as Node3D).is_visible_in_tree()).is_false()
+
+
+## L'incrocio è largo quasi come la strada principale, e quanto la via a cui porta.
+func test_the_mouths_are_almost_as_wide_as_the_street() -> void:
+	assert_float(City.CROSS_STREET_WIDTH).is_equal(2.0 * CrossStreet.HALF)
+	assert_float(City.CROSS_STREET_WIDTH).is_between(City.STREET_HALF * 1.2, City.STREET_HALF * 1.9)

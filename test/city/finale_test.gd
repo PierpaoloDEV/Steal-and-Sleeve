@@ -119,8 +119,8 @@ func test_the_party_walks_you_in_and_ends_with_the_dive() -> void:
 	assert_int(_city.finale.cutouts.size()).is_equal(VillaFinale.CUTOUTS)
 	assert_str(_city.finale.vehicle.scene_file_path).is_equal(Garage.SCENES[0].resource_path)
 	# Sul bordo della piscina non è ancora un tuffo.
-	assert_bool(_city.finale.is_in_pool(Vector3(155.8, 8.1, 0))).is_false()
-	_player.global_position = Vector3(160, 7.7, 0)
+	assert_bool(_city.finale.is_in_pool(Vector3(167.8, 8.1, 0))).is_false()
+	_player.global_position = Vector3(172, 7.7, 0)
 	_city.finale.advance(0.05)
 	assert_int(_city.finale.stage).is_equal(VillaFinale.Stage.DIVE)
 	assert_bool(_player.locked).is_true()
@@ -141,7 +141,7 @@ func test_the_driveway_can_be_walked_up_to_the_pool() -> void:
 		assert_float((hit.position as Vector3).y).is_equal_approx(at.y, 0.15)
 		assert_float((hit.normal as Vector3).angle_to(Vector3.UP)).is_less(deg_to_rad(35))
 	# Dalla porta al giardino si attraversa la villa.
-	var through := PhysicsRayQueryParameters3D.create(Vector3(131, 9.2, 0), Vector3(152, 9.2, 0))
+	var through := PhysicsRayQueryParameters3D.create(Vector3(143, 9.2, 0), Vector3(164, 9.2, 0))
 	assert_dict(space.intersect_ray(through)).is_empty()
 
 

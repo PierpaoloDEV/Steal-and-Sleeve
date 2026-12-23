@@ -54,6 +54,7 @@ _data = {
 &"fly": SubResource("Animation_inq60")
 }
 
+
 [node name="TropicalDecor" type="Node3D" unique_id=1817805880]
 editor_description = "Gli arredi della città tropicale (SPEC §3.1), nelle coordinate della città: palme sul marciapiede, tetti di paglia, fiori. Solo aspetto, tranne i tronchi."
 
@@ -76,7 +77,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.2, 1.5, -5.9)
 shape = SubResource("BoxShape3D_0o6rv")
 
 [node name="Trunk4" type="CollisionShape3D" parent="Trunks" unique_id=1486304369]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.5, 1.5, 5.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.5, 1.5, 5.9)
 shape = SubResource("BoxShape3D_ltqdl")
 
 [node name="Trunk5" type="CollisionShape3D" parent="Trunks" unique_id=677752975]
@@ -84,19 +85,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.2, 1.5, -5.9)
 shape = SubResource("BoxShape3D_eiiuw")
 
 [node name="Trunk6" type="CollisionShape3D" parent="Trunks" unique_id=1721694139]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 1.5, 5.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87, 1.5, 5.9)
 shape = SubResource("BoxShape3D_eysy3")
 
 [node name="Trunk7" type="CollisionShape3D" parent="Trunks" unique_id=227433372]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.4, 1.5, -5.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.4, 1.5, -5.9)
 shape = SubResource("BoxShape3D_2h0ne")
 
 [node name="Trunk8" type="CollisionShape3D" parent="Trunks" unique_id=1622494657]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102.6, 1.5, 5.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108.6, 1.5, 5.9)
 shape = SubResource("BoxShape3D_tvu5t")
 
 [node name="Trunk9" type="CollisionShape3D" parent="Trunks" unique_id=1743937700]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 99, 1.5, -5.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105, 1.5, -5.9)
 shape = SubResource("BoxShape3D_eshre")
 
 [node name="Mesh" type="MeshInstance3D" parent="Trunks" unique_id=704817929]

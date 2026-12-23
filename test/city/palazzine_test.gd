@@ -8,7 +8,7 @@ const LEVELS := 6
 ## Ogni quanti metri si cerca un varco, e a quali altezze: ginocchia, occhi, sopra le insegne, piani alti.
 const STEP := 0.1
 const HEIGHTS: Array[float] = [0.4, 1.62, 2.9, 3.05, 4.5, 5.9]
-## Di quanto dietro il filo delle facciate può stare un muro (le porte, la recinzione).
+## Di quanto dietro il filo delle facciate può stare un muro (le porte).
 const RECESS := 0.7
 
 var _runner: GdUnitSceneRunner
@@ -86,12 +86,12 @@ func _street_gaps() -> Array[Vector3]:
 	return gaps
 
 
-## Tutta la strada da un lato; l'imbocco di una traversa aperta è l'unica interruzione.
+## Tutta la strada da un lato, tranne l'imbocco della traversa: aperto o chiuso, da lì si vede la via.
 func _street_stretches(side: float) -> Array[Vector2]:
 	var from := City.WEST_X
 	var out: Array[Vector2] = []
 	for street in CrossStreet.X.size():
-		if CrossStreet.SIDE[street] == side and _city.cross_streets[street].is_open():
+		if CrossStreet.SIDE[street] == side:
 			out.append(Vector2(from, CrossStreet.X[street] - City.CROSS_STREET_WIDTH / 2.0))
 			from = CrossStreet.X[street] + City.CROSS_STREET_WIDTH / 2.0
 	out.append(Vector2(from, City.GATE_X))
@@ -162,16 +162,16 @@ func test_no_gaps_in_the_cross_streets_without_shops() -> void:
 		_assert_full(_cross_street_gaps(street), "traversa %d" % street)
 
 
-## Dietro la recinzione degli imbocchi chiusi c'è una palazzina, più alta di lei (§3.1).
-func test_closed_mouths_have_a_house_behind_the_fence() -> void:
+## Dietro la grata degli imbocchi chiusi la via è già piena di palazzine, e in fondo è chiusa (§3.1).
+func test_no_gaps_behind_the_grates() -> void:
 	await _load(1)
 	for street in CrossStreet.X.size():
+		assert_bool(_city.cross_streets[street].is_open()).is_false()
+		_assert_full(_cross_street_gaps(street), "traversa chiusa %d" % street)
 		var side := CrossStreet.SIDE[street]
-		for height: float in [4.0, 6.0, 8.5]:
-			var x := CrossStreet.X[street]
-			var hit := _hit(Vector3(x, height, 0), Vector3(x, height, side * 12.0))
-			assert_bool(hit.has("collider")).is_true()
-			assert_str(String((hit.collider as Node).get_parent().name)).is_equal("Plug")
+		for off: float in [-4.0, 1.2, 4.0]:
+			var x := CrossStreet.X[street] + off
+			assert_dict(_hit(Vector3(x, 3.0, side * 60.0), Vector3(x, 3.0, side * 180.0))).is_not_empty()
 
 
 ## Salendo di livello il negozio si allarga e le palazzine ai lati si stringono, fino al Megastore che si

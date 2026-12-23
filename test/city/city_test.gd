@@ -68,10 +68,10 @@ func test_every_lot_has_its_houses_from_day_one() -> void:
 
 
 func test_distances_from_your_door() -> void:
-	# §3.1: negozi a 25 e 47 m lungo la strada, cancello a ~110 m, Ferramenta a ~15 m.
+	# §3.1: negozi a 25 e 47 m lungo la strada, cancello a ~122 m, Ferramenta a ~15 m.
 	assert_float(City.lot_front(1).x - City.YOUR_DOOR.x).is_equal_approx(25.0, 0.01)
 	assert_float(City.lot_front(2).x - City.YOUR_DOOR.x).is_equal_approx(47.0, 0.01)
-	assert_float(City.gate_position().distance_to(City.YOUR_DOOR)).is_between(105.0, 115.0)
+	assert_float(City.gate_position().distance_to(City.YOUR_DOOR)).is_between(117.0, 125.0)
 	assert_float(2.0 * City.STREET_HALF).is_equal_approx(15.0, 0.01)
 	# I lotti sono 8, 4 per lato, larghi 20 m e mai uno sopra l'altro o sulle traverse.
 	var sides := {1: 0, -1: 0}
@@ -148,7 +148,7 @@ func test_clerks_reason_only_in_your_shop_and_the_ones_next_to_it() -> void:
 	# Nel primo negozio (lotto 1, 25 m): accesi lui e quello di fronte poco più avanti.
 	await _put_player(_city.shops[0].door_inside())
 	assert_array(_active()).contains_exactly([true, true, false, false])
-	# Nell'ultimo (lotto 4, 93 m): accesi lui e il terzo, il più vicino.
+	# Nell'ultimo (lotto 4, 99 m): accesi lui e il terzo, il più vicino.
 	await _put_player(_city.shops[3].door_inside())
 	assert_array(_active()).contains_exactly([false, false, true, true])
 	# I commessi spenti restano fermi al loro posto.

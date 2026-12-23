@@ -132,8 +132,9 @@ const NAMED := {
 	"res://scenes/home/visual/trophy_castle.tscn": ["Words"],
 	"res://scenes/home/visual/trophy_island.tscn": ["Words"],
 	"res://scenes/home/visual/deed_frame.tscn": ["Words"],
-	"res://scenes/city/visual/comics_street.tscn": ["Roadworks", "Passage", "Beyond"],
-	"res://scenes/city/visual/gallery_street.tscn": ["Roadworks", "Passage", "Beyond",
+	"res://scenes/city/visual/street_grate.tscn": ["Body/Shape", "Words"],
+	"res://scenes/city/visual/comics_street.tscn": ["Roadworks/Grate", "Passage", "Sign", "Beyond"],
+	"res://scenes/city/visual/gallery_street.tscn": ["Roadworks/Grate", "Passage", "Sign", "Beyond",
 			"Beyond/FairPoster"],
 	"res://scenes/city/visual/comics_front.tscn": ["Wide", "Wide/Awning", "Sign/Words"],
 	"res://scenes/city/visual/gallery_front.tscn": ["Wide", "Wide/Awning", "Sign/Words"],
@@ -470,14 +471,14 @@ func test_city_scenery_follows_the_map() -> void:
 	var scenery := _instance(SCENERY)
 	assert_vector(_point(scenery, "Edges/Gate")).is_equal_approx(City.gate_position(), Vector3.ONE * EPS)
 	var villa := scenery.get_node("Hill/Villa") as Node3D
-	assert_float(villa.position.x).is_equal_approx(City.VILLA_X, EPS)
+	assert_float(villa.position.x + (scenery.get_node("Hill") as Node3D).position.x).is_equal_approx(City.VILLA_X, EPS)
 	assert_float(villa.position.y - City.VILLA_SIZE.y / 2.0).is_equal_approx(City.HILL_HEIGHT, EPS)
 	# La Ferramenta è una scena sua: la si misura dove il fondale la mette.
 	var store_node := scenery.get_node("HardwareStore") as Node3D
 	var store := store_node.transform * _aabb(store_node)
 	assert_float(store.size.x).is_equal_approx(City.HARDWARE_SIZE.x, EPS)
 	assert_float(store.end.z).is_between(-City.STREET_HALF - EPS, -City.STREET_HALF + 0.2)
-	# La recinzione di ogni traversa sta sul suo imbocco, dal lato giusto della strada.
+	# La grata di ogni traversa sta sul suo imbocco, dal lato giusto della strada.
 	for street in CrossStreet.SCENES.size():
 		var scene := _instance(CrossStreet.SCENES[street].resource_path)
 		var site := scene.get_node("Roadworks") as Node3D

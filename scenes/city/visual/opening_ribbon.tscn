@@ -30,7 +30,7 @@ albedo_color = Color(0.851, 0.282, 0.231, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_5"]
 material = SubResource("StandardMaterial3D_4")
-size = Vector3(1.55, 0.14, 0.015)
+size = Vector3(4.2, 0.14, 0.015)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
 albedo_color = Color(0.722, 0.196, 0.165, 1)
@@ -127,43 +127,43 @@ size = Vector3(0.008, 1.3081, 0.008)
 editor_description = "Il nastro da inaugurazione tra due paletti, coi palloncini: l'origine è a terra in mezzo all'imbocco. Non ferma nessuno."
 
 [node name="PostLeft" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0.625, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.625, 0)
 mesh = SubResource("CylinderMesh_1")
 
 [node name="FootLeft" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0.025, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.025, 0)
 mesh = SubResource("CylinderMesh_2")
 
 [node name="KnobLeft" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.28, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 1.28, 0)
 mesh = SubResource("SphereMesh_3")
 
 [node name="Left" type="Node3D" parent="."]
 editor_description = "Mezzo nastro, col perno sul paletto: cade girando su Z."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.05, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 1.05, 0)
 
 [node name="Ribbon" type="MeshInstance3D" parent="Left"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.775, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0, 0)
 mesh = SubResource("BoxMesh_5")
 
 [node name="PostRight" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.625, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.625, 0)
 mesh = SubResource("CylinderMesh_1")
 
 [node name="FootRight" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.025, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.025, 0)
 mesh = SubResource("CylinderMesh_2")
 
 [node name="KnobRight" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.28, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 1.28, 0)
 mesh = SubResource("SphereMesh_3")
 
 [node name="Right" type="Node3D" parent="."]
 editor_description = "Mezzo nastro, col perno sul paletto: cade girando su Z."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.05, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 1.05, 0)
 
 [node name="Ribbon" type="MeshInstance3D" parent="Right"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.775, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 0, 0)
 mesh = SubResource("BoxMesh_5")
 
 [node name="Bow" type="Node3D" parent="."]
@@ -193,7 +193,7 @@ mesh = SubResource("BoxMesh_9")
 editor_description = "I mazzi di palloncini: volano via quando il nastro si spezza."
 
 [node name="Bunch1" type="Node3D" parent="Balloons"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.28, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 1.28, 0)
 
 [node name="Balloon1" type="MeshInstance3D" parent="Balloons/Bunch1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
@@ -241,7 +241,7 @@ mesh = SubResource("BoxMesh_24")
 cast_shadow = 0
 
 [node name="Bunch2" type="Node3D" parent="Balloons"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.28, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 1.28, 0)
 
 [node name="Balloon1" type="MeshInstance3D" parent="Balloons/Bunch2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)

@@ -126,7 +126,7 @@ signal siren_ended(shop: int, escaped: bool)
 ## domani.
 @warning_ignore("unused_signal")
 signal closed_by_grenade(shop: int)
-## Stamattina la traversa `street` (`Run.CrossStreets`) si è aperta (§3.1): via la recinzione.
+## Stamattina la traversa `street` (`Run.CrossStreets`) si è aperta (§3.1): via la grata.
 @warning_ignore("unused_signal")
 signal cross_street_opened(street: int)
 ## Sei entrato per la prima volta nella traversa `street`, spezzando il nastro; `opening_day` se è il

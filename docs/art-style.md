@@ -170,7 +170,7 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 - Fiera: tendone ✅ (dentro usa scaffali e bancone dei negozi), bancarelle, manifesto "Prossima Fiera" ✅
 
 **Città** (un set di esterni per tema: provincia, mare, montagna, tropicale)
-- strada, marciapiedi, lampioni, palazzine ✅ (kit modulare `palazzine_kit`: piani terra, piani, tetti; colori, persiane e tetti dal tema), recinzione "Lavori in corso" ✅, nastro con palloncini ✅
+- strada, marciapiedi, lampioni, palazzine ✅ (kit modulare `palazzine_kit`: piani terra, piani, tetti; colori, persiane e tetti dal tema), grata "Lavori in corso" ✅ (`street_grate`), nastro con palloncini ✅
 - edifici di bordo, collinetta e villa ✅ (e yacht, castello, isola per gli altri temi), giardino con la piscina di carte ✅, cancello con agente e cartellone a termometro ✅, cartonati della festa ✅
 - Ferramenta Industriale, Via delle fumetterie (facciate piccole e colorate) ✅, Galleria coperta ✅, piazza della Fiera ✅
 - veicoli: pickup, furgone, camion, tir, elicottero, UFO, astronave; drone ✅ e drone cargo ✅

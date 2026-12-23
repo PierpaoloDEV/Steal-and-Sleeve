@@ -2,9 +2,10 @@ class_name CrossStreet
 extends Node3D
 ## Una delle due nuove vie (SPEC §3.1): la Via delle fumetterie, a nord a metà della strada
 ## principale, e la Galleria, a sud vicino alla collina, con in fondo la piazza della Fiera.
-## Finché il Run la tiene chiusa si vede solo la recinzione "Lavori in corso" all'imbocco. Da quando
-## è aperta c'è un nastro con i palloncini, che si spezza la prima volta che ci passi.
-## Un passaggio stretto tra i lotti della strada principale porta alla via vera, coi suoi 6 lotti, 3 per
+## Finché il Run la tiene chiusa l'imbocco è sbarrato da una grata "Lavori in corso", e dietro la via si
+## vede già, senza negozi. Da quando è aperta c'è un nastro con i palloncini, che si spezza la prima volta
+## che ci passi.
+## Un passaggio largo come la via, tra i lotti della strada principale, porta ai suoi 6 lotti, 3 per
 ## lato: i numeri vanno dal più vicino all'incrocio al più lontano, così "Nuovo negozio" li riempie
 ## in quest'ordine. Nelle traverse non c'è nessuno Scivolo.
 ## L'aspetto sta nelle scene visive; qui ci sono la pianta, il nastro e che cosa si vede.
@@ -21,28 +22,26 @@ const ROW_STEP := 22.0
 const SQUARE_Z := 121.5
 const FAIR_FRONT_Z := 132.0
 const SQUARE_END := 165.0
-## Dalla strada principale la via si vede solo stando davanti all'imbocco: entro tanti metri.
-const SEEN_FROM := 5.0
+## Dalla strada principale i lotti della via si vedono solo stando quasi davanti all'imbocco: entro tanti
+## metri dal suo centro (dal marciapiede di fronte lo sguardo entra un po' di sbieco).
+const SEEN_FROM := 8.5
 ## Il nastro si spezza in tanti secondi, coi palloncini che volano via.
 const SNAP_SECONDS := 0.5
 const FLY_SECONDS := 5.0
 const FLY_HEIGHT := 25.0
 
-## Le facciate delle palazzine (`Palazzine`): di quanto sporgono dagli edifici di bordo che coprono, dietro
-## la recinzione di quanto rientrano, fin dove arriva il passaggio tra i lotti della strada, dov'è il filo
-## dei suoi muri dal centro e quanto sono alti.
-const SKIN := 0.1
-const PLUG_BACK := 0.6
-const PASSAGE_WALL := 1.655
-const PASSAGE_WALL_THICKNESS := 0.35
-const PASSAGE_TOP: Array[float] = [3.2, 3.6]
+## Le facciate delle palazzine (`Palazzine`) lungo il passaggio: dov'è il loro filo dal centro, e fin dove,
+## dalla strada, restano basse perché stanno contro il fianco della palazzina d'angolo.
+const PASSAGE_WALL := HALF - Palazzine.SKIN_DEPTH
+const CORNER := Palazzine.DEPTH
+const CORNER_FLOORS := 2
 ## Le palazzine sul lato della piazza verso la via: quanto sono profonde, per stare tra la piazza e
 ## l'ultimo Megastore, e fin dove arrivano dal centro della via.
 const SQUARE_HOUSES := 1.4
 const SQUARE_HALF := 26.0
 
 ## Lungo la strada principale, da che parte va (-1 nord, +1 sud) e fin dove arriva.
-const X: Array[float] = [59.0, 105.0]
+const X: Array[float] = [62.0, 114.0]
 const SIDE: Array[float] = [-1.0, 1.0]
 const END: Array[float] = [SQUARE_Z, SQUARE_END]
 const SCENES: Array[PackedScene] = [
@@ -72,40 +71,28 @@ func setup(p_run: Run, p_which: Run.CrossStreets, theme: CityTheme) -> void:
 	scenery.name = "Scenery"
 	add_child(scenery)
 	_roadworks = scenery.get_node("Roadworks")
-	(scenery.get_node("Passage") as Node3D).visible = false
+	(scenery.get_node("Sign") as Node3D).visible = false
 	_build_houses(theme)
 	see(false)
 	sync()
 
 
-## Le palazzine che non cambiano: finché la via è chiusa una riempie l'imbocco dietro la recinzione,
-## poi si vede il passaggio con le case sopra i suoi muri, e in fondo la via.
+## Le palazzine che non cambiano: lungo il passaggio, e in Galleria ai lati della piazza.
 func _build_houses(theme: CityTheme) -> void:
-	var plug := Palazzine.new(theme, 200 + which)
-	plug.name = "Plug"
-	plug.position.z = -PLUG_BACK
-	plug.row(-City.CROSS_STREET_WIDTH / 2.0, City.CROSS_STREET_WIDTH / 2.0, Vector2i(3, 3), true)
-	_roadworks.add_child(plug.finish())
-	var passage := scenery.get_node("Passage")
+	var gallery := which == Run.CrossStreets.GALLERY
 	var beyond := scenery.get_node("Beyond")
-	var half := City.CROSS_STREET_WIDTH / 2.0
 	for side: float in [-1.0, 1.0]:
-		var inward := Vector3(side, 0, 0)
-		# Lungo i muri del passaggio, poi tra gli edifici in fondo ai lotti della strada.
 		var turn := SIDE[which] * side
-		var over := _house_row(passage, theme, "Over%d" % side, X[which] + side * PASSAGE_WALL, 0.0, inward)
-		var ends := Vector2(City.STREET_HALF, City.BACK_Z) * turn
-		over.above(minf(ends.x, ends.y), maxf(ends.x, ends.y), PASSAGE_TOP[which], 1, true, PASSAGE_WALL_THICKNESS)
-		over.finish()
-		var inner := _house_row(beyond, theme, "Inner%d" % side, X[which] + side * (half - SKIN), 0.0, inward)
-		ends = Vector2(City.BACK_Z, START) * turn
-		inner.cover(minf(ends.x, ends.y), maxf(ends.x, ends.y)).finish()
-		# Le due spalle dove la via si allarga.
-		var shoulder := _house_row(beyond, theme, "Shoulder%d" % side, X[which], SIDE[which] * (START + SKIN),
-				Vector3(0, 0, -SIDE[which]))
-		var out := side * SIDE[which]
-		shoulder.cover(minf(out * half, out * HALF), maxf(out * half, out * HALF)).finish()
-		if which == Run.CrossStreets.GALLERY:
+		var passage := _house_row(scenery.get_node("Passage"), theme, "Passage%d" % side,
+				X[which] + side * PASSAGE_WALL, 0.0, Vector3(side, 0, 0))
+		var corner := Vector2(City.STREET_HALF, City.STREET_HALF + CORNER) * turn
+		passage.row(minf(corner.x, corner.y), maxf(corner.x, corner.y), Vector2i(CORNER_FLOORS, CORNER_FLOORS), true,
+				Palazzine.SKIN_DEPTH)
+		# Tutte alte uguali: sono sottili, un gradino si vedrebbe di taglio. In Galleria ci va il tetto di vetro.
+		passage.balconies = not gallery
+		var ends := Vector2(City.STREET_HALF + CORNER, START) * turn
+		passage.cover(minf(ends.x, ends.y), maxf(ends.x, ends.y)).finish()
+		if gallery:
 			var square := _house_row(beyond, theme, "SquareHouses%d" % side, X[which], SQUARE_Z, Vector3.FORWARD)
 			square.row(minf(side * HALF, side * SQUARE_HALF), maxf(side * HALF, side * SQUARE_HALF), Vector2i(3, 3),
 					true, SQUARE_HOUSES)
@@ -181,7 +168,7 @@ func is_open() -> bool:
 	return run.is_cross_street_open(which)
 
 
-## Rimette la via in pari col Run: la recinzione sparisce la mattina che si apre, e il nastro c'è
+## Rimette la via in pari col Run: la grata sparisce la mattina che si apre, e il nastro c'è
 ## finché non lo spezzi. Vero se si è aperta adesso.
 func sync() -> bool:
 	if _was_open or not is_open():
@@ -189,7 +176,7 @@ func sync() -> bool:
 	_was_open = true
 	_roadworks.queue_free()
 	_roadworks = null
-	(scenery.get_node("Passage") as Node3D).visible = true
+	(scenery.get_node("Sign") as Node3D).visible = true
 	if not run.ribbons_cut[which]:
 		ribbon = RIBBON_SCENE.instantiate()
 		ribbon.name = "Ribbon"
@@ -207,10 +194,10 @@ func pass_through(at: Vector3) -> bool:
 	return true
 
 
-## Se da `at` la via vera (oltre il passaggio) si può vedere: ci sei dentro o sei davanti
-## all'imbocco. Da tutto il resto della città la coprono gli edifici.
+## Se da `at` la via vera (oltre il passaggio) si può vedere, anche attraverso la grata: ci sei dentro o
+## sei davanti all'imbocco. Da tutto il resto della città la coprono gli edifici.
 func is_seen_from(at: Vector3) -> bool:
-	return is_open() and (contains(which, at) or absf(at.x - X[which]) <= SEEN_FROM)
+	return contains(which, at) or absf(at.x - X[which]) <= SEEN_FROM
 
 
 ## Mostra o nasconde la via vera, per non disegnarla quando la coprono gli edifici.

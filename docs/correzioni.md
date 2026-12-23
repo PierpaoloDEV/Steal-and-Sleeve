@@ -86,7 +86,7 @@ Nessuno di questi motivi richiede uno spazio vuoto: il posto lo tengono le palaz
 - se il negozio è più stretto del lotto, ai lati ci sono palazzine strette che riempiono il resto; quando sale di livello lasciano il posto al negozio più largo, fino al Megastore che occupa tutto il lotto;
 - i cartelli "Affittasi" spariscono;
 - i vicoletti spariscono;
-- gli imbocchi delle due traverse restano, perché servono alla issue GitHub 80, ma sopra e dietro la recinzione non si deve vedere il vuoto.
+- gli imbocchi delle due traverse restano, perché servono alla issue GitHub 80, ma dietro non si deve vedere il vuoto: gli incroci sono larghi 10 m, chiusi da una grata da cui si vede già la via.
 
 **Dove toccare:** `scripts/city/city.gd` (`LOT_WIDTH`, `LOT_COLUMNS`, `_build_lots`, `_sync_lots`, `_for_rent_sign`), `scenes/city/visual/city_scenery.tscn`, `for_rent_sign.tscn` e `shop_facade_l1…l6.tscn` nella stessa cartella, `scripts/ui/minimap.gd`, modelli nuovi in `blender/`, `test/city/city_test.gd`, `test/city/street_growth_test.gd`, `test/visual/visual_scenes_test.gd`; SPEC §3.1 e `docs/art-style.md`.
 

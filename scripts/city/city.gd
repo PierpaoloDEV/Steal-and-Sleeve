@@ -8,7 +8,7 @@ extends Node3D
 ## marciapiede. Tutto il resto della strada sono palazzine attaccate (`Palazzine`): nei lotti
 ## ancora senza negozio, ai lati e sopra i negozi, accanto al tuo. Le due traverse
 ## (`CrossStreet`) hanno altri 6 lotti l'una e in fondo alla Galleria la piazza col tendone della Fiera,
-## la domenica; finché sono chiuse c'è la recinzione "Lavori in corso". In fondo alla strada il cancello, ai piedi della collinetta con la villa.
+## la domenica; finché sono chiuse c'è una grata, da cui la via si vede già. In fondo alla strada il cancello, ai piedi della collinetta con la villa.
 ## Tutto attorno edifici, siepi e la collina chiudono la città senza muri invisibili.
 ## I lotti seguono il Run anche mentre giochi: un negozio comprato dal tablet compare al lotto
 ## libero più vicino al posto delle palazzine, uno potenziato viene rifatto più grande (§3.1, §9.4).
@@ -22,9 +22,9 @@ extends Node3D
 ##
 ## Le distanze di §3.1 non stanno tutte insieme sulla pianta (con lotti da 20 m e 2 m di
 ## palazzine tra uno e l'altro le traverse a 50 e 95 m cadrebbero dentro i lotti): restano esatti i
-## negozi di partenza (25 e 47 m) e il cancello (110 m); la Via delle fumetterie passa tra la seconda
-## e la terza fila di lotti (~59 m) e la Galleria subito prima del cancello (~105 m), così
-## la terza e la quarta fila scivolano a 71 e 93 m. I lotti delle traverse stanno dietro quelli della
+## negozi di partenza (25 e 47 m); la Via delle fumetterie passa tra la seconda e la terza fila di
+## lotti (62 m) e la Galleria subito prima del cancello (114 m), tutte e due larghe 10 m dall'incrocio in
+## poi, così la terza e la quarta fila stanno a 77 e 99 m e il cancello a 122. I lotti delle traverse stanno dietro quelli della
 ## strada: in linea d'aria a 83–118 m (Via delle fumetterie) e 120–147 m (Galleria) dalla tua porta.
 
 const SHOP_SCENE := preload("res://scenes/city/shop.tscn")
@@ -36,7 +36,7 @@ const YOUR_DOOR := Vector3(0, 0, STREET_HALF)
 const LOT_WIDTH := 20.0
 const LOT_DEPTH := 40.0
 ## Dove cadono i centri delle file di lotti lungo la strada, dalla tua porta.
-const LOT_COLUMNS: Array[float] = [25.0, 47.0, 71.0, 93.0]
+const LOT_COLUMNS: Array[float] = [25.0, 47.0, 77.0, 99.0]
 ## In che ordine si riempiono gli 8 lotti (fila, lato): in alternanza tra i lati, prima
 ## avanzando lungo la strada, poi tornando indietro sull'altro lato. Lato +1 = sud, -1 = nord.
 const LOT_ORDER: Array[Vector2i] = [
@@ -44,16 +44,16 @@ const LOT_ORDER: Array[Vector2i] = [
 	Vector2i(0, -1), Vector2i(1, 1), Vector2i(2, -1), Vector2i(3, 1),
 ]
 ## Le due traverse (§3.1): dove incrociano la strada e quanto sono larghe.
-const COMICS_STREET_X := 59.0
-const GALLERY_X := 105.0
-const CROSS_STREET_WIDTH := 4.0
+const COMICS_STREET_X := 62.0
+const GALLERY_X := 114.0
+const CROSS_STREET_WIDTH := 10.0
 ## Il cancello della villa, in fondo alla strada, e la collinetta dietro.
-const GATE_X := 110.0
-const HILL_START := 111.5
+const GATE_X := 122.0
+const HILL_START := 123.5
 const HILL_SLOPE := 15.5
-const HILL_END := 175.0
+const HILL_END := 187.0
 const HILL_HEIGHT := 8.0
-const VILLA_X := 140.0
+const VILLA_X := 152.0
 const VILLA_SIZE := Vector3(16, 7, 12)
 ## Fin dove arriva la città: edifici in fondo ai lotti e oltre il tuo negozio.
 const BACK_Z := STREET_HALF + LOT_DEPTH
@@ -67,8 +67,8 @@ const HOME_SOUTH_GAP := 4.0
 ## La Ferramenta Industriale, di fronte (§6.3): per ora chiusa e al buio.
 const HARDWARE_SIZE := Vector2(16, 12)
 ## I commessi ragionano nel negozio dove sei e in quelli accanto: quelli entro questa
-## distanza lungo la strada (la stessa fila sull'altro lato e le file vicine).
-const ACTIVE_SPAN := 26.0
+## distanza lungo la strada (la stessa fila sull'altro lato e le file vicine, anche di là da un incrocio).
+const ACTIVE_SPAN := 31.0
 ## Le palazzine: ogni lotto ne riempie il suo tratto di strada, metà dei 2 m che lo separano dai
 ## vicini compresa; sulla strada vanno dal muro a ovest al cancello.
 const LOT_REACH := 11.0
@@ -1058,7 +1058,7 @@ func _build_street_houses() -> void:
 	south.row(home, -WEST_X)
 	south.finish()
 	# Un velo di facciate davanti al palazzo che chiude la strada a ovest.
-	_house_row(parent, "West", Vector3(WEST_X + CrossStreet.SKIN, 0, 0), Vector3.LEFT) \
+	_house_row(parent, "West", Vector3(WEST_X + 0.1, 0, 0), Vector3.LEFT) \
 			.cover(-STREET_HALF, STREET_HALF).finish()
 
 
