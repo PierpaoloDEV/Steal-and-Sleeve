@@ -345,7 +345,7 @@ Ogni negozio ha una **scorta finita** di bustine e box, che si **rifornisce ogni
 
 Dal livello 2, il **20% delle bustine sugli scaffali** è di un set più vecchio, sullo scaffale **"Vecchie edizioni"** (§7.1). I box sono sempre del set nuovo.
 
-**Scaffali:** ce n'è uno piccolo (1,2 m, 8 bustine) e uno lungo (4 m, 24 bustine). Ogni fila affiancata è fatta di scaffali lunghi, coi piccoli ai capi per i posti che avanzano. Gli scaffali riempiono prima i muri, poi il centro a isole.
+**Scaffali:** ce n'è uno piccolo (1,2 m, 8 bustine) e uno lungo (4 m, 24 bustine). Ogni fila affiancata è fatta di scaffali lunghi, coi piccoli ai capi per i posti che avanzano. Gli scaffali riempiono prima i muri, poi il centro a isole. Le bustine stanno sul ripiano appoggiate allo schienale, un po' inclinate.
 
 **Tavoli dei giocatori:** dove gli scaffali non arrivano al centro (livelli 1, 2 e 3) ci sono tavoli con quattro persone sedute che giocano a carte: uno ai livelli 1 e 2, due al livello 3.
 - Non badano a te, ma coprono la vista a chi sorveglia: dietro di loro ci si nasconde.

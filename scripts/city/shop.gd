@@ -905,7 +905,7 @@ func _build() -> void:
 		@warning_ignore("integer_division")
 		var shelf := spot / ShopData.PACKS_PER_SHELF
 		var at := furniture[shelf].get_node(units[shelf].pack_spot(shelf, spot % ShopData.PACKS_PER_SHELF)) as Node3D
-		furniture[shelf].add_child(_pack(spot, at.position))
+		furniture[shelf].add_child(_pack(spot, at.transform))
 	for t in table_transforms(data):
 		var table := GameTable.new()
 		table.name = "GameTable%d" % tables.size()
@@ -1529,12 +1529,12 @@ func _mark_furniture() -> void:
 			geometry.layers = FURNITURE_LAYERS
 
 
-## La bustina al posto `spot`, con la base in `at` (nello spazio dello scaffale): la scena
+## La bustina al posto `spot`, con la base in `at` (nello spazio dello scaffale, appoggiata allo schienale): la scena
 ## `pack.tscn` con la confezione del set, più le azioni per rubarla e afferrarla.
-func _pack(spot: int, at: Vector3) -> StaticBody3D:
+func _pack(spot: int, at: Transform3D) -> StaticBody3D:
 	var body: StaticBody3D = PACK_SCENE.instantiate()
 	body.name = "Pack%d" % spot
-	body.position = at
+	body.transform = at
 	body.collision_layer = PACK_LAYER
 	(body.get_node("Mesh") as MeshInstance3D).material_override = _pack_materials[_color_of(spot)]
 

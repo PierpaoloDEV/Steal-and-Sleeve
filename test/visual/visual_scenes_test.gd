@@ -299,7 +299,8 @@ func test_long_shelf_takes_three_shelves() -> void:
 	assert_float(box.size.y).is_equal_approx(_aabb(_instance(SHELF)).size.y, EPS)
 
 
-## Le bustine poggiano sui ripiani del modello e non entrano in niente: ripiani, fianchi, fascia.
+## Le bustine poggiano sui ripiani del modello, col bordo in alto contro lo schienale, e non entrano in
+## niente: ripiani, fianchi, schienale, fascia.
 func test_packs_rest_on_the_model_shelves() -> void:
 	for path: String in {SHELF: 1, SHELF_LONG: ShelfUnit.LONG_BAYS}:
 		var shelf := _instance(path)
@@ -308,8 +309,12 @@ func test_packs_rest_on_the_model_shelves() -> void:
 		var spots := shelf.find_children("PackSpot*", "Marker3D")
 		assert_int(spots.size() % ShopData.PACKS_PER_SHELF).is_equal(0)
 		for marker: Marker3D in spots:
-			var at := marker.position
-			var pack := AABB(at + Vector3(-Shop.PACK_SIZE.x / 2.0, 0.0, -Shop.PACK_SIZE.z / 2.0), Shop.PACK_SIZE)
+			var pack := AABB(Vector3(-Shop.PACK_SIZE.x / 2.0, 0.0, -Shop.PACK_SIZE.z / 2.0), Shop.PACK_SIZE)
+			# Il bordo dietro, in basso e in alto.
+			var at := marker.transform * Vector3(0, 0, -Shop.PACK_SIZE.z / 2.0)
+			var top := marker.transform * Vector3(0, Shop.PACK_SIZE.y, -Shop.PACK_SIZE.z / 2.0)
+			var from_pack := marker.transform.affine_inverse()
+			var panel := -INF
 			var ground := -INF
 			var inside := 0
 			for i in range(0, faces.size(), 3):
@@ -317,10 +322,16 @@ func test_packs_rest_on_the_model_shelves() -> void:
 						at + Vector3.DOWN * 0.05, faces[i], faces[i + 1], faces[i + 2])
 				if hit != null:
 					ground = maxf(ground, hit.y)
-				if _touches(pack.grow(-0.001), faces.slice(i, i + 3)):
+				hit = Geometry3D.segment_intersects_triangle(top + Vector3.BACK * 0.01,
+						top + Vector3.FORWARD * 0.05, faces[i], faces[i + 1], faces[i + 2])
+				if hit != null:
+					panel = maxf(panel, hit.z)
+				if _touches(pack.grow(-0.001), from_pack * faces.slice(i, i + 3)):
 					inside += 1
 			assert_float(ground).override_failure_message("%s %s non poggia: %s" % [path, marker.name, ground]) \
 					.is_equal_approx(at.y, 0.002)
+			assert_float(panel).override_failure_message("%s %s non tocca lo schienale" % [path, marker.name]) \
+					.is_equal_approx(top.z, 0.002)
 			assert_int(inside).override_failure_message("%s %s entra nel modello" % [path, marker.name]).is_equal(0)
 
 

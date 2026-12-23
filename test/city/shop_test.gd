@@ -145,3 +145,11 @@ func test_shelves_follow_the_stock_in_the_run() -> void:
 	await _runner.simulate_frames(2)
 	assert_bool(_shop.pack_body(SPOT).visible).is_false()
 	assert_int(_shop.visible_packs()).is_equal(39)
+
+
+## Da un metro, in piedi, si mira ogni ripiano: quello di sopra non copre le bustine.
+func test_every_row_can_be_aimed_at_standing() -> void:
+	for spot in range(SPOT - 2, SPOT + 6):
+		await _aim_at(spot)
+		assert_object(_player.focused).override_failure_message("Posto %d" % spot).is_not_null()
+		assert_object(_player.focused.get_parent()).is_same(_shop.pack_body(spot))
