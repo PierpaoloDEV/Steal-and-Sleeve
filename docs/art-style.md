@@ -164,7 +164,7 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 
 **Negozi da svaligiare** (un kit per livello, 6 livelli)
 - interno `shop_interior_l<n>` ✅ e facciata `shop_facade_l<n>` ✅ per ogni livello, porta del negozio ✅
-- scaffale piccolo ✅, scaffale grande, bancone con cassa ✅, vetrinetta con anta e serratura, specchio antitaccheggio ✅, telecamera ✅, bustina ✅, box, chiave
+- scaffale piccolo ✅, scaffale lungo ✅, tavolo dei giocatori ✅, ventaglio di carte ✅, bancone con cassa ✅, vetrinetta con anta e serratura, specchio antitaccheggio ✅, telecamera ✅, bustina ✅, box, chiave
 - arredo esterno: dehors con tavolini, aiuola, parcheggetto, tende, insegne (normale, luminosa, neon)
 - Fiera: tendone ✅ (dentro usa scaffali e bancone dei negozi), bancarelle, manifesto "Prossima Fiera" ✅
 

@@ -29,6 +29,8 @@ const CART_HANDS := 10
 const FAKE_RECEIPT_CHANCE := 0.5
 ## Prendere la chiave della vetrinetta è un furto più lento: tante volte la barra normale (§3.6).
 const KEY_FACTOR := 2.5
+## Sfilare una bustina dalla tasca di chi gioca è più lento che prenderla dallo scaffale (§3.7).
+const POCKET_FACTOR := 2.0
 ## Con un box in mano si va al 60%: è ingombrante (§3.6).
 const BOX_SPEED := 0.6
 
@@ -42,6 +44,11 @@ static func steal_seconds(run: Run) -> float:
 ## Quanti secondi dura la barra per prendere la chiave della vetrinetta (§3.6).
 static func key_seconds(run: Run) -> float:
 	return steal_seconds(run) * KEY_FACTOR
+
+
+## Quanti secondi dura la barra per sfilare la bustina dalla tasca di un giocatore (§3.7).
+static func pocket_seconds(run: Run) -> float:
+	return steal_seconds(run) * POCKET_FACTOR
 
 
 ## Quante tasche: le 4 di partenza (§3.3), due per livello di Giacca e quelle della Fodera doppia,

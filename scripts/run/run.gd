@@ -1401,6 +1401,22 @@ func steal_pack(shop: int, spot: int) -> bool:
 	return true
 
 
+## Se si può sfilare adesso la bustina dalla tasca del giocatore `seat`, ai tavoli del negozio `shop`
+## (§3.7): serve quello che serve per rubare dallo scaffale.
+func can_pick_pocket(shop: int, seat: int) -> bool:
+	return hands_free() and _open_for_you(shop) and shop_at(shop).has_seat_pack(seat) and not pockets_full()
+
+
+## Borseggio riuscito: la bustina del giocatore `seat` va in tasca a te. False, senza cambiare
+## niente, se non si può.
+func pick_pocket(shop: int, seat: int) -> bool:
+	if not can_pick_pocket(shop, seat):
+		return false
+	pockets.append(shop_at(shop).take_seat_pack(seat))
+	stats.packs_stolen += 1
+	return true
+
+
 # --- l'Aspiratore (§3.8 A) ----------------------------------------------------------------
 
 ## Se nel negozio `shop` si può tenere acceso l'Aspiratore adesso: ce l'hai, il negozio è aperto per

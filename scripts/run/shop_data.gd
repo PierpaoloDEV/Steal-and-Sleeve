@@ -10,6 +10,7 @@ extends Resource
 ## - **I box** (§3.6): quanti ce ne sono nelle vetrinette chiuse e i punti dove può essere
 ##   nascosta la chiave, uno a caso ogni mattina.
 ## - **Chi sorveglia** (§4.4): commessi, controllori e telecamere.
+## - **I tavoli dei giocatori** (§3.7) stanno solo dove gli scaffali lasciano vuoto il centro.
 ## - **Il Megastore** (livello 6) ha due piani di scaffali e le scale.
 ## - **La Fiera** (`fair.tres`, §7.1) è un negozio come gli altri nei dati, ma non è uno dei livelli.
 
@@ -17,6 +18,8 @@ extends Resource
 const PACKS_PER_SHELF := 8
 ## Quanti box sta in una vetrinetta.
 const BOXES_PER_CABINET := 4
+## Quanti giocatori siedono a un tavolo, ognuno con una bustina nella tasca dietro.
+const PLAYERS_PER_TABLE := 4
 ## Dove stanno i livelli dei negozi: `shop_level_<n>.tres`. L'elenco è scritto qui, non letto
 ## dalla cartella, così funziona anche nel gioco esportato.
 const DIR := "res://data/shops/"
@@ -49,6 +52,9 @@ const CAMERAS_BY_LEVEL := {4: 2, 5: 3, 6: 6}
 ## Il vano delle scale tra i due piani, visto da sopra (x e z dal centro del pavimento): si sale
 ## verso -Z. Vuoto con un piano solo.
 @export var stairs := Rect2()
+## I tavoli con le persone che giocano a carte, in mezzo al negozio: solo dove non ci sono isole di
+## scaffali (lo controlla un test).
+@export var tables := 0
 ## Bustine sugli scaffali alla mattina.
 @export var packs := 40
 ## Box nella vetrinetta alla mattina.
@@ -88,6 +94,11 @@ func shelf_count() -> int:
 ## Quante vetrinette servono per tutti i box; una chiave sola le apre tutte.
 func cabinet_count() -> int:
 	return ceili(float(boxes) / BOXES_PER_CABINET)
+
+
+## Quante persone giocano ai tavoli.
+func table_seats() -> int:
+	return tables * PLAYERS_PER_TABLE
 
 
 ## Quanto costa un box al bancone a prezzo pieno, in centesimi (§7.1).

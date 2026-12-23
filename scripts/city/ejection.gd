@@ -20,6 +20,8 @@ const DRAG_SPEED := 1.4
 const DRAG_SECONDS := 9.0
 ## Quanto ti sta lontano il commesso che ti tiene per il colletto.
 const COLLAR_DISTANCE := 0.75
+## La precisione con cui si cerca quel punto lungo la strada.
+const ARM_STEP := 0.02
 const GRAB_SECONDS := 0.5
 const STEP_BACK_SECONDS := 0.5
 const SLAM_SECONDS := 0.2
@@ -193,13 +195,24 @@ func _step_drag(delta: float) -> void:
 	var length := _route_length()
 	_travelled = minf(length, _travelled + maxf(DRAG_SPEED, length / DRAG_SECONDS) * delta)
 	var you := _point_at(_travelled)
-	var him := _point_at(_travelled - _gap)
+	var him := _arm_behind(you)
 	_player.global_position = you
 	_clerk.pose(him, _player.global_position, true)
 	_player.face(him + Vector3(0, Clerk.EYES_HEIGHT, 0), 0.3)
 	if _travelled >= length:
 		_clerk_out = him
 		_enter(Phase.STEP_BACK)
+
+
+## Dove sta il commesso quando tu sei in `you`: dietro di te sulla strada, alla distanza del braccio in
+## linea d'aria, così girando un angolo non ti finisce addosso.
+func _arm_behind(you: Vector3) -> Vector3:
+	var along := _travelled - _gap
+	var him := _point_at(along)
+	while along > 0.0 and _flat(you - him) < _gap - ARM_STEP:
+		along -= ARM_STEP
+		him = _point_at(along)
+	return him
 
 
 func _route_length() -> float:

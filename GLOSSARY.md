@@ -130,6 +130,10 @@ _Evita_: store, shop
 Lo scaffale di un **Negozio** con le **Bustine** di un solo **Set** più vecchio, diverso ogni mattina.
 _Evita_: cestone, offerte, usato
 
+**Tavolo dei giocatori**:
+Il tavolo in mezzo ai **Negozi** più piccoli, con quattro persone che giocano a carte; ognuna ha in tasca una **Bustina** da sfilare.
+_Evita_: tavolo da gioco, clienti (che sono quelli del tuo negozio)
+
 **Lotto**:
 Il posto lungo una via dove sta o starà un **Negozio**; ha una larghezza fissa e il **Negozio** cresce al suo interno.
 _Evita_: slot, terreno, parcella

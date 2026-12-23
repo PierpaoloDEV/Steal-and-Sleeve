@@ -136,12 +136,14 @@ func test_no_material_copy_is_extracted_next_to_the_models() -> void:
 				.override_failure_message("%s/%s" % [dir, file]).is_false()
 
 
-func test_shelf_is_within_the_large_furniture_budget() -> void:
-	var triangles := 0
-	for mesh in _meshes(_instance(SHELF)):
-		for surface in mesh.mesh.get_surface_count():
-			triangles += mesh.mesh.surface_get_array_index_len(surface) / 3
-	assert_int(triangles).is_less_equal(LARGE_FURNITURE_TRIS)
+func test_shop_furniture_is_within_the_large_furniture_budget() -> void:
+	for path: String in [SHELF, "res://assets/models/shelf_long.glb", "res://assets/models/game_table.glb"]:
+		var triangles := 0
+		for mesh in _meshes(_instance(path)):
+			for surface in mesh.mesh.get_surface_count():
+				triangles += mesh.mesh.surface_get_array_index_len(surface) / 3
+		assert_int(triangles).override_failure_message("%s: %d" % [path, triangles]) \
+				.is_less_equal(LARGE_FURNITURE_TRIS)
 
 
 func test_col_suffix_keeps_the_mesh_and_adds_a_concave_body() -> void:

@@ -17,7 +17,6 @@ const BUILDING := preload("res://scenes/home/visual/your_shop_building.tscn")
 const WORKBENCH := preload("res://scenes/home/visual/workbench.tscn")
 const LECTERN := preload("res://scenes/home/visual/lectern.tscn")
 const AUCTION_STAND := preload("res://scenes/home/visual/auction_stand.tscn")
-const SHELF := preload("res://scenes/city/visual/shelf.tscn")
 const COUNTER := preload("res://scenes/city/visual/counter.tscn")
 const PACK_MESH := preload("res://assets/meshes/pack.tres")
 const CARD_SHADER := preload("res://assets/shaders/card_holo_3d.gdshader")
@@ -122,10 +121,10 @@ func _shop(shop_set: CardSetData) -> void:
 	_add(COUNTER, Transform3D(Basis.IDENTITY, Shop.counter_position(data)))
 	var shelves := Shop.shelves_of(data)
 	var packs: Array[Transform3D] = []
-	for at in shelves:
-		var shelf := _add(SHELF, at)
-		for i in ShopData.PACKS_PER_SHELF:
-			packs.append(at * (shelf.get_node("PackSpot%d" % i) as Node3D).transform)
+	for unit in ShelfUnit.units_of(data):
+		var model := _add(unit.scene(), unit.transform)
+		for i in unit.shelves.size() * ShopData.PACKS_PER_SHELF:
+			packs.append(unit.transform * (model.get_node("PackSpot%d" % i) as Node3D).transform)
 	_packs(packs, shop_set)
 	match photo.moment:
 		Polaroid.Moment.STOLEN:

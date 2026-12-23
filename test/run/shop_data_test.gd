@@ -147,3 +147,50 @@ func test_the_big_shops_follow_the_stock_table() -> void:
 				assert_bool(other.intersects(box)).override_failure_message("livello %d: %s" % [level, t.origin]).is_false()
 			placed.append(box)
 		assert_int(placed.size()).is_equal(data.shelf_count() + data.cabinet_count())
+
+
+## I tavoli dei giocatori (§3.7) stanno solo dove gli scaffali lasciano vuoto il centro, e lì ci sono.
+func test_tables_only_where_no_shelf_fills_the_middle() -> void:
+	var shops: Array[ShopData] = [Run.FAIR_DATA]
+	for level in ShopData.LEVELS:
+		shops.append(ShopData.for_level(level))
+	for data in shops:
+		# Le isole sono gli unici scaffali col retro verso la porta.
+		var islands := Shop.shelves_of(data).any(func(t: Transform3D) -> bool: return t.basis.z.z < -0.5)
+		assert_bool(data.tables > 0).override_failure_message("Livello %d" % data.level).is_equal(not islands)
+		assert_int(Shop.table_transforms(data).size()).is_equal(data.tables)
+		for t in Shop.table_transforms(data):
+			var place := Shop._footprint(t, Vector2.ONE * GameTable.FOOTPRINT)
+			assert_bool(Rect2(-data.size / 2.0, data.size).encloses(place)).is_true()
+			for other in Shop.shelves_of(data) + Shop.cabinet_transforms(data):
+				assert_bool(place.intersects(Shop._footprint(other, Vector2(1.2, Shop.SHELF_DEPTH)))).is_false()
+			for spot in data.key_spots:
+				assert_bool(place.has_point(Vector2(spot.position.x, spot.position.z))).is_false()
+
+
+## I mobili coprono ogni scaffale una volta sola e al suo posto; quelli lunghi ci sono dappertutto e
+## non mescolano set nuovo e Vecchie edizioni.
+func test_shelf_units_cover_every_shelf() -> void:
+	var shops: Array[ShopData] = [Run.FAIR_DATA]
+	for level in ShopData.LEVELS:
+		shops.append(ShopData.for_level(level))
+	for data in shops:
+		var placed := Shop.shelves_of(data)
+		@warning_ignore("integer_division")
+		var first_old := (data.packs - data.old_edition_packs()) / ShopData.PACKS_PER_SHELF
+		var seen := {}
+		var long := 0
+		for unit in ShelfUnit.units_of(data):
+			if unit.shelves.size() == ShelfUnit.LONG_BAYS:
+				long += 1
+			var middle := (unit.shelves.size() - 1) / 2.0
+			for bay in unit.shelves.size():
+				var shelf := unit.shelves[bay]
+				assert_bool(seen.has(shelf)).is_false()
+				seen[shelf] = true
+				assert_bool(shelf >= first_old).is_equal(unit.shelves[0] >= first_old)
+				var at := unit.transform * Vector3((bay - middle) * Shop.SHELF_STEP, 0, 0)
+				assert_vector(at).is_equal_approx(placed[shelf].origin, Vector3.ONE * 0.01)
+				assert_vector(unit.transform.basis.z).is_equal_approx(placed[shelf].basis.z, Vector3.ONE * 0.01)
+		assert_int(seen.size()).is_equal(data.shelf_count())
+		assert_int(long).override_failure_message("Livello %d" % data.level).is_greater(0)

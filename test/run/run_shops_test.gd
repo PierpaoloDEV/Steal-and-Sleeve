@@ -273,3 +273,30 @@ func test_saves_from_before_keep_the_set_of_the_level() -> void:
 	assert_object(again).is_not_null()
 	assert_str(again.shops[0].card_set.id).is_equal("CON")
 	assert_object(again.shops[0].old_set).is_null()
+
+
+## Le bustine nelle tasche di chi gioca ai tavoli (§3.7): fuori dalla scorta, nuove ogni mattina.
+func test_pockets_at_the_tables() -> void:
+	var run := Run.new()
+	var shop := run.add_shop(ShopData.for_level(1))
+	var here := run.shop_at(shop)
+	assert_int(here.seat_packs()).is_equal(ShopData.PLAYERS_PER_TABLE)
+	assert_int(here.stock()).is_equal(40)
+	assert_bool(run.can_pick_pocket(shop, 4)).is_false()
+	assert_bool(run.pick_pocket(shop, 2)).is_true()
+	assert_bool(run.pick_pocket(shop, 2)).is_false()
+	assert_int(run.stats.packs_stolen).is_equal(1)
+	while not run.pockets_full():
+		run.pockets.append(Pack.new(here.card_set, 1))
+	assert_bool(run.can_pick_pocket(shop, 0)).is_false()
+
+	var saved := run.to_dict()
+	var again := Run.from_dict(JSON.parse_string(JSON.stringify(saved)))
+	assert_int(again.shop_at(shop).seat_packs()).is_equal(3)
+	assert_bool(again.shop_at(shop).has_seat_pack(2)).is_false()
+	# Un salvataggio di prima dei tavoli: ognuno ha la sua bustina.
+	saved.shops[shop].erase("seats")
+	again = Run.from_dict(JSON.parse_string(JSON.stringify(saved)))
+	assert_int(again.shop_at(shop).seat_packs()).is_equal(ShopData.PLAYERS_PER_TABLE)
+	here.restock(99)
+	assert_int(here.seat_packs()).is_equal(ShopData.PLAYERS_PER_TABLE)

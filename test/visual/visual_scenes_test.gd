@@ -7,6 +7,9 @@ extends GdUnitTestSuite
 const DOOR := "res://scenes/city/visual/shop_door.tscn"
 const COUNTER := "res://scenes/city/visual/counter.tscn"
 const SHELF := "res://scenes/city/visual/shelf.tscn"
+const SHELF_LONG := "res://scenes/city/visual/shelf_long.tscn"
+const GAME_TABLE := "res://scenes/city/visual/game_table.tscn"
+const TABLE_PLAYER := "res://scenes/npc/visual/table_player.tscn"
 const PACK := "res://scenes/city/visual/pack.tscn"
 const MIRROR := "res://scenes/city/anti_theft_mirror.tscn"
 const FOR_RENT := "res://scenes/city/visual/for_rent_sign.tscn"
@@ -52,6 +55,10 @@ const NAMED := {
 	COUNTER: ["ClerkSpot"],
 	SHELF: ["PackSpot0", "PackSpot1", "PackSpot2", "PackSpot3", "PackSpot4", "PackSpot5",
 			"PackSpot6", "PackSpot7"],
+	SHELF_LONG: ["PackSpot0", "PackSpot7", "PackSpot8", "PackSpot15", "PackSpot16", "PackSpot23"],
+	GAME_TABLE: ["Seat0", "Seat1", "Seat2", "Seat3"],
+	TABLE_PLAYER: ["Model", "AnimationTree", "Head", "HandL", "HandR", "FootL", "FootR", "Pocket",
+			"Model/armature/Skeleton3D/PhotoPose"],
 	PACK: ["Mesh"],
 	MIRROR: ["Glass"],
 	FOR_RENT: ["Words"],
@@ -282,6 +289,89 @@ func test_shelf_and_packs_fit_their_footprint() -> void:
 	var pack_box := _aabb(pack)
 	_assert_size(pack_box.size, Shop.PACK_SIZE)
 	assert_float(pack_box.position.y).is_equal_approx(0.0, EPS)
+
+
+## Lo scaffale lungo prende il posto di tre scaffali affiancati, otto bustine per campata.
+func test_long_shelf_takes_three_shelves() -> void:
+	var box := _aabb(_instance(SHELF_LONG))
+	assert_float(box.size.x).is_equal_approx(2.0 * Shop.SHELF_STEP + 1.2, EPS)
+	assert_float(box.size.z).is_equal_approx(Shop.SHELF_DEPTH, EPS)
+	assert_float(box.size.y).is_equal_approx(_aabb(_instance(SHELF)).size.y, EPS)
+
+
+## Le bustine poggiano sui ripiani del modello, col bordo in alto contro lo schienale, e non entrano in
+## niente: ripiani, fianchi, schienale, fascia.
+func test_packs_rest_on_the_model_shelves() -> void:
+	for path: String in {SHELF: 1, SHELF_LONG: ShelfUnit.LONG_BAYS}:
+		var shelf := _instance(path)
+		var faces := PackedVector3Array()
+		_collect_faces(shelf, Transform3D.IDENTITY, faces)
+		var spots := shelf.find_children("PackSpot*", "Marker3D")
+		assert_int(spots.size() % ShopData.PACKS_PER_SHELF).is_equal(0)
+		for marker: Marker3D in spots:
+			var pack := AABB(Vector3(-Shop.PACK_SIZE.x / 2.0, 0.0, -Shop.PACK_SIZE.z / 2.0), Shop.PACK_SIZE)
+			# Il bordo dietro, in basso e in alto.
+			var at := marker.transform * Vector3(0, 0, -Shop.PACK_SIZE.z / 2.0)
+			var top := marker.transform * Vector3(0, Shop.PACK_SIZE.y, -Shop.PACK_SIZE.z / 2.0)
+			var from_pack := marker.transform.affine_inverse()
+			var panel := -INF
+			var ground := -INF
+			var inside := 0
+			for i in range(0, faces.size(), 3):
+				var hit: Variant = Geometry3D.segment_intersects_triangle(at + Vector3.UP * 0.05,
+						at + Vector3.DOWN * 0.05, faces[i], faces[i + 1], faces[i + 2])
+				if hit != null:
+					ground = maxf(ground, hit.y)
+				hit = Geometry3D.segment_intersects_triangle(top + Vector3.BACK * 0.01,
+						top + Vector3.FORWARD * 0.05, faces[i], faces[i + 1], faces[i + 2])
+				if hit != null:
+					panel = maxf(panel, hit.z)
+				if _touches(pack.grow(-0.001), from_pack * faces.slice(i, i + 3)):
+					inside += 1
+			assert_float(ground).override_failure_message("%s %s non poggia: %s" % [path, marker.name, ground]) \
+					.is_equal_approx(at.y, 0.002)
+			assert_float(panel).override_failure_message("%s %s non tocca lo schienale" % [path, marker.name]) \
+					.is_equal_approx(top.z, 0.002)
+			assert_int(inside).override_failure_message("%s %s entra nel modello" % [path, marker.name]).is_equal(0)
+
+
+## Se il triangolo `face` entra in `box`.
+func _touches(box: AABB, face: PackedVector3Array) -> bool:
+	if not AABB(face[0], Vector3.ZERO).expand(face[1]).expand(face[2]).intersects(box):
+		return false
+	for plane: Plane in [Plane(Vector3.RIGHT, box.end.x), Plane(Vector3.LEFT, -box.position.x),
+			Plane(Vector3.UP, box.end.y), Plane(Vector3.DOWN, -box.position.y),
+			Plane(Vector3.BACK, box.end.z), Plane(Vector3.FORWARD, -box.position.z)]:
+		face = Geometry3D.clip_polygon(face, plane)
+		if face.is_empty():
+			return false
+	return true
+
+
+func _collect_faces(node: Node, to_root: Transform3D, faces: PackedVector3Array) -> void:
+	for child in node.get_children():
+		var t := to_root * (child as Node3D).transform if child is Node3D else to_root
+		if child is MeshInstance3D and (child as MeshInstance3D).mesh != null:
+			faces.append_array(t * (child as MeshInstance3D).mesh.get_faces())
+		_collect_faces(child, t, faces)
+
+
+## Il tavolo coi quattro posti attorno, voltati verso il centro, sta nell'ingombro che la griglia dei
+## percorsi tiene libero; chi gioca sta seduto, più basso di chi è in piedi.
+func test_game_table_and_its_players_fit_their_footprint() -> void:
+	var table := _instance(GAME_TABLE)
+	var half := GameTable.FOOTPRINT / 2.0
+	for i in ShopData.PLAYERS_PER_TABLE:
+		var seat := table.get_node("Seat%d" % i) as Marker3D
+		assert_vector(-seat.basis.z).is_equal_approx(-seat.position.normalized(), Vector3.ONE * EPS)
+		assert_float(seat.position.length() + GameTable.BODY_RADIUS).is_less(half)
+	var box := _aabb(table)
+	assert_float(maxf(box.end.x, box.end.z)).is_less(half)
+	var player := _instance(TABLE_PLAYER)
+	var clerk := _instance(CLERK)
+	assert_float(_point(player, "Head").y).is_less(_point(clerk, "Head").y)
+	# La tasca è dietro, abbastanza in fuori da mirare la bustina e non il corpo.
+	assert_float(_point(player, "Pocket").z).is_greater(0.2)
 
 
 func test_mirror_glass_is_its_own() -> void:

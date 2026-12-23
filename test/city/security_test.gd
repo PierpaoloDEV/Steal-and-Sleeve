@@ -106,12 +106,13 @@ func test_the_guard_sees_farther_narrower_and_sooner() -> void:
 	assert_float(guard.cone.direct_angle).is_equal(50.0)
 	assert_float(guard.cone.direct_range).is_equal(8.0)
 	assert_float(guard.cone.periphery_angle).is_equal(140.0)
-	guard.global_position = _shop.to_global(Vector3(0, 0, -4))
+	# Di fianco ai tavoli, che in mezzo fermano la vista.
+	guard.global_position = _shop.to_global(Vector3(3, 0, -4))
 	guard.head_yaw = PI
 	guard.body_yaw = PI
-	guard.tour = GuardRound.new(PackedVector3Array([_shop.to_global(Vector3(0, 0, 4))]))
+	guard.tour = GuardRound.new(PackedVector3Array([_shop.to_global(Vector3(3, 0, 4))]))
 	# A 7 m un commesso ti vedrebbe solo con la coda dell'occhio.
-	await _put_player(_shop.to_global(Vector3(0, 0, 3)), true)
+	await _put_player(_shop.to_global(Vector3(3, 0, 3)), true)
 	guard._animate(0.0)
 	_pass(0.25, [guard])
 	assert_int(_strikes()).is_equal(0)

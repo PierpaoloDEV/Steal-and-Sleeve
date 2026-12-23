@@ -12,6 +12,7 @@ Lo script salva il `.blend` accanto a sé e il `.glb` in `assets/models/`. Al pr
 
 - `pipeline.py`: scatole smussate (`rbox`, con bevel e *Shade smooth by angle*), forme lisce per i personaggi (`ball`, `capsule`, `shell` per grembiuli e cupole, `cut` per i bordi netti), `join` per unire le parti, `material(nome)` per prendere un materiale della libreria e l'export con i parametri giusti. Stampa i triangoli del modello.
 - `character.py`: scheletro condiviso, pesi, animazioni comuni ed export dei personaggi (sotto, "Personaggi").
+- `shelf_kit.py`: gli scaffali dei negozi, larghi quanto serve (`shelf_small`, `shelf_long`), coi ripiani alle altezze dei `PackSpot`.
 - `models/`: uno script per modello.
 - `external.py` ed `external/`: i modelli scaricati da altri (sotto, "Modelli esterni").
 - `fixtures/import_check.py`: il modello di prova usato dai test in `test/import/`.
