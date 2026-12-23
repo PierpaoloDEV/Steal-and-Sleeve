@@ -206,3 +206,20 @@ func test_angel_face_makes_suspicion_fall_faster() -> void:
 	_brain.suspicion = 40.0
 	_run(1.0, NONE)
 	assert_float(_brain.suspicion).is_equal_approx(20.0, 0.01)
+
+
+## "Per un pelo" (§2.4): si molla durante la grazia. Uscire dalla vista rubando ancora non basta.
+func test_letting_go_during_the_grace_is_getting_away() -> void:
+	var escapes := [0]
+	_brain.got_away.connect(func() -> void: escapes[0] += 1)
+	_brain.update(0.1, VisionCone.Zone.DIRECT, true, true, Vector3.ZERO, false)
+	_brain.update(0.1, VisionCone.Zone.NONE, true, true, Vector3.ZERO, false)
+	_brain.update(0.1, VisionCone.Zone.NONE, false, true, Vector3.ZERO, false)
+	assert_int(escapes[0]).is_equal(0)
+	_brain.update(0.1, VisionCone.Zone.DIRECT, true, true, Vector3.ZERO, false)
+	_brain.update(0.1, VisionCone.Zone.DIRECT, false, true, Vector3.ZERO, false)
+	_brain.update(0.1, VisionCone.Zone.DIRECT, false, true, Vector3.ZERO, false)
+	assert_int(escapes[0]).is_equal(1)
+	_brain.update(1.0, VisionCone.Zone.DIRECT, true, true, Vector3.ZERO, false)
+	_brain.update(2.0, VisionCone.Zone.DIRECT, false, true, Vector3.ZERO, false)
+	assert_int(escapes[0]).is_equal(1)

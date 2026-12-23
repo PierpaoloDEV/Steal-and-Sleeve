@@ -300,6 +300,10 @@ editor_description = "Dove si attacca l'arredo dei livelli (your_shop_decor.tscn
 editor_description = "La Mensola dei trofei (SPEC §2.1), sul muro di mezzo dietro il bancone: il centro del primo ripiano, contro il muro; il suo +Z guarda il locale."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 1.45, -8.2)
 
+[node name="AchievementsSpot" type="Marker3D" parent="."]
+editor_description = "La Lavagnetta dei traguardi (SPEC §2.4), sul muro di mezzo tra gli espositori e la Mensola dei trofei: il centro della lavagnetta, contro il muro; il suo +Z guarda il locale."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.68, 1.6, -8.2)
+
 [node name="AuctionSpot0" type="Marker3D" parent="."]
 editor_description = "Il primo incappucciato dell'asta illegale (SPEC §5.4), a terra davanti al bancone; il suo -Z guarda il bancone."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 0, -2.95)

@@ -476,3 +476,60 @@ CAPTION_AGENT,Agente,Agent,Agente,Agent,Makler,Corretor
 CAPTION_GUEST,Invitato,Guest,Invitado,Invité,Gast,Convidado
 CAPTION_MUMBLE,bla bla bla,blah blah blah,bla bla bla,bla bla bla,bla bla bla,blá-blá-blá
 CAPTION_VOICE,%s: %s,%s: %s,%s: %s,%s : %s,%s: %s,%s: %s
+ACHIEVEMENTS_TITLE,Traguardi,Achievements,Logros,Succès,Erfolge,Conquistas
+ACHIEVEMENTS_LOOK,Guarda la Lavagnetta,Look at the Chalkboard,Mirar la Pizarra,Regarder l'Ardoise,Kreidetafel ansehen,Ver a Lousa
+ACHIEVEMENTS_HINT,Rotella o %s/%s: scorri · %s: chiudi,Wheel or %s/%s: scroll · %s: close,Rueda o %s/%s: desplazar · %s: cerrar,Molette ou %s/%s : défiler · %s : fermer,Mausrad oder %s/%s: scrollen · %s: schließen,Roda ou %s/%s: rolar · %s: fechar
+ACHIEVEMENT_NOTICE,Traguardo: %s,Achievement: %s,Logro: %s,Succès : %s,Erfolg: %s,Conquista: %s
+ACHIEVEMENT_ALL_SETS,Album finito,Album Complete,Álbum terminado,Album terminé,Album voll,Álbum completo
+ACHIEVEMENT_ALL_SETS_JOKE,"Undici set, zero doppioni e nessuno con cui scambiarli.","Eleven sets, zero duplicates and nobody to trade them with.","Once sets, cero repetidas y nadie con quien cambiarlas.","Onze sets, zéro doublon et personne avec qui les échanger.","Elf Sets, keine Doppelten und niemand zum Tauschen.","Onze sets, zero repetidas e ninguém para trocar."
+ACHIEVEMENT_SET_CON_JOKE,L'assemblea condominiale approva all'unanimità.,The tenants' meeting approves unanimously.,La junta de vecinos lo aprueba por unanimidad.,L'assemblée des copropriétaires approuve à l'unanimité.,Die Hausversammlung stimmt einstimmig zu.,A assembleia do condomínio aprova por unanimidade.
+ACHIEVEMENT_SET_VER_JOKE,Cinque porzioni al giorno. Tutte arrabbiate.,Five a day. All of them angry.,Cinco raciones al día. Todas furiosas.,Cinq portions par jour. Toutes en colère.,Fünf Portionen am Tag. Alle wütend.,Cinco porções por dia. Todas bravas.
+ACHIEVEMENT_SET_PAR_JOKE,E il biglietto del parcheggio? Perso.,And the parking ticket? Lost.,¿Y el tique del aparcamiento? Perdido.,Et le ticket de parking ? Perdu.,Und der Parkschein? Verloren.,E o tíquete do estacionamento? Perdido.
+ACHIEVEMENT_SET_ELE_JOKE,La garanzia non copre la rivoluzione.,The warranty does not cover revolution.,La garantía no cubre la revolución.,La garantie ne couvre pas la révolution.,Die Garantie deckt keine Revolution ab.,A garantia não cobre revolução.
+ACHIEVEMENT_SET_OLT_JOKE,"Pratica archiviata, in triplice copia.","Case closed, in triplicate.","Expediente archivado, por triplicado.","Dossier classé, en trois exemplaires.","Akte geschlossen, in dreifacher Ausfertigung.","Processo arquivado, em três vias."
+ACHIEVEMENT_SET_SPA_JOKE,Il bagaglio a mano si paga a parte.,Hand luggage costs extra.,El equipaje de mano se paga aparte.,Le bagage à main est en supplément.,Handgepäck kostet extra.,A bagagem de mão é cobrada à parte.
+ACHIEVEMENT_SET_ABI_JOKE,La pista è un po' umida.,The dance floor is a bit damp.,La pista está un poco húmeda.,La piste est un peu humide.,Die Tanzfläche ist etwas feucht.,A pista está meio úmida.
+ACHIEVEMENT_SET_DIV_JOKE,"Onnipotenti, ma solo dopo il riposino.","Almighty, but only after their nap.","Todopoderosos, pero solo después de la siesta.","Tout-puissants, mais seulement après la sieste.","Allmächtig, aber erst nach dem Nickerchen.","Todo-poderosos, mas só depois da soneca."
+ACHIEVEMENT_SET_NOB_JOKE,Ti hanno chiesto un prestito.,They asked you for a loan.,Te han pedido un préstamo.,Ils t'ont demandé un prêt.,Sie haben dich um Geld gebeten.,Eles pediram um empréstimo.
+ACHIEVEMENT_SET_SCA_JOKE,"In condotta, dieci.",Top marks for behaviour.,"En conducta, un diez.","En conduite, vingt sur vingt.","Betragen: eine Eins.","Em comportamento, nota dez."
+ACHIEVEMENT_SET_INV_JOKE,"Il set è completo. Funzionare, no.",The set is complete. It still does not work.,El set está completo. Funcionar no funciona.,Le set est complet. Il ne marche toujours pas.,Das Set ist komplett. Es läuft trotzdem nicht.,O set está completo. Funcionar que é bom...
+ACHIEVEMENT_HONEST,Cliente onesto,Honest Customer,Cliente honrado,Client honnête,Ehrliche Kundschaft,Cliente honesto
+ACHIEVEMENT_HONEST_JOKE,Hai pagato. Con i soldi. Alla cassa.,You paid. With money. At the till.,Has pagado. Con dinero. En la caja.,Payé. Avec de l'argent. À la caisse.,Du hast bezahlt. Mit Geld. An der Kasse.,Você pagou. Com dinheiro. No caixa.
+ACHIEVEMENT_NEW_LIFE,Ho cambiato vita,I've Changed,He cambiado de vida,J'ai changé de vie,Ein neues Leben,Mudei de vida
+ACHIEVEMENT_NEW_LIFE_JOKE,Quasi tutto con lo scontrino. Che vergogna.,"Almost all of it with a receipt. How embarrassing.",Casi todo con tique. Qué vergüenza.,Presque tout avec un ticket. Quelle honte.,Fast alles mit Kassenbon. Wie peinlich.,Quase tudo com nota fiscal. Que vergonha.
+ACHIEVEMENT_VELVET,Mani di velluto,Velvet Hands,Manos de seda,Mains de velours,Samthände,Mãos de veludo
+ACHIEVEMENT_VELVET_JOKE,Cinquanta bustine e nessuno ha visto niente.,Fifty packs and nobody saw a thing.,Cincuenta sobres y nadie ha visto nada.,Cinquante boosters et personne n'a rien vu.,Fünfzig Booster und keiner hat was gesehen.,Cinquenta pacotes e ninguém viu nada.
+ACHIEVEMENT_CLOSE_CALL,Per un pelo,Close Call,Por los pelos,À un cheveu,Um Haaresbreite,Por um triz
+ACHIEVEMENT_CLOSE_CALL_JOKE,"Chi, io? Stavo solo guardando.","Who, me? I was just looking.","¿Quién, yo? Solo estaba mirando.","Qui, moi ? Je regardais, c'est tout.","Wer, ich? Ich schaue nur.","Quem, eu? Só estava olhando."
+ACHIEVEMENT_KNOWN_FACE,Faccia nota,Familiar Face,Cara conocida,Tête connue,Bekanntes Gesicht,Rosto conhecido
+ACHIEVEMENT_KNOWN_FACE_JOKE,Venticinque volte fuori. La porta ti saluta.,Thrown out twenty-five times. The door says hello.,Veinticinco veces en la calle. La puerta ya te saluda.,Vingt-cinq fois dehors. La porte te dit bonjour.,Fünfundzwanzigmal rausgeflogen. Die Tür grüßt schon.,Vinte e cinco vezes na rua. A porta já diz oi.
+ACHIEVEMENT_GOLDEN,Tutto d'oro,All That Glitters,Todo de oro,Tout en or,Alles Gold,Tudo de ouro
+ACHIEVEMENT_GOLDEN_JOKE,Una su mille. Le altre erano allenamento.,One in a thousand. The rest were practice.,Una entre mil. Las demás eran entrenamiento.,Un sur mille. Les autres c'était l'entraînement.,Eins von tausend. Der Rest war Übung.,Um em mil. Os outros foram treino.
+ACHIEVEMENT_MISPRINT,Ma è sbagliata!,"But It's Wrong!",¡Pero si está mal!,Mais elle est ratée !,Die ist ja falsch!,Mas está errada!
+ACHIEVEMENT_MISPRINT_JOKE,"In tipografia era venerdì, ore 17:59.","It was Friday, 5:59 pm at the printer's.","En la imprenta era viernes, 17:59.","À l'imprimerie, c'était vendredi, 17 h 59.","In der Druckerei war Freitag, 17:59 Uhr.","Na gráfica era sexta-feira, 17h59."
+ACHIEVEMENT_SPRING_CLEANING,Pulizie di primavera,Spring Cleaning,Limpieza general,Ménage de printemps,Frühjahrsputz,Faxina geral
+ACHIEVEMENT_SPRING_CLEANING_JOKE,Lo scaffale non è mai stato così pulito.,That shelf has never been so clean.,El estante nunca había estado tan limpio.,Cette étagère n'a jamais été aussi propre.,So sauber war das Regal noch nie.,A prateleira nunca esteve tão limpa.
+ACHIEVEMENT_SEVEN_SECONDS,Sette secondi,Seven Seconds,Siete segundos,Sept secondes,Sieben Sekunden,Sete segundos
+ACHIEVEMENT_SEVEN_SECONDS_JOKE,Record personale sui venti metri.,Personal best in the twenty-metre dash.,Récord personal en los veinte metros.,Record personnel du vingt mètres.,Persönliche Bestzeit über zwanzig Meter.,Recorde pessoal nos vinte metros.
+ACHIEVEMENT_GRENADED,Chiuso per granata,Closed Due to Grenade,Cerrado por granada,Fermé pour cause de grenade,Wegen Granate geschlossen,Fechado por granada
+ACHIEVEMENT_GRENADED_JOKE,"Ci scusiamo per il disagio. Anzi, scusati tu.","Sorry for the inconvenience. No, you say sorry.","Disculpen las molestias. Mejor discúlpate tú.","Excuse-nous pour la gêne. Non, à toi de t'excuser.","Wir bitten um Entschuldigung. Nein, du bittest.","Desculpe o transtorno. Aliás, peça desculpa você."
+ACHIEVEMENT_BLACK_MARKET,Mercato nero,Black Market,Mercado negro,Marché noir,Schwarzmarkt,Mercado negro
+ACHIEVEMENT_BLACK_MARKET_JOKE,"Cappucci, sussurri e nessuna ricevuta.","Hoods, whispers and no receipt.","Capuchas, susurros y ningún recibo.","Des capuches, des murmures et aucun reçu.","Kapuzen, Geflüster und keine Quittung.","Capuzes, sussurros e nenhum recibo."
+ACHIEVEMENT_BIG_FISH,Pesce grosso,Big Fish,Pez gordo,Gros poisson,Dicker Fisch,Peixe grande
+ACHIEVEMENT_BIG_FISH_JOKE,"Non ha guardato il prezzo. Tu sì, due volte.","The price went unread. You read it twice.","No miró el precio. Tú sí, dos veces.","Le prix n'a pas été regardé. Sauf par toi, deux fois.","Der Preis war egal. Du hast zweimal hingeschaut.","Nem olhou o preço. Você olhou, duas vezes."
+ACHIEVEMENT_VIRAL,Virale,Viral,Viral,Viral,Viral,Viral
+ACHIEVEMENT_VIRAL_JOKE,"Il tuo negozio ha tre stelle e un filtro bellissimo.",Your shop has three stars and a lovely filter.,Tu tienda tiene tres estrellas y un filtro precioso.,Ta boutique a trois étoiles et un très beau filtre.,Dein Laden hat drei Sterne und einen tollen Filter.,Sua loja tem três estrelas e um filtro lindo.
+ACHIEVEMENT_JAM,Ingorgo,Traffic Jam,Atasco,Embouteillage,Stau,Engarrafamento
+ACHIEVEMENT_JAM_JOKE,Troppe carte da vendere: problemi da ricchi.,Too many cards to sell: rich people problems.,Demasiadas cartas que vender: problemas de ricos.,Trop de cartes à vendre : des problèmes de riches.,Zu viele Karten zu verkaufen: Luxusprobleme.,Cartas demais para vender: problema de rico.
+ACHIEVEMENT_DUPLICATES,Fabbrica di doppioni,Duplicate Factory,Fábrica de repetidas,Usine à doublons,Doppelgänger-Fabrik,Fábrica de repetidas
+ACHIEVEMENT_DUPLICATES_JOKE,"Cinquanta pezzi unici, tutti uguali.","Fifty one-of-a-kind cards, all identical.","Cincuenta piezas únicas, todas iguales.","Cinquante pièces uniques, toutes identiques.","Fünfzig Einzelstücke, alle gleich.","Cinquenta peças únicas, todas iguais."
+ACHIEVEMENT_MONUMENT,Ego smisurato,Oversized Ego,Ego desmedido,Ego démesuré,Riesen-Ego,Ego sem limites
+ACHIEVEMENT_MONUMENT_JOKE,I piccioni ringraziano.,The pigeons are grateful.,Las palomas lo agradecen.,Les pigeons te disent merci.,Die Tauben sagen danke.,Os pombos agradecem.
+ACHIEVEMENT_LONE_WOLF,Lupo solitario,Lone Wolf,Lobo solitario,Loup solitaire,Einsamer Wolf,Lobo solitário
+ACHIEVEMENT_LONE_WOLF_JOKE,Nessuna Banda. Nessuno con cui dividere la piscina.,No Gang. Nobody to share the pool with.,Sin Banda. Nadie con quien compartir la piscina.,Pas de Bande. Personne avec qui partager la piscine.,Keine Bande. Keiner zum Teilen des Pools.,Sem Gangue. Ninguém para dividir a piscina.
+ACHIEVEMENT_LIGHTNING,Fulmine,Lightning,Rayo,Éclair,Blitz,Relâmpago
+ACHIEVEMENT_LIGHTNING_JOKE,L'agente non aveva ancora finito il caffè.,The agent had not even finished their coffee.,El agente aún no se había acabado el café.,Le café de l'agence était encore chaud.,Der Kaffee im Maklerbüro war noch heiß.,O café da imobiliária ainda estava quente.
+ACHIEVEMENT_TOURIST,Turista,Tourist,Turista,Touriste,Tourist,Turista
+ACHIEVEMENT_TOURIST_JOKE,Due nastri tagliati e nessun souvenir pagato.,Two ribbons cut and no souvenir paid for.,Dos cintas cortadas y ningún recuerdo pagado.,Deux rubans coupés et aucun souvenir payé.,Zwei Bänder zerschnitten und kein Souvenir bezahlt.,Duas fitas cortadas e nenhuma lembrancinha paga.
+ACHIEVEMENT_SLEEPLESS,Insonne,Sleepless,Insomnio,Insomnie,Schlaflos,Insone
+ACHIEVEMENT_SLEEPLESS_JOKE,"Cento giorni. Dormire è per chi ha già la villa.","A hundred days. Sleep is for people with a villa.","Cien días. Dormir es para quien ya tiene la villa.","Cent jours. Dormir, c'est pour ceux qui ont la villa.","Hundert Tage. Schlafen können Leute mit Villa.","Cem dias. Dormir é para quem já tem a mansão."

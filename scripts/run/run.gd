@@ -204,6 +204,8 @@ var past_days := 0
 var past_stolen := 0
 ## Le Polaroid sulla Bacheca e nella scatola (§2.3): restano da una città all'altra.
 var polaroids := Polaroids.new()
+## I traguardi della partita (§2.4): restano da una città all'altra.
+var achievements := Achievements.new()
 
 
 ## Una partita nuova (§3.1): niente soldi e i negozi di partenza in città. Senza `p_seed`
@@ -274,6 +276,7 @@ func next_city(change: CityChange) -> Run:
 	next.past_stolen = past_stolen + stats.packs_stolen
 	next.prestige = change.result()
 	next.polaroids = polaroids
+	next.achievements = achievements.for_next_city()
 	next._start_city()
 	next.begin_day()
 	return next
@@ -332,6 +335,7 @@ func begin_day() -> void:
 	phase = Phase.DAY
 	gang.begin_day(self)
 	couriers.begin_day(self)
+	achievements.begin_day(self)
 
 
 ## Fa avanzare la simulazione di un tick (1/10 di secondo di gioco): di giorno corre
@@ -342,8 +346,8 @@ func advance_tick() -> void:
 	stats.ticks += 1
 	# Con la Centralina i veicoli partono da soli, di giorno e di sera (§5.3).
 	var earned := fleet.advance_tick(market, has_shipping_hub(), wholesale_bonus())
-	_earn(earned)
-	vehicle_income_since_report += earned
+	if earned > 0:
+		_sell_wholesale(earned)
 	# Finite le bustine sfuse, i macchinari aprono un box alla volta (§3.6).
 	if deposit.is_empty() and not deposit_boxes.is_empty() and BackroomSim.wants_packs(layout):
 		open_box()
@@ -351,7 +355,9 @@ func advance_tick() -> void:
 	BackroomSim.advance(layout, deposit, upgrade_level(Upgrades.UNPACKER_ID),
 			upgrade_level(Upgrades.UNPACKER_SPEED_ID), album, collector_filed, completed, market,
 			fleet, duplicator(), upgrade_level(Upgrades.ARM_SPEED_ID),
-			upgrade_level(Upgrades.OVERCLOCK_ID), your_shop, stats, polaroids)
+			upgrade_level(Upgrades.OVERCLOCK_ID), your_shop, stats, polaroids, achievements)
+	if not completed.is_empty():
+		achievements.check(self)
 	sets_completed_since_report.append_array(completed)
 	collector_completed.append_array(completed)
 	couriers.advance_tick()
@@ -368,9 +374,12 @@ func _advance_day() -> void:
 			if first != null and first.clock_held:
 				return
 			# I clienti entrano solo di giorno, col cartello su APERTO (§5.4).
-			_earn(your_shop.advance_tick(rng, market))
+			_earn(your_shop.advance_tick(rng, market), your_shop.bought_income)
 			if your_shop.rich_came:
 				polaroids.offer(Polaroid.new(Polaroid.Moment.RICH))
+				achievements.unlock(Achievements.BIG_FISH)
+			if your_shop.influencer_came:
+				achievements.unlock(Achievements.VIRAL)
 			ticks_left -= 1
 			gang.advance_tick(self, day_ticks - ticks_left)
 			if ticks_left <= BELL_TICKS:
@@ -388,10 +397,19 @@ func play_seconds() -> int:
 	return tick_count / TickClock.TICKS_PER_SECOND
 
 
-## Il grossista, i clienti o gli incappucciati pagano `cents` centesimi.
-func _earn(cents: int) -> void:
+## Il grossista, i clienti o gli incappucciati pagano `cents` centesimi, di cui `from_bought` per
+## merce comprata al bancone (§3.5).
+func _earn(cents: int, from_bought := 0) -> void:
 	money += cents
 	stats.money_earned += cents
+	stats.money_from_bought += from_bought
+
+
+## La flotta ha appena venduto al grossista per `earned` centesimi.
+func _sell_wholesale(earned: int) -> void:
+	_earn(earned, fleet.bought_income)
+	vehicle_income_since_report += earned
+	achievements.sold(market)
 
 
 ## Quanto manca all'obiettivo finale, da 0 a 1: i soldi che hai sul suo prezzo (§9.0); 1 se è già tua.
@@ -435,6 +453,7 @@ func buy_villa() -> bool:
 	deed.stats = stats.snapshot()
 	deeds.append(deed)
 	finale_pending = true
+	achievements.bought_goal(self)
 	# La foto del tuffo si scatta adesso, così c'è anche saltando la festa; si appende domattina.
 	polaroids.offer(Polaroid.new(Polaroid.Moment.GOAL))
 	_shoot()
@@ -580,6 +599,8 @@ func _send_down(box_limit: int) -> int:
 	boxes_home_today += sent
 	if packs + sent > 0 and first_day_here() != null:
 		first_day_here().release_clock()
+	if is_evening():
+		achievements.end_day(self)
 	return packs + sent
 
 
@@ -627,6 +648,7 @@ func open_packs() -> Array[Pack]:
 		tray.append_array(pack.cards)
 		stats.found(pack.cards, market.value_factor)
 		polaroids.offer_pack(pack)
+		achievements.opened(pack)
 	_shoot()
 	return opened
 
@@ -676,8 +698,10 @@ func put_in_album(card: Card) -> AlbumResult:
 	if not bundle.has(card) or not album.add(card):
 		return AlbumResult.REFUSED
 	bundle.erase(card)
+	achievements.filed(card)
 	if not was_complete and album.is_complete(card.card_set):
 		sets_completed_since_report.append(card.card_set.id)
+		achievements.check(self)
 		polaroids.offer(Polaroid.with_cards(Polaroid.Moment.SET, [card]))
 		_shoot()
 		return AlbumResult.SET_COMPLETED
@@ -786,8 +810,7 @@ func depart_vehicle(index := -1) -> int:
 	if not can_depart(index):
 		return 0
 	var earned := fleet.depart(fleet.vehicles.find(vehicle_at(index)), market, wholesale_bonus())
-	_earn(earned)
-	vehicle_income_since_report += earned
+	_sell_wholesale(earned)
 	return earned
 
 
@@ -1233,6 +1256,7 @@ func cut_ribbon(street: CrossStreets) -> bool:
 	if not is_cross_street_open(street) or ribbons_cut[street]:
 		return false
 	ribbons_cut[street] = true
+	achievements.visited(street, cross_street_days[street] == day)
 	return true
 
 
@@ -1466,6 +1490,18 @@ func open_vortex(shop: int, pack_order: Array[int], box_order: Array[int]) -> Di
 ## niente, ma la prima volta è una Polaroid (§2.3).
 func escape_siren(shop: int) -> void:
 	_photograph_shop(Polaroid.Moment.SIREN, shop)
+	achievements.unlock(Achievements.SEVEN_SECONDS)
+
+
+## Un commesso del negozio ti ha visto rubare e hai mollato durante l'attimo di grazia (§4.1): è il
+## traguardo "Per un pelo".
+func slip_away() -> void:
+	achievements.unlock(Achievements.CLOSE_CALL)
+
+
+## Hai svuotato uno scaffale intero con l'Aspiratore senza spegnerlo: "Pulizie di primavera".
+func sweep_shelf() -> void:
+	achievements.unlock(Achievements.SPRING_CLEANING)
 
 
 ## Non sei uscito in tempo dopo una granata sentita: il negozio `shop` resta chiuso per te fino a
@@ -1477,6 +1513,7 @@ func close_for_grenade(shop: int) -> bool:
 	for carried in unpaid_boxes(shop):
 		_return_box(carried)
 	_ban(shop)
+	achievements.unlock(Achievements.GRENADED)
 	return true
 
 
@@ -1632,6 +1669,7 @@ func ask_box(shop: int) -> bool:
 	box.paid = true
 	stats.packs_bought += Box.PACKS
 	boxes.append(CarriedBox.new(box, shop, spot))
+	achievements.check(self)
 	return true
 
 
@@ -1738,6 +1776,7 @@ func pay_held(shop: int) -> bool:
 	held_items.clear()
 	for carried in unpaid_boxes(shop):
 		carried.box.paid = true
+	achievements.check(self)
 	return true
 
 
@@ -1829,6 +1868,7 @@ func buy_whole_shelf(shop: int, counts: Array[int]) -> bool:
 			pack.paid = true
 			stats.packs_bought += 1
 			deposit.append(pack)
+	achievements.check(self)
 	return true
 
 
@@ -1852,9 +1892,12 @@ func catch_red_handed(shop: int) -> bool:
 		last_catch_excused = true
 		return false
 	shop_at(shop).add_strike()
+	achievements.strikes_today += 1
 	if shop_at(shop).strikes >= RunShop.MAX_STRIKES:
 		ejections_today += 1
 		stats.ejections += 1
+		achievements.ejections += 1
+		achievements.check(self)
 		_ban(shop)
 		_photograph_shop(Polaroid.Moment.EJECTED, shop)
 	return true
@@ -1978,6 +2021,7 @@ func to_dict() -> Dictionary:
 		"past_days": past_days,
 		"past_stolen": past_stolen,
 		"polaroids": polaroids.to_list(),
+		"achievements": achievements.to_dict(),
 	}
 
 
@@ -2162,6 +2206,11 @@ static func from_dict(source: Variant) -> Run:
 	run._read_finale(data)
 	# Le Polaroid sono arrivate dopo: nei salvataggi di prima la Bacheca è vuota.
 	run.polaroids = Polaroids.from_list(data, _optional_list(data, "polaroids"))
+	# Anche i traguardi: quelli che si leggono da com'è la partita sono già tuoi.
+	if data.optional("achievements") != null:
+		run.achievements = Achievements.from_reader(data.child(data.optional("achievements")))
+	else:
+		run.achievements = Achievements.from_old_save(run)
 	if data.optional("player") != null:
 		var player := data.child(data.optional("player"))
 		run.remember_player(player.vector3("position"), player.number("yaw"))
@@ -2271,6 +2320,7 @@ func _begin_evening() -> void:
 	ticks_left = 0
 	phase = Phase.EVENING
 	couriers.end_day()
+	achievements.end_day(self)
 	_hold_auction()
 	report = _make_report()
 
@@ -2298,7 +2348,8 @@ func close_auction() -> int:
 	if auction == null:
 		return 0
 	var paid := auction.final_price()
-	_earn(paid)
+	_earn(paid, paid if auction.card.paid else 0)
+	achievements.unlock(Achievements.BLACK_MARKET)
 	polaroids.offer(Polaroid.with_cards(Polaroid.Moment.AUCTION, [auction.card]))
 	auction = null
 	_shoot()

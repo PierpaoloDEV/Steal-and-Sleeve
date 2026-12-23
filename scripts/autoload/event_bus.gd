@@ -130,13 +130,15 @@ signal closed_by_grenade(shop: int)
 @warning_ignore("unused_signal")
 signal cross_street_opened(street: int)
 ## Sei entrato per la prima volta nella traversa `street`, spezzando il nastro; `opening_day` se è il
-## giorno stesso in cui si è aperta. Lo ascolterà il traguardo "Turista" (§2.4).
+## giorno stesso in cui si è aperta: è il traguardo "Turista" (§2.4).
 @warning_ignore("unused_signal")
 signal cross_street_visited(street: int, opening_day: bool)
-## L'obiettivo finale della città è comprato (§2.1), al giorno `day`: comincia la festa. Lo
-## ascolteranno i traguardi.
+## L'obiettivo finale della città è comprato (§2.1), al giorno `day`: comincia la festa.
 @warning_ignore("unused_signal")
 signal villa_bought(day: int)
+## Sbloccato il traguardo `id` (§2.4, `Achievements`), ovunque tu sia.
+@warning_ignore("unused_signal")
+signal achievement_unlocked(id: String)
 ## Il tuffo nella piscina di carte, alla fine della festa (§2.1): la Polaroid lo ascolterà.
 @warning_ignore("unused_signal")
 signal villa_dived

@@ -13,6 +13,8 @@ var packs_bought := 0
 var ejections := 0
 ## Tutto quello che hanno pagato grossista, clienti e asta illegale, in centesimi.
 var money_earned := 0
+## Quanta parte viene da merce comprata al bancone (§3.5), per il traguardo "Ho cambiato vita".
+var money_from_bought := 0
 ## Il totale del resoconto più ricco, in centesimi.
 var best_day := 0
 ## La carta più preziosa uscita da una bustina o da un box, col suo valore a domanda media, in
@@ -30,6 +32,11 @@ func found(cards: Array[Card], value_factor := 1.0) -> void:
 			best_card = card
 
 
+## Quanta parte dell'incasso, da 0 a 1, viene da merce comprata.
+func bought_share() -> float:
+	return float(money_from_bought) / money_earned if money_earned > 0 else 0.0
+
+
 ## Una copia ferma a com'è adesso, per il Rogito.
 func snapshot() -> CityStats:
 	var out := CityStats.new()
@@ -38,6 +45,7 @@ func snapshot() -> CityStats:
 	out.packs_bought = packs_bought
 	out.ejections = ejections
 	out.money_earned = money_earned
+	out.money_from_bought = money_from_bought
 	out.best_day = best_day
 	out.best_card = best_card
 	out.best_card_value = best_card_value
@@ -51,6 +59,7 @@ func to_dict() -> Dictionary:
 		"packs_bought": packs_bought,
 		"ejections": ejections,
 		"money_earned": money_earned,
+		"money_from_bought": money_from_bought,
 		"best_day": best_day,
 		"best_card": best_card.to_dict() if best_card != null else null,
 		"best_card_value": best_card_value,
@@ -65,10 +74,14 @@ static func from_reader(data: SaveReader) -> CityStats:
 	out.packs_bought = data.integer("packs_bought")
 	out.ejections = data.integer("ejections")
 	out.money_earned = data.integer("money_earned")
+	# È arrivato coi traguardi: nei salvataggi di prima quell'incasso conta come rubato.
+	if data.optional("money_from_bought") != null:
+		out.money_from_bought = data.integer("money_from_bought")
 	out.best_day = data.integer("best_day")
 	if data.optional("best_card") != null:
 		out.best_card = Card.from_reader(data.child(data.optional("best_card")))
 	out.best_card_value = data.integer("best_card_value")
-	if mini(mini(out.ticks, out.packs_stolen), mini(out.packs_bought, out.ejections)) < 0:
+	if mini(mini(out.ticks, out.packs_stolen), mini(out.packs_bought, out.ejections)) < 0 \
+			or out.money_from_bought < 0 or out.money_from_bought > out.money_earned:
 		data.fail()
 	return out

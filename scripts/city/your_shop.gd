@@ -23,6 +23,7 @@ extends Node3D
 ##   si contendono al bancone la carta più cara rimasta in mostra.
 ## - La **Mensola dei trofei** (§2.1, `TrophyShelf`), sul muro di mezzo dietro il bancone: modellini
 ##   e Rogiti incorniciati degli obiettivi finali.
+## - La **Lavagnetta dei traguardi** (§2.4, `AchievementsBoard`), lì accanto.
 ## - Il **Cartello** sulla vetrina (§2): dice APERTO di giorno e CHIUSO dalla chiusura in poi.
 ##   Di sera lo si gira su APERTO, dopo una conferma che chiede la città (`open_requested`).
 ## Di giorno nel tuo negozio si può usare solo lo Scivolo; tutto il resto è della sera e
@@ -66,6 +67,8 @@ var floor_shop: YourShopFloor
 var auction_stage: AuctionStage
 ## La Mensola dei trofei (§2.1).
 var trophy_shelf: TrophyShelf
+## La Lavagnetta dei traguardi (§2.4).
+var achievements_board: AchievementsBoard
 
 var _building: Node3D
 ## Gli angoli opposti dello spazio dentro i muri, nello spazio di questo nodo.
@@ -97,6 +100,7 @@ func setup(p_run: Run) -> void:
 	_build_floor()
 	_build_auction_stage()
 	_build_trophy_shelf()
+	_build_achievements_board()
 	_sync()
 
 
@@ -275,6 +279,14 @@ func _build_trophy_shelf() -> void:
 	trophy_shelf.transform = _marker("TrophySpot").transform
 	add_child(trophy_shelf)
 	trophy_shelf.setup(run)
+
+
+func _build_achievements_board() -> void:
+	achievements_board = AchievementsBoard.new()
+	achievements_board.name = "AchievementsBoard"
+	achievements_board.transform = _marker("AchievementsSpot").transform
+	add_child(achievements_board)
+	achievements_board.setup(run)
 
 
 ## Recita l'asta illegale di stasera; alla fine `auction_stage` dice `finished`.

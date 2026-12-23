@@ -63,6 +63,8 @@ var boosted := false
 var income_since_report := 0
 ## Se nell'ultimo tick è entrato il Riccone. Non si salva.
 var rich_came := false
+## Quanto dell'incasso dell'ultimo tick viene da merce comprata (§3.5). Non si salva.
+var bought_income := 0
 ## Le visite decise e non ancora recitate dalla scena.
 var visits: Array[Visit] = []
 
@@ -183,6 +185,7 @@ func arrival_chance() -> float:
 ## centesimi (0 se non è entrato nessuno). Va chiamato solo di giorno: la sera non entra nessuno.
 func advance_tick(rng: RandomNumberGenerator, market: Market) -> int:
 	rich_came = false
+	bought_income = 0
 	if not is_open() or is_empty():
 		return 0
 	if rng.randf() >= arrival_chance():
@@ -201,6 +204,8 @@ func advance_tick(rng: RandomNumberGenerator, market: Market) -> int:
 		var count := cards.size() + packs.size() + boxes.size()
 		if count == 0:
 			break
+		var before := visit.paid
+		var bought := false
 		var pick := rng.randi_range(0, count - 1)
 		if pick < cards.size():
 			if i == 0:
@@ -208,15 +213,20 @@ func advance_tick(rng: RandomNumberGenerator, market: Market) -> int:
 				visit.display = pick / DISPLAY_SLOTS
 			var card: Card = cards.pop_at(pick)
 			visit.cards.append(card)
+			bought = card.paid
 			visit.paid += roundi(market.price(card) * markup)
 		elif pick < cards.size() + packs.size():
 			var pack: Pack = packs.pop_at(pick - cards.size())
 			visit.packs.append(pack)
+			bought = pack.paid
 			visit.paid += roundi(market.shop_price(pack.card_set.pack_price()) * sealed_markup)
 		else:
 			var box: Box = boxes.pop_at(pick - cards.size() - packs.size())
 			visit.boxes.append(box)
+			bought = box.paid
 			visit.paid += roundi(Box.price_for(market.shop_price(box.card_set.pack_price())) * sealed_markup)
+		if bought:
+			bought_income += visit.paid - before
 	income_since_report += visit.paid
 	visits.append(visit)
 	if visits.size() > MAX_PENDING_VISITS:

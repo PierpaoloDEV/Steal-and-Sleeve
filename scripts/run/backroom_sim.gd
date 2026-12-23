@@ -109,6 +109,7 @@ var _completed: Array[String] = []
 var _market: Market
 var _stats: CityStats
 var _polaroids: Polaroids
+var _achievements: Achievements
 var _fleet: Fleet
 var _shop: YourShopSales
 var _duplicator: Duplicator
@@ -123,12 +124,14 @@ var _line_rate := Balance.shared().line_rate * FINE
 ## al veicolo caricano `fleet`. I Duplicatori lavorano come dice `duplicator`; senza, non
 ## prendono carte. I bracci meccanici sono al tier `arm_tier` (0 = Mk1), e bracci e linee hanno
 ## `overclock` livelli di Overclock. Gli Alimentatori espositori riempiono `shop`. Le carte che escono
-## dalle bustine si segnano in `stats`, e i momenti da fotografare si propongono a `polaroids` (§2.3).
+## dalle bustine si segnano in `stats`, i momenti da fotografare si propongono a `polaroids` (§2.3) e
+## quelli dei traguardi si dicono ad `achievements` (§2.4).
 static func advance(layout: BackroomLayout, deposit: Array[Pack], unpackers: int,
 		speed_tier: int, album: Album = null, filed: Array[Card] = [],
 		completed: Array[String] = [], market: Market = null, fleet: Fleet = null,
 		duplicator: Duplicator = null, arm_tier := 0, overclock := 0,
-		shop: YourShopSales = null, stats: CityStats = null, polaroids: Polaroids = null) -> void:
+		shop: YourShopSales = null, stats: CityStats = null, polaroids: Polaroids = null,
+		achievements: Achievements = null) -> void:
 	if layout.pieces.is_empty():
 		return
 	var sim := BackroomSim.new()
@@ -138,6 +141,7 @@ static func advance(layout: BackroomLayout, deposit: Array[Pack], unpackers: int
 	sim._shop = shop
 	sim._stats = stats
 	sim._polaroids = polaroids
+	sim._achievements = achievements
 	sim._duplicator = duplicator
 	sim._deposit = deposit
 	sim._rate = unpack_rate(speed_tier)
@@ -458,6 +462,10 @@ func _offer(from: Vector2i, cell: Vector2i, goods: Goods) -> bool:
 					else _shop.show_card(goods.card)):
 				_arrive(goods)
 				return true
+			# Il negozio è pieno e la linea si ferma: "Ingorgo".
+			if _achievements != null and _shop != null \
+					and (_shop.has_sealed_shelf() if goods.is_pack() else _shop.is_open()):
+				_achievements.unlock(Achievements.JAM)
 		COLLECTOR_ID:
 			if not piece.goods.is_empty() or not _layout.takes_from(piece, from, cell):
 				return false
@@ -491,6 +499,8 @@ func _file(card: Card) -> void:
 	var was_complete := _album.is_complete(card.card_set)
 	_album.add(card)
 	_filed.append(card)
+	if _achievements != null:
+		_achievements.filed(card)
 	if not was_complete and _album.is_complete(card.card_set):
 		_completed.append(card.card_set.id)
 		if _polaroids != null:
@@ -605,6 +615,8 @@ func _found(pack: Pack, who: Polaroid.Who) -> void:
 		_stats.found(pack.cards, _market.value_factor if _market != null else 1.0)
 	if _polaroids != null:
 		_polaroids.offer_pack(pack, who)
+	if _achievements != null:
+		_achievements.opened(pack)
 
 
 ## Quante carte ci sono in `goods` prima della prima bustina.

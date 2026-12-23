@@ -158,6 +158,8 @@ var _flying := {}
 ## livello valgono.
 var _radar_readings := {}
 var _radar_for := []
+## Quante bustine hai aspirato da ogni scaffale da quando l'Aspiratore è acceso.
+var _swept := {}
 
 
 ## Costruisce il negozio numero `shop_index` del Run e lo tiene allineato alla sua scorta.
@@ -252,6 +254,11 @@ func vacuum_next(player: Player) -> bool:
 	return false
 
 
+## L'Aspiratore si è appena acceso: comincia una passata nuova.
+func start_sweep() -> void:
+	_swept.clear()
+
+
 ## Se tra `from` e `to` non c'è niente: scaffali, muri e persone fermano l'aria.
 func _is_clear(from: Vector3, to: Vector3, player: Player) -> bool:
 	var query := PhysicsRayQueryParameters3D.create(from, to, VisionCone.SIGHT_MASK, [player.get_rid()])
@@ -269,6 +276,11 @@ func _suck_pack(spot: int, player: Player) -> bool:
 		# volte al secondo, si vedrebbe.
 		_clear_spot(spot)
 	EventBus.pack_stolen.emit(index, spot)
+	@warning_ignore("integer_division")
+	var shelf := spot / ShopData.PACKS_PER_SHELF
+	_swept[shelf] = _swept.get(shelf, 0) + 1
+	if _swept[shelf] == mini(ShopData.PACKS_PER_SHELF, _packs.size() - shelf * ShopData.PACKS_PER_SHELF):
+		run.sweep_shelf()
 	return true
 
 
@@ -945,6 +957,7 @@ func _build_clerks() -> void:
 			counter_i += 1
 		clerk.caught.connect(_on_clerk_caught)
 		clerk.brain.became_suspicious.connect(_on_clerk_suspicious.bind(clerk))
+		clerk.brain.got_away.connect(_on_got_away)
 		clerks.append(clerk)
 
 
@@ -1220,6 +1233,12 @@ func _track_player() -> void:
 		EventBus.shop_entered.emit(index)
 	else:
 		EventBus.shop_left.emit(index)
+
+
+## Hai mollato mentre un commesso faceva "Ah!". Se intanto ti ha preso un altro non vale.
+func _on_got_away() -> void:
+	if _catch_left <= 0.0 and alarm_clerk == null and ejection == null:
+		run.slip_away()
 
 
 ## Flagrante (§4.2): la bustina che stavi rubando ti scappa di mano, vola al commesso e torna
