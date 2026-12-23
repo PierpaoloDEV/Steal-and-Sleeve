@@ -115,7 +115,9 @@ func apply() -> void:
 func load_from(cfg: ConfigFile) -> void:
 	reset()
 	for action: String in ACTIONS:
-		var saved: Variant = cfg.get_value(SECTION, action, null)
+		if not cfg.has_section_key(SECTION, action):
+			continue
+		var saved: Variant = cfg.get_value(SECTION, action)
 		if not (saved is PackedStringArray or saved is Array) or saved.size() != inputs(action).size():
 			continue
 		var good := true

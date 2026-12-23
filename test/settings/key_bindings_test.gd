@@ -150,3 +150,12 @@ func test_the_note_and_the_receipt_are_rewritten_when_a_key_changes() -> void:
 	add_child(receipt)
 	Settings.rebind("jump", 0, "key:%d" % KEY_K)
 	assert_str(receipt._hint.text).contains("K")
+
+
+## Nel file ci sono solo i comandi cambiati: quelli che mancano non sono un errore.
+func test_a_file_without_saved_keys_loads_without_errors() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("general", "language", "it")
+	var keys := KeyBindings.new()
+	await assert_error(func() -> void: keys.load_from(cfg)).is_success()
+	assert_bool(keys.is_default()).is_true()
