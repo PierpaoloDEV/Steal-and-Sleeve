@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/npc/visual/clerk_model.tscn" id="1_clerk"]
+[ext_resource type="Material" path="res://assets/materials/plastic_dark.tres" id="2_dark"]
+
+[sub_resource type="StandardMaterial3D" id="Hoodie"]
+albedo_color = Color(0.13, 0.5, 0.53, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Trousers"]
+albedo_color = Color(0.2, 0.22, 0.32, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Wool"]
+albedo_color = Color(0.93, 0.6, 0.16, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="Mesh_Beanie"]
+material = SubResource("Wool")
+radius = 0.31
+height = 0.4
+
+[sub_resource type="CylinderMesh" id="Mesh_Fold"]
+material = SubResource("Wool")
+top_radius = 0.31
+bottom_radius = 0.325
+height = 0.09
+
+[node name="PlayerModel" instance=ExtResource("1_clerk")]
+editor_description = "Il personaggio del giocatore visto da fuori (SPEC §2.3): c'è solo nelle Polaroid. A terra, guarda verso -Z: il modello del commesso con felpa e berretto di lana. Stessi nodi col nome fisso di clerk_model.tscn."
+
+[node name="clerk" parent="Model/armature/Skeleton3D"]
+surface_material_override/2 = SubResource("Hoodie")
+surface_material_override/3 = SubResource("Hoodie")
+surface_material_override/4 = SubResource("Trousers")
+surface_material_override/5 = SubResource("Hoodie")
+
+[node name="Hat" type="BoneAttachment3D" parent="Model/armature/Skeleton3D"]
+bone_name = "head"
+bone_idx = 3
+
+[node name="Beanie" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Hat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+mesh = SubResource("Mesh_Beanie")
+
+[node name="Fold" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Hat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("Mesh_Fold")
+
+[editable path="Model"]

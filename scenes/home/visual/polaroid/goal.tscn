@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/visual/player_model.tscn" id="1_you"]
+
+[node name="Goal" type="Node3D"]
+editor_description = "Polaroid di ogni obiettivo finale: il tuffo nella piscina di carte (SPEC §2.1, §2.3). L'origine è al centro della piscina, a pelo delle carte; la casa è a -X."
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 1.7, 2.8)
+fov = 52
+
+[node name="Look" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0.2)
+
+[node name="You" parent="." instance=ExtResource("1_you")]
+transform = Transform3D(0.46947, 0.81865, -0.33076, 0, 0.37461, 0.92718, 0.88295, -0.43529, 0.17587, 0.9, 2.5, 0.9)
+metadata/gaze = Vector3(35, 0, 0)
+
+[node name="HandL" type="Marker3D" parent="You"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 2.05, -0.1)
+
+[node name="HandR" type="Marker3D" parent="You"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 2.05, -0.1)
+
+[node name="FootL" type="Marker3D" parent="You"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, 0.3)

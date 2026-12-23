@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/npc/visual/clerk_model.tscn" id="1_clerk"]
+[ext_resource type="PackedScene" path="res://scenes/player/visual/player_model.tscn" id="2_you"]
+
+[node name="Unpacker" type="Node3D"]
+editor_description = "Polaroid del primo Sbustatore, tutti e due in posa davanti alla sua scrivania (SPEC §2.3). L'origine è a terra; davanti è +Z."
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1.6, 4.2)
+fov = 42
+
+[node name="Look" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+
+[node name="MachineSpot" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+metadata/machine = "unpacker_desk"
+
+[node name="Unpacker" parent="." instance=ExtResource("1_clerk")]
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, -0.5, 0, 0.9)
+metadata/skin = 3
+
+[node name="HandR" type="Marker3D" parent="Unpacker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.75, -0.2)
+
+[node name="You" parent="." instance=ExtResource("2_you")]
+transform = Transform3D(-0.98481, 0, -0.17365, 0, 1, 0, 0.17365, 0, -0.98481, 0.5, 0, 0.9)
+
+[node name="HandL" type="Marker3D" parent="You"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.75, -0.2)

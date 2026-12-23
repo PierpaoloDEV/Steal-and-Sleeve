@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/polaroid.gdshader" id="1_film"]
+
+[sub_resource type="StandardMaterial3D" id="Paper"]
+albedo_color = Color(0.97, 0.96, 0.93, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="Mesh_Paper"]
+material = SubResource("Paper")
+size = Vector3(0.19, 0.228, 0.002)
+
+[sub_resource type="ShaderMaterial" id="Film"]
+resource_local_to_scene = true
+shader = ExtResource("1_film")
+
+[sub_resource type="QuadMesh" id="Mesh_Photo"]
+size = Vector2(0.168, 0.168)
+
+[sub_resource type="StandardMaterial3D" id="Tack"]
+albedo_color = Color(0.2, 0.42, 0.72, 1)
+roughness = 0.4
+
+[sub_resource type="SphereMesh" id="Mesh_Pin"]
+material = SubResource("Tack")
+radius = 0.009
+height = 0.018
+
+[node name="Polaroid" type="Node3D"]
+editor_description = "Una Polaroid appesa alla Bacheca (SPEC §2.3): l'origine è al centro del foglio, il fronte guarda +Z. L'immagine e la scritta le mette il codice."
+
+[node name="Paper" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_Paper")
+
+[node name="Photo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.019, 0.0015)
+material_override = SubResource("Film")
+cast_shadow = 0
+mesh = SubResource("Mesh_Photo")
+
+[node name="Caption" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0895, 0.0016)
+pixel_size = 0.0004
+modulate = Color(0.13, 0.16, 0.32, 1)
+outline_size = 0
+font_size = 36
+autowrap_mode = 3
+line_spacing = -8.0
+width = 430.0
+
+[node name="Pin" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.106, 0.006)
+mesh = SubResource("Mesh_Pin")
