@@ -1,26 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/pack_face.gd" id="1_pack"]
-
-[sub_resource type="SystemFont" id="SystemFont_0"]
-font_names = PackedStringArray("Bahnschrift", "Segoe UI", "Arial", "sans-serif")
-font_weight = 700
-
-[sub_resource type="SystemFont" id="SystemFont_1"]
-font_names = PackedStringArray("Comic Sans MS", "Comic Neue", "Chalkboard", "sans-serif")
-font_weight = 700
-
-[sub_resource type="SystemFont" id="SystemFont_2"]
-font_names = PackedStringArray("Consolas", "Lucida Console", "Courier New", "monospace")
-font_weight = 700
-
-[sub_resource type="SystemFont" id="SystemFont_3"]
-font_names = PackedStringArray("Georgia", "Times New Roman", "serif")
-font_weight = 700
-
-[sub_resource type="SystemFont" id="SystemFont_4"]
-font_names = PackedStringArray("Segoe Print", "Bradley Hand", "Comic Sans MS", "cursive")
-font_weight = 400
+[ext_resource type="FontVariation" path="res://assets/fonts/card.tres" id="font_card"]
+[ext_resource type="FontVariation" path="res://assets/fonts/pack_comic.tres" id="font_pack_comic"]
+[ext_resource type="FontVariation" path="res://assets/fonts/pack_pixel.tres" id="font_pack_pixel"]
+[ext_resource type="FontVariation" path="res://assets/fonts/pack_museum.tres" id="font_pack_museum"]
+[ext_resource type="FontVariation" path="res://assets/fonts/hand.tres" id="font_hand"]
 
 [node name="PackFace" type="Control"]
 editor_description = "La faccia della bustina di un set, 512×752 (SPEC §7.2): una confezione per stile. CardArt la fotografa una volta per set e la stende sulle due facce della bustina 3D. I nodi con metadata/paint prendono i colori del set."
@@ -823,7 +808,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
 theme_override_constants/outline_size = 14
-theme_override_fonts/font = SubResource("SystemFont_0")
+theme_override_fonts/font = ExtResource("font_card")
 theme_override_font_sizes/font_size = 58
 text = ""
 horizontal_alignment = 1
@@ -839,7 +824,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
 theme_override_constants/outline_size = 12
-theme_override_fonts/font = SubResource("SystemFont_0")
+theme_override_fonts/font = ExtResource("font_card")
 theme_override_font_sizes/font_size = 42
 text = ""
 horizontal_alignment = 1
@@ -855,7 +840,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
 theme_override_constants/outline_size = 10
-theme_override_fonts/font = SubResource("SystemFont_0")
+theme_override_fonts/font = ExtResource("font_card")
 theme_override_font_sizes/font_size = 32
 text = "5 CARTE"
 horizontal_alignment = 1
@@ -925,7 +910,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.29, 1)
 theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
 theme_override_constants/outline_size = 14
-theme_override_fonts/font = SubResource("SystemFont_1")
+theme_override_fonts/font = ExtResource("font_pack_comic")
 theme_override_font_sizes/font_size = 54
 text = ""
 horizontal_alignment = 1
@@ -941,7 +926,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
 theme_override_constants/outline_size = 12
-theme_override_fonts/font = SubResource("SystemFont_1")
+theme_override_fonts/font = ExtResource("font_pack_comic")
 theme_override_font_sizes/font_size = 38
 text = ""
 horizontal_alignment = 1
@@ -967,7 +952,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(0.14, 0.11, 0.17, 1)
 theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
 theme_override_constants/outline_size = 0
-theme_override_fonts/font = SubResource("SystemFont_1")
+theme_override_fonts/font = ExtResource("font_pack_comic")
 theme_override_font_sizes/font_size = 34
 text = "5 CARTE!"
 horizontal_alignment = 1
@@ -1028,7 +1013,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.29, 1)
 theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
 theme_override_constants/outline_size = 10
-theme_override_fonts/font = SubResource("SystemFont_2")
+theme_override_fonts/font = ExtResource("font_pack_pixel")
 theme_override_font_sizes/font_size = 50
 text = ""
 horizontal_alignment = 1
@@ -1044,7 +1029,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
 theme_override_constants/outline_size = 10
-theme_override_fonts/font = SubResource("SystemFont_2")
+theme_override_fonts/font = ExtResource("font_pack_pixel")
 theme_override_font_sizes/font_size = 36
 text = ""
 horizontal_alignment = 1
@@ -1100,7 +1085,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
 theme_override_constants/outline_size = 8
-theme_override_fonts/font = SubResource("SystemFont_2")
+theme_override_fonts/font = ExtResource("font_pack_pixel")
 theme_override_font_sizes/font_size = 30
 text = "5 CARTE"
 horizontal_alignment = 2
@@ -1908,7 +1893,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 0.5)
 theme_override_constants/outline_size = 10
-theme_override_fonts/font = SubResource("SystemFont_0")
+theme_override_fonts/font = ExtResource("font_card")
 theme_override_font_sizes/font_size = 60
 text = ""
 horizontal_alignment = 1
@@ -1925,7 +1910,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 0.5)
 theme_override_constants/outline_size = 10
-theme_override_fonts/font = SubResource("SystemFont_0")
+theme_override_fonts/font = ExtResource("font_card")
 theme_override_font_sizes/font_size = 42
 text = ""
 horizontal_alignment = 1
@@ -1942,7 +1927,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 0.5)
 theme_override_constants/outline_size = 8
-theme_override_fonts/font = SubResource("SystemFont_0")
+theme_override_fonts/font = ExtResource("font_card")
 theme_override_font_sizes/font_size = 26
 text = "5 CARTE"
 horizontal_alignment = 1
@@ -3225,7 +3210,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(0.95, 0.81, 0.42, 1)
 theme_override_colors/font_outline_color = Color(0.23, 0.14, 0.02, 1)
 theme_override_constants/outline_size = 14
-theme_override_fonts/font = SubResource("SystemFont_3")
+theme_override_fonts/font = ExtResource("font_pack_museum")
 theme_override_font_sizes/font_size = 50
 text = ""
 horizontal_alignment = 1
@@ -3241,7 +3226,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.23, 0.14, 0.02, 1)
 theme_override_constants/outline_size = 12
-theme_override_fonts/font = SubResource("SystemFont_3")
+theme_override_fonts/font = ExtResource("font_pack_museum")
 theme_override_font_sizes/font_size = 36
 text = ""
 horizontal_alignment = 1
@@ -3267,7 +3252,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(0.91, 0.54, 0.56, 1)
 theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
 theme_override_constants/outline_size = 0
-theme_override_fonts/font = SubResource("SystemFont_3")
+theme_override_fonts/font = ExtResource("font_pack_museum")
 theme_override_font_sizes/font_size = 48
 text = "V"
 horizontal_alignment = 1
@@ -3283,7 +3268,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(0.95, 0.81, 0.42, 1)
 theme_override_colors/font_outline_color = Color(0.23, 0.14, 0.02, 1)
 theme_override_constants/outline_size = 8
-theme_override_fonts/font = SubResource("SystemFont_3")
+theme_override_fonts/font = ExtResource("font_pack_museum")
 theme_override_font_sizes/font_size = 22
 text = "5 CARTE"
 horizontal_alignment = 1
@@ -3677,7 +3662,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
 theme_override_constants/outline_size = 14
-theme_override_fonts/font = SubResource("SystemFont_4")
+theme_override_fonts/font = ExtResource("font_hand")
 theme_override_font_sizes/font_size = 50
 text = ""
 horizontal_alignment = 1
@@ -3693,7 +3678,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
 theme_override_constants/outline_size = 12
-theme_override_fonts/font = SubResource("SystemFont_4")
+theme_override_fonts/font = ExtResource("font_hand")
 theme_override_font_sizes/font_size = 38
 text = ""
 horizontal_alignment = 1
@@ -3709,7 +3694,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(0.14, 0.11, 0.17, 1)
 theme_override_colors/font_outline_color = Color(0.14, 0.11, 0.17, 1)
 theme_override_constants/outline_size = 0
-theme_override_fonts/font = SubResource("SystemFont_4")
+theme_override_fonts/font = ExtResource("font_hand")
 theme_override_font_sizes/font_size = 38
 text = "5 carte (giuro)"
 horizontal_alignment = 1

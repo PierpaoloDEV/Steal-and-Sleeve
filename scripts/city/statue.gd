@@ -37,7 +37,7 @@ func setup(prestige: Prestige, indoors: Marker3D, sidewalk: Marker3D, street: Ma
 			var monument := _stand(street, MONUMENT_SCENE)
 			_widen(monument.get_node("Pedestal"), clampf(height / PEDESTAL_FITS, 1.0, PEDESTAL_WIDEST))
 			for words: String in ["Words", "WordsBack"]:
-				(monument.get_node("Pedestal/" + words) as Label3D).text = tr("STATUE_PLAQUE")
+				(monument.get_node("Pedestal/" + words) as Label3D).text = "STATUE_PLAQUE"
 			var spot := monument.get_node("Pedestal/StatueSpot") as Marker3D
 			figure.position = spot.position
 			monument.add_child(figure)

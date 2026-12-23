@@ -37,6 +37,7 @@ var _model: CharacterModel
 var _thermometer: StaticBody3D
 var _fill: Node3D
 var _percent: Label3D
+var _price: Label3D
 var _voice: AudioStreamPlayer3D
 var _bubble_left := 0.0
 ## Quanto sono aperte le ante, da 0 a 1.
@@ -51,7 +52,7 @@ func setup(p_run: Run, scene: Node3D) -> void:
 	_fill = scene.get_node("Thermometer/Fill")
 	_percent = scene.get_node("Thermometer/Percent")
 	(scene.get_node("Thermometer/Title") as Label3D).text = CityTheme.of_city(run.city).goal_short_key
-	(scene.get_node("Thermometer/Price") as Label3D).text = Tablet.compact_money(run.villa_price())
+	_price = scene.get_node("Thermometer/Price")
 	agent = StaticBody3D.new()
 	agent.name = "Agent"
 	add_child(agent)
@@ -103,6 +104,7 @@ func sync() -> void:
 	if not owned:
 		_set_fill(run.villa_fraction())
 		_percent.text = Tablet.villa_percent(run)
+		_price.text = Tablet.compact_money(run.villa_price())
 	if (_swing == null or not _swing.is_running()) and _open != (1.0 if owned else 0.0):
 		_set_open(1.0 if owned else 0.0)
 
@@ -124,7 +126,7 @@ func swing(open: bool) -> void:
 ## Alla festa il termometro trabocca: `amount` da 0 (pieno) a 1 (sta per scoppiare).
 func overflow(amount: float) -> void:
 	_set_fill(lerpf(1.0, OVERFLOW, amount))
-	_percent.text = "100%"
+	_percent.text = NumberText.percent("100")
 	_thermometer.scale = Vector3.ONE * (1.0 + 0.05 * amount * absf(sin(amount * 40.0)))
 
 

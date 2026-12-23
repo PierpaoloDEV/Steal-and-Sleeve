@@ -44,6 +44,11 @@ func _ready() -> void:
 		Cartoleria.drop_in([_notebook] + _cards)
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		refresh()
+
+
 ## Riscrive le schede e le voci del quaderno da quello che c'è salvato.
 func refresh() -> void:
 	for slot in range(1, SLOT_COUNT + 1):
@@ -100,8 +105,8 @@ static func play_time_text(seconds: int) -> String:
 static func percent_text(fraction: float) -> String:
 	var tenths := roundi(fraction * 1000.0)
 	if tenths % 10 == 0:
-		return "%d%%" % (tenths / 10)
-	return "%d,%d%%" % [tenths / 10, tenths % 10]
+		return NumberText.percent(str(tenths / 10))
+	return NumberText.percent(NumberText.decimal("%d,%d" % [tenths / 10, tenths % 10]))
 
 
 ## Chiede se cancellare la partita `slot`; sì la cancella.

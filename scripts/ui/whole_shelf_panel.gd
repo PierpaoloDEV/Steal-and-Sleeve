@@ -127,7 +127,7 @@ func _refresh() -> void:
 	var sum := total()
 	_total.text = tr("WHOLE_SHELF_TOTAL") % MoneyText.text(sum)
 	if Perks.counter_discount(run) > 0.0:
-		_total.text += " (−%d%%)" % roundi(Perks.counter_discount(run) * 100.0)
+		_total.text += " (%s)" % NumberText.percent("−%d" % roundi(Perks.counter_discount(run) * 100.0))
 	_buy.disabled = sum <= 0 or sum > run.money
 
 

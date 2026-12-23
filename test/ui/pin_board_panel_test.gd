@@ -112,3 +112,24 @@ func test_polaroids_slide_past_the_credits() -> void:
 	for count in [1, 4, 18]:
 		assert_float(CreditsRoll.photo_start(count - 1, count) + CreditsRoll.PHOTO_SECONDS) \
 				.is_less_equal(CreditsRoll.SECONDS)
+
+
+## Col testo al 150% in una finestra da 1280×720 lo spazio è 853×480 (SPEC §10.2).
+func test_it_stays_inside_a_small_screen() -> void:
+	var stage: Control = auto_free(Control.new())
+	add_child(stage)
+	stage.size = Vector2(853, 480)
+	var panel: PinBoardPanel = auto_free(PinBoardPanel.new())
+	stage.add_child(panel)
+	panel.open(_run, _studio)
+	panel.look_at_photo(_photos[0])
+	for i in 3:
+		await get_tree().process_frame
+	var screen := Rect2(Vector2.ZERO, stage.size)
+	for id in ["Board", "Box"]:
+		var part := panel.find_child(id, true, false) as Control
+		assert_bool(screen.encloses(part.get_global_transform() * Rect2(Vector2.ZERO, part.size))) \
+				.override_failure_message(id).is_true()
+	var big := panel.find_child("Big", true, false) as Control
+	assert_float(big.size.y).is_less(480.0)
+	assert_float(big.position.y).is_greater(0.0)

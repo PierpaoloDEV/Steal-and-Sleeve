@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
 [ext_resource type="Material" path="res://assets/materials/wood_light.tres" id="1_skdtd"]
 [ext_resource type="Material" path="res://assets/materials/paper_white.tres" id="2_ua3f1"]
 
@@ -38,6 +39,8 @@ modulate = Color(0.2, 0.17, 0.14, 1)
 text = "GUEST_CLERK"
 font_size = 44
 outline_size = 0
+script = ExtResource("fitted_sign")
+max_width = 0.66
 
 [node name="FigureSpot" type="Marker3D" parent="." unique_id=672753308]
 editor_description = "Dove poggia la sagoma, che guarda -Z."

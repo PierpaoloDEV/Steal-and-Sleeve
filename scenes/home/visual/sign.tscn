@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yys3w"]
 albedo_color = Color(0.96, 0.93, 0.85, 1)
 
@@ -29,6 +31,8 @@ pixel_size = 0.004
 double_sided = false
 font_size = 56
 outline_size = 0
+script = ExtResource("fitted_sign")
+max_width = 0.74
 
 [node name="Outside" type="Label3D" parent="." unique_id=252494939]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -0.278)
@@ -36,3 +40,5 @@ pixel_size = 0.004
 double_sided = false
 font_size = 56
 outline_size = 0
+script = ExtResource("fitted_sign")
+max_width = 0.74

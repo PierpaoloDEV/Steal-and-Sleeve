@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qt12s"]
 albedo_color = Color(0.45, 0.33, 0.22, 1)
 
@@ -39,3 +41,5 @@ modulate = Color(0.78, 0.13, 0.11, 1)
 text = "FOR_RENT"
 font_size = 64
 outline_size = 0
+script = ExtResource("fitted_sign")
+max_width = 1.5

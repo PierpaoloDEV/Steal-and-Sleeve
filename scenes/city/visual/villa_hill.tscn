@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/villa/slope.res" id="1_5duww"]
 [ext_resource type="Shape3D" path="res://assets/meshes/villa/slope_shape.res" id="2_nmkat"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/villa/driveway.res" id="3_vf5xu"]
@@ -366,6 +367,8 @@ modulate = Color(0.75, 0.12, 0.1, 1)
 text = "VILLA_FOR_SALE"
 font_size = 200
 outline_size = 0
+script = ExtResource("fitted_sign")
+max_width = 6.3
 
 [node name="Garden" type="Node3D" parent="." unique_id=542597699]
 

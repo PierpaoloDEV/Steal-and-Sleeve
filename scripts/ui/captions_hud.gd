@@ -154,7 +154,7 @@ static func _rank(heard: Heard) -> int:
 
 
 func _text(heard: Heard) -> String:
-	return "%s: %s" % [tr(heard.key), heard.words] if heard.is_voice() else tr(heard.key)
+	return tr("CAPTION_VOICE") % [tr(heard.key), heard.words] if heard.is_voice() else tr(heard.key)
 
 
 ## La freccia verso `point` per chi guarda come `view`: davanti, a destra, dietro o a sinistra.

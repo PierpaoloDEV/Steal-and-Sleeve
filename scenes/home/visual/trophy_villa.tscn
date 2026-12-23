@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
 [ext_resource type="Material" path="res://assets/materials/wood_light.tres" id="1_ayl06"]
 [ext_resource type="Material" path="res://assets/materials/metal_gold.tres" id="2_5wy2t"]
 [ext_resource type="Material" path="res://assets/materials/plastic_leaf.tres" id="3_rara8"]
@@ -60,6 +61,8 @@ pixel_size = 0.0006
 modulate = Color(0.2, 0.13, 0.05, 1)
 font_size = 40
 outline_size = 0
+script = ExtResource("fitted_sign")
+max_width = 0.29
 
 [node name="Hill" type="MeshInstance3D" parent="." unique_id=63629765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -0.01)

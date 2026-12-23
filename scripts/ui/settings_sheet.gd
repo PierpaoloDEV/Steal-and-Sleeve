@@ -90,6 +90,26 @@ func show_tab(tab: String) -> void:
 		tab_button.add_theme_stylebox_override("pressed", _post_it(on, true))
 
 
+## Cambiata la lingua, le voci si riscrivono: scelte e numeri non si traducono da soli.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_rewrite_tab.call_deferred()
+
+
+func _rewrite_tab() -> void:
+	var focused := get_viewport().gui_get_focus_owner() if is_inside_tree() else null
+	var key := focused.name if focused != null and focused.get_parent() == _rows else &""
+	var scrolled := _scroll.scroll_vertical
+	show_tab(_tab)
+	if key != &"" and control(key) != null:
+		control(key).grab_focus()
+	# La lunghezza delle righe nuove si sa solo dopo l'impaginazione.
+	if not is_inside_tree():
+		return
+	await get_tree().process_frame
+	_scroll.scroll_vertical = scrolled
+
+
 ## Il controllo della voce `key` nella scheda aperta; null se non c'è.
 func control(key: String) -> Control:
 	return _rows.get_node_or_null(key) as Control
@@ -148,8 +168,8 @@ static func value_text(key: String, value: Variant) -> String:
 		"fov":
 			return "%d°" % value
 		"mouse_sensitivity":
-			return ("×%.2f" % value).replace(".", ",")
-	return "%d%%" % roundi(float(value) * 100.0)
+			return "×" + NumberText.decimal("%.2f" % value)
+	return NumberText.percent(str(roundi(float(value) * 100.0)))
 
 
 func _choice_text(key: String, choice: Variant) -> String:

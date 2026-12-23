@@ -14,6 +14,7 @@ const COLUMNS := 4
 const PRINT_WIDTH := 142.0
 const BOX_PRINT_WIDTH := 112.0
 const ZOOM_WIDTH := 470.0
+const ZOOM_MARGIN := 18.0
 const GAP := 16
 const CORK := Color(0.71, 0.53, 0.34)
 const WOOD := Color(0.42, 0.29, 0.2)
@@ -87,7 +88,9 @@ func put_away(photo: Polaroid, other: Polaroid = null) -> void:
 ## Ingrandisce `photo`.
 func look_at_photo(photo: Polaroid) -> void:
 	put_down()
-	var big := PolaroidPrint.of(photo, studio, ZOOM_WIDTH)
+	# Con l'interfaccia ingrandita (§10.2) la foto si ferma a quanto è alto lo schermo.
+	var room := (_zoom.size.y - ZOOM_MARGIN * 2.0) / PolaroidPrint.RATIO
+	var big := PolaroidPrint.of(photo, studio, clampf(room, PRINT_WIDTH, ZOOM_WIDTH))
 	big.name = "Big"
 	big.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_zoom.add_child(big)
@@ -268,6 +271,7 @@ func _build() -> void:
 	_hint = Cartoleria.ink_label(18)
 	_hint.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	note.add_child(_hint)
+	UiFit.keep_inside(center, column)
 	_zoom = ColorRect.new()
 	_zoom.name = "Zoom"
 	(_zoom as ColorRect).color = VEIL

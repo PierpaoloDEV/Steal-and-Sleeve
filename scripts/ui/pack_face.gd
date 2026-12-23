@@ -86,11 +86,14 @@ static func _paint(node: Node, color: Color) -> void:
 ## Mette `text` in `label` rimpicciolendo il carattere finché ci sta in larghezza.
 static func _set_text(label: Label, text: String) -> void:
 	label.text = text
-	if label.autowrap_mode != TextServer.AUTOWRAP_OFF:
-		return  # va a capo da sola (lo scoppio del Fumetto)
+	# Lo scoppio del Fumetto va a capo da solo: ci deve stare la parola più larga, dentro le punte.
+	var wraps := label.autowrap_mode != TextServer.AUTOWRAP_OFF
+	var room := label.size.x - (16.0 if wraps else 0.0)
+	var parts := text.split(" ") if wraps else PackedStringArray([text])
 	var font := label.get_theme_font("font")
 	var size: int = label.get_meta("font_size", label.get_theme_font_size("font_size"))
 	label.set_meta("font_size", size)
-	while size > 12 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > label.size.x:
-		size -= 1
+	for part in parts:
+		while size > 12 and font.get_string_size(part, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > room:
+			size -= 1
 	label.add_theme_font_size_override("font_size", size)

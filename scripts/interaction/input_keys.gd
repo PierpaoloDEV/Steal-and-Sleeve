@@ -6,15 +6,16 @@ extends RefCounted
 ## I tasti che non hanno un nome uguale in tutte le lingue: la loro chiave di traduzione.
 const NAMED := {
 	KEY_SPACE: "KEYCAP_SPACE", KEY_SHIFT: "KEYCAP_SHIFT", KEY_CTRL: "KEYCAP_CTRL",
-	KEY_ENTER: "KEYCAP_ENTER",
+	KEY_ENTER: "KEYCAP_ENTER", KEY_ESCAPE: "KEYCAP_ESCAPE", KEY_BACKSPACE: "KEYCAP_BACKSPACE",
+	KEY_DELETE: "KEYCAP_DELETE", KEY_INSERT: "KEYCAP_INSERT", KEY_HOME: "KEYCAP_HOME", KEY_END: "KEYCAP_END",
+	KEY_PAGEUP: "KEYCAP_PAGEUP", KEY_PAGEDOWN: "KEYCAP_PAGEDOWN", KEY_CAPSLOCK: "KEYCAP_CAPSLOCK",
+	KEY_UP: "KEYCAP_UP", KEY_DOWN: "KEYCAP_DOWN", KEY_LEFT: "KEYCAP_LEFT", KEY_RIGHT: "KEYCAP_RIGHT",
 }
 const MOUSE_NAMES := {
 	MOUSE_BUTTON_LEFT: "KEYCAP_MOUSE_LEFT", MOUSE_BUTTON_RIGHT: "KEYCAP_MOUSE_RIGHT",
 	MOUSE_BUTTON_MIDDLE: "KEYCAP_MOUSE_MIDDLE", MOUSE_BUTTON_XBUTTON1: "KEYCAP_MOUSE_4",
 	MOUSE_BUTTON_XBUTTON2: "KEYCAP_MOUSE_5",
-}
-const SHORT := {
-	KEY_ESCAPE: "Esc", KEY_LEFT: "←", KEY_UP: "↑", KEY_RIGHT: "→", KEY_DOWN: "↓",
+	MOUSE_BUTTON_WHEEL_UP: "KEYCAP_WHEEL_UP", MOUSE_BUTTON_WHEEL_DOWN: "KEYCAP_WHEEL_DOWN",
 }
 
 
@@ -35,7 +36,9 @@ static func event_label(event: InputEvent) -> String:
 		return _key_label(event)
 	if event is InputEventMouseButton:
 		var button := (event as InputEventMouseButton).button_index
-		return TranslationServer.translate(MOUSE_NAMES[button]) if MOUSE_NAMES.has(button) else event.as_text()
+		if MOUSE_NAMES.has(button):
+			return TranslationServer.translate(MOUSE_NAMES[button])
+		return TranslationServer.translate("KEYCAP_MOUSE_OTHER") % button
 	return ""
 
 
@@ -50,4 +53,4 @@ static func _key_label(event: InputEventKey) -> String:
 			key = event.physical_keycode
 	if NAMED.has(key):
 		return TranslationServer.translate(NAMED[key])
-	return SHORT[key] if SHORT.has(key) else OS.get_keycode_string(key)
+	return OS.get_keycode_string(key)

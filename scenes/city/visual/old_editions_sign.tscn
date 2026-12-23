@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_old1"]
 albedo_color = Color(0.36, 0.25, 0.47, 1)
 
@@ -20,3 +22,5 @@ modulate = Color(1, 0.92, 0.6, 1)
 text = "OLD_EDITIONS"
 font_size = 40
 outline_size = 0
+script = ExtResource("fitted_sign")
+max_width = 1.09

@@ -11,6 +11,8 @@ var _note: PanelContainer
 var _key: Label
 var _verb: Label
 var _bar: ProgressBar
+## L'oggetto mirato, per riscriverne il prompt se cambia la lingua.
+var _target: Interactable
 var _crosshair: Control
 
 
@@ -24,6 +26,7 @@ func _ready() -> void:
 
 ## Mostra il prompt di `interactable`, o lo nasconde se è null.
 func show_for(interactable: Interactable) -> void:
+	_target = interactable
 	show_progress(0.0)
 	_note.visible = interactable != null
 	_show_crosshair()
@@ -32,6 +35,11 @@ func show_for(interactable: Interactable) -> void:
 	_key.text = interactable.key_label()
 	_verb.text = interactable.verb()
 	_place_note.call_deferred()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready() and is_instance_valid(_target):
+		show_for(_target)
 
 
 ## Riempie la barra sotto il verbo, da 0 (nascosta) a 1.

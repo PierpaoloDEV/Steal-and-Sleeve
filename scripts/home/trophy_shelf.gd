@@ -17,6 +17,8 @@ var run: Run
 var frames: Array[StaticBody3D] = []
 
 var _shelves: Array[Node3D] = []
+## La targhetta di ogni trofeo, nell'ordine dei Rogiti.
+var _plates: Array[FittedSign] = []
 
 
 func setup(p_run: Run) -> void:
@@ -40,6 +42,17 @@ func shelf_count() -> int:
 	return _shelves.size()
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED:
+		for index in _plates.size():
+			_write_plate(index)
+
+
+func _write_plate(index: int) -> void:
+	var deed := run.deeds[index]
+	_plates[index].show_text(tr("TROPHY_PLATE") % [deed.city_name(), deed.day])
+
+
 func _add_shelf() -> void:
 	var shelf: Node3D = SHELF_SCENE.instantiate()
 	shelf.name = "Shelf%d" % _shelves.size()
@@ -57,7 +70,8 @@ func _add(deed: Deed) -> void:
 	var trophy: Node3D = (load(CityTheme.of_city(deed.city).trophy) as PackedScene).instantiate()
 	trophy.name = "Trophy%d" % index
 	(shelf.get_node("TrophySpot%d" % (index % PER_SHELF)) as Marker3D).add_child(trophy)
-	(trophy.get_node("Words") as Label3D).text = tr("TROPHY_PLATE") % [deed.city_name(), deed.day]
+	_plates.append(trophy.get_node("Words") as FittedSign)
+	_write_plate(index)
 	var frame: StaticBody3D = FRAME_SCENE.instantiate()
 	frame.name = "Deed%d" % index
 	(shelf.get_node("FrameSpot%d" % (index % PER_SHELF)) as Marker3D).add_child(frame)

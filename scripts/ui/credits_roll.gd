@@ -18,7 +18,8 @@ const LINES: Array[Array] = [
 	["GUEST_GUARD", 30], ["GUEST_CUSTOMER", 30], ["GUEST_RICH", 30], ["GUEST_INFLUENCER", 30],
 	["GUEST_HOODED", 30], ["GUEST_THIEF", 30], ["GUEST_COURIER", 30], ["GUEST_AGENT", 30], ["", 40],
 	["CREDITS_MADE_WITH", 24], ["Godot Engine", 30], ["Blender", 30], ["gdUnit4", 30], ["", 40],
-	["CREDITS_FONTS", 24], ["Courier Prime", 30], ["Noto Sans Symbols 2", 30], ["", 40],
+	["CREDITS_FONTS", 24], ["Patrick Hand", 30], ["Courier Prime", 30], ["Barlow", 30],
+	["Comic Neue", 30], ["Pixelify Sans", 30], ["Gelasio", 30], ["Noto Sans Symbols 2", 30], ["", 40],
 	["CREDITS_JOKE", 26], ["", 40],
 	["CREDITS_THANKS", 40],
 ]

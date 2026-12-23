@@ -20,24 +20,16 @@ const GAIN_GREEN := Color(0.18, 0.54, 0.24)
 const RULE_BLUE := Color(0.45, 0.6, 0.85, 0.35)
 const MARGIN_RED := Color(0.85, 0.3, 0.3, 0.45)
 
-## I caratteri a mano già presenti sul sistema, in ordine di preferenza. Quelli veri, con
-## licenza libera e tutte le lettere delle 6 lingue, arrivano col ticket delle lingue (§11):
-## basterà cambiarli qui.
-const HAND_FONTS: PackedStringArray = ["Segoe Print", "Comic Sans MS", "Chalkboard SE", "Noteworthy",
-		"Comic Neue", "sans-serif"]
+## Il carattere a mano: Patrick Hand (OFL) coi simboli di Noto come riserva; ha tutte le lettere
+## delle 6 lingue (§11).
+const HAND_FONT := preload("res://assets/fonts/hand.tres")
 
-static var _hand: Font
 static var _theme: Theme
 
 
 ## Il carattere scritto a mano.
 static func hand_font() -> Font:
-	if _hand == null:
-		var font := SystemFont.new()
-		font.font_names = HAND_FONTS
-		font.font_weight = 700
-		_hand = font
-	return _hand
+	return HAND_FONT
 
 
 ## Un foglietto di carta (crema, se non si dice altro) con l'ombra; `margin` è lo spazio dal
