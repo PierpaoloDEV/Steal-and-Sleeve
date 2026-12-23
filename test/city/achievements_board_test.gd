@@ -55,16 +55,16 @@ func test_an_unlock_is_announced_and_written_in_coloured_chalk() -> void:
 	assert_that(_board._row(0).modulate).is_equal(AchievementsPanel.CHALK)
 
 
-## Chiudono i negozi mentre la guardi: arriva il resoconto, e il giocatore è suo.
-func test_closing_time_puts_it_away_for_the_report() -> void:
+## Chiudono i negozi mentre la guardi: si mette via, e la sera comincia da libero.
+func test_closing_time_puts_it_away() -> void:
 	_player.global_position = _board.global_position + Vector3(0, -1.0, 1.0)
 	_board.open_for(_player)
 	_run.close_shops()
 	await _frames(3)
 	assert_bool(_board.is_open()).is_false()
 	assert_bool(_run.is_evening()).is_true()
-	assert_bool(_city.receipt.visible).is_true()
-	assert_bool(_player.locked).is_true()
+	assert_bool(_city.receipt.visible).is_false()
+	assert_bool(_player.locked).is_false()
 
 
 func test_it_does_not_overlap_the_displays_or_the_trophies() -> void:

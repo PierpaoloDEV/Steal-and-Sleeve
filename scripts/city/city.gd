@@ -14,8 +14,8 @@ extends Node3D
 ## libero più vicino al posto del cartello, uno potenziato viene rifatto più grande (§3.1, §9.4).
 ## Commessi attivi solo nel negozio dove sei e in quelli accanto (`ACTIVE_SPAN`).
 ## Segue il ciclo della giornata del Run (§2, §3.2): campanella, chiusura, rientro nel tuo
-## negozio o ritorno a casa a tempo scaduto, asta illegale, resoconto serale, luce del giorno e della sera,
-## conferma del Cartello.
+## negozio o ritorno a casa a tempo scaduto, asta illegale, luce del giorno e della sera,
+## conferma del Cartello e scontrino del resoconto prima della giornata dopo.
 ## In fondo, di sera, l'agente al cancello vende la villa (`VillaGate`): da lì la festa
 ## (`VillaFinale`), il Rogito, i titoli di coda e la scelta (§2.1). Dopo, il cancello resta aperto e
 ## vialetto e villa si visitano a piedi.
@@ -113,7 +113,7 @@ var hardware: HardwareStore
 ## La domanda "Apri il negozio e inizia la giornata?", aperta quando giri il Cartello, o la
 ## conferma della partenza del veicolo (§5.2).
 var confirm: ConfirmNote
-## Lo scontrino del resoconto serale (§5.5), stampato a inizio sera.
+## Lo scontrino del resoconto serale (§5.5), stampato girando il Cartello.
 var receipt: DayReceipt
 ## L'avviso "Set completato" (§7.4), che non ferma il gioco.
 var set_notice: SetCompletedNotice
@@ -305,7 +305,7 @@ func _watch_day() -> void:
 	if run.phase == Run.Phase.CLOSING and player != null and your_shop.contains(player.global_position):
 		run.arrive_home()
 	if run.phase != _seen_phase or run.day != _seen_day:
-		# Guardata di giorno, la Lavagnetta lascia il posto al resoconto.
+		# Guardata di giorno, la Lavagnetta lascia il posto alla sera.
 		your_shop.achievements_board.close()
 		var first := _seen_phase == -1
 		var was := _seen_phase
@@ -314,7 +314,7 @@ func _watch_day() -> void:
 		_seen_bell = run.bell_rung
 		_apply_light()
 		if first:
-			# Un'asta o un resoconto lasciati a metà si ritrovano al rientro (§5.4, §5.5).
+			# Un'asta o un finale lasciati a metà si ritrovano al rientro (§5.4, §2.1).
 			if run.phase == Run.Phase.EVENING:
 				_open_evening()
 			return
@@ -390,8 +390,7 @@ func _on_confirm_answered(yes: bool) -> void:
 		return
 	match _asking:
 		Asking.OPEN_SHOP:
-			run.open_shop()
-			_watch_day()
+			_end_evening()
 		Asking.DEPART:
 			var earned := run.depart_vehicle(_departing)
 			if earned > 0:
@@ -411,7 +410,7 @@ func _bring_home(player: Player) -> void:
 	tween.tween_callback(_open_evening)
 	tween.tween_property(_fade, "color:a", 0.0, 0.5)
 	tween.tween_callback(func() -> void:
-		if not receipt.visible and not your_shop.auction_stage.is_playing():
+		if not your_shop.auction_stage.is_playing():
 			player.unlock())
 	# Il salvataggio di inizio sera ti trovava ancora in strada: ora sei a casa.
 	tween.tween_callback(SaveSystem.save_now)
@@ -424,13 +423,12 @@ func _put_home(player: Player) -> void:
 	player.face(spot + Vector3(0, Player.STAND_EYES, -1.0))
 
 
-## La sera si apre con l'asta illegale, se stasera c'è (§5.4), e poi col resoconto.
+## La sera si apre con l'asta illegale, se stasera c'è (§5.4); se no sei subito libero di muoverti.
 func _open_evening() -> void:
 	if run.finale_pending:
 		_resume_finale()
 		return
 	if run.auction == null:
-		_show_report()
 		return
 	var player := _find_player()
 	if player != null:
@@ -438,39 +436,46 @@ func _open_evening() -> void:
 	your_shop.play_auction()
 
 
-## Gli incappucciati hanno pagato: i soldi in cassa, si salva e si stampa lo scontrino.
+## Gli incappucciati hanno pagato: i soldi in cassa, si salva e la sera è tua.
 func _on_auction_finished() -> void:
 	var paid := run.close_auction()
 	if paid > 0:
 		EventBus.auction_sold.emit(paid)
 	SaveSystem.save_now()
-	if run.report != null:
-		_show_report()
-		return
 	var player := _find_player()
 	if player != null:
 		player.unlock()
 
 
-## A inizio sera lo scontrino del resoconto (§5.5): il giocatore resta fermo finché non lo
-## strappa. Senza un resoconto da leggere non fa niente.
-func _show_report() -> void:
-	if run.report == null or receipt.visible:
+## La sera è finita: prima della giornata dopo si legge lo scontrino del resoconto (§5.5), con gli
+## incassi di stasera, e il giocatore resta fermo finché non lo strappa. Fino ad allora è ancora
+## sera. Senza un resoconto da leggere la giornata comincia subito.
+func _end_evening() -> void:
+	if receipt.visible:
+		return
+	if run.report == null:
+		_start_next_day()
 		return
 	var player := _find_player()
 	if player != null:
 		player.lock()
+	run.update_report()
 	receipt.show_report(run.report)
 
 
-## Lo scontrino è strappato: il resoconto è letto e sei libero di muoverti, di sera.
-func _on_receipt_torn() -> void:
-	run.close_report()
+## Lo scontrino è strappato: comincia la giornata dopo, che si salva da sola (§12.5). Se si
+## continua dopo il finale ci si sveglia nel proprio negozio, dal nero.
+func _start_next_day() -> void:
+	if run.finale_pending:
+		run.continue_in_city()
+		_fade.color.a = 1.0
+		create_tween().tween_property(_fade, "color:a", 0.0, 0.8)
+	else:
+		run.open_shop()
 	var player := _find_player()
 	if player != null:
 		player.unlock()
-	# Salvato subito, così ricaricando lo scontrino strappato non ricompare.
-	SaveSystem.save_now()
+	_watch_day()
 
 
 func _ring_bell() -> void:
@@ -529,19 +534,15 @@ func _on_credits_finished() -> void:
 	deed_sheet.show_deed(run.deeds.back(), DeedSheet.Mode.CHOICE, true)
 
 
-## "Continua in questa città": ti svegli la mattina dopo nel tuo negozio, un giorno normale.
+## "Continua in questa città": nel tuo negozio si legge lo scontrino dell'ultima giornata, poi ti
+## svegli la mattina dopo, un giorno normale.
 func _continue_in_city() -> void:
 	if not run.finale_pending:
 		return
 	deed_sheet.close()
 	finale.clear()
-	var player := _find_player()
-	_put_home(player)
-	run.continue_in_city()
-	player.unlock()
-	_fade.color.a = 1.0
-	create_tween().tween_property(_fade, "color:a", 0.0, 0.8)
-	_watch_day()
+	_put_home(_find_player())
+	_end_evening()
 
 
 ## "Cambia città": i quattro fogli. Dal Rogito, che intanto si mette via, o dall'agente di sera.
@@ -647,7 +648,7 @@ func _build_day_cycle() -> void:
 	receipt = DayReceipt.new()
 	receipt.name = "Receipt"
 	hud.add_child(receipt)
-	receipt.torn.connect(_on_receipt_torn)
+	receipt.torn.connect(_start_next_day)
 	set_notice = SetCompletedNotice.new()
 	set_notice.name = "SetNotice"
 	hud.add_child(set_notice)

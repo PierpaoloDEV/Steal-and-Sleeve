@@ -1,13 +1,13 @@
 class_name AuctionStage
 extends Node3D
-## La scena dell'asta illegale (SPEC §5.4), nello spazio del tuo negozio: a fine giornata, prima
-## del resoconto, tre incappucciati bussano, entrano e si contendono al bancone la carta più cara
+## La scena dell'asta illegale (SPEC §5.4), nello spazio del tuo negozio: a inizio sera, prima
+## di tutto il resto, tre incappucciati bussano, entrano e si contendono al bancone la carta più cara
 ## che avevi in mostra. Recita un `IllegalAuction` già deciso e non tocca il Run.
 ## Si guarda da una camera sua (`AuctionViewSpot`); il giocatore non decide niente, ma con Spazio
 ## (o un clic) la scena va `FAST` volte più svelta. All'ultimo rilancio esce `finished`: chi ha
-## vinto si porta via la carta mentre si stampa lo scontrino.
+## vinto si porta via la carta mentre tu sei già libero di muoverti.
 
-## L'asta è finita e la camera è tornata al giocatore: si può pagare e stampare il resoconto.
+## L'asta è finita e la camera è tornata al giocatore: si può pagare e la sera continua.
 signal finished
 
 enum Phase { IDLE, KNOCK, ENTER, OPENING, BIDDING, SOLD, LEAVING }

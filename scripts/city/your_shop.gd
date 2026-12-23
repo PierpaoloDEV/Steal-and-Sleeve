@@ -19,7 +19,7 @@ extends Node3D
 ##   attaccato al muro di fondo; banco e leggio stanno contro il muro di mezzo e restano dove sono.
 ## - Il **locale che vende** (§5.4, `YourShopFloor`): gli espositori del livello del negozio, lo
 ##   Scaffale sigillati, il tuo commesso al bancone e i clienti che entrano a comprare.
-## - L'**asta illegale** (§5.4, `AuctionStage`): certe sere, prima del resoconto, tre incappucciati
+## - L'**asta illegale** (§5.4, `AuctionStage`): certe sere, appena comincia, tre incappucciati
 ##   si contendono al bancone la carta più cara rimasta in mostra.
 ## - La **Mensola dei trofei** (§2.1, `TrophyShelf`), sul muro di mezzo dietro il bancone: modellini
 ##   e Rogiti incorniciati degli obiettivi finali.

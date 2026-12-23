@@ -1,6 +1,5 @@
 extends GdUnitTestSuite
-## La scena dell'asta illegale in città (SPEC §5.4, §12.5): si apre da sola a inizio sera prima
-## dello scontrino, i tre arrivano al bancone, i prezzi salgono, Spazio la velocizza, i soldi
+## La scena dell'asta illegale in città (SPEC §5.4, §12.5): si apre da sola a inizio sera, i tre arrivano al bancone, i prezzi salgono, Spazio la velocizza, i soldi
 ## arrivano alla fine; interrotta, al rientro ricomincia.
 
 const CITY := "res://scenes/city/city.tscn"
@@ -61,7 +60,7 @@ func _until(phase: AuctionStage.Phase) -> void:
 	fail("la scena non arriva alla fase %d" % phase)
 
 
-func test_the_auction_comes_before_the_receipt() -> void:
+func test_the_auction_opens_the_evening() -> void:
 	await _load()
 	assert_bool(_stage.is_playing()).is_true()
 	assert_bool(_city.receipt.visible).is_false()
@@ -101,7 +100,7 @@ func test_the_sheet_lands_centered_on_the_right() -> void:
 	assert_float(sheet.end.x).is_equal_approx(screen.x - 36.0, 1.0)
 
 
-func test_at_the_end_the_money_comes_and_the_receipt_prints() -> void:
+func test_at_the_end_the_money_comes_and_the_evening_is_yours() -> void:
 	await _load()
 	var sold: Array[int] = []
 	var listen := func(income: int) -> void: sold.append(income)
@@ -114,12 +113,15 @@ func test_at_the_end_the_money_comes_and_the_receipt_prints() -> void:
 	assert_object(_run.auction).is_null()
 	assert_bool(_stage.panel.visible).is_false()
 	assert_object(_player.get_viewport().get_camera_3d()).is_not_same(_stage.get_node("Camera"))
-	assert_bool(_city.receipt.visible).is_true()
-	assert_bool(_player.locked).is_true()
+	assert_bool(_city.receipt.visible).is_false()
+	assert_bool(_player.locked).is_false()
+	# L'incasso è sullo scontrino che si legge girando il Cartello.
+	(_city.your_shop.open_sign.get_node("Interactable") as Interactable).interact(_player)
+	_city.confirm.answer(true)
 	_city.receipt.print_all()
 	assert_array(_city.receipt.shown_lines()).contains(
 			["Asta illegale  " + MoneyText.text(19_531)])
-	# Gli incappucciati escono da soli mentre si stampa.
+	# Gli incappucciati escono da soli.
 	_until(AuctionStage.Phase.IDLE)
 	assert_array(_stage.bidders).is_empty()
 
@@ -145,14 +147,15 @@ func test_an_interrupted_auction_plays_again_on_return() -> void:
 	assert_int(_stage.phase).is_equal(AuctionStage.Phase.KNOCK)
 	_until(AuctionStage.Phase.LEAVING)
 	assert_int(_run.money).is_equal(19_531)
-	assert_bool(_city.receipt.visible).is_true()
+	assert_bool(_player.locked).is_false()
 
 
-func test_without_an_auction_the_receipt_comes_at_once() -> void:
+func test_without_an_auction_you_are_free_at_once() -> void:
 	_run = Run.new_game(5)
 	_run.close_shops()
 	_run.arrive_home()
 	Game.start(_run)
 	await _open()
 	assert_bool(_stage.is_playing()).is_false()
-	assert_bool(_city.receipt.visible).is_true()
+	assert_bool(_city.receipt.visible).is_false()
+	assert_bool(_player.locked).is_false()

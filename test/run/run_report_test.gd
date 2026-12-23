@@ -1,6 +1,7 @@
 extends GdUnitTestSuite
 ## Il resoconto serale nel Run (SPEC §5.5): fatto a inizio sera con bottino, speso al
-## bancone e cacciate della giornata, record personali, tenuto finché non viene strappato.
+## bancone e cacciate della giornata, messo in pari con gli incassi della sera quando si legge,
+## record personali, tenuto finché non viene strappato.
 
 
 func _ticks(run: Run, count: int) -> void:
@@ -134,3 +135,56 @@ func test_equalling_the_record_is_not_a_record() -> void:
 	_bring_home(run, 5)
 	_end_day_at_home(run)
 	assert_int(run.report.packs_record_before).is_equal(DayReport.NO_RECORD)
+
+
+func test_the_income_of_the_evening_goes_in_tonights_report_once() -> void:
+	var run := Run.new_game()
+	_end_day_at_home(run)
+	run.vehicle_income_since_report = 500
+	run.sets_completed_since_report.append("CON")
+	run.update_report()
+	assert_int(run.report.vehicle_income).is_equal(500)
+	assert_array(run.report.sets_completed).contains_exactly(["CON"])
+	# Riletto dopo essere usciti, o richiamato, non conta due volte; quello che arriva dopo si aggiunge.
+	run = Run.from_dict(JSON.parse_string(JSON.stringify(run.to_dict())))
+	run.update_report()
+	assert_int(run.report.vehicle_income).is_equal(500)
+	run.vehicle_income_since_report = 200
+	run.update_report()
+	assert_int(run.report.total()).is_equal(700)
+	_next_day(run)
+	assert_int(run.best_day_total).is_equal(700)
+	_end_day_at_home(run)
+	assert_int(run.report.vehicle_income).is_equal(0)
+	assert_array(run.report.sets_completed).is_empty()
+
+
+## Un veicolo venduto da solo mentre leggi lo scontrino non si perde: entra in quello di domani.
+func test_what_is_sold_while_reading_waits_for_the_next_report() -> void:
+	var run := Run.new_game()
+	_end_day_at_home(run)
+	run.update_report()
+	run.vehicle_income_since_report = 300
+	run.open_shop()
+	assert_object(run.report).is_null()
+	_end_day_at_home(run)
+	assert_int(run.report.vehicle_income).is_equal(300)
+
+
+func test_the_total_record_is_the_one_before_today() -> void:
+	var run := Run.new_game()
+	_end_day_at_home(run)
+	run.vehicle_income_since_report = 100
+	run.update_report()
+	# La prima giornata non batte niente, neanche se si vende ancora dopo averla letta.
+	run.vehicle_income_since_report = 100
+	run.update_report()
+	assert_int(run.report.total_record_before).is_equal(DayReport.NO_RECORD)
+	_next_day(run)
+	_end_day_at_home(run)
+	for income in [250, 50]:
+		run.vehicle_income_since_report = income
+		run.update_report()
+		assert_int(run.report.total_record_before).is_equal(200)
+	_next_day(run)
+	assert_int(run.best_day_total).is_equal(300)

@@ -103,7 +103,8 @@ var tray: Array[Card] = []
 var bundle: Array[Card] = []
 ## L'Album (§7.4): le carte messe, varianti comprese. Ci restano per sempre.
 var album := Album.new()
-## I set completati nell'album dopo l'ultimo resoconto, come id: entrano nel prossimo (§5.5).
+## I set completati nell'album da quando il resoconto è stato messo in pari (`update_report`), come
+## id: entrano nel prossimo che si legge (§5.5).
 var sets_completed_since_report: Array[String] = []
 ## Le carte che i Raccoglitori hanno messo nell'album e i set che hanno completato, non ancora
 ## annunciati: la città li prende con `take_collector_news` e li dice all'EventBus (avviso a
@@ -117,8 +118,8 @@ var fleet := Fleet.new()
 var vehicle: Vehicle:
 	get:
 		return fleet.current()
-## Quanto ha incassato il veicolo dall'ultimo resoconto, in centesimi: si vende di sera, quindi
-## l'incasso entra nel resoconto della sera dopo (§5.5).
+## Quanto ha incassato il veicolo dall'ultima volta che il resoconto è stato messo in pari
+## (`update_report`), in centesimi: quello che si vende di sera entra nel resoconto di stasera (§5.5).
 var vehicle_income_since_report := 0
 ## Il tuo negozio (§5.4): espositori e clienti, al livello del potenziamento "Il tuo negozio".
 var your_shop := YourShopSales.new()
@@ -166,10 +167,10 @@ var ejected_today: Array[int] = []
 ## I record personali (§5.5): più bustine portate a casa in un giorno e totale più ricco.
 var best_packs_home := 0
 var best_day_total := 0
-## Il resoconto della giornata appena finita, dall'inizio della sera finché lo scontrino non
-## viene strappato (`close_report`); null se non ce n'è uno da leggere.
+## Il resoconto della giornata appena finita, dall'inizio della sera finché lo scontrino, che si
+## legge girando il Cartello, non viene strappato (`close_report`); null se non ce n'è uno da leggere.
 var report: DayReport = null
-## L'asta illegale di stasera (§5.4), decisa a inizio sera e da guardare prima del resoconto; null
+## L'asta illegale di stasera (§5.4), decisa a inizio sera e da guardare prima di tutto il resto; null
 ## se non c'è o è già finita (`close_auction`).
 var auction: IllegalAuction = null
 ## Il giorno dell'ultima asta illegale; 0 se non ce n'è mai stata una.
@@ -252,9 +253,9 @@ func _bonus_amount(id: String) -> int:
 
 # --- il cambio città (§9.8) ---------------------------------------------------------------
 
-## Se adesso si può preparare il cambio città: l'obiettivo è tuo ed è sera, dopo asta e resoconto.
+## Se adesso si può preparare il cambio città: l'obiettivo è tuo ed è sera, dopo l'asta.
 func can_change_city() -> bool:
-	return is_evening() and auction == null and report == null and owns_villa()
+	return is_evening() and auction == null and owns_villa()
 
 
 ## "Parti": la partita alla prima mattina della città dopo, coi bonus scelti in `change`. Restano
@@ -431,9 +432,9 @@ func owns_villa() -> bool:
 	return not deeds.is_empty() and deeds.back().city == city
 
 
-## Se si può comprare la villa adesso: di sera, dopo asta e resoconto, e coi soldi.
+## Se si può comprare la villa adesso: di sera, dopo l'asta, e coi soldi.
 func can_buy_villa() -> bool:
-	return is_evening() and auction == null and report == null and not owns_villa() \
+	return is_evening() and auction == null and not owns_villa() \
 			and money >= villa_price()
 
 
@@ -443,6 +444,8 @@ func buy_villa() -> bool:
 	if not can_buy_villa():
 		return false
 	money -= villa_price()
+	# La giornata più ricca del Rogito conta anche quello che hai venduto stasera.
+	update_report()
 	var deed := Deed.new()
 	deed.city = city
 	deed.day = day
@@ -519,6 +522,7 @@ func open_shop() -> bool:
 	if phase != Phase.EVENING:
 		return false
 	close_auction()
+	close_report()
 	day += 1
 	# La Segreta garantita vale solo la prima sera (§2.2).
 	if first_day != null:
@@ -2323,6 +2327,7 @@ func _begin_evening() -> void:
 	achievements.end_day(self)
 	_hold_auction()
 	report = _make_report()
+	update_report()
 
 
 ## Stasera bussano gli incappucciati (§5.4)? Se sì la carta lascia gli espositori e com'è andata è
@@ -2356,13 +2361,35 @@ func close_auction() -> int:
 	return paid
 
 
-## Lo scontrino è stato strappato: il resoconto è letto e non ricompare più.
+## Mette nel resoconto quello che è successo da quando è stato fatto o messo in pari: gli incassi
+## della sera e i set completati (§5.5). Ogni incasso ci entra una volta sola, quindi si può
+## richiamare; senza un resoconto da leggere non fa niente e gli incassi aspettano il prossimo.
+func update_report() -> void:
+	if report == null:
+		return
+	report.vehicle_income += vehicle_income_since_report
+	vehicle_income_since_report = 0
+	report.customers_income += your_shop.take_income()
+	report.sets_completed.append_array(sets_completed_since_report)
+	sets_completed_since_report.clear()
+	# Il record da battere resta quello di prima di oggi: `best_day_total` cambia solo allo strappo.
+	if report.total_record_before == DayReport.NO_RECORD and best_day_total > 0 \
+			and report.total() > best_day_total:
+		report.total_record_before = best_day_total
+	stats.best_day = maxi(stats.best_day, report.total())
+
+
+## Lo scontrino è stato strappato: il resoconto è letto e non ricompare più, e il suo totale entra
+## nei record.
 func close_report() -> void:
+	if report == null:
+		return
+	best_day_total = maxi(best_day_total, report.total())
 	report = null
 
 
-## Il resoconto della giornata finita (§5.5), con i record battuti; i record si aggiornano
-## qui, una volta sola per giornata. Un record conta solo se ce n'era già uno da battere.
+## Il resoconto della giornata finita (§5.5), con i record battuti. Un record conta solo se ce
+## n'era già uno da battere. Gli incassi li mette `update_report`.
 func _make_report() -> DayReport:
 	var out := DayReport.new()
 	out.day = day
@@ -2372,21 +2399,12 @@ func _make_report() -> DayReport:
 	out.thieves_caught = gang.caught_count()
 	out.gang_packs = gang.deliver(self, deposit)
 	out.spent_at_counter = spent_at_counter_today
-	out.vehicle_income = vehicle_income_since_report
-	vehicle_income_since_report = 0
-	out.customers_income = your_shop.take_income()
 	if auction != null:
 		out.auction_income = auction.final_price()
-	out.sets_completed = sets_completed_since_report.duplicate()
-	sets_completed_since_report.clear()
 	for shop in ejected_today:
 		out.ejected_from.append(shop_at(shop).shop_name)
 	if best_packs_home > 0 and out.packs_home > best_packs_home:
 		out.packs_record_before = best_packs_home
 	best_packs_home = maxi(best_packs_home, out.packs_home)
-	if best_day_total > 0 and out.total() > best_day_total:
-		out.total_record_before = best_day_total
-	best_day_total = maxi(best_day_total, out.total())
-	stats.best_day = maxi(stats.best_day, out.total())
 	return out
 

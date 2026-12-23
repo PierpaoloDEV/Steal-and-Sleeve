@@ -41,14 +41,14 @@ Le carte **non** si ispirano a nessun brand esistente: sono generate proceduralm
 └──────────────────────────────────────────────────────────────────┘
                                ↓
 ┌──────────────────────── SERA (senza tempo) ──────────────────────┐
-│  Resoconto del bottino della giornata                            │
 │  Tutto quello che NON è rubare si fa qui:                        │
 │  Spacchetti (a mano al banco, o con dipendenti/macchinari)       │
 │  Carichi il VEICOLO DI VENDITA → confermi → venduto all'ingrosso │
 │  Rifornisci gli espositori per i clienti                         │
 │  Compri macchinari alla FERRAMENTA (aperta la sera) e li piazzi  │
 │  Compri potenziamenti, allarghi il retrobottega                  │
-│  → giri il CARTELLO su APERTO: inizia la nuova giornata          │
+│  → giri il CARTELLO su APERTO: leggi il resoconto, lo strappi    │
+│     e inizia la nuova giornata                                   │
 └──────────────────────────────────────────────────────────────────┘
 
   IN AUTOMATICO (senza che tu faccia niente), una volta comprati:
@@ -58,7 +58,7 @@ Le carte **non** si ispirano a nessun brand esistente: sono generate proceduralm
 
 **Regola delle due fasi:**
 - **Giorno = solo furti.** Durante il giorno nel tuo negozio puoi solo svuotare le tasche nello Scivolo, appena entri dalla porta. Banco da lavoro, costruzione nel retrobottega, carico del veicolo, espositori, Ferramenta e ogni acquisto di potenziamenti sono disponibili **solo di sera**. Il tablet si può aprire anche di giorno, ma solo per guardare (§9.0).
-- **Sera = tutto il resto**, senza timer: finisci quando vuoi girando il **cartello** sulla vetrina del tuo negozio da CHIUSO ad APERTO (con conferma, "Apri il negozio e inizia la giornata?"). Il tuo negozio apre come gli altri e parte l'orologio. A fine giornata, quando chiudono i negozi, il cartello torna su CHIUSO da solo.
+- **Sera = tutto il resto**, senza timer: finisci quando vuoi girando il **cartello** sulla vetrina del tuo negozio da CHIUSO ad APERTO (con conferma, "Apri il negozio e inizia la giornata?"). Confermato, si legge lo scontrino del resoconto (§5.5): quando lo strappi il tuo negozio apre come gli altri e parte l'orologio. A fine giornata, quando chiudono i negozi, il cartello torna su CHIUSO da solo.
 - Le cose **automatiche** che hai comprato (macchinari, vendita automatica, clienti col tuo commesso) continuano a lavorare anche di giorno: non richiedono la tua presenza, quindi non ti distraggono dal rubare. All'inizio della partita non ce n'è nessuna e la sera fai tutto a mano.
 
 Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sbloccano negozi più ricchi (ma più sorvegliati), più automazione nel retrobottega e clienti migliori. All'inizio è tutto manuale; con i potenziamenti il negozio inizia a guadagnare anche mentre sei fuori a rubare (la parte *idle* dell'incrementale).
@@ -70,7 +70,7 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 - **Il cancello** è chiuso, ai piedi della collinetta. Oltre il cancello un vialetto a curve di ~40 m sale alla villa: la prima volta si percorre nella scena del finale, poi resta aperto (§3.1).
 - **Indicatore:** davanti al cancello c'è un grande **cartellone a termometro** che si riempie in base a quanti soldi hai rispetto al prezzo (es. "Hai il 12% del prezzo"). Lo stesso indicatore compare piccolo in cima al tablet (§9.0).
 - **Prezzo:** **60.000.000 €** nella prima città (vedi i conti in §8.1: circa 17 ore di gioco). Nelle città successive vale il moltiplicatore dei costi del prestigio (§9.8).
-- **Acquisto:** vai al cancello, parli con l'agente immobiliare, schermata di **conferma** ("Sei sicuro? Spenderai 60.000.000 €"). Comprarla è una scelta: puoi anche continuare ad accumulare prima di farlo. **Si compra solo di sera**, dopo il resoconto: di giorno l'agente c'è ma borbotta e indica il cartello "Torno stasera", perché l'acquisto salva subito e di giorno non si salva (§12.5).
+- **Acquisto:** vai al cancello, parli con l'agente immobiliare, schermata di **conferma** ("Sei sicuro? Spenderai 60.000.000 €"). Comprarla è una scelta: puoi anche continuare ad accumulare prima di farlo. **Si compra solo di sera**, dopo l'eventuale asta illegale: di giorno l'agente c'è ma borbotta e indica il cartello "Torno stasera", perché l'acquisto salva subito e di giorno non si salva (§12.5).
 
 #### Il finale
 - **La festa (~45–60 s, Spazio tenuto premuto la salta, anche la prima volta):** dopo la conferma il cancello si apre e **sali a piedi il vialetto** in prima persona (~40 m, 15–20 s), con coriandoli e fuochi già in cielo. Ai lati, **cartonati dei personaggi incontrati** nella partita (il commesso Curioso, il controllore, il Riccone…) che applaudono con il loro borbottio (§10.3); il **termometro** del cancello trabocca e scoppia al 100%; davanti alla villa è parcheggiato **il tuo veicolo di vendita** di adesso. Entri, sbuchi in giardino e salti nella **piscina piena di carte**: lì il controllo si ferma e la camera si alza a guardare la villa con i fuochi.
@@ -205,7 +205,7 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 - **Ogni riga** ha il nome a gessetto, sotto una frase buffa più piccola e una spunta a cerchio. Ci sono tutti i 32, anche quelli dei set: il timbro "COMPLETO" nell'Album resta, ma l'elenco completo sta solo qui.
 - **Quelli da sbloccare** sono una riga di **"???"** sbiadita, senza nome né indizio: si sa quanti ne mancano, ma non quali (così "Cliente onesto" non rivela che si può comprare, §3.5).
 - **Quando ne sblocchi uno**, ovunque tu sia, un post-it si appiccica storto in alto a sinistra, sotto l'orologio ("Traguardo: Cliente onesto"), con il suono del timbro e se ne va da solo, senza fermare il gioco. La riga nuova sulla lavagnetta ha un **gessetto colorato** finché non la guardi da vicino, e i raggi attorno alla spunta; aprendola si parte dalla prima nuova.
-- **Da lontano** si leggono il conteggio e gli ultimi 5 sbloccati. Se alla chiusura dei negozi la stai guardando, si mette via da sola per il resoconto.
+- **Da lontano** si leggono il conteggio e gli ultimi 5 sbloccati. Se alla chiusura dei negozi la stai guardando, si mette via da sola: comincia la sera.
 - **Cambio città:** la Lavagnetta viene con te, come la Mensola dei trofei.
 
 ---
@@ -624,7 +624,7 @@ A fine partita: 20 clienti × 2 carte × 10 minuti = **400 carte al giorno**. Co
 - Le carte non vendute restano esposte per il giorno dopo.
 
 #### L'asta illegale
-Un evento raro. A fine giornata, prima del resoconto, bussano alla porta **tre tizi incappucciati** e si contendono la carta più cara che hai in negozio.
+Un evento raro. A inizio sera, prima di tutto il resto, bussano alla porta **tre tizi incappucciati** e si contendono la carta più cara che hai in negozio.
 
 - **Quando:** ogni sera c'è il **10%** di probabilità, ma mai due aste in 5 giorni: in pratica una ogni due settimane circa.
 - **Su cosa:** la carta **più cara rimasta negli espositori**, se è almeno Ultra rara. Altrimenti l'asta non parte.
@@ -632,7 +632,7 @@ Un evento raro. A fine giornata, prima del resoconto, bussano alla porta **tre t
 - Il giocatore guarda la scena e può velocizzarla (Spazio, 4 volte più svelta), ma non decide niente. L'incasso entra nel resoconto; i soldi arrivano in cassa a scena finita.
 - **La carta più cara deve essere lei almeno Ultra rara:** se in mostra la più cara è una Rara con una variante di valore, quella sera non bussa nessuno.
 - **È tutto deciso a inizio sera**, dal seed della partita e dal giorno: rifare la giornata o interrompere l'asta non cambia chi rilancia né il prezzo finale. "Mai due aste in 5 giorni": dopo un'asta il giorno 10 la prossima può arrivare dal 15.
-- **Come si vede:** la camera passa dietro il bancone, i tre entrano dalla porta e si mettono in fila davanti alla carta sul suo piedistallo. Li distingue il colore del bordo del cappuccio; chi rilancia ha il prezzo sopra la testa. Escono mentre si stampa lo scontrino.
+- **Come si vede:** la camera passa dietro il bancone, i tre entrano dalla porta e si mettono in fila davanti alla carta sul suo piedistallo. Li distingue il colore del bordo del cappuccio; chi rilancia ha il prezzo sopra la testa. Escono da soli, mentre tu sei già libero di muoverti.
 
 | Esito | La carta viene pagata |
 |---|---|
@@ -644,7 +644,9 @@ Un evento raro. A fine giornata, prima del resoconto, bussano alla porta **tre t
 A metà partita è un colpo che si sente; a fine partita vale meno dell'1% dell'incasso e resta solo un momento divertente.
 
 ### 5.5 Resoconto serale
-A inizio sera compare il resoconto della giornata: bustine e box portati a casa, incassi (veicolo + clienti + eventuale asta illegale, §5.4), negozi da cui sei stato cacciato, record personali, Bustine d'oro aperte dai macchinari (§7.2) e set completati nell'album (§7.4) dopo l'ultimo resoconto. Se esci dal gioco prima di chiuderlo, lo ritrovi al rientro.
+Il resoconto della giornata si legge **a fine sera, girando il Cartello su APERTO**: a inizio sera non compare niente e sei subito libero di muoverti. Dice bustine e box portati a casa, incassi (veicolo + clienti + eventuale asta illegale, §5.4), negozi da cui sei stato cacciato, record personali, Bustine d'oro aperte dai macchinari (§7.2) e set completati nell'album (§7.4) dopo l'ultimo resoconto. Se esci dal gioco prima di strapparlo, al rientro è ancora sera e lo ritrovi girando il Cartello.
+
+Gli incassi sono quelli dall'ultimo scontrino, **compresi quelli della sera appena passata**, contati una volta sola: quello che un veicolo vende da solo mentre leggi va nello scontrino dopo. Il record da battere è quello di prima di questa giornata.
 
 **Com'è fatto: uno scontrino unico.** Al centro dello schermo, sopra il negozio scurito, esce uno scontrino da cassa (carattere da scontrino, §10) che si stampa **riga per riga** e si allunga mentre stampa. Prototipo: branch `prototype/evening-report`, cartella `prototypes/evening_report`.
 
@@ -658,7 +660,8 @@ A inizio sera compare il resoconto della giornata: bustine e box portati a casa,
 - **Tempi:** ogni riga compare in circa 0,3 s e il suo numero sale da 0 nello stesso tempo; il TOTALE sale in circa 1 s. Una giornata ricca dura circa 8 s, una normale circa 5 s. I gruppi vuoti non stampano niente.
 - **Record personali:** un timbro rosso **"RECORD!"** sbatte sulla riga battuta (bustine portate a casa, totale della giornata), con sotto a mano il record di prima ("prima: 128").
 - **Saltare:** Spazio (o clic) stampa subito tutto lo scontrino.
-- **Passare alla sera:** a scontrino finito, Spazio lo **strappa**: vola via e sei nel negozio, di sera, libero di muoverti.
+- **Passare alla giornata dopo:** a scontrino finito, Spazio lo **strappa**: vola via e comincia la giornata nuova.
+- **Dopo il finale** (§2.1): "Continua in questa città" fa leggere lo scontrino dell'ultima giornata prima di svegliarti. Chi cambia città non lo vede: ci sono i fogli del cambio città (§9.8).
 
 ---
 
@@ -1943,9 +1946,9 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 
 | Quando | Cosa succede |
 |---|---|
-| Giri il cartello su APERTO | si salva la mattina: è il punto da cui riparte la giornata |
+| Giri il cartello su APERTO e strappi lo scontrino | si salva la mattina: è il punto da cui riparte la giornata |
 | Durante la giornata | **non si salva niente** |
-| Inizio sera | si salva il risultato della giornata, prima dell'eventuale asta illegale e del resoconto |
+| Inizio sera | si salva il risultato della giornata, prima dell'eventuale asta illegale |
 | Durante la sera | ogni minuto, dopo ogni acquisto o vendita e quando esci |
 | Compri l'obiettivo finale | si salva subito, prima della scena di festa |
 | Premi "Parti" nel cambio città | si salva la nuova città alla prima mattina, con i bonus comprati; prima di "Parti" non si salva niente (§9.8) |
@@ -1954,7 +1957,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 - **Uscita o crash di giorno:** la giornata **ricomincia da quando hai girato il cartello**, con le stesse scorte, l'orologio pieno e i richiami a zero. Anche macchinari, incassi e deposito tornano a quel momento. Chi esce dal menu viene avvisato: "La giornata di oggi ricomincerà da capo". Chi vuole può usarlo per rifare una giornata andata male: è accettato.
 - **Uscita di sera:** tutto com'era, compresi la tua posizione, ogni oggetto sui nastri, il lavoro a metà dei macchinari e il viaggio del veicolo. I clienti non si salvano mai, perché ci sono solo di giorno.
 - **Bustina che stavi aprendo:** se lo strappo non era finito torna chiusa; se era finito le carte sono già nel vassoio, senza rivedere la scalata delle stelle.
-- **Resoconto serale e asta illegale:** il resoconto ricompare finché non lo chiudi; un'asta interrotta riparte e finisce allo stesso modo (§5.4).
+- **Resoconto serale e asta illegale:** il resoconto resta da leggere al Cartello finché non lo strappi; un'asta interrotta riparte e finisce allo stesso modo (§5.4).
 - **Finale:** l'acquisto resta; salti la festa e ritrovi il rogito con le statistiche e i due post-it per continuare o cambiare città. Chi continua si sveglia la mattina dopo.
 - **Ricaricare non cambia la fortuna:** contenuto delle bustine e stato del generatore casuale sono nel salvataggio (§6.7, §12.4).
 
@@ -2073,7 +2076,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 | **M0** | Base del progetto | struttura cartelle, autoload (`Game`, `SaveSystem`, `EventBus`, `Settings`, `CardArt`) e `Run` vuoti, `tr()` e CSV lingue, player in prima persona in una stanza grigia | ci si muove e si interagisce con un cubo |
 | **M1** | Furto e acquisto | negozio singolo, scaffali con bustine, ruba/prendi/paga, tasche | si possono rubare e comprare bustine |
 | **M2** | Stealth | commesso con `VisionCone`, sospetto, flagrante, 3 richiami, cacciata e porta chiusa | si può essere cacciati da un negozio |
-| **M3** | Giornata | strada con il tuo negozio + 2 negozi, scivolo, deposito, timer, chiusura | loop giorno → resoconto → nuovo giorno |
+| **M3** | Giornata | strada con il tuo negozio + 2 negozi, scivolo, deposito, timer, chiusura | loop giorno → sera → resoconto → nuovo giorno |
 | **M4** | Carte e vendita | generazione procedurale set/carte, banco da lavoro, pickup con conferma | si aprono bustine e si guadagna |
 | **M5** | Potenziamenti | tablet con la scheda Potenziamenti, prime categorie (tasche, scarpe, occhiali, radar, espansione retrobottega), salvataggio | il primo loop incrementale è completo e giocabile |
 | **M6** | Magazzino | Ferramenta, griglia e livelli del retrobottega, costruzione in prima persona, nastri, baia, scrivanie e sbustatori | lo spacchettamento si automatizza |
@@ -2188,7 +2191,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Illustrazione su tutte le carte: piccole tutte in memoria (~160 MB), grandi al massimo 64 (~128 MB), preparate in sottofondo con una faccia semplificata nell'attesa (§12.4).
 - Coop fino a 4 giocatori fuori dalla prima versione, ma l'architettura resta adatta (§12.2).
 - Menu e HUD nello stile Cartoleria: carta, post-it e nastro adesivo, scritto a mano con segni e timbri rossi; i pezzi cadono storti e si raddrizzano, i numeri si riscrivono con un tremolio (§10).
-- Resoconto serale: uno scontrino unico stampato riga per riga (bottino, incassi e totale, notizie, eventi speciali, in tendenza), circa 8 s; timbro "RECORD!" con il record di prima; Spazio stampa tutto, poi strappa lo scontrino e si passa alla sera (§5.5).
+- Resoconto serale: uno scontrino unico stampato riga per riga (bottino, incassi e totale, notizie, eventi speciali, in tendenza), circa 8 s; timbro "RECORD!" con il record di prima; Spazio stampa tutto, poi strappa lo scontrino. Si legge girando il Cartello e strappandolo comincia la giornata dopo (§5.5).
 - Città dopo la prima: stessa pianta e distanze, cambia solo l'esterno secondo un tema legato all'obiettivo (provincia, mare, montagna, tropicale dalla 4ª); in fondo alla strada sempre un cancello con agente e termometro; nomi inventati uguali in tutte le lingue; un brano della strada per tema; modellini con targhetta sulla Mensola dei trofei, isole uguali dalla 4ª (§2.1, §3.1).
 
 **Aperte:**

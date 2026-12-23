@@ -150,7 +150,7 @@ func test_during_the_trip_nothing_loads_and_the_vehicle_comes_back_after_30_seco
 	assert_bool(run.load_deposit_pack()).is_true()
 
 
-func test_the_income_lands_in_the_next_evening_report() -> void:
+func test_the_income_without_a_report_waits_for_the_next_one() -> void:
 	var run := _evening(1)
 	run.load_deposit_pack()
 	var earned := run.depart_vehicle()
