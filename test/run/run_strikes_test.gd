@@ -107,3 +107,49 @@ func test_a_new_day_reopens_the_shop_and_clears_strikes() -> void:
 	assert_int(_run.shops[_shop].strikes).is_equal(0)
 	assert_int(_run.ejections_today).is_equal(0)
 	assert_bool(_run.can_steal(_shop, 0)).is_true()
+
+
+# --- Uscire con una bustina non pagata in mano (§3.5 A) ---
+
+func test_caught_leaving_the_unpaid_pack_goes_back_for_one_strike() -> void:
+	_run.steal_pack(_shop, 0)
+	_run.grab_pack(_shop, 1)
+	assert_int(_run.unpaid_packs(_shop).size()).is_equal(1)
+	assert_bool(_run.catch_red_handed(_shop, true)).is_true()
+	assert_int(_run.shops[_shop].strikes).is_equal(1)
+	assert_object(_run.held).is_null()
+	assert_bool(_run.shops[_shop].has_pack(1)).is_true()
+	assert_int(_run.pockets.size()).is_equal(1)
+
+
+func test_caught_inside_the_pack_to_pay_stays_in_hand() -> void:
+	_run.grab_pack(_shop, 1)
+	_run.catch_red_handed(_shop)
+	assert_object(_run.held).is_not_null()
+
+
+func test_caught_leaving_the_whole_unpaid_cart_goes_back_but_not_the_paid_packs() -> void:
+	_run.upgrades["shopping_cart"] = 1
+	_run.money = 100_00
+	for spot in 6:
+		_run.grab_pack(_shop, spot)
+	_run.pay_held(_shop)
+	for spot in range(6, 9):
+		_run.grab_pack(_shop, spot)
+	_run.catch_red_handed(_shop, true)
+	assert_array(_run.held_items).is_empty()
+	assert_int(_run.cart_paid.size()).is_equal(2)
+	assert_int(_run.pockets.size()).is_equal(4)
+	assert_int(_run.shops[_shop].stock()).is_equal(34)
+
+
+func test_the_fake_receipt_saves_the_strike_but_not_the_pack() -> void:
+	_run.upgrades["fake_receipt"] = 1
+	var excused := false
+	for i in 50:
+		_run.shops[_shop].reset_strikes()
+		_run.grab_pack(_shop, 1)
+		_run.catch_red_handed(_shop, true)
+		assert_object(_run.held).is_null()
+		excused = excused or _run.last_catch_excused
+	assert_bool(excused).is_true()
