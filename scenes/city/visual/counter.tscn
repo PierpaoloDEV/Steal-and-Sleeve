@@ -1,35 +1,18 @@
 [gd_scene format=3]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7fnvj"]
-albedo_color = Color(0.55, 0.35, 0.22, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_so2su"]
-material = SubResource("StandardMaterial3D_7fnvj")
-size = Vector3(2, 1, 0.6)
+[ext_resource type="PackedScene" path="res://assets/models/counter.glb" id="1_model"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dd3wl"]
 size = Vector3(2, 1, 0.6)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qnqop"]
-albedo_color = Color(0.3, 0.32, 0.36, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_xtryo"]
-material = SubResource("StandardMaterial3D_qnqop")
-size = Vector3(0.4, 0.25, 0.35)
-
 [node name="Counter" type="StaticBody3D" unique_id=89474359]
+editor_description = "Il bancone con la cassa: i clienti stanno a -Z, il commesso a +Z. I colori del livello li mette ShopLook."
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=646330813]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-mesh = SubResource("BoxMesh_so2su")
+[node name="Model" parent="." instance=ExtResource("1_model")]
 
 [node name="Shape" type="CollisionShape3D" parent="." unique_id=1851427102]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_dd3wl")
-
-[node name="Register" type="MeshInstance3D" parent="." unique_id=1692968871]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 1.125, 0)
-mesh = SubResource("BoxMesh_xtryo")
 
 [node name="ClerkSpot" type="Marker3D" parent="." unique_id=214860907]
 editor_description = "Dove sta il commesso al bancone, a terra, guardando verso -Z (il negozio)."

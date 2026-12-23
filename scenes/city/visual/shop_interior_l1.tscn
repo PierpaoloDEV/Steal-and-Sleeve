@@ -1,36 +1,33 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/shop_interior_l1.glb" id="model"]
+[ext_resource type="Material" path="res://assets/materials/floor_shop_1.tres" id="floor"]
+[ext_resource type="Material" path="res://assets/materials/plaster_warm.tres" id="wall"]
 [ext_resource type="Material" path="res://assets/materials/plaster_ceiling.tres" id="1_ceiling"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iexso"]
-albedo_color = Color(0.72, 0.54, 0.36, 1)
-
 [sub_resource type="BoxMesh" id="BoxMesh_cug18"]
-material = SubResource("StandardMaterial3D_iexso")
+material = ExtResource("floor")
 size = Vector3(8, 0.2, 8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_phm3p"]
 size = Vector3(8, 0.2, 8)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tvhyy"]
-albedo_color = Color(0.91, 0.85, 0.71, 1)
-
 [sub_resource type="BoxMesh" id="BoxMesh_ukl1m"]
-material = SubResource("StandardMaterial3D_tvhyy")
+material = ExtResource("wall")
 size = Vector3(8.4, 3, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_exdlh"]
 size = Vector3(8.4, 3, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_4yh3a"]
-material = SubResource("StandardMaterial3D_tvhyy")
+material = ExtResource("wall")
 size = Vector3(0.2, 3, 8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l7eoe"]
 size = Vector3(0.2, 3, 8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_e6l1d"]
-material = SubResource("StandardMaterial3D_tvhyy")
+material = ExtResource("wall")
 size = Vector3(0.2, 3, 8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5qbfp"]
@@ -51,10 +48,23 @@ size = Vector3(0.05, 2.9, 7.8)
 
 [node name="ShopInterior" type="Node3D" unique_id=1811513863]
 
+[node name="Model" parent="." instance=ExtResource("model")]
+editor_description = "`Kit` boiserie, cornici, travi e quadri; `Lamps` le lampade; `Bulbs` quello che fa luce, spento a negozio chiuso. Muri, pavimento e soffitto pieni sono le scatole qui sotto."
+
+[node name="Kit" parent="Model" index="0"]
+cast_shadow = 0
+
+[node name="Lamps" parent="Model" index="1"]
+cast_shadow = 0
+
+[node name="Bulbs" parent="Model" index="2"]
+cast_shadow = 0
+
 [node name="Floor" type="StaticBody3D" parent="." unique_id=961012612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Floor" unique_id=1722831147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, 0)
 mesh = SubResource("BoxMesh_cug18")
 
 [node name="Shape" type="CollisionShape3D" parent="Floor" unique_id=657682496]
@@ -119,3 +129,5 @@ occluder = SubResource("Occluder_Left")
 editor_description = "Nasconde quello che sta dietro questo muro (occlusion culling): un po' più sottile e piccolo del muro, dentro di lui."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 1.5, 0)
 occluder = SubResource("Occluder_Right")
+
+[editable path="Model"]

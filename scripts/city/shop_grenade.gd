@@ -50,6 +50,7 @@ func setup(shop: Shop) -> void:
 	shutter = Shutter.new()
 	shutter.name = "Shutter"
 	add_child(shutter)
+	ShopLook.dress(shutter, shop.data.level)
 	shutter.position = shop.shutter_place()
 	var speaker := Node3D.new()
 	speaker.name = "Sounds"

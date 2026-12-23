@@ -30,8 +30,14 @@ group = &"shop_lamps"
 color = Color(1, 0.86, 0.66, 1)
 energy = 1.6
 
+[sub_resource type="Resource" id="Lamp_megastore"]
+script = ExtResource("2_lamp")
+group = &"megastore_lamps"
+color = Color(0.86, 0.93, 1, 1)
+energy = 1.5
+
 [resource]
 script = ExtResource("1_preset")
 environment = SubResource("Environment_shop")
 sun_energy = 0.0
-lamps = Array[ExtResource("2_lamp")]([SubResource("Lamp_shop")])
+lamps = Array[ExtResource("2_lamp")]([SubResource("Lamp_shop"), SubResource("Lamp_megastore")])

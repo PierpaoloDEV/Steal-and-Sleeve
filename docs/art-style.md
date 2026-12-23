@@ -126,6 +126,7 @@ Ogni negozio ha **un colore principale** che sta su divisa del commesso, insegna
 | 5 | bordeaux `#8c2f4a` con rifiniture in oro | legno scuro, ottone, moquette; negozio di lusso |
 | 6 — Megastore | giallo `#f2c230` su nero `#22202a` | metallo, vetro e neon; scaffali alti, luce fredda da centro commerciale |
 
+- **Dentro i negozi (#140)** il pavimento dice subito il livello: doghe chiare (1), doghe larghe e tappeto arancio (2), scacchi lampone (3), lastre lucide (4), moquette bordeaux con la cornice d'oro (5), lastre grigie con la corsia gialla (6). Lo disegna uno shader solo (`shop_floor.gdshader`, un materiale `floor_shop_<n>` per livello). Fino a 1,9 m dietro scaffali e vetrinette niente sporge dal muro più di 2 cm, e i quadri mai più di 10: coni visivi e percorsi non cambiano.
 - **Mai usare come colore principale di un negozio i colori puri delle rarità** (grigio, verde, blu, viola, rosso, oro delle carte, §7.2 dello SPEC): sulla strada il colore dice il livello, sulla carta la rarità, e non si devono confondere.
 - **Due negozi vicini dello stesso livello** si distinguono per insegna, tende e arredo esterno (dehors, aiuola, parcheggetto), non per colore. Ognuno ha tre varianti, e i negozi accanto e di fronte le hanno tutte diverse (`StreetFront.look_of`).
 - **Ferramenta Industriale:** grigio e giallo da cantiere, metallo e lamiera, l'unica con le luci accese la sera.
@@ -140,7 +141,7 @@ Effetti del prototipo (Forward+): **ombre morbide**, **SSAO**, **SSIL**, **bagli
 |---|---|---|---|
 | **Strada di giorno** | cielo azzurro chiaro, ambiente freddo leggero | sole caldo (`#ffebcc`, ~2,4) con ombre morbide | nebbia leggerissima in fondo alla strada, la villa si staglia |
 | **Strada di sera** | cielo blu scuro con l'ultimo arancio all'orizzonte | lampioni caldi; solo Ferramenta e tuo negozio illuminati da dentro | finestre dei negozi chiusi spente; bagliore più forte su insegne e lampioni |
-| **Interno dei negozi** | ambiente `#c7d1f2` a 0,38, esposizione 1,05 | lampade a sospensione calde (`#ffdba8`, ~1,6) con ombre; sole dalla vetrina | è il preset del prototipo; al Megastore luce più fredda e uniforme |
+| **Interno dei negozi** | ambiente `#c7d1f2` a 0,38, esposizione 1,05 | lampade a sospensione calde (`#ffdba8`, ~1,6) con ombre; sole dalla vetrina | è il preset del prototipo; al Megastore luce più fredda (`#dbedff`, 1,5, gruppo `megastore_lamps`) |
 | **Tuo negozio e retrobottega** | ambiente neutro | lampade calde nel locale, neon freddi nel retrobottega | il retrobottega diventa magazzino: luce da capannone ai livelli alti |
 
 - **Tonemapping sempre AgX**: tiene i colori saturi senza bruciarli.
@@ -171,8 +172,8 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 
 **Negozi da svaligiare** (un kit per livello, 6 livelli)
 - definitivi (#139): facciata `shop_facade_l<n>` ✅ per ogni livello, con le vetrine; porta del negozio ✅ nel colore del livello
-- interno `shop_interior_l<n>` ✅ per ogni livello
-- scaffale piccolo ✅, scaffale lungo ✅, tavolo dei giocatori ✅, ventaglio di carte ✅, bancone con cassa ✅, vetrinetta con anta e serratura, specchio antitaccheggio ✅, telecamera ✅, bustina ✅, box, chiave
+- definitivi (#140): interno `shop_interior_l<n>` ✅ per ogni livello, con boiserie, cornici, quadri e lampade; mobili ✅ (bancone con cassa, vetrinetta con anta e serratura, specchio antitaccheggio, targa "Vecchie edizioni", serranda), un modello solo per tipo che prende i materiali del livello da `ShopLook`
+- scaffale piccolo ✅, scaffale lungo ✅, tavolo dei giocatori ✅, ventaglio di carte ✅, telecamera ✅, bustina ✅, box, chiave
 - arredo esterno `shop_front_l<n>` ✅, definitivo (#139): dehors con tavolini, fioriere, parcheggetto delle bici, tende, insegne (con le lampade fino al livello 3, luminosa al 4, con le lampadine al 5, al neon al Megastore)
 - Fiera: tendone ✅ (dentro usa scaffali e bancone dei negozi), bancarelle, manifesto "Prossima Fiera" ✅
 

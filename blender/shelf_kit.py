@@ -31,7 +31,7 @@ def build(name, width, bays=1):
     for side in (-1, 1):
         parts.append(rbox((SIDE, D, H), (side * (width - SIDE) / 2, 0, H / 2), 0.02, "wood_light"))
     # schienale
-    parts.append(rbox((inner, BACK, H - PLINTH), (0, PANEL + BACK / 2, (H + PLINTH) / 2), 0.008, "paint_cream"))
+    parts.append(rbox((inner, BACK, H - PLINTH), (0, PANEL + BACK / 2, (H + PLINTH) / 2), 0.008, "plastic_cream"))
     # zoccolo, un po' rientrato
     parts.append(rbox((inner, D - BACK - 0.02, PLINTH), (0, -BACK / 2, PLINTH / 2), 0.015, "plastic_dark"))
     # montanti tra le campate

@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/shop_floor.gdshader" id="1"]
+
+[resource]
+resource_name = "floor_shop_2"
+shader = ExtResource("1")
+shader_parameter/pattern = 0
+shader_parameter/color_a = Color(0.9176, 0.8275, 0.6706, 1)
+shader_parameter/color_b = Color(0.8745, 0.7569, 0.5765, 1)
+shader_parameter/line_color = Color(0.6627, 0.5412, 0.3686, 1)
+shader_parameter/module = Vector2(0.5, 1.6)
+shader_parameter/line_width = 0.01
+shader_parameter/roughness = 0.42
+shader_parameter/half_room = Vector2(0, 0)
