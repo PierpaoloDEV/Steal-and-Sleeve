@@ -4,11 +4,14 @@ extends Control
 ## schede Generale, Audio, Video, Controlli e Accessibilità come post-it in cima. Ogni voce
 ## cambia subito e resta (`Settings`), comune alle 3 partite. Si apre dal menu principale e
 ## da quello di pausa; Esc o "Indietro" la chiudono.
-## La rimappatura dei tasti e le altre opzioni di accessibilità arrivano con il loro ticket.
+## I tasti dei comandi stanno sotto le voci di Controlli (`KeyBindingsList`). Una scheda lunga scorre.
 
 signal closed
 
 const SHEET_SIZE := Vector2(820, 540)
+## Quanto resta fuori dal foglio (bordi e linguette), e sotto quanto non si accorcia più.
+const SHEET_ROOM := Vector2(60, 90)
+const SHEET_LEAST := Vector2(640, 340)
 ## I nomi delle lingue si scrivono sempre nella loro lingua.
 const LANGUAGE_NAMES := {
 	"it": "Italiano", "en": "English", "es": "Español", "fr": "Français", "de": "Deutsch",
@@ -19,6 +22,9 @@ const QUALITY_KEYS: Array[String] = ["QUALITY_LOW", "QUALITY_MEDIUM", "QUALITY_H
 var _sheet: PanelContainer
 var _tabs: HBoxContainer
 var _rows: GridContainer
+var _scroll: ScrollContainer
+## I tasti dei comandi, in fondo alla scheda Controlli.
+var key_list: KeyBindingsList
 var _back: Button
 var _tab := "general"
 
@@ -60,10 +66,14 @@ func show_tab(tab: String) -> void:
 	for key in GameSettings.keys_in(tab):
 		var label := Cartoleria.ink_label(22)
 		label.text = "SETTING_" + key.to_upper()
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.custom_minimum_size = Vector2(380, 0)
 		_rows.add_child(label)
 		var control := _control_for(key)
 		control.name = key
 		_rows.add_child(control)
+	key_list.visible = tab == "controls"
+	_scroll.scroll_vertical = 0
 	if tab == "accessibility":
 		# "Mai solo colore" è una regola fissa, non un'opzione (§10.2): la si dice qui.
 		var note := Cartoleria.ink_label(18, Cartoleria.FADED_INK)
@@ -118,7 +128,7 @@ func _control_for(key: String) -> Control:
 	slider.max_value = field.max
 	slider.step = field.step
 	slider.value = value
-	slider.custom_minimum_size = Vector2(240, 28)
+	slider.custom_minimum_size = Vector2(220, 28)
 	slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(slider)
 	var shown := Cartoleria.ink_label(20)
@@ -184,29 +194,58 @@ func _build() -> void:
 		b.pressed.connect(show_tab.bind(tab))
 		_tabs.add_child(b)
 
-	_sheet = Cartoleria.sheet(Vector2(40, 30), Cartoleria.PAPER, -0.8, false)
+	_sheet = Cartoleria.sheet(Vector2(40, 22), Cartoleria.PAPER, -0.8, false)
 	_sheet.name = "Sheet"
 	_sheet.custom_minimum_size = SHEET_SIZE
 	column.add_child(_sheet)
 	var inside := VBoxContainer.new()
-	inside.add_theme_constant_override("separation", 20)
+	inside.add_theme_constant_override("separation", 12)
 	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_sheet.add_child(inside)
 	var title := Cartoleria.ink_label(38)
 	title.text = "MENU_SETTINGS"
-	inside.add_child(title)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# "Indietro" sta accanto al titolo: alle voci resta più posto.
+	var head := HBoxContainer.new()
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inside.add_child(head)
+	head.add_child(title)
 	_rows = GridContainer.new()
 	_rows.name = "Rows"
 	_rows.columns = 2
-	_rows.add_theme_constant_override("h_separation", 40)
+	_rows.add_theme_constant_override("h_separation", 16)
 	_rows.add_theme_constant_override("v_separation", 14)
-	_rows.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	inside.add_child(_rows)
+	_scroll = ScrollContainer.new()
+	_scroll.name = "Scroll"
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.follow_focus = true
+	inside.add_child(_scroll)
+	var page := VBoxContainer.new()
+	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	page.add_theme_constant_override("separation", 22)
+	page.mouse_filter = Control.MOUSE_FILTER_PASS
+	_scroll.add_child(page)
+	page.add_child(_rows)
+	key_list = KeyBindingsList.new()
+	key_list.name = "Keys"
+	key_list.visible = false
+	page.add_child(key_list)
 	_back = Cartoleria.button("SETTINGS_BACK", 26)
 	_back.name = "Back"
-	_back.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_back.pressed.connect(close)
-	inside.add_child(_back)
+	head.add_child(_back)
+	resized.connect(_size_sheet)
+	_size_sheet()
+	UiFit.keep_inside(center, column)
+
+
+## In una finestra piccola, o con l'interfaccia ingrandita, il foglio si accorcia e la scheda scorre: il
+## testo resta grande quanto si è chiesto.
+func _size_sheet() -> void:
+	if size.x > 0.0:
+		_sheet.custom_minimum_size = SHEET_SIZE.min(size - SHEET_ROOM).max(SHEET_LEAST)
 
 
 ## La linguetta di una scheda: un post-it giallo, più chiaro e più alto se è quella aperta.

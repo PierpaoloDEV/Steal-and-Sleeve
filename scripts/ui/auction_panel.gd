@@ -55,6 +55,7 @@ func _ready() -> void:
 	add_child(_hint_note)
 	_hint = Cartoleria.ink_label(20)
 	_hint_note.add_child(_hint)
+	Settings.changed.connect(func(_key: String) -> void: _write_hint())
 
 
 ## Comincia l'asta: il foglietto è pronto ma arriva con gli incappucciati (`show_price`).
@@ -67,9 +68,13 @@ func open(auction: IllegalAuction) -> void:
 	_sheet.modulate.a = 0.0
 	# Trasparente e non nascosta, così il foglietto non cambia altezza.
 	_sold.modulate.a = 0.0
-	_hint.text = tr("AUCTION_FASTER") % InputKeys.label_for("jump")
+	_write_hint()
 	_hint_note.visible = true
 	visible = true
+
+
+func _write_hint() -> void:
+	_hint.text = tr("AUCTION_FASTER") % InputKeys.label_for("jump")
 
 
 func show_art(texture: Texture2D) -> void:

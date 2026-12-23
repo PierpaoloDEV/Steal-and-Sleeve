@@ -11,6 +11,7 @@ var _note: PanelContainer
 var _key: Label
 var _verb: Label
 var _bar: ProgressBar
+var _crosshair: Control
 
 
 func _ready() -> void:
@@ -24,12 +25,12 @@ func _ready() -> void:
 ## Mostra il prompt di `interactable`, o lo nasconde se è null.
 func show_for(interactable: Interactable) -> void:
 	show_progress(0.0)
+	_note.visible = interactable != null
+	_show_crosshair()
 	if interactable == null:
-		_note.visible = false
 		return
 	_key.text = interactable.key_label()
 	_verb.text = interactable.verb()
-	_note.visible = true
 	_place_note.call_deferred()
 
 
@@ -52,12 +53,32 @@ func shown_progress() -> float:
 func _build_crosshair() -> void:
 	var dot := ColorRect.new()
 	dot.name = "Crosshair"
-	dot.color = Color(1, 1, 1, 0.85)
-	dot.size = Vector2(4, 4)
+	# Nero attorno e bianco dentro: si vede su qualunque sfondo.
+	dot.color = Color(0, 0, 0, 0.55)
+	dot.size = Vector2(8, 8)
 	dot.set_anchors_preset(Control.PRESET_CENTER)
 	dot.position = -dot.size / 2.0
 	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dot)
+	var heart := ColorRect.new()
+	heart.color = Color(1, 1, 1, 0.95)
+	heart.size = Vector2(4, 4)
+	heart.position = Vector2(2, 2)
+	heart.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dot.add_child(heart)
+	_crosshair = dot
+	Settings.changed.connect(func(_key: String) -> void: _show_crosshair())
+
+
+## Il mirino c'è sempre o, se nelle opzioni si spegne "sempre visibile" (§10.2), solo sopra una cosa
+## che si può usare.
+func _show_crosshair() -> void:
+	_crosshair.visible = _note.visible or Settings.get_value("crosshair_always")
+
+
+## Se il mirino si vede.
+func crosshair_shown() -> bool:
+	return _crosshair.visible
 
 
 func _build_note() -> void:

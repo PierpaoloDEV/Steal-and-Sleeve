@@ -382,3 +382,23 @@ func test_out_before_it_opens_there_is_no_siren() -> void:
 	_pass(1.6)
 	assert_int(_facts.size()).is_equal(1)
 	assert_bool(_shop.grenade.siren_on()).is_false()
+
+
+func test_with_press_once_a_tap_aims_and_another_throws() -> void:
+	var old_path: String = Settings.path
+	Settings.path = "user://test_settings/grenade.cfg"
+	Settings.set_value("once_grenade", true)
+	await _open(1)
+	await _middle()
+	_player.set_physics_process(true)
+	Input.action_press("grenade")
+	await _frames(3)
+	Input.action_release("grenade")
+	await _frames(3)
+	var aiming := _player.grenade_aim.aiming
+	Input.action_press("grenade")
+	await _frames(3)
+	Settings.set_value("once_grenade", false)
+	Settings.path = old_path
+	assert_bool(aiming).is_true()
+	assert_bool(_shop.grenade.is_busy()).is_true()

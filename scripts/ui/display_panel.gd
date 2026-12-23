@@ -49,7 +49,10 @@ func open(p_run: Run) -> void:
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_refresh()
-	Cartoleria.drop_in([_paper], 0.0)
+	# Alla prima apertura il foglio va al suo posto solo dopo un fotogramma.
+	await get_tree().process_frame
+	if is_inside_tree() and visible:
+		Cartoleria.drop_in([_paper], 0.0)
 
 
 func close() -> void:
@@ -142,14 +145,15 @@ func _refresh() -> void:
 func _make_cell(card: Card) -> Control:
 	var cell := Control.new()
 	cell.custom_minimum_size = Vector2(CELL_WIDTH, CELL_WIDTH * CARD_RATIO)
-	var thumb := ColorRect.new()
+	var thumb := RarityChip.new()
 	thumb.name = "Thumb"
 	thumb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cell.add_child(thumb)
 	_paint(thumb, card)
 	cell.mouse_entered.connect(func() -> void:
-		_hover.text = tr("ALBUM_VALUE") % MoneyText.text(run.market.price(card)))
+		_hover.text = "%s  %s" % [CardFace.stars_text(card.rarity()),
+				tr("ALBUM_VALUE") % MoneyText.text(run.market.price(card))])
 	cell.mouse_exited.connect(func() -> void: _hover.text = "")
 	cell.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed \
@@ -158,11 +162,11 @@ func _make_cell(card: Card) -> Control:
 	return cell
 
 
-func _paint(thumb: ColorRect, card: Card) -> void:
+func _paint(thumb: RarityChip, card: Card) -> void:
 	thumb.set_meta("card", card)
 	if CardArt.small_cards == null:
 		thumb.material = null
-		thumb.color = CardFace.RARITY_COLORS[card.rarity()]
+		thumb.show_rarity(card.rarity())
 		return
 	var paint := thumb.material as ShaderMaterial
 	if paint == null:
@@ -200,6 +204,7 @@ func _build() -> void:
 	_paper.add_theme_stylebox_override("panel", Cartoleria.paper(Vector2(18, 14)))
 	_paper.resized.connect(func() -> void: _paper.pivot_offset = _paper.size / 2.0)
 	center.add_child(_paper)
+	UiFit.keep_inside(center, _paper)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 8)
 	_paper.add_child(column)

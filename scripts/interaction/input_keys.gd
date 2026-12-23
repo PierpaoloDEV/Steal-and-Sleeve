@@ -3,25 +3,51 @@ extends RefCounted
 ## Il nome del tasto attuale di un'azione dell'Input Map, da mostrare nei prompt e nel
 ## Foglietto (SPEC §10.1: mostrano sempre il tasto attuale, anche dopo la rimappatura).
 
+## I tasti che non hanno un nome uguale in tutte le lingue: la loro chiave di traduzione.
+const NAMED := {
+	KEY_SPACE: "KEYCAP_SPACE", KEY_SHIFT: "KEYCAP_SHIFT", KEY_CTRL: "KEYCAP_CTRL",
+	KEY_ENTER: "KEYCAP_ENTER",
+}
+const MOUSE_NAMES := {
+	MOUSE_BUTTON_LEFT: "KEYCAP_MOUSE_LEFT", MOUSE_BUTTON_RIGHT: "KEYCAP_MOUSE_RIGHT",
+	MOUSE_BUTTON_MIDDLE: "KEYCAP_MOUSE_MIDDLE", MOUSE_BUTTON_XBUTTON1: "KEYCAP_MOUSE_4",
+	MOUSE_BUTTON_XBUTTON2: "KEYCAP_MOUSE_5",
+}
+const SHORT := {
+	KEY_ESCAPE: "Esc", KEY_LEFT: "←", KEY_UP: "↑", KEY_RIGHT: "→", KEY_DOWN: "↓",
+}
+
 
 ## "E" per `interact` con i tasti di default; "?" se l'azione non ha tasti.
 static func label_for(action: StringName) -> String:
 	if not InputMap.has_action(action):
 		return "?"
 	for event in InputMap.action_get_events(action):
-		if event is InputEventKey:
-			return _key_label(event)
-		if event is InputEventMouseButton:
-			return event.as_text()
+		var label := event_label(event)
+		if not label.is_empty():
+			return label
 	return "?"
 
 
+## Il nome di un tasto o di un pulsante del mouse, nella lingua del gioco; vuoto per il resto.
+static func event_label(event: InputEvent) -> String:
+	if event is InputEventKey:
+		return _key_label(event)
+	if event is InputEventMouseButton:
+		var button := (event as InputEventMouseButton).button_index
+		return TranslationServer.translate(MOUSE_NAMES[button]) if MOUSE_NAMES.has(button) else event.as_text()
+	return ""
+
+
 static func _key_label(event: InputEventKey) -> String:
-	if event.keycode != KEY_NONE:
-		return OS.get_keycode_string(event.keycode)
-	# Il tasto fisico, nel nome che ha sulla tastiera di chi gioca (AZERTY, QWERTZ…).
-	# Senza finestra (test headless) non c'è una tastiera da interrogare.
-	var on_layout := KEY_NONE
-	if DisplayServer.get_name() != "headless":
-		on_layout = DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
-	return OS.get_keycode_string(on_layout if on_layout != KEY_NONE else event.physical_keycode)
+	var key := event.keycode
+	if key == KEY_NONE:
+		# Il tasto fisico, nel nome che ha sulla tastiera di chi gioca (AZERTY, QWERTZ…).
+		# Senza finestra (test headless) non c'è una tastiera da interrogare.
+		if DisplayServer.get_name() != "headless":
+			key = DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
+		if key == KEY_NONE:
+			key = event.physical_keycode
+	if NAMED.has(key):
+		return TranslationServer.translate(NAMED[key])
+	return SHORT[key] if SHORT.has(key) else OS.get_keycode_string(key)

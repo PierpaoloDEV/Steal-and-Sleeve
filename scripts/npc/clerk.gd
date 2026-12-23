@@ -42,6 +42,8 @@ const STEPS_HEARD_FROM := 14.0
 ## sono un ticket a parte); il resto delle battute sarà solo borbottio.
 const BUBBLE_SECONDS := 1.6
 const GASP := "Ah!"
+## Fin dove si sentono le voci, in metri.
+const VOICE_HEARD_FROM := 14.0
 const HM := "Mh?"
 const HEY := "EHI!"
 ## La cacciata lampo (§4.2).
@@ -177,7 +179,7 @@ func bubble_text() -> String:
 	return _bubble.text if _bubble.visible else ""
 
 
-## L'icona sopra la testa adesso: "?" sospettoso o indaga, "!" flagrante; vuota se è tranquillo.
+## L'icona sopra la testa adesso: "?" sospettoso, "??" indaga, "!" flagrante; vuota se è tranquillo.
 func mark_text() -> String:
 	return _mark.text if _mark.visible else ""
 
@@ -504,6 +506,16 @@ func _say(interjection: String) -> void:
 	_bubble.text = interjection
 	_bubble.visible = true
 	_bubble_left = BUBBLE_SECONDS
+	# L'"Ah!" della grazia serve a giocare: sta tra i suoni, non tra le voci (§10.2).
+	if interjection == GASP:
+		EventBus.sound_heard.emit("CAPTION_GASP", self, VOICE_HEARD_FROM)
+	else:
+		EventBus.voice_heard.emit(_speaker_key(), interjection, self, VOICE_HEARD_FROM)
+
+
+## Chi parla, nei sottotitoli.
+func _speaker_key() -> String:
+	return "CAPTION_CLERK"
 
 
 func _on_caught() -> void:
@@ -541,6 +553,7 @@ func _animate(delta: float) -> void:
 	var foot := floori(_walk_phase / PI)
 	if moving and foot != _last_step:
 		_steps.play()
+		EventBus.sound_heard.emit("CAPTION_STEPS", _steps, STEPS_HEARD_FROM)
 		stepped.emit()
 	_last_step = foot
 	var speed := 0.0
@@ -557,7 +570,8 @@ func _animate(delta: float) -> void:
 	var alarmed := brain.is_alarmed() or chasing
 	_mark.visible = alarmed or brain.state == ClerkBrain.State.SUSPICIOUS \
 			or brain.state == ClerkBrain.State.INVESTIGATING
-	_mark.text = "!" if alarmed else "?"
+	# Sospettoso e Indaga non si distinguono solo dal giallo e dall'arancione (§10.2).
+	_mark.text = "!" if alarmed else ("??" if brain.state == ClerkBrain.State.INVESTIGATING else "?")
 	if alarmed:
 		_mark.modulate = MARK_ALARMED
 	elif brain.state == ClerkBrain.State.SUSPICIOUS:

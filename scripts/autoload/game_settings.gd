@@ -36,7 +36,25 @@ const FIELDS := {
 	"mouse_sensitivity": {"tab": "controls", "default": 1.0, "min": 0.25, "max": 3.0, "step": 0.05},
 	"invert_y": {"tab": "controls", "default": false},
 	"ui_scale": {"tab": "accessibility", "default": 1.0, "min": 1.0, "max": 1.5, "step": 0.1},
+	"sound_captions": {"tab": "accessibility", "default": false},
+	"voice_captions": {"tab": "accessibility", "default": false},
+	"crosshair_always": {"tab": "accessibility", "default": true},
+	"head_bob": {"tab": "accessibility", "default": true},
+	"camera_shake": {"tab": "accessibility", "default": true},
+	"reduce_flashes": {"tab": "accessibility", "default": false},
+	# "Premi una volta invece di tenere premuto", un'azione alla volta (`PressOnce`).
+	"once_steal": {"tab": "accessibility", "default": false},
+	"once_vacuum": {"tab": "accessibility", "default": false},
+	"once_grenade": {"tab": "accessibility", "default": false},
+	"once_burst": {"tab": "accessibility", "default": false},
+	"once_belts": {"tab": "accessibility", "default": false},
+	"once_sprint": {"tab": "accessibility", "default": false},
+	"once_crouch": {"tab": "accessibility", "default": false},
+	"once_skip": {"tab": "accessibility", "default": false},
 }
+
+## I tasti dei comandi (§10.1), nella loro sezione dello stesso file.
+var keys := KeyBindings.new()
 
 var _values := {}
 
@@ -99,6 +117,7 @@ func load(path: String) -> void:
 		var section: String = FIELDS[key].tab
 		if cfg.has_section_key(section, key):
 			set_value(key, cfg.get_value(section, key))
+	keys.load_from(cfg)
 
 
 ## Scrive tutte le voci nel file `path`.
@@ -106,5 +125,6 @@ func save(path: String) -> Error:
 	var cfg := ConfigFile.new()
 	for key: String in FIELDS:
 		cfg.set_value(FIELDS[key].tab, key, _values[key])
+	keys.save_to(cfg)
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	return cfg.save(path)

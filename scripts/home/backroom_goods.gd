@@ -5,7 +5,7 @@ extends Node3D
 ## tra un tick e l'altro con `Game.tick_fraction()`; quando non sei nel retrobottega non disegna
 ## niente, ma la logica è la stessa.
 ## - **Bustine e carte** sono istanze di due `MultiMesh`, non nodi: bustine del colore del set,
-##   carte del colore della rarità. Sui nastri seguono il percorso della cella, dal lato da cui
+##   carte del colore della rarità, con le sue stelle. Sui nastri seguono il percorso della cella, dal lato da cui
 ##   sono entrate al lato davanti, così le curve si vedono.
 ## - **Nei macchinari** la bustina della baia e della scrivania sta sopra il piano, le carte che
 ##   escono dalla scrivania in un mazzetto, quelle della cassetta in una pila che cresce.
@@ -19,6 +19,7 @@ extends Node3D
 ##   si riconoscono anche sul nastro.
 ## Sta nello spazio della stanza, come `BackroomBuilder` che la crea.
 
+const CARD_SHADER := preload("res://assets/shaders/rarity_card.gdshader")
 const PACK_SIZE := Vector3(0.22, 0.03, 0.3)
 const CARD_SIZE := Vector3(0.16, 0.006, 0.22)
 ## Quanto è largo un vassoio e quanto sta sotto la carta.
@@ -51,6 +52,11 @@ func setup(p_run: Run) -> void:
 	run = p_run
 	_packs = _multi("Packs", PACK_SIZE)
 	_cards = _multi("Cards", CARD_SIZE)
+	var face := ShaderMaterial.new()
+	face.shader = CARD_SHADER
+	face.set_shader_parameter("card", Vector2(CARD_SIZE.x, CARD_SIZE.z))
+	face.set_shader_parameter("lying", true)
+	_cards.material_override = face
 	_stamps = _multi("Stamps", STAMP_SIZE)
 	for exit in SorterRules.BOXES:
 		_trays.append(_multi("Trays%d" % exit, Vector3.ZERO, _tray_mesh(exit)))
@@ -159,7 +165,7 @@ func _process(delta: float) -> void:
 				pack_colors.append(goods.pack.card_set.pack_color())
 			elif piece.id != BackroomSim.CARD_BOX_ID or i == 0:
 				cards.append(at)
-				card_colors.append(CardFace.RARITY_COLORS[goods.card.rarity()])
+				card_colors.append(CardFace.rarity_tint(goods.card.rarity()))
 				if goods.card.is_copy and piece.id != BackroomSim.CARD_BOX_ID:
 					stamps.append(at.translated_local(Vector3(0, STAMP_LIFT, 0)).rotated_local(Vector3.UP, STAMP_TILT))
 			if goods.tray >= 0:

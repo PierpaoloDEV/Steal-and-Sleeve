@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://scripts/player/vacuum.gd" id="10_vacuum"]
 [ext_resource type="Script" path="res://scripts/player/grenade_aim.gd" id="11_grenadeaim"]
 [ext_resource type="Script" path="res://scripts/ui/grenade_hud.gd" id="12_grenadehud"]
+[ext_resource type="Script" path="res://scripts/ui/captions_hud.gd" id="13_captions"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.35
@@ -105,3 +106,13 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("12_grenadehud")
+
+[node name="CaptionsHud" type="Control" parent="Hud"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("13_captions")

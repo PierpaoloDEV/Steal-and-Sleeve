@@ -36,6 +36,11 @@ const CROUCH_EYES := 0.85
 const EYES_SPEED := 8.0
 ## m/s²: si parte e ci si ferma quasi subito, ma senza scatti.
 const ACCELERATION := 40.0
+## L'oscillazione della testa camminando (§10.2): quanto si alza e si sposta la vista, in metri, e
+## quanta strada fa un passo.
+const BOB_HEIGHT := 0.018
+const BOB_SWAY := 0.01
+const BOB_STRIDE := 1.5
 ## Radianti per pixel di mouse.
 @export var mouse_sensitivity := 0.0025
 
@@ -53,6 +58,13 @@ var stamina := SprintStamina.new()
 var glasses_on := false
 var focused: Interactable = null
 var hold := HoldProgress.new()
+## Le azioni da tenere premute che le opzioni fanno "premi una volta" (§10.2).
+var _steal_once := PressOnce.new("once_steal")
+var _sprint_once := PressOnce.new("once_sprint")
+var _crouch_once := PressOnce.new("once_crouch")
+## Quanta strada ha fatto l'oscillazione della testa, e quanto si vede adesso (0 fermo, 1 pieno).
+var _bob_phase := 0.0
+var _bob_weight := 0.0
 var _hidden: Array[Interactable] = []
 var _hold_shown := 0.0
 var _prompt_shown := ""
@@ -134,6 +146,7 @@ func is_browsing() -> bool:
 ## per rubare ancora il tasto va mollato e ripremuto.
 func cancel_steal() -> void:
 	vacuum.cancel()
+	_steal_once.stop()
 	hold.retarget(true)
 	_show_hold(0.0)
 
@@ -190,6 +203,9 @@ func lock() -> void:
 	locked = true
 	velocity = Vector3.ZERO
 	is_sprinting = false
+	_sprint_once.stop()
+	_bob_weight = 0.0
+	camera().position = Vector3.ZERO
 	cancel_steal()
 	grenade_aim.cancel()
 	_hidden.clear()
@@ -220,6 +236,7 @@ func face(point: Vector3, weight := 1.0) -> void:
 ## non torna ad alzarsi da solo.
 func sit() -> void:
 	is_crouching = true
+	_crouch_once.stop()
 	_set_body_height(CROUCH_HEIGHT)
 	_head.position.y = CROUCH_EYES
 
@@ -230,9 +247,13 @@ func _physics_process(delta: float) -> void:
 	_update_crouch(delta)
 
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var wants_sprint := Input.is_action_pressed("sprint") and not is_crouching and input != Vector2.ZERO
+	var sprint_on := _sprint_once.read(&"sprint")
+	var wants_sprint := sprint_on and not is_crouching and input != Vector2.ZERO
 	stamina.duration = Perks.sprint_seconds(Game.run)
 	is_sprinting = stamina.update(delta, wants_sprint)
+	if not is_sprinting:
+		# "Premi una volta": fermandosi, o senza più fiato, si torna al passo.
+		_sprint_once.stop()
 
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
@@ -248,6 +269,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, target.x, ACCELERATION * delta)
 	velocity.z = move_toward(velocity.z, target.z, ACCELERATION * delta)
 	move_and_slide()
+	_update_bob(delta)
 	grenade_aim.update()
 
 	_update_focus()
@@ -255,8 +277,20 @@ func _physics_process(delta: float) -> void:
 	_update_use(delta)
 
 
+## La testa dondola un po' coi passi, se le opzioni non la tengono ferma. Si muove solo la camera:
+## gli occhi che cercano i commessi restano dove sono.
+func _update_bob(delta: float) -> void:
+	var speed := Vector2(velocity.x, velocity.z).length()
+	var walking: bool = speed > 0.5 and is_on_floor() and Settings.get_value("head_bob")
+	_bob_weight = move_toward(_bob_weight, 1.0 if walking else 0.0, delta * 5.0)
+	if walking:
+		_bob_phase = fmod(_bob_phase + speed * delta / BOB_STRIDE * PI, TAU)
+	camera().position = Vector3(sin(_bob_phase) * BOB_SWAY, -absf(sin(_bob_phase)) * BOB_HEIGHT, 0.0) \
+			* _bob_weight
+
+
 func _update_crouch(delta: float) -> void:
-	if Input.is_action_pressed("crouch"):
+	if _crouch_once.read(&"crouch"):
 		if not is_crouching:
 			is_crouching = true
 			_set_body_height(CROUCH_HEIGHT)
@@ -297,7 +331,8 @@ func _update_focus() -> void:
 	if hit != focused:
 		focused = hit
 		_prompt_shown = prompt
-		hold.retarget(Input.is_action_pressed(_use_action()))
+		_steal_once.stop()
+		hold.retarget(Input.is_action_pressed(_use_action()) and not _steal_once.enabled())
 		focus_changed.emit(focused)
 	elif prompt != _prompt_shown:
 		# Stesso oggetto, verbo cambiato (il prezzo, i soldi che hai): si riscrive il foglietto.
@@ -318,6 +353,7 @@ func _update_use(delta: float) -> void:
 	# Con l'Aspiratore acceso le mani sono occupate: niente barra.
 	var held := Input.is_action_pressed(action) and not vacuum.is_on()
 	if focused == null or focused.hold_seconds <= 0.0:
+		_steal_once.stop()
 		# Mollare conta anche senza mirare una barra: la prossima riparte da capo.
 		if not held:
 			hold.release()
@@ -325,9 +361,16 @@ func _update_use(delta: float) -> void:
 		if focused != null and Input.is_action_just_pressed(action):
 			focused.interact(self)
 		return
+	# Con "premi una volta" una pressione comincia e un'altra ferma: mentre un commesso fa "Ah!" è
+	# così che si sfrutta la grazia (§4.1).
+	held = _steal_once.read(action)
+	if vacuum.is_on():
+		_steal_once.stop()
+		held = false
 	var done := hold.update(delta, held, focused.hold_seconds)
 	_show_hold(hold.fraction(focused.hold_seconds))
 	if done:
+		_steal_once.stop()
 		focused.interact(self)
 
 

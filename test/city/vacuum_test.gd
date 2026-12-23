@@ -318,3 +318,24 @@ func test_a_thief_taking_a_pack_while_you_suck_is_still_noticed() -> void:
 	await get_tree().process_frame
 	assert_bool(_shop.pack_body(far).visible).is_false()
 	assert_int(_shop.visible_packs()).is_equal(_run.shops[0].stock())
+
+
+func test_with_press_once_a_tap_turns_it_on_and_another_off() -> void:
+	var old_path: String = Settings.path
+	Settings.path = "user://test_settings/vacuum.cfg"
+	Settings.set_value("once_vacuum", true)
+	await _open()
+	await _face_pack(12)
+	var on := []
+	for held: bool in [true, false, true, false]:
+		if held:
+			Input.action_press("vacuum")
+		else:
+			Input.action_release("vacuum")
+		# Il gioco vede la pressione dal passo dopo.
+		await _frames(1)
+		_player.vacuum.update(STEP, _player)
+		on.append(_player.vacuum.is_on())
+	Settings.set_value("once_vacuum", false)
+	Settings.path = old_path
+	assert_array(on).is_equal([true, true, false, false])
