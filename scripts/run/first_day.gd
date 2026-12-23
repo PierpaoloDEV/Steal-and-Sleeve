@@ -7,8 +7,9 @@ extends RefCounted
 ##   cinque cose non sono tutte cancellate, anche nei giorni dopo; poi torna appeso.
 ## - L'**orologio** del primo giorno resta fermo sull'apertura fino al primo Scivolo o alla
 ##   prima cacciata.
-## - La **Segreta garantita**: la prima sera una delle prime `SECRET_AMONG` bustine aperte ha
-##   una Segreta nello slot raro; se ne aprì meno, l'ultima. Solo quella sera.
+## - La **Segreta garantita**: una delle prime `SECRET_AMONG` bustine aperte a mano il
+##   primo giorno, di giorno o la sera, ha una Segreta nello slot raro; se il Deposito
+##   finisce prima, l'ultima. Una volta sola.
 
 ## Le cinque cose da fare, nell'ordine in cui sono scritte.
 enum Task { STEAL, CHUTE, OPEN, SELL, UPGRADE }
@@ -18,7 +19,7 @@ const TASK_KEYS: Array[String] = ["TODO_STEAL", "TODO_CHUTE", "TODO_OPEN", "TODO
 		"TODO_UPGRADE"]
 const TASK_ACTIONS: Array[StringName] = [&"interact", &"interact", &"interact", &"interact",
 		&"tablet"]
-## Tra quante delle prime bustine aperte la prima sera cade la Segreta garantita.
+## Tra quante delle prime bustine aperte il primo giorno cade la Segreta garantita.
 const SECRET_AMONG := 3
 
 ## Quali cose sono già cancellate, una per `Task`.
@@ -27,11 +28,11 @@ var done: Array[bool] = [false, false, false, false, false]
 var note_taken := false
 ## L'orologio è ancora fermo sull'ora di apertura.
 var clock_held := true
-## La Segreta garantita deve ancora uscire, ed è ancora la prima sera.
+## La Segreta garantita deve ancora uscire, e la prima sera non è ancora finita.
 var secret_pending := true
-## Quale bustina aperta la prima sera porta la Segreta, da 1.
+## Quale bustina aperta il primo giorno porta la Segreta, da 1.
 var secret_at := 1
-## Quante bustine si sono aperte finora la prima sera.
+## Quante bustine si sono aperte finora il primo giorno.
 var packs_opened := 0
 
 
@@ -60,7 +61,7 @@ func release_clock() -> void:
 	clock_held = false
 
 
-## Se `pack`, aperta la prima sera, deve portare la Segreta garantita: è la bustina scelta, o
+## Se `pack`, aperta il primo giorno, deve portare la Segreta garantita: è la bustina scelta, o
 ## l'ultima rimasta (`last`) prima di arrivarci. Conta l'apertura.
 func wants_secret(last: bool) -> bool:
 	if not secret_pending:

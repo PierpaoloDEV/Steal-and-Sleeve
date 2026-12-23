@@ -9,7 +9,7 @@ Le **domande aperte** vanno decise prima di iniziare la voce. Le **proposte** no
 | # | Correzione | Stato | Issue GitHub |
 |---|---|---|---|
 | C1 | [Lo scontrino si legge al Cartello, non a inizio sera](#c1--lo-scontrino-si-legge-al-cartello-non-a-inizio-sera) | fatta | #132 |
-| C2 | [Spacchettare a mano anche di giorno](#c2--spacchettare-a-mano-anche-di-giorno) | da fare | #133 |
+| C2 | [Spacchettare a mano anche di giorno](#c2--spacchettare-a-mano-anche-di-giorno) | fatta | #133 |
 | C3 | [Strada piena di palazzine, senza spazi vuoti](#c3--strada-piena-di-palazzine-senza-spazi-vuoti) | da fare | #134 |
 
 ---
@@ -45,10 +45,10 @@ Le **domande aperte** vanno decise prima di iniziare la voce. Le **proposte** no
 **Come deve essere:** il giocatore può spacchettare a mano al banco anche durante il giorno.
 
 **Fatto quando:**
-- [ ] di giorno, con bustine nel Deposito, il banco apre le bustine come di sera;
-- [ ] le carte aperte di giorno finiscono nel vassoio e si ritrovano la sera;
-- [ ] se la giornata finisce mentre sei seduto al banco, l'apertura in corso non si rompe e non si perdono carte;
-- [ ] la Segreta garantita del primo giorno esce una volta sola, anche se le prime bustine si aprono di giorno.
+- [x] di giorno, con bustine nel Deposito, il banco apre le bustine come di sera;
+- [x] le carte aperte di giorno finiscono nel vassoio e si ritrovano la sera;
+- [x] se la giornata finisce mentre sei seduto al banco, l'apertura in corso non si rompe e non si perdono carte;
+- [x] la Segreta garantita del primo giorno esce una volta sola, anche se le prime bustine si aprono di giorno.
 
 **Deciso:** aprire le bustine di giorno serve solo a divertirsi e a far vedere al giocatore che si può fare. Quindi:
 - l'orologio continua a scorrere mentre si spacchetta;

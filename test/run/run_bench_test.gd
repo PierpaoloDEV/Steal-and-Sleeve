@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Il Run al banco da lavoro (SPEC §6.2, §7.4): di sera si aprono le bustine del Deposito, le
+## Il Run al banco da lavoro (SPEC §6.2, §7.4): di giorno e di sera si aprono le bustine del Deposito, le
 ## carte vanno subito nel vassoio, E le passa nel mazzetto; tutto si salva, e i salvataggi di
 ## prima del banco si caricano ancora.
 
@@ -19,15 +19,49 @@ func _through_json(run: Run) -> Run:
 	return Run.from_dict(JSON.parse_string(JSON.stringify(run.to_dict())))
 
 
-func test_packs_open_only_in_the_evening_with_something_in_the_deposit() -> void:
+func test_packs_open_day_and_evening_with_something_in_the_deposit() -> void:
+	var run := Run.new_game(1)
+	assert_bool(run.can_open_packs()).is_false()
+	assert_array(run.open_packs()).is_empty()
+	run.steal_pack(0, 0)
+	run.empty_pockets()
+	assert_bool(run.shops_open()).is_true()
+	assert_bool(run.can_open_packs()).is_true()
+	assert_bool(_evening(1).can_open_packs()).is_true()
+	assert_bool(_evening(0).can_open_packs()).is_false()
+
+
+func test_cards_opened_in_the_day_wait_in_the_tray_for_the_evening() -> void:
 	var run := Run.new_game(1)
 	run.steal_pack(0, 0)
 	run.empty_pockets()
-	assert_bool(run.can_open_packs()).is_false()
-	assert_array(run.next_packs()).is_empty()
-	assert_array(run.open_packs()).is_empty()
-	assert_bool(_evening(1).can_open_packs()).is_true()
-	assert_bool(_evening(0).can_open_packs()).is_false()
+	var cards: Array[Card] = run.open_packs()[0].cards
+	run = _through_json(run)
+	run.close_shops()
+	run.arrive_home()
+	assert_int(run.tray.size()).is_equal(cards.size())
+	assert_bool(run.take_tray()).is_true()
+	assert_int(run.load_bundle()).is_greater(0)
+
+
+func test_a_box_opens_in_the_day_after_the_loose_packs() -> void:
+	var run := Run.new_game(1)
+	run.deposit_boxes.append(Box.new(CardSets.base_set(), 6))
+	assert_bool(run.shops_open()).is_true()
+	assert_bool(run.can_open_box()).is_true()
+	run.open_box()
+	assert_bool(run.can_open_box()).is_false()
+	assert_bool(run.can_open_packs()).is_true()
+
+
+## Tra la chiusura e la sera passa un attimo: la bustina che si sta strappando si apre lo stesso.
+func test_packs_open_while_the_shops_are_closing() -> void:
+	var run := Run.new_game(1)
+	run.steal_pack(0, 0)
+	run.empty_pockets()
+	run.close_shops()
+	assert_int(run.phase).is_equal(Run.Phase.CLOSING)
+	assert_int(run.open_packs().size()).is_equal(1)
 
 
 func test_opening_moves_the_cards_into_the_tray_at_once() -> void:
