@@ -270,7 +270,7 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 - Il primo giorno l'orologio parte solo al primo Scivolo o alla prima cacciata (§2.2).
 - Durata base: **4 minuti reali**; con "Sveglia presto" (12 livelli da +30 s) arriva a **10 minuti**.
 - Perché cresce: all'inizio ci sono 2 negozi e bastano pochi giri; a fine partita servono ~8–10 minuti per usare tutte le cariche di granata e l'aspiratore in 20 negozi (vedi §8.1).
-- Orologio in HUD (es. 09:00 → 19:00 in-game), con il giorno della settimana e il numero del giorno ("Lun · Giorno 6").
+- Timer in HUD: il tempo reale che manca alla chiusura, in minuti e secondi, che scende (es. da 4:00 a 0:00), con il giorno della settimana e il numero del giorno ("Lun · Giorno 6").
 - **Giorni della settimana:** la partita (e ogni nuova città) parte di **lunedì**. La **Fiera** apre la **domenica** (§7.1), i **Saldi del giovedì** valgono il giovedì (§9.3).
 - A **−60 s** suona la campanella dei negozi: "Si chiude tra un minuto!".
 - A tempo scaduto i negozi chiudono e hai **30 s** per rientrare nel tuo negozio. Ciò che hai ancora in tasca se non rientri in tempo **va perso** (incentivo a non fare l'ingordo all'ultimo secondo).

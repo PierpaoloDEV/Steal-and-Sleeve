@@ -27,9 +27,6 @@ enum AlbumResult { REFUSED, ADDED, SET_COMPLETED }
 const BELL_TICKS := 60 * TickClock.TICKS_PER_SECOND
 ## Dopo la chiusura hai 30 s per rientrare nel tuo negozio, o perdi le tasche (§3.2).
 const HOMECOMING_TICKS := 30 * TickClock.TICKS_PER_SECOND
-## L'orologio in HUD va dalle 9:00 alle 19:00 di gioco (§3.2), in minuti dalla mezzanotte.
-const OPENING_MINUTE := 9 * 60
-const CLOSING_MINUTE := 19 * 60
 const DAYS_PER_WEEK := 7
 ## La Fiera apre la domenica (§3.2).
 const FAIR_WEEKDAY := 6
@@ -477,13 +474,10 @@ func weekday() -> int:
 	return (day - 1) % DAYS_PER_WEEK
 
 
-## L'ora sull'orologio della giornata, in minuti dalla mezzanotte: dalle 9:00 all'apertura
-## alle 19:00 alla chiusura; ferma alle 19:00 dopo, e la sera.
-func clock_minute() -> int:
-	if phase != Phase.DAY:
-		return CLOSING_MINUTE
-	var done := 1.0 - float(ticks_left) / day_ticks
-	return OPENING_MINUTE + floori(done * (CLOSING_MINUTE - OPENING_MINUTE))
+## I secondi che si leggono sul timer (§3.2), per eccesso: di giorno quanti ne mancano alla
+## chiusura dei negozi, a negozi chiusi quanti ne restano per rientrare.
+func seconds_left() -> int:
+	return ceili(float(ticks_left) / TickClock.TICKS_PER_SECOND)
 
 
 ## Se i negozi della strada sono aperti: solo di giorno.

@@ -27,7 +27,7 @@ func test_the_three_belts_have_different_arrows() -> void:
 	assert_array(counts).is_equal([2, 4, 6])
 
 
-func test_the_hour_shouts_after_the_bell() -> void:
+func test_the_timer_shouts_after_the_bell() -> void:
 	var hud: DayClockHud = auto_free(DayClockHud.new())
 	add_child(hud)
 	var run := Run.new_game(3)

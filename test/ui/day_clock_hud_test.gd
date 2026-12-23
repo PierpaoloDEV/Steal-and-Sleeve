@@ -40,6 +40,19 @@ func test_a_change_rises_beside_the_money() -> void:
 	assert_array(texts).contains(["−250 €"])
 
 
+func test_the_timer_reads_minutes_and_seconds_to_closing() -> void:
+	var run := Run.new_game(1)
+	run.ticks_left = 222 * TickClock.TICKS_PER_SECOND
+	assert_str(_hud.time_text(run)).is_equal("3:42")
+	run.ticks_left = 65 * TickClock.TICKS_PER_SECOND
+	assert_str(_hud.time_text(run)).is_equal("1:05")
+	run.ticks_left = 1
+	assert_str(_hud.time_text(run)).is_equal("0:01")
+	# Con "Sveglia presto" al massimo la giornata è di 10 minuti (§3.2).
+	run.ticks_left = 600 * TickClock.TICKS_PER_SECOND
+	assert_str(_hud.time_text(run)).is_equal("10:00")
+
+
 func test_a_loaded_game_is_written_without_a_floater() -> void:
 	var run := Run.new_game(1)
 	_hud.show_run(run)

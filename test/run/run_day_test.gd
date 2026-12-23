@@ -29,15 +29,16 @@ func test_new_game_starts_on_monday_with_the_shops_open() -> void:
 	assert_int(run.phase).is_equal(Run.Phase.DAY)
 	assert_bool(run.shops_open()).is_true()
 	assert_int(run.ticks_left).is_equal(4 * 60 * TickClock.TICKS_PER_SECOND)
-	assert_int(run.clock_minute()).is_equal(9 * 60)
+	assert_int(run.seconds_left()).is_equal(4 * 60)
 
 
-func test_the_clock_goes_from_nine_to_seven() -> void:
+func test_the_timer_goes_down_to_closing() -> void:
 	var run := Run.new_game()
 	_ticks(run, run.day_ticks / 2)
-	assert_int(run.clock_minute()).is_equal(14 * 60)
+	assert_int(run.seconds_left()).is_equal(2 * 60)
 	_ticks(run, run.day_ticks / 2 - 1)
-	assert_int(run.clock_minute()).is_between(18 * 60 + 59, 19 * 60)
+	# Finché i negozi sono aperti non si legge mai 0:00.
+	assert_int(run.seconds_left()).is_equal(1)
 
 
 func test_bell_rings_one_minute_before_closing() -> void:

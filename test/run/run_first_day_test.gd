@@ -60,7 +60,6 @@ func test_the_first_day_clock_waits_for_the_chute() -> void:
 	for i in 100:
 		run.advance_tick()
 	assert_int(run.ticks_left).is_equal(run.day_ticks)
-	assert_int(run.clock_minute()).is_equal(Run.OPENING_MINUTE)
 	run.steal_pack(0, 0)
 	run.empty_pockets()
 	run.advance_tick()
