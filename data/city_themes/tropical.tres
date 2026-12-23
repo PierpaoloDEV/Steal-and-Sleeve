@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CityTheme" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/city_theme.gd" id="1_theme"]
+[ext_resource type="Resource" path="res://assets/environments/street_day_tropical.tres" id="2_day"]
+[ext_resource type="Resource" path="res://assets/environments/street_evening.tres" id="3_evening"]
+
+[resource]
+script = ExtResource("1_theme")
+id = "tropical"
+name_key = "THEME_TROPICAL"
+goal_key = "GOAL_ISLAND"
+goal_short_key = "GOAL_ISLAND_SHORT"
+scenery = "res://scenes/city/visual/city_scenery_tropical.tscn"
+gate = "res://scenes/city/visual/gate_tropical.tscn"
+goal = "res://scenes/city/visual/island_goal.tscn"
+trophy = "res://scenes/home/visual/trophy_island.tscn"
+day = ExtResource("2_day")
+evening = ExtResource("3_evening")
+map_color = Color(0.1, 0.62, 0.6, 1)

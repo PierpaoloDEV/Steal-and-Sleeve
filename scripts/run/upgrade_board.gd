@@ -57,11 +57,12 @@ static func row_for(run: Run, data: UpgradeData) -> Row:
 	var row := Row.new()
 	row.data = data
 	row.level = run.upgrade_level(data.id)
-	if data.first_backroom() > backroom:
+	# Un pezzo avuto in anticipo con la Notorietà (§9.8) si vede anche prima del suo gruppo.
+	if data.first_backroom() > backroom and row.level == 0:
 		if data.first_backroom() != backroom + 1 or not data.requires.is_empty():
 			return null
 		row.section = Section.NEXT
-		row.price = data.price(0)
+		row.price = run.pricier(data.price(0))
 		return row
 	if not run.owns_required(data):
 		return null

@@ -142,7 +142,7 @@ func _sketch() -> void:
 		var angle := PI / 2.0 + PI * i / 12.0
 		var p := Vector3(City.VILLA_X + 22.0 * cos(angle), 0, 24.0 * sin(angle))
 		hill.append(to_map(p))
-	_strokes.append([_wobble(rng, hill), Color(0.3, 0.5, 0.25), PEN])
+	_strokes.append([_wobble(rng, hill), CityTheme.of_city(_city.run.city).map_color, PEN])
 	_rect(rng, Vector3(City.VILLA_X, 0, 0), Vector2(City.VILLA_SIZE.x, City.VILLA_SIZE.z), ink)
 
 

@@ -12,6 +12,8 @@ extends Control
 signal credits_asked
 ## "Continua in questa città".
 signal continue_chosen
+## "Cambia città".
+signal change_city_asked
 ## Chiuso dopo averlo riletto.
 signal closed
 
@@ -113,7 +115,7 @@ func shown_lines() -> PackedStringArray:
 	var out := PackedStringArray()
 	for line in _printed:
 		if (line.node as Control).visible:
-			out.append("%s  %s" % [tr(line.text), (line.label as Label).text])
+			out.append(line.text if line.label == null else "%s  %s" % [tr(line.text), (line.label as Label).text])
 	return out
 
 
@@ -153,7 +155,8 @@ func _refresh() -> void:
 		(line.node as Control).visible = _t >= line.start
 		var done := clampf((_t - line.start) / COUNT_SECONDS, 0.0, 1.0)
 		var shown: int = line.value if done >= 1.0 else roundi(line.value * (1.0 - (1.0 - done) * (1.0 - done)))
-		(line.label as Label).text = _value_text(shown, line.kind)
+		if line.label != null:
+			(line.label as Label).text = _value_text(shown, line.kind)
 	_stamp.visible = _t >= _stamp_at
 	_stamp.scale = Vector2.ONE * lerpf(2.2, 1.0, clampf((_t - _stamp_at) / 0.12, 0.0, 1.0))
 	_signature.visible = _t >= _sign_at
@@ -210,7 +213,7 @@ func _fill() -> void:
 		_rows.remove_child(child)
 		child.queue_free()
 	_printed.clear()
-	_where.text = "%s · %s" % [tr("DEED_VILLA"), _deed.city_name()]
+	_where.text = "%s · %s" % [tr(CityTheme.of_city(_deed.city).goal_key), _deed.city_name()]
 	var t := HEAD_SECONDS
 	for line in _deed.lines():
 		var column := VBoxContainer.new()
@@ -232,6 +235,9 @@ func _fill() -> void:
 		_printed.append({"node": column, "label": right, "text": line.text, "value": line.value,
 				"kind": line.kind, "start": t})
 		t += ROW_SECONDS
+	_fill_total(t)
+	if _deed.has_total():
+		t += ROW_SECONDS
 	_stamp_at = t
 	_sign_at = t + STAMP_SECONDS
 	_end = _sign_at + SIGN_SECONDS
@@ -239,6 +245,21 @@ func _fill() -> void:
 	_choices.visible = false
 	_credits.visible = false
 	_fill_speed()
+
+
+## Dalla seconda città, sotto le righe, quella di tutta la partita (§2.1).
+func _fill_total(start: float) -> void:
+	if not _deed.has_total():
+		return
+	@warning_ignore("integer_division")
+	var hours := _deed.total_ticks / TickClock.TICKS_PER_SECOND / 3600
+	var line := _text(tr("DEED_TOTAL") % [_deed.total_days, hours, MoneyText.thousands(_deed.total_stolen)], 15)
+	line.name = "Total"
+	line.auto_translate_mode = AUTO_TRANSLATE_MODE_DISABLED
+	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_rows.add_child(line)
+	_printed.append({"node": line, "label": null, "text": line.text, "value": 0, "kind": Deed.Value.COUNT, "start": start})
 
 
 ## Il post-it del bonus velocità: le tre fasce, la tua cerchiata, e la Notorietà.
@@ -391,8 +412,7 @@ func _build() -> void:
 	_choices.add_child(_continue)
 	_leave = _post_it("DEED_CHANGE_CITY", Vector2(570, 586), 2.0)
 	_leave.name = "ChangeCity"
-	# Il cambio città arriva col suo ticket (§9.8): fino ad allora il post-it non si stacca.
-	_leave.disabled = true
+	_leave.pressed.connect(func() -> void: change_city_asked.emit())
 	_choices.add_child(_leave)
 	_credits = Cartoleria.button("DEED_CREDITS", 20)
 	_credits.name = "Credits"

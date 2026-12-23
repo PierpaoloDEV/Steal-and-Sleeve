@@ -54,7 +54,8 @@ const _SYLLABLES_MIDDLE := ["to", "bi", "la", "fo", "cco", "ga", "ru", "zzi", "m
 const _SYLLABLES_END := ["lauro", "zilla", "pone", "gnac", "tto", "dorso", "mino", "brax",
 		"nocchio", "ldo", "ffo", "rello"]
 
-## La sigla, che fa anche da id del set nei salvataggi (es. "CON"): quella del suo chi.
+## L'id del set nei salvataggi: la sigla nella prima città (es. "CON"), nelle altre anche tutto il
+## necessario per rifarlo (`CardSets.city_id`). Quella stampata è `code`.
 @export var id := ""
 ## Chi sono le creature: accessori, colori, titoli da 0 a 4.
 @export var subject: SetSubject
@@ -68,6 +69,11 @@ const _SYLLABLES_END := ["lauro", "zilla", "pone", "gnac", "tto", "dorso", "mino
 @export var card_seed := 0
 
 var _cards: Array[CardInfo] = []
+
+
+## La sigla stampata sulle carte, quella del suo chi (es. "CON"): città diverse possono riusarla.
+func code() -> String:
+	return subject.id if subject != null else id
 
 
 ## Quante carte di rarità `rarity` ha il set.

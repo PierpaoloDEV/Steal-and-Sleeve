@@ -35,7 +35,7 @@ var run: Run
 
 ## I set che si sfogliano, nell'ordine delle pagine, e la pagina aperta.
 var _sets: Array[CardSetData] = []
-var _page := 0
+var _page := -1
 ## Il posto mostrato in basso (-1 nessuno) e quale delle sue carte.
 var _selected := -1
 var _browse := 0
@@ -75,6 +75,10 @@ func _ready() -> void:
 ## altrimenti all'ultima aperta.
 func open(p_run: Run) -> void:
 	run = p_run
+	_sets = run.known_sets()
+	if _page < 0:
+		# Dalla seconda città in poi il libro si apre sui set di questa; quelli vecchi vengono prima.
+		_page = _sets.size() - CardSets.FIRST_CITY_IDS.size()
 	var news := run.album.new_cards(run.bundle)
 	if not news.is_empty():
 		_page = maxi(_sets.find(news[0].card_set), 0)
@@ -259,7 +263,12 @@ func _refresh_page() -> void:
 	if run == null:
 		return
 	var card_set := shown_set()
-	_set_name.text = "%s  (%s)" % [card_set.display_name(), card_set.id]
+	_set_name.text = "%s  (%s)" % [card_set.display_name(), card_set.code()]
+	if run.city > 1:
+		# Con più città il libro si allunga: ogni pagina dice da dove viene il suo set.
+		@warning_ignore("integer_division")
+		var town := CityNames.name_of(run.game_seed, _page / CardSets.FIRST_CITY_IDS.size() + 1)
+		_set_name.text += " · " + town
 	_progress.text = "%d/%d" % [run.album.filled(card_set), CardSetData.CARD_COUNT]
 	_stamp.visible = run.album.is_complete(card_set)
 	_stamp.scale = Vector2.ONE

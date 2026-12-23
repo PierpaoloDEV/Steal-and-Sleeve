@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/trophy_yacht.res" id="1_80a75"]
+
+[node name="TrophyYacht" type="Node3D" unique_id=1932603385]
+editor_description = "Il modellino dello yacht (SPEC §2.1), su una basetta con la targhetta; origine in basso al centro, fronte +Z."
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=937036751]
+mesh = ExtResource("1_80a75")
+
+[node name="Words" type="Label3D" parent="." unique_id=149724166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.147)
+pixel_size = 0.0006
+modulate = Color(0.2, 0.13, 0.05, 1)
+font_size = 40
+outline_size = 0

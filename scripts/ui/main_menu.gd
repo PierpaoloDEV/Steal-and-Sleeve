@@ -81,6 +81,9 @@ static func card_title(slot: int, run: Run) -> String:
 
 ## "182.400 € · villa 0,3%".
 static func card_details(run: Run) -> String:
+	if run.city > 1:
+		return TranslationServer.translate("SLOT_DETAILS_GOAL") % [MoneyText.text(run.money),
+				TranslationServer.translate(CityTheme.of_city(run.city).goal_short_key), percent_text(run.villa_fraction())]
 	return TranslationServer.translate("SLOT_DETAILS") % [MoneyText.text(run.money),
 			percent_text(run.villa_fraction())]
 

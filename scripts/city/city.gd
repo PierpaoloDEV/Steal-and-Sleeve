@@ -69,12 +69,15 @@ const HARDWARE_SIZE := Vector2(16, 12)
 ## I commessi ragionano nel negozio dove sei e in quelli accanto: quelli entro questa
 ## distanza lungo la strada (la stessa fila sull'altro lato e le file vicine).
 const ACTIVE_SPAN := 26.0
-## L'aspetto (§12.6): il fondale fisso e il cartello dei lotti vuoti. Le misure qui sopra sono
+## L'aspetto (§12.6): il cartello dei lotti vuoti; il fondale fisso viene dal tema (`CityTheme`). Le misure qui sopra sono
 ## la pianta della città (minimappa, lotti, distanze di §3.1); un test controlla che il
 ## fondale le rispetti.
-const SCENERY_SCENE := preload("res://scenes/city/visual/city_scenery.tscn")
 const FOR_RENT_SCENE := preload("res://scenes/city/visual/for_rent_sign.tscn")
 const FAIR_FRONT_SCENE := preload("res://scenes/city/visual/fair_front.tscn")
+
+## Un salto nella prossima città è deciso: `next` è già alla sua prima mattina, e questa scena ha finito
+## (§9.8). Chi tiene la scena salva `next` e la sostituisce.
+signal city_left(next: Run)
 
 ## Le domande del foglietto di conferma.
 enum Asking { OPEN_SHOP, DEPART, VILLA }
@@ -96,6 +99,11 @@ var gate: VillaGate
 var finale: VillaFinale
 var deed_sheet: DeedSheet
 var credits: CreditsRoll
+## I quattro fogli del cambio città (§9.8), dal Rogito o dall'agente.
+var change_sheet: CityChangeSheet
+## Il tema della città (§3.1) e la Statua (§9.8).
+var theme: CityTheme
+var statue: CityStatue
 var minimap: Minimap
 var your_shop: YourShop
 ## Corriere e droni che ti seguono per strada (§9.5.1).
@@ -146,9 +154,11 @@ func _ready() -> void:
 ## traverse, cancello e collinetta con la villa.
 func setup(p_run: Run) -> void:
 	run = p_run
+	theme = CityTheme.of_city(run.city)
 	_build_scenery()
 	_build_cross_streets()
 	_build_your_shop()
+	_build_statue()
 	_build_lots()
 	_build_minimap()
 	_build_day_cycle()
@@ -246,7 +256,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func open_tablet(tab := -1, at_counter := false) -> bool:
 	var player := _find_player()
 	if player == null or player.locked or confirm.visible or receipt.visible \
-			or finale.is_playing():
+			or change_sheet.visible or finale.is_playing():
 		return false
 	tablet.open(run, tab, at_counter)
 	return true
@@ -465,7 +475,7 @@ func _ask_to_buy_villa() -> void:
 	tablet.close()
 	player.lock()
 	_asking = Asking.VILLA
-	confirm.ask(tr("VILLA_CONFIRM") % MoneyText.text(Run.VILLA_PRICE), "VILLA_YES")
+	confirm.ask(tr("VILLA_CONFIRM") % MoneyText.text(run.villa_price()), "VILLA_YES")
 
 
 ## Comprata: si salva subito, così chi esce durante la festa ritrova il Rogito (§12.5).
@@ -520,6 +530,37 @@ func _continue_in_city() -> void:
 	_watch_day()
 
 
+## "Cambia città": i quattro fogli. Dal Rogito, che intanto si mette via, o dall'agente di sera.
+func _open_change() -> void:
+	var player := _find_player()
+	if player == null or change_sheet.visible or (player.locked and not deed_sheet.visible):
+		return
+	if not run.can_change_city():
+		return
+	tablet.close()
+	player.lock()
+	deed_sheet.close()
+	change_sheet.open(run)
+
+
+## Chiusi i fogli senza partire: sei dov'eri (§9.8).
+func _on_change_closed() -> void:
+	if run.finale_pending:
+		deed_sheet.show_deed(run.deeds.back(), DeedSheet.Mode.CHOICE, true)
+	else:
+		_find_player().unlock()
+
+
+## "Parti": da qui non si torna. La posizione del giocatore non riguarda più la partita.
+func _leave_city(change: CityChange) -> void:
+	var next := run.next_city(change)
+	if next == null:
+		_on_change_closed()
+		return
+	SaveSystem.about_to_save.disconnect(_remember_player)
+	city_left.emit(next)
+
+
 ## Un Rogito della Mensola dei trofei, da rileggere.
 func _read_deed(deed: Deed) -> void:
 	var player := _find_player()
@@ -544,6 +585,7 @@ func _build_finale() -> void:
 	finale.setup(run, gate, get_node("Scenery/Hill"))
 	finale.finished.connect(_on_finale_finished)
 	gate.buy_asked.connect(_ask_to_buy_villa)
+	gate.change_asked.connect(_open_change)
 	var hud := CanvasLayer.new()
 	hud.name = "FinaleHud"
 	hud.layer = 13
@@ -553,11 +595,17 @@ func _build_finale() -> void:
 	hud.add_child(deed_sheet)
 	deed_sheet.credits_asked.connect(_roll_credits)
 	deed_sheet.continue_chosen.connect(_continue_in_city)
+	deed_sheet.change_city_asked.connect(_open_change)
 	deed_sheet.closed.connect(func() -> void: _find_player().unlock())
 	credits = CreditsRoll.new()
 	credits.name = "Credits"
 	hud.add_child(credits)
 	credits.finished.connect(_on_credits_finished)
+	change_sheet = CityChangeSheet.new()
+	change_sheet.name = "CityChange"
+	hud.add_child(change_sheet)
+	change_sheet.closed.connect(_on_change_closed)
+	change_sheet.left.connect(_leave_city)
 	your_shop.trophy_shelf.read_asked.connect(_read_deed)
 
 
@@ -567,6 +615,8 @@ func _build_day_cycle() -> void:
 	lighting = CityLighting.new()
 	lighting.name = "Lighting"
 	add_child(lighting)
+	lighting.street_day = theme.day
+	lighting.street_evening = theme.evening
 	lighting.evening = run.phase == Run.Phase.EVENING
 	_update_place()
 	lighting.setup($Environment as WorldEnvironment, $Sun as DirectionalLight3D)
@@ -977,13 +1027,17 @@ func _for_rent_sign(parent: Node3D, lot: int) -> void:
 	_for_rent[lot] = board
 
 
-## Il fondale fisso (`city_scenery.tscn`, nelle coordinate della città): terreno e strada, la
+## Il fondale fisso del tema della città (`city_scenery.tscn` nella prima, nelle coordinate della città): terreno e strada, la
 ## Ferramenta Industriale di fronte al tuo negozio (§6.3, per ora chiusa e al buio), gli edifici
 ## e la siepe che chiudono la città senza muri invisibili, il cancello e la collinetta alta 8 m con la villa
 ## in vendita (§2.1), che si vede sopra i tetti già dalla tua porta.
 func _build_scenery() -> void:
-	var scenery: Node3D = SCENERY_SCENE.instantiate()
+	var scenery: Node3D = (load(theme.scenery) as PackedScene).instantiate()
 	scenery.name = "Scenery"
+	if run.city > 1:
+		# La pianta è la stessa: al posto di cancello e villa vanno quelli del tema (§3.1).
+		_swap(scenery.get_node("Edges/Gate"), theme.gate)
+		_swap(scenery.get_node("Hill"), theme.goal)
 	add_child(scenery)
 	villa = scenery.get_node("Hill/Villa")
 	_sale_words = scenery.get_node("Hill/SaleSign/Words")
@@ -997,6 +1051,26 @@ func _build_scenery() -> void:
 	hardware.setup(run, scenery.get_node("HardwareStore"))
 	# Al bancone della Ferramenta il tablet si apre sulla sua scheda, coi prezzi da bancone.
 	hardware.counter_used.connect(func() -> void: open_tablet(Tablet.Tab.HARDWARE, true))
+
+
+## Mette la scena `path` al posto del nodo `old`, con lo stesso nome.
+static func _swap(old: Node3D, path: String) -> void:
+	var fresh: Node3D = (load(path) as PackedScene).instantiate()
+	var parent := old.get_parent()
+	fresh.name = old.name
+	fresh.transform = old.transform
+	parent.remove_child(old)
+	old.free()
+	parent.add_child(fresh)
+
+
+## La Statua comprata con la Notorietà (§9.8), già della sua altezza.
+func _build_statue() -> void:
+	statue = CityStatue.new()
+	statue.name = "Statue"
+	add_child(statue)
+	statue.setup(run.prestige, your_shop.statue_spot(), get_node("Scenery/StatueSidewalk"),
+			get_node("Scenery/StatueMonument"))
 
 
 ## Gli edifici a ovest e dietro il tuo negozio si spostano quanto serve al retrobottega (§6.1):

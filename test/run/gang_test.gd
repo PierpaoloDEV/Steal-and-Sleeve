@@ -61,10 +61,10 @@ func test_free_thieves_bring_thieves_times_rate_times_minutes() -> void:
 
 func test_a_longer_day_brings_more() -> void:
 	var run := Run.new()
-	run.day_ticks = 10 * Gang.TICKS_PER_MINUTE
 	for i in 6:
 		run.add_shop(ShopData.for_level(5))
-	run.upgrades = {"thief": 20, "gang_training": 3}
+	# Con tutta la Sveglia presto la giornata dura 10 minuti (§3.2).
+	run.upgrades = {"thief": 20, "gang_training": 3, "early_alarm": 12}
 	run.begin_day()
 	_nobody_caught(run)
 	_evening(run)

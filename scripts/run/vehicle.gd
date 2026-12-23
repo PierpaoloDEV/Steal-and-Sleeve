@@ -102,13 +102,13 @@ func load_goods(goods: Goods) -> bool:
 
 
 ## Quanto paga il grossista per una bustina sigillata, in centesimi (§5.2).
-static func pack_price(pack: Pack) -> int:
-	return roundi(pack.card_set.pack_price() * PACK_SHARE)
+static func pack_price(pack: Pack, market: Market) -> int:
+	return roundi(market.shop_price(pack.card_set.pack_price()) * PACK_SHARE)
 
 
 ## Quanto paga il grossista per un box sigillato, in centesimi (§5.2).
-static func box_price(box: Box) -> int:
-	return roundi(Box.price_for(box.card_set.pack_price()) * BOX_SHARE)
+static func box_price(box: Box, market: Market) -> int:
+	return roundi(Box.price_for(market.shop_price(box.card_set.pack_price())) * BOX_SHARE)
 
 
 ## Il totale `total` coi Contatti all'ingrosso: `bonus` punti percentuali in più (§9.2).
@@ -126,9 +126,9 @@ func estimate(market: Market, bonus := 0) -> int:
 		total += market.wholesale_price_after(card, extra.get(Market.key(card), 0))
 		extra[Market.key(card)] = extra.get(Market.key(card), 0) + 1
 	for pack in packs:
-		total += pack_price(pack)
+		total += pack_price(pack, market)
 	for box in boxes:
-		total += box_price(box)
+		total += box_price(box, market)
 	return with_bonus(total, bonus)
 
 
@@ -143,9 +143,9 @@ func depart(market: Market, bonus := 0) -> int:
 		total += market.wholesale_price(card)
 		market.record_wholesale(card)
 	for pack in packs:
-		total += pack_price(pack)
+		total += pack_price(pack, market)
 	for box in boxes:
-		total += box_price(box)
+		total += box_price(box, market)
 	cards.clear()
 	packs.clear()
 	boxes.clear()

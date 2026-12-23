@@ -75,7 +75,7 @@ func show_card(card: Card) -> void:
 	_stats.visible = true
 	_stats.position = _full_art_stats_spot if card.full_art else _stats_spot
 	_show_stars(rarity, card.full_art)
-	_set_text(_number, "%s %d/%d" % [card.card_set.id, card.index + 1, CardSetData.CARD_COUNT])
+	_set_text(_number, "%s %d/%d" % [card.card_set.code(), card.index + 1, CardSetData.CARD_COUNT])
 	_set_text(_title, tr(card.card_set.title_key(info.title)))
 	_number.visible = true
 	_title.visible = true

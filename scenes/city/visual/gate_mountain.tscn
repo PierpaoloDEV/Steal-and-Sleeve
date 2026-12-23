@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/city/visual/villa_gate.tscn" id="1_base"]
+[ext_resource type="Material" path="res://assets/materials/stone_dark.tres" id="2_m"]
+[ext_resource type="Material" path="res://assets/materials/stone_grey.tres" id="3_m"]
+
+[node name="Gate" instance=ExtResource("1_base")]
+editor_description = "Il cancello del castello: quello della villa coi materiali del tema (SPEC §3.1)."
+
+[node name="Mesh" parent="Pillar"]
+surface_material_override/0 = ExtResource("3_m")
+
+[node name="Mesh" parent="Pillar2"]
+surface_material_override/0 = ExtResource("3_m")
+
+[node name="Mesh" parent="Post0"]
+surface_material_override/0 = ExtResource("2_m")
+
+[node name="Mesh" parent="Post1"]
+surface_material_override/0 = ExtResource("2_m")
+
+[node name="Cap0" parent="."]
+surface_material_override/0 = ExtResource("3_m")
+
+[node name="Cap1" parent="."]
+surface_material_override/0 = ExtResource("3_m")

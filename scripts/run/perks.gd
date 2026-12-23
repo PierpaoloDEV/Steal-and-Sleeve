@@ -66,6 +66,8 @@ const COURIER_COUNTS: Array[int] = [1, 1, 1, 2, 3]
 const COURIER_SECONDS: Array[float] = [75.0, 45.0, 20.0, 15.0, 10.0]
 const COURIER_BOXES: Array[int] = [1, 2, 1, 2, 4]
 const COURIER_TRIP_FACTOR := 0.9
+## Sveglia presto (§9.3): mezzo minuto di giornata in più per livello.
+const ALARM_TICKS := 30 * TickClock.TICKS_PER_SECOND
 
 
 ## Quanti secondi dura la barra del furto: 0,8 s meno il 15% per ogni livello di Mani veloci,
@@ -79,9 +81,26 @@ static func key_seconds(run: Run) -> float:
 	return steal_seconds(run) * KEY_FACTOR
 
 
-## Quante tasche: le 4 di partenza (§3.3) più due per livello di Giacca.
+## Quante tasche: le 4 di partenza (§3.3), due per livello di Giacca e quelle della Fodera doppia,
+## che vanno oltre il massimo della Giacca (§9.8).
 static func pocket_slots(run: Run) -> int:
-	return Run.BASE_POCKET_SLOTS + POCKETS_PER_JACKET * _level(run, "jacket")
+	var lining := PrestigeBonuses.LINING_ID
+	return Run.BASE_POCKET_SLOTS + POCKETS_PER_JACKET * _level(run, "jacket") \
+			+ PrestigeBonuses.find(lining).amount(run.prestige.level(lining))
+
+
+## Quanto dura una giornata, in tick: 4 minuti più mezzo per livello di Sveglia presto.
+static func day_ticks(run: Run) -> int:
+	return Run.BASE_DAY_TICKS + ALARM_TICKS * _level(run, "early_alarm")
+
+
+## Quanto sale in fretta il sospetto e quanto arrivano lontano i coni in questa città (§9.8).
+static func suspicion_rise(run: Run) -> float:
+	return DifficultyCurve.shared().suspicion(run.city) if run != null else 1.0
+
+
+static func cone_range(run: Run) -> float:
+	return DifficultyCurve.shared().cones(run.city) if run != null else 1.0
 
 
 ## La velocità di camminata e corsa rispetto alle ciabatte, col tier di Scarpe comprato.

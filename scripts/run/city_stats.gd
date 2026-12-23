@@ -21,10 +21,10 @@ var best_card: Card = null
 var best_card_value := 0
 
 
-## Sono uscite `cards`: resta la più preziosa di sempre.
-func found(cards: Array[Card]) -> void:
+## Sono uscite `cards`: resta la più preziosa di sempre. `value_factor` è quello del mercato (§9.8).
+func found(cards: Array[Card], value_factor := 1.0) -> void:
 	for card in cards:
-		var value := roundi(Market.base_price(card))
+		var value := roundi(Market.base_price(card) * value_factor)
 		if value > best_card_value:
 			best_card_value = value
 			best_card = card

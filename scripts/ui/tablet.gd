@@ -70,6 +70,9 @@ var _backroom_bar: ProgressBar
 var _expand: Button
 var _villa_bar: ProgressBar
 var _villa: Label
+var _villa_name: Label
+## Le soglie del bonus velocità, dalla seconda città.
+var _speed: Label
 var _day_notice: Label
 var _filters: Array[Button] = []
 var _filters_box: Control
@@ -339,7 +342,12 @@ func _refresh_header() -> void:
 	if run.owns_villa():
 		_villa.text = tr("VILLA_SOLD")
 	else:
-		_villa.text = tr("TABLET_VILLA_PROGRESS") % [villa_percent(run), compact_money(Run.VILLA_PRICE)]
+		_villa.text = tr("TABLET_VILLA_PROGRESS") % [villa_percent(run), compact_money(run.villa_price())]
+	_villa_name.text = CityTheme.of_city(run.city).goal_short_key
+	# Nella prima città le soglie si scoprono solo sul Rogito; dalla seconda si vedono sempre (§9.8).
+	_speed.visible = run.city > 1 and not run.owns_villa()
+	if _speed.visible:
+		_speed.text = CityChangeSheet.speed_text(run.city)
 	_day_notice.visible = not run.is_evening()
 
 
@@ -531,7 +539,7 @@ func _machine_row(data: MachineData, locked: bool) -> Control:
 	if run.part_count(data.id) > 0:
 		var sell := _price_button(14)
 		sell.name = "Sell"
-		sell.text = tr("TABLET_SELL") % MoneyText.text(data.resale())
+		sell.text = tr("TABLET_SELL") % MoneyText.text(run.machine_resale(data.id))
 		sell.disabled = not run.can_sell_machine(data.id, at_counter)
 		_paint_button(sell, not sell.disabled)
 		sell.pressed.connect(sell_machine.bind(data.id))
@@ -543,10 +551,10 @@ func _machine_row(data: MachineData, locked: bool) -> Control:
 	for count in counts:
 		var price := _price_button(16)
 		price.name = "Buy%d" % count
-		var cost := MoneyText.text(data.price * count)
+		var cost := MoneyText.text(run.machine_price(data.id) * count)
 		price.text = "×%d  %s" % [count, cost] if data.belt else cost
 		price.disabled = not run.can_buy_machine(data.id, count, at_counter)
-		_paint_button(price, run.money >= data.price * count and run.hardware_open(at_counter))
+		_paint_button(price, run.money >= run.machine_price(data.id) * count and run.hardware_open(at_counter))
 		price.pressed.connect(buy_machine.bind(data.id, count))
 		_machine_buttons["%s×%d" % [data.id, count]] = price
 		buttons.add_child(price)
@@ -618,13 +626,18 @@ func _build() -> void:
 
 	var villa_line := HBoxContainer.new()
 	box.add_child(villa_line)
-	var villa_name := Cartoleria.ink_label(17)
-	villa_name.text = "TABLET_VILLA"
-	villa_line.add_child(villa_name)
+	_villa_name = Cartoleria.ink_label(17)
+	villa_line.add_child(_villa_name)
 	_villa_bar = _bar(Cartoleria.GAIN_GREEN)
 	villa_line.add_child(_villa_bar)
 	_villa = Cartoleria.ink_label(15, Cartoleria.FADED_INK)
 	villa_line.add_child(_villa)
+	_speed = Cartoleria.ink_label(14, Cartoleria.FADED_INK)
+	_speed.name = "Speed"
+	_speed.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_speed.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_speed.visible = false
+	box.add_child(_speed)
 
 	_day_notice = Cartoleria.ink_label(16, Cartoleria.STAMP_RED)
 	_day_notice.name = "DayNotice"

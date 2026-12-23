@@ -328,6 +328,8 @@ func _physics_process(delta: float) -> void:
 	brain.periphery_rise = Perks.periphery_rise(run) \
 			* (_player.vacuum.noise() if _player != null else 1.0)
 	brain.fall_rate = Perks.suspicion_fall(run)
+	brain.rise_rate = Perks.suspicion_rise(run)
+	cone.stretch = Perks.cone_range(run)
 	var inside := _player != null and _shop.contains(_player.global_position)
 	if chasing:
 		if _stunned_left > 0.0:

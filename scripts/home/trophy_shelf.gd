@@ -9,7 +9,6 @@ extends Node3D
 signal read_asked(deed: Deed)
 
 const SHELF_SCENE := preload("res://scenes/home/visual/trophy_shelf.tscn")
-const VILLA_SCENE := preload("res://scenes/home/visual/trophy_villa.tscn")
 const FRAME_SCENE := preload("res://scenes/home/visual/deed_frame.tscn")
 const PER_SHELF := 3
 const SHELF_STEP := 0.62
@@ -55,7 +54,7 @@ func _add(deed: Deed) -> void:
 	if index / PER_SHELF >= _shelves.size():
 		_add_shelf()
 	var shelf := _shelves.back() as Node3D
-	var trophy: Node3D = VILLA_SCENE.instantiate()
+	var trophy: Node3D = (load(CityTheme.of_city(deed.city).trophy) as PackedScene).instantiate()
 	trophy.name = "Trophy%d" % index
 	(shelf.get_node("TrophySpot%d" % (index % PER_SHELF)) as Marker3D).add_child(trophy)
 	(trophy.get_node("Words") as Label3D).text = tr("TROPHY_PLATE") % [deed.city_name(), deed.day]

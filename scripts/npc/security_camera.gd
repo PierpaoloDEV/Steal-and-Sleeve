@@ -45,6 +45,7 @@ func setup(shop: Shop, start := 0.0) -> void:
 	cone.periphery_angle = CameraEye.CONE_ANGLE
 	cone.periphery_range = CameraEye.CONE_RANGE
 	cone.blind_range = BLIND_SPOT
+	cone.stretch = Perks.cone_range(shop.run)
 	cone.position = (visual.get_node("Sight") as Node3D).position
 	add_child(cone)
 	cone_view = ConeView.new()

@@ -249,7 +249,7 @@ func test_a_sealed_box_on_the_vehicle_takes_five_slots_at_45_percent() -> void:
 	var free := vehicle.free_slots()
 	assert_bool(run.load_deposit_box(0)).is_true()
 	assert_int(vehicle.free_slots()).is_equal(free - 5)
-	assert_int(Vehicle.box_price(vehicle.boxes[0])).is_equal(
+	assert_int(Vehicle.box_price(vehicle.boxes[0], Market.new())).is_equal(
 			roundi(CardSets.base_set().pack_price() * 10 * 0.45))
 	assert_int(vehicle.estimate(run.market, 0.0)).is_greater(0)
 	var back := Vehicle.from_reader(SaveReader.new(JSON.parse_string(JSON.stringify(vehicle.to_dict()))))

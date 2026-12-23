@@ -249,7 +249,7 @@ GATE_PERCENT_HINT,del prezzo ce l'hai già,of the price is already yours,del pre
 AGENT_TALK,Parla con l'agente,Talk to the agent,Habla con el agente,Parler à l'agent,Mit dem Makler reden,Falar com o corretor
 AGENT_BACK_TONIGHT,Torno stasera,Back tonight,Vuelvo esta noche,De retour ce soir,Heute Abend zurück,Volto à noite
 AGENT_POOR,"Bella, eh? Le mancano solo %s","Lovely, isn't it? You're only %s short","Bonita, ¿eh? Solo le faltan %s","Belle, hein ? Il ne vous manque que %s","Schön, was? Ihnen fehlen nur noch %s","Linda, né? Só faltam %s"
-AGENT_SOLD,Affare fatto! Per cambiare città torni a trovarmi,A deal is a deal! Come see me when you want to change city,"¡Trato hecho! Para cambiar de ciudad, vuelva a verme","Marché conclu ! Pour changer de ville, revenez me voir","Abgemacht! Wenn Sie die Stadt wechseln wollen, kommen Sie wieder","Negócio fechado! Para mudar de cidade, volte a me procurar"
+AGENT_SOLD,Affare fatto! Si cambia città?,A deal is a deal! Ready for a new city?,¡Trato hecho! ¿Cambiamos de ciudad?,Marché conclu ! On change de ville ?,Abgemacht! Auf in eine neue Stadt?,Negócio fechado! Vamos mudar de cidade?
 FINALE_SKIP,Tieni premuto %s per saltare,Hold %s to skip,Mantén pulsado %s para saltar,Maintiens %s pour passer,Halte %s zum Überspringen,Segure %s para pular
 GUEST_CLERK,Il Distratto,The Distracted One,El Distraído,Le Distrait,Der Zerstreute,O Distraído
 GUEST_WANDERER,Il Girovago,The Wanderer,El Vagabundo,Le Vagabond,Der Umherwandler,O Andarilho
@@ -277,7 +277,7 @@ DEED_WITHIN,entro il giorno %d,by day %d,hasta el día %d,avant le jour %d,bis T
 DEED_AFTER,dopo,later,después,après,danach,depois
 DEED_NOTORIETY,Cambiando città: %d di Notorietà,Changing city: %d Notoriety,Al cambiar de ciudad: %d de Notoriedad,En changeant de ville : %d de Notoriété,Beim Stadtwechsel: %d Bekanntheit,Mudando de cidade: %d de Notoriedade
 DEED_CONTINUE,Continua in questa città,Stay in this city,Seguir en esta ciudad,Rester dans cette ville,In dieser Stadt bleiben,Continuar nesta cidade
-DEED_CHANGE_CITY,Cambia città (in arrivo),Change city (coming soon),Cambiar de ciudad (próximamente),Changer de ville (bientôt),Stadt wechseln (kommt bald),Mudar de cidade (em breve)
+DEED_CHANGE_CITY,Cambia città,Change city,Cambiar de ciudad,Changer de ville,Stadt wechseln,Mudar de cidade
 DEED_CREDITS,Titoli di coda,Credits,Créditos,Générique,Abspann,Créditos
 DEED_TO_CREDITS,%s: titoli di coda,%s: credits,%s: créditos,%s : générique,%s: Abspann,%s: créditos
 DEED_CLOSE,%s: rimetti a posto,%s: put it back,%s: devolver a su sitio,%s : remettre en place,%s: zurückstellen,%s: devolver ao lugar
@@ -291,3 +291,80 @@ CREDITS_JOKE,"Nessun commesso è stato maltrattato. Derubato, sì.","No clerks w
 CREDITS_THANKS,Grazie per aver giocato!,Thanks for playing!,¡Gracias por jugar!,Merci d'avoir joué !,Danke fürs Spielen!,Obrigado por jogar!
 CREDITS_FASTER,Tieni premuto %s per andare più in fretta,Hold %s to go faster,Mantén pulsado %s para ir más rápido,Maintiens %s pour accélérer,Halte %s für schneller,Segure %s para acelerar
 VILLA_YES,Compra,Buy it,Comprar,Acheter,Kaufen,Comprar
+SLOT_DETAILS_GOAL,%s · %s %s,%s · %s %s,%s · %s %s,%s · %s %s,%s · %s %s,%s · %s %s
+DEED_TOTAL,"In tutta la partita: %d giorni, %d ore, %s bustine rubate","Whole game: %d days, %d hours, %s packs stolen","En toda la partida: %d días, %d horas, %s sobres robados","Sur toute la partie : %d jours, %d heures, %s boosters volés","Im ganzen Spiel: %d Tage, %d Stunden, %s Päckchen gestohlen","No jogo todo: %d dias, %d horas, %s pacotes roubados"
+THEME_PROVINCE,Cittadina di provincia,Country town,Pueblo de provincia,Petite ville de province,Kleinstadt auf dem Land,Cidade do interior
+THEME_SEA,Città di mare,Seaside town,Ciudad de mar,Ville de bord de mer,Stadt am Meer,Cidade à beira-mar
+THEME_MOUNTAIN,Città di montagna,Mountain town,Ciudad de montaña,Ville de montagne,Stadt in den Bergen,Cidade de montanha
+THEME_TROPICAL,Città tropicale,Tropical town,Ciudad tropical,Ville tropicale,Tropenstadt,Cidade tropical
+GOAL_YACHT,Yacht nel porto,Yacht in the harbour,Yate en el puerto,Yacht dans le port,Jacht im Hafen,Iate no porto
+GOAL_YACHT_SHORT,Yacht,Yacht,Yate,Yacht,Jacht,Iate
+GOAL_CASTLE,Castello in montagna,Castle in the mountains,Castillo en la montaña,Château à la montagne,Burg in den Bergen,Castelo na montanha
+GOAL_CASTLE_SHORT,Castello,Castle,Castillo,Château,Burg,Castelo
+GOAL_ISLAND,Isola privata,Private island,Isla privada,Île privée,Privatinsel,Ilha particular
+GOAL_ISLAND_SHORT,Isola,Island,Isla,Île,Insel,Ilha
+SPEED_LIMITS,Bonus velocità: +%d%% entro il giorno %d · +%d%% entro il giorno %d,Speed bonus: +%d%% by day %d · +%d%% by day %d,Bonus de velocidad: +%d%% hasta el día %d · +%d%% hasta el día %d,Bonus de vitesse : +%d%% avant le jour %d · +%d%% avant le jour %d,Tempobonus: +%d%% bis Tag %d · +%d%% bis Tag %d,Bônus de velocidade: +%d%% até o dia %d · +%d%% até o dia %d
+STATUE_PLAQUE,Al più grande collezionista di tutti i tempi,To the greatest collector of all time,Al mayor coleccionista de todos los tiempos,Au plus grand collectionneur de tous les temps,Dem größten Sammler aller Zeiten,Ao maior colecionador de todos os tempos
+CHANGE_NOTORIETY,Notorietà guadagnata,Notoriety earned,Notoriedad ganada,Notoriété gagnée,Verdiente Bekanntheit,Notoriedade ganha
+CHANGE_PREVIEW,La prossima città,The next city,La próxima ciudad,La prochaine ville,Die nächste Stadt,A próxima cidade
+CHANGE_BONUSES,Bonus per sempre,Bonuses for good,Bonus para siempre,Bonus pour toujours,Boni für immer,Bônus para sempre
+CHANGE_SUMMARY,Si parte?,Ready to go?,¿Nos vamos?,On y va ?,Geht's los?,Vamos?
+CHANGE_LEAVE,Parti,Leave,Partir,Partir,Aufbrechen,Partir
+CHANGE_NEXT,Avanti,Next,Siguiente,Suivant,Weiter,Avançar
+CHANGE_BACK,Indietro,Back,Atrás,Retour,Zurück,Voltar
+CHANGE_CLOSE,Chiudi tutto,Close,Cerrar todo,Tout fermer,Alles schließen,Fechar tudo
+CHANGE_BASE,Obiettivo comprato,Goal bought,Objetivo comprado,Objectif acheté,Ziel gekauft,Objetivo comprado
+CHANGE_DIFFICULTY,Difficoltà della città,City difficulty,Dificultad de la ciudad,Difficulté de la ville,Schwierigkeit der Stadt,Dificuldade da cidade
+CHANGE_SPEED_WHY,"comprato al giorno %d, entro il %d","bought on day %d, by day %d","comprado el día %d, antes del %d","acheté le jour %d, avant le %d","an Tag %d gekauft, bis Tag %d","comprado no dia %d, até o dia %d"
+CHANGE_SPEED_LATE,comprato al giorno %d,bought on day %d,comprado el día %d,acheté le jour %d,an Tag %d gekauft,comprado no dia %d
+CHANGE_TOTAL,Totale,Total,Total,Total,Summe,Total
+CHANGE_LEFT_OVER,Punti avanzati,Points left over,Puntos sobrantes,Points restants,Übrige Punkte,Pontos que sobraram
+CHANGE_TO_SPEND,Punti da spendere,Points to spend,Puntos para gastar,Points à dépenser,Punkte zum Ausgeben,Pontos para gastar
+CHANGE_MULTIPLIER,Le tue carte varranno %s,Your cards will be worth %s,Tus cartas valdrán %s,Tes cartes vaudront %s,Deine Karten sind dann %s wert,Suas cartas vão valer %s
+CHANGE_HARDER,Potenziamenti più cari %s · si vende a %s · commessi più svegli · coni visivi più lunghi,Upgrades cost %s · you sell at %s · sharper clerks · longer sight cones,Mejoras más caras %s · se vende a %s · dependientes más atentos · conos de visión más largos,Améliorations plus chères %s · on vend à %s · vendeurs plus vifs · cônes de vision plus longs,Teurere Upgrades %s · Verkauf zu %s · wachere Verkäufer · längere Sichtkegel,Melhorias mais caras %s · vende-se a %s · vendedores mais atentos · cones de visão mais longos
+CHANGE_HARDEST,Difficoltà massima: uguale alla città prima,Maximum difficulty: same as the last city,Dificultad máxima: igual que la ciudad anterior,Difficulté maximale : comme la ville d'avant,Höchste Schwierigkeit: wie in der letzten Stadt,Dificuldade máxima: igual à da cidade anterior
+CHANGE_POINTS,Punti da spendere: %d,Points to spend: %d,Puntos para gastar: %d,Points à dépenser : %d,Punkte zum Ausgeben: %d,Pontos para gastar: %d
+CHANGE_PRICE,%d punti,%d points,%d puntos,%d points,%d Punkte,%d pontos
+CHANGE_MAX,Al massimo,Maxed,Al máximo,Au maximum,Maximum,No máximo
+CHANGE_REMOVE,Togli,Undo,Quitar,Enlever,Weg damit,Tirar
+CHANGE_TOWARDS,Da %s a %s,From %s to %s,De %s a %s,De %s à %s,Von %s nach %s,De %s para %s
+CHANGE_LOSE,Resta qui,Stays here,Se queda aquí,Reste ici,Bleibt hier,Fica aqui
+CHANGE_LOSE_SHOPS,i negozi,the shops,las tiendas,les magasins,die Läden,as lojas
+CHANGE_LOSE_MONEY,i soldi,the money,el dinero,l'argent,das Geld,o dinheiro
+CHANGE_LOSE_STOCK,il magazzino,the stock,el almacén,le stock,das Lager,o estoque
+CHANGE_LOSE_UPGRADES,i potenziamenti,the upgrades,las mejoras,les améliorations,die Upgrades,as melhorias
+CHANGE_LOSE_MACHINES,i macchinari,the machines,las máquinas,les machines,die Maschinen,as máquinas
+CHANGE_KEEP,Viene con te,Comes with you,Va contigo,Vient avec toi,Kommt mit,Vai com você
+CHANGE_KEEP_NOTORIETY,la Notorietà e i bonus,Notoriety and bonuses,la Notoriedad y los bonus,la Notoriété et les bonus,Bekanntheit und Boni,a Notoriedade e os bônus
+CHANGE_KEEP_BOARD,la Bacheca e le Polaroid,the Board and the Polaroids,el Tablón y las Polaroid,le Tableau et les Polaroids,Pinnwand und Polaroids,o Mural e as Polaroids
+CHANGE_KEEP_ALBUM,l'Album,the Album,el Álbum,l'Album,das Album,o Álbum
+CHANGE_KEEP_SHELF,la Mensola dei trofei,the Trophy Shelf,la Repisa de trofeos,l'Étagère à trophées,das Trophäenregal,a Prateleira de troféus
+CHANGE_KEEP_CHALKBOARD,la Lavagnetta dei traguardi,the Achievements Chalkboard,la Pizarra de logros,l'Ardoise des succès,die Erfolgstafel,a Lousa de conquistas
+CHANGE_KEEP_STATUE,la Statua,the Statue,la Estatua,la Statue,die Statue,a Estátua
+CHANGE_NO_RETURN,"Dopo ""Parti"" non si torna indietro, e i bonus non si rimborsano.","Once you leave there is no way back, and bonuses are not refunded.","Después de partir no hay vuelta atrás, y los bonus no se reembolsan.","Une fois parti, pas de retour, et les bonus ne sont pas remboursés.","Nach dem Aufbruch gibt es kein Zurück, und Boni werden nicht erstattet.","Depois de partir não tem volta, e os bônus não são reembolsados."
+BONUS_SUITCASE,Valigetta,Briefcase,Maletín,Mallette,Aktenkoffer,Maleta
+BONUS_SUITCASE_EFFECT,"Parti con 1.000 €, poi con 5.000 €","Start with €1,000, then €5,000","Empiezas con 1.000 €, luego con 5.000 €","Tu commences avec 1 000 €, puis 5 000 €","Du startest mit 1.000 €, dann mit 5.000 €","Comece com 1.000 €, depois com 5.000 €"
+BONUS_LINING,Fodera doppia,Double lining,Forro doble,Double doublure,Doppeltes Futter,Forro duplo
+BONUS_LINING_EFFECT,"+2 tasche per livello, oltre il massimo della Giacca","+2 pockets per level, beyond the Jacket's maximum","+2 bolsillos por nivel, más allá del máximo de la Chaqueta","+2 poches par niveau, au-delà du maximum de la Veste","+2 Taschen pro Stufe, über das Maximum der Jacke hinaus","+2 bolsos por nível, além do máximo da Jaqueta"
+BONUS_ALARM,Sveglia del nonno,Grandpa's alarm clock,Despertador del abuelo,Réveil de papi,Opas Wecker,Despertador do vovô
+BONUS_ALARM_EFFECT,Hai già i primi due livelli di Sveglia presto,You already have the first two levels of Early alarm,Ya tienes los dos primeros niveles de Madrugar,Tu as déjà les deux premiers niveaux de Réveil matinal,Du hast schon die ersten zwei Stufen von Früh aufstehen,Você já tem os dois primeiros níveis de Acordar cedo
+BONUS_VACUUM,Aspirapolvere della nonna,Grandma's vacuum,Aspiradora de la abuela,Aspirateur de mamie,Omas Staubsauger,Aspirador da vovó
+BONUS_VACUUM_EFFECT,Hai già l'Aspiratore di livello 1,You already have the level 1 Vacuum,Ya tienes la Aspiradora de nivel 1,Tu as déjà l'Aspirateur de niveau 1,Du hast schon den Staubsauger Stufe 1,Você já tem o Aspirador nível 1
+BONUS_COURIER,Corriere amico d'infanzia,Childhood friend courier,Mensajero amigo de la infancia,Coursier ami d'enfance,Kurier aus Kindertagen,Entregador amigo de infância
+BONUS_COURIER_EFFECT,Hai già il Corriere in bicicletta,You already have the Courier on a bike,Ya tienes el Mensajero en bicicleta,Tu as déjà le Coursier à vélo,Du hast schon den Kurier mit Fahrrad,Você já tem o Entregador de bicicleta
+BONUS_THIEF,Cugino ladro,Thieving cousin,Primo ladrón,Cousin voleur,Diebischer Cousin,Primo ladrão
+BONUS_THIEF_EFFECT,Hai già il primo ladro della Banda,You already have the Gang's first thief,Ya tienes el primer ladrón de la Banda,Tu as déjà le premier voleur de la Bande,Du hast schon den ersten Dieb der Bande,Você já tem o primeiro ladrão da Gangue
+BONUS_FINGERS,Dita allenate,Trained fingers,Dedos entrenados,Doigts entraînés,Geübte Finger,Dedos treinados
+BONUS_FINGERS_EFFECT,Hai già Mani da prestigiatore 2: apri a raffica,You already have Magician's hands 2: open in bursts,Ya tienes Manos de prestidigitador 2: abres en ráfaga,Tu as déjà Mains de prestidigitateur 2 : ouverture en rafale,Du hast schon Zaubererhände 2: Öffnen im Akkord,Você já tem Mãos de mágico 2: abra em rajada
+BONUS_APPRENTICE,Apprendista fedele,Loyal apprentice,Aprendiz fiel,Apprenti fidèle,Treuer Lehrling,Aprendiz fiel
+BONUS_APPRENTICE_EFFECT,"Uno sbustatore con la sua scrivania, appena hai il retrobottega 2","An unpacker with a desk, as soon as you have back room 2","Un desempaquetador con su escritorio, en cuanto tengas la trastienda 2","Un ouvreur avec son bureau, dès l'arrière-boutique 2","Ein Auspacker mit Schreibtisch, sobald du Hinterzimmer 2 hast","Um abridor com sua mesa, assim que tiver os fundos 2"
+BONUS_CUSTOMERS,Clienti affezionati,Regular customers,Clientes fieles,Clients fidèles,Stammkunden,Clientes fiéis
+BONUS_CUSTOMERS_EFFECT,Hai già Apri il bancone,Your counter is already open,Ya tienes el mostrador abierto,Ton comptoir est déjà ouvert,Deine Theke ist schon offen,Seu balcão já está aberto
+BONUS_GLASSES,Occhiali di famiglia,Family glasses,Gafas de familia,Lunettes de famille,Familienbrille,Óculos de família
+BONUS_GLASSES_EFFECT,Hai già gli Occhiali speciali di livello 1,You already have the level 1 Special glasses,Ya tienes las Gafas especiales de nivel 1,Tu as déjà les Lunettes spéciales de niveau 1,Du hast schon die Spezialbrille Stufe 1,Você já tem os Óculos especiais nível 1
+BONUS_CATALOG,Catalogo in tasca,Pocket catalog,Catálogo de bolsillo,Catalogue de poche,Taschenkatalog,Catálogo de bolso
+BONUS_CATALOG_EFFECT,Hai già il Catalogo online,You already have the Online catalog,Ya tienes el Catálogo en línea,Tu as déjà le Catalogue en ligne,Du hast schon den Online-Katalog,Você já tem o Catálogo online
+BONUS_GRENADE,Granata della buonanotte,Goodnight grenade,Granada de las buenas noches,Grenade de bonne nuit,Gutenachtgranate,Granada de boa-noite
+BONUS_GRENADE_EFFECT,Hai già la Granata di livello 1: una carica al giorno,You already have the level 1 Grenade: one charge a day,Ya tienes la Granada de nivel 1: una carga al día,Tu as déjà la Grenade de niveau 1 : une charge par jour,Du hast schon die Granate Stufe 1: eine Ladung am Tag,Você já tem a Granada nível 1: uma carga por dia
+BONUS_STATUE,Statua,Statue,Estatua,Statue,Statue,Estátua
+BONUS_STATUE_EFFECT,Una tua statua d'oro: mezzo metro in più ogni volta. Non serve a niente,A golden statue of you: half a metre taller each time. Totally useless,Una estatua tuya de oro: medio metro más cada vez. No sirve para nada,Une statue de toi en or : cinquante centimètres de plus à chaque fois. Ne sert à rien,Eine goldene Statue von dir: jedes Mal einen halben Meter größer. Völlig nutzlos,Uma estátua sua de ouro: meio metro a mais a cada vez. Não serve para nada

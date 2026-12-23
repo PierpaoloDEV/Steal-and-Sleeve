@@ -35,6 +35,10 @@ Negli script usa `pipeline.material("wood_light")` (o passa il nome a `rbox`): c
 | Gomma | `rubber_dark` |
 | Emissivo | `emissive_warm` (lampadine), `emissive_screen` (schermi) |
 | Intonaco | `plaster_warm` (muri), `plaster_ceiling` (soffitti) |
+| Intonaco (facciate delle altre città) | `plaster_white`, `plaster_sky`, `plaster_coral`, `plaster_mint`, `plaster_sun` |
+| Pietra e roccia | `stone_grey`, `stone_dark`, `stone_white`, `rock_grey` |
+| Terreno e acqua (altre città) | `sand_light`, `grass_alpine`, `snow_white`, `water_sea`, `water_lagoon` |
+| Piante e tetti (altre città) | `fir_green`, `palm_green`, `thatch_straw`, `roof_slate`, `wood_bleached` |
 | Pelle | `skin` (uno `ShaderMaterial` che dipinge anche la faccia, vedi "Pelle e faccia") |
 | Plastica (creature) | `plastic_white` (occhi, denti), `plastic_mouth` (interno della bocca), `plastic_pink` (lingua) |
 | **Creature** | `creature_body`, `creature_belly`, `creature_shade`, `creature_accent`, `creature_stage`, `creature_stage_top`, `creature_backdrop`, `creature_backdrop_dark` (sfondi dei set): i colori vengono dai parametri d'istanza, vedi "Creature delle carte" |

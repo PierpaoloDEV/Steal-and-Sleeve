@@ -2,8 +2,9 @@ class_name Market
 extends RefCounted
 ## Il prezzo di mercato delle carte (SPEC §7.3):
 ## `valore_base_rarità × moltiplicatore_set × varianti × domanda × qualità_copia`, in centesimi.
-## La qualità vale solo per le copie del Duplicatore (§6.8); la Notorietà (§9.8) entrerà col suo
-## ticket.
+## La qualità vale solo per le copie del Duplicatore (§6.8). Nelle città dopo la prima tutto è
+## moltiplicato per `value_factor` (§9.8): il moltiplicatore delle carte della Notorietà per il calo
+## dei ricavi della difficoltà; lo seguono anche i prezzi dei negozi.
 ## La domanda di ogni carta oscilla giorno per giorno entro ±30%: viene dal seed della
 ## partita, quindi non si salva. Al grossista ogni copia uguale venduta nello stesso giorno
 ## vale l'1% in meno della prima, fino al 40%: quelle sì si contano e si salvano. Si contano
@@ -30,6 +31,8 @@ var sold_today := {}
 var duplicates_today := {}
 ## Quanto vale una copia del Duplicatore sull'originale (§6.8): lo decide "Duplicatore: qualità".
 var copy_quality := Duplicator.QUALITIES[0]
+## Quanto vale tutto in questa città rispetto alla prima (§9.8): lo decide il Run.
+var value_factor := 1.0
 
 
 func _init(p_game_seed := 0) -> void:
@@ -45,7 +48,12 @@ func begin_day(p_day: int) -> void:
 
 ## Quanto vale la carta oggi, in centesimi, senza la saturazione.
 func price(card: Card) -> int:
-	return roundi(base_price(card, copy_quality) * demand(card))
+	return roundi(base_price(card, copy_quality) * value_factor * demand(card))
+
+
+## Il prezzo pieno in negozio, in questa città, di ciò che nella prima costa `cents` (§9.8).
+func shop_price(cents: int) -> int:
+	return roundi(cents * value_factor)
 
 
 ## Quanto vale la carta con la domanda nella media, in centesimi non arrotondati. Una copia del

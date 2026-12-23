@@ -21,6 +21,9 @@ const BLEND_SECONDS := 1.2
 ## Sotto questa differenza un valore è arrivato e si smette di aggiornare.
 const SETTLED := 0.001
 
+## La strada di giorno e di sera: cambiano col tema della città (§3.1).
+var street_day := STREET_DAY
+var street_evening := STREET_EVENING
 ## Di sera vale il preset della strada di sera.
 var evening := false
 ## Dove sei: decide l'ambiente.
@@ -37,7 +40,7 @@ var _settled := false
 
 ## Prende in mano ambiente e sole della città e mette subito la luce giusta.
 func setup(world: WorldEnvironment, sun: DirectionalLight3D) -> void:
-	environment = STREET_DAY.environment.duplicate(true)
+	environment = street_day.environment.duplicate(true)
 	world.environment = environment
 	_sun = sun
 	snap()
@@ -52,7 +55,7 @@ func snap() -> void:
 
 ## I valori verso cui va la luce adesso.
 func target() -> Dictionary:
-	var time := STREET_EVENING if evening else STREET_DAY
+	var time := street_evening if evening else street_day
 	var here: LightPreset = time
 	match place:
 		Place.SHOP:

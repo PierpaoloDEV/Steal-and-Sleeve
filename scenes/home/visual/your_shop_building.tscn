@@ -323,3 +323,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.85, -6)
 [node name="AuctionLookSpot" type="Marker3D" parent="."]
 editor_description = "Dove guarda la camera dell'asta illegale: tra la carta e gli incappucciati."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.35, -3.3)
+
+[node name="StatueSpot" type="Marker3D" parent="."]
+editor_description = "La statuetta della Statua, fino a 1,5 m, accanto alla Mensola dei trofei (§9.8)."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 0, -7.05)

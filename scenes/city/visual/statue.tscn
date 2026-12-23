@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/statue.res" id="1_313j6"]
+
+[node name="Statue" type="Node3D" unique_id=133913644]
+editor_description = "La Statua d'oro del giocatore (SPEC §9.8), alta 1 metro: il codice la ingrandisce. Origine a terra tra i piedi, guarda +Z."
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=279164735]
+mesh = ExtResource("1_313j6")
