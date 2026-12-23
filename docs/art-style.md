@@ -38,6 +38,7 @@ Senza effetti, per confronto (la forma deve reggere anche così, è la qualità 
   | Mobile grande (scaffale, bancone, macchinario) | ≤ 4.000 |
   | Oggetto piccolo (bustina, box, chiave) | ≤ 600 |
   | Kit di pareti di un angolo di negozio | ≤ 10.000 |
+  | Pezzo di palazzina (piano terra o piano; tetto) | ≤ 1.100; ≤ 400 |
   | Creatura di una carta (corpo + parti) | ≤ 3.000 |
 
 - Le cose ripetute tante volte (bustine sugli scaffali, carte a terra) vanno in `MultiMeshInstance3D` con il colore per istanza.
@@ -169,7 +170,7 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 - Fiera: tendone ✅ (dentro usa scaffali e bancone dei negozi), bancarelle, manifesto "Prossima Fiera" ✅
 
 **Città** (un set di esterni per tema: provincia, mare, montagna, tropicale)
-- strada, marciapiedi, lampioni, vicoletti, cartello Affittasi ✅, recinzione "Lavori in corso" ✅, nastro con palloncini ✅
+- strada, marciapiedi, lampioni, palazzine ✅ (kit modulare `palazzine_kit`: piani terra, piani, tetti; colori, persiane e tetti dal tema), recinzione "Lavori in corso" ✅, nastro con palloncini ✅
 - edifici di bordo, collinetta e villa ✅ (e yacht, castello, isola per gli altri temi), giardino con la piscina di carte ✅, cancello con agente e cartellone a termometro ✅, cartonati della festa ✅
 - Ferramenta Industriale, Via delle fumetterie (facciate piccole e colorate) ✅, Galleria coperta ✅, piazza della Fiera ✅
 - veicoli: pickup, furgone, camion, tir, elicottero, UFO, astronave; drone ✅ e drone cargo ✅

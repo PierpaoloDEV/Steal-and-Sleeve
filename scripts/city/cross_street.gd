@@ -14,7 +14,7 @@ const LOTS := 6
 const HALF := 5.0
 ## Dove comincia la via vera, oltre gli edifici dietro i lotti della strada principale (dal centro strada).
 const START := 55.5
-## Da una fila di lotti alla successiva: 20 m più il vicoletto.
+## Da una fila di lotti alla successiva: 20 m più i 2 m di palazzine che le separano.
 const ROW_STEP := 22.0
 ## La piazza della Fiera, in fondo alla Galleria: dove finisce la via, dov'è la facciata del
 ## tendone e dove finisce la piazza.
@@ -27,6 +27,19 @@ const SEEN_FROM := 5.0
 const SNAP_SECONDS := 0.5
 const FLY_SECONDS := 5.0
 const FLY_HEIGHT := 25.0
+
+## Le facciate delle palazzine (`Palazzine`): di quanto sporgono dagli edifici di bordo che coprono, dietro
+## la recinzione di quanto rientrano, fin dove arriva il passaggio tra i lotti della strada, dov'è il filo
+## dei suoi muri dal centro e quanto sono alti.
+const SKIN := 0.1
+const PLUG_BACK := 0.6
+const PASSAGE_WALL := 1.655
+const PASSAGE_WALL_THICKNESS := 0.35
+const PASSAGE_TOP: Array[float] = [3.2, 3.6]
+## Le palazzine sul lato della piazza verso la via: quanto sono profonde, per stare tra la piazza e
+## l'ultimo Megastore, e fin dove arrivano dal centro della via.
+const SQUARE_HOUSES := 1.4
+const SQUARE_HALF := 26.0
 
 ## Lungo la strada principale, da che parte va (-1 nord, +1 sud) e fin dove arriva.
 const X: Array[float] = [59.0, 105.0]
@@ -52,7 +65,7 @@ var _roadworks: Node3D
 var _was_open := false
 
 
-func setup(p_run: Run, p_which: Run.CrossStreets) -> void:
+func setup(p_run: Run, p_which: Run.CrossStreets, theme: CityTheme) -> void:
 	run = p_run
 	which = p_which
 	scenery = SCENES[which].instantiate()
@@ -60,8 +73,51 @@ func setup(p_run: Run, p_which: Run.CrossStreets) -> void:
 	add_child(scenery)
 	_roadworks = scenery.get_node("Roadworks")
 	(scenery.get_node("Passage") as Node3D).visible = false
+	_build_houses(theme)
 	see(false)
 	sync()
+
+
+## Le palazzine che non cambiano: finché la via è chiusa una riempie l'imbocco dietro la recinzione,
+## poi si vede il passaggio con le case sopra i suoi muri, e in fondo la via.
+func _build_houses(theme: CityTheme) -> void:
+	var plug := Palazzine.new(theme, 200 + which)
+	plug.name = "Plug"
+	plug.position.z = -PLUG_BACK
+	plug.row(-City.CROSS_STREET_WIDTH / 2.0, City.CROSS_STREET_WIDTH / 2.0, Vector2i(3, 3), true)
+	_roadworks.add_child(plug.finish())
+	var passage := scenery.get_node("Passage")
+	var beyond := scenery.get_node("Beyond")
+	var half := City.CROSS_STREET_WIDTH / 2.0
+	for side: float in [-1.0, 1.0]:
+		var inward := Vector3(side, 0, 0)
+		# Lungo i muri del passaggio, poi tra gli edifici in fondo ai lotti della strada.
+		var turn := SIDE[which] * side
+		var over := _house_row(passage, theme, "Over%d" % side, X[which] + side * PASSAGE_WALL, 0.0, inward)
+		var ends := Vector2(City.STREET_HALF, City.BACK_Z) * turn
+		over.above(minf(ends.x, ends.y), maxf(ends.x, ends.y), PASSAGE_TOP[which], 1, true, PASSAGE_WALL_THICKNESS)
+		over.finish()
+		var inner := _house_row(beyond, theme, "Inner%d" % side, X[which] + side * (half - SKIN), 0.0, inward)
+		ends = Vector2(City.BACK_Z, START) * turn
+		inner.cover(minf(ends.x, ends.y), maxf(ends.x, ends.y)).finish()
+		# Le due spalle dove la via si allarga.
+		var shoulder := _house_row(beyond, theme, "Shoulder%d" % side, X[which], SIDE[which] * (START + SKIN),
+				Vector3(0, 0, -SIDE[which]))
+		var out := side * SIDE[which]
+		shoulder.cover(minf(out * half, out * HALF), maxf(out * half, out * HALF)).finish()
+		if which == Run.CrossStreets.GALLERY:
+			var square := _house_row(beyond, theme, "SquareHouses%d" % side, X[which], SQUARE_Z, Vector3.FORWARD)
+			square.row(minf(side * HALF, side * SQUARE_HALF), maxf(side * HALF, side * SQUARE_HALF), Vector2i(3, 3),
+					true, SQUARE_HOUSES)
+			square.finish()
+
+
+func _house_row(parent: Node, theme: CityTheme, row_name: String, x: float, z: float, inward: Vector3) -> Palazzine:
+	var out := Palazzine.new(theme, hash([which, row_name]))
+	out.name = row_name.replace("-1", "West").replace("1", "East")
+	out.transform = Transform3D(City.facing(inward), Vector3(x, 0, z))
+	parent.add_child(out)
+	return out
 
 
 ## Il centro della facciata del lotto `n` (da 0) della via `street`, sul marciapiede.
@@ -69,6 +125,18 @@ static func lot_front(street: int, n: int) -> Vector3:
 	@warning_ignore("integer_division")
 	var along := START + City.LOT_WIDTH / 2.0 + (n / 2) * ROW_STEP
 	return Vector3(X[street], 0, SIDE[street] * along) + lot_inward(n) * HALF
+
+
+## Dove comincia e finisce il tratto di via del lotto `n`, dal centro della strada principale: le file si
+## toccano, e in fondo alla Galleria cominciano le palazzine della piazza.
+static func lot_ends(street: int, n: int) -> Vector2:
+	@warning_ignore("integer_division")
+	var row := n / 2
+	var center := START + City.LOT_WIDTH / 2.0 + row * ROW_STEP
+	@warning_ignore("integer_division")
+	var last := row == LOTS / 2 - 1
+	var end := SQUARE_Z - (SQUARE_HOUSES if street == Run.CrossStreets.GALLERY else 0.0)
+	return Vector2(START if row == 0 else center - City.LOT_REACH, end if last else center + City.LOT_REACH)
 
 
 ## Verso dove si entra nel lotto `n`: a ovest o a est della via, alternati.

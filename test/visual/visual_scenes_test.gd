@@ -9,7 +9,7 @@ const COUNTER := "res://scenes/city/visual/counter.tscn"
 const SHELF := "res://scenes/city/visual/shelf.tscn"
 const PACK := "res://scenes/city/visual/pack.tscn"
 const MIRROR := "res://scenes/city/anti_theft_mirror.tscn"
-const FOR_RENT := "res://scenes/city/visual/for_rent_sign.tscn"
+const HOUSES := "res://scenes/city/visual/palazzine_kit.tscn"
 const SCENERY := "res://scenes/city/visual/city_scenery.tscn"
 const CLERK := "res://scenes/npc/visual/clerk_model.tscn"
 const GUARD := "res://scenes/npc/visual/guard_model.tscn"
@@ -54,7 +54,7 @@ const NAMED := {
 			"PackSpot6", "PackSpot7"],
 	PACK: ["Mesh"],
 	MIRROR: ["Glass"],
-	FOR_RENT: ["Words"],
+	HOUSES: ["Model"],
 	SCENERY: SCENERY_NAMED,
 	"res://scenes/city/visual/city_scenery_sea.tscn": SCENERY_NAMED,
 	"res://scenes/city/visual/city_scenery_mountain.tscn": SCENERY_NAMED,
@@ -483,6 +483,42 @@ func test_city_scenery_follows_the_map() -> void:
 		var site := scene.get_node("Roadworks") as Node3D
 		assert_vector(site.position).is_equal_approx(Vector3(CrossStreet.X[street], 0,
 				CrossStreet.SIDE[street] * City.STREET_HALF), Vector3.ONE * EPS)
-	var sign := _aabb(_instance(FOR_RENT))
-	assert_float(sign.position.y).is_equal_approx(0.0, EPS)
-	assert_float(sign.size.y).is_less(2.5)
+
+
+## I pezzi delle palazzine (§3.1) sono larghi e alti quanto dice il loro nome e quanto crede `Palazzine`,
+## se no tra l'uno e l'altro resterebbe un buco; e non arrivano mai sulla strada.
+func test_house_pieces_fit_together() -> void:
+	var pieces := {}
+	for piece: MeshInstance3D in _instance(HOUSES).find_children("*", "MeshInstance3D", true, false):
+		pieces[String(piece.name)] = piece.get_aabb()
+	for width in range(1, Palazzine.WIDEST_PIECE + 1):
+		var names: Array[String] = ["ground_%d_a", "storey_%d_a", "roof_%d_pitched", "roof_%d_flat"]
+		if width > 1:
+			names.append("storey_%d_c")
+		if width > 3:
+			names.append("storey_%d_b")
+		for piece in names:
+			var box: AABB = pieces[piece % width]
+			assert_float(box.size.x).override_failure_message(piece % width).is_equal_approx(width, EPS)
+			assert_float(box.end.z).override_failure_message(piece % width).is_less(0.6)
+		if width > 2:
+			assert_float(pieces["ground_%d_b" % width].size.x).is_less_equal(width + EPS)
+		assert_float(pieces["ground_%d_a" % width].end.y).is_less_equal(Palazzine.GROUND_HEIGHT + EPS)
+		assert_float(pieces["storey_%d_a" % width].end.y).is_less_equal(Palazzine.STOREY_HEIGHT + EPS)
+	for piece: String in ["edge", "dormer", "chimney"]:
+		assert_bool(pieces.has(piece)).is_true()
+
+
+## Le palazzine sopra negozi, tuo negozio e Ferramenta cominciano dove quelli finiscono: più in alto
+## resterebbe una fessura, più in basso taglierebbero la facciata.
+func test_houses_start_where_the_shops_end() -> void:
+	for path in SHOP_LEVELS:
+		var data: ShopData = load(path)
+		if data.level < 1 or path.ends_with("fair.tres"):
+			continue
+		var top := _aabb(_instance(data.facade_scene)).end.y
+		assert_float(top).override_failure_message("livello %d: %f" % [data.level, top]) \
+				.is_between(City.shop_top(data.level) - 0.05, City.shop_top(data.level))
+	assert_float(_aabb(_instance(BUILDING)).end.y).is_equal_approx(City.YOUR_SHOP_TOP, EPS)
+	var store := _instance(SCENERY).get_node("HardwareStore") as Node3D
+	assert_float((store.transform * _aabb(store)).end.y).is_equal_approx(City.HARDWARE_TOP, EPS)

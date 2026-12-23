@@ -1,7 +1,7 @@
 extends GdUnitTestSuite
 ## La città che cresce mentre giochi (SPEC §3.1, §6.1, §9.4): un negozio comprato compare al
-## lotto libero più vicino al posto del cartello Affittasi, uno potenziato viene rifatto più
-## grande e più profondo, e il retrobottega espanso si allarga coi muri che si spostano.
+## lotto libero più vicino al posto delle palazzine, uno potenziato viene rifatto più grande e
+## più profondo, e il retrobottega espanso si allarga coi muri che si spostano.
 
 const CITY := "res://scenes/city/city.tscn"
 
@@ -37,7 +37,8 @@ func test_a_new_shop_takes_the_nearest_free_lot() -> void:
 	await _load()
 	_run.backroom_level = 2
 	var lots := _city.get_node("Lots")
-	assert_object(lots.get_node_or_null("ForRent3")).is_not_null()
+	var before := lots.get_node("Houses3") as Palazzine
+	assert_bool(before.houses.any(_covers_the_middle)).is_true()
 	assert_bool(_run.buy_upgrade(Upgrades.NEW_SHOP_ID)).is_true()
 	await _frames(2)
 	assert_int(_city.shops.size()).is_equal(3)
@@ -45,9 +46,15 @@ func test_a_new_shop_takes_the_nearest_free_lot() -> void:
 	assert_int(shop.index).is_equal(2)
 	assert_float(absf(shop.global_position.x - City.lot_front(3).x)).is_less(0.01)
 	assert_bool(shop.contains(shop.door_inside())).is_true()
-	assert_bool(lots.get_node_or_null("ForRent3") == null \
-			or (lots.get_node("ForRent3") as Node).is_queued_for_deletion()).is_true()
-	assert_object(lots.get_node_or_null("ForRent4")).is_not_null()
+	# La palazzina che stava lì non c'è più: restano quelle ai lati e i piani sopra.
+	assert_bool(is_instance_valid(before) and before.is_inside_tree()).is_false()
+	assert_bool((lots.get_node("Houses3") as Palazzine).houses.any(_covers_the_middle)).is_false()
+	assert_bool((lots.get_node("Houses4") as Palazzine).houses.any(_covers_the_middle)).is_true()
+
+
+## Se la palazzina `house` arriva a terra in mezzo al lotto, dove andrà la porta del negozio.
+func _covers_the_middle(house: Dictionary) -> bool:
+	return is_zero_approx(house.base) and house.from < 0.0 and house.to > 0.0
 
 
 ## Il negozio cresce soprattutto in profondità, con la facciata sempre sul marciapiede (§3.1).

@@ -10,7 +10,7 @@ Le **domande aperte** vanno decise prima di iniziare la voce. Le **proposte** no
 |---|---|---|---|
 | C1 | [Lo scontrino si legge al Cartello, non a inizio sera](#c1--lo-scontrino-si-legge-al-cartello-non-a-inizio-sera) | fatta | #132 |
 | C2 | [Spacchettare a mano anche di giorno](#c2--spacchettare-a-mano-anche-di-giorno) | fatta | #133 |
-| C3 | [Strada piena di palazzine, senza spazi vuoti](#c3--strada-piena-di-palazzine-senza-spazi-vuoti) | da fare | #134 |
+| C3 | [Strada piena di palazzine, senza spazi vuoti](#c3--strada-piena-di-palazzine-senza-spazi-vuoti) | fatta | #134 |
 
 ---
 
@@ -66,12 +66,12 @@ Le **domande aperte** vanno decise prima di iniziare la voce. Le **proposte** no
 **Come deve essere:** una strada piena di palazzine attaccate l'una all'altra, senza spazi in mezzo. Dove ora c'è "Affittasi" ci deve essere già una palazzina. Le facciate continue chiudono anche la mappa: oltre non si vede niente.
 
 **Fatto quando:**
-- [ ] nessun lotto vuoto lungo la strada, dal primo giorno;
-- [ ] nessun varco tra una palazzina e l'altra, nemmeno ai lati dei negozi piccoli;
-- [ ] camminando lungo tutta la strada non si vede mai il vuoto dietro le palazzine;
-- [ ] un negozio nuovo sostituisce la palazzina del suo lotto, e uno potenziato si allarga, senza mai aprire buchi;
-- [ ] le palazzine sono abbastanza varie da non sembrare la stessa ripetuta;
-- [ ] la villa in fondo si vede ancora dalla porta del tuo negozio (SPEC §3.1).
+- [x] nessun lotto vuoto lungo la strada, dal primo giorno;
+- [x] nessun varco tra una palazzina e l'altra, nemmeno ai lati dei negozi piccoli;
+- [x] camminando lungo tutta la strada non si vede mai il vuoto dietro le palazzine;
+- [x] un negozio nuovo sostituisce la palazzina del suo lotto, e uno potenziato si allarga, senza mai aprire buchi;
+- [x] le palazzine sono abbastanza varie da non sembrare la stessa ripetuta;
+- [x] la villa in fondo si vede ancora dalla porta del tuo negozio (SPEC §3.1).
 
 **A cosa servono oggi gli spazi vuoti** (SPEC §3.1):
 - **i lotti "Affittasi"** tengono il posto dei prossimi negozi: si parte con 2 e la strada ne tiene 8;

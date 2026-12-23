@@ -10,8 +10,8 @@ script = ExtResource("1_city")
 editor_description = "L'ambiente lo mette CityLighting dai preset di res://assets/environments/."
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-editor_description = "Colore ed energia li mette CityLighting dai preset della strada. Ombre in 2 fasce fino a 40 m; gli arredi dei negozi (strato 2) non fanno ombra al sole: stanno sotto un soffitto."
-transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 20, 0)
+editor_description = "Colore ed energia li mette CityLighting dai preset della strada. È alto (53°) e guarda lungo la strada: le palazzine non la lasciano tutta in ombra. Ombre in 2 fasce fino a 40 m; gli arredi dei negozi (strato 2) non fanno ombra al sole: stanno sotto un soffitto."
+transform = Transform3D(0.551, -0.6677, 0.5003, 0, 0.5991, 0.8005, -0.8346, -0.4408, 0.3302, 0, 20, 0)
 light_color = Color(1, 0.92, 0.8, 1)
 light_energy = 2.4
 light_angular_distance = 2.5

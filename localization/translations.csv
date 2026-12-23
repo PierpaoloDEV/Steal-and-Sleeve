@@ -9,7 +9,6 @@ PAY_NOT_ENOUGH,Paga %s (hai solo %s),Pay %s (you only have %s),Pagar %s (solo ti
 STRIKES_COUNT,%d su %d,%d of %d,%d de %d,%d sur %d,%d von %d,%d de %d
 SHOP_CLOSED,CHIUSO,CLOSED,CERRADO,FERMÉ,GESCHLOSSEN,FECHADO
 NEW_GAME,Nuova partita,New game,Nueva partida,Nouvelle partie,Neues Spiel,Novo jogo
-FOR_RENT,Affittasi,For rent,Se alquila,À louer,Zu vermieten,Aluga-se
 ROADWORKS,Lavori in corso,Road work,Obras en curso,Travaux en cours,Baustelle,Em obras
 HARDWARE_STORE,Ferramenta,Hardware store,Ferretería,Quincaillerie,Eisenwaren,Ferragens
 EMPTY_POCKETS,Svuota tasche,Empty pockets,Vaciar bolsillos,Vider les poches,Taschen leeren,Esvaziar bolsos

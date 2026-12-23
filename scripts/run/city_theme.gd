@@ -25,6 +25,13 @@ const IDS: Array[String] = ["province", "sea", "mountain", "tropical"]
 @export var evening: LightPreset
 ## Il colore dell'obiettivo sulla minimappa.
 @export var map_color := Color(0.3, 0.5, 0.25)
+## Le palazzine (`Palazzine`): i colori tra cui scelgono muri, persiane e portoni, tetti.
+@export var house_walls: Array[Material] = []
+@export var house_accents: Array[Material] = []
+@export var house_roofs: Array[Material] = []
+## Quanto sono ripidi i tetti (1 = come nel kit, 0 = solo cornicioni) e quanti restano comunque piatti.
+@export_range(0.0, 2.0) var house_roof_pitch := 1.0
+@export_range(0.0, 1.0) var house_flat_odds := 0.25
 
 
 ## Il tema della città numero `city` (da 1).

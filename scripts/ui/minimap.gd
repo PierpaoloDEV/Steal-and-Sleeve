@@ -1,9 +1,9 @@
 class_name Minimap
 extends Control
 ## La minimappa della città nell'HUD (SPEC §3.1, §10), disegnata a mano su un foglietto
-## Cartoleria: la strada, il tuo negozio con la stellina, la Ferramenta, i lotti (pieni i
-## negozi, a tratteggio quelli in affitto), le traverse sbarrate finché sono chiuse, il cancello e la villa
-## sulla collina. Tu sei la freccetta rossa. I tratti tremolano come a penna, ma sempre
+## Cartoleria: la strada, il tuo negozio con la stellina, la Ferramenta, i lotti (a matita i
+## negozi, col contorno leggero le palazzine), le traverse sbarrate finché sono chiuse, il cancello e la
+## villa sulla collina. Tu sei la freccetta rossa. I tratti tremolano come a penna, ma sempre
 ## uguali: il tremolio viene da un seme fisso.
 ## Entrando in una traversa il foglietto cambia pagina e mostra quella, con la strada da cui si arriva.
 
@@ -177,21 +177,22 @@ func _sketch_cross_street(rng: RandomNumberGenerator, street: int) -> void:
 		_star(rng, to_map(_city.fair.position))
 
 
-## Il lotto `lot`: pieno se c'è un negozio, a tratteggio se è in affitto.
+## Il lotto `lot`: a matita dentro se c'è un negozio, solo il contorno leggero delle palazzine se no.
 func _lot(rng: RandomNumberGenerator, lot: int, ink: Color, faint: Color) -> void:
 	var front := City.lot_front(lot)
-	var inward := City.lot_inward(lot)
 	# Nelle traverse la facciata corre lungo z.
-	var turned := absf(inward.x) > 0.5
-	var owned := _city != null and lot - 1 < _city.shops.size()
-	var lot_size: Vector2 = _city.shops[lot - 1].data.size if owned else Vector2(City.LOT_WIDTH - 4.0, 12.0)
-	var center := front + inward * lot_size.y / 2.0
-	var drawn := Vector2(lot_size.y, lot_size.x) if turned else lot_size
-	if owned:
+	var turned := absf(City.lot_inward(lot).x) > 0.5
+	if _city != null and lot - 1 < _city.shops.size():
+		var shop_size := _city.shops[lot - 1].data.size
+		var drawn := Vector2(shop_size.y, shop_size.x) if turned else shop_size
+		var center := front + City.lot_inward(lot) * shop_size.y / 2.0
 		_rect(rng, center, drawn, ink)
 		_hatch(rng, center, drawn)
-	else:
-		_dashed_rect(center, drawn, faint)
+		return
+	var span := City.lot_span(lot)
+	var middle := front + City.lot_basis(lot) * Vector3((span.x + span.y) / 2.0, 0, -Palazzine.DEPTH / 2.0)
+	var wide := span.y - span.x
+	_rect(rng, middle, Vector2(Palazzine.DEPTH, wide) if turned else Vector2(wide, Palazzine.DEPTH), faint)
 
 
 func _line(rng: RandomNumberGenerator, a: Vector3, b: Vector3, color: Color) -> void:
@@ -206,20 +207,6 @@ func _rect(rng: RandomNumberGenerator, center: Vector3, rect_size: Vector2, colo
 		to_map(center + Vector3(-h.x, 0, -h.z)),
 	])
 	_strokes.append([_wobble(rng, corners), color, PEN])
-
-
-func _dashed_rect(center: Vector3, rect_size: Vector2, color: Color) -> void:
-	var h := Vector3(rect_size.x / 2.0, 0, rect_size.y / 2.0)
-	var corners: Array[Vector3] = [center + Vector3(-h.x, 0, -h.z), center + Vector3(h.x, 0, -h.z),
-			center + Vector3(h.x, 0, h.z), center + Vector3(-h.x, 0, h.z)]
-	for i in 4:
-		var a := corners[i]
-		var b := corners[(i + 1) % 4]
-		var dashes := 4
-		for d in dashes:
-			var from := a.lerp(b, float(d) / dashes)
-			var to := a.lerp(b, (d + 0.5) / dashes)
-			_strokes.append([PackedVector2Array([to_map(from), to_map(to)]), color, PEN * 0.75])
 
 
 ## Il tratteggio a matita dentro un negozio posseduto.

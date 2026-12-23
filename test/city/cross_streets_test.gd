@@ -139,7 +139,7 @@ func test_new_shops_take_the_free_lot_nearest_to_the_crossing() -> void:
 	_run.arrive_home()
 	_run.report = null
 	_run.money = 100_000_000_00
-	assert_object(_city.get_node("Lots").get_node_or_null("ForRent9")).is_not_null()
+	var houses := _city.get_node("Lots/Houses9")
 	for i in 2:
 		assert_bool(_run.buy_upgrade(Upgrades.NEW_SHOP_ID)).is_true()
 	await _frames(2)
@@ -149,7 +149,8 @@ func test_new_shops_take_the_free_lot_nearest_to_the_crossing() -> void:
 		assert_float(absf(shop.sidewalk().z + 65.5)).is_less(10.0)
 		assert_bool(CrossStreet.contains(0, shop.sidewalk())).is_true()
 		assert_str((shop.get_node("Front/Sign/Words") as Label3D).text).is_equal(_run.shops[i].shop_name)
-	assert_object(_city.get_node("Lots").get_node_or_null("ForRent11")).is_not_null()
+	assert_bool(is_instance_valid(houses)).is_false()
+	assert_object(_city.get_node_or_null("Lots/Houses11")).is_not_null()
 	_run.open_shop()
 	await _frames(2)
 	for shop: Shop in [_city.shops[8], _city.shops[9]]:

@@ -265,9 +265,9 @@ func test_signs_never_leave_their_board() -> void:
 
 func test_a_sign_is_written_big_again_when_the_language_allows_it() -> void:
 	TranslationServer.set_locale("it")
-	var board: Node = auto_free((load("res://scenes/city/visual/for_rent_sign.tscn") as PackedScene).instantiate())
+	var board: Node = auto_free((load("res://scenes/city/visual/shop_door.tscn") as PackedScene).instantiate())
 	add_child(board)
-	var words := board.get_node("Words") as FittedSign
+	var words := board.get_node("Panel/ClosedSign/Words") as FittedSign
 	var full := words.font_size
 	TranslationServer.set_locale("de")
 	assert_int(words.font_size).is_less(full)
