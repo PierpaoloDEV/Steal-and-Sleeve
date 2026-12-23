@@ -43,6 +43,9 @@ func _ready() -> void:
 ## Il Foglietto del Run: già in mano se lo si era staccato, altrimenti aspetta `take`.
 func setup(p_run: Run) -> void:
 	run = p_run
+	Settings.changed.connect(func(key: String) -> void:
+		if key == Settings.KEYS:
+			_refresh())
 	EventBus.pack_stolen.connect(_did.bind(FirstDay.Task.STEAL).unbind(2))
 	EventBus.pockets_emptied.connect(_did.bind(FirstDay.Task.CHUTE).unbind(1))
 	EventBus.packs_opened.connect(_did.bind(FirstDay.Task.OPEN).unbind(1))
@@ -151,8 +154,13 @@ func _place() -> void:
 	var peek := size.y - LOWERED_PEEK
 	var y := lerpf(shown, peek, _slide) if _slide <= 1.0 \
 			else lerpf(peek, size.y + MARGIN, _slide - 1.0)
-	_sheet.position = Vector2(MARGIN, y)
 	_sheet.size = _sheet.get_combined_minimum_size()
+	# Con l'interfaccia ingrandita in una finestra piccola (§10.2) resta a sinistra delle tasche.
+	var room := size.x / 2.0 - PocketsHud.HALF_WIDTH - MARGIN * 2.0
+	var fit := UiFit.scale_for(Vector2(_sheet.size.x, 1.0), Vector2(maxf(room, 1.0), 1.0))
+	_sheet.scale = Vector2.ONE * fit
+	# Si rimpicciolisce attorno al centro: lo si riporta nell'angolo.
+	_sheet.position = Vector2(MARGIN, y) + Vector2(-1.0, 1.0 - 2.0 * clampf(_slide, 0.0, 1.0)) * _sheet.size * (1.0 - fit) / 2.0
 
 
 func _strike_to(value: float, task: FirstDay.Task) -> void:

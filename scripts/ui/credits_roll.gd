@@ -36,6 +36,7 @@ var _strips: VBoxContainer
 var _hint: Label
 var _hint_box: PanelContainer
 var _t := 0.0
+var _fast_once := PressOnce.new("once_skip")
 
 
 func _ready() -> void:
@@ -58,13 +59,15 @@ func _ready() -> void:
 	_hint = Cartoleria.ink_label(18)
 	_hint_box.add_child(_hint)
 	visible = false
+	Settings.changed.connect(func(_key: String) -> void: _write_hint())
 
 
 ## Fa partire i titoli.
 func roll() -> void:
 	_t = 0.0
 	visible = true
-	_hint.text = tr("CREDITS_FASTER") % InputKeys.label_for("jump")
+	_fast_once.stop()
+	_write_hint()
 	_place()
 
 
@@ -87,9 +90,14 @@ static func photo_start(index: int, count: int) -> float:
 	return PHOTO_START + index * minf(PHOTO_EVERY, room)
 
 
+func _write_hint() -> void:
+	_hint.text = tr("CREDITS_FASTER_ONCE" if _fast_once.enabled() else "CREDITS_FASTER") \
+			% InputKeys.label_for("jump")
+
+
 func _process(delta: float) -> void:
 	if visible:
-		advance(delta * (FAST if Input.is_action_pressed("jump") else 1.0))
+		advance(delta * (FAST if _fast_once.read(&"jump") else 1.0))
 
 
 ## Va avanti di `delta` secondi di titoli (lo chiama anche il test).

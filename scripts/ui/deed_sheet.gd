@@ -68,6 +68,10 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build()
 	visible = false
+	Settings.changed.connect(func(key: String) -> void:
+		# A stampa finita il promemoria resta fermo: cambiando i tasti si riscrive.
+		if key == Settings.KEYS and visible:
+			_refresh())
 
 
 ## Mostra `deed`; `at_once` se è già stampato (chi torna dai titoli di coda, o lo rilegge).

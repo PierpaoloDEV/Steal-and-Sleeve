@@ -33,6 +33,9 @@ signal hub_asked
 const REACH := 7.0
 ## Da quanto vicino un pezzo piazzato mostra le sue frecce.
 const LOOK_CLOSE := 3.5
+## Il segno sull'anteprima: ci sta o no.
+const OK_SIGN := "✓"
+const NO_SIGN := "✗"
 ## Quanto dura il lampo rosso di un pezzo che non può ruotare.
 const FLASH_SECONDS := 0.35
 const GRID_SHADER := preload("res://assets/shaders/build_grid.gdshader")
@@ -110,8 +113,12 @@ func hold(id: String) -> bool:
 
 ## Rimette via il pezzo in mano (Q): resta nei Pezzi da montare.
 func put_away() -> void:
+	var laid := _laying and _laid_any
 	held_id = ""
 	_laying = false
+	_laid_any = false
+	if laid:
+		changed.emit()
 
 
 ## Se in questo momento si sta costruendo: un pezzo in mano.
@@ -207,10 +214,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_released("build_place"):
 			release_place()
 		return
+	var once: bool = Settings.get_value("once_belts")
 	if event.is_action_pressed("build_place") and is_holding():
 		get_viewport().set_input_as_handled()
-		press_place()
-	elif event.is_action_released("build_place"):
+		if once and _laying:
+			release_place()
+		else:
+			press_place()
+	elif event.is_action_released("build_place") and not once:
 		release_place()
 	elif event.is_action_pressed("build_remove"):
 		if not press_dismantle().is_empty():
@@ -231,6 +242,9 @@ func _process(_delta: float) -> void:
 	for piece: BackroomLayout.Piece in _box_uses:
 		(_box_uses[piece] as Interactable).enabled = not piece.goods.is_empty()
 	_update_aim()
+	if _laying and Settings.get_value("once_belts") and not _active():
+		# "Premi una volta": uscendo dal retrobottega il nastro finisce lì.
+		release_place()
 	if _laying and aimed != BackroomLayout.NOWHERE and aimed != _laid_last:
 		_lay_towards(aimed)
 	_show_ghost()
@@ -457,6 +471,10 @@ func _show_ghost() -> void:
 			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_ghost_arrows = MachineView.arrows(data)
 		_ghost.add_child(_ghost_arrows)
+		# Se ci sta lo dice anche un segno, non solo il verde o il rosso (§10.2).
+		var mark := MachineView.sign_text(OK_SIGN if preview_ok else NO_SIGN, data.height + 0.35, 110)
+		mark.name = "Sign"
+		_ghost.add_child(mark)
 		add_child(_ghost)
 	_ghost.visible = true
 	_ghost.position = MachineView.center(data, origin, held_turns) + Vector3(0, 0.02, 0)
@@ -479,6 +497,10 @@ func _show_look_arrows() -> void:
 		if _look_arrows != null:
 			_look_arrows.queue_free()
 		_look_arrows = MachineView.arrows(piece.data())
+		# Il nome: i macchinari si somigliano, e li distinguerebbe solo il colore (§10.2).
+		var plate := MachineView.sign_text(tr(piece.data().name_key), piece.data().height + 0.3)
+		plate.name = "Plate"
+		_look_arrows.add_child(plate)
 		add_child(_look_arrows)
 	_look_arrows.visible = true
 	_look_arrows.position = MachineView.center(piece.data(), piece.origin, piece.turns)
@@ -499,14 +521,19 @@ func _close_to(piece: BackroomLayout.Piece) -> bool:
 ## Il lampo rosso di un pezzo che non può ruotare.
 func _flash(piece: BackroomLayout.Piece) -> void:
 	var view := _views.get(piece) as Node3D
-	if view == null:
+	if view == null or view.has_node("No"):
 		return
+	var no := MachineView.sign_text(NO_SIGN, piece.data().height + 0.35, 110)
+	no.name = "No"
+	view.add_child(no)
 	for mesh: MeshInstance3D in view.find_children("*", "MeshInstance3D", true, false):
 		mesh.set_meta("flash_material", mesh.material_override)
 		mesh.material_override = _no_material
 	get_tree().create_timer(FLASH_SECONDS).timeout.connect(func() -> void:
 		if not is_instance_valid(view):
 			return
+		view.remove_child(no)
+		no.queue_free()
 		for mesh: MeshInstance3D in view.find_children("*", "MeshInstance3D", true, false):
 			if mesh.has_meta("flash_material"):
 				mesh.material_override = mesh.get_meta("flash_material")
@@ -560,8 +587,12 @@ func _build_hint() -> void:
 	_hint.anchor_right = 0.5
 	_hint.anchor_top = 1.0
 	_hint.anchor_bottom = 1.0
-	_hint.offset_top = -96
-	_hint.offset_bottom = -40
+	# Sopra le tasche, e stretto: ai lati ci sono il Foglietto e i sottotitoli.
+	_hint.offset_top = -PocketsHud.HEIGHT
+	_hint.offset_bottom = -PocketsHud.HEIGHT
+	_hint.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hint.custom_minimum_size.x = 340
 	_hint.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_hint.visible = false
 	layer.add_child(_hint)
@@ -573,4 +604,6 @@ func _show_hint() -> void:
 		return
 	var data := Machines.find(held_id)
 	_hint.text = "%s ×%d\n%s" % [tr(data.name_key), run.part_count(held_id),
-			tr("BUILD_HINT") % [InputKeys.label_for("rotate"), InputKeys.label_for("put_away")]]
+			tr("BUILD_KEYS_ONCE_HINT" if Settings.get_value("once_belts") else "BUILD_KEYS_HINT") % [
+			InputKeys.label_for("build_place"), InputKeys.label_for("rotate"),
+			InputKeys.label_for("put_away"), InputKeys.label_for("build_remove")]]

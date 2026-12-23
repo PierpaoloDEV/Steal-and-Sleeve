@@ -273,11 +273,11 @@ func _swap_button(box: int) -> Button:
 	return swap_button
 
 
-## Una cartina del colore della rarità, come le carte sui nastri.
+## Una cartina col colore e le stelle della rarità, come le carte sui nastri.
 func _chip(card: Card) -> Control:
-	var chip := ColorRect.new()
+	var chip := RarityChip.new()
 	chip.custom_minimum_size = CHIP
-	chip.color = CardFace.RARITY_COLORS[card.rarity()]
+	chip.show_rarity(card.rarity())
 	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return chip
 
@@ -310,6 +310,7 @@ func _build() -> void:
 	var note := Cartoleria.sheet(Vector2(26, 20), Cartoleria.PAPER, -0.6)
 	note.name = "Note"
 	center.add_child(note)
+	UiFit.keep_inside(center, note)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 12)
 	note.add_child(column)

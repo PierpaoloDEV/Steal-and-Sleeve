@@ -161,15 +161,41 @@ static func _belt(root: Node3D, data: MachineData, shape: BackroomLayout.BeltSha
 		BackroomLayout.BeltShape.FROM_RIGHT:
 			from = SIDES[1]
 	# Le frecce gialle seguono la merce: da dove entra al centro, poi verso il davanti.
-	for step in [[from * 0.4, -from], [SIDES[0] * 0.35, SIDES[0]]]:
-		var arrow := MeshInstance3D.new()
-		arrow.name = "Chevron"
-		arrow.mesh = _chevron_mesh(0.45)
-		arrow.material_override = _flat(BELT_YELLOW)
+	# Più il nastro è veloce più ce n'è, una, due o tre alla volta: i tre nastri non si distinguono
+	# solo dal colore (§10.2).
+	var many := belt_chevrons(data)
+	for step in [[from * (0.4 if many == 1 else 0.27), -from], [SIDES[0] * (0.35 if many == 1 else 0.27), SIDES[0]]]:
 		var pointing: Vector3 = step[1]
-		arrow.position = (step[0] as Vector3) + Vector3(0, 0.105, 0)
-		arrow.rotation.y = atan2(-pointing.x, -pointing.z)
-		root.add_child(arrow)
+		for i in many:
+			var arrow := MeshInstance3D.new()
+			arrow.name = "Chevron"
+			arrow.mesh = _chevron_mesh(0.45 if many == 1 else 0.36)
+			arrow.material_override = _flat(BELT_YELLOW)
+			arrow.position = (step[0] as Vector3) + pointing * (i - (many - 1) / 2.0) * 0.14 + Vector3(0, 0.105, 0)
+			arrow.rotation.y = atan2(-pointing.x, -pointing.z)
+			root.add_child(arrow)
+
+
+## Quante frecce alla volta ha il nastro `data`: 1 il normale, 2 il veloce, 3 l'express.
+static func belt_chevrons(data: MachineData) -> int:
+	return clampi(1 + roundi(log(maxf(data.speed, 1.0)) / log(2.0)), 1, 3)
+
+
+## Una scritta che guarda sempre chi legge, sopra un pezzo: il suo nome, o un segno.
+static func sign_text(text: String, height: float, size := 48) -> Label3D:
+	var label := Label3D.new()
+	label.text = text
+	label.font = Cartoleria.hand_font()
+	label.font_size = size
+	label.outline_size = size / 4
+	label.pixel_size = 0.004
+	label.modulate = Color.WHITE
+	label.outline_modulate = Color(0, 0, 0, 0.85)
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.no_depth_test = true
+	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	label.position.y = height
+	return label
 
 
 static func _box(root: Node3D, box_name: String, size: Vector3, at: Vector3,

@@ -16,10 +16,12 @@ const HAND := Vector3(0.22, -0.2, -0.3)
 ## I muri e gli scaffali fermano la granata.
 const WALLS := 1
 const DOTS := 26
+const DASHED := preload("res://assets/shaders/dashed_ring.gdshader")
 const YELLOW := Color(1.0, 0.82, 0.24)
 const RED := Color(1.0, 0.25, 0.19)
 
 var aiming := false
+var _once := PressOnce.new("once_grenade")
 ## Il negozio in cui stai mirando; null fuori dai negozi.
 var shop: Shop
 ## L'arco, nel mondo, e il punto a terra dove si aprirà il vortice.
@@ -53,6 +55,11 @@ func _ready() -> void:
 	add_child(_dots)
 	_reach = _ring("Reach", YELLOW)
 	_heard = _ring("Heard", RED)
+	# Tratteggiato: i due cerchi non si distinguono solo dal colore (§10.2).
+	var dashes := ShaderMaterial.new()
+	dashes.shader = DASHED
+	dashes.set_shader_parameter("paint", RED)
+	_heard.material_override = dashes
 	visible = false
 
 
@@ -61,6 +68,7 @@ func update() -> void:
 	if not Perks.has_grenade(Game.run) or _player.cursor_free:
 		cancel()
 		return
+	var held := _once.read(&"grenade")
 	if not aiming:
 		if not Input.is_action_just_pressed("grenade"):
 			return
@@ -69,7 +77,7 @@ func update() -> void:
 		cancel()
 		return
 	aim()
-	if not Input.is_action_pressed("grenade"):
+	if not held:
 		release()
 
 
@@ -106,6 +114,7 @@ func release() -> bool:
 
 func cancel() -> void:
 	aiming = false
+	_once.stop()
 	visible = false
 
 

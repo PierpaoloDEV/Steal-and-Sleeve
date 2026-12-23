@@ -28,6 +28,8 @@ const AFTER_SLAM_SECONDS := 1.4
 ## La scena lampo: "FUORI!", cerchio che si chiude, buio, cerchio che si apre e porta che sbatte.
 const SHOUT_SECONDS := 0.6
 const IRIS_SECONDS := 0.35
+## Con "riduci i lampi" (§10.2) lo schermo sfuma più piano di quanto il cerchio si chiuda.
+const FADE_SECONDS := 0.8
 const DARK_SECONDS := 0.15
 const FLASH_SLAM_SECONDS := 0.12
 const FLASH_AFTER_SECONDS := 0.45
@@ -108,8 +110,8 @@ func _physics_process(delta: float) -> void:
 			if _time >= SHOUT_SECONDS:
 				_enter(Phase.CLOSE)
 		Phase.CLOSE:
-			_set_iris(IRIS_OPEN * (1.0 - minf(1.0, _time / IRIS_SECONDS)))
-			if _time >= IRIS_SECONDS:
+			_set_iris(IRIS_OPEN * (1.0 - minf(1.0, _time / _iris_seconds())))
+			if _time >= _iris_seconds():
 				_set_iris(0.0)
 				_land_on_sidewalk()
 				_enter(Phase.DARK)
@@ -118,8 +120,8 @@ func _physics_process(delta: float) -> void:
 				_shop.set_door_closed(true, FLASH_SLAM_SECONDS)
 				_enter(Phase.OPEN)
 		Phase.OPEN:
-			_set_iris(IRIS_OPEN * minf(1.0, _time / IRIS_SECONDS))
-			if _time >= IRIS_SECONDS + FLASH_AFTER_SECONDS:
+			_set_iris(IRIS_OPEN * minf(1.0, _time / _iris_seconds()))
+			if _time >= _iris_seconds() + FLASH_AFTER_SECONDS:
 				_finish()
 
 
@@ -246,17 +248,24 @@ func _build_iris() -> void:
 	shader.code = """
 shader_type canvas_item;
 uniform float radius = 1.2;
+uniform float fade = 0.0;
 void fragment() {
 	vec2 size = 1.0 / SCREEN_PIXEL_SIZE;
 	vec2 p = (FRAGCOORD.xy - size * 0.5) / size.y;
-	COLOR = vec4(0.0, 0.0, 0.0, step(radius, length(p)));
+	COLOR = vec4(0.0, 0.0, 0.0, mix(step(radius, length(p)), 1.0 - radius / 1.2, fade));
 }
 """
 	var material := ShaderMaterial.new()
 	material.shader = shader
+	# Con "riduci i lampi" (§10.2) niente cerchio: lo schermo si scurisce e torna, piano.
+	material.set_shader_parameter("fade", 1.0 if Settings.get_value("reduce_flashes") else 0.0)
 	_iris.material = material
 	layer.add_child(_iris)
 	_set_iris(IRIS_OPEN)
+
+
+func _iris_seconds() -> float:
+	return FADE_SECONDS if Settings.get_value("reduce_flashes") else IRIS_SECONDS
 
 
 func _set_iris(radius: float) -> void:

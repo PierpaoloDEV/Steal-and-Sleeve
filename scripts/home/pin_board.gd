@@ -175,15 +175,11 @@ func _sync() -> void:
 func _snap(fresh: Array[Polaroid]) -> void:
 	for photo in fresh:
 		_developed[photo] = 0.0
-	_flash.light_energy = FLASH_ENERGY * (FLASH_REDUCED if _reduced_flashes() else 1.0)
+	_flash.light_energy = FLASH_ENERGY * (FLASH_REDUCED if Settings.get_value("reduce_flashes") else 1.0)
 	create_tween().tween_property(_flash, "light_energy", 0.0, FLASH_SECONDS).set_ease(Tween.EASE_OUT)
 	if DisplayServer.get_name() != "headless":
 		_click.play()
 
-
-## L'impostazione "Riduci i lampi", se il gioco ce l'ha.
-static func _reduced_flashes() -> bool:
-	return GameSettings.FIELDS.has("reduce_flashes") and Settings.get_value("reduce_flashes")
 
 
 ## Le immagini arrivate finiscono sulle Polaroid; quelle scattate adesso si sviluppano piano.

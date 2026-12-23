@@ -42,8 +42,11 @@ func _ready() -> void:
 	_bar.draw.connect(_draw_bar)
 	column.add_child(_bar)
 	var hint := Cartoleria.ink_label(16)
-	hint.text = tr("LOCKPICK_HINT") % InputKeys.label_for("interact")
 	column.add_child(hint)
+	var write := func(_key := "") -> void:
+		hint.text = tr("LOCKPICK_HINT") % InputKeys.label_for("interact")
+	write.call()
+	Settings.changed.connect(write)
 
 
 func _physics_process(delta: float) -> void:
@@ -77,10 +80,22 @@ func strike() -> void:
 func _draw_bar() -> void:
 	var rect := Rect2(Vector2.ZERO, BAR)
 	_bar.draw_rect(rect, Color(1, 1, 1, 0.5))
-	_bar.draw_rect(Rect2(game.zone * BAR.x, 0, game.zone_width() * BAR.x, BAR.y), GREEN)
+	# La zona buona ha anche un bordo e le righe: non si riconosce solo dal verde (§10.2).
+	var zone := Rect2(game.zone * BAR.x, 0, game.zone_width() * BAR.x, BAR.y)
+	_bar.draw_rect(zone, GREEN)
+	var stripe := zone.position.x + 7.0
+	while stripe < zone.end.x:
+		_bar.draw_line(Vector2(stripe, 0), Vector2(stripe - 6.0, BAR.y), Color(Cartoleria.INK, 0.45), 1.5)
+		stripe += 7.0
+	_bar.draw_rect(zone, Cartoleria.INK, false, 2.0)
 	_bar.draw_rect(rect, Cartoleria.STAMP_RED if _slipped > 0.0 else Cartoleria.INK, false, 2.0)
 	var x := game.tip * BAR.x
 	_bar.draw_line(Vector2(x, -5), Vector2(x, BAR.y + 5), Cartoleria.INK, 4.0)
+	if _slipped > 0.0:
+		# Scivolato: una croce sulla punta, oltre al bordo rosso.
+		for side: float in [-1.0, 1.0]:
+			_bar.draw_line(Vector2(x - 9.0 * side, BAR.y / 2.0 - 9.0), Vector2(x + 9.0 * side, BAR.y / 2.0 + 9.0),
+					Cartoleria.STAMP_RED, 4.0)
 	for i in LockpickGame.PINS:
 		var at := Vector2(BAR.x / 2.0 + (i - 1) * 24.0, BAR.y + 18.0)
 		_bar.draw_arc(at, 7.0, 0.0, TAU, 20, Cartoleria.INK, 2.0)

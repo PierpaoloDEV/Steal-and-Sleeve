@@ -74,6 +74,17 @@ func test_photos_of_the_evening_flash_and_develop() -> void:
 	assert_float(_board.developed(photo)).is_equal(1.0)
 
 
+func test_reduce_flashes_dims_the_flash() -> void:
+	var before: bool = Settings.get_value("reduce_flashes")
+	var energy: Array[float] = []
+	for reduced: bool in [false, true]:
+		Settings.values.set_value("reduce_flashes", reduced)
+		_board._snap([])
+		energy.append((_board.get_node("Flash") as OmniLight3D).light_energy)
+	Settings.values.set_value("reduce_flashes", before)
+	assert_float(energy[1]).is_less(energy[0] * 0.2)
+
+
 func test_the_board_opens_only_in_the_evening_and_locks_the_player() -> void:
 	_run.steal_pack(0, 0)
 	_board.open_for(_player)

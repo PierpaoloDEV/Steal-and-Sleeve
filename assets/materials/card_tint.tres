@@ -1,6 +1,10 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/rarity_card.gdshader" id="1_shader"]
 
 [resource]
 resource_name = "card_tint"
-vertex_color_use_as_albedo = true
-roughness = 0.5
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/card = Vector2(0.16, 0.22)
+shader_parameter/lying = false

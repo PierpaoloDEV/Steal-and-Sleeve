@@ -140,3 +140,12 @@ signal villa_bought(day: int)
 ## Il tuffo nella piscina di carte, alla fine della festa (§2.1): la Polaroid lo ascolterà.
 @warning_ignore("unused_signal")
 signal villa_dived
+## È partito un suono che serve a giocare (§10.2, §10.3), da `source`, che si sente fino a
+## `heard_from` metri: `caption` è la chiave del suo sottotitolo. Se `source` è un altoparlante con un
+## suono che si ripete, il sottotitolo resta finché suona. Chi aggiunge un suono emette questo.
+@warning_ignore("unused_signal")
+signal sound_heard(caption: String, source: Node3D, heard_from: float)
+## Qualcuno ha parlato da `source`: `speaker` è la chiave di chi è, `words` cosa si legge (la battuta,
+## già nella lingua del gioco, o il borbottio).
+@warning_ignore("unused_signal")
+signal voice_heard(speaker: String, words: String, source: Node3D, heard_from: float)

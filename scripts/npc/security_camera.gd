@@ -11,6 +11,8 @@ const CAMERA_SCENE := preload("res://scenes/city/visual/security_camera.tscn")
 const BLIND_SPOT := 1.5
 ## Quante volte al secondo lampeggia la lucina durante il "bip bip" e l'allarme.
 const BLINKS_PER_SECOND := 6.0
+## Con "riduci i lampi" (§10.2): sotto i 3 lampi al secondo.
+const CALM_BLINKS_PER_SECOND := 1.5
 const HUM_HEARD_FROM := 7.0
 const BEEP_HEARD_FROM := 25.0
 const ALARM_HEARD_FROM := 60.0
@@ -54,7 +56,9 @@ func setup(shop: Shop, start := 0.0) -> void:
 	_hum = WatchSounds.player(self, "Hum", WatchSounds.hum(), HUM_HEARD_FROM)
 	_beep = WatchSounds.player(self, "Beep", WatchSounds.beep(), BEEP_HEARD_FROM)
 	_alarm = WatchSounds.player(self, "Alarm", WatchSounds.alarm(), ALARM_HEARD_FROM)
-	eye.beeped.connect(func() -> void: _beep.play())
+	eye.beeped.connect(func() -> void:
+		_beep.play()
+		EventBus.sound_heard.emit("CAPTION_BEEP", _beep, BEEP_HEARD_FROM))
 	eye.relented.connect(func() -> void: _beep.stop())
 	eye.tripped.connect(func() -> void:
 		_beep.stop()
@@ -67,6 +71,7 @@ func ring(on: bool) -> void:
 	_ringing = on
 	if on:
 		_alarm.play()
+		EventBus.sound_heard.emit("CAPTION_ALARM", _alarm, ALARM_HEARD_FROM)
 	else:
 		_alarm.stop()
 
@@ -107,14 +112,20 @@ func _physics_process(delta: float) -> void:
 	eye.update(delta, theft)
 	_turn()
 	_light.visible = not (eye.is_beeping() or _ringing) \
-			or fmod(eye.time * BLINKS_PER_SECOND, 1.0) < 0.5
+			or fmod(eye.time * _blinks(), 1.0) < 0.5
 	if inside != _hum.playing:
 		_hum.playing = inside
+		if inside:
+			EventBus.sound_heard.emit("CAPTION_HUM", _hum, HUM_HEARD_FROM)
 	var shown := player != null and player.glasses_on \
 			and Perks.glasses(_shop.run) >= Perks.GLASSES_FOR_GUARDS
 	cone_view.visible = shown
 	if shown:
 		cone_view.redraw(cone, global_position.y, false, _looks_over(player))
+
+
+func _blinks() -> float:
+	return CALM_BLINKS_PER_SECOND if Settings.get_value("reduce_flashes") else BLINKS_PER_SECOND
 
 
 ## La testa e il cono seguono il ritmo.

@@ -54,6 +54,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build()
 	visible = false
+	Settings.changed.connect(func(_key: String) -> void: _write_hint())
 
 
 ## Comincia a stampare lo scontrino del resoconto `report`.
@@ -173,10 +174,13 @@ func _refresh() -> void:
 	_fit()
 	if state == State.PRINTING and _t >= _end:
 		state = State.DONE
-		_hint.text = tr("REPORT_TEAR") % InputKeys.label_for("jump")
-	elif state == State.PRINTING:
-		_hint.text = tr("REPORT_PRINT_ALL") % InputKeys.label_for("jump")
+	_write_hint()
 	_hint_box.visible = state == State.PRINTING or state == State.DONE
+
+
+## Cosa fa il tasto adesso, col suo nome attuale.
+func _write_hint() -> void:
+	_hint.text = tr("REPORT_TEAR" if state == State.DONE else "REPORT_PRINT_ALL") % InputKeys.label_for("jump")
 
 
 ## Uno scontrino lungo non esce dallo schermo: si rimpicciolisce quanto basta.
