@@ -1024,7 +1024,7 @@ func _build_houses(lot: int) -> void:
 	fill.balconies = not gallery
 	if lot <= shops.size():
 		var data := shops[lot - 1].data
-		var storeys := 1 if data.level >= MEGASTORE_LEVEL else 2 if gallery else 1 + lot % 2
+		var storeys := 1 if data.level >= MEGASTORE_LEVEL else 2 if gallery else 1 + lot % 3
 		fill.around_shop(span.x, span.y, data.size.x + 2.0 * Shop.WALL_THICKNESS, shop_top(data.level),
 				storeys, gallery)
 	else:

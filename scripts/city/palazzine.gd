@@ -24,6 +24,11 @@ const WIDEST_PIECE := 8
 ## Da questa larghezza in giù ai lati di un negozio non ci sta una palazzina: è un pezzo di quella
 ## che gli sta sopra.
 const NARROW := 2.0
+## Ogni tanto un palazzo sale di uno o due piani sopra gli altri, mai due di fila; quelli stretti no,
+## sembrerebbero torri.
+const TALL_ODDS := 0.45
+const TALL_EXTRA := 2
+const TALL_FROM := 5.0
 ## Sotto questa larghezza non resta niente da riempire.
 const NOTHING := 0.05
 ## Di quanto l'occlusore sta dentro ai muri.
@@ -58,7 +63,7 @@ func _init(p_theme: CityTheme = null, p_seed := 0) -> void:
 
 
 ## Riempie da `from` a `to` con palazzine larghe al massimo `MAX_WIDTH`, alte da `floors.x` a
-## `floors.y` piani. `flat` le vuole tutte col cornicione, `depth` profonde diversamente.
+## `floors.y` piani, coi palazzi alti (`TALL_ODDS`) se le altezze sono libere. `flat` le vuole tutte col cornicione, `depth` profonde diversamente.
 func row(from: float, to: float, floors := Vector2i(2, 3), flat := false, depth := DEPTH) -> void:
 	if to - from <= NOTHING:
 		return
@@ -67,9 +72,14 @@ func row(from: float, to: float, floors := Vector2i(2, 3), flat := false, depth 
 	# Le divisioni non cadono tutte alla stessa distanza, dove c'è gioco.
 	var slack := clampf(MAX_WIDTH - step, 0.0, 0.8) / 2.0
 	var left := from
+	var after_tall := false
 	for i in count:
 		var right := to if i == count - 1 else from + step * (i + 1) + _rng.randf_range(-slack, slack)
-		_add(left, right, 0.0, _rng.randi_range(floors.x, floors.y), flat, depth, _next_wall())
+		var storeys := _rng.randi_range(floors.x, floors.y)
+		after_tall = not after_tall and floors.x < floors.y and right - left >= TALL_FROM and _rng.randf() < TALL_ODDS
+		if after_tall:
+			storeys = floors.y + _rng.randi_range(1, TALL_EXTRA)
+		_add(left, right, 0.0, storeys, flat, depth, _next_wall())
 		left = right
 
 

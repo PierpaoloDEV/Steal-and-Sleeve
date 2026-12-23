@@ -239,6 +239,8 @@ func test_houses_are_varied() -> void:
 	await _load(1)
 	var heights := {}
 	var looks := {}
+	var count := 0
+	var tall := 0
 	for lot: int in _city.houses:
 		var last := -1
 		for house in (_city.houses[lot] as Palazzine).houses:
@@ -246,8 +248,12 @@ func test_houses_are_varied() -> void:
 				assert_int(house.wall).is_not_equal(last)
 				last = house.wall
 				heights[house.floors] = true
+				count += 1
+				tall += int(house.floors > 3)
 				looks[[house.wall, house.accent, house.floors, house.ground, house.first, house.flat]] = true
-	assert_int(heights.size()).is_greater_equal(2)
+	# Case basse e palazzi alti, fino a cinque piani; quelli alti restano i meno.
+	assert_bool(heights.has(2) and heights.has(3) and heights.has(4) and heights.has(5)).is_true()
+	assert_float(float(tall) / count).is_between(0.1, 0.5)
 	assert_int(looks.size()).is_greater(25)
 
 
