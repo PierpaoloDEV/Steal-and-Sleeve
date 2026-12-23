@@ -304,3 +304,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 5.75)
 
 [node name="North6" parent="StreetLamps" instance=ExtResource("1_lamp")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 100, 0, -5.75)
+
+[node name="StatueSidewalk" type="Marker3D" parent="."]
+editor_description = "La Statua sul marciapiede davanti alla tua porta, dal 4° al 7° acquisto (§9.8); guarda la strada."
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.4, 0.04, 6.5)
+
+[node name="StatueMonument" type="Marker3D" parent="."]
+editor_description = "La rotatoria col monumento della Statua, dall'8° acquisto (§9.8), tra il tuo negozio e la Ferramenta; guarda la strada."
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.01, 0)

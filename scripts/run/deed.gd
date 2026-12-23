@@ -7,19 +7,25 @@ extends RefCounted
 ## Come si legge il valore di una riga.
 enum Value { COUNT, MONEY, TIME, CARD }
 
-## I nomi delle città (§3.1), inventati e uguali in tutte le lingue. Le altre arrivano col cambio
-## città (§9.8).
-const CITY_NAMES: Array[String] = ["Valmora"]
-
 ## La città, da 1, e il giorno dell'acquisto.
 var city := 1
 var day := 1
+## Il nome della città (§3.1).
+var town := CityNames.FIRST
 var stats := CityStats.new()
+## Tutta la partita fino all'acquisto: giorni, tempo giocato in tick e bustine rubate.
+var total_days := 0
+var total_ticks := 0
+var total_stolen := 0
 
 
-## Il nome della città; dopo l'ultima si ricomincia.
 func city_name() -> String:
-	return CITY_NAMES[(city - 1) % CITY_NAMES.size()]
+	return town
+
+
+## Se in fondo c'è la riga di tutta la partita: dalla seconda città (§2.1).
+func has_total() -> bool:
+	return city > 1
 
 
 ## Le righe del foglio, nell'ordine di stampa: `text` (chiave di traduzione), `value` e `kind`.
@@ -37,7 +43,15 @@ func lines() -> Array[Dictionary]:
 
 
 func to_dict() -> Dictionary:
-	return {"city": city, "day": day, "stats": stats.to_dict()}
+	return {
+		"city": city,
+		"day": day,
+		"town": town,
+		"stats": stats.to_dict(),
+		"total_days": total_days,
+		"total_ticks": total_ticks,
+		"total_stolen": total_stolen,
+	}
 
 
 ## Il Rogito di `to_dict`. I dati sbagliati segnano `data`.
@@ -46,6 +60,12 @@ static func from_reader(data: SaveReader) -> Deed:
 	out.city = data.integer("city")
 	out.day = data.integer("day")
 	out.stats = CityStats.from_reader(data.child(data.optional("stats")))
+	# Nome e totali sono arrivati col cambio città: i Rogiti di prima sono tutti della prima.
+	if data.optional("town") != null:
+		out.town = data.text("town")
+		out.total_days = data.integer("total_days")
+		out.total_ticks = data.integer("total_ticks")
+		out.total_stolen = data.integer("total_stolen")
 	if out.city < 1 or out.day < 1:
 		data.fail()
 	return out

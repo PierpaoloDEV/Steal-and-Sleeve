@@ -1,0 +1,427 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/water_lagoon.tres" id="1_gvt1f"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/island_pier.res" id="2_81thn"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/island_sand.res" id="3_ugihy"]
+[ext_resource type="Shape3D" path="res://assets/meshes/goals/island_shape.res" id="4_44268"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/island_house.res" id="5_bwdou"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/island_palms.res" id="6_k8bvp"]
+[ext_resource type="MultiMesh" path="res://assets/meshes/goals/island_cards.res" id="7_sv1qr"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/island_far.res" id="8_p3fkb"]
+[ext_resource type="PackedScene" path="res://scenes/city/visual/street_lamp.tscn" id="9_cfttb"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/sale_sign.res" id="10_btjmn"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_amslq"]
+material = ExtResource("1_gvt1f")
+size = Vector2(700, 1100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1m5f8"]
+size = Vector3(175, 0.3, 330)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i5cjv"]
+size = Vector3(2.5144596, 0.16, 3.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mukdk"]
+size = Vector3(10.2, 0.18, 3.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hnv2w"]
+size = Vector3(9.6, 1, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_40wno"]
+size = Vector3(9.6, 1, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_32o5l"]
+size = Vector3(5.4, 1.2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f0tvw"]
+size = Vector3(16.5, 0.16, 14.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hpdjd"]
+size = Vector3(14, 3.1, 4.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ybdmq"]
+size = Vector3(0.28, 3.2, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jx26g"]
+size = Vector3(0.28, 3.2, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2td2s"]
+size = Vector3(0.28, 3.2, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3pop5"]
+size = Vector3(0.28, 3.2, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k52nc"]
+size = Vector3(14, 3.1, 4.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s4faq"]
+size = Vector3(0.28, 3.2, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g8c1i"]
+size = Vector3(0.28, 3.2, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hmxcx"]
+size = Vector3(0.28, 3.2, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h3ceu"]
+size = Vector3(0.28, 3.2, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bj3ej"]
+size = Vector3(16, 4, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k47q1"]
+size = Vector3(0.35, 3, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rkwt7"]
+size = Vector3(0.35, 3, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3rqqh"]
+size = Vector3(0.35, 3, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hxvhs"]
+size = Vector3(0.35, 3, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x642a"]
+size = Vector3(0.35, 3, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mpur7"]
+size = Vector3(0.35, 3, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p88v6"]
+size = Vector3(0.35, 3, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_btciy"]
+size = Vector3(0.35, 3, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_srh1k"]
+size = Vector3(0.35, 3, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lx2rl"]
+size = Vector3(0.35, 3, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_168ai"]
+size = Vector3(0.35, 3, 0.35)
+
+[sub_resource type="Curve3D" id="Curve3D_c7lro"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 110, 0, 0, 0, 0, 0, 0, 0, 0, 111.2, 0.06, 0, 0, 0, 0, 0, 0, 0, 113.4, 0.75, 0, 0, 0, 0, 0, 0, 0, 123.4, 0.75, 0, 0, 0, 0, 0, 0, 0, 125.2, 1.2, 0, 0, 0, 0, 0, 0, 0, 131.7, 1.2, 0),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[node name="IslandGoal" type="Node3D" unique_id=1674347732]
+editor_description = "L'isola privata (SPEC §3.1), obiettivo finale delle città tropicali, nelle coordinate della città: pontile col motoscafo, sabbia, casa col tetto di paglia e laguna di carte. Stessi segnaposto di villa_hill.tscn."
+
+[node name="Sea" type="MeshInstance3D" parent="." unique_id=263718664]
+editor_description = "Il mare, che copre il terreno oltre il cancello."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 462.5, 0.07, 0)
+mesh = SubResource("PlaneMesh_amslq")
+
+[node name="SeaBed" type="StaticBody3D" parent="." unique_id=1408532579]
+editor_description = "Il fondo, basso: chi casca in acqua torna a riva a piedi."
+
+[node name="Shape" type="CollisionShape3D" parent="SeaBed" unique_id=480050703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, -0.15, 0)
+shape = SubResource("BoxShape3D_1m5f8")
+
+[node name="Pier" type="StaticBody3D" parent="." unique_id=1981354952]
+editor_description = "Il pontile di legno."
+
+[node name="Step" type="CollisionShape3D" parent="Pier" unique_id=267317487]
+transform = Transform3D(0.95448005, -0.29827484, 0, 0.29827484, 0.95448005, 0, 0, 0, 1, 112.22386, 0.2986416, 0)
+shape = SubResource("BoxShape3D_i5cjv")
+
+[node name="Deck" type="CollisionShape3D" parent="Pier" unique_id=1162068248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.4, 0.66, 0)
+shape = SubResource("BoxShape3D_mukdk")
+
+[node name="Rope-1" type="CollisionShape3D" parent="Pier" unique_id=1546341614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.4, 1.25, -1.75)
+shape = SubResource("BoxShape3D_hnv2w")
+
+[node name="Rope1" type="CollisionShape3D" parent="Pier" unique_id=1257847583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.4, 1.25, 1.75)
+shape = SubResource("BoxShape3D_40wno")
+
+[node name="Boat" type="CollisionShape3D" parent="Pier" unique_id=1210886337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117.6, 0.5, -4.2)
+shape = SubResource("BoxShape3D_32o5l")
+
+[node name="Mesh" type="MeshInstance3D" parent="Pier" unique_id=898794211]
+mesh = ExtResource("2_81thn")
+
+[node name="Sand" type="StaticBody3D" parent="." unique_id=656984427]
+editor_description = "La spiaggia, con la laguna scavata."
+
+[node name="Mesh" type="MeshInstance3D" parent="Sand" unique_id=887513760]
+mesh = ExtResource("3_ugihy")
+
+[node name="Shape" type="CollisionShape3D" parent="Sand" unique_id=735630181]
+shape = ExtResource("4_44268")
+
+[node name="Villa" type="StaticBody3D" parent="." unique_id=1684100438]
+editor_description = "La casa col tetto di paglia: in mezzo c'è il portico, che si attraversa dalla spiaggia alla laguna."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, 3.6, 0)
+
+[node name="Floor" type="CollisionShape3D" parent="Villa" unique_id=1611933317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.38, 0)
+shape = SubResource("BoxShape3D_f0tvw")
+
+[node name="Wing-1" type="CollisionShape3D" parent="Villa" unique_id=448857836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, -4.4)
+shape = SubResource("BoxShape3D_hpdjd")
+
+[node name="Post-1_132_2" type="CollisionShape3D" parent="Villa" unique_id=1319610075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7, -0.8, -2.1)
+shape = SubResource("BoxShape3D_ybdmq")
+
+[node name="Post-1_132_6" type="CollisionShape3D" parent="Villa" unique_id=1689728804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7, -0.8, -6.8)
+shape = SubResource("BoxShape3D_jx26g")
+
+[node name="Post-1_147_2" type="CollisionShape3D" parent="Villa" unique_id=915954513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, -0.8, -2.1)
+shape = SubResource("BoxShape3D_2td2s")
+
+[node name="Post-1_147_6" type="CollisionShape3D" parent="Villa" unique_id=209149521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, -0.8, -6.8)
+shape = SubResource("BoxShape3D_3pop5")
+
+[node name="Wing1" type="CollisionShape3D" parent="Villa" unique_id=1670953814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 4.4)
+shape = SubResource("BoxShape3D_k52nc")
+
+[node name="Post1_132_2" type="CollisionShape3D" parent="Villa" unique_id=1709799898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7, -0.8, 2.1)
+shape = SubResource("BoxShape3D_s4faq")
+
+[node name="Post1_132_6" type="CollisionShape3D" parent="Villa" unique_id=1301678884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7, -0.8, 6.8)
+shape = SubResource("BoxShape3D_g8c1i")
+
+[node name="Post1_147_2" type="CollisionShape3D" parent="Villa" unique_id=1647905244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, -0.8, 2.1)
+shape = SubResource("BoxShape3D_hmxcx")
+
+[node name="Post1_147_6" type="CollisionShape3D" parent="Villa" unique_id=1069293896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, -0.8, 6.8)
+shape = SubResource("BoxShape3D_h3ceu")
+
+[node name="Roof" type="CollisionShape3D" parent="Villa" unique_id=1311190820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("BoxShape3D_bj3ej")
+
+[node name="Mesh" type="MeshInstance3D" parent="Villa" unique_id=719809249]
+mesh = ExtResource("5_bwdou")
+
+[node name="Garden" type="Node3D" parent="." unique_id=288165774]
+editor_description = "La laguna di carte e le palme."
+
+[node name="Palms" type="StaticBody3D" parent="Garden" unique_id=328189959]
+
+[node name="Trunk0" type="CollisionShape3D" parent="Garden/Palms" unique_id=1284725711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127.5, 2.6, 7.5)
+shape = SubResource("BoxShape3D_k47q1")
+
+[node name="Trunk1" type="CollisionShape3D" parent="Garden/Palms" unique_id=302931765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128.5, 2.6, -8.5)
+shape = SubResource("BoxShape3D_rkwt7")
+
+[node name="Trunk2" type="CollisionShape3D" parent="Garden/Palms" unique_id=2082313678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 152.5, 2.6, 9.5)
+shape = SubResource("BoxShape3D_3rqqh")
+
+[node name="Trunk3" type="CollisionShape3D" parent="Garden/Palms" unique_id=1008040675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.5, 2.6, -9)
+shape = SubResource("BoxShape3D_hxvhs")
+
+[node name="Trunk4" type="CollisionShape3D" parent="Garden/Palms" unique_id=392368397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 166, 2.5599391, 14.5)
+shape = SubResource("BoxShape3D_x642a")
+
+[node name="Trunk5" type="CollisionShape3D" parent="Garden/Palms" unique_id=1123152357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168, 2.6, -6.5)
+shape = SubResource("BoxShape3D_mpur7")
+
+[node name="Trunk6" type="CollisionShape3D" parent="Garden/Palms" unique_id=285617764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158, 2.6, 13)
+shape = SubResource("BoxShape3D_p88v6")
+
+[node name="Trunk7" type="CollisionShape3D" parent="Garden/Palms" unique_id=1265922936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160, 2.6, -13.5)
+shape = SubResource("BoxShape3D_btciy")
+
+[node name="Trunk8" type="CollisionShape3D" parent="Garden/Palms" unique_id=489896610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146, 2.6, -15.5)
+shape = SubResource("BoxShape3D_srh1k")
+
+[node name="Trunk9" type="CollisionShape3D" parent="Garden/Palms" unique_id=411907112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138, 2.6, 15.5)
+shape = SubResource("BoxShape3D_lx2rl")
+
+[node name="Trunk10" type="CollisionShape3D" parent="Garden/Palms" unique_id=2090712333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 171, 2.4979787, -10.5)
+shape = SubResource("BoxShape3D_168ai")
+
+[node name="Mesh" type="MeshInstance3D" parent="Garden/Palms" unique_id=1788829222]
+mesh = ExtResource("6_k8bvp")
+
+[node name="Cards" type="MultiMeshInstance3D" parent="Garden" unique_id=479779420]
+multimesh = ExtResource("7_sv1qr")
+
+[node name="PoolMin" type="Marker3D" parent="Garden" unique_id=337326382]
+editor_description = "Un angolo dello spazio delle carte: chi ci finisce dentro si è tuffato."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.2, 0, -4.2)
+
+[node name="PoolMax" type="Marker3D" parent="Garden" unique_id=1811419478]
+editor_description = "L'angolo opposto, all'altezza sotto cui conta come tuffo."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 163.8, 0.98, 4.2)
+
+[node name="Far" type="Node3D" parent="." unique_id=1619818734]
+
+[node name="Mesh" type="MeshInstance3D" parent="Far" unique_id=1898230442]
+mesh = ExtResource("8_p3fkb")
+
+[node name="Lamps" type="Node3D" parent="." unique_id=728056002]
+
+[node name="Lamp0" type="Node3D" parent="Lamps" unique_id=286446654 instance=ExtResource("9_cfttb")]
+editor_description = "Un lampione: palo sul marciapiede, braccio verso la strada (-Z). La luce la accende di sera il preset della strada (gruppo street_lamps)."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124.4, 1, 2.6)
+
+[node name="Lamp1" type="Node3D" parent="Lamps" unique_id=874505382 instance=ExtResource("9_cfttb")]
+editor_description = "Un lampione: palo sul marciapiede, braccio verso la strada (-Z). La luce la accende di sera il preset della strada (gruppo street_lamps)."
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 151, 1.2, -4.6)
+
+[node name="Lamp2" type="Node3D" parent="Lamps" unique_id=2050194543 instance=ExtResource("9_cfttb")]
+editor_description = "Un lampione: palo sul marciapiede, braccio verso la strada (-Z). La luce la accende di sera il preset della strada (gruppo street_lamps)."
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 131, 1.2, -8.4)
+
+[node name="Driveway" type="Path3D" parent="." unique_id=323938587]
+editor_description = "La salita a terra, dal cancello alla porta dell'obiettivo."
+curve = SubResource("Curve3D_c7lro")
+
+[node name="SaleSign" type="Node3D" parent="." unique_id=839119477]
+editor_description = "L'insegna IN VENDITA, poi VENDUTO."
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 129.8, 4.95, 0)
+
+[node name="Board" type="MeshInstance3D" parent="SaleSign" unique_id=1216445189]
+mesh = ExtResource("10_btjmn")
+
+[node name="Words" type="Label3D" parent="SaleSign" unique_id=1578298429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.08)
+pixel_size = 0.006
+modulate = Color(0.75, 0.12, 0.1, 1)
+text = "VILLA_FOR_SALE"
+font_size = 150
+outline_size = 0
+
+[node name="Party" type="Node3D" parent="." unique_id=221870192]
+editor_description = "I posti della festa (SPEC §2.1)."
+
+[node name="EntrySpot" type="Marker3D" parent="Party" unique_id=1646026920]
+editor_description = "Dove la festa lascia il giocatore, appena oltre il cancello."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 111.799995, 0.06, 0)
+
+[node name="Cutout0" type="Marker3D" parent="Party" unique_id=1969131789]
+editor_description = "Il cartonato numero 0, girato verso chi sale."
+transform = Transform3D(-0.38461542, 0, -0.9230769, 0, 1, 0, 0.9230769, 0, -0.38461542, 115.4, 0.76, 1.25)
+
+[node name="Cutout1" type="Marker3D" parent="Party" unique_id=1007772513]
+editor_description = "Il cartonato numero 1, girato verso chi sale."
+transform = Transform3D(0.38461536, 0, -0.9230769, 0, 1, 0, 0.9230769, 0, 0.38461536, 117.6, 0.76, -1.25)
+
+[node name="Cutout2" type="Marker3D" parent="Party" unique_id=1675329033]
+editor_description = "Il cartonato numero 2, girato verso chi sale."
+transform = Transform3D(-0.38461542, 0, -0.9230769, 0, 1, 0, 0.9230769, 0, -0.38461542, 119.8, 0.76, 1.25)
+
+[node name="Cutout3" type="Marker3D" parent="Party" unique_id=1738291288]
+editor_description = "Il cartonato numero 3, girato verso chi sale."
+transform = Transform3D(0.38461536, 0, -0.9230769, 0, 1, 0, 0.9230769, 0, 0.38461536, 122, 0.76, -1.25)
+
+[node name="Cutout4" type="Marker3D" parent="Party" unique_id=191539167]
+editor_description = "Il cartonato numero 4, girato verso chi sale."
+transform = Transform3D(-0.49301267, 0, -0.8700221, 0, 1, 0, 0.8700221, 0, -0.49301267, 124.6, 1.1981074, 1.7)
+
+[node name="Cutout5" type="Marker3D" parent="Party" unique_id=1127105336]
+editor_description = "Il cartonato numero 5, girato verso chi sale."
+transform = Transform3D(0.5547002, 0, -0.8320503, 0, 1, 0, 0.8320503, 0, 0.5547002, 126, 1.2, -2)
+
+[node name="Cutout6" type="Marker3D" parent="Party" unique_id=2097283824]
+editor_description = "Il cartonato numero 6, girato verso chi sale."
+transform = Transform3D(-0.62469506, 0, -0.7808688, 0, 1, 0, 0.7808688, 0, -0.62469506, 127.4, 1.2, 2.4)
+
+[node name="Cutout7" type="Marker3D" parent="Party" unique_id=1801711176]
+editor_description = "Il cartonato numero 7, girato verso chi sale."
+transform = Transform3D(0.65493053, 0, -0.7556891, 0, 1, 0, 0.7556891, 0, 0.65493053, 128.8, 1.2, -2.6)
+
+[node name="Cutout8" type="Marker3D" parent="Party" unique_id=10504496]
+editor_description = "Il cartonato numero 8, girato verso chi sale."
+transform = Transform3D(-0.6823182, 0, -0.73105526, 0, 1, 0, 0.73105526, 0, -0.6823182, 130.2, 1.2, 2.8)
+
+[node name="Cutout9" type="Marker3D" parent="Party" unique_id=1192686065]
+editor_description = "Il cartonato numero 9, girato verso chi sale."
+transform = Transform3D(0.76822126, 0, -0.6401844, 0, 1, 0, 0.6401844, 0, 0.76822126, 130.8, 1.2, -3.6)
+
+[node name="VehicleSpot" type="Marker3D" parent="Party" unique_id=1914414591]
+editor_description = "Il veicolo di vendita parcheggiato."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127.6, 1.2, 13)
+
+[node name="ViewSpot" type="Marker3D" parent="Party" unique_id=516051781]
+editor_description = "La camera dopo il tuffo: guarda LookSpot."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174, 10, 7)
+
+[node name="LookSpot" type="Marker3D" parent="Party" unique_id=664975422]
+editor_description = "Quello che guarda la camera dopo il tuffo."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145, 4.6, -0.5)
+
+[node name="AboveSpot" type="Marker3D" parent="Party" unique_id=26164209]
+editor_description = "La camera dei titoli di coda, che guarda giù."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160.01, 11, 0)
+
+[node name="Firework0" type="Marker3D" parent="Party" unique_id=895002590]
+editor_description = "Da dove scoppia il fuoco d'artificio 0."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122, 30, -14)
+
+[node name="Firework1" type="Marker3D" parent="Party" unique_id=569891879]
+editor_description = "Da dove scoppia il fuoco d'artificio 1."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122, 34, 8)
+
+[node name="Firework2" type="Marker3D" parent="Party" unique_id=2090149445]
+editor_description = "Da dove scoppia il fuoco d'artificio 2."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 38, -4)
+
+[node name="Firework3" type="Marker3D" parent="Party" unique_id=231104870]
+editor_description = "Da dove scoppia il fuoco d'artificio 3."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 29, 18)
+
+[node name="Firework4" type="Marker3D" parent="Party" unique_id=1496848009]
+editor_description = "Da dove scoppia il fuoco d'artificio 4."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 32, -18)
+
+[node name="Firework5" type="Marker3D" parent="Party" unique_id=868480314]
+editor_description = "Da dove scoppia il fuoco d'artificio 5."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 152, 36, 14)
+
+[node name="Firework6" type="Marker3D" parent="Party" unique_id=1124022371]
+editor_description = "Da dove scoppia il fuoco d'artificio 6."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145, 40, 0)
+
+[node name="Firework7" type="Marker3D" parent="Party" unique_id=574790559]
+editor_description = "Da dove scoppia il fuoco d'artificio 7."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118, 36, -2)
+
+[node name="Confetti0" type="Marker3D" parent="Party" unique_id=1388241899]
+editor_description = "Da dove partono i coriandoli 0."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.9, 3.16, 0.75)
+
+[node name="Confetti1" type="Marker3D" parent="Party" unique_id=874654871]
+editor_description = "Da dove partono i coriandoli 1."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.5, 3.16, -0.75)
+
+[node name="Confetti2" type="Marker3D" parent="Party" unique_id=981097765]
+editor_description = "Da dove partono i coriandoli 2."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127.9, 3.6000001, 1.44)
+
+[node name="Confetti3" type="Marker3D" parent="Party" unique_id=399540042]
+editor_description = "Da dove partono i coriandoli 3."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.3, 3.6000001, -2.1599998)

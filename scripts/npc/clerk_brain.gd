@@ -59,6 +59,8 @@ var glare := 0.0
 ## in fretta cala (Faccia d'angelo): li mette chi la usa, dai potenziamenti del giocatore.
 var periphery_rise := 1.0
 var fall_rate := 1.0
+## Quanto più in fretta sale il sospetto nelle città più difficili (§9.8).
+var rise_rate := 1.0
 ## L'attimo di grazia di chi la usa: il controllore ne dà meno (§4.4).
 var grace_seconds := GRACE_SECONDS
 
@@ -161,7 +163,7 @@ func _perceive(delta: float, sight: VisionCone.Zone, stealing: bool, nudge: floa
 		rise = nudge
 
 	if rise > 0.0:
-		suspicion = minf(MAX_SUSPICION, suspicion + rise * delta)
+		suspicion = minf(MAX_SUSPICION, suspicion + rise * rise_rate * delta)
 	elif state != State.INVESTIGATING:
 		var fall := FALL_UNSEEN if sight == VisionCone.Zone.NONE else FALL_SEEN
 		fall = maxf(fall, -nudge) * fall_rate

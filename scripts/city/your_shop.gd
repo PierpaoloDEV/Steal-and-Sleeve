@@ -263,6 +263,11 @@ func _build_auction_stage() -> void:
 	auction_stage.setup(_building)
 
 
+## Dove sta la statuetta della Statua, finché ci sta (§9.8).
+func statue_spot() -> Marker3D:
+	return _marker("StatueSpot")
+
+
 func _build_trophy_shelf() -> void:
 	trophy_shelf = TrophyShelf.new()
 	trophy_shelf.name = "TrophyShelf"

@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/statue_roundabout.res" id="1_mrwyl"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/statue_pedestal.res" id="2_ybrb2"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ljma6"]
+height = 0.2
+radius = 2.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gmpkc"]
+size = Vector3(2.2, 1.9, 2.2)
+
+[node name="StatueMonument" type="Node3D" unique_id=2012007077]
+editor_description = "La rotatoria col monumento della Statua (SPEC §9.8), dall'8° acquisto: aiuola, piedistallo e targa; origine a terra."
+
+[node name="Roundabout" type="StaticBody3D" parent="." unique_id=1608059392]
+editor_description = "L'aiuola tonda in mezzo alla strada."
+
+[node name="Mesh" type="MeshInstance3D" parent="Roundabout" unique_id=694698436]
+mesh = ExtResource("1_mrwyl")
+
+[node name="Shape" type="CollisionShape3D" parent="Roundabout" unique_id=1120892454]
+shape = SubResource("CylinderShape3D_ljma6")
+
+[node name="Pedestal" type="Node3D" parent="." unique_id=1554258833]
+editor_description = "Il piedistallo: il codice lo allarga quando la Statua è molto alta."
+
+[node name="Mesh" type="MeshInstance3D" parent="Pedestal" unique_id=782845392]
+mesh = ExtResource("2_ybrb2")
+
+[node name="Body" type="StaticBody3D" parent="Pedestal" unique_id=873066796]
+
+[node name="Shape" type="CollisionShape3D" parent="Pedestal/Body" unique_id=362754356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("BoxShape3D_gmpkc")
+
+[node name="Words" type="Label3D" parent="Pedestal" unique_id=396305312]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.995, 1.1, 0)
+pixel_size = 0.003
+modulate = Color(0.2, 0.13, 0.05, 1)
+text = "STATUE_PLAQUE"
+font_size = 64
+outline_size = 0
+autowrap_mode = 3
+width = 460.0
+
+[node name="WordsBack" type="Label3D" parent="Pedestal" unique_id=1399082852]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.995, 1.1, 0)
+pixel_size = 0.003
+modulate = Color(0.2, 0.13, 0.05, 1)
+text = "STATUE_PLAQUE"
+font_size = 64
+outline_size = 0
+autowrap_mode = 3
+width = 460.0
+
+[node name="StatueSpot" type="Marker3D" parent="Pedestal" unique_id=905229514]
+editor_description = "Dove poggia la Statua."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)

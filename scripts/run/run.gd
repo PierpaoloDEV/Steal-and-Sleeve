@@ -39,6 +39,8 @@ const DAYS_PER_WEEK := 7
 const FAIR_WEEKDAY := 6
 ## Il prezzo della villa, l'obiettivo finale della prima città (§2.1, §8.1), in centesimi.
 const VILLA_PRICE := 60_000_000 * 100
+## Quale macchinario porta l'Apprendista fedele, e da quale retrobottega ci sta (§9.8).
+const APPRENTICE_BACKROOM := 2
 
 ## Tick eseguiti dall'inizio della partita: sono anche il tempo di gioco, perché la pausa li
 ## ferma. Ricaricando di giorno si torna alla mattina anche con questi.
@@ -201,6 +203,11 @@ var deeds: Array[Deed] = []
 var finale_pending := false
 ## I titoli di coda sono già partiti da soli: succede una volta sola (§2.1).
 var credits_seen := false
+## La Notorietà e i bonus, che restano da una città all'altra (§9.8).
+var prestige := Prestige.new()
+## I giorni passati e le bustine rubate nelle città prima di questa, per il Rogito (§2.1).
+var past_days := 0
+var past_stolen := 0
 
 
 ## Una partita nuova (§3.1): niente soldi e i negozi di partenza in città. Senza `p_seed`
@@ -213,13 +220,90 @@ static func new_game(p_seed := -1) -> Run:
 		p_seed = ((dice.randi() << 31) ^ dice.randi()) & 0x7FFFFFFFFFFFFFFF
 	run.game_seed = p_seed
 	run.rng.seed = p_seed
-	run.market = Market.new(p_seed)
-	for i in STARTING_SHOPS:
-		run.add_shop(STARTING_SHOP_DATA)
+	run._start_city()
 	# Il primo lunedì comincia subito, coi negozi già aperti (§2.2).
 	run.begin_day()
 	run.first_day = FirstDay.start(run.rng)
 	return run
+
+
+## Una città comincia da zero (§3.1, §9.8): i negozi di partenza e quello che danno i bonus.
+func _start_city() -> void:
+	market = Market.new(game_seed)
+	_apply_city()
+	for i in STARTING_SHOPS:
+		add_shop(STARTING_SHOP_DATA)
+	money = _bonus_amount(PrestigeBonuses.SUITCASE_ID)
+	for bonus in PrestigeBonuses.all():
+		var granted := bonus.granted(prestige.level(bonus.id))
+		if granted > 0:
+			upgrades[bonus.grants] = granted
+	sleight_level = upgrade_level(Upgrades.SLEIGHT_ID)
+	_apply_fleet_upgrades()
+	pocket_slots = Perks.pocket_slots(self)
+
+
+## Al mercato i moltiplicatori di questa città: quello delle carte e quello di vendita (§9.8).
+func _apply_city() -> void:
+	market.value_factor = prestige.multiplier() * DifficultyCurve.shared().income(city)
+
+
+func _bonus_amount(id: String) -> int:
+	return PrestigeBonuses.find(id).amount(prestige.level(id))
+
+
+# --- il cambio città (§9.8) ---------------------------------------------------------------
+
+## Se adesso si può preparare il cambio città: l'obiettivo è tuo ed è sera, dopo asta e resoconto.
+func can_change_city() -> bool:
+	return is_evening() and auction == null and report == null and owns_villa()
+
+
+## "Parti": la partita alla prima mattina della città dopo, coi bonus scelti in `change`. Restano
+## Notorietà, bonus e Statua, Album, Rogiti e tempo giocato; tutto il resto ricomincia. Questo Run non
+## cambia. Null se non si può partire.
+func next_city(change: CityChange) -> Run:
+	if not can_change_city() or change.city != city or change.points() < 0:
+		return null
+	var next := Run.new()
+	next.game_seed = game_seed
+	next.city = city + 1
+	next.rng.seed = hash([game_seed, next.city, "city"])
+	next.tick_count = tick_count
+	next.album = album
+	next.deeds = deeds.duplicate()
+	next.credits_seen = credits_seen
+	next.first_day = first_day
+	next.past_days = past_days + day
+	next.past_stolen = past_stolen + stats.packs_stolen
+	next.prestige = change.result()
+	next._start_city()
+	next.begin_day()
+	return next
+
+
+## Quanto costa in questa città ciò che nella prima costa `cents`: potenziamenti, macchinari,
+## obiettivo finale (§9.8).
+func pricier(cents: int) -> int:
+	return roundi(cents * DifficultyCurve.shared().cost(city))
+
+
+## I set di questa città al livello `level` (§7.1).
+func sets_of_level(level: int) -> Array[CardSetData]:
+	return CardSets.of_city_level(game_seed, city, level)
+
+
+## Tutti i set delle città viste finora, dalla prima: le pagine dell'Album (§7.4).
+func known_sets() -> Array[CardSetData]:
+	var out: Array[CardSetData] = []
+	for c in range(1, city + 1):
+		out.append_array(CardSets.of_city(game_seed, c))
+	return out
+
+
+## Il nome di questa città.
+func city_name() -> String:
+	return CityNames.name_of(game_seed, city)
 
 
 ## Una giornata nuova: i negozi aprono con le scorte piene di bustine nuove (§3.7), il
@@ -246,6 +330,7 @@ func begin_day() -> void:
 	ejected_today.clear()
 	report = null
 	bell_rung = false
+	day_ticks = Perks.day_ticks(self)
 	ticks_left = day_ticks
 	phase = Phase.DAY
 	gang.begin_day(self)
@@ -304,11 +389,16 @@ func _earn(cents: int) -> void:
 	stats.money_earned += cents
 
 
-## Quanto manca alla villa, da 0 a 1: i soldi che hai sul suo prezzo (§9.0); 1 se è già tua.
+## Quanto manca all'obiettivo finale, da 0 a 1: i soldi che hai sul suo prezzo (§9.0); 1 se è già tua.
 func villa_fraction() -> float:
 	if owns_villa():
 		return 1.0
-	return clampf(float(money) / VILLA_PRICE, 0.0, 1.0)
+	return clampf(float(money) / villa_price(), 0.0, 1.0)
+
+
+## Quanto costa l'obiettivo finale di questa città (§2.1, §9.8), in centesimi.
+func villa_price() -> int:
+	return pricier(VILLA_PRICE)
 
 
 # --- l'obiettivo finale (§2.1) ------------------------------------------------------------
@@ -321,7 +411,7 @@ func owns_villa() -> bool:
 ## Se si può comprare la villa adesso: di sera, dopo asta e resoconto, e coi soldi.
 func can_buy_villa() -> bool:
 	return is_evening() and auction == null and report == null and not owns_villa() \
-			and money >= VILLA_PRICE
+			and money >= villa_price()
 
 
 ## Compra la villa: si paga e il Rogito si scrive con le statistiche di oggi. Da qui manca solo la
@@ -329,10 +419,14 @@ func can_buy_villa() -> bool:
 func buy_villa() -> bool:
 	if not can_buy_villa():
 		return false
-	money -= VILLA_PRICE
+	money -= villa_price()
 	var deed := Deed.new()
 	deed.city = city
 	deed.day = day
+	deed.town = city_name()
+	deed.total_days = past_days + day
+	deed.total_ticks = tick_count
+	deed.total_stolen = past_stolen + stats.packs_stolen
 	deed.stats = stats.snapshot()
 	deeds.append(deed)
 	finale_pending = true
@@ -490,7 +584,7 @@ func open_box() -> bool:
 	var promo := box.promo()
 	deposit.append_array(box.packs())
 	tray.append(promo)
-	stats.found([promo])
+	stats.found([promo], market.value_factor)
 	return true
 
 
@@ -523,7 +617,7 @@ func open_packs() -> Array[Pack]:
 		deposit.erase(pack)
 		_first_evening_secret(pack)
 		tray.append_array(pack.cards)
-		stats.found(pack.cards)
+		stats.found(pack.cards, market.value_factor)
 	return opened
 
 
@@ -754,12 +848,12 @@ func upgrade_price(id: String) -> int:
 	if data == null:
 		return 0
 	if data.consumable:
-		return data.price(0)
+		return pricier(data.price(0))
 	if id == Upgrades.SHOP_LEVEL_ID:
 		return cheapest_shop_level_up()
 	if upgrade_level(id) >= data.max_level():
 		return 0
-	return data.price(upgrade_level(id))
+	return pricier(data.price(upgrade_level(id)))
 
 
 ## Se il prossimo livello del potenziamento `id` si può comprare col retrobottega che hai
@@ -837,7 +931,7 @@ func use_disguise(shop: int) -> bool:
 
 ## Quanto costa la prossima espansione del retrobottega, in centesimi; 0 se è al massimo.
 func expansion_price() -> int:
-	return Upgrades.expansion_price(backroom_level)
+	return pricier(Upgrades.expansion_price(backroom_level))
 
 
 ## Se adesso si può espandere il retrobottega (§9.0): di sera e con i soldi; basta quello, non
@@ -854,6 +948,10 @@ func expand_backroom() -> bool:
 	money -= expansion_price()
 	backroom_level += 1
 	news_level = backroom_level
+	# L'Apprendista fedele arriva con la sua scrivania appena ci sta (§9.8).
+	if backroom_level == APPRENTICE_BACKROOM and prestige.level(PrestigeBonuses.APPRENTICE_ID) > 0:
+		upgrades[Upgrades.UNPACKER_ID] = upgrade_level(Upgrades.UNPACKER_ID) + 1
+		parts[BackroomSim.DESK_ID] = part_count(BackroomSim.DESK_ID) + 1
 	return true
 
 
@@ -882,11 +980,21 @@ func hardware_open(at_counter: bool) -> bool:
 	return is_evening() and (at_counter or upgrade_level(Upgrades.ONLINE_CATALOG_ID) > 0)
 
 
+## Quanto costa in questa città un macchinario `id`, e quanto rende rivenderlo: la metà (§6.3).
+func machine_price(id: String) -> int:
+	return pricier(Machines.find(id).price)
+
+
+func machine_resale(id: String) -> int:
+	@warning_ignore("integer_division")
+	return machine_price(id) / 2
+
+
 ## Se adesso si possono comprare `count` macchinari `id`: la Ferramenta è aperta per te, il
 ## macchinario è sbloccato e bastano i soldi.
 func can_buy_machine(id: String, count: int, at_counter: bool) -> bool:
 	return count > 0 and hardware_open(at_counter) and machine_open(id) \
-			and money >= Machines.find(id).price * count
+			and money >= machine_price(id) * count
 
 
 ## Compra `count` macchinari `id` (§6.3): i soldi scendono e i pezzi finiscono subito nei Pezzi
@@ -894,7 +1002,7 @@ func can_buy_machine(id: String, count: int, at_counter: bool) -> bool:
 func buy_machine(id: String, count: int, at_counter: bool) -> bool:
 	if not can_buy_machine(id, count, at_counter):
 		return false
-	money -= Machines.find(id).price * count
+	money -= machine_price(id) * count
 	parts[id] = part_count(id) + count
 	return true
 
@@ -915,7 +1023,7 @@ func sell_machine(id: String, at_counter: bool) -> bool:
 	# Le regole ricordate sono una per smistatore da montare: va via la più vecchia.
 	if id == BackroomSim.PROGRAMMABLE_SORTER_ID and sorter_memory.size() > part_count(id):
 		sorter_memory.pop_front()
-	money += Machines.find(id).resale()
+	money += machine_resale(id)
 	return true
 
 
@@ -1044,7 +1152,10 @@ func programmable_sorter(cell: Vector2i) -> BackroomLayout.Piece:
 ## Apre un negozio con la scorta piena e ne restituisce l'indice in `shops`. Occupa il lotto
 ## libero più vicino a te (§3.1): i lotti si riempiono nell'ordine dei negozi.
 func add_shop(data: ShopData) -> int:
-	shops.append(RunShop.new(data, RunShop.name_for(shops.size()), rng.randi()))
+	var shop := RunShop.new(data, RunShop.name_for(shops.size()), rng.randi())
+	if city > 1:
+		shop.card_set = sets_of_level(data.level)[0]
+	shops.append(shop)
 	return shops.size() - 1
 
 
@@ -1096,7 +1207,7 @@ func has_fair() -> bool:
 
 ## Il set della Fiera nella settimana di oggi (§7.1): i suoi due si alternano, uno a settimana.
 func fair_set() -> CardSetData:
-	var sets := CardSets.for_level(CardSetData.FAIR_LEVEL)
+	var sets := sets_of_level(CardSetData.FAIR_LEVEL)
 	@warning_ignore("integer_division")
 	return sets[(day - 1) / DAYS_PER_WEEK % sets.size()]
 
@@ -1122,7 +1233,7 @@ func shops_at_level(level: int) -> int:
 ## I set del livello `level` già usciti (§7.1): il base sempre; dal livello 2 il primo quando un
 ## negozio ci arriva, il secondo quando ci arriva il secondo.
 func released_sets(level: int) -> Array[CardSetData]:
-	var sets := CardSets.for_level(level)
+	var sets := sets_of_level(level)
 	if level <= 1:
 		return sets
 	return sets.slice(0, mini(sets.size(), shops_at_level(level)))
@@ -1140,7 +1251,7 @@ func shop_level_up_price(shop: int) -> int:
 	if not shop_level_up_open(shop):
 		return 0
 	var next := shop_at(shop).level() + 1
-	return ShopData.for_level(next).upgrade_price(shops_at_level(next))
+	return pricier(ShopData.for_level(next).upgrade_price(shops_at_level(next)))
 
 
 ## Il prezzo più basso tra i negozi che possono salire: la riga "Potenzia un negozio" del tablet
@@ -1168,7 +1279,7 @@ func level_up_shop(shop: int) -> bool:
 		return false
 	money -= shop_level_up_price(shop)
 	var next := shop_at(shop).level() + 1
-	var sets := CardSets.for_level(next)
+	var sets := sets_of_level(next)
 	# Il Megastore non ha set suoi: tiene quello che il negozio aveva al livello 5.
 	var new_set: CardSetData = sets[shops_at_level(next) % sets.size()] if not sets.is_empty() \
 			else shop_at(shop).card_set
@@ -1454,7 +1565,7 @@ func _return_box(carried: CarriedBox) -> void:
 
 ## Quanto costa un box al bancone del negozio `shop` adesso, in centesimi, già scontato.
 func box_price_at(shop: int) -> int:
-	return Perks.counter_price(self, shop_at(shop).data.box_price())
+	return Perks.counter_price(self, Box.price_for(market.shop_price(shop_at(shop).data.pack_price)))
 
 
 ## Se si può chiedere un box al commesso (§3.6): ce n'è uno, bastano i soldi e hai una mano libera.
@@ -1530,13 +1641,13 @@ func put_back_held() -> bool:
 ## Quanto costa al bancone una bustina del negozio `shop` adesso, in centesimi: il prezzo pieno
 ## con lo sconto di Parlantina e Saldi del giovedì (§9.1, §9.3).
 func pack_price_at(shop: int) -> int:
-	return Perks.counter_price(self, shop_at(shop).data.pack_price)
+	return Perks.counter_price(self, market.shop_price(shop_at(shop).data.pack_price))
 
 
 ## Quanto costa al bancone la bustina al posto `spot` del negozio `shop`, già scontata: quella
 ## delle Vecchie edizioni ha il prezzo del suo set (§7.1).
 func spot_price(shop: int, spot: int) -> int:
-	return Perks.counter_price(self, shop_at(shop).price_at(spot))
+	return Perks.counter_price(self, market.shop_price(shop_at(shop).price_at(spot)))
 
 
 ## Se al bancone del negozio `shop` c'è qualcosa da pagare: bustine o box in mano.
@@ -1599,8 +1710,8 @@ func whole_shelf_lines(shop: int) -> Array[WholeShelfLine]:
 		line.old = old
 		line.card_set = here.old_set if old else here.card_set
 		line.stock = here.stock_of(old)
-		line.unit_price = Perks.counter_price(self, line.card_set.pack_price() if old \
-				else here.data.pack_price)
+		line.unit_price = Perks.counter_price(self, market.shop_price(line.card_set.pack_price() if old \
+				else here.data.pack_price))
 		lines.append(line)
 	if here.data.boxes > 0:
 		var line := WholeShelfLine.new()
@@ -1796,6 +1907,9 @@ func to_dict() -> Dictionary:
 		"deeds": deeds.map(func(d: Deed) -> Dictionary: return d.to_dict()),
 		"finale_pending": finale_pending,
 		"credits_seen": credits_seen,
+		"prestige": prestige.to_dict(),
+		"past_days": past_days,
+		"past_stolen": past_stolen,
 	}
 
 
@@ -1836,6 +1950,12 @@ static func from_dict(source: Variant) -> Run:
 	run.rng.state = data.big_integer("rng_state")
 	run.phase = data.choice("phase", Phase)
 	run.market = Market.from_reader(data.child(data.optional("market")), run.game_seed, run.day)
+	# La Notorietà è arrivata col cambio città: i salvataggi di prima sono tutti nella prima.
+	if data.optional("prestige") != null:
+		run.prestige = Prestige.from_reader(data.child(data.optional("prestige")))
+		run.past_days = data.integer("past_days")
+		run.past_stolen = data.integer("past_stolen")
+	run._apply_city()
 	for item in data.list("pockets"):
 		run.pockets.append(Pack.from_reader(data.child(item)))
 	# Il sacco è arrivato con l'Aspiratore: i salvataggi di prima non l'hanno.
@@ -1986,6 +2106,8 @@ static func from_dict(source: Variant) -> Run:
 		if Backroom.was_buildable(run.backroom_level, piece.cells()):
 			run._take_apart(piece)
 	if not run.layout.is_valid(run.backroom_level):
+		return null
+	if run.past_days < 0 or run.past_stolen < 0:
 		return null
 	if data.broken or run.day < 1 or run.city < 1 or run.money < 0 or run.pocket_slots < 0 \
 			or run.vehicle_income_since_report < 0:

@@ -105,8 +105,8 @@ func test_the_wholesaler_pays_market_price_for_cards_and_40_percent_for_sealed_p
 func test_sealed_packs_follow_the_price_of_their_set() -> void:
 	var card_set := CardSets.base_set().duplicate() as CardSetData
 	card_set.level = 3
-	assert_int(Vehicle.pack_price(Pack.new(CardSets.base_set(), 1))).is_equal(160)
-	assert_int(Vehicle.pack_price(Pack.new(card_set, 1))).is_equal(960)
+	assert_int(Vehicle.pack_price(Pack.new(CardSets.base_set(), 1), Market.new())).is_equal(160)
+	assert_int(Vehicle.pack_price(Pack.new(card_set, 1), Market.new())).is_equal(960)
 
 
 func test_sales_apply_the_saturation_of_the_day() -> void:

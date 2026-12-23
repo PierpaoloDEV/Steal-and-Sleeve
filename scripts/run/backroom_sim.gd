@@ -548,7 +548,7 @@ func _work(piece: BackroomLayout.Piece) -> void:
 	piece.work = 0
 	piece.stuck = false
 	if _stats != null:
-		_stats.found(pack.cards)
+		_stats.found(pack.cards, _market.value_factor if _market != null else 1.0)
 	for card in pack.cards:
 		piece.goods.append(Goods.of_card(card))
 
@@ -590,7 +590,7 @@ func _open(piece: BackroomLayout.Piece, at: int) -> void:
 	var pack: Pack = piece.goods[at].pack
 	piece.goods.remove_at(at)
 	if _stats != null:
-		_stats.found(pack.cards)
+		_stats.found(pack.cards, _market.value_factor if _market != null else 1.0)
 	for i in pack.cards.size():
 		piece.goods.insert(at + i, Goods.of_card(pack.cards[i]))
 

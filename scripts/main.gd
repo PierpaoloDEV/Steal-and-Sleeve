@@ -34,7 +34,7 @@ func play(slot: int) -> void:
 	var found := SaveSystem.load_game(slot)
 	if found.is_empty():
 		SaveSystem.new_game(slot)
-	_show(load(CITY_SCENE).instantiate())
+	_show_city()
 	if found.get("recovered", false):
 		_notice(tr("SAVE_RECOVERED") % Game.run.day)
 
@@ -42,7 +42,33 @@ func play(slot: int) -> void:
 ## Una partita nuova nella partita `slot`.
 func new_game(slot: int) -> void:
 	SaveSystem.new_game(slot)
-	_show(load(CITY_SCENE).instantiate())
+	_show_city()
+
+
+## "Parti" (§9.8): la nuova città si salva subito alla sua prima mattina, poi il viaggio sulla cartina.
+## La partita resta ferma finché non si arriva.
+func travel(next: Run) -> void:
+	var from := Game.run.city_name()
+	Game.start(next)
+	Game.paused = true
+	SaveSystem.save_morning()
+	var map := JourneyMap.new()
+	map.name = "Journey"
+	map.setup(from, next.city_name())
+	map.finished.connect(_arrive, CONNECT_DEFERRED)
+	_show(map)
+
+
+func _arrive() -> void:
+	Game.paused = false
+	_show_city()
+
+
+func _show_city() -> void:
+	var city := load(CITY_SCENE).instantiate() as City
+	# Rimandato: la città è ancora nel mezzo del suo clic.
+	city.city_left.connect(travel, CONNECT_DEFERRED)
+	_show(city)
 
 
 ## Dalla pausa al menu: di sera si è appena salvato, di giorno vale la mattina.
@@ -90,6 +116,8 @@ func _notice(message: String) -> void:
 
 func _show(scene: Node) -> void:
 	if _shown != null:
+		# Via subito dall'albero: due scene insieme avrebbero due giocatori.
+		remove_child(_shown)
 		_shown.queue_free()
 	_shown = scene
 	add_child(scene)

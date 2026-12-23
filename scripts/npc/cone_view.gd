@@ -60,8 +60,8 @@ func redraw(cone: VisionCone, floor_y: float, periphery: bool, exclude: Array[RI
 	_mesh.clear_surfaces()
 	var eyes := cone.global_position
 	var look := cone.forward()
-	var direct := cone.direct_range * cone.reach
-	var outer := cone.periphery_range * cone.reach
+	var direct := cone.direct_range * cone.stretch * cone.reach
+	var outer := cone.periphery_range * cone.stretch * cone.reach
 	var half := deg_to_rad(cone.periphery_angle) / 2.0
 	var direct_half := deg_to_rad(cone.direct_angle) / 2.0
 	var space := cone.get_world_3d().direct_space_state if cone.is_inside_tree() else null

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="LightPreset" format=3]
+
+[ext_resource type="Script" path="res://scripts/city/light_preset.gd" id="1_preset"]
+[ext_resource type="Script" path="res://scripts/city/lamp_light.gd" id="2_lamp"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_day"]
+sky_top_color = Color(0.1, 0.5, 0.88, 1)
+sky_horizon_color = Color(0.7, 0.93, 0.92, 1)
+ground_bottom_color = Color(0.3, 0.5, 0.5, 1)
+ground_horizon_color = Color(0.7, 0.93, 0.92, 1)
+
+[sub_resource type="Sky" id="Sky_day"]
+sky_material = SubResource("SkyMaterial_day")
+
+[sub_resource type="Environment" id="Environment_day"]
+background_mode = 2
+sky = SubResource("Sky_day")
+ambient_light_source = 3
+ambient_light_color = Color(0.78, 0.82, 0.95, 1)
+ambient_light_sky_contribution = 0.8
+ambient_light_energy = 0.7
+tonemap_mode = 4
+tonemap_exposure = 1.0
+ssao_enabled = true
+ssao_radius = 1.0
+ssao_intensity = 2.0
+ssao_power = 1.6
+ssil_enabled = true
+ssil_intensity = 0.8
+glow_enabled = true
+glow_intensity = 0.4
+glow_bloom = 0.03
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.76, 0.93, 0.9, 1)
+fog_density = 0.0015
+fog_sky_affect = 0.0
+sdfgi_energy = 1.0
+
+[sub_resource type="Resource" id="Lamp_street"]
+script = ExtResource("2_lamp")
+group = &"street_lamps"
+color = Color(1, 0.8, 0.55, 1)
+energy = 0.0
+
+[resource]
+script = ExtResource("1_preset")
+environment = SubResource("Environment_day")
+sun_color = Color(1, 0.93, 0.76, 1)
+sun_energy = 2.8
+lamps = Array[ExtResource("2_lamp")]([SubResource("Lamp_street")])

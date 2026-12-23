@@ -209,11 +209,11 @@ func advance_tick(rng: RandomNumberGenerator, market: Market) -> int:
 		elif pick < cards.size() + packs.size():
 			var pack: Pack = packs.pop_at(pick - cards.size())
 			visit.packs.append(pack)
-			visit.paid += roundi(pack.card_set.pack_price() * sealed_markup)
+			visit.paid += roundi(market.shop_price(pack.card_set.pack_price()) * sealed_markup)
 		else:
 			var box: Box = boxes.pop_at(pick - cards.size() - packs.size())
 			visit.boxes.append(box)
-			visit.paid += roundi(Box.price_for(box.card_set.pack_price()) * sealed_markup)
+			visit.paid += roundi(Box.price_for(market.shop_price(box.card_set.pack_price())) * sealed_markup)
 	income_since_report += visit.paid
 	visits.append(visit)
 	if visits.size() > MAX_PENDING_VISITS:

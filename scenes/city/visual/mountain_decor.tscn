@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/meshes/scenery/mountain_decor.res" id="1_0ni60"]
+
+[node name="MountainDecor" type="Node3D" unique_id=1124688258]
+editor_description = "Gli arredi della città di montagna (SPEC §3.1), nelle coordinate della città: tetti spioventi, abeti, cataste di legna. Solo aspetto."
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=936060145]
+mesh = ExtResource("1_0ni60")

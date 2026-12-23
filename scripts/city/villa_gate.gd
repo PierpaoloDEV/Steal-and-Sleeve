@@ -1,11 +1,12 @@
 class_name VillaGate
 extends Node3D
-## Il cancello della villa (SPEC §2.1, §3.1): il cartellone a termometro, l'agente immobiliare e le
+## Il cancello dell'obiettivo finale, la villa nella prima città (SPEC §2.1, §3.1): il cartellone a termometro, l'agente immobiliare e le
 ## due ante.
 ## - Il **termometro** si riempie coi soldi che hai sul prezzo e dice la stessa percentuale del
 ##   tablet; sparisce quando la villa è tua.
 ## - L'**agente** vende solo di sera: di giorno borbotta e indica il cartello "Torno stasera". Di
-##   sera, coi soldi, chiede alla città la conferma (`buy_asked`); dopo l'acquisto c'è solo di sera.
+##   sera, coi soldi, chiede alla città la conferma (`buy_asked`); dopo l'acquisto c'è solo di sera, per cambiare
+##   città (`change_asked`).
 ## - Le **ante** sono chiuse finché la villa non è tua, poi restano aperte; durante la festa le muove
 ##   il finale (`VillaFinale`).
 ## L'aspetto sta in `villa_gate.tscn` e `agent_model.tscn` (§12.6). La scena non tocca i dati: legge
@@ -13,6 +14,8 @@ extends Node3D
 
 ## Il giocatore vuole comprare la villa: la città chiede conferma.
 signal buy_asked
+## L'obiettivo è già tuo ed è sera: il giocatore vuole cambiare città (§9.8).
+signal change_asked
 
 const AGENT_SCENE := preload("res://scenes/npc/visual/agent_model.tscn")
 const MUMBLE := "Mmh… bla bla…"
@@ -47,6 +50,8 @@ func setup(p_run: Run, scene: Node3D) -> void:
 	_thermometer = scene.get_node("Thermometer")
 	_fill = scene.get_node("Thermometer/Fill")
 	_percent = scene.get_node("Thermometer/Percent")
+	(scene.get_node("Thermometer/Title") as Label3D).text = CityTheme.of_city(run.city).goal_short_key
+	(scene.get_node("Thermometer/Price") as Label3D).text = Tablet.compact_money(run.villa_price())
 	agent = StaticBody3D.new()
 	agent.name = "Agent"
 	add_child(agent)
@@ -157,10 +162,11 @@ func _on_talk(_by: Node) -> void:
 			tween.tween_property(sign, "rotation:x", angle, 0.12)
 	elif run.owns_villa():
 		_say(tr("AGENT_SOLD"))
+		change_asked.emit()
 	elif run.can_buy_villa():
 		buy_asked.emit()
 	else:
-		_say(tr("AGENT_POOR") % MoneyText.text(Run.VILLA_PRICE - run.money))
+		_say(tr("AGENT_POOR") % MoneyText.text(run.villa_price() - run.money))
 
 
 func _say(text: String) -> void:
