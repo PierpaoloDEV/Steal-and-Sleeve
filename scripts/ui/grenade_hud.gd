@@ -23,6 +23,8 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build()
+	# Se cambia lo spazio (la finestra, la scala dell'interfaccia §10.2) torna al suo posto da solo.
+	resized.connect(_place)
 	EventBus.vortex_opened.connect(_on_vortex_opened)
 
 

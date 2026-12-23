@@ -33,6 +33,8 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build()
+	# Se cambia lo spazio (la finestra, la scala dell'interfaccia §10.2) torna al suo posto da solo.
+	resized.connect(_place)
 	EventBus.closing_bell.connect(_on_closing_bell)
 	EventBus.shops_closed.connect(_on_shops_closed)
 	EventBus.evening_started.connect(_on_evening_started)
