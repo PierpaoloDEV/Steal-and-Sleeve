@@ -78,6 +78,10 @@ static func cutout(guest: Guest, index: int) -> Node3D:
 	model.set_skin(CharacterModel.SKIN_TONES[index * 5 % CharacterModel.SKIN_TONES.size()])
 	if model is ClerkModel:
 		(model as ClerkModel).set_person(index * 5)
+	if model is CustomerModel:
+		(model as CustomerModel).set_person(index * 5)
+	if model is ThiefModel:
+		(model as ThiefModel).set_member(index)
 	model.motion = entry[2]
 	if entry[1] != "":
 		(model.get_node(entry[1]) as Node3D).visible = true

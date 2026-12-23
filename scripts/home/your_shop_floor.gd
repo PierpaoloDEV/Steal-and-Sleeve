@@ -53,12 +53,15 @@ var _sound: AudioStreamPlayer3D
 var _player: Player
 ## Per quanto il commesso batte ancora lo scontrino.
 var _working := 0.0
+## Quale persona è il prossimo cliente (`CustomerModel.PEOPLE`).
+var _next_person := 0
 
 
 func setup(p_run: Run, building: Node3D) -> void:
 	run = p_run
 	_building = building
 	_dice.seed = hash([run.game_seed, "customers"])
+	_next_person = posmod(hash([run.game_seed, "people"]), CustomerModel.PEOPLE.size())
 	clerk_name = CLERK_NAMES[posmod(hash([run.game_seed, "clerk"]), CLERK_NAMES.size())]
 	_customers = Node3D.new()
 	_customers.name = "Customers"
@@ -305,6 +308,9 @@ func _arrive(visit: YourShopSales.Visit) -> void:
 	customer.name = "Customer%d" % _dice.randi()
 	_customers.add_child(customer)
 	customer.setup(visit.kind, path, browse_at, facing, pay_at, counter.rotation.y, _dice)
+	# Una persona dopo l'altra: con al massimo `MAX_CUSTOMERS` dentro non ce ne sono due uguali.
+	customer.look_like(_next_person)
+	_next_person += 1
 	customer.paying.connect(_on_paying)
 	customer.left.connect(customer.queue_free)
 	match visit.kind:

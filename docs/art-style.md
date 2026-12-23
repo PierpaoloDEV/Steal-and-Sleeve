@@ -52,8 +52,9 @@ Tutti i personaggi (commessi, controllori, clienti, Banda, agente immobiliare, i
 - **Testa come nodo separato** con il perno al collo: il cono visivo la segue (§4 dello SPEC), e gira prima del corpo.
 - **Cappellino con visiera** e **nasone**: servono a leggere **da lontano dove guarda**, anche di spalle. Ogni personaggio che sorveglia li ha; i clienti possono avere altri copricapi, ma sempre uno che punta in avanti.
 - **Divisa del colore del negozio:** grembiule (o gilet), cappellino e targhetta riprendono il colore del negozio (§5). Camicia crema, pantaloni blu scuro, scarpe scure: la base è sempre neutra, il colore del negozio spicca.
-- **Chi è chi:** ogni ruolo si riconosce da lontano dal colore e dal copricapo. Commesso: grembiule e cappellino del colore del negozio (rosso pomodoro col papillon nel tuo); controllore: giubba blu notte a doppio petto, cappello rigido con la visiera, distintivo e mazzo di chiavi; agente immobiliare: completo petrolio, cravatta rossa e cappello a falda; corriere: giacca a vento arancione, casco e borsa a tracolla.
+- **Chi è chi:** ogni ruolo si riconosce da lontano dal colore e dal copricapo. Commesso: grembiule e cappellino del colore del negozio (rosso pomodoro col papillon nel tuo); controllore: giubba blu notte a doppio petto, cappello rigido con la visiera, distintivo e mazzo di chiavi; agente immobiliare: completo petrolio, cravatta rossa e cappello a falda; corriere: giacca a vento arancione, casco e borsa a tracolla; Banda: maglia a righe blu notte, bandana rossa e sacco, il Capobanda in impermeabile e cappello a falda; incappucciati: tunica scura, faccia in ombra e occhi che brillano; Riccone: cilindro, pelliccia e panciotto dorato; Influencer: piumino rosa e coda alta.
 - **I commessi sono dodici persone**, scelte dal seed: tre corporature, capelli, baffi, barbe e occhiali diversi. Nello stesso negozio non se ne vedono due uguali.
+- **I clienti sono altre dodici persone** su quattro corpi (felpa, polo con la pancia, giacca aperta, tunica), alte da 0,87 a 1,12 volte il commesso. Lontano dalla camera usano una versione leggera, sotto i 3.100 triangoli.
 - **Scheletro condiviso** da 16 ossa: radice, bacino, busto, testa, 2 × (braccio, avambraccio, mano), 2 × (coscia, gamba, piede). Nomi delle ossa e delle animazioni, pesi ed export sono in `blender/README.md` ("Personaggi"), fissati dal commesso (#95).
 
 ### 2.1 La faccia
@@ -164,7 +165,7 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 
 **Personaggi** (scheletro condiviso, faccia a shader)
 - definitivi (#137): commesso ✅ (dodici persone), il tuo commesso ✅, controllore ✅, agente immobiliare ✅, corriere ✅ (la bici e il motorino sono ancora segnaposto)
-- clienti ✅ (3–4 corpi × colori), membri della Banda ✅, incappucciati ✅, giocatore nelle Polaroid ✅: segnaposto sopra il primo modello del commesso (`plain_person`), da rifare
+- definitivi (#138): clienti ✅ (dodici persone su quattro corpi, più il Riccone e l'Influencer), membri della Banda ✅ (tre, più il Capobanda), incappucciati ✅, giocatore nelle Polaroid ✅
 - animazioni comuni fatte in #95: `idle`, `walk`, `phone`, `work` (cassa, scaffale), `surprise`, `shout` ("EHI!"), `grab` (colletto); la testa la gira il codice. Da aggiungere quando servono: spinge fuori, spacchetta al banco
 
 **Negozi da svaligiare** (un kit per livello, 6 livelli)

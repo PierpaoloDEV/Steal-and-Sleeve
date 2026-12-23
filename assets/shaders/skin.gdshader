@@ -19,9 +19,12 @@ instance uniform float expression : instance_index(2) = 0.0;
 instance uniform float blink : instance_index(3) = 0.0;
 // Spostamento delle pupille in metri (x a sinistra del personaggio, y in su).
 instance uniform vec2 look : instance_index(4) = vec2(0.0);
+// Quanto brillano gli occhi (gli incappucciati).
+instance uniform float glow : instance_index(5) = 0.0;
 
 const float EYE_Y = 0.255;
 const float EYE_X = 0.078;
+const vec3 GLOW_TINT = vec3(1.0, 0.72, 0.3);
 const vec3 NOSE_TINT = vec3(1.0, 0.72, 0.7);
 
 varying vec2 face;
@@ -39,7 +42,8 @@ float seg(vec2 p, vec2 a, vec2 b) {
 }
 
 float fill(float d) {
-	float aa = max(fwidth(d), 1e-5);
+	// Il limite in alto: sul bordo tra faccia e nuca la derivata non vale e lascerebbe dei puntini.
+	float aa = clamp(fwidth(d), 1e-5, 0.03);
 	return 1.0 - smoothstep(-aa, aa, d);
 }
 
@@ -60,6 +64,7 @@ float lid_y(float x, float side, vec3 w) {
 void fragment() {
 	vec3 col = skin;
 	float rough = 0.55;
+	vec3 light = vec3(0.0);
 	if (extra.y > 0.5) {
 		col = skin * NOSE_TINT;
 		rough = 0.5;
@@ -81,6 +86,7 @@ void fragment() {
 			float covered = fill(eye) * (1.0 - fill(p.y - ly));
 			col = mix(col, e, fill(eye));
 			rough = mix(rough, 0.2, fill(eye));
+			light += e * GLOW_TINT * glow * fill(eye) * (1.0 - covered);
 			// Palpebra del colore della pelle, col bordo scuro.
 			col = mix(col, skin * 0.88, covered);
 			float edge = fill(eye + 0.002) * fill(abs(p.y - ly) - 0.0025);
@@ -106,5 +112,6 @@ void fragment() {
 		col = mix(col, vec3(0.35, 0.12, 0.12), fill(mouth));
 	}
 	ALBEDO = col;
+	EMISSION = light;
 	ROUGHNESS = rough;
 }

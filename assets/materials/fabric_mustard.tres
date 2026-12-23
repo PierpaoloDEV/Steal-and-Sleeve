@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "fabric_mustard"
+albedo_color = Color(0.93, 0.6, 0.16, 1)
+roughness = 0.9

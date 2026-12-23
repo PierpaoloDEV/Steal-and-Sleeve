@@ -1,70 +1,45 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/npc/visual/plain_person_model.tscn" id="1_clerk"]
-[ext_resource type="Material" path="res://assets/materials/plastic_dark.tres" id="2_dark"]
-[ext_resource type="Material" path="res://assets/materials/plastic_red.tres" id="3_red"]
-[ext_resource type="Material" path="res://assets/materials/fabric_cream.tres" id="4_cream"]
+[ext_resource type="Script" path="res://scripts/npc/thief_model.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/thief.glb" id="2_model"]
+[ext_resource type="Script" path="res://scripts/npc/head_turn.gd" id="3_head"]
+[ext_resource type="AnimationNodeBlendTree" path="res://scenes/npc/visual/character_motions.tres" id="4_motions"]
 
-[sub_resource type="StandardMaterial3D" id="Jumper"]
-albedo_color = Color(0.36, 0.33, 0.42, 1)
-roughness = 0.9
+[node name="ThiefModel" type="Node3D"]
+editor_description = "Un ladro della Banda (SPEC §3.8 C), a terra, guarda verso -Z: più basso e magro degli altri, con maglia a righe, bandana e sacco. Tre teste diverse (Look0…Look2) e il Capobanda (Boss), scelti da ThiefModel. Viene da blender/models/thief.py. Stessi nodi col nome fisso di clerk_model.tscn."
+script = ExtResource("1_script")
+hair = Color(0.17, 0.12, 0.11, 1)
 
-[sub_resource type="StandardMaterial3D" id="Vest"]
-albedo_color = Color(0.16, 0.14, 0.2, 1)
-roughness = 0.9
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 
-[sub_resource type="SphereMesh" id="Mesh_Beanie"]
-material = ExtResource("2_dark")
-radius = 0.31
-height = 0.4
+[node name="HeadTurn" type="SkeletonModifier3D" parent="Model/armature/Skeleton3D" node_paths=PackedStringArray("head")]
+script = ExtResource("3_head")
+head = NodePath("../../../../Head")
 
-[sub_resource type="CylinderMesh" id="Mesh_Bandana"]
-material = ExtResource("3_red")
-top_radius = 0.31
-bottom_radius = 0.27
-height = 0.13
+[node name="Head" type="Node3D" parent="."]
+editor_description = "La testa: il perno è al collo. Il codice la gira, HeadTurn copia la rotazione sull'osso."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2024742, 0)
 
-[sub_resource type="SphereMesh" id="Mesh_Sack"]
-material = ExtResource("4_cream")
-radius = 0.24
-height = 0.52
+[node name="Eyes" type="Marker3D" parent="Head"]
+editor_description = "Gli occhi, verso -Z."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25552580, 0)
 
-[sub_resource type="CylinderMesh" id="Mesh_Knot"]
-material = ExtResource("4_cream")
-top_radius = 0.1
-bottom_radius = 0.05
-height = 0.12
+[node name="Hand" type="Marker3D" parent="."]
+editor_description = "Dove ha la mano che prende le cose."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -0.35)
 
-[node name="ThiefModel" instance=ExtResource("1_clerk")]
-editor_description = "Un ladro della Banda (SPEC §3.8 C), a terra, guarda verso -Z: il personaggio segnaposto vestito di scuro, con berretto, bandana sulla bocca e sacco sulla schiena. Stessi nodi col nome fisso di plain_person_model.tscn."
+[node name="MarkSpot" type="Marker3D" parent="."]
+editor_description = "Dove compare un'icona sopra la testa."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
 
-[node name="clerk" parent="Model/armature/Skeleton3D"]
-surface_material_override/2 = SubResource("Jumper")
-surface_material_override/3 = SubResource("Vest")
-surface_material_override/4 = SubResource("Vest")
+[node name="BubbleSpot" type="Marker3D" parent="."]
+editor_description = "Dove compare la battuta sopra la testa."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
 
-[node name="Disguise" type="BoneAttachment3D" parent="Model/armature/Skeleton3D"]
-bone_name = "head"
-bone_idx = 3
-
-[node name="Beanie" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Disguise"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
-mesh = SubResource("Mesh_Beanie")
-
-[node name="Bandana" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Disguise"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
-mesh = SubResource("Mesh_Bandana")
-
-[node name="Carry" type="BoneAttachment3D" parent="Model/armature/Skeleton3D"]
-bone_name = "hips"
-bone_idx = 1
-
-[node name="Sack" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Carry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.34)
-mesh = SubResource("Mesh_Sack")
-
-[node name="Knot" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Carry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -0.34)
-mesh = SubResource("Mesh_Knot")
+[node name="AnimationTree" type="AnimationTree" parent="."]
+root_node = NodePath("../Model")
+tree_root = ExtResource("4_motions")
+anim_player = NodePath("../Model/AnimationPlayer")
 
 [editable path="Model"]
