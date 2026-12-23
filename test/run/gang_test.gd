@@ -49,12 +49,12 @@ func test_without_thieves_nothing_happens() -> void:
 
 func test_free_thieves_bring_thieves_times_rate_times_minutes() -> void:
 	# 4 minuti di giornata; ritmo 3, 6, 10, 15 con la Banda addestrata.
-	for level in Perks.THIEF_RATES.size():
+	for level in Balance.shared().thief_rates.size():
 		var run := _run_with({"thief": 5, "gang_training": level})
 		_nobody_caught(run)
 		var before := _stock(run)
 		_evening(run)
-		var expected: int = 5 * Perks.THIEF_RATES[level] * 4
+		var expected: int = 5 * Balance.shared().thief_rates[level] * 4
 		assert_int(run.deposit.size()).is_equal(expected)
 		assert_int(_stock(run)).is_equal(before - expected)
 
@@ -73,7 +73,7 @@ func test_a_longer_day_brings_more() -> void:
 
 ## Su tante giornate la media è quella della formula, con ogni livello della Banda furtiva.
 func test_on_average_the_caught_ones_are_missing() -> void:
-	for level in Perks.THIEF_CAUGHT_CHANCES.size():
+	for level in Balance.shared().thief_caught_chances.size():
 		var run := Run.new()
 		run.game_seed = 11
 		for i in 4:
@@ -84,7 +84,7 @@ func test_on_average_the_caught_ones_are_missing() -> void:
 			run.day = day + 1
 			run.gang.begin_day(run)
 			caught += run.gang.raids.filter(func(r: Gang.Raid) -> bool: return r.caught_at >= 0).size()
-		assert_float(caught / 6000.0).is_equal_approx(Perks.THIEF_CAUGHT_CHANCES[level], 0.02)
+		assert_float(caught / 6000.0).is_equal_approx(Balance.shared().thief_caught_chances[level], 0.02)
 
 
 func test_a_whole_day_follows_the_formula_with_the_caught_ones() -> void:

@@ -93,7 +93,7 @@ func _show_blast(raid: Gang.Raid) -> void:
 	vortex.top_level = true
 	add_child(vortex)
 	vortex.global_position = _shop.shelf_front(raid.blast[0]).origin
-	vortex.open(Gang.MINI_GRENADE_RADIUS)
+	vortex.open(Balance.shared().mini_grenade_radius)
 	_shop.feed_vortex(vortex, raid.blast, places)
 	_vortices.append(vortex)
 	_wind.global_position = vortex.global_position + Vector3(0, 1.2, 0)

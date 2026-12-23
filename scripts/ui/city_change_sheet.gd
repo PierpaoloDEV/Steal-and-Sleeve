@@ -257,7 +257,7 @@ func _fill_preview() -> void:
 	kind.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_content.add_child(kind)
 	_content.add_child(_model_view(load(theme_data.trophy)))
-	var price := roundi(Run.VILLA_PRICE * curve.cost(city))
+	var price := roundi(Balance.shared().villa_price * curve.cost(city))
 	var goal := _ink("%s · %s" % [tr(theme_data.goal_key), MoneyText.text(price)], 23)
 	goal.name = "Goal"
 	goal.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

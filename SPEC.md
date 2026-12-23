@@ -1143,31 +1143,42 @@ bottino del giorno = min( scorta totale della città ,
 
 **Basta l'aspiratore da solo?** No. A fine partita porta via ~2.000–2.700 bustine al giorno, mentre il retrobottega ne apre ~14.000. È lo strumento principale fino al retrobottega 5; dopo, la granata fa circa due terzi del bottino. Senza granata la villa arriva ~30 giorni dopo.
 
-**Il simulatore.** Le tabelle qui sotto vengono da un simulatore che gioca la prima città giorno per giorno con le formule dello spec (ramo `prototype/balance-sim`). Tempi di cammino, bravura e sorveglianza sono stime, tarate sui prototipi: vanno ricontrollati giocando.
+**Il simulatore.** Le tabelle qui sotto vengono da `tools/balance_sim`, che gioca la prima città giorno per giorno **con lo stesso `Run` del gioco**, senza scene e alla massima velocità: ruba, monta i macchinari, vende e compra con le stesse chiamate. Si rilancia dopo aver cambiato una leva:
+
+```
+godot --headless --path . -s res://tools/balance_sim/balance_sim.gd -- tutti partite=6 svelto
+```
+
+- **Che cosa è stimato:** tempi di cammino, bravura, sorveglianza e scelte d'acquisto (segnate STIMA in `sim_model.gd` e `sim_player.gd`), tarate sui prototipi: vanno ricontrollate giocando.
+- **Che cosa non fa:** Album, aste, Radar, Raccoglitori, Alimentatori e fuga dalle guardie passo per passo (chi è beccato perde metà del giro). Le comodità contano solo come spesa e con un piccolo aiuto stimato.
+- **`svelto`** non gioca gli ultimi giorni, quando non c'è più niente da comprare: li conta all'incasso medio dell'ultima settimana.
+- Il primo simulatore (ramo `prototype/balance-sim`) usava le formule dello spec, non il gioco: da lì vengono ancora i conti sulla granata qui sopra, sul duplicatore qui sotto e le durate delle altre città (§9.8).
 
 **Giocatore tipico, fase per fase** (prova quasi tutto un gruppo prima di espandere):
 
 | Retrobottega | Giorni | Ore | Rubate al giorno | Aperte al giorno | Incasso al giorno |
 |---|---|---|---|---|---|
-| 1 | 1–4 | 0,4 | ~20–25 | tutte | ~80 € |
-| 2 | 4–11 | 0,9 | ~35–50 | tutte | ~200–400 € |
-| 3 | 11–23 | 1,8 | ~250–550 | ~250–450 | ~4.000–10.000 € |
-| 4 | 23–41 | 3,6 | ~450–1.650 | ~450–1.250 | ~25.000–85.000 € |
-| 5 | 41–60 | 3,1 | ~2.100–6.200 | ~1.150–6.200 | ~150.000 € – 1 M € |
-| 6 | 60–98 | 7,5 | ~7.400–18.000 | ~7.400–14.500 | ~1,3–2,9 M € (~4,2 M € nei giorni di Fiera) |
+| 1 | 1–5 | 0,5 | ~25–30 | tutte | ~80 € |
+| 2 | 5–14 | 1,1 | ~30–50 | tutte | ~150–700 € |
+| 3 | 14–26 | 1,9 | ~45–350 | ~45–350 | ~500–9.000 € |
+| 4 | 26–38 | 2,2 | ~310–840 | ~310–750 | ~10.000–60.000 € |
+| 5 | 38–63 | 4,4 | ~700–5.500 | ~700–5.500 | ~35.000 € – 1 M € |
+| 6 | 63–100 | 7,3 | ~5.500–17.000 | ~5.500–16.500 | ~1–2,9 M € (~3,6 M € nei giorni di Fiera) |
 
-**Villa (60 M €) verso il giorno 98, in circa 17 ore.** Con fortuna o stile diversi:
+**Villa (60 M €) verso il giorno 100, in circa 17 ore.** Con fortuna o stile diversi (a metà classifica di 6 partite, tra parentesi la prima e l'ultima):
 
 | Chi gioca | Villa (giorno) | Ore |
 |---|---|---|
-| Tipico | 91–100 | ~17 |
-| Bravo | 84–91 | ~15,5 |
-| Si fa beccare spesso | 92–111 | ~17,5 |
-| Compra tutto prima di espandere | 84–91 | ~15,5 |
-| Espande di corsa | 101–116 | ~18,5 |
-| **Compra invece di rubare** | 182–270 | ~32 |
+| Tipico | 100 (97–106) | ~17,5 |
+| Bravo | 97 (94–100) | ~17 |
+| Si fa beccare spesso | 110 (107–113) | ~19 |
+| Compra tutto prima di espandere | 108 (103–110) | ~18,5 |
+| Espande di corsa | 128 (122–131) | ~22 |
+| **Compra invece di rubare** | 231 (201–235) | ~33,5 |
 
-- **Espandere di corsa** non è un trucco: si arriva presto al retrobottega 5 (giorno 25), poi ci si resta bloccati, e alla fine si va più piano.
+- **Espandere di corsa** non è un trucco: si arriva presto al retrobottega 4 (giorno 21), poi ci si resta bloccati, e alla fine si va più piano.
+- **Senza automazione le scrivanie si fermano:** ognuna riempie le sue due cassette con 40 bustine e aspetta la sera. Dal retrobottega 4–5 sono i Nastri al veicolo con la Centralina a far crescere l'incasso, più degli sbustatori.
+- **Chi compra** comincia davvero quando ha il Carrello e la Parlantina al massimo (−30%, verso il giorno 13): prima il margine è così sottile che bastano pochi giorni sfortunati per restare al verde.
 - **Gli ultimi ~19 giorni (~4 ore) l'incasso non cresce più**: tutto ciò che conta è comprato e si accumula per la villa. A 100 M € sarebbero ~31 giorni: per questo il prezzo è sceso.
 - Dal retrobottega 4 si ruba **più** di quanto si riesca ad aprire. È voluto: il collo di bottiglia spinge a comprare il macchinario successivo, e l'eccesso resta nel deposito o si vende sigillato.
 
@@ -1185,10 +1196,12 @@ bottino del giorno = min( scorta totale della città ,
 
 **Potenziamenti comodi ma che non aumentano l'incasso:** Mani veloci oltre il livello 2, Giacca oltre il 5, Guanti calamita, scarpe dopo l'aspiratore, Sciame e Drone cargo dopo la granata. Una volta comprato l'aspiratore il furto a mano conta poco: costano poco e si comprano per comodità.
 
-**Leve per il bilanciamento** (tutte in risorse di dati, senza toccare il codice): scorte dei negozi, potenziamenti di aspiratore e granata, ritmo della banda, durata della giornata, moltiplicatori dei set, prezzo della villa.
+**Leve per il bilanciamento** (tutte in risorse di dati, senza toccare il codice):
+- `data/balance.tres`: villa ed espansioni, durata della giornata, aspiratore, granata, banda, corrieri, ritmi dei macchinari, duplicatore, veicoli, valore delle carte e moltiplicatori dei set, prezzi delle bustine, grossista, il tuo negozio.
+- `data/shops/`: scorte e prezzi dei negozi. `data/upgrades/` e `data/machines/`: prezzi. `data/difficulty_curve.tres`: quanto è più dura ogni città.
 
 ### 8.2 I primi 20 giorni: tappe e listino
-Prezzi dei livelli 1–3 del retrobottega, ricavati da una piccola simulazione (ritmo di furto del prototipo; tempi di viaggi e box stimati). Ricontrollati con il simulatore completo (§8.1): il retrobottega 4 resta al giorno 22–23, le tappe prima arrivano 1–3 giorni in anticipo perché una bustina vale ~4 € e non più 3,3. Va bene così. Questo listino vale su ogni altro prezzo indicativo dello spec.
+Prezzi dei livelli 1–3 del retrobottega, ricavati da una piccola simulazione (ritmo di furto del prototipo; tempi di viaggi e box stimati). Ricontrollati con il simulatore completo (§8.1): il retrobottega 4 resta al giorno 22–23, le tappe prima arrivano 1–3 giorni in anticipo perché una bustina vale ~4 € e non più 3,3. Va bene così. Col simulatore sul gioco vero (§8.1) le tappe stanno in questi giorni o uno dopo: retrobottega 3 al 14 (11–14), aspiratore al 17 (13–18), retrobottega 4 al 26 (22–27). Questo listino vale su ogni altro prezzo indicativo dello spec.
 
 **Le tappe** (giocatore tipico; con bravura o fortuna 2–4 giorni prima, chi si fa beccare spesso fino a 6 dopo):
 
@@ -1663,7 +1676,7 @@ Ogni bonus si compra una volta (o un livello alla volta) e vale **per tutte le c
 | 4ª | 10 ore, giorno 57 | 8,7 ore, giorno 49 | 7,6 ore, giorno 42 |
 | 5ª e successive | ~6,9 ore, giorno 38–40 | 6,7 ore, giorno 38 | 6,7 ore, giorno 38 |
 
-Chi compra invece di rubare impiega circa 22 ore nella 2ª, 3ª e 4ª città e 15 nella 5ª. Senza nessun bonus la 2ª città durerebbe 33 ore, la 3ª 56 e la 4ª non si finirebbe in 600 giorni. Sono stime del simulatore di §8.1: l'effetto della sorveglianza più severa è un'ipotesi, quindi soglie dei giorni e prezzi vanno rifiniti giocando.
+Chi compra invece di rubare impiega circa 22 ore nella 2ª, 3ª e 4ª città e 15 nella 5ª. Senza nessun bonus la 2ª città durerebbe 33 ore, la 3ª 56 e la 4ª non si finirebbe in 600 giorni. Sono stime del primo simulatore (§8.1), da rifare con quello nuovo: l'effetto della sorveglianza più severa è un'ipotesi, quindi soglie dei giorni e prezzi vanno rifiniti giocando.
 
 ---
 
@@ -1851,6 +1864,7 @@ res://
 │  └─ fonts/
 ├─ data/             # Resource .tres: set di carte, potenziamenti, negozi, clienti, DifficultyCurve
 ├─ localization/     # translations.csv
+├─ tools/            # balance_sim: il simulatore di bilanciamento (§8.1)
 ├─ scenes/
 │  ├─ main.tscn      # bootstrap: carica il menu oppure la città
 │  ├─ city/          # city.tscn (strada, traverse, villa, Fiera: un unico spazio), shop.tscn, player.tscn, vacuum.tscn, grenade.tscn
@@ -2155,7 +2169,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Deposito senza limiti e senza penalità: le bustine non aperte restano lì. Il freno è il prezzo delle sigillate, 40% del prezzo in negozio (box 45%): aprire rende in media 2,5 volte tanto (§5.1, §5.2).
 - Chi compra si regge su Parlantina (fino a −30%) e Carrello della spesa da 10 oggetti, dal retrobottega 2, e su Tutto lo scaffale dal 4 (§3.5).
 - Tutto lo scaffale: si sceglie quante bustine per set, non quali; niente Radar nella schermata, consegna subito nel Deposito, scorte del negozio consumate fino al mattino dopo (§3.5).
-- Bilanciamento provato con un simulatore: villa a 60 M € verso il giorno 98, ~17 ore; retrobottega 6 a 4 M €; listino dei livelli 4–6 (§8.1, §8.3).
+- Bilanciamento provato con un simulatore: villa a 60 M € verso il giorno 100, ~17 ore, chi compra circa il doppio; retrobottega 6 a 4 M €; listino dei livelli 4–6 (§8.1, §8.3).
 - Comodità economiche: 29.000 € in tutto al livello 4, 300.000 € al 5, 500.000 € al 6. Non allungano la partita; il Radar serve soprattutto a chi gioca comprando (§8.3, §9.1.2).
 - Secondo veicolo: un gemello che migliora insieme al primo, 150.000 € (§5.2).
 - Le nuove vie si aprono gratis e a sorpresa con i retrobottega 5 e 6 (§9.4).

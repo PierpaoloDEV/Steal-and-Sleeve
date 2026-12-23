@@ -239,7 +239,7 @@ func test_the_look_of_the_vortex_follows_its_radius() -> void:
 	var kinds := [Vortex.Kind.TORNADO, Vortex.Kind.TORNADO, Vortex.Kind.DRAIN, Vortex.Kind.DRAIN,
 			Vortex.Kind.BLACK_HOLE]
 	for level in kinds.size():
-		assert_int(Vortex.kind_for(Perks.GRENADE_RADII[level])).is_equal(kinds[level])
+		assert_int(Vortex.kind_for(Balance.shared().grenade_radii[level])).is_equal(kinds[level])
 
 
 func test_everything_is_swallowed_before_the_vortex_closes() -> void:

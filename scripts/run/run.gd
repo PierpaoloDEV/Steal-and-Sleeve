@@ -3,8 +3,6 @@ extends RefCounted
 ## Tutta la partita in un solo oggetto di dati (SPEC §12.2).
 ## Le scene non cambiano mai questi campi da sole: chiedono un'azione al Run.
 
-## Posti nelle tasche all'inizio (SPEC §3.3); giacca, cappotto e borsone li alzeranno.
-const BASE_POCKET_SLOTS := 4
 ## I negozi da svaligiare all'inizio della partita (§3.1), di livello 1 (§9.4).
 const STARTING_SHOPS := 2
 ## Quanti posti del sacco dell'Aspiratore occupa un box (§3.8 A).
@@ -25,8 +23,6 @@ enum Phase { DAY, CLOSING, EVENING }
 ## mazzetto), entrata, o entrata e ha completato il suo set.
 enum AlbumResult { REFUSED, ADDED, SET_COMPLETED }
 
-## La giornata base dura 4 minuti reali (§3.2); "Sveglia presto" la allungherà.
-const BASE_DAY_TICKS := 4 * 60 * TickClock.TICKS_PER_SECOND
 ## La campanella dei negozi suona un minuto prima della chiusura (§3.2).
 const BELL_TICKS := 60 * TickClock.TICKS_PER_SECOND
 ## Dopo la chiusura hai 30 s per rientrare nel tuo negozio, o perdi le tasche (§3.2).
@@ -37,8 +33,6 @@ const CLOSING_MINUTE := 19 * 60
 const DAYS_PER_WEEK := 7
 ## La Fiera apre la domenica (§3.2).
 const FAIR_WEEKDAY := 6
-## Il prezzo della villa, l'obiettivo finale della prima città (§2.1, §8.1), in centesimi.
-const VILLA_PRICE := 60_000_000 * 100
 ## Quale macchinario porta l'Apprendista fedele, e da quale retrobottega ci sta (§9.8).
 const APPRENTICE_BACKROOM := 2
 
@@ -52,7 +46,7 @@ var money := 0
 ## Le bustine in tasca, rubate o comprate; quelle oltre `pocket_slots` stanno nel sacco
 ## dell'Aspiratore, che si somma alle tasche (§3.8 A).
 var pockets: Array[Pack] = []
-var pocket_slots := BASE_POCKET_SLOTS
+var pocket_slots := Balance.shared().pocket_slots
 ## I box aspirati col Bocchettone largo (§3.8 A): stanno nel sacco, non si vedono e nessuno te li
 ## toglie. Occupano `BOX_BAG_SLOTS` posti l'uno.
 var bag_boxes: Array[Box] = []
@@ -155,9 +149,9 @@ var news_level := 0
 var day := 1
 var phase := Phase.DAY
 ## Quanto dura una giornata, in tick; "Sveglia presto" la allungherà.
-var day_ticks := BASE_DAY_TICKS
+var day_ticks := Balance.shared().day_ticks()
 ## Tick rimasti prima che i negozi chiudano (di giorno) o per rientrare (alla chiusura).
-var ticks_left := BASE_DAY_TICKS
+var ticks_left := Balance.shared().day_ticks()
 ## Oggi è suonata la campanella.
 var bell_rung := false
 ## Bustine buttate oggi nello Scivolo e bustine perse oggi per non essere rientrato in tempo:
@@ -427,7 +421,7 @@ func villa_fraction() -> float:
 
 ## Quanto costa l'obiettivo finale di questa città (§2.1, §9.8), in centesimi.
 func villa_price() -> int:
-	return pricier(VILLA_PRICE)
+	return pricier(Balance.shared().villa_price)
 
 
 # --- l'obiettivo finale (§2.1) ------------------------------------------------------------
@@ -822,7 +816,7 @@ func depart_vehicle(index := -1) -> int:
 
 ## Quanti punti percentuali in più paga il grossista coi Contatti all'ingrosso (§9.2).
 func wholesale_bonus() -> int:
-	return upgrade_level(Upgrades.WHOLESALE_CONTACTS_ID) * Upgrades.WHOLESALE_BONUS_PER_LEVEL
+	return upgrade_level(Upgrades.WHOLESALE_CONTACTS_ID) * Balance.shared().wholesale_bonus
 
 
 ## Se nel retrobottega c'è una Centralina di spedizione: i veicoli partono da soli (§5.3).

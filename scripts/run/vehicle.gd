@@ -7,33 +7,24 @@ extends RefCounted
 ##   carico a bordo resta.
 ## - **I Contatti all'ingrosso** (§9.2) alzano quello che paga il grossista: `bonus` in punti
 ##   percentuali sul totale.
-## Un box sigillato occupa `BOX_SLOTS` posti e rende `BOX_SHARE` del suo prezzo in negozio.
+## Un box sigillato occupa `BOX_SLOTS` posti e rende `Balance.sealed_box_share` del suo prezzo in negozio.
 ## Il gemello e le regole della Centralina stanno nella `Fleet`.
 
-## La scala dei veicoli (§5.2), tier per tier: posti e secondi di viaggio.
-const TIER_SLOTS: Array[int] = [40, 120, 400, 1200, 3000, 10000, 40000]
-const TIER_TRIP_SECONDS: Array[int] = [30, 30, 40, 50, 30, 8, 5]
 ## Le chiavi dei nomi, tier per tier; dall'Astronave in su si aggiunge "+N".
 const TIER_NAME_KEYS: Array[String] = ["VEHICLE_PICKUP", "VEHICLE_VAN", "VEHICLE_TRUCK",
 		"VEHICLE_SEMI", "VEHICLE_HELICOPTER", "VEHICLE_UFO", "VEHICLE_SPACESHIP"]
-## L'ultimo tier della tabella: oltre, ogni Astronave +1 ha ×`PLUS_SLOTS_GROWTH` posti.
+## L'ultimo tier della tabella: oltre, ogni Astronave +1 ha ×`Balance.vehicle_plus_growth` posti.
 const LAST_TIER := 6
-const PLUS_SLOTS_GROWTH := 1.5
-## Il pickup scassato (§5.2, tier 0).
-const PICKUP_SLOTS := 40
-const PICKUP_TRIP_TICKS := 30 * TickClock.TICKS_PER_SECOND
-## Quanto paga il grossista per la merce sigillata, sul prezzo in negozio (§5.2).
-const PACK_SHARE := 0.4
-const BOX_SHARE := 0.45
+## Quanti posti occupa un box sigillato.
 const BOX_SLOTS := 5
 
 ## Che veicolo è, nella scala di §5.2: 0 il pickup, 6 l'Astronave, oltre Astronave +1…
 var tier := 0
 ## Quanti posti ha: 1 carta = 1 posto, 1 bustina = 1 posto,
 ## 1 box = `BOX_SLOTS` posti.
-var slots := PICKUP_SLOTS
+var slots := slots_for(0)
 ## Quanti tick dura il viaggio.
-var trip_ticks := PICKUP_TRIP_TICKS
+var trip_ticks := trip_ticks_for(0)
 ## Il carico, nell'ordine in cui è salito.
 var cards: Array[Card] = []
 var packs: Array[Pack] = []
@@ -50,13 +41,14 @@ var bought_income := 0
 ## I posti del veicolo al tier `p_tier` (§5.2).
 static func slots_for(p_tier: int) -> int:
 	if p_tier <= LAST_TIER:
-		return TIER_SLOTS[maxi(0, p_tier)]
-	return roundi(TIER_SLOTS[LAST_TIER] * pow(PLUS_SLOTS_GROWTH, p_tier - LAST_TIER))
+		return Balance.shared().vehicle_slots[maxi(0, p_tier)]
+	return roundi(Balance.shared().vehicle_slots[LAST_TIER] \
+			* pow(Balance.shared().vehicle_plus_growth, p_tier - LAST_TIER))
 
 
 ## Quanti tick dura il viaggio del veicolo al tier `p_tier` (§5.2).
 static func trip_ticks_for(p_tier: int) -> int:
-	return TIER_TRIP_SECONDS[clampi(p_tier, 0, LAST_TIER)] * TickClock.TICKS_PER_SECOND
+	return Balance.shared().vehicle_trip_seconds[clampi(p_tier, 0, LAST_TIER)] * TickClock.TICKS_PER_SECOND
 
 
 ## Il nome del veicolo al tier `p_tier`, già tradotto: "Astronave +2" oltre la tabella.
@@ -105,12 +97,13 @@ func load_goods(goods: Goods) -> bool:
 
 ## Quanto paga il grossista per una bustina sigillata, in centesimi (§5.2).
 static func pack_price(pack: Pack, market: Market) -> int:
-	return roundi(market.shop_price(pack.card_set.pack_price()) * PACK_SHARE)
+	return roundi(market.shop_price(pack.card_set.pack_price()) * Balance.shared().sealed_pack_share)
 
 
 ## Quanto paga il grossista per un box sigillato, in centesimi (§5.2).
 static func box_price(box: Box, market: Market) -> int:
-	return roundi(Box.price_for(market.shop_price(box.card_set.pack_price())) * BOX_SHARE)
+	return roundi(Box.price_for(market.shop_price(box.card_set.pack_price())) \
+			* Balance.shared().sealed_box_share)
 
 
 ## Il totale `total` coi Contatti all'ingrosso: `bonus` punti percentuali in più (§9.2).

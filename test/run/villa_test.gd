@@ -12,7 +12,7 @@ func _evening(day := 98) -> Run:
 	run.arrive_home()
 	run.close_auction()
 	run.close_report()
-	run.money = Run.VILLA_PRICE + 500
+	run.money = Balance.shared().villa_price + 500
 	return run
 
 
@@ -22,7 +22,7 @@ func _through_json(run: Run) -> Run:
 
 func test_the_villa_is_sold_only_in_the_evening_after_the_report() -> void:
 	var run := Run.new_game(81)
-	run.money = Run.VILLA_PRICE
+	run.money = Balance.shared().villa_price
 	assert_bool(run.buy_villa()).is_false()
 	run.close_shops()
 	assert_bool(run.buy_villa()).is_false()
@@ -30,10 +30,10 @@ func test_the_villa_is_sold_only_in_the_evening_after_the_report() -> void:
 	run.close_auction()
 	assert_bool(run.buy_villa()).is_false()
 	run.close_report()
-	run.money = Run.VILLA_PRICE - 1
+	run.money = Balance.shared().villa_price - 1
 	assert_bool(run.buy_villa()).is_false()
 	assert_array(run.deeds).is_empty()
-	run.money = Run.VILLA_PRICE
+	run.money = Balance.shared().villa_price
 	assert_bool(run.buy_villa()).is_true()
 
 
@@ -46,7 +46,7 @@ func test_buying_pays_once_and_writes_the_deed() -> void:
 	assert_float(run.villa_fraction()).is_equal(1.0)
 	assert_int(run.deeds.size()).is_equal(1)
 	assert_int(run.deeds[0].day).is_equal(98)
-	run.money = Run.VILLA_PRICE
+	run.money = Balance.shared().villa_price
 	assert_bool(run.buy_villa()).is_false()
 	# Quello che succede dopo non cambia il Rogito.
 	run.stats.packs_stolen += 10

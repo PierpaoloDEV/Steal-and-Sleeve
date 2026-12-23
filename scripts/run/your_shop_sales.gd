@@ -3,7 +3,7 @@ extends RefCounted
 ## La vendita al dettaglio del tuo negozio (SPEC §5.4, §9.7): gli espositori e i clienti, solo
 ## dati, dentro il `Run`. La scena del locale li legge e recita le visite già decise qui.
 ## - **Il livello** è quello del potenziamento "Il tuo negozio" (0 = bancone chiuso): dice quanti
-##   espositori ci sono (`DISPLAYS`), quanti clienti arrivano al minuto (`CUSTOMERS_PER_MINUTE`)
+##   espositori ci sono (`Balance.displays`), quanti clienti arrivano al minuto (`Balance.customers_per_minute`)
 ##   e da quando arrivano Influencer, Scaffale sigillati e Riccone.
 ## - **Gli espositori** tengono `DISPLAY_SLOTS` carte ciascuno, in una sola fila (`cards`): la
 ##   carta `i` sta nell'espositore `i / DISPLAY_SLOTS`. Dal livello 3 lo **Scaffale sigillati**
@@ -11,9 +11,9 @@ extends RefCounted
 ##   occupa uno, un box `BOX_SLOTS`, come sul veicolo (§5.2).
 ## - **I clienti** arrivano solo di giorno e solo se c'è qualcosa esposto: a ogni tick c'è la
 ##   probabilità `clienti al minuto / 600` che ne entri uno. Prende da 1 a 3 oggetti a caso tra
-##   quelli esposti e paga una carta il prezzo di mercato di oggi +30% (`MARKUP`), una bustina o un
+##   quelli esposti e paga una carta il prezzo di mercato di oggi +30% (`Balance.customer_markup`), una bustina o un
 ##   box il prezzo in negozio. Le loro compere non contano per la saturazione (§7.3).
-## - **Il Riccone** (dal livello 4, un cliente su 10) paga il doppio (`RICH_MARKUP`).
+## - **Il Riccone** (dal livello 4, un cliente su 10) paga il doppio (`Balance.rich_markup`).
 ## - **L'Influencer** (dal livello 2) passa circa un giorno su 7: deciso la mattina, è uno dei
 ##   clienti di quel giorno, e il giorno dopo arrivano il 30% di clienti in più.
 ## - Ogni visita finisce in `visits`, che la scena prende (`take_visits`) per recitarla.
@@ -27,16 +27,11 @@ const DISPLAY_SLOTS := 20
 const SEALED_SLOTS := 20
 const BOX_SLOTS := 5
 ## Espositori e clienti al minuto a ogni livello, da 0 (bancone chiuso) a 5 (Boutique).
-const DISPLAYS: Array[int] = [0, 2, 4, 6, 8, 12]
-const CUSTOMERS_PER_MINUTE: Array[int] = [0, 3, 6, 10, 15, 20]
 const MAX_LEVEL := 5
 ## Da che livello arrivano l'Influencer, lo Scaffale sigillati e il Riccone.
 const INFLUENCER_FROM := 2
 const SEALED_FROM := 3
 const RICH_FROM := 4
-## Quanto paga un cliente sul prezzo di mercato, e quanto il Riccone.
-const MARKUP := 1.3
-const RICH_MARKUP := 2.0
 ## Un cliente su 10 è il Riccone; un giorno su 7 passa l'Influencer.
 const RICH_CHANCE := 0.1
 const INFLUENCER_DAY_CHANCE := 1.0 / 7.0
@@ -89,12 +84,12 @@ class Visit:
 
 ## Quanti espositori ci sono al livello `p_level`.
 static func displays_at(p_level: int) -> int:
-	return DISPLAYS[clampi(p_level, 0, MAX_LEVEL)]
+	return Balance.at(Balance.shared().displays, p_level)
 
 
 ## Quanti clienti arrivano al minuto al livello `p_level`, senza l'Influencer.
 static func customers_at(p_level: int) -> int:
-	return CUSTOMERS_PER_MINUTE[clampi(p_level, 0, MAX_LEVEL)]
+	return Balance.at(Balance.shared().customers_per_minute, p_level)
 
 
 ## Se il bancone è aperto: hai comprato almeno "Apri il bancone".
@@ -158,10 +153,14 @@ func fill_with_priciest(from: Array[Card], market: Market) -> int:
 	var count := mini(card_room(), from.size())
 	if count == 0:
 		return 0
-	var sorted := from.duplicate()
-	sorted.sort_custom(func(a: Card, b: Card) -> bool: return market.price(a) > market.price(b))
-	for card: Card in sorted.slice(0, count):
-		cards.append(card)
+	# Il prezzo si chiede una volta per carta: a fine città il mazzetto ne ha migliaia.
+	var order: Array[Array] = []
+	for i in from.size():
+		order.append([-market.price(from[i]), i])
+	order.sort()
+	for pair: Array in order.slice(0, count):
+		cards.append(from[pair[1]])
+	for card: Card in cards.slice(-count):
 		from.erase(card)
 	return count
 
@@ -199,8 +198,8 @@ func advance_tick(rng: RandomNumberGenerator, market: Market) -> int:
 	elif level >= RICH_FROM and rng.randf() < RICH_CHANCE:
 		visit.kind = Kind.RICH
 		rich_came = true
-	var markup := RICH_MARKUP if visit.kind == Kind.RICH else MARKUP
-	var sealed_markup := RICH_MARKUP if visit.kind == Kind.RICH else 1.0
+	var markup := Balance.shared().rich_markup if visit.kind == Kind.RICH else Balance.shared().customer_markup
+	var sealed_markup := Balance.shared().rich_markup if visit.kind == Kind.RICH else 1.0
 	for i in rng.randi_range(MIN_PICKS, MAX_PICKS):
 		var count := cards.size() + packs.size() + boxes.size()
 		if count == 0:

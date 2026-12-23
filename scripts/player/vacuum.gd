@@ -133,7 +133,7 @@ func _refresh() -> void:
 
 ## Il volume del motore a pieno regime col rumore `p_noise` (`Perks.vacuum_noise`).
 static func motor_db(p_noise: float) -> float:
-	return MOTOR_DB + linear_to_db(p_noise / Perks.VACUUM_NOISES[0])
+	return MOTOR_DB + linear_to_db(p_noise / Balance.shared().vacuum_noises[0])
 
 
 ## Il motore: un ronzio con del soffio, quasi tutto sotto i 700 Hz, per lasciare liberi i "bip bip"

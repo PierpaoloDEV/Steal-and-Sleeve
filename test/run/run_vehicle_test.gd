@@ -28,7 +28,7 @@ func _through_json(run: Run) -> Run:
 
 
 func _trip(run: Run) -> void:
-	for i in Vehicle.PICKUP_TRIP_TICKS:
+	for i in Vehicle.trip_ticks_for(0):
 		run.advance_tick()
 
 
@@ -142,7 +142,7 @@ func test_during_the_trip_nothing_loads_and_the_vehicle_comes_back_after_30_seco
 	assert_bool(run.load_deposit_pack()).is_false()
 	run.bundle.append(_card())
 	assert_int(run.load_bundle()).is_equal(0)
-	for i in Vehicle.PICKUP_TRIP_TICKS - 1:
+	for i in Vehicle.trip_ticks_for(0) - 1:
 		run.advance_tick()
 	assert_bool(run.vehicle.is_away()).is_true()
 	run.advance_tick()
