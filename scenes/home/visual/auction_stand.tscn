@@ -1,20 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/materials/plastic_purple.tres" id="1_purple"]
-[ext_resource type="Material" path="res://assets/materials/metal_gold.tres" id="2_gold"]
 [ext_resource type="Shader" path="res://assets/shaders/card_holo_3d.gdshader" id="3_card"]
-
-[sub_resource type="CylinderMesh" id="Mesh_Base"]
-material = ExtResource("2_gold")
-top_radius = 0.2
-bottom_radius = 0.24
-height = 0.04
-
-[sub_resource type="CylinderMesh" id="Mesh_Cushion"]
-material = ExtResource("1_purple")
-top_radius = 0.15
-bottom_radius = 0.19
-height = 0.05
+[ext_resource type="PackedScene" path="res://assets/models/auction_stand.glb" id="auction_stand"]
 
 [sub_resource type="ShaderMaterial" id="Material_Card"]
 resource_local_to_scene = true
@@ -26,13 +13,7 @@ size = Vector2(0.36, 0.503)
 [node name="AuctionStand" type="Node3D"]
 editor_description = "Il piedistallo della carta all'asta illegale (SPEC §5.4), appoggiato sul bancone. Origine alla base; la carta guarda +Z."
 
-[node name="Base" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
-mesh = SubResource("Mesh_Base")
-
-[node name="Cushion" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0)
-mesh = SubResource("Mesh_Cushion")
+[node name="Model" parent="." instance=ExtResource("auction_stand")]
 
 [node name="Card" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)

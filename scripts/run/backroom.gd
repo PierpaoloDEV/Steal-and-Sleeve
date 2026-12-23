@@ -80,7 +80,8 @@ static func build(level: int) -> Node3D:
 
 
 ## Allarga la stanza `room` di `wide` metri verso destra e di `deep` verso il fondo: i muri si
-## allungano e si spostano, il garage segue il muro di fondo, le lampade si allontanano.
+## allungano e si spostano, il garage segue il muro di fondo, le lampade si allontanano; i
+## rivestimenti e le travi prendono altri moduli.
 static func _stretch(room: Node3D, wide: float, deep: float) -> void:
 	var before: Vector3 = (room.get_node("InteriorMax") as Node3D).position \
 			- (room.get_node("InteriorMin") as Node3D).position
@@ -95,6 +96,12 @@ static func _stretch(room: Node3D, wide: float, deep: float) -> void:
 	_grow_box(room.get_node("RightWall"), Vector3(0, 0, deep), Vector3(wide, 0, -deep / 2.0))
 	_grow_box(room.get_node("FrontWallRight"), Vector3(wide, 0, 0), Vector3(wide / 2.0, 0, 0))
 	_grow_box(room.get_node("BackWall/Right"), Vector3(wide, 0, 0), Vector3(wide / 2.0, 0, 0))
+	for path in ["LeftWall/Trim", "RightWall/Trim"]:
+		_repeat(room.get_node(path), Vector2(deep, 0))
+	for path in ["FrontWallRight/Trim", "BackWall/Right/Trim"]:
+		_repeat(room.get_node(path), Vector2(wide, 0))
+	for path in ["Roof/Beams", "Roof/Neons"]:
+		_repeat(room.get_node(path), Vector2(wide, deep))
 	(room.get_node("BackWall") as Node3D).position.z -= deep
 	(room.get_node("InteriorMin") as Node3D).position.z -= deep
 	(room.get_node("InteriorMax") as Node3D).position.x += wide
@@ -110,6 +117,25 @@ static func _grow_box(node: Node3D, more: Vector3, move: Vector3) -> void:
 	if shape != null:
 		shape.shape = shape.shape.duplicate()
 		(shape.shape as BoxShape3D).size += more
+
+
+## Aggiunge moduli al rivestimento `trim` di una parete, o di un soffitto, cresciuta di `more` metri
+## lungo i suoi moduli e lungo le sue file, e già spostata di metà. La scena dice in `step` il passo
+## dei moduli e delle file (negativo se vanno all'indietro) e in `count` quanti sono.
+static func _repeat(trim: MultiMeshInstance3D, more: Vector2) -> void:
+	var step: Vector2 = trim.get_meta("step")
+	var count: Vector2i = trim.get_meta("count")
+	# Il primo modulo resta all'inizio della parete, che si è allontanato dal centro.
+	trim.position -= trim.basis * Vector3(more.x * signf(step.x), 0, more.y * signf(step.y)) / 2.0
+	count.x += floori(more.x / absf(step.x) + 0.001)
+	if step.y != 0.0:
+		count.y += floori(more.y / absf(step.y) + 0.001)
+	trim.multimesh = trim.multimesh.duplicate()
+	trim.multimesh.instance_count = count.x * count.y
+	for i in trim.multimesh.instance_count:
+		var at := Vector3(i % count.x * step.x, 0, i / count.x * step.y)
+		trim.multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY, at))
+	trim.set_meta("count", count)
 
 
 # --- le celle ----------------------------------------------------------------------------

@@ -1,0 +1,56 @@
+[gd_resource type="ArrayMesh" format=4 uid="uid://brkwr4gmb6xu6"]
+
+[ext_resource type="Material" path="res://assets/materials/wood_light.tres" id="1_a32yy"]
+[ext_resource type="Material" path="res://assets/materials/paint_steel.tres" id="2_6n31p"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_wreeu"]
+_surfaces = [{
+"aabb": AABB(0, -0.2, -0.12, 1.5, 0.2, 0.24),
+"format": 34896613377,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAgABAAQAAgAEAAUABQAEAAYABQAGAAcABwAGAAgABwAIAAkACQAIAAoACQAKAAsA"),
+"name": "wood_light",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAD//wAAAAD//zMTAAAAAAAAMxMAAAAA/////wAAAAD//wAA/w8AAAAAAAD/DwAA//8AAP/vAAAAAAAA/+8AAP//MxP//wAAAAAzE///AAD///////8AAAAA/////wAA")
+}, {
+"aabb": AABB(0.7, -0.215, -0.13, 0.100000024, 0.215, 0.26),
+"format": 34896613377,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAgABAAQAAgAEAAUABQAEAAYABQAGAAcABwAGAAgABwAIAAkACQAIAAoACQAKAAsA"),
+"name": "paint_steel",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAD//wAAAAD//9wRAAAAAAAA3BEAAAAA/////wAAAAD//wAAxA4AAAAAAADEDgAA//8AADrxAAAAAAAAOvEAAP//3BH//wAAAADcEf//AAD///////8AAAAA/////wAA")
+}]
+blend_shape_mode = 0
+
+[resource]
+resource_name = "backroom_kit_store_beam"
+_surfaces = [{
+"aabb": AABB(0, -0.2, -0.12, 1.5, 0.2, 0.24),
+"format": 34896613383,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEA"),
+"material": ExtResource("1_a32yy"),
+"name": "wood_light",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 20,
+"vertex_data": PackedByteArray("AAD//wAA/7///zMTAAD/vwAAMxMAAP+//////wAA/78AADMTAABA3P//AAD/D0DcAAAAAP8PQNz//zMTAABA3AAAAAD/D/////8AAP/v//8AAAAA/+//////AAD/D///AAAAAP/vlvH//zMT//+W8QAAMxP//5bx//8AAP/vlvEAADMT////////////////AAD//////////zMT//////9//3//f/9//3//f/9//3/ZkI2g2ZCNoNmQjaDZkI2g/3//v/9//7//f/+//3//v729TCK9vUwivb1MIr29TCL/P/+//z//v/8//7//P/+/")
+}, {
+"aabb": AABB(0.7, -0.215, -0.13, 0.100000024, 0.215, 0.26),
+"format": 34896613383,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEA"),
+"material": ExtResource("2_6n31p"),
+"name": "paint_steel",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 20,
+"vertex_data": PackedByteArray("AAD//wAA/7///9wRAAD/vwAA3BEAAP+//////wAA/78AANwRAABA3P//AADEDkDcAAAAAMQOQNz//9wRAABA3AAAAADEDv////8AADrx//8AAAAAOvH/////AADEDv//AAAAADrxlvH//9wR//+W8QAA3BH//5bx//8AADrxlvEAANwR////////////////AAD//////////9wR//////9//3//f/9//3//f/9//3/ZkI2g2ZCNoNmQjaDZkI2g/3//v/9//7//f/+//3//v729TCK9vUwivb1MIr29TCL/P/+//z//v/8//7//P/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_wreeu")

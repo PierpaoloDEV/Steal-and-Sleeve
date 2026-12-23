@@ -38,6 +38,7 @@ Senza effetti, per confronto (la forma deve reggere anche così, è la qualità 
   | Mobile grande (scaffale, bancone, macchinario) | ≤ 4.000 |
   | Oggetto piccolo (bustina, box, chiave) | ≤ 600 |
   | Kit di pareti di un angolo di negozio | ≤ 10.000 |
+  | Stanza del retrobottega col garage | ≤ 10.000; il capannone (dal livello 5) ≤ 16.000 |
   | Pezzo di palazzina (piano terra o piano; tetto) | ≤ 1.100; ≤ 400 |
   | Negozio visto da fuori (facciata, insegna, tende e arredo) | ≤ 8.000 fino al livello 3; ≤ 10.000 al 4; ≤ 12.000 al 5 e al Megastore |
   | Creatura di una carta (corpo + parti) | ≤ 3.000 |
@@ -131,6 +132,9 @@ Ogni negozio ha **un colore principale** che sta su divisa del commesso, insegna
 - **Due negozi vicini dello stesso livello** si distinguono per insegna, tende e arredo esterno (dehors, aiuola, parcheggetto), non per colore. Ognuno ha tre varianti, e i negozi accanto e di fronte le hanno tutte diverse (`StreetFront.look_of`).
 - **Ferramenta Industriale:** grigio e giallo da cantiere, metallo e lamiera, l'unica con le luci accese la sera.
 - **Il tuo negozio:** crema e legno, colore d'accento **rosso pomodoro** `#d9483b` (cartello APERTO/CHIUSO, grembiule del tuo commesso). Cresce con il retrobottega ma resta riconoscibile.
+  - **Il locale (#142)** è uguale a ogni livello: tende a righe pomodoro e crema, fascia pomodoro coi semi delle carte, doghe chiare, boiserie crema, travi di legno. I livelli aggiungono l'insegna al neon (2), tappeto, alberelli e lampadario (4) e la targa Boutique (5).
+  - **Il retrobottega (#142)** ha tre epoche: doghe e boiserie di legno come il locale (livelli 1–2), magazzino con la fascia pomodoro, i pilastrini e le lastre grandi quanto una cella (3–4), capannone di lamiera con capriate rosse e cemento (dal 5). Neon freddi a ogni livello; attorno al varco del garage la baia a strisce gialle e nere. È un kit di moduli larghi come una cella (1,5 m): sotto i 2 m niente sporge dai muri più di 2 cm.
+  - `wood_walnut` è il legno scuro **opaco** di questi mobili: `wood_dark` ha uno strato lucido che di giorno riflette il cielo e diventa blu sui piani larghi.
 - **Temi delle città** (§3.1 dello SPEC) cambiano solo l'esterno: provincia (intonaci caldi, tegole), mare (bianco e azzurro, legno sbiancato), montagna (pietra grigia, legno scuro, tetti spioventi), tropicale (colori accesi, legno chiaro, palme).
 
 ## 6. Luce
@@ -183,14 +187,16 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 - Ferramenta Industriale, Via delle fumetterie (facciate piccole e colorate) ✅, Galleria coperta ✅, piazza della Fiera ✅
 - veicoli: pickup, furgone, camion, tir, elicottero, UFO, astronave; drone ✅ e drone cargo ✅
 
-**Il tuo negozio** ✅ (locale e retrobottega, da rifare)
-- Scivolo ✅, Cartello APERTO/CHIUSO ✅, bancone con il tuo commesso, espositori per i clienti, Deposito
-- banco da lavoro, album su leggio, Bacheca con Polaroid e scatola delle foto, Foglietto, Lavagnetta dei traguardi, Mensola dei trofei con i modellini ✅ (villa), tablet
+**Il tuo negozio**
+- definitivi (#142): facciata e locale `your_shop` ✅, novità dei livelli `home_neon_sign`, `home_luxury`, `home_boutique` ✅
+- definitivi (#142): Scivolo ✅, Cartello APERTO/CHIUSO ✅, bancone con cassa e campanello ✅, targhetta ✅, espositori ✅, Scaffale sigillati ✅, piedistallo dell'asta ✅
+- definitivi (#142): banco da lavoro con la cassetta del Deposito e il vassoio ✅, album su leggio ✅, Bacheca con puntine e scatola delle foto ✅, Lavagnetta dei traguardi ✅, Mensola dei trofei ✅, Rogito incorniciato ✅, modellini di villa, yacht, castello e isola ✅
+- Foglietto, tablet
 
 **Retrobottega / magazzino** (a moduli, cresce fino al capannone)
-- kit di pareti e pavimento a piastrelle della griglia per ogni livello, porte, baia di carico
+- definitivi (#142): kit `backroom_kit` ✅ di pareti, travi, plafoniere, passaggio e baia di carico attorno al varco, pavimenti `floor_home`, `floor_store`, `floor_hall` ✅
 - nastro (dritto e curva), scrivania, sbustatore, braccio meccanico, splitter, smistatori (per rarità, programmabile con adesivi), Raccoglitore, cassetta delle carte, Duplicatore, Centralina di spedizione
-- garage ed eliporto
+- definitivi (#142): garage con saracinesca e pannelli degli attrezzi ✅, eliporto sul tetto dal livello 4 ✅
 
 **Carte**
 - 32 parti comuni delle creature + 5 accessori e 1 sfondo per ognuno degli 11 set della prima città (§7.2 dello SPEC)
