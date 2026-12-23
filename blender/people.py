@@ -1,4 +1,4 @@
-"""Le forme dei personaggi in divisa (guida di stile §2, `blender/README.md`, "Personaggi").
+"""Le forme dei personaggi (guida di stile §2, `blender/README.md`, "Personaggi").
 
 Un personaggio è fatto di **superfici ad anelli** (`Skin`): il busto e la testa sono pile di
 ellissi più o meno squadrate, e ogni vestito è un pezzo della stessa superficie staccato di pochi
@@ -258,6 +258,15 @@ def trunk(co):
     return character.limb(co.z, "spine", "hips", 0.82, 0.12)
 
 
+def robe(co):
+    """Una gonna lunga: dai fianchi in giù segue un po' la coscia del suo lato, senza strapparsi in mezzo."""
+    down = 0.75 * (1 - character.smooth(0.20, 0.60, co.z))
+    left = character.smooth(-0.16, 0.16, co.x)
+    out = {bone: w * (1 - down) for bone, w in trunk(co).items()}
+    out.update({"thigh_l": down * left, "thigh_r": down * (1 - left)})
+    return out
+
+
 def on_side(bone):
     return lambda co: {"%s_%s" % (bone, side_of(co)): 1.0}
 
@@ -320,13 +329,15 @@ class Person:
         self.name, self.torso, self.head = name, torso, head
         self.parts, self.props = [], []
 
-    def add(self, objs, rule, nose=False):
+    def add(self, objs, rule, nose=False, whole=True):
+        """Pesa `objs` con `rule`; con `whole` ogni parte sta tutta da un lato, senza (le gonne) il lato
+        lo decide ogni vertice."""
         for obj in objs if isinstance(objs, (list, tuple)) else [objs]:
             face_uv(obj, nose)
             # Il lato lo decide la parte intera: un risvolto largo può sfiorare la mezzeria.
             xs = [v.co.x for v in obj.data.vertices]
             middle = (min(xs) + max(xs)) / 2
-            character.bind(obj, rule if isinstance(rule, str) else lambda co: rule(Vector((middle, co.y, co.z))))
+            character.bind(obj, rule if isinstance(rule, str) or not whole else lambda co: rule(Vector((middle, co.y, co.z))))
             self.parts.append(obj)
 
     def prop(self, name, objs, bone):
@@ -492,18 +503,46 @@ def visor(mat, z, rx, ry, length, spread=76, drop=0.03, thick=0.012, cy=0.0):
     return _object("visor", bm, mat, 50)
 
 
-def finish(name, bodies, props=()):
+def brim(mat, z, inner, reach, sides=0.042, front=0.0, seg=28, thick=0.014):
+    """La falda di un cappello: esce di `reach` dalla fascia `inner` (rx, ry), alzata di `sides` ai lati
+    e più lunga di `front` sul davanti, dove punta in giù."""
+    bm = bmesh.new()
+    layers = []
+    for up in (0.0, thick):
+        rows = []
+        for k in range(4):
+            f, row = k / 3, []
+            for i in range(seg):
+                a = 2 * math.pi * i / seg
+                ahead = max(0.0, math.cos(a)) ** 1.5
+                out = (reach + front * ahead) * f
+                h = z + up + (sides * abs(math.sin(a)) ** 3 - 0.018 * abs(math.cos(a)) - 0.4 * front * ahead) * f * f
+                row.append(bm.verts.new((math.sin(a) * (inner[0] + out), -math.cos(a) * (inner[1] + out), h)))
+            rows.append(row)
+        _bridge(bm, rows, True)
+        layers.append(rows)
+    for k in (0, -1):
+        _bridge(bm, [layers[0][k], layers[1][k]], True)
+    return _object("brim", bm, mat, 50)
+
+
+def finish(name, bodies, props=(), scale=SCALE, far=None):
     """Scala, monta sullo scheletro ed esporta. `bodies`: lista di `Person`; ognuno diventa una
-    mesh pesata col suo nome. Gli oggetti `prop` diventano figli del loro osso."""
+    mesh pesata col suo nome. Gli oggetti `prop` diventano figli del loro osso. `scale` cambia la
+    statura. `far` (triangoli del corpo, triangoli di un `prop`) aggiunge a ogni pezzo la sua versione
+    leggera, col nome che finisce in `Far`."""
     everything = []
     rigid = list(props)
     for person in bodies:
         mesh = pipeline.join(person.parts, person.name)
         everything.append(mesh)
         rigid += person.props
+    if far:
+        everything += [lighter(mesh, far[0]) for mesh in everything]
+        rigid += [(lighter(obj, far[1]), bone) for obj, bone in rigid if obj.name != "Phone"]
     for obj in everything + [p[0] for p in rigid]:
-        obj.data.transform(Matrix.Scale(SCALE, 4))
-    rig = character.armature(SCALE)
+        obj.data.transform(Matrix.Scale(scale, 4))
+    rig = character.armature(scale)
     for mesh in everything:
         character.attach(mesh, rig)
     for obj, bone in rigid:
@@ -512,11 +551,56 @@ def finish(name, bodies, props=()):
         obj.data.transform(Matrix.Translation(-middle))
         obj.matrix_world = Matrix.Translation(middle)
         character.attach_to_bone(obj, rig, bone)
-    character.add_animations(rig, SCALE)
+    character.add_animations(rig, scale)
     for obj in everything + [p[0] for p in rigid]:
         print("TRIANGOLI", obj.name, count(obj))
     character.export(pipeline.path("assets", "models", name + ".glb"),
                      pipeline.path("blender", "models", name + ".blend"))
+
+
+def lighter(obj, triangles):
+    """La copia di `obj` con al più `triangles` triangoli, per chi si vede da lontano (la folla)."""
+    copy = obj.copy()
+    copy.data = obj.data.copy()
+    copy.name = copy.data.name = obj.name + "Far"
+    bpy.context.collection.objects.link(copy)
+    pipeline._activate(copy)
+    # Due stoffe sulla stessa superficie si staccano: così il loro confine resta dritto.
+    bm = bmesh.new()
+    bm.from_mesh(copy.data)
+    seams = [e for e in bm.edges if len({f.material_index for f in e.link_faces}) > 1]
+    bmesh.ops.split_edges(bm, edges=seams)
+    bm.to_mesh(copy.data)
+    bm.free()
+    mod = copy.modifiers.new("lighter", "DECIMATE")
+    mod.ratio = min(1.0, triangles / count(obj))
+    mod.use_collapse_triangulate = True
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+    return copy
+
+
+def wearables(name, pieces, bone):
+    """Accessori che il gioco accende da solo, senza scheletro: `pieces` è una lista di (nome, parti).
+    Escono in `<name>.glb` con l'origine sull'osso `bone`; in Godot la radice è un `BoneAttachment3D`."""
+    pivot = character.joint(bone)
+    for piece, objs in pieces:
+        obj = pipeline.join(objs, piece)
+        obj.data.transform(Matrix.Scale(SCALE, 4) @ Matrix.Translation(-pivot))
+        print("TRIANGOLI", piece, count(obj))
+    pipeline.export(pipeline.path("assets", "models", name + ".glb"), pipeline.path("blender", "models", name + ".blend"))
+
+
+def loft(rings, mat, seg=24, close=(False, False), angle=None):
+    """Una superficie che va da davanti a dietro (cappucci, sacchi): anelli (y, z del centro, mezza
+    larghezza, mezza altezza)."""
+    bm = bmesh.new()
+    rows = [[bm.verts.new((math.sin(2 * math.pi * i / seg) * rx, y, z + math.cos(2 * math.pi * i / seg) * rz)) for i in range(seg)]
+            for y, z, rx, rz in rings]
+    _bridge(bm, rows, True)
+    for shut, row in zip(close, (rows[0], rows[-1])):
+        if shut:
+            bm.faces.new(row)
+    return _object("loft", bm, mat, angle)
 
 
 def count(obj):

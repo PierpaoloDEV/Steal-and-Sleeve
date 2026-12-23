@@ -65,6 +65,13 @@ func setup(p_kind: YourShopSales.Kind, path: Array[Vector3], browse_at: int, bro
 	model.set_motion(CharacterModel.Motion.WALK, SPEED)
 
 
+## Diventa la persona `index` di `CustomerModel.PEOPLE`, con la sua statura.
+func look_like(index: int) -> void:
+	var customer := model as CustomerModel
+	customer.set_person(index)
+	customer.scale = Vector3.ONE * customer.stature()
+
+
 ## Quale accessorio porta: il nome del nodo sotto `Looks`, vuoto se nessuno.
 func look_name() -> String:
 	for child in _looks().get_children():

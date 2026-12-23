@@ -475,6 +475,73 @@ func test_people_in_uniform_look_from_eye_height_within_the_budget() -> void:
 			assert_int(player.get_animation(motion).loop_mode).is_equal(Animation.LOOP_LINEAR)
 
 
+## Le dodici persone, il Riccone e l'Influencer: un corpo solo, dentro il budget da vicino e coi circa
+## 3.000 triangoli della folla da lontano.
+func test_every_customer_is_one_person_within_the_budget() -> void:
+	var faces := {}
+	for look in ["", "Cap", "Beanie", "TopHat", "Shades"]:
+		var customer := _instance("res://scenes/npc/visual/customer_model.tscn") as CustomerModel
+		add_child(customer)
+		if look != "":
+			(customer.get_node("Model/armature/Skeleton3D/Looks/" + look) as Node3D).visible = true
+		(customer.get_node("Model/armature/Skeleton3D/Carry/Bag") as Node3D).visible = true
+		for person in CustomerModel.PEOPLE.size():
+			customer.set_person(person)
+			var near := 0
+			var far := 0
+			var bodies := 0
+			for part: MeshInstance3D in customer.find_children("*", "MeshInstance3D", true, false):
+				if not part.is_visible_in_tree():
+					continue
+				var count := _mesh_triangles(part.mesh)
+				if part.visibility_range_begin == 0.0:
+					near += count
+					bodies += 1 if part.skin != null else 0
+				# Borsa e telefono non sono della folla.
+				if part.visibility_range_end == 0.0 and part.name not in ["Bag", "Phone"]:
+					far += count
+			var what := "persona %d, %s" % [person, look]
+			assert_int(bodies).override_failure_message(what).is_equal(1)
+			assert_int(near).override_failure_message(what).is_less_equal(12000)
+			assert_int(far).override_failure_message(what).is_between(1000, 3100)
+			assert_float(customer.stature()).is_between(0.85, 1.15)
+			faces[[CustomerModel.PEOPLE[person][0], CustomerModel.PEOPLE[person][2]]] = true
+	assert_int(faces.size()).is_equal(CustomerModel.PEOPLE.size())
+	for person in CustomerModel.SEATED:
+		assert_int(CustomerModel.PEOPLE[person][0]).is_not_equal(3)
+
+
+## La Banda è più bassa di tutti; Capobanda, incappucciati e giocatore hanno scheletro e animazioni comuni.
+func test_thieves_hooded_and_player_share_the_skeleton_within_the_budget() -> void:
+	var clerk_head := _point(_instance(CLERK), "Head").y
+	for path in ["res://scenes/npc/visual/thief_model.tscn", "res://scenes/npc/visual/hooded_model.tscn",
+			"res://scenes/player/visual/player_model.tscn", "res://scenes/npc/visual/customer_model.tscn"]:
+		var person := _instance(path) as CharacterModel
+		var skeleton := person.find_child("Skeleton3D", true, false) as Skeleton3D
+		assert_int(skeleton.get_bone_count()).is_equal(16)
+		assert_float(skeleton.get_bone_global_rest(skeleton.find_bone("head")).origin.y) \
+				.is_equal_approx(_point(person, "Head").y, EPS)
+		var player := person.find_child("AnimationPlayer", true, false) as AnimationPlayer
+		for motion in CharacterModel.MOTIONS:
+			assert_int(player.get_animation(motion).loop_mode).is_equal(Animation.LOOP_LINEAR)
+		assert_int(CharacterModel._with_material(person, "skin").size()).is_greater(0)
+		if person is CustomerModel:
+			continue
+		var thief := person as ThiefModel
+		for i in 4 if thief != null else 1:
+			if thief != null:
+				thief.set_member(i, i == 3)
+				assert_float(_point(thief, "Head").y).is_less(clerk_head * 0.92)
+			assert_int(_triangles(person)).override_failure_message("%s %d" % [path, i]).is_less_equal(12000)
+
+
+func _mesh_triangles(mesh: Mesh) -> int:
+	var total := 0
+	for surface in mesh.get_surface_count():
+		total += (mesh.surface_get_arrays(surface)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
+	return total
+
+
 ## I triangoli delle mesh accese di `root`.
 func _triangles(root: Node) -> int:
 	var total := 0

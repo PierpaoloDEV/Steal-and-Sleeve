@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://btdn1k7akf8ok"
-path="res://.godot/imported/plain_person.glb-06abf393a187e6a51e9fff45c965d085.scn"
+uid="uid://b3p362fk02211"
+path="res://.godot/imported/customer.glb-11e887f4cbf7f8908c50f07c49a260bc.scn"
 
 [deps]
 
-source_file="res://assets/models/plain_person.glb"
-dest_files=["res://.godot/imported/plain_person.glb-06abf393a187e6a51e9fff45c965d085.scn"]
+source_file="res://assets/models/customer.glb"
+dest_files=["res://.godot/imported/customer.glb-11e887f4cbf7f8908c50f07c49a260bc.scn"]
 
 [params]
 
@@ -35,7 +35,7 @@ animation/import=true
 animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
-animation/import_rest_as_RESET=true
+animation/import_rest_as_RESET=false
 import_script/path="res://scripts/import/material_post_import.gd"
 materials/extract=0
 materials/extract_format=0
@@ -10326,4 +10326,4 @@ _subresources={
 }
 gltf/naming_version=2
 gltf/embedded_image_handling=1
-gltf/texture_map_mode=1
+gltf/texture_map_mode=0

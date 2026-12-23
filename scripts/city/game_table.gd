@@ -10,7 +10,6 @@ extends Node3D
 
 const TABLE_SCENE := preload("res://scenes/city/visual/game_table.tscn")
 const PLAYER_SCENE := preload("res://scenes/npc/visual/table_player.tscn")
-const CLOTH := preload("res://assets/materials/fabric_shop.tres")
 ## Tavolo e sgabelli occupati stanno in un quadrato con questo lato.
 const FOOTPRINT := 2.5
 ## Il corpo seduto, quello che ferma chi cammina e la vista: raggio e altezza.
@@ -39,9 +38,6 @@ var _bodies: Array[StaticBody3D] = []
 var _pockets: Array[StaticBody3D] = []
 var _hands_at: Array[Vector3] = []
 var _time := 0.0
-
-## I vestiti già tinti, per colore: gli stessi per tutti i negozi.
-static var _tinted := {}
 
 
 ## Prepara il tavolo numero `table` del negozio `shop`.
@@ -102,7 +98,7 @@ func _process(delta: float) -> void:
 
 
 func _seat_player(at: Transform3D, i: int, color: Color, dice: RandomNumberGenerator) -> void:
-	var player: CharacterModel = PLAYER_SCENE.instantiate()
+	var player: CustomerModel = PLAYER_SCENE.instantiate()
 	player.name = "Player%d" % i
 	player.transform = at
 	add_child(player)
@@ -112,7 +108,9 @@ func _seat_player(at: Transform3D, i: int, color: Color, dice: RandomNumberGener
 	if look != "":
 		(player.get_node("Model/armature/Skeleton3D/Looks/" + look) as Node3D).visible = true
 	(player.get_node("Model/armature/Skeleton3D/PhotoPose") as PhotoPose).follow(player)
-	_dress(player, color)
+	# Persone di fila: allo stesso tavolo non ce ne sono due uguali.
+	player.set_person(CustomerModel.SEATED[posmod(hash([_shop.index, "people", _first_seat]) + i, CustomerModel.SEATED.size())])
+	player.set_clothes(color)
 	_players.append(player)
 	_hands_at.append((player.get_node("HandR") as Node3D).position)
 
@@ -150,26 +148,3 @@ func _on_pocket_used(_by: Node, seat: int) -> void:
 	if _shop.run.pick_pocket(_shop.index, seat):
 		EventBus.pocket_picked.emit(_shop.index, seat)
 	_shop.refresh()
-
-
-## Maglia e grembiule di `color` al posto dei vestiti da commesso.
-static func _dress(player: Node, color: Color) -> void:
-	for part: MeshInstance3D in player.find_children("*", "MeshInstance3D", true, false):
-		if part.mesh == null:
-			continue
-		for surface in part.mesh.get_surface_count():
-			var material := part.mesh.surface_get_material(surface)
-			if material == null:
-				continue
-			if material.resource_name == "fabric_shop":
-				part.set_surface_override_material(surface, _cloth(color))
-			elif material.resource_name == "fabric_shirt":
-				part.set_surface_override_material(surface, _cloth(color.lightened(0.25)))
-
-
-static func _cloth(color: Color) -> Material:
-	if not _tinted.has(color):
-		var cloth := CLOTH.duplicate() as StandardMaterial3D
-		cloth.albedo_color = color
-		_tinted[color] = cloth
-	return _tinted[color]

@@ -79,6 +79,8 @@ func _enter(raid: Gang.Raid) -> ShopThief:
 	var number := _shop.run.gang.raids.find(raid)
 	actor.setup(_shop, raid, _was_active,
 			tones[posmod(hash([_shop.run.game_seed, "thief", number]), tones.size())])
+	# Col Capobanda è lui il primo ladro.
+	(actor.model as ThiefModel).set_member(number, number == 0 and Perks.has_gang_leader(_shop.run))
 	actor.left.connect(actor.queue_free)
 	return actor
 

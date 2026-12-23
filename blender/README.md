@@ -12,7 +12,7 @@ Lo script salva il `.blend` accanto a sé e il `.glb` in `assets/models/`. Al pr
 
 - `pipeline.py`: scatole smussate (`rbox`, con bevel e *Shade smooth by angle*), forme lisce per i personaggi (`ball`, `capsule`, `shell` per grembiuli e cupole, `cut` per i bordi netti), `join` per unire le parti, `material(nome)` per prendere un materiale della libreria e l'export con i parametri giusti. Stampa i triangoli del modello.
 - `character.py`: scheletro condiviso, pesi, animazioni comuni ed export dei personaggi (sotto, "Personaggi").
-- `people.py`: le forme dei personaggi in divisa, corpo e vestiti; `hair.py`: capelli, baffi, barbe e occhiali.
+- `people.py`: le forme dei personaggi, corpo e vestiti; `hair.py`: capelli, baffi, barbe e occhiali.
 - `shelf_kit.py`: gli scaffali dei negozi, larghi quanto serve (`shelf_small`, `shelf_long`), coi ripiani alle altezze dei `PackSpot`.
 - `models/`: uno script per modello.
 - `external.py` ed `external/`: i modelli scaricati da altri (sotto, "Modelli esterni").
@@ -34,6 +34,7 @@ Negli script usa `pipeline.material("wood_light")` (o passa il nome a `rbox`): c
 | Plastica colorata (accessori e sfondi dei set) | `plastic_red`, `plastic_orange`, `plastic_terracotta`, `plastic_green`, `plastic_leaf`, `plastic_sky`, `plastic_blue`, `plastic_purple`, `plastic_magenta`, `plastic_cyan`, `plastic_grey` |
 | Tessuto | `fabric_shirt`, `fabric_pants`, `fabric_cream` |
 | Tessuto (divise) | `fabric_navy`, `fabric_sky` (controllore), `fabric_teal`, `fabric_red` (agente), `fabric_orange` (corriere), `fabric_tomato` (il tuo commesso) |
+| Tessuto (clienti, Banda, incappucciati) | `fabric_night`, `fabric_plum`, `fabric_burgundy`, `fabric_pink`, `fabric_petrol`, `fabric_mustard` |
 | Legno | `wood_light`, `wood_dark` (verniciato, con clearcoat) |
 | Vernice | `paint_cream` (cornici, bordi), `paint_wainscot` (boiserie) |
 | Metallo | `metal_steel`, `metal_gold`, `metal_brass`, `metal_copper` |
@@ -59,11 +60,15 @@ Negli script usa `pipeline.material("wood_light")` (o passa il nome a `rbox`): c
 
 ## Personaggi
 
-Tutti i personaggi (guida di stile §2) usano **lo stesso scheletro e le stesse animazioni**, scritti una volta sola in `character.py`. Uno script di personaggio (`models/clerk.py`, `guard.py`, `agent.py`, `courier.py`) fa solo le forme, con `people.py`: crea una `Person` con il suo busto e la sua testa, le aggiunge i vestiti dicendo a quale osso appartengono, e `people.finish` la scala, la lega allo scheletro, aggiunge le animazioni, stampa i triangoli ed esporta (il budget lo controlla `test/visual/visual_scenes_test.gd`).
+Tutti i personaggi (guida di stile §2) usano **lo stesso scheletro e le stesse animazioni**, scritti una volta sola in `character.py`. Uno script di personaggio (`models/clerk.py`, `guard.py`, `agent.py`, `courier.py`, `customer.py`, `thief.py`, `hooded.py`, `player.py`) fa solo le forme, con `people.py`: crea una `Person` con il suo busto e la sua testa, le aggiunge i vestiti dicendo a quale osso appartengono, e `people.finish` la scala, la lega allo scheletro, aggiunge le animazioni, stampa i triangoli ed esporta (il budget lo controlla `test/visual/visual_scenes_test.gd`).
 
 - Busto e testa sono **superfici ad anelli** (`Skin`). Un vestito è un pezzo della stessa superficie staccato di pochi millimetri (`wrap`): segue da solo la forma che copre.
 - `models/clerk.py` contiene tutti i commessi: tre corpi (`Body0`…`Body2`) e dodici facce (`Look0`…`Look11`). In Godot `ClerkModel` accende la coppia giusta; **l'ordine di `LOOKS` è lo stesso nei due file**.
-- `models/plain_person.py` è il primo modello del commesso (#95): lo usano ancora clienti, Banda, incappucciati e giocatore.
+- `models/customer.py` contiene tutti i clienti: quattro corpi (`Body0`…`Body3`), dodici capigliature (`Look…`) con la parte che sta sotto un cappello separata da quella sopra (`Top…`), il Riccone (`Rich`) e l'Influencer (`Influencer`). Chi porta cosa lo dice `CustomerModel.PEOPLE`, con altezza e colori; ai tavoli si siedono solo i `SEATED`, senza la tunica che coprirebbe la bustina nella tasca.
+- Ogni pezzo dei clienti ha una versione leggera col nome che finisce in `Far` (`far=` in `people.finish`): `CustomerModel` la mostra oltre i 12 m, e tiene la folla sotto i 3.100 triangoli a testa.
+- `models/customer_looks.py`, `customer_bag.py` e `hood_rims.py` sono gli accessori che il codice accende e spegne (cappelli, borsa, bordo del cappuccio): un modello a parte, attaccato all'osso con un `BoneAttachment3D`.
+- `models/thief.py` fa i tre membri della Banda e il Capobanda (`Boss`), `scale` 0,9; `ThiefModel.set_member` sceglie chi è.
+- Gli incappucciati hanno la pelle in ombra e gli occhi che brillano: è il parametro `glow` di `skin.gdshader`.
 
 ```
 blender -b -P blender/models/clerk.py

@@ -1,50 +1,45 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/npc/visual/plain_person_model.tscn" id="1_clerk"]
-[ext_resource type="Material" path="res://assets/materials/plastic_dark.tres" id="2_dark"]
+[ext_resource type="Script" path="res://scripts/npc/character_model.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/player.glb" id="2_model"]
+[ext_resource type="Script" path="res://scripts/npc/head_turn.gd" id="3_head"]
+[ext_resource type="AnimationNodeBlendTree" path="res://scenes/npc/visual/character_motions.tres" id="4_motions"]
 
-[sub_resource type="StandardMaterial3D" id="Hoodie"]
-albedo_color = Color(0.13, 0.5, 0.53, 1)
-roughness = 0.9
+[node name="PlayerModel" type="Node3D"]
+editor_description = "Il personaggio del giocatore visto da fuori (SPEC §2.3): c'è solo nelle Polaroid. A terra, guarda verso -Z: felpa petrolio, berretto di lana senape e marsupio. Viene da blender/models/player.py. Stessi nodi col nome fisso di clerk_model.tscn."
+script = ExtResource("1_script")
+hair = Color(0.29, 0.17, 0.11, 1)
 
-[sub_resource type="StandardMaterial3D" id="Trousers"]
-albedo_color = Color(0.2, 0.22, 0.32, 1)
-roughness = 0.9
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 
-[sub_resource type="StandardMaterial3D" id="Wool"]
-albedo_color = Color(0.93, 0.6, 0.16, 1)
-roughness = 0.95
+[node name="HeadTurn" type="SkeletonModifier3D" parent="Model/armature/Skeleton3D" node_paths=PackedStringArray("head")]
+script = ExtResource("3_head")
+head = NodePath("../../../../Head")
 
-[sub_resource type="SphereMesh" id="Mesh_Beanie"]
-material = SubResource("Wool")
-radius = 0.31
-height = 0.4
+[node name="Head" type="Node3D" parent="."]
+editor_description = "La testa: il perno è al collo. Il codice la gira, HeadTurn copia la rotazione sull'osso."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3360825, 0)
 
-[sub_resource type="CylinderMesh" id="Mesh_Fold"]
-material = SubResource("Wool")
-top_radius = 0.31
-bottom_radius = 0.325
-height = 0.09
+[node name="Eyes" type="Marker3D" parent="Head"]
+editor_description = "Gli occhi, verso -Z."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28391755, 0)
 
-[node name="PlayerModel" instance=ExtResource("1_clerk")]
-editor_description = "Il personaggio del giocatore visto da fuori (SPEC §2.3): c'è solo nelle Polaroid. A terra, guarda verso -Z: il personaggio segnaposto con felpa e berretto di lana. Stessi nodi col nome fisso di plain_person_model.tscn."
+[node name="Hand" type="Marker3D" parent="."]
+editor_description = "Dove ha la mano che prende le cose."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.35)
 
-[node name="clerk" parent="Model/armature/Skeleton3D"]
-surface_material_override/2 = SubResource("Hoodie")
-surface_material_override/3 = SubResource("Hoodie")
-surface_material_override/4 = SubResource("Trousers")
-surface_material_override/5 = SubResource("Hoodie")
+[node name="MarkSpot" type="Marker3D" parent="."]
+editor_description = "Dove compare un'icona sopra la testa."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
 
-[node name="Hat" type="BoneAttachment3D" parent="Model/armature/Skeleton3D"]
-bone_name = "head"
-bone_idx = 3
+[node name="BubbleSpot" type="Marker3D" parent="."]
+editor_description = "Dove compare la battuta sopra la testa."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 0)
 
-[node name="Beanie" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Hat"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
-mesh = SubResource("Mesh_Beanie")
-
-[node name="Fold" type="MeshInstance3D" parent="Model/armature/Skeleton3D/Hat"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-mesh = SubResource("Mesh_Fold")
+[node name="AnimationTree" type="AnimationTree" parent="."]
+root_node = NodePath("../Model")
+tree_root = ExtResource("4_motions")
+anim_player = NodePath("../Model/AnimationPlayer")
 
 [editable path="Model"]
