@@ -20,8 +20,8 @@ COLORS = {
     (1, 3): "wood_dark",  # piano
     (2, 3): "wood_light",  # mobile
     (3, 3): "paint_cream",  # cornice
-    (4, 3): "paint_cream",  # pomelli
-    (5, 3): "paint_shop",  # cassetti, del colore del negozio
+    (4, 3): "wood_dark",  # pomelli
+    (5, 3): "paint_cream",  # cassetti
     (7, 3): "paper_cream",  # foto e pagine del libro
     (0, 2): "plastic_terracotta",  # copertina del libro
 }
