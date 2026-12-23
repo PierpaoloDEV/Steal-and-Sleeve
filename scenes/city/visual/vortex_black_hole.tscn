@@ -1,31 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Shader" path="res://assets/shaders/vortex_ring.gdshader" id="1_ring"]
+[ext_resource type="PackedScene" path="res://assets/models/vortex_black_hole.glb" id="1"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_void"]
-shading_mode = 0
-albedo_color = Color(0, 0, 0, 1)
+[node name="BlackHole" instance=ExtResource("1")]
+editor_description = "Il vortice della Granata risucchiatutto con raggio 18 m (§3.8 B): il Buco nero, una sfera nera col disco di luce e i sassi che le girano attorno. L'origine è al centro della sfera, a mezz'aria; la gonfia e la fa implodere `Vortex`."
 
-[sub_resource type="SphereMesh" id="SphereMesh_void"]
-material = SubResource("StandardMaterial3D_void")
-radius = 0.4
-height = 0.8
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ring"]
-shader = ExtResource("1_ring")
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_ring"]
-material = SubResource("ShaderMaterial_ring")
-size = Vector2(3, 3)
-
-[node name="BlackHole" type="Node3D"]
-editor_description = "Il vortice della Granata risucchiatutto con raggio 18 m (§3.8 B): il Buco nero, una sfera nera con un anello di luce. L'origine è al centro della sfera, a mezz'aria; la gonfia e la fa implodere `Vortex`."
-
-[node name="Void" type="MeshInstance3D" parent="."]
-cast_shadow = 0
-mesh = SubResource("SphereMesh_void")
-
-[node name="Ring" type="MeshInstance3D" parent="."]
+[node name="Ring" parent="." index="0"]
 transform = Transform3D(1, 0, 0, 0, 0.939373, -0.342898, 0, 0.342898, 0.939373, 0, 0, 0)
 cast_shadow = 0
-mesh = SubResource("PlaneMesh_ring")
+
+[node name="Shards" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 0.939373, -0.342898, 0, 0.342898, 0.939373, 0, 0, 0)
+cast_shadow = 0
+
+[node name="Void" parent="." index="2"]
+cast_shadow = 0

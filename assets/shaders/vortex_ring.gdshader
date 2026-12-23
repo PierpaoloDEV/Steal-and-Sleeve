@@ -1,15 +1,15 @@
-// L'anello di luce del Buco nero (SPEC §3.8 B): caldo, a spirale, che si somma a quello che c'è
-// dietro.
+// Il disco di luce del Buco nero (SPEC §3.8 B): caldo, a spirale, che si somma a quello che c'è
+// dietro. UV.x è il giro, 1 - UV.y va da 0 vicino alla sfera a 1 sul bordo.
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, blend_add, shadows_disabled;
-uniform vec4 ember : source_color = vec4(1.0, 0.7, 0.35, 1.0);
-uniform vec4 light : source_color = vec4(1.0, 0.95, 0.8, 1.0);
+uniform vec4 ember : source_color = vec4(1.0, 0.42, 0.16, 1.0);
+uniform vec4 light : source_color = vec4(1.0, 0.92, 0.7, 1.0);
 
 void fragment() {
-	vec2 p = UV * 2.0 - 1.0;
-	float r = length(p);
-	float a = atan(p.y, p.x);
-	float w = 0.5 + 0.5 * sin(a * 3.0 + 14.0 * r + TIME * 9.0);
-	ALBEDO = mix(ember.rgb, light.rgb, w) * 1.6;
-	ALPHA = smoothstep(1.0, 0.3, r) * smoothstep(0.24, 0.32, r) * (0.35 + 0.65 * w);
+	float r = 1.0 - UV.y;
+	float wave = 0.5 + 0.5 * sin(UV.x * TAU * 3.0 + 9.0 * r + TIME * 9.0);
+	float band = smoothstep(0.35, 0.55, wave);
+	float hot = smoothstep(0.35, 0.0, r);
+	ALBEDO = mix(ember.rgb, light.rgb, max(band * 0.6, hot)) * 1.5;
+	ALPHA = smoothstep(1.0, 0.25, r) * (0.25 + 0.6 * band + 0.4 * hot);
 }

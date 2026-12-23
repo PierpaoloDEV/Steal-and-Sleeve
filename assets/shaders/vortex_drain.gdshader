@@ -1,18 +1,28 @@
-// Il gorgo dello Sciacquone sul pavimento (SPEC §3.8 B): acqua a spirale col buco in mezzo.
+// Il gorgo dello Sciacquone sul pavimento (SPEC §3.8 B): le onde sono nella mesh e girano con lei;
+// qui acqua, schiuma sulle creste e il buco in mezzo. UV.x è il giro, 1 - UV.y la distanza dal centro.
 shader_type spatial;
-render_mode unshaded, cull_disabled, shadows_disabled;
-uniform vec4 water : source_color = vec4(0.44, 0.74, 0.93, 1.0);
+render_mode cull_disabled, shadows_disabled;
+#include "res://assets/shaders/vortex_sway.gdshaderinc"
+uniform vec4 water : source_color = vec4(0.16, 0.55, 0.86, 1.0);
 uniform vec4 foam : source_color = vec4(0.91, 0.98, 1.0, 1.0);
-uniform vec4 hole : source_color = vec4(0.15, 0.25, 0.38, 1.0);
+uniform vec4 hole : source_color = vec4(0.05, 0.12, 0.25, 1.0);
+uniform float speed = 7.0;
+
+void vertex() {
+	VERTEX = spin(VERTEX, TIME * speed);
+	NORMAL = spin(NORMAL, TIME * speed);
+}
 
 void fragment() {
-	vec2 p = UV * 2.0 - 1.0;
-	float r = length(p);
-	if (r > 1.0) {
-		discard;
-	}
-	float a = atan(p.y, p.x);
-	float w = smoothstep(0.1, 0.5, sin(a * 4.0 + 7.0 / (r + 0.15) + TIME * 9.0));
-	ALBEDO = r < 0.16 ? hole.rgb : mix(water.rgb, foam.rgb, w * 0.7);
-	ALPHA = smoothstep(1.0, 0.75, r) * 0.9;
+	float r = 1.0 - UV.y;
+	float wave = sin(UV.x * TAU * 4.0 + 7.0 / (r + 0.35));
+	float crest = smoothstep(0.72, 0.80, wave) * smoothstep(0.98, 0.85, r);
+	float line = smoothstep(-0.12, -0.06, wave) * smoothstep(0.08, 0.02, wave);
+	vec3 color = mix(water.rgb * 0.8, water.rgb * 1.25, smoothstep(-0.3, 0.3, wave));
+	color = mix(color, foam.rgb, max(crest, line * 0.45));
+	color = mix(hole.rgb, color, smoothstep(0.16, 0.30, r));
+	ALBEDO = color;
+	EMISSION = color * 0.35;
+	ROUGHNESS = 0.18;
+	ALPHA = smoothstep(1.0, 0.9, r) * 0.95;
 }

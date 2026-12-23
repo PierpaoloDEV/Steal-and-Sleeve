@@ -1,26 +1,11 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/materials/fabric_pants.tres" id="1"]
-[ext_resource type="Material" path="res://assets/materials/fabric_cream.tres" id="2"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_1"]
-material = ExtResource("1")
-size = Vector3(0.9, 0.02, 0.5)
-
-[sub_resource type="BoxMesh" id="BoxMesh_2"]
-material = ExtResource("2")
-size = Vector3(0.8, 0.022, 0.06)
+[ext_resource type="PackedScene" path="res://assets/models/key_spot_doormat.glb" id="1"]
 
 [node name="KeySpotDoormat" type="Node3D"]
 editor_description = "Lo zerbino vicino alla porta (§3.6): origine a terra al centro."
 
-[node name="Mat" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-mesh = SubResource("BoxMesh_1")
-
-[node name="Stripe" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011, 0.14)
-mesh = SubResource("BoxMesh_2")
+[node name="Model" parent="." instance=ExtResource("1")]
 
 [node name="KeySpot" type="Marker3D" parent="."]
 editor_description = "Dove sta la chiave quando oggi è nascosta qui."

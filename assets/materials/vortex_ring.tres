@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/vortex_ring.gdshader" id="1"]
+
+[resource]
+resource_name = "vortex_ring"
+shader = ExtResource("1")
+metadata/preview_color = Color(1, 0.75, 0.4, 1)

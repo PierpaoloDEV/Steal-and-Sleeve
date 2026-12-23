@@ -288,3 +288,19 @@ def export(glb, blend=None):
         export_image_format="NONE",
     )
     print("Esportato", glb, "-", triangles(), "triangoli")
+
+
+def build_all(builders, budget):
+    """Costruisce ed esporta un modello per funzione, col nome della funzione. Si ferma se uno supera
+    i triangoli di `budget`. Dopo `--` sulla riga di comando si scrivono i soli nomi da rifare."""
+    import sys
+    chosen = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    for build in builders:
+        name = build.__name__
+        if chosen and name not in chosen:
+            continue
+        empty_scene()
+        build()
+        if triangles() > budget[name]:
+            raise SystemExit("%s: %d triangoli, il budget è %d" % (name, triangles(), budget[name]))
+        export(path("assets", "models", name + ".glb"), path("blender", "models", name + ".blend"))
