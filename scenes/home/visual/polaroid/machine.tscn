@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/visual/player_model.tscn" id="1_you"]
+
+[node name="Machine" type="Node3D"]
+editor_description = "Polaroid del primo macchinario acceso (SPEC §2.3). L'origine è a terra; davanti è +Z."
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.75, 5.2)
+fov = 44
+
+[node name="Look" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1, 0)
+
+[node name="MachineSpot" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 0.3)
+
+[node name="You" parent="." instance=ExtResource("1_you")]
+transform = Transform3D(-0.98481, 0, 0.17365, 0, 1, 0, -0.17365, 0, -0.98481, 1.35, 0, 0.9)
+
+[node name="HandR" type="Marker3D" parent="You"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.8, -0.2)
+
+[node name="HandL" type="Marker3D" parent="You"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.95, -0.2)

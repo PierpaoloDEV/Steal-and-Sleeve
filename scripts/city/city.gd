@@ -507,6 +507,7 @@ func _roll_credits() -> void:
 	SaveSystem.save_now()
 	deed_sheet.close()
 	finale.look_from_above(true)
+	credits.show_polaroids(your_shop.pin_board.visible_photos(), your_shop.pin_board.studio)
 	credits.roll()
 
 

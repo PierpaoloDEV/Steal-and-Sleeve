@@ -66,6 +66,8 @@ var influencer_came := false
 var boosted := false
 ## Quanto hanno pagato i clienti dall'ultimo resoconto, in centesimi.
 var income_since_report := 0
+## Se nell'ultimo tick è entrato il Riccone. Non si salva.
+var rich_came := false
 ## Le visite decise e non ancora recitate dalla scena.
 var visits: Array[Visit] = []
 
@@ -181,6 +183,7 @@ func arrival_chance() -> float:
 ## Un tick di giornata: forse entra un cliente, sceglie, paga. Restituisce quanto ha pagato, in
 ## centesimi (0 se non è entrato nessuno). Va chiamato solo di giorno: la sera non entra nessuno.
 func advance_tick(rng: RandomNumberGenerator, market: Market) -> int:
+	rich_came = false
 	if not is_open() or is_empty():
 		return 0
 	if rng.randf() >= arrival_chance():
@@ -192,6 +195,7 @@ func advance_tick(rng: RandomNumberGenerator, market: Market) -> int:
 		influencer_came = true
 	elif level >= RICH_FROM and rng.randf() < RICH_CHANCE:
 		visit.kind = Kind.RICH
+		rich_came = true
 	var markup := RICH_MARKUP if visit.kind == Kind.RICH else MARKUP
 	var sealed_markup := RICH_MARKUP if visit.kind == Kind.RICH else 1.0
 	for i in rng.randi_range(MIN_PICKS, MAX_PICKS):

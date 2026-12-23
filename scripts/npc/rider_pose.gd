@@ -18,15 +18,15 @@ func _process_modification() -> void:
 		return
 	var sides: Array[String] = ["l", "r"]
 	for i in 2:
-		_reach(skeleton, ["thigh_" + sides[i], "shin_" + sides[i], "foot_" + sides[i]], feet[i],
+		reach(skeleton, ["thigh_" + sides[i], "shin_" + sides[i], "foot_" + sides[i]], feet[i],
 				Vector3(0, 0.4, 1.0), true)
-		_reach(skeleton, ["upper_arm_" + sides[i], "forearm_" + sides[i], "hand_" + sides[i]], hands[i],
+		reach(skeleton, ["upper_arm_" + sides[i], "forearm_" + sides[i], "hand_" + sides[i]], hands[i],
 				Vector3(0, -1.0, -0.2), false)
 
 
 ## Porta l'ultimo dei tre ossi `names` su `target`, piegando la giuntura di mezzo verso `bend` (nello
 ## spazio dello scheletro, che guarda verso +Z). Con `flat` l'ultimo osso resta girato come a riposo.
-static func _reach(skeleton: Skeleton3D, names: Array[String], target: Node3D, bend: Vector3, flat: bool) -> void:
+static func reach(skeleton: Skeleton3D, names: Array[String], target: Node3D, bend: Vector3, flat: bool) -> void:
 	var bones: Array[int] = []
 	var rest: Array[Transform3D] = []
 	for bone in names:

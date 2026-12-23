@@ -283,6 +283,8 @@ func end_siren(escaped: bool) -> void:
 		shutter.slide(1.0, SLAM_SECONDS)
 	else:
 		open_shutter()
+	if escaped:
+		_shop.run.escape_siren(_shop.index)
 	EventBus.siren_ended.emit(_shop.index, escaped)
 
 
