@@ -1,0 +1,275 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://dds11gxwxccxv"
+path="res://.godot/imported/backroom_kit.glb-795a1c2d7ecb5dac917a24b792c80198.scn"
+
+[deps]
+
+source_file="res://assets/models/backroom_kit.glb"
+dest_files=["res://.godot/imported/backroom_kit.glb-795a1c2d7ecb5dac917a24b792c80198.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path="res://scripts/import/material_post_import.gd"
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"emissive_cold": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/emissive_cold.tres",
+"use_external/path": "res://assets/materials/emissive_cold.tres"
+},
+"emissive_warm": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/emissive_warm.tres",
+"use_external/path": "res://assets/materials/emissive_warm.tres"
+},
+"metal_steel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/metal_steel.tres",
+"use_external/path": "res://assets/materials/metal_steel.tres"
+},
+"paint_cream": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/paint_cream.tres",
+"use_external/path": "res://assets/materials/paint_cream.tres"
+},
+"paint_steel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/paint_steel.tres",
+"use_external/path": "res://assets/materials/paint_steel.tres"
+},
+"paint_tomato": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/paint_tomato.tres",
+"use_external/path": "res://assets/materials/paint_tomato.tres"
+},
+"plaster_white": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/plaster_white.tres",
+"use_external/path": "res://assets/materials/plaster_white.tres"
+},
+"plastic_blue": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/plastic_blue.tres",
+"use_external/path": "res://assets/materials/plastic_blue.tres"
+},
+"plastic_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/plastic_dark.tres",
+"use_external/path": "res://assets/materials/plastic_dark.tres"
+},
+"plastic_glossy_yellow": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/plastic_glossy_yellow.tres",
+"use_external/path": "res://assets/materials/plastic_glossy_yellow.tres"
+},
+"stone_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/stone_dark.tres",
+"use_external/path": "res://assets/materials/stone_dark.tres"
+},
+"stone_grey": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/stone_grey.tres",
+"use_external/path": "res://assets/materials/stone_grey.tres"
+},
+"window_pane": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/window_pane.tres",
+"use_external/path": "res://assets/materials/window_pane.tres"
+},
+"wood_cork": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/wood_cork.tres",
+"use_external/path": "res://assets/materials/wood_cork.tres"
+},
+"wood_light": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/wood_light.tres",
+"use_external/path": "res://assets/materials/wood_light.tres"
+},
+"wood_walnut": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/wood_walnut.tres",
+"use_external/path": "res://assets/materials/wood_walnut.tres"
+}
+},
+"meshes": {
+"backroom_kit_garage": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/backroom/garage.tres",
+"save_to_file/path": "uid://bgb3kvn5nusfq"
+},
+"backroom_kit_hall_bay_wide": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/backroom/hall_bay_wide.tres",
+"save_to_file/path": "uid://b08l3n6px1ec6"
+},
+"backroom_kit_hall_beam": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/backroom/hall_beam.tres",
+"save_to_file/path": "uid://bmmwrpvkcggig"
+},
+"backroom_kit_hall_doorway": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/backroom/hall_doorway.tres",
+"save_to_file/path": "uid://d2eugg4qsungc"
+},
+"backroom_kit_hall_wall": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/backroom/hall_wall.tres",
+"save_to_file/path": "uid://c41a8s7yq64w5"
+},
+"backroom_kit_helipad": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/backroom/helipad.tres",
+"save_to_file/path": "uid://dmjjp44yo5uk3"
+},
+"backroom_kit_home_bay": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/backroom/home_bay.tres",
+"save_to_file/path": "uid://c0vyeumhfc1he"
+},
+"backroom_kit_home_beam": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/backroom/home_beam.tres",
+"save_to_file/path": "uid://b2lewk1d2wvrq"
+},
+"backroom_kit_home_doorway": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/backroom/home_doorway.tres",
+"save_to_file/path": "uid://c5j6qfsgkl380"
+},
+"backroom_kit_home_wall": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/backroom/home_wall.tres",
+"save_to_file/path": "uid://bfs6psld1emuh"
+},
+"backroom_kit_neon_lamp": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/backroom/neon_lamp.tres",
+"save_to_file/path": "uid://js4rgyxxk0ds"
+},
+"backroom_kit_store_bay": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/backroom/store_bay.tres",
+"save_to_file/path": "uid://d236rf11ajngr"
+},
+"backroom_kit_store_bay_wide": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/backroom/store_bay_wide.tres",
+"save_to_file/path": "uid://bntljiyywun3p"
+},
+"backroom_kit_store_beam": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/backroom/store_beam.tres",
+"save_to_file/path": "uid://brkwr4gmb6xu6"
+},
+"backroom_kit_store_doorway": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/backroom/store_doorway.tres",
+"save_to_file/path": "uid://dy5p8lq5r5nnq"
+},
+"backroom_kit_store_wall": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/backroom/store_wall.tres",
+"save_to_file/path": "uid://ddjlegru634wv"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

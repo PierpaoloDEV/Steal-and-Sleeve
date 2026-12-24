@@ -35,8 +35,8 @@ Negli script usa `pipeline.material("wood_light")` (o passa il nome a `rbox`): c
 | Tessuto | `fabric_shirt`, `fabric_pants`, `fabric_cream` |
 | Tessuto (divise) | `fabric_navy`, `fabric_sky` (controllore), `fabric_teal`, `fabric_red` (agente), `fabric_orange` (corriere), `fabric_tomato` (il tuo commesso) |
 | Tessuto (clienti, Banda, incappucciati) | `fabric_night`, `fabric_plum`, `fabric_burgundy`, `fabric_pink`, `fabric_petrol`, `fabric_mustard` |
-| Legno | `wood_light`, `wood_dark` (verniciato, con clearcoat) |
-| Vernice | `paint_cream` (cornici, bordi), `paint_wainscot` (boiserie), `paint_night` (nero del Megastore), `paint_gold` e `paint_steel` (cornici oro e acciaio: il metallo vero, all'aperto, prende il colore del cielo) |
+| Legno | `wood_light`, `wood_dark` (verniciato, con clearcoat), `wood_walnut` (scuro e opaco, per i piani larghi), `wood_cork` (sughero) |
+| Vernice | `paint_cream` (cornici, bordi), `paint_wainscot` (boiserie), `paint_night` (nero del Megastore), `paint_tomato` (accento del tuo negozio), `paint_slate` (ardesia della Lavagnetta), `paint_gold` e `paint_steel` (cornici oro e acciaio: il metallo vero, all'aperto, prende il colore del cielo) |
 | Metallo | `metal_steel`, `metal_gold`, `metal_brass`, `metal_copper` |
 | Stagnola | `foil` (bianca: il colore è quello di vertice o d'istanza della `MultiMesh`) |
 | Vetro | `glass` (trasparente), `glass_clear` (vetrine e porte dei negozi, quasi invisibile), `glass_glow` (lampade, leggermente emissivo), `window_pane` (finestre delle palazzine, opaco) |
@@ -181,6 +181,17 @@ L'origine è a terra al centro del filo della facciata. Le vetrine sono in `WIND
 - Le lampade stanno sotto le `Lamp*` della scena: se sposti una luce sposta anche la lampada, se no la macchia sul soffitto resta senza padrone.
 - `models/shop_furniture.py` → `counter`, `cabinet`, `cabinet_door` (origine sul cardine), `mirror_frame`, `old_editions_board`, `shutter_slat`, `shutter_roll`. Sono fatti coi materiali del livello 1; per gli altri livelli `scripts/city/shop_look.gd` li cambia **per nome** (anche negli scaffali), quindi il nome del materiale conta. Lo schienale degli scaffali è `plastic_cream`, a parte dai bordi `paint_cream`, così resta chiaro a ogni livello.
 - I pavimenti sono materiali `floor_shop_<n>` sullo shader `assets/shaders/shop_floor.gdshader` (doghe, piastrelle, moquette), disegnati in metri.
+
+## Il tuo negozio e il retrobottega
+
+- `models/your_shop.py` → `your_shop` (facciata `Wall`, `Inside`, `Front`; locale `Kit`, `Lamps`, `Bulbs`; origine dell'edificio, a terra al centro della porta) e le novità dei livelli `home_neon_sign`, `home_boutique`, `home_luxury`. Usa le vetrine di `shop_kit.py` e i quadri di `shop_interiors.py`, col suo aspetto nella riga 0 di `LEVELS`.
+- `models/home_furniture.py` → i mobili e gli oggetti: `home_counter`, `display_case`, `sealed_shelf`, `name_plate`, `open_sign`, `chute`, `achievements_board`, `pin_board`, `push_pin`, `trophy_shelf`, `deed_frame`, `auction_stand`, `workbench`, `lectern`. Le quote dei ripiani, del sughero e dell'ardesia sono quelle dei marker delle scene: se le sposti, sposta anche loro. Un test controlla che nessun modello copra una scritta o una Polaroid.
+- `models/trophies.py` → `trophy_villa`, `trophy_yacht`, `trophy_castle`, `trophy_island`.
+- Coi nomi in fondo si rifanno solo quelli: `blender -b -P blender/models/home_furniture.py -- lectern chute`.
+
+**Il kit del retrobottega.** `models/backroom.py` → `backroom_kit.glb`, un oggetto per pezzo, in tre stili: `home` (livelli 1–2), `store` (3–4), `hall` (dal 5). `<stile>_wall` e `<stile>_beam` sono lunghi 1,5 m come una cella e le scene li ripetono con una `MultiMesh` (nodi `Trim`, `Beams`, `Neons`); `<stile>_doorway` e `<stile>_bay…` sono i pezzi unici attorno al passaggio e al varco del garage. `backroom_kit.glb.import` salva ogni mesh in `assets/meshes/backroom/<nome>.tres` (`_subresources` → `save_to_file`) coi materiali della libreria (`use_external`): si rifanno a ogni import, non modificarli a mano. **Se un pezzo usa un materiale nuovo, aggiungilo in quel file.**
+
+I nodi ripetuti hanno due metadati: `step`, il passo dei moduli e delle file, e `count`, quanti sono. Oltre il livello 6 `Backroom` li legge per aggiungere moduli, così niente si stira.
 
 ## Merce e attrezzi del ladro
 

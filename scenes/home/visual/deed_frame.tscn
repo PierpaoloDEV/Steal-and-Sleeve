@@ -1,69 +1,14 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/materials/metal_gold.tres" id="1_fsk73"]
-[ext_resource type="Material" path="res://assets/materials/paper_white.tres" id="2_w8iny"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_641g4"]
-material = ExtResource("1_fsk73")
-size = Vector3(0.31, 0.4, 0.025)
-
-[sub_resource type="BoxMesh" id="BoxMesh_cxoyv"]
-material = ExtResource("2_w8iny")
-size = Vector3(0.26, 0.35, 0.01)
+[ext_resource type="PackedScene" path="res://assets/models/deed_frame.glb" id="deed_frame"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qagbc"]
 size = Vector3(0.34, 0.42, 0.08)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_75pm3"]
-albedo_color = Color(0.45, 0.42, 0.38, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="BoxMesh_vcjdv"]
-material = SubResource("StandardMaterial3D_75pm3")
-size = Vector3(0.2, 0.004, 0.002)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_csvcy"]
-albedo_color = Color(0.45, 0.42, 0.38, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="BoxMesh_ejlef"]
-material = SubResource("StandardMaterial3D_csvcy")
-size = Vector3(0.2, 0.004, 0.002)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qoj5b"]
-albedo_color = Color(0.45, 0.42, 0.38, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="BoxMesh_d7nay"]
-material = SubResource("StandardMaterial3D_qoj5b")
-size = Vector3(0.2, 0.004, 0.002)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w3i4i"]
-albedo_color = Color(0.45, 0.42, 0.38, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="BoxMesh_4ssjc"]
-material = SubResource("StandardMaterial3D_w3i4i")
-size = Vector3(0.2, 0.004, 0.002)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_828wr"]
-albedo_color = Color(0.45, 0.42, 0.38, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="BoxMesh_w1sqd"]
-material = SubResource("StandardMaterial3D_828wr")
-size = Vector3(0.2, 0.004, 0.002)
-
 [node name="DeedFrame" type="StaticBody3D" unique_id=1777489051]
 editor_description = "Il Rogito incorniciato sulla Mensola dei trofei: origine in basso al centro, fronte +Z. Il codice ci mette l'interazione per rileggerlo."
 
-[node name="Frame" type="MeshInstance3D" parent="." unique_id=1199812147]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-mesh = SubResource("BoxMesh_641g4")
-
-[node name="Paper" type="MeshInstance3D" parent="." unique_id=345869973]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.012)
-mesh = SubResource("BoxMesh_cxoyv")
+[node name="Model" parent="." instance=ExtResource("deed_frame")]
 
 [node name="Shape" type="CollisionShape3D" parent="." unique_id=1311955608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
@@ -78,26 +23,6 @@ font_size = 40
 outline_size = 0
 autowrap_mode = 3
 width = 400.0
-
-[node name="Line0" type="MeshInstance3D" parent="." unique_id=1679482940]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.255, 0.018)
-mesh = SubResource("BoxMesh_vcjdv")
-
-[node name="Line1" type="MeshInstance3D" parent="." unique_id=1556757251]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.227, 0.018)
-mesh = SubResource("BoxMesh_ejlef")
-
-[node name="Line2" type="MeshInstance3D" parent="." unique_id=906375756]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.199, 0.018)
-mesh = SubResource("BoxMesh_d7nay")
-
-[node name="Line3" type="MeshInstance3D" parent="." unique_id=1449511027]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.171, 0.018)
-mesh = SubResource("BoxMesh_4ssjc")
-
-[node name="Line4" type="MeshInstance3D" parent="." unique_id=1021817303]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.143, 0.018)
-mesh = SubResource("BoxMesh_w1sqd")
 
 [node name="Stamp" type="Label3D" parent="." unique_id=2039442715]
 transform = Transform3D(0.9800666, -0.19866933, 0, 0.19866933, 0.9800666, 0, 0, 0, 1, 0.03, 0.09, 0.02)

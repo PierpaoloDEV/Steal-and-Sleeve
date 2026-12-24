@@ -1,25 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/materials/wood_light.tres" id="1_wood"]
-[ext_resource type="Material" path="res://assets/materials/wood_dark.tres" id="2_dark"]
-[ext_resource type="Material" path="res://assets/materials/glass.tres" id="3_glass"]
 [ext_resource type="BoxMesh" path="res://assets/meshes/display_card.tres" id="4_card"]
-
-[sub_resource type="BoxMesh" id="Mesh_Base"]
-material = ExtResource("2_dark")
-size = Vector3(1.2, 0.6, 0.45)
-
-[sub_resource type="BoxMesh" id="Mesh_Back"]
-material = ExtResource("1_wood")
-size = Vector3(1.2, 1.0, 0.04)
-
-[sub_resource type="BoxMesh" id="Mesh_Tier"]
-material = ExtResource("1_wood")
-size = Vector3(1.16, 0.03, 0.12)
-
-[sub_resource type="BoxMesh" id="Mesh_Glass"]
-material = ExtResource("3_glass")
-size = Vector3(1.16, 0.02, 0.4)
+[ext_resource type="PackedScene" path="res://assets/models/display_case.glb" id="display_case"]
 
 [sub_resource type="MultiMesh" id="MultiMesh_Cards"]
 transform_format = 1
@@ -35,37 +17,11 @@ editor_description = "Un espositore del tuo negozio (SPEC §5.4): 20 carte su 4 
 
 [node name="Stand" type="StaticBody3D" parent="."]
 
-[node name="Base" type="MeshInstance3D" parent="Stand"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.225)
-mesh = SubResource("Mesh_Base")
-
-[node name="Glass" type="MeshInstance3D" parent="Stand"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0.225)
-mesh = SubResource("Mesh_Glass")
-
-[node name="Back" type="MeshInstance3D" parent="Stand"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.02)
-mesh = SubResource("Mesh_Back")
-
 [node name="Shape" type="CollisionShape3D" parent="Stand"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.225)
 shape = SubResource("Shape_Case")
 
-[node name="Tier0" type="MeshInstance3D" parent="Stand"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70, 0.30)
-mesh = SubResource("Mesh_Tier")
-
-[node name="Tier1" type="MeshInstance3D" parent="Stand"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0.24)
-mesh = SubResource("Mesh_Tier")
-
-[node name="Tier2" type="MeshInstance3D" parent="Stand"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.14, 0.18)
-mesh = SubResource("Mesh_Tier")
-
-[node name="Tier3" type="MeshInstance3D" parent="Stand"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.12)
-mesh = SubResource("Mesh_Tier")
+[node name="Model" parent="Stand" instance=ExtResource("display_case")]
 
 [node name="Cards" type="MultiMeshInstance3D" parent="."]
 editor_description = "Le carte esposte, colorate per rarità: il codice dà al MultiMesh i 20 posti e mette ogni carta sul suo CardSpot."
