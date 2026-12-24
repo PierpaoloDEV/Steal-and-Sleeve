@@ -38,12 +38,25 @@ func _ready() -> void:
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 
 
-## Un Run alla sera del sabato, con `shops` negozi e la Fiera comprata: aprendo il negozio è domenica.
-static func sunday(shops := City.all_lots()) -> Run:
+## Un Run alla sera del sabato nella città numero `city`, con `shops` negozi e la Fiera comprata: aprendo il
+## negozio è domenica.
+static func sunday(shops := City.all_lots(), city := 1) -> Run:
 	var run := Run.new_game(145)
 	run.first_day = null
+	for i in city - 1:
+		run.phase = Run.Phase.EVENING
+		run.close_report()
+		run.money = run.villa_price()
+		run.buy_villa()
+		run = run.next_city(CityChange.new(run))
 	while run.shops.size() < shops:
-		run.add_shop(ShopData.for_level(1 + run.shops.size() % 6))
+		var level := 1 + run.shops.size() % 6
+		if run.sets_of_level(level).is_empty():
+			# Il Megastore non ha set suoi (§7.1): tiene quello di quando era di livello 5.
+			var big := run.shop_at(run.add_shop(ShopData.for_level(5)))
+			big.level_up(ShopData.for_level(level), big.card_set, null)
+		else:
+			run.add_shop(ShopData.for_level(level))
 	run.close_shops()
 	run.arrive_home()
 	run.report = null
