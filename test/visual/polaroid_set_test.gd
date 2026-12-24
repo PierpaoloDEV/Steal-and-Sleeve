@@ -66,3 +66,15 @@ func test_the_captions_of_the_design() -> void:
 	assert_str(goal.caption()).is_equal("Giorno 98, è tutta mia")
 	goal.city = 2
 	assert_str(goal.caption()).is_equal("Giorno 98, è tutto mio")
+
+
+## La villa è solo dei temi uguali a quello della prima città, anche oltre l'ultimo tema.
+func test_the_goal_caption_follows_the_theme() -> void:
+	TranslationServer.set_locale("it")
+	var villa := CityTheme.of_city(1)
+	for city in range(1, 7):
+		var theme := CityTheme.of_city(city)
+		assert_str(CityTheme.id_of(city)).is_equal(theme.id)
+		var goal := Polaroid.new(Polaroid.Moment.GOAL)
+		goal.city = city
+		assert_bool(goal.caption().ends_with("mia")).is_equal(theme == villa)

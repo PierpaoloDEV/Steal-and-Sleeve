@@ -34,6 +34,12 @@ const IDS: Array[String] = ["province", "sea", "mountain", "tropical"]
 @export_range(0.0, 1.0) var house_flat_odds := 0.25
 
 
-## Il tema della città numero `city` (da 1).
+## Il nome del tema della città numero `city` (da 1), senza caricarlo: basta per confrontare due città.
+static func id_of(city: int) -> String:
+	return IDS[clampi(city, 1, IDS.size()) - 1]
+
+
+## Il tema della città numero `city` (da 1). Se nessuno lo tiene si rilegge dal disco a ogni chiamata, con
+## tutti i suoi materiali: mai a ogni fotogramma.
 static func of_city(city: int) -> CityTheme:
-	return load(DIR + IDS[clampi(city, 1, IDS.size()) - 1] + ".tres")
+	return load(DIR + id_of(city) + ".tres")

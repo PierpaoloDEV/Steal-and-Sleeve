@@ -84,7 +84,7 @@ func card() -> Card:
 ## Della prima città l'obiettivo è una villa: "è tutta mia" (§2.1).
 func caption() -> String:
 	var key: String = CAPTIONS[moment]
-	if moment == Moment.GOAL and CityTheme.of_city(city) == CityTheme.of_city(1):
+	if moment == Moment.GOAL and CityTheme.id_of(city) == CityTheme.id_of(1):
 		key += "_VILLA"
 	return tr(key) % day
 
