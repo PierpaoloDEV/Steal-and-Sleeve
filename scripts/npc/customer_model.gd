@@ -46,6 +46,25 @@ func set_person(index: int) -> void:
 	_dress()
 
 
+## Butta i corpi, le facce e i capelli delle altre persone, anche se nascosti: ognuno occupa i parametri
+## d'istanza degli shader, che con una folla finiscono. Da qui in poi la persona non cambia più.
+func keep_only_person() -> void:
+	_init_nodes()
+	var unused: Array[String] = ["Rich", "Influencer"]
+	for i in BODIES:
+		if i != PEOPLE[person][0]:
+			unused.append("Body%d" % i)
+	for i in PEOPLE.size():
+		if i != person:
+			unused.append_array(["head/Look%d" % i, "head/Top%d" % i])
+	for part in unused:
+		for path: String in [SKELETON + part, SKELETON + part + "Far"]:
+			if has_node(path):
+				get_node(path).free()
+	_faces = _with_material(self, "skin")
+	_hairs = _with_material(self, "hair")
+
+
 ## La maglia di `color`, coi dettagli più chiari, al posto di quella della persona.
 func set_clothes(color: Color) -> void:
 	_init_nodes()

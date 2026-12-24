@@ -1,13 +1,11 @@
 extends Node
-## Quanto costa disegnare la Fiera piena di clienti (SPEC §7.1, §13): la domenica, col tendone in piazza,
-## `CROWD` clienti che camminano tra gli scaffali e poi in piazza (di più non ce ne stanno: finiscono i
-## parametri d'istanza degli shader). Stampa i millisecondi a fotogramma dentro il tendone e davanti, da confrontare prima e dopo aver cambiato i modelli, a turno e più
-## volte (`blender/README.md`):
+## Quanto costa la folla della Fiera (SPEC §7.1, §13): la domenica, col tendone in piazza, misura dentro e
+## davanti coi visitatori veri (`FairCrowd`) e senza, a turno. Stampa i millisecondi a fotogramma di ogni giro;
+## per confrontare due versioni dei modelli va fatta girare prima e dopo, a turno e più volte
+## (`blender/README.md`):
 ##   godot --path . res://tools/fair_bench/fair_bench.tscn
 
-const CUSTOMER := preload("res://scenes/npc/visual/customer_model.tscn")
-const CROWD := 30
-const PEOPLE := 12
+const ROUNDS := 3
 const WARM_FRAMES := 150
 const FRAMES := 500
 const EYES := 1.65
@@ -15,8 +13,8 @@ const VIEWS: Array[String] = ["dentro", "piazza"]
 
 var _city: City
 var _camera: Camera3D
-var _crowd: Array[CustomerModel] = []
-var _view := 0
+## Il giro: vista, poi senza e con la folla, `ROUNDS` volte.
+var _lap := 0
 var _frame := 0
 var _clock := 0
 var _cpu := 0.0
@@ -66,34 +64,34 @@ static func sunday(shops := City.all_lots(), city := 1) -> Run:
 	return run
 
 
-## I clienti, sparsi a caso ma sempre uguali: prima nel tendone, poi in piazza.
-func _spread(fair: Shop) -> void:
-	var dice := RandomNumberGenerator.new()
-	dice.seed = 145
-	for i in CROWD:
-		if _view == 0:
-			var model := CUSTOMER.instantiate() as CustomerModel
-			fair.add_child(model)
-			model.set_person(i % PEOPLE)
-			model.set_motion(CharacterModel.Motion.WALK if i % 3 > 0 else CharacterModel.Motion.IDLE)
-			_crowd.append(model)
-		_crowd[i].position = Vector3(dice.randf_range(-17, 17), 0, dice.randf_range(-12, 12) if _view == 0
-				else dice.randf_range(18, 25))
-		_crowd[i].rotation.y = dice.randf_range(-PI, PI)
+func _view() -> int:
+	return _lap % VIEWS.size()
+
+
+func _with_crowd() -> bool:
+	@warning_ignore("integer_division")
+	return _lap / VIEWS.size() % 2 == 1
+
+
+## Senza, i visitatori non si disegnano e non camminano.
+func _show_crowd(shown: bool) -> void:
+	var crowd := _city.fair.get_node("Crowd") as FairCrowd
+	crowd.process_mode = Node.PROCESS_MODE_INHERIT if shown else Node.PROCESS_MODE_DISABLED
+	crowd.visible = shown
 
 
 func _process(_delta: float) -> void:
 	if _city.fair == null:
 		return
 	if _frame == 0:
-		_spread(_city.fair)
+		_show_crowd(_with_crowd())
 		(_city.get_node("Player") as Player).set_physics_process(false)
 	_frame += 1
 	_camera.make_current()
 	var turn := TAU * _frame / FRAMES
 	var at := Vector3(cos(turn) * 8.0, EYES, sin(turn) * 8.0)
 	var to := Vector3(0, 1.2, 0)
-	if _view == 1:
+	if _view() == 1:
 		at = Vector3(sin(turn) * 12.0, EYES, 25.5)
 		to = Vector3(0, 2.5, 15)
 	_camera.global_position = _city.fair.to_global(at)
@@ -113,11 +111,12 @@ func _process(_delta: float) -> void:
 
 func _report() -> void:
 	var total := (Time.get_ticks_usec() - _clock) / 1000.0 / FRAMES
-	print("BENCH fiera %s  clienti=%d  fotogramma=%.2f ms (%.0f fps)  cpu=%.2f  gpu=%.2f  draw=%d  primitive=%d" % [
-			VIEWS[_view], CROWD, total, 1000.0 / total, _cpu / FRAMES, _gpu / FRAMES,
+	print("BENCH fiera %s  %s  fotogramma=%.2f ms (%.0f fps)  cpu=%.2f  gpu=%.2f  draw=%d  primitive=%d" % [
+			VIEWS[_view()], "con la folla" if _with_crowd() else "senza folla", total, 1000.0 / total,
+			_cpu / FRAMES, _gpu / FRAMES,
 			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
 			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
-	_view += 1
+	_lap += 1
 	_frame = 0
-	if _view == VIEWS.size():
+	if _lap == VIEWS.size() * 2 * ROUNDS:
 		get_tree().quit()
