@@ -1,41 +1,29 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/city/visual/shop_door.tscn" id="1_e"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
-albedo_color = Color(0.965, 0.918, 0.824, 1)
+[ext_resource type="Material" path="res://assets/materials/fabric_cream.tres" id="cream"]
+[ext_resource type="PackedScene" path="res://assets/models/fair_facade.glb" id="model"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_2"]
-material = SubResource("StandardMaterial3D_1")
+material = ExtResource("cream")
 size = Vector3(38.2, 4, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3"]
 size = Vector3(38.2, 4, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_4"]
-material = SubResource("StandardMaterial3D_1")
+material = ExtResource("cream")
 size = Vector3(1, 4, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5"]
 size = Vector3(1, 4, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_6"]
-material = SubResource("StandardMaterial3D_1")
+material = ExtResource("cream")
 size = Vector3(1.2, 1.8, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7"]
 size = Vector3(1.2, 1.8, 0.2)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
-albedo_color = Color(0.784, 0.267, 0.227, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_9"]
-material = SubResource("StandardMaterial3D_8")
-size = Vector3(2.02, 4, 0.012)
-
-[sub_resource type="BoxMesh" id="BoxMesh_10"]
-material = SubResource("StandardMaterial3D_8")
-size = Vector3(1.84, 4, 0.012)
 
 [sub_resource type="BoxOccluder3D" id="BoxOccluder3D_11"]
 size = Vector3(38, 3.9, 0.05)
@@ -45,6 +33,12 @@ size = Vector3(0.8, 3.9, 0.05)
 
 [node name="FairFacade" type="Node3D"]
 editor_description = "Il telo davanti del tendone della Fiera, con la porta."
+
+[node name="Model" parent="." instance=ExtResource("model")]
+editor_description = "Le righe rosse del telo, dentro e fuori: il fondo crema sono le scatole dei muri."
+
+[node name="Stripes" parent="Model" index="0"]
+cast_shadow = 0
 
 [node name="FrontWall" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 2, 15.1)
@@ -72,56 +66,6 @@ mesh = SubResource("BoxMesh_6")
 
 [node name="Shape" type="CollisionShape3D" parent="Lintel"]
 shape = SubResource("BoxShape3D_7")
-
-[node name="Stripe1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.19, 2, 15.2)
-mesh = SubResource("BoxMesh_9")
-cast_shadow = 0
-
-[node name="Stripe2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.15, 2, 15.2)
-mesh = SubResource("BoxMesh_9")
-cast_shadow = 0
-
-[node name="Stripe3" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.11, 2, 15.2)
-mesh = SubResource("BoxMesh_9")
-cast_shadow = 0
-
-[node name="Stripe4" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.07, 2, 15.2)
-mesh = SubResource("BoxMesh_9")
-cast_shadow = 0
-
-[node name="Stripe5" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.03, 2, 15.2)
-mesh = SubResource("BoxMesh_9")
-cast_shadow = 0
-
-[node name="Stripe6" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.01, 2, 15.2)
-mesh = SubResource("BoxMesh_9")
-cast_shadow = 0
-
-[node name="Stripe7" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.05, 2, 15.2)
-mesh = SubResource("BoxMesh_9")
-cast_shadow = 0
-
-[node name="Stripe8" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.09, 2, 15.2)
-mesh = SubResource("BoxMesh_9")
-cast_shadow = 0
-
-[node name="Stripe9" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.13, 2, 15.2)
-mesh = SubResource("BoxMesh_9")
-cast_shadow = 0
-
-[node name="Stripe10" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.08, 2, 15.2)
-mesh = SubResource("BoxMesh_10")
-cast_shadow = 0
 
 [node name="Door" parent="." instance=ExtResource("1_e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 0, 15.1)

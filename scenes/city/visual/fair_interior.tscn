@@ -1,109 +1,29 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/materials/emissive_warm.tres" id="1_e"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
-albedo_color = Color(0.663, 0.475, 0.306, 1)
+[ext_resource type="Material" path="res://assets/materials/fabric_cream.tres" id="cream"]
+[ext_resource type="Material" path="res://assets/materials/floor_fair.tres" id="floor"]
+[ext_resource type="PackedScene" path="res://assets/models/fair_interior.glb" id="model"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_2"]
-material = SubResource("StandardMaterial3D_1")
+material = ExtResource("floor")
 size = Vector3(40, 0.2, 30)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3"]
 size = Vector3(40, 0.2, 30)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
-albedo_color = Color(0.49, 0.337, 0.212, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_5"]
-material = SubResource("StandardMaterial3D_4")
-size = Vector3(40, 0.004, 0.05)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
-albedo_color = Color(0.965, 0.918, 0.824, 1)
-
 [sub_resource type="BoxMesh" id="BoxMesh_7"]
-material = SubResource("StandardMaterial3D_6")
+material = ExtResource("cream")
 size = Vector3(40.4, 4, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8"]
 size = Vector3(40.4, 4, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_9"]
-material = SubResource("StandardMaterial3D_6")
+material = ExtResource("cream")
 size = Vector3(0.2, 4, 30)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_10"]
 size = Vector3(0.2, 4, 30)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11"]
-albedo_color = Color(0.784, 0.267, 0.227, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_12"]
-material = SubResource("StandardMaterial3D_11")
-size = Vector3(2.02, 4, 0.01)
-
-[sub_resource type="BoxMesh" id="BoxMesh_13"]
-material = SubResource("StandardMaterial3D_11")
-size = Vector3(0.01, 4, 1.875)
-
-[sub_resource type="BoxMesh" id="BoxMesh_14"]
-material = SubResource("StandardMaterial3D_6")
-size = Vector3(4.03, 0.06, 15.625)
-
-[sub_resource type="BoxMesh" id="BoxMesh_15"]
-material = SubResource("StandardMaterial3D_11")
-size = Vector3(4.03, 0.06, 15.625)
-
-[sub_resource type="PrismMesh" id="PrismMesh_16"]
-material = SubResource("StandardMaterial3D_6")
-size = Vector3(30.1, 4.2, 0.1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_17"]
-material = ExtResource("1_e")
-radius = 0.16
-height = 0.32
-radial_segments = 16
-rings = 8
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_18"]
-albedo_color = Color(0.227, 0.196, 0.212, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_19"]
-material = SubResource("StandardMaterial3D_18")
-size = Vector3(39.6, 0.03, 0.03)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_20"]
-albedo_color = Color(0.949, 0.78, 0.2, 1)
-cull_mode = 2
-
-[sub_resource type="PrismMesh" id="PrismMesh_21"]
-material = SubResource("StandardMaterial3D_20")
-size = Vector3(0.6, 0.6, 0.02)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_22"]
-albedo_color = Color(0.31, 0.525, 0.722, 1)
-cull_mode = 2
-
-[sub_resource type="PrismMesh" id="PrismMesh_23"]
-material = SubResource("StandardMaterial3D_22")
-size = Vector3(0.6, 0.6, 0.02)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_24"]
-albedo_color = Color(0.851, 0.384, 0.541, 1)
-cull_mode = 2
-
-[sub_resource type="PrismMesh" id="PrismMesh_25"]
-material = SubResource("StandardMaterial3D_24")
-size = Vector3(0.6, 0.6, 0.02)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_26"]
-albedo_color = Color(0.561, 0.722, 0.376, 1)
-cull_mode = 2
-
-[sub_resource type="PrismMesh" id="PrismMesh_27"]
-material = SubResource("StandardMaterial3D_26")
-size = Vector3(0.6, 0.6, 0.02)
 
 [sub_resource type="BoxOccluder3D" id="BoxOccluder3D_28"]
 size = Vector3(40.2, 3.9, 0.05)
@@ -112,51 +32,29 @@ size = Vector3(40.2, 3.9, 0.05)
 size = Vector3(0.05, 3.9, 29.8)
 
 [node name="FairInterior" type="Node3D"]
-editor_description = "Dentro il tendone della Fiera: pavimento di assi, teli a righe e tetto a due falde."
+editor_description = "Dentro il tendone della Fiera: pavimento di assi, teli a righe e tetto a tre punte."
+
+[node name="Model" parent="." instance=ExtResource("model")]
+editor_description = "`Tent` il tetto, dentro e fuori; `Decor` teli a righe, mantovane e ghirlande; `Lamps` le campane; `Bulbs` quello che fa luce, spento a Fiera chiusa. I muri e il pavimento pieni sono le scatole qui sotto."
+
+[node name="Decor" parent="Model" index="1"]
+cast_shadow = 0
+
+[node name="Lamps" parent="Model" index="2"]
+cast_shadow = 0
+
+[node name="Bulbs" parent="Model" index="3"]
+cast_shadow = 0
 
 [node name="Floor" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
 mesh = SubResource("BoxMesh_2")
 
 [node name="Shape" type="CollisionShape3D" parent="Floor"]
 shape = SubResource("BoxShape3D_3")
-
-[node name="Plank0" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, -12.8)
-mesh = SubResource("BoxMesh_5")
-cast_shadow = 0
-
-[node name="Plank1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, -8.53)
-mesh = SubResource("BoxMesh_5")
-cast_shadow = 0
-
-[node name="Plank2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, -4.26)
-mesh = SubResource("BoxMesh_5")
-cast_shadow = 0
-
-[node name="Plank3" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, 0.01)
-mesh = SubResource("BoxMesh_5")
-cast_shadow = 0
-
-[node name="Plank4" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, 4.28)
-mesh = SubResource("BoxMesh_5")
-cast_shadow = 0
-
-[node name="Plank5" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, 8.55)
-mesh = SubResource("BoxMesh_5")
-cast_shadow = 0
-
-[node name="Plank6" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, 12.82)
-mesh = SubResource("BoxMesh_5")
-cast_shadow = 0
 
 [node name="BackWall" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -15.1)
@@ -185,304 +83,6 @@ mesh = SubResource("BoxMesh_9")
 [node name="Shape" type="CollisionShape3D" parent="RightWall"]
 shape = SubResource("BoxShape3D_10")
 
-[node name="BackStripe1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.19, 2, -14.99)
-mesh = SubResource("BoxMesh_12")
-cast_shadow = 0
-
-[node name="BackStripe2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.15, 2, -14.99)
-mesh = SubResource("BoxMesh_12")
-cast_shadow = 0
-
-[node name="BackStripe3" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.11, 2, -14.99)
-mesh = SubResource("BoxMesh_12")
-cast_shadow = 0
-
-[node name="BackStripe4" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.07, 2, -14.99)
-mesh = SubResource("BoxMesh_12")
-cast_shadow = 0
-
-[node name="BackStripe5" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.03, 2, -14.99)
-mesh = SubResource("BoxMesh_12")
-cast_shadow = 0
-
-[node name="BackStripe6" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.01, 2, -14.99)
-mesh = SubResource("BoxMesh_12")
-cast_shadow = 0
-
-[node name="BackStripe7" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.05, 2, -14.99)
-mesh = SubResource("BoxMesh_12")
-cast_shadow = 0
-
-[node name="BackStripe8" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.09, 2, -14.99)
-mesh = SubResource("BoxMesh_12")
-cast_shadow = 0
-
-[node name="BackStripe9" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.13, 2, -14.99)
-mesh = SubResource("BoxMesh_12")
-cast_shadow = 0
-
-[node name="BackStripe10" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.17, 2, -14.99)
-mesh = SubResource("BoxMesh_12")
-cast_shadow = 0
-
-[node name="SideStripe1L" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.99, 2, -14.06)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripeOut1L" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.195, 2, -14.06)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripe1R" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.99, 2, -14.06)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripeOut1R" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.195, 2, -14.06)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripe2L" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.99, 2, -10.31)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripeOut2L" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.195, 2, -10.31)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripe2R" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.99, 2, -10.31)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripeOut2R" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.195, 2, -10.31)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripe3L" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.99, 2, -6.56)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripeOut3L" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.195, 2, -6.56)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripe3R" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.99, 2, -6.56)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripeOut3R" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.195, 2, -6.56)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripe4L" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.99, 2, -2.81)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripeOut4L" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.195, 2, -2.81)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripe4R" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.99, 2, -2.81)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripeOut4R" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.195, 2, -2.81)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripe5L" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.99, 2, 0.94)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripeOut5L" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.195, 2, 0.94)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripe5R" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.99, 2, 0.94)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripeOut5R" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.195, 2, 0.94)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripe6L" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.99, 2, 4.69)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripeOut6L" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.195, 2, 4.69)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripe6R" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.99, 2, 4.69)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripeOut6R" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.195, 2, 4.69)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripe7L" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.99, 2, 8.44)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripeOut7L" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.195, 2, 8.44)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripe7R" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.99, 2, 8.44)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripeOut7R" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.195, 2, 8.44)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripe8L" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.99, 2, 12.19)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripeOut8L" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.195, 2, 12.19)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripe8R" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.99, 2, 12.19)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="SideStripeOut8R" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.195, 2, 12.19)
-mesh = SubResource("BoxMesh_13")
-cast_shadow = 0
-
-[node name="Roof0B" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, 0.268799, 0, -0.268799, 0.963196, -18.18, 6.1, -7.525)
-mesh = SubResource("BoxMesh_14")
-
-[node name="Roof0F" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, -0.268799, 0, 0.268799, 0.963196, -18.18, 6.1, 7.525)
-mesh = SubResource("BoxMesh_14")
-
-[node name="Roof1B" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, 0.268799, 0, -0.268799, 0.963196, -14.14, 6.1, -7.525)
-mesh = SubResource("BoxMesh_15")
-
-[node name="Roof1F" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, -0.268799, 0, 0.268799, 0.963196, -14.14, 6.1, 7.525)
-mesh = SubResource("BoxMesh_15")
-
-[node name="Roof2B" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, 0.268799, 0, -0.268799, 0.963196, -10.1, 6.1, -7.525)
-mesh = SubResource("BoxMesh_14")
-
-[node name="Roof2F" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, -0.268799, 0, 0.268799, 0.963196, -10.1, 6.1, 7.525)
-mesh = SubResource("BoxMesh_14")
-
-[node name="Roof3B" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, 0.268799, 0, -0.268799, 0.963196, -6.06, 6.1, -7.525)
-mesh = SubResource("BoxMesh_15")
-
-[node name="Roof3F" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, -0.268799, 0, 0.268799, 0.963196, -6.06, 6.1, 7.525)
-mesh = SubResource("BoxMesh_15")
-
-[node name="Roof4B" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, 0.268799, 0, -0.268799, 0.963196, -2.02, 6.1, -7.525)
-mesh = SubResource("BoxMesh_14")
-
-[node name="Roof4F" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, -0.268799, 0, 0.268799, 0.963196, -2.02, 6.1, 7.525)
-mesh = SubResource("BoxMesh_14")
-
-[node name="Roof5B" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, 0.268799, 0, -0.268799, 0.963196, 2.02, 6.1, -7.525)
-mesh = SubResource("BoxMesh_15")
-
-[node name="Roof5F" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, -0.268799, 0, 0.268799, 0.963196, 2.02, 6.1, 7.525)
-mesh = SubResource("BoxMesh_15")
-
-[node name="Roof6B" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, 0.268799, 0, -0.268799, 0.963196, 6.06, 6.1, -7.525)
-mesh = SubResource("BoxMesh_14")
-
-[node name="Roof6F" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, -0.268799, 0, 0.268799, 0.963196, 6.06, 6.1, 7.525)
-mesh = SubResource("BoxMesh_14")
-
-[node name="Roof7B" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, 0.268799, 0, -0.268799, 0.963196, 10.1, 6.1, -7.525)
-mesh = SubResource("BoxMesh_15")
-
-[node name="Roof7F" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, -0.268799, 0, 0.268799, 0.963196, 10.1, 6.1, 7.525)
-mesh = SubResource("BoxMesh_15")
-
-[node name="Roof8B" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, 0.268799, 0, -0.268799, 0.963196, 14.14, 6.1, -7.525)
-mesh = SubResource("BoxMesh_14")
-
-[node name="Roof8F" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, -0.268799, 0, 0.268799, 0.963196, 14.14, 6.1, 7.525)
-mesh = SubResource("BoxMesh_14")
-
-[node name="Roof9B" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, 0.268799, 0, -0.268799, 0.963196, 18.18, 6.1, -7.525)
-mesh = SubResource("BoxMesh_15")
-
-[node name="Roof9F" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.963196, -0.268799, 0, 0.268799, 0.963196, 18.18, 6.1, 7.525)
-mesh = SubResource("BoxMesh_15")
-
-[node name="GableL" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20.05, 6.1, 0)
-mesh = SubResource("PrismMesh_16")
-
-[node name="GableR" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20.05, 6.1, 0)
-mesh = SubResource("PrismMesh_16")
-
 [node name="Lamp" type="OmniLight3D" parent="." groups=["shop_lamps"]]
 editor_description = "Una luce della Fiera: la scena la spegne a negozi chiusi."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 4.6, -7)
@@ -495,11 +95,6 @@ distance_fade_shadow = 14.0
 distance_fade_length = 4.0
 omni_range = 16.0
 
-[node name="Bulb1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 4.75, -7)
-mesh = SubResource("SphereMesh_17")
-cast_shadow = 0
-
 [node name="Lamp2" type="OmniLight3D" parent="." groups=["shop_lamps"]]
 editor_description = "Una luce della Fiera: la scena la spegne a negozi chiusi."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 4.6, 7)
@@ -511,11 +106,6 @@ distance_fade_begin = 45.0
 distance_fade_shadow = 14.0
 distance_fade_length = 4.0
 omni_range = 16.0
-
-[node name="Bulb2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 4.75, 7)
-mesh = SubResource("SphereMesh_17")
-cast_shadow = 0
 
 [node name="Lamp3" type="OmniLight3D" parent="." groups=["shop_lamps"]]
 editor_description = "Una luce della Fiera: la scena la spegne a negozi chiusi."
@@ -530,11 +120,6 @@ distance_fade_shadow = 14.0
 distance_fade_length = 4.0
 omni_range = 16.0
 
-[node name="Bulb3" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.75, -7)
-mesh = SubResource("SphereMesh_17")
-cast_shadow = 0
-
 [node name="Lamp4" type="OmniLight3D" parent="." groups=["shop_lamps"]]
 editor_description = "Una luce della Fiera: la scena la spegne a negozi chiusi."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 7)
@@ -548,11 +133,6 @@ distance_fade_shadow = 14.0
 distance_fade_length = 4.0
 omni_range = 16.0
 
-[node name="Bulb4" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.75, 7)
-mesh = SubResource("SphereMesh_17")
-cast_shadow = 0
-
 [node name="Lamp5" type="OmniLight3D" parent="." groups=["shop_lamps"]]
 editor_description = "Una luce della Fiera: la scena la spegne a negozi chiusi."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 4.6, -7)
@@ -565,11 +145,6 @@ distance_fade_shadow = 14.0
 distance_fade_length = 4.0
 omni_range = 16.0
 
-[node name="Bulb5" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 4.75, -7)
-mesh = SubResource("SphereMesh_17")
-cast_shadow = 0
-
 [node name="Lamp6" type="OmniLight3D" parent="." groups=["shop_lamps"]]
 editor_description = "Una luce della Fiera: la scena la spegne a negozi chiusi."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 4.6, 7)
@@ -581,357 +156,6 @@ distance_fade_begin = 45.0
 distance_fade_shadow = 14.0
 distance_fade_length = 4.0
 omni_range = 16.0
-
-[node name="Bulb6" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 4.75, 7)
-mesh = SubResource("SphereMesh_17")
-cast_shadow = 0
-
-[node name="Bunting1" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.9, -7)
-
-[node name="Rope" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("BoxMesh_19")
-cast_shadow = 0
-
-[node name="Flag0" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -19.2, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
-
-[node name="Flag1" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -18, -0.31, 0)
-mesh = SubResource("PrismMesh_23")
-cast_shadow = 0
-
-[node name="Flag2" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -16.8, -0.31, 0)
-mesh = SubResource("PrismMesh_25")
-cast_shadow = 0
-
-[node name="Flag3" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -15.6, -0.31, 0)
-mesh = SubResource("PrismMesh_27")
-cast_shadow = 0
-
-[node name="Flag4" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -14.4, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
-
-[node name="Flag5" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -13.2, -0.31, 0)
-mesh = SubResource("PrismMesh_23")
-cast_shadow = 0
-
-[node name="Flag6" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -12, -0.31, 0)
-mesh = SubResource("PrismMesh_25")
-cast_shadow = 0
-
-[node name="Flag7" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -10.8, -0.31, 0)
-mesh = SubResource("PrismMesh_27")
-cast_shadow = 0
-
-[node name="Flag8" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -9.6, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
-
-[node name="Flag9" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -8.4, -0.31, 0)
-mesh = SubResource("PrismMesh_23")
-cast_shadow = 0
-
-[node name="Flag10" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -7.2, -0.31, 0)
-mesh = SubResource("PrismMesh_25")
-cast_shadow = 0
-
-[node name="Flag11" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -6, -0.31, 0)
-mesh = SubResource("PrismMesh_27")
-cast_shadow = 0
-
-[node name="Flag12" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -4.8, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
-
-[node name="Flag13" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -3.6, -0.31, 0)
-mesh = SubResource("PrismMesh_23")
-cast_shadow = 0
-
-[node name="Flag14" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -2.4, -0.31, 0)
-mesh = SubResource("PrismMesh_25")
-cast_shadow = 0
-
-[node name="Flag15" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -1.2, -0.31, 0)
-mesh = SubResource("PrismMesh_27")
-cast_shadow = 0
-
-[node name="Flag16" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 0, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
-
-[node name="Flag17" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 1.2, -0.31, 0)
-mesh = SubResource("PrismMesh_23")
-cast_shadow = 0
-
-[node name="Flag18" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 2.4, -0.31, 0)
-mesh = SubResource("PrismMesh_25")
-cast_shadow = 0
-
-[node name="Flag19" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 3.6, -0.31, 0)
-mesh = SubResource("PrismMesh_27")
-cast_shadow = 0
-
-[node name="Flag20" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 4.8, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
-
-[node name="Flag21" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 6, -0.31, 0)
-mesh = SubResource("PrismMesh_23")
-cast_shadow = 0
-
-[node name="Flag22" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 7.2, -0.31, 0)
-mesh = SubResource("PrismMesh_25")
-cast_shadow = 0
-
-[node name="Flag23" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 8.4, -0.31, 0)
-mesh = SubResource("PrismMesh_27")
-cast_shadow = 0
-
-[node name="Flag24" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 9.6, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
-
-[node name="Flag25" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 10.8, -0.31, 0)
-mesh = SubResource("PrismMesh_23")
-cast_shadow = 0
-
-[node name="Flag26" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 12, -0.31, 0)
-mesh = SubResource("PrismMesh_25")
-cast_shadow = 0
-
-[node name="Flag27" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 13.2, -0.31, 0)
-mesh = SubResource("PrismMesh_27")
-cast_shadow = 0
-
-[node name="Flag28" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 14.4, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
-
-[node name="Flag29" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 15.6, -0.31, 0)
-mesh = SubResource("PrismMesh_23")
-cast_shadow = 0
-
-[node name="Flag30" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 16.8, -0.31, 0)
-mesh = SubResource("PrismMesh_25")
-cast_shadow = 0
-
-[node name="Flag31" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 18, -0.31, 0)
-mesh = SubResource("PrismMesh_27")
-cast_shadow = 0
-
-[node name="Flag32" type="MeshInstance3D" parent="Bunting1"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 19.2, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
-
-[node name="Bunting2" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.9, 7)
-
-[node name="Rope" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("BoxMesh_19")
-cast_shadow = 0
-
-[node name="Flag0" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -19.2, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
-
-[node name="Flag1" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -18, -0.31, 0)
-mesh = SubResource("PrismMesh_23")
-cast_shadow = 0
-
-[node name="Flag2" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -16.8, -0.31, 0)
-mesh = SubResource("PrismMesh_25")
-cast_shadow = 0
-
-[node name="Flag3" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -15.6, -0.31, 0)
-mesh = SubResource("PrismMesh_27")
-cast_shadow = 0
-
-[node name="Flag4" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -14.4, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
-
-[node name="Flag5" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -13.2, -0.31, 0)
-mesh = SubResource("PrismMesh_23")
-cast_shadow = 0
-
-[node name="Flag6" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -12, -0.31, 0)
-mesh = SubResource("PrismMesh_25")
-cast_shadow = 0
-
-[node name="Flag7" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -10.8, -0.31, 0)
-mesh = SubResource("PrismMesh_27")
-cast_shadow = 0
-
-[node name="Flag8" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -9.6, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
-
-[node name="Flag9" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -8.4, -0.31, 0)
-mesh = SubResource("PrismMesh_23")
-cast_shadow = 0
-
-[node name="Flag10" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -7.2, -0.31, 0)
-mesh = SubResource("PrismMesh_25")
-cast_shadow = 0
-
-[node name="Flag11" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -6, -0.31, 0)
-mesh = SubResource("PrismMesh_27")
-cast_shadow = 0
-
-[node name="Flag12" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -4.8, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
-
-[node name="Flag13" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -3.6, -0.31, 0)
-mesh = SubResource("PrismMesh_23")
-cast_shadow = 0
-
-[node name="Flag14" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -2.4, -0.31, 0)
-mesh = SubResource("PrismMesh_25")
-cast_shadow = 0
-
-[node name="Flag15" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -1.2, -0.31, 0)
-mesh = SubResource("PrismMesh_27")
-cast_shadow = 0
-
-[node name="Flag16" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 0, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
-
-[node name="Flag17" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 1.2, -0.31, 0)
-mesh = SubResource("PrismMesh_23")
-cast_shadow = 0
-
-[node name="Flag18" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 2.4, -0.31, 0)
-mesh = SubResource("PrismMesh_25")
-cast_shadow = 0
-
-[node name="Flag19" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 3.6, -0.31, 0)
-mesh = SubResource("PrismMesh_27")
-cast_shadow = 0
-
-[node name="Flag20" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 4.8, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
-
-[node name="Flag21" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 6, -0.31, 0)
-mesh = SubResource("PrismMesh_23")
-cast_shadow = 0
-
-[node name="Flag22" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 7.2, -0.31, 0)
-mesh = SubResource("PrismMesh_25")
-cast_shadow = 0
-
-[node name="Flag23" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 8.4, -0.31, 0)
-mesh = SubResource("PrismMesh_27")
-cast_shadow = 0
-
-[node name="Flag24" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 9.6, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
-
-[node name="Flag25" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 10.8, -0.31, 0)
-mesh = SubResource("PrismMesh_23")
-cast_shadow = 0
-
-[node name="Flag26" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 12, -0.31, 0)
-mesh = SubResource("PrismMesh_25")
-cast_shadow = 0
-
-[node name="Flag27" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 13.2, -0.31, 0)
-mesh = SubResource("PrismMesh_27")
-cast_shadow = 0
-
-[node name="Flag28" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 14.4, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
-
-[node name="Flag29" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 15.6, -0.31, 0)
-mesh = SubResource("PrismMesh_23")
-cast_shadow = 0
-
-[node name="Flag30" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 16.8, -0.31, 0)
-mesh = SubResource("PrismMesh_25")
-cast_shadow = 0
-
-[node name="Flag31" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 18, -0.31, 0)
-mesh = SubResource("PrismMesh_27")
-cast_shadow = 0
-
-[node name="Flag32" type="MeshInstance3D" parent="Bunting2"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 19.2, -0.31, 0)
-mesh = SubResource("PrismMesh_21")
-cast_shadow = 0
 
 [node name="OccluderBack" type="OccluderInstance3D" parent="."]
 editor_description = "Nasconde quello che sta dietro questo telo (occlusion culling): un po' più sottile e piccolo, dentro di lui."
