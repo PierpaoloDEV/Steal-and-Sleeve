@@ -78,7 +78,14 @@ func test_three_hooded_bidders_come_to_the_counter_and_raise() -> void:
 	for bidder in _stage.bidders:
 		assert_bool(_city.your_shop.contains(bidder.global_position)).is_true()
 	assert_str(_stage.panel.shown_price()).is_equal(MoneyText.text(10_000))
+	var said: Array[String] = []
+	var listen := func(who: String, words: String, _source: Node3D, _from: float) -> void:
+		said.append(who + " " + words)
+	EventBus.voice_heard.connect(listen)
 	_until(AuctionStage.Phase.BIDDING)
+	EventBus.voice_heard.disconnect(listen)
+	assert_array(said).contains_exactly(["CAPTION_HOODED " + MoneyText.text(12_500)])
+	assert_bool((_stage.bidders[0].get_node("Voice") as AudioStreamPlayer3D).playing).is_true()
 	assert_str(_stage.bidders[0].shown_bid()).is_equal(MoneyText.text(12_500))
 	_stage.advance(AuctionStage.BID_SECONDS)
 	assert_str(_stage.bidders[0].shown_bid()).is_empty()

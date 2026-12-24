@@ -1,0 +1,49 @@
+Pack downloaded from Freesound
+----------------------------------------
+
+"Default Speech"
+
+This Pack of sounds contains sounds by the following user:
+ - Flynn413 ( https://freesound.org/people/Flynn413/ )
+
+You can find this pack online at: https://freesound.org/people/Flynn413/packs/34140/
+
+
+Licenses in this Pack (see below for individual sound licenses)
+---------------------------------------------------------------
+
+Creative Commons 0: http://creativecommons.org/publicdomain/zero/1.0/
+
+
+Sounds in this Pack
+-------------------
+
+  * 618166__flynn413__talk_default_med03.wav.wav
+    * url: https://freesound.org/s/618166/
+    * license: Creative Commons 0
+  * 618165__flynn413__talk_default_low02.wav.wav
+    * url: https://freesound.org/s/618165/
+    * license: Creative Commons 0
+  * 618164__flynn413__talk_default_low03.wav.wav
+    * url: https://freesound.org/s/618164/
+    * license: Creative Commons 0
+  * 618163__flynn413__talk_default_med01.wav.wav
+    * url: https://freesound.org/s/618163/
+    * license: Creative Commons 0
+  * 618162__flynn413__talk_default_med02.wav.wav
+    * url: https://freesound.org/s/618162/
+    * license: Creative Commons 0
+  * 618161__flynn413__talk_default_high01.wav.wav
+    * url: https://freesound.org/s/618161/
+    * license: Creative Commons 0
+  * 618159__flynn413__talk_default_high02.wav.wav
+    * url: https://freesound.org/s/618159/
+    * license: Creative Commons 0
+  * 618158__flynn413__talk_default_high03.wav.wav
+    * url: https://freesound.org/s/618158/
+    * license: Creative Commons 0
+  * 618157__flynn413__talk_default_low01.wav.wav
+    * url: https://freesound.org/s/618157/
+    * license: Creative Commons 0
+
+

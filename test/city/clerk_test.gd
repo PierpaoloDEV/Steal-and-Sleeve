@@ -130,6 +130,9 @@ func test_caught_red_handed_the_pack_goes_back_and_the_shop_gets_a_strike() -> v
 	assert_int(_run().shops[_shop.index].stock()).is_equal(40)
 	assert_str(clerk.mark_text()).is_equal("!")
 	assert_str(clerk.bubble_text()).is_equal("EHI!")
+	var voice := clerk.get_node("Voice") as AudioStreamPlayer3D
+	assert_str(voice.get_meta(Audio.META)).is_equal("voice_ehi")
+	assert_float(voice.pitch_scale).is_equal(Babble.DISTRACTED)
 	# La faccia arrabbiata arriva in un attimo, non di colpo.
 	assert_int(look.mood).is_equal(CharacterModel.Mood.ANGRY)
 	await _physics_frames(int(CharacterModel.EXPRESSION_SECONDS * Engine.physics_ticks_per_second) + 10)

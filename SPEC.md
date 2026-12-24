@@ -1813,7 +1813,7 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 ### 10.3 Suoni, musica e voci
 
 **Voci: il borbottio.** Commessi, controllori e clienti non dicono parole vere: parlano con un **borbottio** di sillabe inventate, uguale in tutte le lingue, e con **interiezioni universali** ("Ah!", "Mh?", "EHI!"). Niente doppiaggio, quindi niente da tradurre a voce nelle 6 lingue (§11).
-- Ogni carattere del commesso (Distratto, Curioso, Girovago, §4.4), il controllore e i clienti speciali hanno un **timbro proprio**, riconoscibile a orecchio.
+- Ogni carattere del commesso (Distratto, Curioso, Girovago, §4.4), il controllore e i clienti speciali avranno un **timbro proprio**, riconoscibile a orecchio. Per ora la voce è una sola, registrata da una persona vera, e cambia appena di tono da uno all'altro (`Babble`).
 - Le poche frasi che contano (es. "Si chiude tra un minuto!", §2) compaiono anche scritte, tradotte con `tr()`; con i sottotitoli delle voci (§10.2) compare una riga anche per il borbottio.
 - **Riccone** e **Influencer** (§5.4) si annunciano entrando con un suono loro (un "oh-ho!" da riccone, il clic di un selfie), così sai che sono arrivati anche senza vederli.
 

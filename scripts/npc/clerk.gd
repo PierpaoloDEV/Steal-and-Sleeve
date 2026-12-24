@@ -38,8 +38,7 @@ const LOOK_DOWN_REACH := 0.3
 const POST_TOLERANCE := 0.15
 ## Fin dove si sentono i passi, in metri: abbastanza da sapere dov'è il Girovago.
 const STEPS_HEARD_FROM := 14.0
-## Le interiezioni (§10.3) si leggono sopra la testa finché non arriva il borbottio (le voci
-## sono un ticket a parte); il resto delle battute sarà solo borbottio.
+## Le interiezioni (§10.3) si leggono sopra la testa e si sentono (`Babble`).
 const BUBBLE_SECONDS := 1.6
 const GASP := "Ah!"
 ## Fin dove si sentono le voci, in metri.
@@ -114,6 +113,7 @@ var _mark: Label3D
 var _bubble: Label3D
 var _body: AnimatableBody3D
 var _steps: AudioStreamPlayer3D
+var _voice: AudioStreamPlayer3D
 var _last_step := 0
 
 
@@ -514,11 +514,22 @@ func _say(interjection: String) -> void:
 	_bubble.text = interjection
 	_bubble.visible = true
 	_bubble_left = BUBBLE_SECONDS
+	Babble.say(_voice, interjection)
 	# L'"Ah!" della grazia serve a giocare: sta tra i suoni, non tra le voci (§10.2).
 	if interjection == GASP:
 		EventBus.sound_heard.emit("CAPTION_GASP", self, VOICE_HEARD_FROM)
 	else:
 		EventBus.voice_heard.emit(_speaker_key(), interjection, self, VOICE_HEARD_FROM)
+
+
+## Il tono della sua voce.
+func _voice_tone() -> float:
+	match kind:
+		ShopData.ClerkKind.CURIOUS:
+			return Babble.CURIOUS
+		ShopData.ClerkKind.WANDERER:
+			return Babble.WANDERER
+	return Babble.DISTRACTED
 
 
 ## Chi parla, nei sottotitoli.
@@ -662,6 +673,7 @@ func _build() -> void:
 	_bubble.visible = false
 
 	_steps = Audio.speaker(self, "Steps", &"clerk_step", STEPS_HEARD_FROM)
+	_voice = Babble.speaker(self, _voice_tone(), VOICE_HEARD_FROM, EYES_HEIGHT)
 
 	_body = AnimatableBody3D.new()
 	_body.name = "Body"

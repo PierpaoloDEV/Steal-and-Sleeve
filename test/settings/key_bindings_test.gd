@@ -133,7 +133,7 @@ func test_keys_have_a_name_in_every_language() -> void:
 		for key in ["ACTION_BENCH_TEAR", "KEYS_TITLE", "KEYS_PRESS", "KEYS_CONFLICT", "KEYS_RESET",
 				"BENCH_BURST_ONCE", "BENCH_BURST_STOPPED_ONCE", "BUILD_KEYS_HINT", "BUILD_KEYS_ONCE_HINT",
 				"FINALE_SKIP_ONCE", "CREDITS_FASTER_ONCE", "CAPTION_CLERK", "CAPTION_GUARD", "CAPTION_AGENT",
-				"CAPTION_GUEST", "CAPTION_MUMBLE"] + CaptionsHud.ORDER:
+				"CAPTION_GUEST", "CAPTION_CUSTOMER", "CAPTION_HOODED", "CAPTION_MUMBLE"] + CaptionsHud.ORDER:
 			assert_str(tr(key)).override_failure_message(code + " " + key).is_not_equal(key)
 		assert_int(tr("BUILD_KEYS_HINT").count("%s")).is_equal(4)
 		assert_int(tr("BUILD_KEYS_ONCE_HINT").count("%s")).is_equal(4)

@@ -5,9 +5,11 @@ extends Node3D
 
 const MODEL_SCENE := preload("res://scenes/npc/visual/hooded_model.tscn")
 const SPEED := 1.7
+const VOICE_HEARD_FROM := 14.0
 
 var model: CharacterModel
 
+var _voice: AudioStreamPlayer3D
 var _path: Array[Vector3] = []
 var _facing := 0.0
 var _wait := 0.0
@@ -20,6 +22,7 @@ func setup(index: int) -> void:
 	add_child(model)
 	(model.get_node("Model/armature/Skeleton3D/Hood/Rim%d" % index) as Node3D).visible = true
 	model.show_phone(false)
+	_voice = Babble.speaker(self, Babble.HOODED + 0.04 * index, VOICE_HEARD_FROM)
 
 
 ## Va lungo `path`, partendo dopo `delay` secondi, e alla fine si volta verso `facing` (yaw).
@@ -38,6 +41,8 @@ func bid(price: int) -> void:
 	_label().text = MoneyText.text(price)
 	_label().visible = true
 	model.react(CharacterModel.SHOUT)
+	Babble.say(_voice)
+	EventBus.voice_heard.emit("CAPTION_HOODED", shown_bid(), _voice, VOICE_HEARD_FROM)
 
 
 func hush() -> void:

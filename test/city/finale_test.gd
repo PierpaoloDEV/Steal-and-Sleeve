@@ -76,6 +76,8 @@ func test_by_day_the_agent_mumbles_and_points_at_the_sign() -> void:
 	assert_bool(sign.visible).is_true()
 	_city.gate.use.interact(_player)
 	assert_str(_city.gate.said()).is_equal(VillaGate.MUMBLE)
+	assert_bool(_city.gate._voice.playing).is_true()
+	assert_str(_city.gate._voice.bus).is_equal("Voices")
 	assert_bool(_city.confirm.visible).is_false()
 	assert_bool(run.owns_villa()).is_false()
 

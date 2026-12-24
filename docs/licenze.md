@@ -26,6 +26,8 @@ Nessun file per ora.
 | Nome | Autore | Pagina | Licenza | Scaricato | Dove si usa | Note |
 |---|---|---|---|---|---|---|
 | `assets/audio/flat/tear.wav` | da confermare | — | da confermare | con #57 | strappo della bustina (`BenchSounds`) | il codice la dice "registrazione vera" ma non chi l'ha fatta: **da chiarire prima di pubblicare** |
+| `assets/audio/voices/ah.wav`, `mh.wav`, `talk.wav` | Flynn413 | [Talk_Default_High01](https://freesound.org/people/Flynn413/sounds/618161/) | CC0 1.0 | 2026-12-24 | voci di tutti i personaggi (`Babble`) | primi tre pezzi del file, in mono e allo stesso volume |
+| `assets/audio/voices/ehi.wav` | Flynn413 | [Talk_Fear_High02](https://freesound.org/people/Flynn413/sounds/618173/) | CC0 1.0 | 2026-12-24 | "EHI!" e "FUORI!" di commessi e controllori (`Babble`) | secondo pezzo del file, in mono e allo stesso volume |
 
 ## Caratteri
 
@@ -53,7 +55,7 @@ Da qui si parte quando serve un file nuovo. Licenze controllate il 2026-12-23 su
 | Musica | [Tallbeard Music Loop Bundle](https://tallbeard.itch.io/music-loop-bundle) | CC0 | niente IA |
 | Musica | [Saucer Lane](https://sheetwise.itch.io/saucer-lane-cafe-bgm-loops) e [Soft Rooms](https://sheetwise.itch.io/soft-rooms-bgm-loops) | CC0 | l'autore dichiara che un assistente IA ha aiutato a scrivere il codice che le compone; nessun modello che genera audio |
 | Musica | [Bossa Shop Theme](https://opengameart.org/content/bossa-shop-theme-in-low-fi-and-hd) | CC0 o CC-BY 3.0 | prendiamo la CC0 |
-| Voci | [Babble Engine](https://github.com/wrongfloor-dev/babble-engine) | MIT | da provare (#148); l'audio creato è nostro, anche per uso commerciale |
+| Voci | [Babble Engine](https://github.com/wrongfloor-dev/babble-engine) | MIT | provato e scartato (#148): le voci sintetiche suonano inquietanti |
 | Ambiente ed effetti | [OpenGameArt](https://opengameart.org/) e [Freesound](https://freesound.org/) | solo i file CC0 | da Freesound si scarica a mano dal sito, non con l'API |
 
 **Escluse:** Sonniss, Sketchfab e tutto ciò che non permette l'uso commerciale.

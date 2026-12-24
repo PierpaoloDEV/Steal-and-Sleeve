@@ -474,6 +474,8 @@ CAPTION_CLERK,Commesso,Clerk,Dependiente,Vendeur,Verkäufer,Vendedor
 CAPTION_GUARD,Controllore,Guard,Vigilante,Vigile,Wachmann,Segurança
 CAPTION_AGENT,Agente,Agent,Agente,Agent,Makler,Corretor
 CAPTION_GUEST,Invitato,Guest,Invitado,Invité,Gast,Convidado
+CAPTION_CUSTOMER,Cliente,Customer,Cliente,Client,Kunde,Cliente
+CAPTION_HOODED,Incappucciato,Hooded figure,Encapuchado,Encapuchonné,Kapuzenträger,Encapuzado
 CAPTION_MUMBLE,bla bla bla,blah blah blah,bla bla bla,bla bla bla,bla bla bla,blá-blá-blá
 CAPTION_VOICE,%s: %s,%s: %s,%s: %s,%s : %s,%s: %s,%s: %s
 ACHIEVEMENTS_TITLE,Traguardi,Achievements,Logros,Succès,Erfolge,Conquistas
