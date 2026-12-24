@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "hill_far"
+albedo_color = Color(0.5, 0.67, 0.55, 1)
+roughness = 1.0
+metallic_specular = 0.1

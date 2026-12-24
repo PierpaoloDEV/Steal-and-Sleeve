@@ -1,29 +1,27 @@
 [gd_scene format=3]
 
-[sub_resource type="Gradient" id="Gradient_ownxn"]
-offsets = PackedFloat32Array(0, 0.45, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.9, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_gnb5l"]
-gradient = SubResource("Gradient_ownxn")
-width = 32
-height = 32
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mypiv"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spark"]
 transparency = 1
-cull_mode = 2
 shading_mode = 0
 vertex_color_use_as_albedo = true
-albedo_color = Color(1.1, 1.1, 1.1, 1)
-albedo_texture = SubResource("GradientTexture2D_gnb5l")
-billboard_mode = 3
+vertex_color_is_srgb = true
+albedo_color = Color(1.35, 1.35, 1.35, 1)
 
-[sub_resource type="QuadMesh" id="QuadMesh_0vy5d"]
-material = SubResource("StandardMaterial3D_mypiv")
-size = Vector2(0.55, 0.55)
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_spark"]
+material = SubResource("StandardMaterial3D_spark")
+radius = 0.085
+height = 0.95
+radial_segments = 6
+rings = 1
+
+[sub_resource type="Gradient" id="Gradient_age"]
+offsets = PackedFloat32Array(0, 0.12, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.85, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_kind"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.72, 0.9)
+colors = PackedColorArray(1, 1, 1, 1, 0.72, 0.72, 0.72, 1, 2.2, 2.2, 2.2, 1)
 
 [sub_resource type="Curve" id="Curve_0nemq"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -36,12 +34,17 @@ amount = 110
 lifetime = 1.9
 one_shot = true
 explosiveness = 0.95
-mesh = SubResource("QuadMesh_0vy5d")
+mesh = SubResource("CapsuleMesh_spark")
+particle_flag_align_y = true
 direction = Vector3(0, 1, 0)
 spread = 180.0
 gravity = Vector3(0, -2.5, 0)
-initial_velocity_min = 7.0
+initial_velocity_min = 8.5
 initial_velocity_max = 10.0
 damping_min = 2.0
 damping_max = 3.0
+scale_amount_min = 0.7
+scale_amount_max = 1.15
 scale_amount_curve = SubResource("Curve_0nemq")
+color_ramp = SubResource("Gradient_age")
+color_initial_ramp = SubResource("Gradient_kind")

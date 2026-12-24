@@ -80,9 +80,20 @@ func _street_gaps() -> Array[Vector3]:
 		for x: Vector2 in _street_stretches(side):
 			gaps.append_array(_gaps(Vector3(x.x, 0, side * City.STREET_HALF), Vector3(x.y, 0, side * City.STREET_HALF),
 					Vector3(0, 0, -side), 4.0))
-	# In fondo a ovest la strada è chiusa da un palazzo.
-	gaps.append_array(_gaps(Vector3(City.WEST_X, 0, -City.STREET_HALF), Vector3(City.WEST_X, 0, City.STREET_HALF),
-			Vector3.RIGHT, 4.0))
+	gaps.append_array(_west_square_gaps())
+	return gaps
+
+
+## In fondo a ovest la strada finisce nella piazzetta, chiusa dalle case sugli altri lati e alle spalle.
+func _west_square_gaps() -> Array[Vector3]:
+	var gaps: Array[Vector3] = []
+	var a := City.WEST_SQUARE.position
+	var b := City.WEST_SQUARE.end
+	gaps.append_array(_gaps(Vector3(a.x, 0, a.y), Vector3(a.x, 0, b.y), Vector3.RIGHT, 1.0))
+	gaps.append_array(_gaps(Vector3(a.x, 0, a.y), Vector3(b.x, 0, a.y), Vector3.BACK, 1.0))
+	gaps.append_array(_gaps(Vector3(a.x, 0, b.y), Vector3(b.x, 0, b.y), Vector3.FORWARD, 1.0))
+	for z: Vector2 in [Vector2(a.y, -City.STREET_HALF), Vector2(City.STREET_HALF, b.y)]:
+		gaps.append_array(_gaps(Vector3(b.x, 0, z.x), Vector3(b.x, 0, z.y), Vector3.LEFT, 1.0))
 	return gaps
 
 

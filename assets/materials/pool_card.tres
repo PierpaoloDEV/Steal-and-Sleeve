@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/pool_card.gdshader" id="1"]
+
+[resource]
+resource_name = "pool_card"
+shader = ExtResource("1")
+shader_parameter/paper = Color(1, 0.98, 0.94, 1)
+shader_parameter/gold = Color(0.98, 0.8, 0.36, 1)
+metadata/preview_color = Color(1, 0.98, 0.94, 1)

@@ -2,13 +2,10 @@
 
 [ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
 [ext_resource type="Material" path="res://assets/materials/water_sea.tres" id="1_44vba"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/yacht_pier.res" id="2_acym0"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/yacht_hull.res" id="3_mmu46"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/yacht_cabins.res" id="4_lsoyd"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/yacht_pool.res" id="5_1w3ph"]
 [ext_resource type="MultiMesh" path="res://assets/meshes/goals/yacht_cards.res" id="6_dnoa0"]
 [ext_resource type="PackedScene" path="res://scenes/city/visual/street_lamp.tscn" id="7_bcj3h"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/sale_sign.res" id="8_ft4si"]
+[ext_resource type="PackedScene" path="res://assets/models/yacht_goal.glb" id="yacht_goal"]
+[ext_resource type="Material" path="res://assets/materials/water_open_sea.tres" id="water_open"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_732ot"]
 material = ExtResource("1_44vba")
@@ -142,6 +139,10 @@ editor_description = "Lo yacht nel porto (SPEC §3.1), obiettivo finale delle ci
 editor_description = "Il mare, che copre il terreno oltre il cancello."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 462.5, 0.07, 0)
 mesh = SubResource("PlaneMesh_732ot")
+surface_material_override/0 = ExtResource("water_open")
+
+[node name="Model" parent="." instance=ExtResource("yacht_goal")]
+editor_description = "Tutto quello che si vede dello yacht (blender/models/yacht_goal.py): scafo, ponti, salone, piscina, pontile e la baia col faro. Le collisioni sono nei nodi della scena."
 
 [node name="SeaBed" type="StaticBody3D" parent="." unique_id=467332492]
 editor_description = "Il fondo, basso: chi casca in acqua torna a riva a piedi."
@@ -184,9 +185,6 @@ shape = SubResource("BoxShape3D_fujmn")
 [node name="Barge" type="CollisionShape3D" parent="Pier" unique_id=828412367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 0.3, 11)
 shape = SubResource("BoxShape3D_4qi7l")
-
-[node name="Mesh" type="MeshInstance3D" parent="Pier" unique_id=303301271]
-mesh = ExtResource("2_acym0")
 
 [node name="Deck" type="StaticBody3D" parent="." unique_id=1166045536]
 editor_description = "Il ponte, con le murate che non fanno cadere."
@@ -283,9 +281,6 @@ shape = SubResource("BoxShape3D_vey4h")
 transform = Transform3D(0.6989225, 0, 0.71519744, 0, 1, 0, -0.71519744, 0, 0.6989225, 183.40714, 3.5, 2.1794245)
 shape = SubResource("BoxShape3D_p6fxl")
 
-[node name="Mesh" type="MeshInstance3D" parent="Deck" unique_id=731031744]
-mesh = ExtResource("3_mmu46")
-
 [node name="Villa" type="StaticBody3D" parent="." unique_id=1433535274]
 editor_description = "Le cabine dello yacht: in mezzo c'è il salone, che si attraversa dalla passerella alla piscina."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, 6, 0)
@@ -313,16 +308,16 @@ shape = SubResource("BoxShape3D_0k1f1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.3, 0)
 shape = SubResource("BoxShape3D_q5q1a")
 
-[node name="Mesh" type="MeshInstance3D" parent="Villa" unique_id=1552413587]
-mesh = ExtResource("4_lsoyd")
+[node name="Light" type="OmniLight3D" parent="Villa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+light_color = Color(1, 0.85, 0.62, 1)
+light_energy = 0.9
+omni_range = 9.0
 
 [node name="Garden" type="Node3D" parent="." unique_id=2141111822]
 editor_description = "Il ponte con la piscina di carte."
 
 [node name="Pool" type="StaticBody3D" parent="Garden" unique_id=1754817463]
-
-[node name="Mesh" type="MeshInstance3D" parent="Garden/Pool" unique_id=78968211]
-mesh = ExtResource("5_1w3ph")
 
 [node name="Cards" type="MultiMeshInstance3D" parent="Garden/Pool" unique_id=861522728]
 multimesh = ExtResource("6_dnoa0")
@@ -352,9 +347,6 @@ curve = SubResource("Curve3D_cqkd6")
 [node name="SaleSign" type="Node3D" parent="." unique_id=92030093]
 editor_description = "L'insegna IN VENDITA, poi VENDUTO."
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 131.2, 7, 0)
-
-[node name="Board" type="MeshInstance3D" parent="SaleSign" unique_id=243207153]
-mesh = ExtResource("8_ft4si")
 
 [node name="Words" type="Label3D" parent="SaleSign" unique_id=2127984892]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.08)

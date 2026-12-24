@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/edge_facade.gdshader" id="1"]
+
+[resource]
+resource_name = "facade_sea"
+shader = ExtResource("1")
+shader_parameter/wall_a = Color(0.95, 0.95, 0.93, 1)
+shader_parameter/wall_b = Color(0.55, 0.78, 0.88, 1)
+shader_parameter/wall_c = Color(0.949, 0.8902, 0.7961, 1)
+shader_parameter/wall_d = Color(0.98, 0.78, 0.32, 1)
+shader_parameter/accent_a = Color(0.24, 0.45, 0.76, 1)
+shader_parameter/accent_b = Color(0.55, 0.78, 0.93, 1)
+shader_parameter/accent_c = Color(0.3686, 0.5608, 0.4863, 1)
+shader_parameter/trim = Color(0.9843, 0.9529, 0.8824, 1)
+shader_parameter/plinth = Color(0.93, 0.94, 0.95, 1)
+metadata/preview_color = Color(0.95, 0.95, 0.93, 1)

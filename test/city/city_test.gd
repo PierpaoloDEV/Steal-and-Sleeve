@@ -164,7 +164,8 @@ func test_minimap_draws_the_city_in_the_hud() -> void:
 	assert_object(map).is_not_null()
 	assert_bool(map.is_visible_in_tree()).is_true()
 	var card := Rect2(Vector2.ZERO, Minimap.CARD)
-	for point: Vector3 in [City.YOUR_DOOR, City.gate_position(), City.lot_front(1), City.lot_front(8)]:
+	for point: Vector3 in [City.YOUR_DOOR, City.gate_position(), City.lot_front(1), City.lot_front(8),
+			Vector3(City.WEST_SQUARE.position.x, 0, City.WEST_SQUARE.position.y)]:
 		assert_bool(card.has_point(map.to_map(point))).override_failure_message(str(point)).is_true()
 	assert_float(map.to_map(City.lot_front(2)).x).is_greater(map.to_map(City.lot_front(1)).x)
 

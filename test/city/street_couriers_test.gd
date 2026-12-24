@@ -152,6 +152,20 @@ func test_drones_keep_up_with_you() -> void:
 				.is_between(1.0, 6.5)
 
 
+## Nella piazzetta all'inizio della strada ti seguono, girando attorno alla Statua.
+func test_drones_follow_you_into_the_west_square() -> void:
+	await _open(3)
+	var middle := City.WEST_SQUARE.get_center()
+	for spot: Vector3 in [Vector3(middle.x + 3.0, 0, 0), Vector3(City.WEST_SQUARE.position.x + 1.0, 0, 12.0)]:
+		_player.global_position = spot
+		_pass(20.0)
+		for actor in _city.couriers.actors:
+			var at := actor.global_position
+			assert_float(_flat(at, spot)).is_less(4.0)
+			assert_bool(City.on_west_square(at)).is_true()
+			assert_float(_flat(at, Vector3(middle.x, 0, middle.y))).is_greater(2.5)
+
+
 func test_bike_and_scooter_park_where_you_went_in_last() -> void:
 	for tier in [1, 2]:
 		await _open(tier)

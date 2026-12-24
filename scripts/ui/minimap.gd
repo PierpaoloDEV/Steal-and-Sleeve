@@ -1,7 +1,7 @@
 class_name Minimap
 extends Control
 ## La minimappa della città nell'HUD (SPEC §3.1, §10), disegnata a mano su un foglietto
-## Cartoleria: la strada, il tuo negozio con la stellina, la Ferramenta, i lotti (a matita i
+## Cartoleria: la strada con la piazzetta, il tuo negozio con la stellina, la Ferramenta, i lotti (a matita i
 ## negozi, col contorno leggero le palazzine), le traverse sbarrate finché sono chiuse, il cancello e la
 ## villa sulla collina. Tu sei la freccetta rossa. I tratti tremolano come a penna, ma sempre
 ## uguali: il tremolio viene da un seme fisso.
@@ -10,7 +10,7 @@ extends Control
 ## Il foglietto e il pezzo di città che ci sta disegnato sopra (x lungo la strada, z).
 const CARD := Vector2(260, 170)
 const MARGIN := 24.0
-const AREA := Rect2(-14, -49.5, 172, 99)
+const AREA := Rect2(-44, -58, 202, 116)
 ## Le pagine delle due traverse, con le stesse proporzioni.
 const CROSS_AREAS: Array[Rect2] = [Rect2(-53, -124, 230, 132.25), Rect2(-39, -8, 306, 175.95)]
 const PEN := 2.0
@@ -116,6 +116,18 @@ func _sketch() -> void:
 			_line(rng, Vector3(from, 0, side * half), Vector3(x - City.CROSS_STREET_WIDTH / 2.0, 0, side * half), ink)
 			from = x + City.CROSS_STREET_WIDTH / 2.0
 		_line(rng, Vector3(from, 0, side * half), Vector3(end, 0, side * half), ink)
+	# La piazzetta in fondo a ovest, con l'aiuola della Statua.
+	var square := City.WEST_SQUARE
+	for side: float in [-1.0, 1.0]:
+		var deep := side * square.size.y / 2.0
+		_line(rng, Vector3(square.end.x, 0, side * half), Vector3(square.end.x, 0, deep), ink)
+		_line(rng, Vector3(square.end.x, 0, deep), Vector3(square.position.x, 0, deep), ink)
+	_line(rng, Vector3(square.position.x, 0, square.position.y), Vector3(square.position.x, 0, square.end.y), ink)
+	var middle := Vector3(square.get_center().x, 0, square.get_center().y)
+	var bed := PackedVector2Array()
+	for i in 13:
+		bed.append(to_map(middle + Vector3(4.0, 0, 0).rotated(Vector3.UP, TAU * i / 12.0)))
+	_strokes.append([bed, faint, PEN])
 	# Una croce sull'imbocco delle traverse ancora chiuse; quelle aperte si vedono cominciare.
 	for street in CrossStreet.X.size():
 		var x := CrossStreet.X[street]

@@ -17,6 +17,8 @@ const LOW_DRONES := 3
 const HIGH_ROW := 1.0
 ## Quanto stanno lontani dalle facciate.
 const FACADE_GAP := 1.0
+## Quanto stanno lontani dal centro della piazzetta, dove c'è la Statua.
+const STATUE_GAP := 3.2
 
 var actors: Array[StreetCourier] = []
 
@@ -71,8 +73,20 @@ func spot(i: int, player: Player, door := Vector3.INF) -> Vector3:
 	var street := City.street_at(at if door == Vector3.INF else door)
 	if street >= 0:
 		return CrossStreet.clamp_to_street(street, Vector3(at.x, height, at.z), FACADE_GAP)
+	if City.on_west_square(at):
+		return _in_west_square(Vector3(at.x, height, at.z))
 	var edge := City.STREET_HALF - FACADE_GAP
-	return Vector3(clampf(at.x, City.WEST_X + 1.0, City.GATE_X - 1.0), height, clampf(at.z, -edge, edge))
+	return Vector3(clampf(at.x, City.WEST_X, City.GATE_X - 1.0), height, clampf(at.z, -edge, edge))
+
+
+## Il punto della piazzetta più vicino ad `at` dove si può stare: lontano dai muri e dalla Statua.
+static func _in_west_square(at: Vector3) -> Vector3:
+	var square := City.WEST_SQUARE.grow(-FACADE_GAP)
+	var spot := Vector2(at.x, at.z).clamp(square.position, square.end)
+	var away := spot - City.WEST_SQUARE.get_center()
+	if away.length() < STATUE_GAP:
+		spot += (away.normalized() if away.length() > 0.01 else Vector2.RIGHT) * (STATUE_GAP - away.length())
+	return Vector3(spot.x, at.y, spot.y)
 
 
 ## Da che parte ci si allinea davanti alla porta `door`: lungo la sua facciata.

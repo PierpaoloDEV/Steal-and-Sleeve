@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/meshes/scenery/sea_decor.res" id="1_nc135"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/scenery/gulls.res" id="2_whkm6"]
+[ext_resource type="PackedScene" path="res://assets/models/sea_decor.glb" id="model"]
+[ext_resource type="PackedScene" path="res://assets/models/gulls.glb" id="flock"]
 
 [sub_resource type="Animation" id="Animation_0jmk0"]
 length = 40.0
@@ -27,15 +27,13 @@ _data = {
 [node name="SeaDecor" type="Node3D" unique_id=1948023596]
 editor_description = "Gli arredi della città di mare (SPEC §3.1), nelle coordinate della città: gabbiani, tende a righe, barche in secca. Solo aspetto."
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1050031934]
-mesh = ExtResource("1_nc135")
+[node name="Model" parent="." instance=ExtResource("model")]
 
 [node name="Gulls" type="Node3D" parent="." unique_id=992934523]
 editor_description = "I gabbiani in volo, che girano in cerchio."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92, 17, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="Gulls" unique_id=1868918276]
-mesh = ExtResource("2_whkm6")
+[node name="Model" parent="Gulls" instance=ExtResource("flock")]
 
 [node name="Flight" type="AnimationPlayer" parent="." unique_id=1079469365]
 libraries/ = SubResource("AnimationLibrary_frnue")

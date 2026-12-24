@@ -1,0 +1,7 @@
+[gd_resource type="PlaneMesh" format=3]
+
+[ext_resource type="Material" path="res://assets/materials/pool_card.tres" id="1_okrt5"]
+
+[resource]
+material = ExtResource("1_okrt5")
+size = Vector2(0.5, 0.7)

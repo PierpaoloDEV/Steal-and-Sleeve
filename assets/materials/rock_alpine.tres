@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "rock_alpine"
+albedo_color = Color(0.42, 0.47, 0.58, 1)
+roughness = 1.0
+metallic_specular = 0.1

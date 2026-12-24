@@ -44,6 +44,11 @@ Senza effetti, per confronto (la forma deve reggere anche così, è la qualità 
   | Pezzo di palazzina (piano terra o piano; tetto) | ≤ 1.100; ≤ 400 |
   | Negozio visto da fuori (facciata, insegna, tende e arredo) | ≤ 8.000 fino al livello 3; ≤ 10.000 al 4; ≤ 12.000 al 5 e al Megastore |
   | Creatura di una carta (corpo + parti) | ≤ 3.000 |
+  | Obiettivo finale (villa, yacht, castello, isola) col suo paesaggio | ≤ 40.000: ce n'è uno solo per città |
+  | Cancello di un tema con ante e termometro | ≤ 12.000 |
+  | Piazzetta della Statua (selciato, alberi, panchine), senza le case | ≤ 12.000 |
+  | Arredi di un tema lungo la strada; tetti degli edifici ai bordi | ≤ 12.000; ≤ 12.000 |
+  | Statua del giocatore | ≤ 5.000 |
 
 - Le cose ripetute tante volte (bustine sugli scaffali, carte a terra) vanno in `MultiMeshInstance3D` con il colore per istanza.
 
@@ -189,7 +194,9 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 
 **Città** (un set di esterni per tema: provincia, mare, montagna, tropicale)
 - strada, marciapiedi, lampioni, palazzine ✅ (kit modulare `palazzine_kit`: piani terra, piani, tetti; colori, persiane e tetti dal tema), grata "Lavori in corso" ✅ (`street_grate`), nastro con palloncini ✅
-- edifici di bordo, collinetta e villa ✅ (e yacht, castello, isola per gli altri temi), giardino con la piscina di carte ✅, cancello con agente e cartellone a termometro ✅, cartonati della festa ✅
+- definitivi (#146): villa ✅ sulla collinetta con atrio, giardino e piscina di carte; yacht ✅ al molo, castello ✅ sulla rupe col cortile del tesoro, isola ✅ con la casa di paglia e il vulcano, ognuno col suo orizzonte; cancelli dei quattro temi ✅ con cartellone a termometro; cartonati, coriandoli e fuochi della festa ✅; Statua del giocatore ✅ con basetta e monumento, al centro della sua piazzetta ✅ circondata dalle palazzine
+- definitivi (#146): edifici ai bordi ✅ (facciate disegnate da uno shader, tetti veri diversi per tema) e arredi di mare, montagna e tropici ✅
+- **come si riconosce un tema da lontano:** la sagoma in fondo alla strada (tetto di tegole tra i cipressi, fumaiolo rosso e pavese, torri a cono, paglia a due piani sotto il vulcano), poi i tetti (coppi, terrazze con cupole azzurre, ardesia con la neve, paglia) e il verde sul marciapiede
 - Ferramenta Industriale, Via delle fumetterie (facciate piccole e colorate) ✅, Galleria coperta ✅, piazza della Fiera ✅
 - veicoli: pickup, furgone, camion, tir, elicottero, UFO, astronave; drone ✅ e drone cargo ✅
 

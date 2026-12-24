@@ -3,31 +3,11 @@
 [ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/villa/slope.res" id="1_5duww"]
 [ext_resource type="Shape3D" path="res://assets/meshes/villa/slope_shape.res" id="2_nmkat"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/villa/driveway.res" id="3_vf5xu"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/villa/top.res" id="4_2u7lb"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/villa/villa.res" id="5_xeam6"]
-[ext_resource type="Material" path="res://assets/materials/creature_marble.tres" id="6_3pakq"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/villa/hall.res" id="7_ci2d2"]
-[ext_resource type="Material" path="res://assets/materials/paper_white.tres" id="8_strds"]
-[ext_resource type="Material" path="res://assets/materials/plastic_red.tres" id="9_2px7c"]
 [ext_resource type="MultiMesh" path="res://assets/meshes/villa/pool_cards.res" id="10_5vgyx"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/villa/garden.res" id="11_wl3cq"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/villa/hedges.res" id="12_467em"]
 [ext_resource type="PackedScene" path="res://scenes/city/visual/street_lamp.tscn" id="13_1wxoj"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u6wsg"]
-albedo_color = Color(0.42, 0.6, 0.32, 1)
-roughness = 0.9
-
-[sub_resource type="PrismMesh" id="PrismMesh_m5eqt"]
-material = SubResource("StandardMaterial3D_u6wsg")
-left_to_right = 1.0
-size = Vector3(15.5, 7.6, 0.2)
-
-[sub_resource type="PrismMesh" id="PrismMesh_uwi5s"]
-material = SubResource("StandardMaterial3D_u6wsg")
-left_to_right = 1.0
-size = Vector3(15.5, 7.6, 0.2)
+[ext_resource type="PackedScene" path="res://assets/models/villa_goal.glb" id="villa_goal"]
+[ext_resource type="Material" path="res://assets/materials/grass_lawn.tres" id="grass_lawn"]
 
 [sub_resource type="Curve3D" id="Curve3D_w4ldu"]
 _data = {
@@ -75,35 +55,11 @@ size = Vector3(0.4, 2.8, 0.8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_qilhy"]
 size = Vector3(0.4, 2.8, 0.8)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_c3n5n"]
-material = ExtResource("6_3pakq")
-top_radius = 0.22
-bottom_radius = 0.26
-height = 3.2
-radial_segments = 16
-rings = 1
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_dlqnw"]
 size = Vector3(0.45, 3.2, 0.45)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_i2gt0"]
-material = ExtResource("6_3pakq")
-top_radius = 0.22
-bottom_radius = 0.26
-height = 3.2
-radial_segments = 16
-rings = 1
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_l2c3o"]
 size = Vector3(0.45, 3.2, 0.45)
-
-[sub_resource type="BoxMesh" id="BoxMesh_c8o0p"]
-material = ExtResource("8_strds")
-size = Vector3(0.12, 1.7, 6.6)
-
-[sub_resource type="BoxMesh" id="BoxMesh_yh3yc"]
-material = ExtResource("9_2px7c")
-size = Vector3(0.12, 1.95, 6.85)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p06nu"]
 size = Vector3(0.6, 1, 9.8)
@@ -232,20 +188,13 @@ editor_description = "La collinetta della villa (SPEC §2.1), nelle coordinate d
 
 [node name="Mesh" type="MeshInstance3D" parent="Slope" unique_id=1445961433]
 mesh = ExtResource("1_5duww")
+surface_material_override/0 = ExtResource("grass_lawn")
 
 [node name="Shape" type="CollisionShape3D" parent="Slope" unique_id=379791686]
 shape = ExtResource("2_nmkat")
 
-[node name="Side0" type="MeshInstance3D" parent="Slope" unique_id=1026143881]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119.4, 3.8, -54.95)
-mesh = SubResource("PrismMesh_m5eqt")
-
-[node name="Side1" type="MeshInstance3D" parent="Slope" unique_id=1220306812]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119.4, 3.8, 54.95)
-mesh = SubResource("PrismMesh_uwi5s")
-
-[node name="Road" type="MeshInstance3D" parent="." unique_id=74822632]
-mesh = ExtResource("3_vf5xu")
+[node name="Model" parent="." instance=ExtResource("villa_goal")]
+editor_description = "Tutto quello che si vede della villa (blender/models/villa_goal.py): casa, atrio, giardino, siepi, vialetto e colline. Le collisioni sono nei nodi della scena."
 
 [node name="Driveway" type="Path3D" parent="." unique_id=792927662]
 editor_description = "Il vialetto a terra, dal cancello alla porta della villa."
@@ -271,6 +220,7 @@ shape = SubResource("BoxShape3D_wyynw")
 
 [node name="Mesh" type="MeshInstance3D" parent="Top" unique_id=1965860159]
 mesh = ExtResource("4_2u7lb")
+surface_material_override/0 = ExtResource("grass_lawn")
 
 [node name="Villa" type="StaticBody3D" parent="." unique_id=2132002561]
 editor_description = "La villa sulla collinetta: il suo corpo è quello che si vede dalla tua porta. In mezzo c'è l'atrio, che si attraversa dalla porta al giardino."
@@ -312,15 +262,8 @@ shape = SubResource("BoxShape3D_4unc1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, -2.1, 1.8)
 shape = SubResource("BoxShape3D_qilhy")
 
-[node name="Mesh" type="MeshInstance3D" parent="Villa" unique_id=2144041256]
-mesh = ExtResource("5_xeam6")
-
 [node name="Column0" type="StaticBody3D" parent="." unique_id=644329304]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130.3, 8, -2.6)
-
-[node name="Mesh" type="MeshInstance3D" parent="Column0" unique_id=1435229086]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
-mesh = SubResource("CylinderMesh_c3n5n")
 
 [node name="Shape" type="CollisionShape3D" parent="Column0" unique_id=265163856]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
@@ -328,10 +271,6 @@ shape = SubResource("BoxShape3D_dlqnw")
 
 [node name="Column1" type="StaticBody3D" parent="." unique_id=856459429]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130.3, 8, 2.6)
-
-[node name="Mesh" type="MeshInstance3D" parent="Column1" unique_id=250699154]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
-mesh = SubResource("CylinderMesh_i2gt0")
 
 [node name="Shape" type="CollisionShape3D" parent="Column1" unique_id=1135945012]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
@@ -346,19 +285,9 @@ light_color = Color(1, 0.85, 0.62, 1)
 light_energy = 1.1
 omni_range = 9.0
 
-[node name="Mesh" type="MeshInstance3D" parent="Hall" unique_id=1903786536]
-mesh = ExtResource("7_ci2d2")
-
 [node name="SaleSign" type="Node3D" parent="." unique_id=1266203912]
 editor_description = "Il cartello sulla villa, verso la strada: IN VENDITA, poi VENDUTO (Words, lo scrive il codice)."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.85, 13.2, 0)
-
-[node name="Board" type="MeshInstance3D" parent="SaleSign" unique_id=756515648]
-mesh = SubResource("BoxMesh_c8o0p")
-
-[node name="Border" type="MeshInstance3D" parent="SaleSign" unique_id=683728305]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0, 0)
-mesh = SubResource("BoxMesh_yh3yc")
 
 [node name="Words" type="Label3D" parent="SaleSign" unique_id=1402395124]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08, 0, 0)
@@ -471,9 +400,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138, 8, 16)
 [node name="Shape" type="CollisionShape3D" parent="Garden/Tree8" unique_id=1865833767]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 shape = SubResource("BoxShape3D_20k4w")
-
-[node name="Mesh" type="MeshInstance3D" parent="Garden" unique_id=1129732548]
-mesh = ExtResource("11_wl3cq")
 
 [node name="Hedges" type="Node3D" parent="." unique_id=53665958]
 
@@ -626,9 +552,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 172, 9.2, 0)
 
 [node name="Shape" type="CollisionShape3D" parent="Hedges/Back" unique_id=219260852]
 shape = SubResource("BoxShape3D_r6b5r")
-
-[node name="Mesh" type="MeshInstance3D" parent="Hedges" unique_id=1037353253]
-mesh = ExtResource("12_467em")
 
 [node name="Lamps" type="Node3D" parent="." unique_id=528253271]
 

@@ -2,7 +2,7 @@ class_name CityStatue
 extends Node3D
 ## La **Statua** d'oro del giocatore (SPEC §9.8): mezzo metro ad acquisto, senza limite. Fino a 1,5 m è
 ## una statuetta nel locale, accanto alla Mensola dei trofei; poi sta sul marciapiede davanti alla tua
-## porta; dall'8° acquisto è un monumento sulla rotatoria tra il tuo negozio e la Ferramenta.
+## porta; dall'8° acquisto è un monumento in mezzo alla piazzetta all'inizio della strada.
 ## Quante volte è stata comprata non cambia mentre sei in città: si costruisce una volta sola.
 
 const STATUE_SCENE := preload("res://scenes/city/visual/statue.tscn")
@@ -10,7 +10,7 @@ const PLINTH_SCENE := preload("res://scenes/city/visual/statue_plinth.tscn")
 const MONUMENT_SCENE := preload("res://scenes/city/visual/statue_monument.tscn")
 ## Oltre questa altezza il piedistallo si allarga con la Statua, che sennò sporgerebbe.
 const PEDESTAL_FITS := 6.0
-## Ma non all'infinito: attorno deve restare la strada per passare.
+## Ma non all'infinito: attorno deve restare la piazzetta per passare.
 const PEDESTAL_WIDEST := 2.5
 
 var place := Prestige.StatuePlace.NONE

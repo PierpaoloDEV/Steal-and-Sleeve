@@ -58,6 +58,10 @@ const VILLA_SIZE := Vector3(16, 7, 12)
 ## Fin dove arriva la città: edifici in fondo ai lotti e oltre il tuo negozio.
 const BACK_Z := STREET_HALF + LOT_DEPTH
 const WEST_X := -12.0
+## La piazzetta all'inizio della strada, oltre `WEST_X` (§3.1): chiusa dalle case sugli altri tre
+## lati, col monumento della Statua in mezzo (§9.8). Le case a sud sono sottili: dietro c'è il retrobottega.
+const WEST_SQUARE := Rect2(WEST_X - 30.0, -14.0, 30.0, 28.0)
+const WEST_SQUARE_SOUTH_DEPTH := 1.5
 ## Il tuo negozio: il locale sulla strada e il retrobottega dietro (§3.1, §6).
 const YOUR_SHOP_WIDTH := 12.0
 ## Quanto resta libero tra i muri del retrobottega e gli edifici che gli fanno posto: a ovest
@@ -894,6 +898,11 @@ static func street_at(point: Vector3) -> int:
 	return -1
 
 
+## Se `point` è nella piazzetta all'inizio della strada.
+static func on_west_square(point: Vector3) -> bool:
+	return WEST_SQUARE.has_point(Vector2(point.x, point.z))
+
+
 ## Dove va un negozio grande `size` (facciata × profondità) nel lotto `lot`: al centro del
 ## lotto, con la facciata (il suo +Z) sul marciapiede e verso la strada.
 static func lot_transform(lot: int, size: Vector2) -> Transform3D:
@@ -1049,7 +1058,9 @@ func _build_street_houses() -> void:
 	var last_lot := LOT_COLUMNS[-1] + LOT_REACH
 	var north := _house_row(parent, "North", Vector3(0, 0, -STREET_HALF), Vector3.FORWARD)
 	var store := HARDWARE_SIZE.x / 2.0
-	north.row(WEST_X, -store)
+	# I due angoli con la piazzetta sono alti come il velo di facciate che li gira.
+	var corner := WEST_X + Palazzine.SKIN_DEPTH
+	north.row(corner, -store, Vector2i(3, 3), true)
 	north.above(-store, store, HARDWARE_TOP)
 	north.row(store, first_lot)
 	north.row(last_lot, GATE_X, Vector2i(2, 2), false, GATE_HOUSES_DEPTH)
@@ -1061,11 +1072,29 @@ func _build_street_houses() -> void:
 			GATE_HOUSES_DEPTH)
 	south.row(-first_lot, -home)
 	south.above(-home, home, YOUR_SHOP_TOP)
-	south.row(home, -WEST_X)
+	south.row(home, -corner, Vector2i(3, 3), true)
 	south.finish()
-	# Un velo di facciate davanti al palazzo che chiude la strada a ovest.
-	_house_row(parent, "West", Vector3(WEST_X + 0.1, 0, 0), Vector3.LEFT) \
-			.cover(-STREET_HALF, STREET_HALF).finish()
+	_build_west_square_houses(parent)
+
+
+## Le case attorno alla piazzetta: chiudono la città a ovest (§3.1).
+func _build_west_square_houses(parent: Node3D) -> void:
+	var middle := WEST_SQUARE.get_center()
+	var half := WEST_SQUARE.size / 2.0
+	var west := _house_row(parent, "West", Vector3(WEST_SQUARE.position.x, 0, middle.y), Vector3.LEFT)
+	west.row(-half.y, half.y)
+	west.finish()
+	var north := _house_row(parent, "SquareNorth", Vector3(middle.x, 0, WEST_SQUARE.position.y), Vector3.FORWARD)
+	north.row(-half.x, half.x)
+	north.finish()
+	var south := _house_row(parent, "SquareSouth", Vector3(middle.x, 0, WEST_SQUARE.end.y), Vector3.BACK)
+	south.row(-half.x, half.x, Vector2i(2, 3), true, WEST_SQUARE_SOUTH_DEPTH)
+	south.finish()
+	# Le spalle della strada: il fianco delle case d'angolo.
+	var shoulder := (half.y - STREET_HALF) / 2.0
+	for side: float in [-1.0, 1.0]:
+		_house_row(parent, "SquareNorthEast" if side < 0.0 else "SquareSouthEast",
+				Vector3(WEST_X, 0, side * (STREET_HALF + shoulder)), Vector3.RIGHT).cover(-shoulder, shoulder).finish()
 
 
 func _house_row(parent: Node3D, row_name: String, at: Vector3, inward: Vector3) -> Palazzine:
@@ -1200,6 +1229,9 @@ func _build_statue() -> void:
 	add_child(statue)
 	statue.setup(run.prestige, your_shop.statue_spot(), get_node("Scenery/StatueSidewalk"),
 			get_node("Scenery/StatueMonument"))
+	# Il monumento prende il posto del piedistallo vuoto della piazzetta.
+	if statue.place == Prestige.StatuePlace.MONUMENT:
+		get_node("Scenery/WestSquare/Waiting").free()
 
 
 ## Gli edifici a ovest e dietro il tuo negozio si spostano quanto serve al retrobottega (§6.1):

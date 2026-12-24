@@ -14,6 +14,7 @@ Lo script salva il `.blend` accanto a sé e il `.glb` in `assets/models/`. Al pr
 - `character.py`: scheletro condiviso, pesi, animazioni comuni ed export dei personaggi (sotto, "Personaggi").
 - `people.py`: le forme dei personaggi, corpo e vestiti; `hair.py`: capelli, baffi, barbe e occhiali.
 - `shelf_kit.py`: gli scaffali dei negozi, larghi quanto serve (`shelf_small`, `shelf_long`), coi ripiani alle altezze dei `PackSpot`.
+- `goal_kit.py`: obiettivi, cancelli, fondali e Statua (sotto, "Obiettivi, cancelli e fondali").
 - `models/`: uno script per modello.
 - `external.py` ed `external/`: i modelli scaricati da altri (sotto, "Modelli esterni").
 - `fixtures/import_check.py`: il modello di prova usato dai test in `test/import/`.
@@ -48,6 +49,10 @@ Negli script usa `pipeline.material("wood_light")` (o passa il nome a `rbox`): c
 | Pietra e roccia | `stone_grey`, `stone_dark`, `stone_white`, `rock_grey` |
 | Terreno e acqua (altre città) | `sand_light`, `grass_alpine`, `snow_white`, `water_sea`, `water_lagoon` |
 | Piante e tetti (altre città) | `fir_green`, `palm_green`, `thatch_straw`, `roof_slate`, `roof_terracotta`, `wood_bleached` |
+| Prati e colline | `grass_lawn`, `grass_alp`, `sand_beach` (`ShaderMaterial` a chiazze, `lawn.gdshader`), `hill_near`, `hill_far`, `hill_alpine`, `hill_jungle`, `rock_alpine`, `rock_volcano` |
+| Mare aperto | `water_open_sea`, `water_open_lagoon` (`open_water.gdshader`: chiara a riva, scura al largo) |
+| Villa e obiettivi | `plaster_villa`, `floor_villa`, `paving_villa`, `cobble`, `deck_teak`, `tile_pool`, `bamboo`, `window_warm` (finestre accese), `pool_card` (le carte in piscina) |
+| Facciate ai bordi | `facade_<tema>` (`edge_facade.gdshader`), solo sulle scatole di `Edges` |
 | Vortici | `vortex_wind`, `vortex_ribbon`, `vortex_dust` (tromba d'aria), `vortex_drain`, `vortex_foam` (gorgo), `vortex_void`, `vortex_ring`, `vortex_shard` (buco nero): `ShaderMaterial` che girano da soli, vedi "Merce e attrezzi del ladro" |
 | Pelle | `skin` (uno `ShaderMaterial` che dipinge anche la faccia, vedi "Pelle e faccia") |
 | Capelli | `hair` (uno `ShaderMaterial`: il colore è un parametro d'istanza) |
@@ -224,6 +229,18 @@ Quattro script fanno più modelli ciascuno, una funzione per modello col nome de
 - Un pezzo è solo ciò che sporge dal muro (il fronte è −Y, l'origine al centro della base sul filo della facciata); il muro pieno dietro lo fa `scripts/city/palazzine.gd`, che allarga i pezzi di poco per riempire giusto e fonde la fila in una mesh sola.
 - `plaster_warm`, `paint_shop` e `roof_slate` sono segnaposto: il codice ci mette muro, persiane e tetto del tema (`house_walls`, `house_accents`, `house_roofs` in `data/city_themes/`).
 - Le altezze (3,1 m il piano terra, 2,95 m i piani) sono anche costanti di `Palazzine`; un test controlla che coincidano.
+
+## Obiettivi, cancelli e fondali
+
+Qui si lavora nelle **coordinate della scena di Godot** (x, y in su, z): i numeri si copiano dalle collisioni. `goal_kit.Sculpt` accumula i pezzi (`box`, `lathe`, `tube`, `sheet`, tetti, finestre, palme, abeti…) dentro `with s.at(x, y, z, ry=…)`, e `export` si ferma se il modello supera il budget.
+
+- `models/villa_goal.py`, `yacht_goal.py`, `castle_goal.py`, `island_goal.py` → l'obiettivo col paesaggio attorno, un solo nodo `Model` nella scena. Collisioni, `Marker3D`, scritte e carte restano nella scena: se sposti un muro, sposta anche la sua forma.
+- `models/gates.py` → `gate_<tema>` e `gate_<tema>_leaf` (l'anta sinistra; la destra è la stessa girata), `gate_board`, `evening_sign`. `models/party.py` → `cutout_base`.
+- `models/edges.py` → `edges_<tema>` ed `edges_home_<tema>`, i tetti delle schiere ai bordi. Le case sono larghe `HOUSE`, come `house` in `edge_facade.gdshader`: se cambi uno cambia l'altro.
+- `models/west_square.py` → `west_square_<tema>`, selciato e arredo della piazzetta della Statua. Le case attorno le fa `City`; le collisioni, uguali nei quattro temi, sono in `west_square.tscn`: se sposti un albero o una panchina, spostali anche lì.
+- `models/decor.py` → `sea_decor`, `mountain_decor`, `tropical_decor`, `gulls`, `parrots`.
+- `models/statue.py` → `statue` (il `player.glb` messo in posa e reso d'oro: se cambia il giocatore, rilancialo), `statue_plinth`, `statue_roundabout`, `statue_pedestal`.
+- Le superfici (`sheet`) si vedono da un lato solo: se una parete sparisce, inverti l'ordine delle righe.
 
 ## Modelli esterni
 
