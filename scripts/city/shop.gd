@@ -453,6 +453,14 @@ func path(from: Vector3, to: Vector3) -> PackedVector3Array:
 	return points
 
 
+## Se in `point` (nel mondo) si può stare in piedi senza toccare muri, scaffali e bancone.
+func is_walkable(point: Vector3) -> bool:
+	var local := to_local(point)
+	var grid := _grids[_floor_of(local)]
+	var cell := _cell_of(local)
+	return grid.region.has_point(cell) and not grid.is_point_solid(cell)
+
+
 ## La strada tra due punti del piano `level`, tutto nello spazio del negozio.
 func _floor_path(from: Vector3, to: Vector3, level: int) -> PackedVector3Array:
 	var points := PackedVector3Array()

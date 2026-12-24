@@ -1125,6 +1125,10 @@ func _sync_fair() -> void:
 		front.name = "Front"
 		front.position.z = run.fair.data.size.y / 2.0 + Shop.WALL_THICKNESS
 		fair.add_child(front)
+		var crowd := FairCrowd.new()
+		crowd.name = "Crowd"
+		fair.add_child(crowd)
+		crowd.setup(fair)
 		_show_lots()
 	cross_streets[Run.CrossStreets.GALLERY].close_square(fair == null)
 	if minimap != null:

@@ -101,6 +101,9 @@ func _seat_player(at: Transform3D, i: int, color: Color, dice: RandomNumberGener
 	var player: CustomerModel = PLAYER_SCENE.instantiate()
 	player.name = "Player%d" % i
 	player.transform = at
+	# Persone di fila: allo stesso tavolo non ce ne sono due uguali.
+	player.set_person(CustomerModel.SEATED[posmod(hash([_shop.index, "people", _first_seat]) + i, CustomerModel.SEATED.size())])
+	player.keep_only_person()
 	add_child(player)
 	player.show_phone(false)
 	player.set_skin(CharacterModel.SKIN_TONES[dice.randi_range(0, CharacterModel.SKIN_TONES.size() - 1)])
@@ -108,8 +111,6 @@ func _seat_player(at: Transform3D, i: int, color: Color, dice: RandomNumberGener
 	if look != "":
 		(player.get_node("Model/armature/Skeleton3D/Looks/" + look) as Node3D).visible = true
 	(player.get_node("Model/armature/Skeleton3D/PhotoPose") as PhotoPose).follow(player)
-	# Persone di fila: allo stesso tavolo non ce ne sono due uguali.
-	player.set_person(CustomerModel.SEATED[posmod(hash([_shop.index, "people", _first_seat]) + i, CustomerModel.SEATED.size())])
 	player.set_clothes(color)
 	_players.append(player)
 	_hands_at.append((player.get_node("HandR") as Node3D).position)
