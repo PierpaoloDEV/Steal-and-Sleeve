@@ -1,145 +1,32 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/materials/metal_steel.tres" id="mat_metal_steel"]
-[ext_resource type="Material" path="res://assets/materials/glass_glow.tres" id="mat_glass_glow"]
-[ext_resource type="Material" path="res://assets/materials/emissive_warm.tres" id="mat_emissive_warm"]
-[ext_resource type="Material" path="res://assets/materials/plastic_cyan.tres" id="mat_plastic_cyan"]
-[ext_resource type="Material" path="res://assets/materials/paper_cream.tres" id="mat_paper_cream"]
+[ext_resource type="PackedScene" path="res://assets/models/ufo.glb" id="1_model"]
 
 [sub_resource type="StandardMaterial3D" id="beam_mat"]
 transparency = 1
+cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.6, 1, 0.75, 0.35)
-cull_mode = 2
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_0"]
-material = ExtResource("mat_metal_steel")
-top_radius = 0.7
-bottom_radius = 1
-height = 0.35
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
-material = ExtResource("mat_metal_steel")
-top_radius = 1
-bottom_radius = 0.7
-height = 0.2
-
-[sub_resource type="SphereMesh" id="SphereMesh_2"]
-material = ExtResource("mat_glass_glow")
-radius = 0.5
-height = 0.9
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
-material = ExtResource("mat_metal_steel")
-top_radius = 0.05
-bottom_radius = 0.05
-height = 1.4
-
-[sub_resource type="SphereMesh" id="SphereMesh_4"]
-material = ExtResource("mat_emissive_warm")
-radius = 0.07
-height = 0.14
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
-size = Vector3(2, 1, 2)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
-material = ExtResource("mat_plastic_cyan")
-top_radius = 0.6
-bottom_radius = 0.6
-height = 0.08
-
-[sub_resource type="BoxMesh" id="BoxMesh_6"]
-material = ExtResource("mat_paper_cream")
-size = Vector3(0.9, 1, 0.9)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
-size = Vector3(1.2, 1.2, 1.2)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_7"]
+[sub_resource type="CylinderMesh" id="beam_mesh"]
 material = SubResource("beam_mat")
 top_radius = 0.6
 bottom_radius = 0.9
 height = 1.5
 
-[node name="Ufo" type="Node3D"]
-editor_description = "Origine a terra; la cabina guarda -Z (verso la saracinesca), il carico +Z (verso il varco da cui lo si carica). Il raggio traente (Beam) si accende quando parte."
+[node name="Ufo" instance=ExtResource("1_model")]
+editor_description = "Viene da blender/models/vehicles.py. Origine a terra; la cabina guarda -Z (verso la saracinesca), il carico +Z (verso il varco da cui lo si carica). Il raggio traente (Beam) si accende quando parte."
 
-[node name="Cab" type="StaticBody3D" parent="."]
-
-[node name="Disc" type="MeshInstance3D" parent="Cab"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
-mesh = SubResource("CylinderMesh_0")
-
-[node name="Rim" type="MeshInstance3D" parent="Cab"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.48, 0)
-mesh = SubResource("CylinderMesh_1")
-
-[node name="Dome" type="MeshInstance3D" parent="Cab"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
-mesh = SubResource("SphereMesh_2")
-
-[node name="Leg" type="MeshInstance3D" parent="Cab"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.75)
-mesh = SubResource("CylinderMesh_3")
-
-[node name="Leg2" type="MeshInstance3D" parent="Cab"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6495, 0.7, -0.375)
-mesh = SubResource("CylinderMesh_3")
-
-[node name="Leg3" type="MeshInstance3D" parent="Cab"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6495, 0.7, -0.375)
-mesh = SubResource("CylinderMesh_3")
-
-[node name="Light" type="MeshInstance3D" parent="Cab"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.9)
-mesh = SubResource("SphereMesh_4")
-
-[node name="Light2" type="MeshInstance3D" parent="Cab"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7794, 1.6, 0.45)
-mesh = SubResource("SphereMesh_4")
-
-[node name="Light3" type="MeshInstance3D" parent="Cab"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7794, 1.6, -0.45)
-mesh = SubResource("SphereMesh_4")
-
-[node name="Light4" type="MeshInstance3D" parent="Cab"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -0.9)
-mesh = SubResource("SphereMesh_4")
-
-[node name="Light5" type="MeshInstance3D" parent="Cab"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7794, 1.6, -0.45)
-mesh = SubResource("SphereMesh_4")
-
-[node name="Light6" type="MeshInstance3D" parent="Cab"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7794, 1.6, 0.45)
-mesh = SubResource("SphereMesh_4")
-
-[node name="Shape" type="CollisionShape3D" parent="Cab"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
-shape = SubResource("BoxShape3D_6")
-
-[node name="Bed" type="StaticBody3D" parent="."]
-
-[node name="Pad" type="MeshInstance3D" parent="Bed"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
-mesh = SubResource("CylinderMesh_5")
-
-[node name="Cargo" type="MeshInstance3D" parent="Bed"]
-editor_description = "Il carico: il codice lo alza da 0 a pieno secondo i posti occupati, tenendo fermo il fondo."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
-mesh = SubResource("BoxMesh_6")
-
-[node name="Shape" type="CollisionShape3D" parent="Bed"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
-shape = SubResource("BoxShape3D_9")
+[node name="Cargo" parent="Bed"]
+editor_description = "Il carico: il codice lo schiaccia in altezza quanto è pieno il veicolo, e lo shader cargo.gdshader ne fa comparire gli scatoloni uno alla volta."
+extra_cull_margin = 2.0
 
 [node name="Beam" type="MeshInstance3D" parent="."]
 editor_description = "Il raggio traente, spento finché il disco non parte."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 visible = false
-mesh = SubResource("CylinderMesh_7")
+mesh = SubResource("beam_mesh")
 
 [node name="StatusSpot" type="Marker3D" parent="."]
 editor_description = "Dove sta il cartellino coi posti pieni o il tempo al ritorno."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 0.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 1.2)
