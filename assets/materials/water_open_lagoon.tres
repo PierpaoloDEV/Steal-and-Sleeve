@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/open_water.gdshader" id="1"]
+
+[resource]
+resource_name = "water_open_lagoon"
+shader = ExtResource("1")
+shader_parameter/deep = Color(0.07, 0.5, 0.62, 1)
+shader_parameter/shallow = Color(0.32, 0.83, 0.78, 1)
+shader_parameter/foam = Color(0.96, 1, 1, 1)
+shader_parameter/shore = 122.0
+shader_parameter/reach = 55.0
+shader_parameter/center = Vector2(161, 0)
+shader_parameter/ring = Vector2(31, 24)
+shader_parameter/crest = 0.85
+metadata/preview_color = Color(0.16, 0.72, 0.72, 1)

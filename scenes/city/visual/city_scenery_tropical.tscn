@@ -2,13 +2,14 @@
 
 [ext_resource type="PackedScene" path="res://scenes/city/visual/city_scenery.tscn" id="1_base"]
 [ext_resource type="Material" path="res://assets/materials/palm_green.tres" id="2_m"]
-[ext_resource type="Material" path="res://assets/materials/plaster_coral.tres" id="3_m"]
-[ext_resource type="Material" path="res://assets/materials/plaster_mint.tres" id="4_m"]
-[ext_resource type="Material" path="res://assets/materials/plaster_sun.tres" id="5_m"]
 [ext_resource type="Material" path="res://assets/materials/sand_light.tres" id="6_m"]
 [ext_resource type="Material" path="res://assets/materials/stone_grey.tres" id="7_m"]
 [ext_resource type="Material" path="res://assets/materials/wood_light.tres" id="8_m"]
 [ext_resource type="PackedScene" path="res://scenes/city/visual/tropical_decor.tscn" id="9_decor"]
+[ext_resource type="Material" path="res://assets/materials/facade_tropical.tres" id="facade"]
+[ext_resource type="PackedScene" path="res://assets/models/edges_tropical.glb" id="edges"]
+[ext_resource type="PackedScene" path="res://assets/models/edges_home_tropical.glb" id="edges_home"]
+[ext_resource type="PackedScene" path="res://assets/models/west_square_tropical.glb" id="square_model"]
 
 [node name="CitySceneryTropico" instance=ExtResource("1_base")]
 editor_description = "Il fondale della città tropicale (SPEC §3.1): la stessa pianta di city_scenery.tscn a colori accesi, con le palme."
@@ -26,28 +27,28 @@ surface_material_override/0 = ExtResource("8_m")
 surface_material_override/0 = ExtResource("8_m")
 
 [node name="Mesh" parent="Edges/BackRow"]
-surface_material_override/0 = ExtResource("3_m")
+surface_material_override/0 = ExtResource("facade")
 
 [node name="Mesh" parent="Edges/BackRow2"]
-surface_material_override/0 = ExtResource("5_m")
+surface_material_override/0 = ExtResource("facade")
 
 [node name="Mesh" parent="Edges/BackRow3"]
-surface_material_override/0 = ExtResource("4_m")
+surface_material_override/0 = ExtResource("facade")
 
 [node name="Mesh" parent="Edges/BackRow4"]
-surface_material_override/0 = ExtResource("3_m")
+surface_material_override/0 = ExtResource("facade")
 
 [node name="Mesh" parent="Edges/BackRow5"]
-surface_material_override/0 = ExtResource("5_m")
+surface_material_override/0 = ExtResource("facade")
 
 [node name="Mesh" parent="Edges/WestRow"]
-surface_material_override/0 = ExtResource("4_m")
+surface_material_override/0 = ExtResource("facade")
 
 [node name="Mesh" parent="Edges/HomeWest"]
-surface_material_override/0 = ExtResource("3_m")
+surface_material_override/0 = ExtResource("facade")
 
 [node name="Mesh" parent="Edges/HomeSouth"]
-surface_material_override/0 = ExtResource("5_m")
+surface_material_override/0 = ExtResource("facade")
 
 [node name="Mesh" parent="Edges/Hedge"]
 surface_material_override/0 = ExtResource("2_m")
@@ -56,3 +57,25 @@ surface_material_override/0 = ExtResource("2_m")
 surface_material_override/0 = ExtResource("2_m")
 
 [node name="Decor" parent="." instance=ExtResource("9_decor")]
+
+[node name="Roofs" parent="Edges"]
+visible = false
+
+[node name="ThemeRoofs" parent="Edges" instance=ExtResource("edges")]
+
+[node name="Roofs" parent="Edges/HomeWest"]
+visible = false
+
+[node name="ThemeRoofs" parent="Edges/HomeWest" instance=ExtResource("edges_home")]
+
+[node name="Roofs" parent="Edges/HomeSouth"]
+visible = false
+
+[node name="ThemeRoofs" parent="Edges/HomeSouth" instance=ExtResource("edges_home")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+
+[node name="SquareModel" parent="."]
+visible = false
+
+[node name="ThemeSquare" parent="." instance=ExtResource("square_model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0, 0)

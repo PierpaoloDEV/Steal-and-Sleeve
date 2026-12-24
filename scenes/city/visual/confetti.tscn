@@ -4,10 +4,11 @@
 cull_mode = 2
 shading_mode = 0
 vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
 
 [sub_resource type="QuadMesh" id="QuadMesh_b21n2"]
 material = SubResource("StandardMaterial3D_d26na")
-size = Vector2(0.09, 0.06)
+size = Vector2(0.075, 0.105)
 
 [sub_resource type="Gradient" id="Gradient_iydtb"]
 interpolation_mode = 1
@@ -17,7 +18,7 @@ colors = PackedColorArray(0.8784314, 0.3529412, 0.2901961, 1, 0.9490196, 0.76078
 [node name="Confetti" type="CPUParticles3D" unique_id=830051884]
 editor_description = "Uno sbuffo di coriandoli dalla sua origine."
 emitting = false
-amount = 140
+amount = 170
 lifetime = 3.5
 one_shot = true
 explosiveness = 0.95
@@ -32,4 +33,6 @@ angular_velocity_min = -360.0
 angular_velocity_max = 360.0
 damping_min = 1.0
 damping_max = 2.0
+scale_amount_min = 0.55
+scale_amount_max = 1.1
 color_initial_ramp = SubResource("Gradient_iydtb")

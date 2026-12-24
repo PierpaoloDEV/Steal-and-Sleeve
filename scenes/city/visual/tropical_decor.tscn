@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/meshes/scenery/tropical_decor.res" id="1_d6dw8"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/scenery/parrots.res" id="2_gwe3g"]
+[ext_resource type="PackedScene" path="res://assets/models/tropical_decor.glb" id="model"]
+[ext_resource type="PackedScene" path="res://assets/models/parrots.glb" id="flock"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_w6yoh"]
 size = Vector3(0.34, 3, 0.34)
@@ -54,7 +54,6 @@ _data = {
 &"fly": SubResource("Animation_inq60")
 }
 
-
 [node name="TropicalDecor" type="Node3D" unique_id=1817805880]
 editor_description = "Gli arredi della città tropicale (SPEC §3.1), nelle coordinate della città: palme sul marciapiede, tetti di paglia, fiori. Solo aspetto, tranne i tronchi."
 
@@ -100,15 +99,13 @@ shape = SubResource("BoxShape3D_tvu5t")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105, 1.5, -5.9)
 shape = SubResource("BoxShape3D_eshre")
 
-[node name="Mesh" type="MeshInstance3D" parent="Trunks" unique_id=704817929]
-mesh = ExtResource("1_d6dw8")
+[node name="Model" parent="." instance=ExtResource("model")]
 
 [node name="Gulls" type="Node3D" parent="." unique_id=543582550]
 editor_description = "I pappagalli in volo, che girano in cerchio."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 12, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="Gulls" unique_id=1607824266]
-mesh = ExtResource("2_gwe3g")
+[node name="Model" parent="Gulls" instance=ExtResource("flock")]
 
 [node name="Flight" type="AnimationPlayer" parent="." unique_id=36428748]
 libraries/ = SubResource("AnimationLibrary_xpbpj")

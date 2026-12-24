@@ -1,14 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/castle_way.res" id="1_fg1rq"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/castle_base.res" id="2_uc3lh"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/castle.res" id="3_pt0q5"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/castle_hall.res" id="4_xbgml"]
 [ext_resource type="MultiMesh" path="res://assets/meshes/goals/castle_cards.res" id="5_ku137"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/castle_mountains.res" id="6_c0mv5"]
 [ext_resource type="PackedScene" path="res://scenes/city/visual/street_lamp.tscn" id="7_ihjas"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/sale_sign.res" id="8_i00x3"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_goal.glb" id="castle_goal"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_unw5r"]
 size = Vector3(15.432432, 0.5, 5.4)
@@ -107,6 +102,9 @@ point_count = 4
 [node name="CastleGoal" type="Node3D" unique_id=690692263]
 editor_description = "Il castello in montagna (SPEC §3.1), obiettivo finale della città di montagna, nelle coordinate della città: salita di roccia, ponte levatoio sul fossato, castello con la sala del tesoro a cielo aperto. Stessi segnaposto di villa_hill.tscn."
 
+[node name="Model" parent="." instance=ExtResource("castle_goal")]
+editor_description = "Tutto quello che si vede del castello (blender/models/castle_goal.py): rupe, rampa, ponte levatoio, torri, cortile del tesoro e le montagne. Le collisioni sono negli altri nodi."
+
 [node name="Way" type="StaticBody3D" parent="." unique_id=553045972]
 editor_description = "La salita di roccia e il ponte levatoio."
 
@@ -142,9 +140,6 @@ shape = SubResource("BoxShape3D_6riw3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.4, 0.1, 11.4)
 shape = SubResource("BoxShape3D_03x3q")
 
-[node name="Mesh" type="MeshInstance3D" parent="Way" unique_id=2003259924]
-mesh = ExtResource("1_fg1rq")
-
 [node name="Base" type="StaticBody3D" parent="." unique_id=574443045]
 editor_description = "La roccia su cui sta il castello."
 
@@ -167,9 +162,6 @@ shape = SubResource("BoxShape3D_dmluc")
 [node name="Bed" type="CollisionShape3D" parent="Base" unique_id=1392737478]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160, 3.7, 0)
 shape = SubResource("BoxShape3D_q2iab")
-
-[node name="Mesh" type="MeshInstance3D" parent="Base" unique_id=225952805]
-mesh = ExtResource("2_uc3lh")
 
 [node name="Villa" type="StaticBody3D" parent="." unique_id=1763045978]
 editor_description = "Il castello: in mezzo c'è l'androne, che si attraversa dal ponte levatoio alla sala del tesoro."
@@ -203,8 +195,11 @@ shape = SubResource("BoxShape3D_n65wc")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 shape = SubResource("BoxShape3D_86125")
 
-[node name="Mesh" type="MeshInstance3D" parent="Villa" unique_id=1336768376]
-mesh = ExtResource("3_pt0q5")
+[node name="Light" type="OmniLight3D" parent="Villa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+light_color = Color(1, 0.85, 0.62, 1)
+light_energy = 0.9
+omni_range = 9.0
 
 [node name="Garden" type="Node3D" parent="." unique_id=630514181]
 editor_description = "La sala del tesoro, a cielo aperto, col mucchio di carte."
@@ -247,9 +242,6 @@ shape = SubResource("BoxShape3D_yr602")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 172.8, 6.5, 0)
 shape = SubResource("BoxShape3D_mvcea")
 
-[node name="Mesh" type="MeshInstance3D" parent="Garden/Hall" unique_id=38747563]
-mesh = ExtResource("4_xbgml")
-
 [node name="Cards" type="MultiMeshInstance3D" parent="Garden/Hall" unique_id=1857593870]
 multimesh = ExtResource("5_ku137")
 
@@ -260,11 +252,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.1, 4, -4.4)
 [node name="PoolMax" type="Marker3D" parent="Garden" unique_id=65943493]
 editor_description = "L'angolo opposto, all'altezza sotto cui conta come tuffo."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 163.9, 5.9, 4.4)
-
-[node name="Mountains" type="Node3D" parent="." unique_id=1056656950]
-
-[node name="Mesh" type="MeshInstance3D" parent="Mountains" unique_id=1844368606]
-mesh = ExtResource("6_c0mv5")
 
 [node name="Lamps" type="Node3D" parent="." unique_id=332646456]
 
@@ -287,9 +274,6 @@ curve = SubResource("Curve3D_2lemp")
 [node name="SaleSign" type="Node3D" parent="." unique_id=387625165]
 editor_description = "L'insegna IN VENDITA, poi VENDUTO."
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 131.7, 10.8, 0)
-
-[node name="Board" type="MeshInstance3D" parent="SaleSign" unique_id=2001891267]
-mesh = ExtResource("8_i00x3")
 
 [node name="Words" type="Label3D" parent="SaleSign" unique_id=321495621]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.08)
@@ -411,3 +395,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124.7, 6.920548, 1.2)
 [node name="Confetti3" type="Marker3D" parent="Party" unique_id=2125925504]
 editor_description = "Da dove partono i coriandoli 3."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.9, 7.4, -0.9)
+
+[node name="Peaks" parent="Model"]
+cast_shadow = 0
+
+[editable path="Model"]

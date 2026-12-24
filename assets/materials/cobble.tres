@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/shop_floor.gdshader" id="1"]
+
+[resource]
+resource_name = "cobble"
+shader = ExtResource("1")
+shader_parameter/pattern = 1
+shader_parameter/color_a = Color(0.72, 0.7, 0.68, 1)
+shader_parameter/color_b = Color(0.64, 0.62, 0.62, 1)
+shader_parameter/line_color = Color(0.46, 0.45, 0.46, 1)
+shader_parameter/module = Vector2(0.62, 0.62)
+shader_parameter/line_width = 0.035
+shader_parameter/roughness = 0.9
+shader_parameter/half_room = Vector2(0, 0)
+metadata/preview_color = Color(0.72, 0.7, 0.68, 1)

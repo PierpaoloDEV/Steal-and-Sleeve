@@ -50,6 +50,11 @@ Senza effetti, per confronto (la forma deve reggere anche così, è la qualità 
   | Tenda e insegna di un negozio delle traverse | ≤ 1.200 |
   | Tendone della Fiera (tetto, teli e luci); piazza davanti (insegna, ingresso, bancarelle) | ≤ 9.000; ≤ 11.000 |
   | Creatura di una carta (corpo + parti) | ≤ 3.000 |
+  | Obiettivo finale (villa, yacht, castello, isola) col suo paesaggio | ≤ 40.000: ce n'è uno solo per città |
+  | Cancello di un tema con ante e termometro | ≤ 12.000 |
+  | Piazzetta della Statua (selciato, alberi, panchine), senza le case | ≤ 12.000 |
+  | Arredi di un tema lungo la strada; tetti degli edifici ai bordi | ≤ 12.000; ≤ 12.000 |
+  | Statua del giocatore | ≤ 5.000 |
 
 - Le cose ripetute tante volte (bustine sugli scaffali, carte a terra) vanno in `MultiMeshInstance3D` con il colore per istanza.
 
@@ -196,7 +201,9 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 **Città** (un set di esterni per tema: provincia, mare, montagna, tropicale)
 - definitivi (#145): lampione `street_lamp` ✅ di ghisa col collo di cigno e gli anelli d'oro; `street_furniture` ✅ con panchine, cestini, idranti, buche delle lettere, paletti e alberelli, più cordoli, giunti, linee e strisce pedonali; nastro con palloncini ✅
 - palazzine ✅ (kit modulare `palazzine_kit`: piani terra, piani, tetti; colori, persiane e tetti dal tema), grata "Lavori in corso" ✅ (`street_grate`)
-- edifici di bordo, collinetta e villa ✅ (e yacht, castello, isola per gli altri temi), giardino con la piscina di carte ✅, cancello con agente e cartellone a termometro ✅, cartonati della festa ✅
+- definitivi (#146): villa ✅ sulla collinetta con atrio, giardino e piscina di carte; yacht ✅ al molo, castello ✅ sulla rupe col cortile del tesoro, isola ✅ con la casa di paglia e il vulcano, ognuno col suo orizzonte; cancelli dei quattro temi ✅ con cartellone a termometro; cartonati, coriandoli e fuochi della festa ✅; Statua del giocatore ✅ con basetta e monumento, al centro della sua piazzetta ✅ circondata dalle palazzine
+- definitivi (#146): edifici ai bordi ✅ (facciate disegnate da uno shader, tetti veri diversi per tema) e arredi di mare, montagna e tropici ✅
+- **come si riconosce un tema da lontano:** la sagoma in fondo alla strada (tetto di tegole tra i cipressi, fumaiolo rosso e pavese, torri a cono, paglia a due piani sotto il vulcano), poi i tetti (coppi, terrazze con cupole azzurre, ardesia con la neve, paglia) e il verde sul marciapiede
 - definitivi (#145): Ferramenta Industriale ✅ di lamiera grecata grigia, col giallo da cantiere e le strisce di pericolo; insegna con ingranaggio e chiave inglese, dentro scaffalature pesanti e la parete degli attrezzi. Lampadine, vetri alti e chiarore sul marciapiede stanno sotto `Lamp`: la sera è l'unica accesa
 - definitivi (#145): Via delle fumetterie ✅, tutta scoppi e nuvolette: l'eroe mascherato sull'arco, copertine giganti appese, il retino a puntini sull'asfalto, le edicole e il murale a vignette in fondo; tende a strisce e insegne a nuvoletta sui negozi
 - definitivi (#145): Galleria coperta ✅, bordeaux e oro: portale con l'orologio e il rosone di vetri colorati, volta di vetro su archi d'oro, colonne, lampadari e marmo intarsiato; in fondo la piazza della Fiera ✅ col portico cieco sui muri

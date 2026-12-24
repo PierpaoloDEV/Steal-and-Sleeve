@@ -2,15 +2,13 @@
 
 [ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
 [ext_resource type="Material" path="res://assets/materials/water_lagoon.tres" id="1_gvt1f"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/island_pier.res" id="2_81thn"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/goals/island_sand.res" id="3_ugihy"]
 [ext_resource type="Shape3D" path="res://assets/meshes/goals/island_shape.res" id="4_44268"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/island_house.res" id="5_bwdou"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/island_palms.res" id="6_k8bvp"]
 [ext_resource type="MultiMesh" path="res://assets/meshes/goals/island_cards.res" id="7_sv1qr"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/island_far.res" id="8_p3fkb"]
 [ext_resource type="PackedScene" path="res://scenes/city/visual/street_lamp.tscn" id="9_cfttb"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/sale_sign.res" id="10_btjmn"]
+[ext_resource type="PackedScene" path="res://assets/models/island_goal.glb" id="island_goal"]
+[ext_resource type="Material" path="res://assets/materials/water_open_lagoon.tres" id="water_open"]
+[ext_resource type="Material" path="res://assets/materials/sand_beach.tres" id="sand_beach"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_amslq"]
 material = ExtResource("1_gvt1f")
@@ -113,10 +111,14 @@ point_count = 6
 [node name="IslandGoal" type="Node3D" unique_id=1674347732]
 editor_description = "L'isola privata (SPEC §3.1), obiettivo finale delle città tropicali, nelle coordinate della città: pontile col motoscafo, sabbia, casa col tetto di paglia e laguna di carte. Stessi segnaposto di villa_hill.tscn."
 
+[node name="Model" parent="." instance=ExtResource("island_goal")]
+editor_description = "Tutto quello che si vede dell'isola (blender/models/island_goal.py): pontile, casa di paglia, giardino della laguna, vulcano e isolette. La spiaggia è in Sand; le collisioni sono negli altri nodi."
+
 [node name="Sea" type="MeshInstance3D" parent="." unique_id=263718664]
 editor_description = "Il mare, che copre il terreno oltre il cancello."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 462.5, 0.07, 0)
 mesh = SubResource("PlaneMesh_amslq")
+surface_material_override/0 = ExtResource("water_open")
 
 [node name="SeaBed" type="StaticBody3D" parent="." unique_id=1408532579]
 editor_description = "Il fondo, basso: chi casca in acqua torna a riva a piedi."
@@ -148,14 +150,12 @@ shape = SubResource("BoxShape3D_40wno")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117.6, 0.5, -4.2)
 shape = SubResource("BoxShape3D_32o5l")
 
-[node name="Mesh" type="MeshInstance3D" parent="Pier" unique_id=898794211]
-mesh = ExtResource("2_81thn")
-
 [node name="Sand" type="StaticBody3D" parent="." unique_id=656984427]
 editor_description = "La spiaggia, con la laguna scavata."
 
 [node name="Mesh" type="MeshInstance3D" parent="Sand" unique_id=887513760]
 mesh = ExtResource("3_ugihy")
+surface_material_override/0 = ExtResource("sand_beach")
 
 [node name="Shape" type="CollisionShape3D" parent="Sand" unique_id=735630181]
 shape = ExtResource("4_44268")
@@ -212,8 +212,11 @@ shape = SubResource("BoxShape3D_h3ceu")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 shape = SubResource("BoxShape3D_bj3ej")
 
-[node name="Mesh" type="MeshInstance3D" parent="Villa" unique_id=719809249]
-mesh = ExtResource("5_bwdou")
+[node name="Light" type="OmniLight3D" parent="Villa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+light_color = Color(1, 0.85, 0.62, 1)
+light_energy = 0.9
+omni_range = 9.0
 
 [node name="Garden" type="Node3D" parent="." unique_id=288165774]
 editor_description = "La laguna di carte e le palme."
@@ -264,9 +267,6 @@ shape = SubResource("BoxShape3D_lx2rl")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 171, 2.4979787, -10.5)
 shape = SubResource("BoxShape3D_168ai")
 
-[node name="Mesh" type="MeshInstance3D" parent="Garden/Palms" unique_id=1788829222]
-mesh = ExtResource("6_k8bvp")
-
 [node name="Cards" type="MultiMeshInstance3D" parent="Garden" unique_id=479779420]
 multimesh = ExtResource("7_sv1qr")
 
@@ -277,11 +277,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.2, 0, -4.2)
 [node name="PoolMax" type="Marker3D" parent="Garden" unique_id=1811419478]
 editor_description = "L'angolo opposto, all'altezza sotto cui conta come tuffo."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 163.8, 0.98, 4.2)
-
-[node name="Far" type="Node3D" parent="." unique_id=1619818734]
-
-[node name="Mesh" type="MeshInstance3D" parent="Far" unique_id=1898230442]
-mesh = ExtResource("8_p3fkb")
 
 [node name="Lamps" type="Node3D" parent="." unique_id=728056002]
 
@@ -304,9 +299,6 @@ curve = SubResource("Curve3D_c7lro")
 [node name="SaleSign" type="Node3D" parent="." unique_id=839119477]
 editor_description = "L'insegna IN VENDITA, poi VENDUTO."
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 129.8, 4.95, 0)
-
-[node name="Board" type="MeshInstance3D" parent="SaleSign" unique_id=1216445189]
-mesh = ExtResource("10_btjmn")
 
 [node name="Words" type="Label3D" parent="SaleSign" unique_id=1578298429]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.08)

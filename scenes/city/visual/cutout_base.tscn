@@ -1,39 +1,17 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
-[ext_resource type="Material" path="res://assets/materials/wood_light.tres" id="1_skdtd"]
-[ext_resource type="Material" path="res://assets/materials/paper_white.tres" id="2_ua3f1"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_rhojs"]
-material = ExtResource("1_skdtd")
-size = Vector3(0.8, 0.06, 0.45)
-
-[sub_resource type="BoxMesh" id="BoxMesh_ukerq"]
-material = ExtResource("1_skdtd")
-size = Vector3(0.1, 1.05, 0.04)
-
-[sub_resource type="BoxMesh" id="BoxMesh_i0sc6"]
-material = ExtResource("2_ua3f1")
-size = Vector3(0.7, 0.12, 0.02)
+[ext_resource type="PackedScene" path="res://assets/models/cutout_base.glb" id="model"]
 
 [node name="CutoutBase" type="Node3D" unique_id=831172303]
 editor_description = "La base di un cartonato della festa: piede e listello dietro. La sagoma, piatta, la mette il codice."
 
-[node name="Foot" type="MeshInstance3D" parent="." unique_id=741099232]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.02)
-mesh = SubResource("BoxMesh_rhojs")
-
-[node name="Strut" type="MeshInstance3D" parent="." unique_id=1426539884]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.09)
-mesh = SubResource("BoxMesh_ukerq")
-
-[node name="Plate" type="MeshInstance3D" parent="." unique_id=1466762611]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, -0.2)
-mesh = SubResource("BoxMesh_i0sc6")
+[node name="Model" parent="." instance=ExtResource("model")]
+editor_description = "La pedana (blender/models/party.py): targa davanti, gamba dietro."
 
 [node name="Name" type="Label3D" parent="." unique_id=762641490]
 editor_description = "Il nome del personaggio, sulla base."
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.09, -0.215)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.1, -0.302)
 pixel_size = 0.0016
 modulate = Color(0.2, 0.17, 0.14, 1)
 text = "GUEST_CLERK"

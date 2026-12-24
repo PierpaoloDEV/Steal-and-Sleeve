@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/edge_facade.gdshader" id="1"]
+
+[resource]
+resource_name = "facade_tropical"
+shader = ExtResource("1")
+shader_parameter/wall_a = Color(0.95, 0.52, 0.42, 1)
+shader_parameter/wall_b = Color(0.45, 0.8, 0.64, 1)
+shader_parameter/wall_c = Color(0.98, 0.78, 0.32, 1)
+shader_parameter/wall_d = Color(0.95, 0.95, 0.93, 1)
+shader_parameter/accent_a = Color(0.25, 0.82, 0.9, 1)
+shader_parameter/accent_b = Color(0.86, 0.79, 0.68, 1)
+shader_parameter/accent_c = Color(0.98, 0.98, 0.97, 1)
+shader_parameter/trim = Color(0.9843, 0.9529, 0.8824, 1)
+shader_parameter/plinth = Color(0.6, 0.6, 0.61, 1)
+metadata/preview_color = Color(0.95, 0.52, 0.42, 1)

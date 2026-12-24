@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/open_water.gdshader" id="1"]
+
+[resource]
+resource_name = "water_open_sea"
+shader = ExtResource("1")
+shader_parameter/deep = Color(0.08, 0.36, 0.56, 1)
+shader_parameter/shallow = Color(0.2, 0.6, 0.72, 1)
+shader_parameter/foam = Color(0.95, 0.99, 1, 1)
+shader_parameter/shore = 122.0
+shader_parameter/reach = 90.0
+shader_parameter/center = Vector2(160, 0)
+shader_parameter/ring = Vector2(0, 0)
+shader_parameter/crest = 0.85
+metadata/preview_color = Color(0.13, 0.47, 0.66, 1)

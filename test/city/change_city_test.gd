@@ -190,13 +190,16 @@ func test_the_statue_goes_from_the_shop_to_the_street() -> void:
 		await _load(_morning(1, row[0]))
 		var statue := _city.statue
 		assert_int(statue.place).is_equal(row[1])
+		assert_bool(_city.has_node("Scenery/WestSquare/Waiting")).is_equal(row[1] != Prestige.StatuePlace.MONUMENT)
 		if row[0] > 0:
 			assert_float(statue.figure.global_transform.basis.get_scale().y).is_equal_approx(row[0] * 0.5, 0.01)
 			var at := statue.figure.global_position
 			assert_bool(_city.your_shop.contains(at)).is_equal(row[1] == Prestige.StatuePlace.SHOP)
 			if row[1] == Prestige.StatuePlace.MONUMENT:
-				assert_vector(Vector3(at.x, 0, at.z)).is_equal_approx(Vector3.ZERO, Vector3.ONE * 0.1)
-				# Anche alta cento metri lascia passare per strada.
+				# In mezzo alla piazzetta all'inizio della strada, al posto del piedistallo vuoto.
+				var middle := City.WEST_SQUARE.get_center()
+				assert_vector(Vector3(at.x, 0, at.z)).is_equal_approx(Vector3(middle.x, 0, middle.y), Vector3.ONE * 0.1)
+				# Anche alta cento metri lascia passare attorno.
 				var base := statue.get_node("Base/Pedestal/Body/Shape") as CollisionShape3D
 				assert_float((base.shape as BoxShape3D).size.z).is_less(City.STREET_HALF * 2.0 - 4.0)
 		_city.queue_free()

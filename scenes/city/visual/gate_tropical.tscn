@@ -1,27 +1,15 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/city/visual/villa_gate.tscn" id="1_base"]
-[ext_resource type="Material" path="res://assets/materials/plaster_coral.tres" id="2_m"]
-[ext_resource type="Material" path="res://assets/materials/thatch_straw.tres" id="3_m"]
-[ext_resource type="Material" path="res://assets/materials/wood_dark.tres" id="4_m"]
+[ext_resource type="PackedScene" path="res://scenes/city/visual/gate_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://assets/models/gate_tropical.glb" id="2_frame"]
+[ext_resource type="PackedScene" path="res://assets/models/gate_tropical_leaf.glb" id="3_leaf"]
 
 [node name="Gate" instance=ExtResource("1_base")]
-editor_description = "Il cancello dell'isola: quello della villa coi materiali del tema (SPEC §3.1)."
+editor_description = "Il cancello dell'isola (SPEC §2.1 e §3.1): gate_base coi modelli del tema (blender/models/gates.py)."
 
-[node name="Mesh" parent="Pillar"]
-surface_material_override/0 = ExtResource("2_m")
+[node name="Frame" parent="." instance=ExtResource("2_frame")]
 
-[node name="Mesh" parent="Pillar2"]
-surface_material_override/0 = ExtResource("2_m")
+[node name="Model" parent="LeafLeft" instance=ExtResource("3_leaf")]
 
-[node name="Mesh" parent="Post0"]
-surface_material_override/0 = ExtResource("4_m")
-
-[node name="Mesh" parent="Post1"]
-surface_material_override/0 = ExtResource("4_m")
-
-[node name="Cap0" parent="."]
-surface_material_override/0 = ExtResource("3_m")
-
-[node name="Cap1" parent="."]
-surface_material_override/0 = ExtResource("3_m")
+[node name="Model" parent="LeafRight" instance=ExtResource("3_leaf")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)

@@ -240,6 +240,10 @@ func test_roads_go_through_the_passages() -> void:
 			Vector3(62, 0, -55.5), Vector3(60, 0, -100)])
 	assert_int(Road.between(Vector3(60, 0, -100), Vector3(116, 0, 100)).size()).is_equal(6)
 	assert_int(Road.between(Vector3(10, 0, 0), Vector3(90, 0, 2)).size()).is_equal(2)
+	# Nella piazzetta si entra dall'imbocco, senza tagliare le case d'angolo.
+	assert_int(Road.between(City.YOUR_DOOR, Vector3(-20, 0, 12)).size()).is_equal(3)
+	assert_int(Road.between(Vector3(-20, 0, 12), Vector3(60, 0, -100)).size()).is_equal(5)
+	assert_int(Road.between(Vector3(-20, 0, 12), Vector3(-30, 0, 12)).size()).is_equal(2)
 	assert_vector(Road.at(points, 10_000.0)).is_equal(Vector3(60, 0, -100))
 	assert_vector(Road.at(points, 0.0)).is_equal(Vector3(10, 0, 0))
 
