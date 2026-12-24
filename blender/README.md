@@ -53,6 +53,7 @@ Negli script usa `pipeline.material("wood_light")` (o passa il nome a `rbox`): c
 | Capelli | `hair` (uno `ShaderMaterial`: il colore è un parametro d'istanza) |
 | Plastica (creature) | `plastic_white` (occhi, denti), `plastic_mouth` (interno della bocca), `plastic_pink` (lingua) |
 | **Creature** | `creature_body`, `creature_belly`, `creature_shade`, `creature_accent`, `creature_stage`, `creature_stage_top`, `creature_backdrop`, `creature_backdrop_dark` (sfondi dei set): i colori vengono dai parametri d'istanza, vedi "Creature delle carte" |
+| Macchinari | `paint_machine_<id>`, uno per macchinario, dello stesso colore di `MachineData.color` (un test controlla); `belt_band`, `fast_belt_band`, `express_belt_band` (la gomma, che scorre con uno shader); `marking_in`, `marking_out` (le frecce per terra) |
 | **Colore del negozio** | `paint_shop`, `fabric_shop`, `plastic_shop`; per le facciate `paint_shop_2`…`_6` e `fabric_shop_2`…`_6`, uno per livello |
 
 - **Il colore del negozio** va sulle parti che lo prendono (fascia dello scaffale, grembiule, insegna): i tre materiali `*_shop` sono verde acqua, il colore del livello 1; il negozio li ridipinge per il suo livello (guida di stile §5).
@@ -206,6 +207,15 @@ Quattro script fanno più modelli ciascuno, una funzione per modello col nome de
 **La faccia della bustina** la dipinge `pack_face.gdshader`, che legge la posizione del punto nella bustina (0,15 × 0,22 × 0,025 m). Per questo `box` è esportato schiacciato in quelle misure e la scena lo riallarga. Se sposti il taglio della striscia in `pack`, cambia anche `Workbench.STRIP`: un test controlla che coincidano.
 
 **I vortici** girano negli shader (`vortex_*.gdshader`; tromba d'aria e gorgo ondeggiano insieme grazie a `vortex_sway.gdshaderinc`), non con un'animazione: le UV dicono il giro (u) e la quota (v). Il `metadata/preview_color` del materiale è il colore con cui si vedono in Blender.
+
+## Macchinari del retrobottega
+
+`models/machines.py` → un `.glb` per macchinario, col nome del suo id, più `floor_arrow_in` e `floor_arrow_out`. Coi nomi in fondo rifà solo quelli: `blender -b -P blender/models/machines.py -- splitter merger`. Il davanti, da dove esce la merce, è **+Y** (in Godot −Z); l'origine è a terra al centro dell'ingombro.
+
+- **Bocche e scivoli** si mettono con `mouth` e `chute`, al centro di ogni cella (`lanes`): è lì che arrivano i nastri. Un test controlla che ci siano dove dicono i dati.
+- **Quello che si muove** è un oggetto a parte con l'origine sul perno (`part`: `Roller0`, `Blade0`, `Pointer`, `Lid`, `TurretA`…). Come si muove lo dicono i nodi `MachineMotion` della scena in `scenes/home/visual/machines/`, che seguono i tick della simulazione: per cambiare un movimento non serve toccare né il codice né il modello.
+- **I nastri** hanno tre forme nello stesso file (`Straight`, `FromLeft`, `FromRight`) e il codice tiene quella giusta. La gomma la dipinge `belt_band.gdshader`: nei tratti dritti legge le UV (u di traverso, v lungo il percorso), nelle curve u dice solo da che parte si gira e il resto lo ricava dalla posizione.
+- **Quanto pesano:** `tools/backroom_bench/backroom_bench.tscn` misura i millisecondi di un capannone pieno. La scheda video rallenta il clock quando ha poco da fare, quindi i numeri di giorni diversi non si confrontano: fai girare prima e dopo **a turno**, più volte, e guarda la mediana.
 
 ## Palazzine
 

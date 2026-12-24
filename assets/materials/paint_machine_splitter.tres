@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "paint_machine_splitter"
+albedo_color = Color(0.4784, 0.2902, 0.8157, 1)
+roughness = 0.45

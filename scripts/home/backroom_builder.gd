@@ -60,6 +60,10 @@ var goods: BackroomGoods
 var _pieces: Node3D
 ## Le viste dei pezzi piazzati, per pezzo.
 var _views := {}
+## I macchinari piazzati, senza i nastri, e che cosa stanno facendo: le loro parti si muovono con la
+## simulazione (`_move_machines`).
+var _models := {}
+var _works: MachineWorks
 ## La E delle cassette carte, per pezzo: si accende quando c'è qualcosa da prendere.
 var _box_uses := {}
 ## Com'è ogni pezzo che si vede (cella, verso, curva): se non cambia, la sua vista resta.
@@ -239,6 +243,7 @@ func _process(_delta: float) -> void:
 	if is_holding() and (run.part_count(held_id) <= 0 and not _laying or not run.can_build()):
 		put_away()
 	_sync_pieces()
+	_move_machines()
 	for piece: BackroomLayout.Piece in _box_uses:
 		(_box_uses[piece] as Interactable).enabled = not piece.goods.is_empty()
 	_update_aim()
@@ -363,6 +368,7 @@ func _sync_pieces() -> void:
 	var old := _views
 	var old_looks := _looks
 	_views = {}
+	_models.clear()
 	_looks = {}
 	for piece in run.layout.pieces:
 		var look := [piece.origin, piece.turns,
@@ -379,13 +385,49 @@ func _sync_pieces() -> void:
 		if not _views.has(piece):
 			_views[piece] = _view_of(piece)
 			_pieces.add_child(_views[piece])
+		if _views[piece] is MachineModel:
+			_models[piece] = _views[piece]
 	_resize_grid()
+
+
+## Le parti mobili seguono la simulazione, interpolate tra un tick e l'altro come la merce; da fuori non si
+## vedono e stanno ferme.
+func _move_machines() -> void:
+	if not goods.is_drawing():
+		return
+	if _works == null or _works.layout != run.layout:
+		_works = MachineWorks.new(run.layout)
+	var fraction := goods.tick_fraction()
+	MachineView.run_belts((run.tick_count + fraction) * TickClock.TICK_SECONDS)
+	var camera := get_viewport().get_camera_3d()
+	var frustum: Array[Plane] = camera.get_frustum() if camera != null else ([] as Array[Plane])
+	for piece: BackroomLayout.Piece in _models:
+		var model: MachineModel = _models[piece]
+		if not _in_view(model, piece.data(), frustum):
+			continue
+		if piece.id == BackroomSim.ARM_ID:
+			model.show_tier(run.upgrade_level(Upgrades.ARM_SPEED_ID))
+		elif piece.id == BackroomSim.RARITY_SORTER_ID:
+			model.show_threshold(piece.threshold)
+		model.follow(run.tick_count, fraction, _works.is_busy(piece), MachineWorks.progress(piece), _works.side(piece))
+
+
+## Se il macchinario `model` può essere nell'inquadratura `frustum`: gli altri stanno fermi, muoverne le parti
+## costerebbe per niente. Quando tornano in vista riprendono dal punto giusto (`MachineModel.follow`).
+static func _in_view(model: Node3D, data: MachineData, frustum: Array[Plane]) -> bool:
+	var reach := Vector2(data.footprint).length() * Backroom.CELL / 2.0 + data.height
+	var at := model.global_position
+	for side in frustum:
+		if side.distance_to(at) > reach:
+			return false
+	return true
 
 
 func _view_of(piece: BackroomLayout.Piece) -> Node3D:
 	var data := piece.data()
 	var shape := run.layout.belt_shape(piece) if data.belt else BackroomLayout.BeltShape.STRAIGHT
 	var view := MachineView.build(data, shape)
+	MachineView.drop_shadows(view)
 	view.position = MachineView.center(data, piece.origin, piece.turns)
 	view.rotation.y = MachineView.yaw(piece.turns)
 	if not data.belt:
@@ -466,6 +508,8 @@ func _show_ghost() -> void:
 			_ghost.queue_free()
 		_ghost = MachineView.build(data)
 		_ghost.name = "Ghost"
+		if _ghost is MachineModel:
+			(_ghost as MachineModel).show_tier(run.upgrade_level(Upgrades.ARM_SPEED_ID))
 		for mesh: MeshInstance3D in _ghost.find_children("*", "MeshInstance3D", true, false):
 			mesh.material_override = _ok_material if preview_ok else _no_material
 			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

@@ -9,8 +9,9 @@ extends Node3D
 ##   sono entrate al lato davanti, così le curve si vedono.
 ## - **Nei macchinari** la bustina della baia e della scrivania sta sopra il piano, le carte che
 ##   escono dalla scrivania in un mazzetto, quelle della cassetta in una pila che cresce.
-## - **Lo sbustatore** siede alla scrivania (§6.1, colli di bottiglia solo a vista): lavora
-##   dondolando, dorme ("z Z") se non ha bustine, si guarda intorno ("?") se l'uscita è bloccata.
+## - **Nei macchinari** la merce sta sul segnaposto `Goods` della loro scena.
+## - **Lo sbustatore** sta in mezzo alla scrivania (§6.1, colli di bottiglia solo a vista): lavora,
+##   dorme a testa bassa ("z Z") se non ha bustine, si guarda intorno ("?") se l'uscita è bloccata.
 ##   Una scrivania senza sbustatore resta vuota.
 ## - **Il vassoio** sotto la carta che lo Smistatore programmabile ha già destinato (§6.4): del
 ##   colore dell'uscita e con la forma del suo simbolo, un disco ●, un triangolo ▲ o un quadrato
@@ -32,7 +33,11 @@ const STAMP_LIFT := 0.005
 const STAMP_TILT := -0.35
 ## A che altezza scorre la merce sui nastri.
 const BELT_TOP := 0.11
-const WORKER_COLOR := Color(0.95, 0.62, 0.35)
+## Lo sbustatore è un tuo dipendente, vestito come il commesso del negozio; ogni scrivania ne ha uno diverso.
+const WORKER := preload("res://scenes/npc/visual/your_clerk_model.tscn")
+## Di quanto china la testa dormendo e quanto la gira quando si guarda intorno, in radianti.
+const NOD := -0.55
+const LOOK_AROUND := 0.9
 
 var run: Run
 ## Per i test: disegna anche se il giocatore non è nel retrobottega.
@@ -47,6 +52,8 @@ var _trays: Array[MultiMeshInstance3D] = []
 var _workers: Array[Array] = []
 var _workers_version := -1
 var _clock := 0.0
+## La tinta di ogni carta, per set e per numero: la rarità si conta a ogni richiesta, qui serve a ogni fotogramma.
+var _tints := {}
 
 
 func setup(p_run: Run) -> void:
@@ -119,60 +126,97 @@ func worker_mark(origin: Vector2i) -> String:
 
 ## Dove si vede `goods` sul nastro `piece` dopo `fraction` del tick, nello spazio della stanza.
 static func belt_point(piece: BackroomLayout.Piece, goods: Goods, fraction: float) -> Vector3:
-	var steps := lerpf(goods.last_progress, goods.progress, fraction)
-	var half := float(BackroomSim.SPACING)
-	var center := Backroom.cell_center(piece.origin) + Vector3(0, BELT_TOP, 0)
-	var came := _dir3(BackroomLayout.DIRS[goods.entered])
-	var goes := _dir3(piece.facing())
-	if steps < half:
-		return center - came * Backroom.CELL / 2.0 * (1.0 - steps / half)
-	return center + goes * Backroom.CELL / 2.0 * ((steps - half) / half)
+	return _along(Backroom.cell_center(piece.origin) + Vector3(0, BELT_TOP, 0), _dir3(BackroomLayout.DIRS[goods.entered]),
+			_dir3(piece.facing()), lerpf(goods.last_progress, goods.progress, fraction))
+
+
+## Il punto a `steps` passi in una cella col centro in `center`: si entra andando verso `came` e si esce verso
+## `goes`.
+static func _along(center: Vector3, came: Vector3, goes: Vector3, steps: float) -> Vector3:
+	var past := (steps - BackroomSim.SPACING) / BackroomSim.SPACING * Backroom.CELL / 2.0
+	return center + (came if past < 0.0 else goes) * past
+
+
+## Se adesso si disegna: il giocatore è nel retrobottega.
+func is_drawing() -> bool:
+	return always_draw or _player_inside()
+
+
+## Quanto è passato dall'ultimo tick, da 0 a 1, per interpolare.
+func tick_fraction() -> float:
+	return Game.tick_fraction() if Game.run == run else 0.0
 
 
 func _process(delta: float) -> void:
 	if run == null:
 		return
 	_clock += delta
-	var shown := always_draw or _player_inside()
+	var shown := is_drawing()
 	_packs.visible = shown
 	_cards.visible = shown
 	_stamps.visible = shown
 	for tray in _trays:
 		tray.visible = shown
 	_sync_workers()
-	for worker in _workers:
-		(worker[1] as Node3D).visible = false
 	if not shown:
+		for worker in _workers:
+			_show_worker(worker[1], false)
 		return
-	var fraction := Game.tick_fraction() if Game.run == run else 0.0
-	var packs: Array[Transform3D] = []
-	var pack_colors: Array[Color] = []
-	var cards: Array[Transform3D] = []
-	var card_colors: Array[Color] = []
+	var fraction := tick_fraction()
+	# Qui si passa per ogni bustina e ogni carta a ogni fotogramma: quello che è uguale per tutto il nastro si
+	# calcola una volta sola, e le istanze si scrivono subito al loro posto.
+	var most := 0
+	for piece in run.layout.pieces:
+		most += piece.goods.size()
+	var packs := _room_for(_packs.multimesh, most)
+	var cards := _room_for(_cards.multimesh, most)
+	var pack_count := 0
+	var card_count := 0
 	var stamps: Array[Transform3D] = []
 	var trays: Array[Array] = [[], [], []]
+	var ways: Array[Vector3] = []
+	var bases: Array[Basis] = []
+	for turns in 4:
+		ways.append(_dir3(BackroomLayout.DIRS[turns]))
+		bases.append(Basis(Vector3.UP, MachineView.yaw(turns)))
 	for piece in run.layout.pieces:
-		var data := piece.data()
-		for i in piece.goods.size():
+		if piece.goods.is_empty():
+			continue
+		var belt := piece.data().belt
+		var boxed := piece.id == BackroomSim.CARD_BOX_ID
+		var at: Transform3D
+		var turned := bases[piece.turns]
+		var center: Vector3
+		var goes: Vector3
+		if belt:
+			goes = ways[piece.turns]
+			center = Backroom.cell_center(piece.origin) + Vector3(0, BELT_TOP, 0)
+			at.basis = turned
+		else:
+			center = MachineView.center(piece.data(), piece.origin, piece.turns) \
+					+ turned * MachineView.goods_spot(piece.data())
+		# Nella cassetta la pila è una sola.
+		for i in (1 if boxed else piece.goods.size()):
 			var goods := piece.goods[i]
-			var at: Transform3D
-			if data.belt:
-				var yaw := atan2(-_dir3(piece.facing()).x, -_dir3(piece.facing()).z)
-				at = Transform3D(Basis(Vector3.UP, yaw), belt_point(piece, goods, fraction))
+			if belt:
+				at.origin = _along(center, ways[goods.entered], goes,
+						lerpf(goods.last_progress, goods.progress, fraction))
 			else:
-				at = _inside(piece, i)
-			if goods.is_pack():
-				packs.append(at)
-				pack_colors.append(goods.pack.card_set.pack_color())
-			elif piece.id != BackroomSim.CARD_BOX_ID or i == 0:
-				cards.append(at)
-				card_colors.append(CardFace.rarity_tint(goods.card.rarity()))
-				if goods.card.is_copy and piece.id != BackroomSim.CARD_BOX_ID:
+				at = _inside(piece, i, turned, center)
+			if goods.pack != null:
+				packs.set_instance_transform(pack_count, at)
+				packs.set_instance_color(pack_count, goods.pack.card_set.pack_color())
+				pack_count += 1
+			else:
+				cards.set_instance_transform(card_count, at)
+				cards.set_instance_color(card_count, _tint(goods.card))
+				card_count += 1
+				if goods.card.is_copy and not boxed:
 					stamps.append(at.translated_local(Vector3(0, STAMP_LIFT, 0)).rotated_local(Vector3.UP, STAMP_TILT))
 			if goods.tray >= 0:
 				trays[goods.tray].append(at.translated(Vector3(0, -TRAY_DROP, 0)))
-	_fill(_packs.multimesh, packs, pack_colors)
-	_fill(_cards.multimesh, cards, card_colors)
+	packs.visible_instance_count = pack_count
+	cards.visible_instance_count = card_count
 	var stamp_colors: Array[Color] = []
 	stamp_colors.resize(stamps.size())
 	stamp_colors.fill(Cartoleria.STAMP_RED)
@@ -187,25 +231,29 @@ func _process(delta: float) -> void:
 	_show_workers()
 
 
-## Dove sta l'oggetto numero `index` dentro il macchinario `piece`: sopra il piano. Nella cassetta
-## le carte sono una pila sola, alta quanto sono.
-func _inside(piece: BackroomLayout.Piece, index: int) -> Transform3D:
-	var data := piece.data()
-	var top := MachineView.center(data, piece.origin, piece.turns) + Vector3(0, data.height + 0.05, 0)
+func _tint(card: Card) -> Color:
+	var tints: Dictionary = _tints.get_or_add(card.card_set, {})
+	if not tints.has(card.index):
+		tints[card.index] = CardFace.rarity_tint(card.rarity())
+	return tints[card.index]
+
+
+## Dove sta l'oggetto numero `index` dentro il macchinario `piece`, girato di `turned`: sul suo `Goods`, che
+## nella stanza è in `top`. Nella cassetta le carte sono una pila sola, alta quanto sono.
+static func _inside(piece: BackroomLayout.Piece, index: int, turned: Basis, top: Vector3) -> Transform3D:
 	if piece.id == BackroomSim.CARD_BOX_ID:
 		var count := piece.goods.size()
 		var height := maxf(1.0, count * 0.5)
-		return Transform3D(Basis().scaled(Vector3(1, height, 1)),
-				top + Vector3(0, -0.2 + CARD_SIZE.y * height / 2.0, 0))
+		return Transform3D(turned.scaled_local(Vector3(1, height, 1)),
+				top + Vector3(0, CARD_SIZE.y * height / 2.0, 0))
 	if piece.id == BackroomSim.LINE_ID:
-		return _on_line(piece, index, top)
-	return Transform3D(Basis(Vector3.UP, index * 0.3), top + Vector3(0, index * 0.012, 0.25))
+		return _on_line(piece, index, turned, top)
+	return Transform3D(turned * Basis(Vector3.UP, index * 0.3), top + Vector3(0, index * 0.012, 0))
 
 
 ## Sulla linea automatica (§6.5) le bustine in lavorazione stanno in fila dal fondo verso le
 ## uscite, le carte che escono in tre mazzetti sopra le tre aperture.
-func _on_line(piece: BackroomLayout.Piece, index: int, top: Vector3) -> Transform3D:
-	var turned := Basis(Vector3.UP, MachineView.yaw(piece.turns))
+static func _on_line(piece: BackroomLayout.Piece, index: int, turned: Basis, top: Vector3) -> Transform3D:
 	var size := Vector2(piece.data().footprint) * Backroom.CELL
 	if not piece.goods[index].is_pack():
 		var lane := (index % 3 - 1) * Backroom.CELL
@@ -235,26 +283,22 @@ func _sync_workers() -> void:
 	for piece in run.layout.pieces:
 		if piece.id != BackroomSim.DESK_ID:
 			continue
-		var body := Node3D.new()
+		var data := piece.data()
+		var body := WORKER.instantiate() as ClerkModel
 		body.name = "Worker"
-		body.position = MachineView.center(piece.data(), piece.origin, piece.turns) \
-				+ Vector3(0, piece.data().height, 0)
-		var torso := MeshInstance3D.new()
-		var capsule := CapsuleMesh.new()
-		capsule.radius = 0.16
-		capsule.height = 0.6
-		torso.mesh = capsule
-		torso.position.y = 0.3
-		var material := StandardMaterial3D.new()
-		material.albedo_color = WORKER_COLOR
-		torso.material_override = material
-		body.add_child(torso)
+		var yaw := MachineView.yaw(piece.turns)
+		body.position = MachineView.center(data, piece.origin, piece.turns) \
+				+ MachineView.worker_spot(data).rotated(Vector3.UP, yaw)
+		body.rotation.y = yaw
+		MachineView.drop_shadows(body)
+		body.set_person(_workers.size() * 5 + 3)
+		body.set_skin(CharacterModel.SKIN_TONES[(_workers.size() * 2 + 3) % CharacterModel.SKIN_TONES.size()])
 		var mark := Label3D.new()
 		mark.name = "Mark"
 		mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		mark.font_size = 64
 		mark.outline_size = 12
-		mark.position.y = 0.85
+		mark.position.y = 2.15
 		body.add_child(mark)
 		add_child(body)
 		_workers.append([piece, body, mark])
@@ -263,21 +307,31 @@ func _sync_workers() -> void:
 func _show_workers() -> void:
 	for worker in _workers:
 		var piece: BackroomLayout.Piece = worker[0]
-		var body: Node3D = worker[1]
+		var body: ClerkModel = worker[1]
 		var mark: Label3D = worker[2]
 		var state := run.desk_state(piece)
-		body.visible = state != BackroomSim.DeskState.NO_WORKER
-		body.rotation = Vector3.ZERO
+		_show_worker(body, state != BackroomSim.DeskState.NO_WORKER)
+		var head := body.get_node("Head") as Node3D
+		head.rotation = Vector3.ZERO
 		match state:
 			BackroomSim.DeskState.SLEEPING:
 				mark.text = "z Z"
-				body.rotation.x = 0.35
+				head.rotation.x = NOD + sin(_clock * 1.5) * 0.05
+				body.set_motion(CharacterModel.Motion.IDLE)
 			BackroomSim.DeskState.BLOCKED:
 				mark.text = "?"
-				body.rotation.y = sin(_clock * 2.5) * 0.9
+				head.rotation.y = sin(_clock * 2.5) * LOOK_AROUND
+				body.set_motion(CharacterModel.Motion.IDLE)
 			_:
 				mark.text = ""
-				body.rotation.z = sin(_clock * 9.0) * 0.08
+				head.rotation.x = NOD / 2.0
+				body.set_motion(CharacterModel.Motion.WORK)
+
+
+## Accende o spegne lo sbustatore `body`: spento non fa girare nemmeno le animazioni.
+static func _show_worker(body: Node3D, shown: bool) -> void:
+	body.visible = shown
+	body.process_mode = Node.PROCESS_MODE_INHERIT if shown else Node.PROCESS_MODE_DISABLED
 
 
 # --- disegno ---------------------------------------------------------------------------------
@@ -307,10 +361,16 @@ func _multi(node_name: String, size: Vector3, shape: Mesh = null) -> MultiMeshIn
 	return node
 
 
-## Mette in `multi` le istanze `at` coi colori `colors`; cresce a blocchi e nasconde il resto.
+## `multi` con posto per almeno `count` istanze: cresce a blocchi.
+static func _room_for(multi: MultiMesh, count: int) -> MultiMesh:
+	if multi.instance_count < count:
+		multi.instance_count = (count / 64 + 1) * 64
+	return multi
+
+
+## Mette in `multi` le istanze `at` coi colori `colors` e nasconde il resto.
 static func _fill(multi: MultiMesh, at: Array[Transform3D], colors: Array[Color]) -> void:
-	if multi.instance_count < at.size():
-		multi.instance_count = (at.size() / 64 + 1) * 64
+	_room_for(multi, at.size())
 	for i in at.size():
 		multi.set_instance_transform(i, at[i])
 		multi.set_instance_color(i, colors[i])

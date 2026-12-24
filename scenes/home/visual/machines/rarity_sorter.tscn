@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/rarity_sorter.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/home/machine_model.gd" id="2_machine"]
+[ext_resource type="Script" path="res://scripts/home/machine_motion.gd" id="3_motion"]
+
+[node name="RaritySorter" type="Node3D"]
+editor_description = "Lo smistatore per rarità: la freccia va dove va la carta, le stelle accese dicono la soglia (SPEC §6.1). L'origine è a terra al centro dell'ingombro, il davanti è -Z."
+script = ExtResource("2_machine")
+stars = Array[NodePath]([NodePath("Model/Star0"), NodePath("Model/Star1"), NodePath("Model/Star2"), NodePath("Model/Star3"), NodePath("Model/Star4"), NodePath("Model/Star5")])
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Goods" type="Marker3D" parent="."]
+editor_description = "Dove si vede la merce che ha dentro."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57, 0.25)
+
+[node name="MovePointer" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/Pointer")
+drive = 3
+amount = 0.0

@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "paint_machine_shipping_hub"
+albedo_color = Color(0.1804, 0.4196, 0.2824, 1)
+roughness = 0.45

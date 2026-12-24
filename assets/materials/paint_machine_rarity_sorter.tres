@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "paint_machine_rarity_sorter"
+albedo_color = Color(0.1843, 0.5412, 0.5804, 1)
+roughness = 0.45

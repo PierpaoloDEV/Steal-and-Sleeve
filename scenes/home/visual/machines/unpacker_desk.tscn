@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/unpacker_desk.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/home/machine_model.gd" id="2_machine"]
+
+[node name="UnpackerDesk" type="Node3D"]
+editor_description = "La scrivania dello sbustatore, uguale da ogni lato (SPEC §6.1). L'origine è a terra al centro dell'ingombro, il davanti è -Z."
+script = ExtResource("2_machine")
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Goods" type="Marker3D" parent="."]
+editor_description = "Dove si vede la merce che ha dentro."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.99)
+
+[node name="Worker" type="Marker3D" parent="."]
+editor_description = "I piedi dello sbustatore, in mezzo al banco: guarda verso -Z."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3)

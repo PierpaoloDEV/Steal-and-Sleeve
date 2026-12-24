@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/shipping_hub.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/home/machine_model.gd" id="2_machine"]
+[ext_resource type="Script" path="res://scripts/home/machine_motion.gd" id="3_motion"]
+
+[node name="ShippingHub" type="Node3D"]
+editor_description = "La Centralina di spedizione: la parabola cerca i clienti (SPEC §6.1). L'origine è a terra al centro dell'ingombro, il davanti è -Z."
+script = ExtResource("2_machine")
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="MoveDish" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/Dish")
+amount = 40.0

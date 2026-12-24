@@ -36,6 +36,7 @@ Senza effetti, per confronto (la forma deve reggere anche così, è la qualità 
   |---|---|
   | Personaggio | ≤ 12.000 (LOD ~3.000 per la folla della Fiera) |
   | Mobile grande (scaffale, bancone, macchinario) | ≤ 4.000 |
+  | Nastro trasportatore (una cella, dritta o in curva) | ≤ 600: nel capannone ce ne sono centinaia |
   | Oggetto piccolo (bustina, box, chiave, granata) | ≤ 600 |
   | Telecamera; Aspiratore coi due bocchettoni; nascondiglio della chiave; vortice | ≤ 1.100; ≤ 1.800; ≤ 1.600; ≤ 2.000 |
   | Kit di pareti di un angolo di negozio | ≤ 10.000 |
@@ -200,7 +201,9 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 
 **Retrobottega / magazzino** (a moduli, cresce fino al capannone)
 - definitivi (#142): kit `backroom_kit` ✅ di pareti, travi, plafoniere, passaggio e baia di carico attorno al varco, pavimenti `floor_home`, `floor_store`, `floor_hall` ✅
-- nastro (dritto e curva), scrivania, sbustatore, braccio meccanico, splitter, smistatori (per rarità, programmabile con adesivi), Raccoglitore, cassetta delle carte, Duplicatore, Centralina di spedizione
+- definitivi (#143): nastri ✅ (normale, veloce, express; dritti e in curva), baia di carico ✅, scrivania ✅ con lo sbustatore ✅ in piedi in mezzo, cassetta delle carte ✅, splitter ✅ e unione ✅, smistatore per rarità ✅ e programmabile ✅, Raccoglitore ✅, Duplicatore ✅, Nastro al veicolo ✅, Alimentatore vetrine ✅, Centralina di spedizione ✅, braccio meccanico ✅ (Mk1, Mk2, Mk3: uno, due, tre bracci), linea automatica ✅
+- **come si leggono i macchinari:** uno zoccolo basso nel colore del pulsante del tablet (`MachineData.color`) e sopra una cosa sola, grande, che dice cosa fa (la stella, l'album aperto, il coperchio della fotocopiatrice, il braccio). Dove la merce **entra** c'è una bocca con la tendina di strisce verdi, dove **esce** uno scivolo d'acciaio col labbro arancione; la scrivania, che prende e dà da ogni lato, ha le strisce scure
+- **i tre nastri** non si distinguono solo dal colore: una, due o tre frecce e altrettanti bulloni sulla sponda, e l'express ha il filo luminoso
 - definitivi (#142): garage con saracinesca e pannelli degli attrezzi ✅, eliporto sul tetto dal livello 4 ✅
 
 **Carte**
