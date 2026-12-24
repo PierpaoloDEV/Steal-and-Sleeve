@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/vehicle_belt.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/home/machine_model.gd" id="2_machine"]
+
+[node name="VehicleBelt" type="Node3D"]
+editor_description = "Il Nastro al veicolo: la rampa che sale verso il garage (SPEC §6.1). L'origine è a terra al centro dell'ingombro, il davanti è -Z."
+script = ExtResource("2_machine")
+
+[node name="Model" parent="." instance=ExtResource("1_model")]

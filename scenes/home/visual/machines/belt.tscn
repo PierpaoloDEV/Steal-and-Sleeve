@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/belt.glb" id="1_model"]
+
+[node name="Belt" type="Node3D"]
+editor_description = "Una cella di nastro normale (SPEC §6.1): Straight, FromLeft e FromRight sono le forme, MachineView ne tiene una. La merce esce verso -Z."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]

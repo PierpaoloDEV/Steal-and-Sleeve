@@ -40,7 +40,7 @@ enum Ports { STRAIGHT, SPLIT, MERGE, OUT_ONLY, IN_ANY, FREE, NONE }
 @export var speed := 0
 ## Dove entra ed esce la merce.
 @export var ports := Ports.STRAIGHT
-## Quanto è alto il modello, in metri (finché non arrivano i modelli veri).
+## Quanto è alto il corpo solido, in metri: ci si sbatte e lo sguardo lo trova. Il modello può sporgere sopra.
 @export var height := 1.0
 
 

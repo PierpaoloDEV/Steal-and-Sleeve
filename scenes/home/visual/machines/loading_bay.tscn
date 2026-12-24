@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/loading_bay.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/home/machine_model.gd" id="2_machine"]
+[ext_resource type="Script" path="res://scripts/home/machine_motion.gd" id="3_motion"]
+
+[node name="LoadingBay" type="Node3D"]
+editor_description = "La baia di carico: tramoggia di bustine e rampa di rulli (SPEC §6.1). L'origine è a terra al centro dell'ingombro, il davanti è -Z."
+script = ExtResource("2_machine")
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Goods" type="Marker3D" parent="."]
+editor_description = "Dove si vede la merce che ha dentro."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, -0.45)
+
+[node name="MoveRoller0" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/Roller0")
+drive = 1
+move = 0
+amount = -260.0
+
+[node name="MoveRoller1" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/Roller1")
+drive = 1
+move = 0
+amount = -260.0
+
+[node name="MoveRoller2" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/Roller2")
+drive = 1
+move = 0
+amount = -260.0
+
+[node name="MoveRoller3" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/Roller3")
+drive = 1
+move = 0
+amount = -260.0
+
+[node name="MoveFlap" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/Flap")
+drive = 4
+move = 0
+amount = 55.0

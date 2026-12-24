@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/floor_arrow_out.glb" id="1_model"]
+
+[node name="FloorArrowOut" type="Node3D"]
+editor_description = "La freccia per terra dove esce la merce (SPEC §6.1), punta verso -Z."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]

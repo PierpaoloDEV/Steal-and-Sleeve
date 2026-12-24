@@ -21,10 +21,16 @@ func test_stars_go_in_centered_rows_of_three() -> void:
 func test_the_three_belts_have_different_arrows() -> void:
 	var counts := []
 	for id in ["belt", "fast_belt", "express_belt"]:
-		var view: Node3D = auto_free(MachineView.build(Machines.find(id)))
-		counts.append(view.find_children("*", "MeshInstance3D", true, false).filter(func(n: Node) -> bool:
-			return (n as MeshInstance3D).material_override == MachineView._flat(MachineView.BELT_YELLOW)).size())
-	assert_array(counts).is_equal([2, 4, 6])
+		var data := Machines.find(id)
+		var view: Node3D = auto_free(MachineView.build(data))
+		for part: MeshInstance3D in view.find_children("*", "MeshInstance3D", true, false):
+			for surface in part.mesh.get_surface_count():
+				var band := part.mesh.surface_get_material(surface) as ShaderMaterial
+				if band != null:
+					counts.append(band.get_shader_parameter("chevrons"))
+					assert_int(counts.back()).is_equal(MachineView.belt_chevrons(data))
+					assert_int(band.get_shader_parameter("speed")).is_equal(data.speed)
+	assert_array(counts).is_equal([1, 2, 3])
 
 
 func test_the_timer_shouts_after_the_bell() -> void:

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/display_feeder.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/home/machine_model.gd" id="2_machine"]
+[ext_resource type="Script" path="res://scripts/home/machine_motion.gd" id="3_motion"]
+
+[node name="DisplayFeeder" type="Node3D"]
+editor_description = "L'Alimentatore espositori: la vetrinetta con le carte che girano quando ne arrivano (SPEC §6.1). L'origine è a terra al centro dell'ingombro, il davanti è -Z."
+script = ExtResource("2_machine")
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="MoveCarousel0" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/Carousel0")
+drive = 1
+amount = 140.0
+
+[node name="MoveCarousel1" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/Carousel1")
+drive = 1
+amount = -140.0

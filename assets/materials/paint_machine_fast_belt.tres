@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "paint_machine_fast_belt"
+albedo_color = Color(0.6588, 0.2824, 0.3098, 1)
+roughness = 0.45

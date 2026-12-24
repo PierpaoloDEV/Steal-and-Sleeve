@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/robot_arm.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/home/machine_model.gd" id="2_machine"]
+[ext_resource type="Script" path="res://scripts/home/machine_motion.gd" id="3_motion"]
+
+[node name="RobotArm" type="Node3D"]
+editor_description = "Il braccio meccanico: prende la bustina dietro e la apre sul banco davanti. Mk1 ha un braccio, Mk2 due, Mk3 tre (SPEC §6.1). L'origine è a terra al centro dell'ingombro, il davanti è -Z."
+script = ExtResource("2_machine")
+tiers = PackedStringArray("Model/TurretA", "Model/TurretB Model/TurretC", "Model/TurretA Model/TurretB Model/TurretC")
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Goods" type="Marker3D" parent="."]
+editor_description = "Dove si vede la merce che ha dentro."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.72)
+
+[node name="MoveTurretA" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/TurretA")
+drive = 2
+amount = 0.0
+keys = PackedFloat32Array(180, 180, 180, 0, 0, 0, 0, 180)
+phase = 0.0
+
+[node name="MoveUpperA" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/TurretA/UpperA")
+drive = 2
+move = 0
+amount = 0.0
+keys = PackedFloat32Array(-15, -41, -15, -15, -41, -38, -41, -15)
+phase = 0.0
+
+[node name="MoveForeA" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/TurretA/UpperA/ForeA")
+drive = 2
+move = 0
+amount = 0.0
+keys = PackedFloat32Array(-80, -93, -80, -80, -93, -98, -93, -80)
+phase = 0.0
+
+[node name="MoveHandA" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/TurretA/UpperA/ForeA/HandA")
+drive = 2
+move = 0
+amount = 0.0
+keys = PackedFloat32Array(-85, -46, -85, -85, -46, -44, -46, -85)
+phase = 0.0
+
+[node name="MoveTurretB" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/TurretB")
+drive = 2
+amount = 0.0
+keys = PackedFloat32Array(180, 180, 180, 0, 0, 0, 0, 180)
+phase = 0.33
+
+[node name="MoveUpperB" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/TurretB/UpperB")
+drive = 2
+move = 0
+amount = 0.0
+keys = PackedFloat32Array(-15, -41, -15, -15, -41, -38, -41, -15)
+phase = 0.33
+
+[node name="MoveForeB" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/TurretB/UpperB/ForeB")
+drive = 2
+move = 0
+amount = 0.0
+keys = PackedFloat32Array(-80, -93, -80, -80, -93, -98, -93, -80)
+phase = 0.33
+
+[node name="MoveHandB" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/TurretB/UpperB/ForeB/HandB")
+drive = 2
+move = 0
+amount = 0.0
+keys = PackedFloat32Array(-85, -46, -85, -85, -46, -44, -46, -85)
+phase = 0.33
+
+[node name="MoveTurretC" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/TurretC")
+drive = 2
+amount = 0.0
+keys = PackedFloat32Array(180, 180, 180, 0, 0, 0, 0, 180)
+phase = 0.67
+
+[node name="MoveUpperC" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/TurretC/UpperC")
+drive = 2
+move = 0
+amount = 0.0
+keys = PackedFloat32Array(-15, -41, -15, -15, -41, -38, -41, -15)
+phase = 0.67
+
+[node name="MoveForeC" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/TurretC/UpperC/ForeC")
+drive = 2
+move = 0
+amount = 0.0
+keys = PackedFloat32Array(-80, -93, -80, -80, -93, -98, -93, -80)
+phase = 0.67
+
+[node name="MoveHandC" type="Node" parent="."]
+script = ExtResource("3_motion")
+part = NodePath("Model/TurretC/UpperC/ForeC/HandC")
+drive = 2
+move = 0
+amount = 0.0
+keys = PackedFloat32Array(-85, -46, -85, -85, -46, -44, -46, -85)
+phase = 0.67
+
+[node name="TierFront" type="Label3D" parent="."]
+double_sided = false
+editor_description = "Mk1, Mk2 o Mk3: lo scrive MachineModel.show_tier."
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.2, -1.235)
+pixel_size = 0.003
+text = "MACHINE_TIER"
+font_size = 72
+outline_size = 0
+
+[node name="TierBack" type="Label3D" parent="."]
+double_sided = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 1.235)
+pixel_size = 0.003
+text = "MACHINE_TIER"
+font_size = 72
+outline_size = 0
