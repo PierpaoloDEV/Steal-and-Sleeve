@@ -1,12 +1,12 @@
 class_name BenchSounds
 extends Node
 ## I suoni del banco da lavoro (SPEC §6.2). Lo strappo è una registrazione vera
-## (`assets/audio/tear.wav`), suonata ogni volta con un po' di tono e volume diversi così 40
+## (`assets/audio/flat/tear.wav`), suonata ogni volta con un po' di tono e volume diversi così 40
 ## bustine di fila non suonano uguali. Gli altri (stelle, tamburo, la frase di ogni rarità,
 ## la fanfara della Leggendaria) sono fatti qui finché non arrivano quelli veri (§10.3).
 ## Tutto va sul bus degli effetti.
 
-const TEAR := preload("res://assets/audio/tear.wav")
+const TEAR := preload("res://assets/audio/flat/tear.wav")
 const RATE := 22050
 const VOICES := 12
 ## La nota di ogni stella della scalata, in semitoni sopra la prima: la nota sale.
@@ -17,83 +17,113 @@ const RARITY_DB: Array[float] = [-14.0, -8.0, -6.0, -3.0, 0.0, 2.0]
 ## Spento, non suona niente (i test).
 var muted := DisplayServer.get_name() == "headless"
 
-var _sounds := {}
+static var _sounds := {}
 var _players: Array[AudioStreamPlayer] = []
 
 
 func _ready() -> void:
 	for i in VOICES:
-		var player := AudioStreamPlayer.new()
-		player.bus = &"Effects"
-		add_child(player)
-		_players.append(player)
+		_players.append(Audio.flat(self, "Voice%d" % i, &"bench_tear"))
 	if muted:
 		return
-	_sounds.star = _wav(_notes([880.0], 0.16, 14.0, 0.5))
-	_sounds.drum = _wav(_notes([62.0], 0.35, 9.0, 1.0))
-	_sounds.swish = _wav(_noise(0.14, 0.25, 4.0))
-	_sounds.deal = _wav(_noise(0.07, 0.3, 5.0))
-	# Una frase per rarità, sempre più lunga: brillantini, tre note, poi su fino alla fanfara.
-	_sounds.rarity0 = _wav(_noise(0.07, 0.35, 5.0))
-	_sounds.rarity1 = _wav(_notes([659.0], 0.3, 9.0, 0.35))
-	_sounds.rarity2 = _wav(_notes([659.0, 784.0, 988.0], 0.6, 5.0, 0.45))
-	_sounds.rarity3 = _wav(_notes([523.0, 659.0, 784.0, 1047.0], 0.9, 4.0, 0.5))
-	_sounds.rarity4 = _wav(_mix([_notes([440.0, 554.0, 659.0, 880.0, 1109.0], 1.3, 3.0, 0.5),
-			_notes([110.0], 1.0, 4.0, 0.6)]))
-	_sounds.rarity5 = _wav(_mix([_notes([523.0, 659.0, 784.0, 1047.0, 1319.0, 1568.0, 2093.0],
-			2.4, 1.8, 0.4), _notes([131.0, 131.0, 196.0, 262.0], 2.0, 2.0, 0.5), _noise(0.9, 0.2, 2.5)]))
-	_sounds.golden = _wav(_mix([_notes([1047.0, 1319.0, 1568.0, 2093.0], 1.2, 2.5, 0.35),
-			_noise(1.0, 0.15, 3.0)]))
+	# Pronti subito: farli al momento farebbe uno scatto.
+	for id in SoundBook.ids():
+		if id.begins_with("bench_"):
+			SoundBook.stream(id)
 
 
-## Lo strappo della bustina, con tono e volume un po' diversi ogni volta.
+## Lo strappo registrato, per `SoundBook`.
+static func tear_sound() -> AudioStreamWAV:
+	return TEAR
+
+
+## Il suono `id` del banco, fatto la prima volta che serve. Una frase per rarità, sempre più lunga:
+## brillantini, tre note, poi su fino alla fanfara.
+static func made(id: String) -> AudioStreamWAV:
+	if not _sounds.has(id):
+		_sounds[id] = _wav(_samples(id))
+	return _sounds[id]
+
+
+static func _samples(id: String) -> PackedFloat32Array:
+	match id:
+		"star":
+			return _notes([880.0], 0.16, 14.0, 0.5)
+		"drum":
+			return _notes([62.0], 0.35, 9.0, 1.0)
+		"swish":
+			return _noise(0.14, 0.25, 4.0)
+		"deal":
+			return _noise(0.07, 0.3, 5.0)
+		"rarity0":
+			return _noise(0.07, 0.35, 5.0)
+		"rarity1":
+			return _notes([659.0], 0.3, 9.0, 0.35)
+		"rarity2":
+			return _notes([659.0, 784.0, 988.0], 0.6, 5.0, 0.45)
+		"rarity3":
+			return _notes([523.0, 659.0, 784.0, 1047.0], 0.9, 4.0, 0.5)
+		"rarity4":
+			return _mix([_notes([440.0, 554.0, 659.0, 880.0, 1109.0], 1.3, 3.0, 0.5),
+					_notes([110.0], 1.0, 4.0, 0.6)])
+		"rarity5":
+			return _mix([_notes([523.0, 659.0, 784.0, 1047.0, 1319.0, 1568.0, 2093.0],
+					2.4, 1.8, 0.4), _notes([131.0, 131.0, 196.0, 262.0], 2.0, 2.0, 0.5), _noise(0.9, 0.2, 2.5)])
+		"golden":
+			return _mix([_notes([1047.0, 1319.0, 1568.0, 2093.0], 1.2, 2.5, 0.35), _noise(1.0, 0.15, 3.0)])
+	push_error("BenchSounds: suono sconosciuto " + id)
+	return PackedFloat32Array()
+
+
+## Lo strappo della bustina, ogni volta un po' diverso.
 func tear(speed := 1.0) -> void:
-	_play(TEAR, randf_range(0.93, 1.08) * lerpf(1.0, speed, 0.12), randf_range(-2.0, 0.0))
+	_play(&"bench_tear", lerpf(1.0, speed, 0.12))
 
 
 ## La stella `step` (da 0) della scalata: la nota sale a ogni stella.
 func star(step: int) -> void:
-	_play(_sounds.get("star"), pow(2.0, STAR_STEPS[step] / 12.0), -5.0)
+	_play(&"bench_star", pow(2.0, STAR_STEPS[step] / 12.0), -5.0)
 	if step >= CardSetData.Rarity.RARE:
-		_play(_sounds.get("drum"), 1.0 + step * 0.06, -6.0 + step)
+		_play(&"bench_drum", 1.0 + step * 0.06, -6.0 + step)
 
 
 ## Un colpo di tamburo, nell'attesa prima di girare una carta molto rara.
 func drum(pitch := 1.0) -> void:
-	_play(_sounds.get("drum"), pitch, -2.0)
+	_play(&"bench_drum", pitch, -2.0)
 
 
 ## La carta che si gira.
 func flip() -> void:
-	_play(_sounds.get("swish"), 1.0, -8.0)
+	_play(&"bench_swish", 1.0, -8.0)
 
 
 ## Una carta che si posa sul banco o nel vassoio.
 func deal() -> void:
-	_play(_sounds.get("deal"), randf_range(0.8, 1.1), -16.0)
+	_play(&"bench_deal", 0.94)
 
 
 ## La frase della carta girata, secondo la sua rarità; l'olografica ha in più un brillio.
 func reveal(rarity: CardSetData.Rarity, holo: bool) -> void:
-	_play(_sounds.get("rarity%d" % rarity), 1.0, RARITY_DB[rarity])
+	_play("bench_rarity%d" % rarity, 1.0, RARITY_DB[rarity])
 	if holo:
-		_play(_sounds.get("rarity2"), 1.8, -8.0)
+		_play(&"bench_rarity2", 1.8, -8.0)
 
 
 ## La luce dorata che esce da una Bustina d'oro strappata.
 func golden() -> void:
-	_play(_sounds.get("golden"), 1.0, -2.0)
+	_play(&"bench_golden", 1.0, -2.0)
 
 
-func _play(stream: AudioStream, pitch: float, db: float) -> void:
-	if muted or stream == null:
+## `db` si somma al volume scritto in `SoundBook`.
+func _play(id: StringName, pitch: float, db := 0.0) -> void:
+	if muted:
 		return
 	for player in _players:
 		if not player.playing:
-			player.stream = stream
+			Audio.load_sound(player, id)
 			player.pitch_scale = pitch
-			player.volume_db = db
-			player.play()
+			player.volume_db += db
+			Audio.play(player)
 			return
 
 

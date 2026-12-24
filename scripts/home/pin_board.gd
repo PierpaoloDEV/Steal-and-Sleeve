@@ -178,7 +178,7 @@ func _snap(fresh: Array[Polaroid]) -> void:
 	_flash.light_energy = FLASH_ENERGY * (FLASH_REDUCED if Settings.get_value("reduce_flashes") else 1.0)
 	create_tween().tween_property(_flash, "light_energy", 0.0, FLASH_SECONDS).set_ease(Tween.EASE_OUT)
 	if DisplayServer.get_name() != "headless":
-		_click.play()
+		Audio.play(_click)
 
 
 
@@ -262,11 +262,7 @@ func _build() -> void:
 	_flash.omni_range = FLASH_RANGE
 	_flash.light_energy = 0.0
 	add_child(_flash)
-	_click = AudioStreamPlayer3D.new()
-	_click.name = "Click"
-	_click.bus = &"Effects"
-	_click.stream = PolaroidSounds.click()
-	add_child(_click)
+	_click = Audio.speaker(self, "Click", &"polaroid")
 	_build_note()
 
 

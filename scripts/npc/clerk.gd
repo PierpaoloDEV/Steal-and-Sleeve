@@ -115,7 +115,6 @@ var _bubble: Label3D
 var _body: AnimatableBody3D
 var _steps: AudioStreamPlayer3D
 var _last_step := 0
-static var _step_sound: AudioStreamWAV
 
 
 ## Mette il commesso del carattere `p_kind` al suo posto `post` (a terra, guardando verso -Z
@@ -561,7 +560,7 @@ func _animate(delta: float) -> void:
 	var moving := not _path.is_empty() or _stepping
 	var foot := floori(_walk_phase / PI)
 	if moving and foot != _last_step:
-		_steps.play()
+		Audio.play(_steps)
 		EventBus.sound_heard.emit("CAPTION_STEPS", _steps, STEPS_HEARD_FROM)
 		stepped.emit()
 	_last_step = foot
@@ -662,12 +661,7 @@ func _build() -> void:
 	_bubble.name = "Bubble"
 	_bubble.visible = false
 
-	_steps = AudioStreamPlayer3D.new()
-	_steps.name = "Steps"
-	_steps.stream = _footstep()
-	_steps.max_distance = STEPS_HEARD_FROM
-	_steps.unit_size = 3.0
-	add_child(_steps)
+	_steps = Audio.speaker(self, "Steps", &"clerk_step", STEPS_HEARD_FROM)
 
 	_body = AnimatableBody3D.new()
 	_body.name = "Body"
@@ -692,26 +686,3 @@ func _label(font_size: int, at: Vector3) -> Label3D:
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	add_child(label)
 	return label
-
-
-## Il rumore di un passo: un tonfo breve e sordo, fatto qui finché non arrivano i suoni veri.
-static func _footstep() -> AudioStreamWAV:
-	if _step_sound != null:
-		return _step_sound
-	var rate := 22050
-	var samples := int(rate * 0.08)
-	var data := PackedByteArray()
-	data.resize(samples * 2)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 11
-	var smooth := 0.0
-	for i in samples:
-		var t := float(i) / rate
-		smooth = lerpf(smooth, rng.randf_range(-1.0, 1.0), 0.15)
-		var thump := sin(TAU * 90.0 * t) * 0.6 + smooth * 0.8
-		data.encode_s16(i * 2, int(clampf(thump * exp(-t * 45.0), -1.0, 1.0) * 26000.0))
-	_step_sound = AudioStreamWAV.new()
-	_step_sound.format = AudioStreamWAV.FORMAT_16_BITS
-	_step_sound.mix_rate = rate
-	_step_sound.data = data
-	return _step_sound

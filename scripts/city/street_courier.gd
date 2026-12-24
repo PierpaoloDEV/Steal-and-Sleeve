@@ -69,11 +69,10 @@ func setup(p_tier: int, skin: Color) -> void:
 		if child.name.begins_with("Wheel") or child.name.begins_with("Rotor"):
 			_spinners.append(child)
 	if not flies():
-		_taken = WatchSounds.player(self, "Taken",
-				CourierSounds.bell() if tier == 1 else CourierSounds.horn(), 25.0)
+		_taken = Audio.speaker(self, "Taken",
+				&"courier_bell" if tier == 1 else &"courier_horn", 25.0)
 	if tier == 2:
-		_engine = WatchSounds.player(self, "Engine", CourierSounds.engine(), 14.0)
-		_engine.volume_db = -8.0
+		_engine = Audio.speaker(self, "Engine", &"courier_engine", 14.0)
 	if not flies():
 		_seat_rider(skin)
 	_build_target()
@@ -95,7 +94,7 @@ func shows_cargo() -> bool:
 func take_load() -> void:
 	_from = global_position
 	if _taken != null:
-		_taken.play()
+		Audio.play(_taken)
 
 
 ## Avanti di `delta` secondi. `spot` è dove dovrebbe stare quando non è in viaggio; `home` è la porta
@@ -120,8 +119,10 @@ func advance(delta: float, spot: Vector3, home: Vector3, seconds_left: float, tr
 	if _engine != null:
 		# Da parcheggiato il motore è spento.
 		var running := visible and moved.length() > 0.002
-		if running != _engine.playing:
-			_engine.playing = running
+		if running and not Audio.is_on(_engine):
+			Audio.play(_engine)
+		elif not running and Audio.is_on(_engine):
+			Audio.stop(_engine)
 	# Ricomparendo da un'altra parte non si gira di scatto.
 	if visible and moved.length() > 0.002 and moved.length() < 8.0:
 		var yaw := atan2(-moved.x, -moved.z)

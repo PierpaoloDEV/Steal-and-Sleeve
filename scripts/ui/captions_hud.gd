@@ -40,12 +40,15 @@ class Heard:
 	func is_alive() -> bool:
 		if not is_instance_valid(source) or not source.is_inside_tree():
 			return false
-		return left > 0.0 or is_looping() and (source as AudioStreamPlayer3D).playing
+		return left > 0.0 or is_looping() and Audio.is_on(source)
+
+	## Se tace perché ce ne sono di più vicini (`Audio`): torna quando si risente.
+	func is_hushed() -> bool:
+		return left <= 0.0 and not (source as AudioStreamPlayer3D).playing
 
 	func is_looping() -> bool:
 		var speaker := source as AudioStreamPlayer3D
-		var wave := speaker.stream as AudioStreamWAV if speaker != null else null
-		return wave != null and wave.loop_mode != AudioStreamWAV.LOOP_DISABLED
+		return speaker != null and SoundSpec.loops(speaker.stream)
 
 
 var _heard: Array[Heard] = []
@@ -117,7 +120,7 @@ func _refresh() -> void:
 	if camera != null:
 		for heard in _heard:
 			var wanted: bool = Settings.get_value("voice_captions" if heard.is_voice() else "sound_captions")
-			if wanted and heard.is_alive() \
+			if wanted and heard.is_alive() and not heard.is_hushed() \
 					and heard.source.global_position.distance_to(camera.global_position) <= heard.heard_from:
 				shown.append(heard)
 	shown.sort_custom(func(a: Heard, b: Heard) -> bool: return _rank(a) < _rank(b))

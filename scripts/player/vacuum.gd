@@ -43,10 +43,7 @@ func _ready() -> void:
 	add_child(_visual)
 	for geometry: GeometryInstance3D in _visual.find_children("*", "GeometryInstance3D", true, false):
 		geometry.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_motor = AudioStreamPlayer.new()
-	_motor.name = "Motor"
-	_motor.bus = &"Effects"
-	add_child(_motor)
+	_motor = Audio.flat(self, "Motor", &"vacuum")
 	_refresh()
 
 
@@ -112,11 +109,11 @@ func _process(delta: float) -> void:
 			delta * (DUCK_SPEED if caught else UNDUCK_SPEED))
 	_visual.position = Vector3(randf_range(-SHAKE, SHAKE), randf_range(-SHAKE, SHAKE), 0) * _revs
 	if _revs <= 0.0:
-		_motor.stop()
+		if Audio.is_on(_motor):
+			Audio.stop(_motor)
 		return
-	if not _motor.playing:
-		_motor.stream = motor_sound()
-		_motor.play()
+	if not Audio.is_on(_motor):
+		Audio.play(_motor)
 	_motor.volume_db = motor_db(Perks.vacuum_noise(Game.run)) + _duck + linear_to_db(_revs)
 	_motor.pitch_scale = lerpf(0.6, 1.0, _revs) \
 			* (CHOKED_PITCH if Game.run != null and Game.run.pockets_full() else 1.0)

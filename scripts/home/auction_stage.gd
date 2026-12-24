@@ -44,10 +44,7 @@ func setup(building: Node3D) -> void:
 	_camera.name = "Camera"
 	_camera.fov = FOV
 	add_child(_camera)
-	_sound = AudioStreamPlayer.new()
-	_sound.name = "Sound"
-	_sound.bus = &"Effects"
-	add_child(_sound)
+	_sound = Audio.flat(self, "Sound", &"auction_knock")
 	var layer := CanvasLayer.new()
 	layer.name = "PanelLayer"
 	layer.layer = 9
@@ -79,7 +76,7 @@ func play(auction: IllegalAuction) -> void:
 	CardFace.set_holo(_card_material(), auction.card)
 	_show_art()
 	panel.open(auction)
-	_play(YourShopSounds.knock())
+	_play(&"auction_knock")
 	_enter(Phase.KNOCK)
 
 
@@ -133,7 +130,7 @@ func advance(delta: float) -> void:
 					_enter(Phase.BIDDING)
 				else:
 					panel.show_sold()
-					_play(YourShopSounds.gavel())
+					_play(&"auction_gavel")
 					bidders[_auction.winner()].model.react(CharacterModel.SURPRISE)
 					_enter(Phase.SOLD)
 		Phase.SOLD:
@@ -171,7 +168,7 @@ func _next_raise() -> void:
 	_heard += 1
 	bidders[who].bid(_auction.price_after(_heard))
 	panel.show_price(_auction, _heard)
-	_play(YourShopSounds.bid(_heard))
+	_play(&"auction_bid", [_heard])
 
 
 ## Se ne vanno, dall'ultimo entrato, con la carta; la camera torna quella di prima.
@@ -212,9 +209,9 @@ func _card_material() -> ShaderMaterial:
 	return (_stand.get_node("Card") as MeshInstance3D).material_override as ShaderMaterial
 
 
-func _play(stream: AudioStream) -> void:
-	_sound.stream = stream
-	_sound.play()
+func _play(sound: StringName, args: Array = []) -> void:
+	Audio.load_sound(_sound, sound, args)
+	Audio.play(_sound)
 
 
 func _marker(marker_name: String) -> Marker3D:

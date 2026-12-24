@@ -7,7 +7,7 @@
 1. **Leggi la licenza sulla pagina di quel file**, non quella del sito: su OpenGameArt e Freesound ogni file ha la sua.
 2. **Vanno bene:** CC0, MIT, SIL OFL. **CC-BY** solo se non c'è un'alternativa CC0, e allora l'autore va nei crediti del gioco. Se una pagina offre più licenze, scegli la CC0 e scrivilo.
 3. **Non vanno bene:** "solo uso personale", NC (non commerciale), ND (niente modifiche), SA e GPL (obblighi su ciò che ne deriva), licenza mancante o poco chiara, personaggi e marchi esistenti.
-4. **Tieni il file di licenza originale** accanto ai file: modelli in `blender/external/<pacchetto>/`, audio in `assets/audio/<pacchetto>/`, caratteri in `assets/fonts/<carattere>/`. Se il pacchetto non ne ha uno, salva lì il testo della pagina in `LICENSE.txt`.
+4. **Tieni il file di licenza originale** accanto ai file: modelli in `blender/external/<pacchetto>/`, audio in `assets/audio/licenses/<pacchetto>/`, caratteri in `assets/fonts/<carattere>/`. Se il pacchetto non ne ha uno, salva lì il testo della pagina in `LICENSE.txt`.
 5. **Aggiungi la riga** con: nome, autore, pagina (il file preciso, non la home), licenza, data in cui l'hai scaricato, dove si usa. Un file tolto dal gioco perde la sua riga.
 6. **IA:** se la pagina dice che è stata usata, scrivilo nelle note: i negozi come Steam chiedono di dichiararlo.
 
@@ -25,7 +25,7 @@ Nessun file per ora.
 
 | Nome | Autore | Pagina | Licenza | Scaricato | Dove si usa | Note |
 |---|---|---|---|---|---|---|
-| `assets/audio/tear.wav` | da confermare | — | da confermare | con #57 | strappo della bustina (`BenchSounds`) | il codice la dice "registrazione vera" ma non chi l'ha fatta: **da chiarire prima di pubblicare** |
+| `assets/audio/flat/tear.wav` | da confermare | — | da confermare | con #57 | strappo della bustina (`BenchSounds`) | il codice la dice "registrazione vera" ma non chi l'ha fatta: **da chiarire prima di pubblicare** |
 
 ## Caratteri
 
