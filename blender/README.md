@@ -13,6 +13,7 @@ Lo script salva il `.blend` accanto a sé e il `.glb` in `assets/models/`. Al pr
 - `pipeline.py`: scatole smussate (`rbox`, con bevel e *Shade smooth by angle*), forme lisce per i personaggi (`ball`, `capsule`, `shell` per grembiuli e cupole, `cut` per i bordi netti), `join` per unire le parti, `material(nome)` per prendere un materiale della libreria e l'export con i parametri giusti. Stampa i triangoli del modello.
 - `character.py`: scheletro condiviso, pesi, animazioni comuni ed export dei personaggi (sotto, "Personaggi").
 - `people.py`: le forme dei personaggi, corpo e vestiti; `hair.py`: capelli, baffi, barbe e occhiali.
+- `street_kit.py`: pezzi leggeri per la strada, le traverse e la Fiera, tutti in una mesh sola per oggetto (sotto, "Strada, traverse e Fiera").
 - `shelf_kit.py`: gli scaffali dei negozi, larghi quanto serve (`shelf_small`, `shelf_long`), coi ripiani alle altezze dei `PackSpot`.
 - `goal_kit.py`: obiettivi, cancelli, fondali e Statua (sotto, "Obiettivi, cancelli e fondali").
 - `models/`: uno script per modello.
@@ -46,7 +47,8 @@ Negli script usa `pipeline.material("wood_light")` (o passa il nome a `rbox`): c
 | Emissivo | `emissive_red` (lucine della telecamera), `emissive_warm` (lampadine), `emissive_screen` (schermi), `emissive_sign` (insegna luminosa), `emissive_neon` (tubi gialli) |
 | Intonaco | `plaster_warm` (muri), `plaster_ceiling` (soffitti) |
 | Intonaco (facciate delle altre città) | `plaster_white`, `plaster_sky`, `plaster_coral`, `plaster_mint`, `plaster_sun`; per le palazzine anche `plaster_ochre`, `plaster_rose` |
-| Pietra e roccia | `stone_grey`, `stone_dark`, `stone_white`, `rock_grey` |
+| Pietra e roccia | `stone_grey`, `stone_dark`, `stone_white`, `rock_grey`; per le traverse `stone_mauve` (asfalto delle fumetterie), `stone_peach` |
+| Marmo intarsiato della Galleria | `tile_cream`, `tile_terracotta`, `tile_green` |
 | Terreno e acqua (altre città) | `sand_light`, `grass_alpine`, `snow_white`, `water_sea`, `water_lagoon` |
 | Piante e tetti (altre città) | `fir_green`, `palm_green`, `thatch_straw`, `roof_slate`, `roof_terracotta`, `wood_bleached` |
 | Prati e colline | `grass_lawn`, `grass_alp`, `sand_beach` (`ShaderMaterial` a chiazze, `lawn.gdshader`), `hill_near`, `hill_far`, `hill_alpine`, `hill_jungle`, `rock_alpine`, `rock_volcano` |
@@ -185,7 +187,7 @@ L'origine è a terra al centro del filo della facciata. Le vetrine sono in `WIND
 - `Wall` è un muro visto di fronte: `run` corre per tutta la lunghezza saltando la porta, `panels` fa i riquadri, `slab` una lastra. Gli scaffali stanno a 2 cm dal muro, quindi dietro di loro niente sporge più di `FLAT`; `MIRRORS` dice dove pendono gli specchi, da lasciare liberi. Il budget è 10.000 triangoli a interno: lo script si ferma se lo superi.
 - Le lampade stanno sotto le `Lamp*` della scena: se sposti una luce sposta anche la lampada, se no la macchia sul soffitto resta senza padrone.
 - `models/shop_furniture.py` → `counter`, `cabinet`, `cabinet_door` (origine sul cardine), `mirror_frame`, `old_editions_board`, `shutter_slat`, `shutter_roll`. Sono fatti coi materiali del livello 1; per gli altri livelli `scripts/city/shop_look.gd` li cambia **per nome** (anche negli scaffali), quindi il nome del materiale conta. Lo schienale degli scaffali è `plastic_cream`, a parte dai bordi `paint_cream`, così resta chiaro a ogni livello.
-- I pavimenti sono materiali `floor_shop_<n>` sullo shader `assets/shaders/shop_floor.gdshader` (doghe, piastrelle, moquette), disegnati in metri.
+- I pavimenti sono materiali `floor_shop_<n>` (e `floor_fair`, il tavolato della Fiera) sullo shader `assets/shaders/shop_floor.gdshader` (doghe, piastrelle, moquette), disegnati in metri.
 
 ## Il tuo negozio e il retrobottega
 
@@ -222,6 +224,16 @@ Quattro script fanno più modelli ciascuno, una funzione per modello col nome de
 - **I nastri** hanno tre forme nello stesso file (`Straight`, `FromLeft`, `FromRight`) e il codice tiene quella giusta. La gomma la dipinge `belt_band.gdshader`: nei tratti dritti legge le UV (u di traverso, v lungo il percorso), nelle curve u dice solo da che parte si gira e il resto lo ricava dalla posizione.
 - **Quanto pesano:** `tools/backroom_bench/backroom_bench.tscn` misura i millisecondi di un capannone pieno. La scheda video rallenta il clock quando ha poco da fare, quindi i numeri di giorni diversi non si confrontano: fai girare prima e dopo **a turno**, più volte, e guarda la mediana.
 
+## Veicoli, mezzi del corriere e droni
+
+`models/vehicles.py` → un `.glb` per veicolo della scala (`pickup`, `van`, `truck`, `semi`, `helicopter`, `ufo`, `spaceship`); `models/courier_rides.py` → `courier_bike`, `courier_scooter`, `drone`, `cargo_drone`. I pezzi comuni (scocche, vetri, ruote, fari, scatoloni) stanno in `vehicle_kit.py`. Coi nomi in fondo si rifanno solo quelli. Il davanti è **+Y** (in Godot −Z), l'origine a terra; per i droni è il centro del corpo.
+
+- **La scena eredita dal `.glb`**: gli oggetti di Blender sono già i nodi che il codice cerca (`Wheel…`, `Rotor…`, `Crank`, `Cargo`), quindi non rinominarli. `Cab-convcolonly` e `Bed-convcolonly` diventano i due `StaticBody3D` che portano i comandi del garage.
+- **Quello che si muove** (ruote, eliche, portelli, sponde) è un oggetto a parte con l'origine sul perno: `part`.
+- **`hollow` toglie le facce che non si vedono**, per stare nei 4.000 triangoli. `V.LOW` dice quanto si può guardare da sotto: `ON_WHEELS` per chi sta a terra, `-1` per chi vola.
+- **Il carico** (`stack` o `cargo`) ha il materiale `cargo`. Il garage schiaccia `Bed/Cargo` in altezza quanto è pieno il veicolo; `cargo.gdshader` lo legge al contrario e fa comparire gli scatoloni interi, uno alla volta. Colore e turno stanno nella prima UV, la quota dal fondo nella seconda: li scrive `cargo`, non toccarli a mano.
+- **Il posto è contato:** nel garage stanno due gemelli affiancati, quindi larghezza ≤ 2,2 m, muso entro 2,7 m dall'origine (tranne il Tir) e coda entro 2,9 m. Bici e motorino hanno sella, pedali e manopole dove li cercano i segnaposto `Foot…` e `Grip…` della scena.
+
 ## Palazzine
 
 `models/palazzine.py` → `assets/models/palazzine.glb`: il kit delle palazzine che riempiono la strada (SPEC §3.1). Ogni pezzo è un oggetto, col numero di metri di facciata nel nome: `ground_<1-8>_<a|b>` (portone e finestre, o bottega chiusa), `storey_<1-8>_<a|b|c>` (persiane, balcone, fioriere), `roof_<1-8>_<pitched|flat>`, più `edge`, `dormer`, `chimney`. Non tutte le larghezze hanno tutte le varianti: i pezzi stretti non hanno balcone né bottega.
@@ -229,6 +241,17 @@ Quattro script fanno più modelli ciascuno, una funzione per modello col nome de
 - Un pezzo è solo ciò che sporge dal muro (il fronte è −Y, l'origine al centro della base sul filo della facciata); il muro pieno dietro lo fa `scripts/city/palazzine.gd`, che allarga i pezzi di poco per riempire giusto e fonde la fila in una mesh sola.
 - `plaster_warm`, `paint_shop` e `roof_slate` sono segnaposto: il codice ci mette muro, persiane e tetto del tema (`house_walls`, `house_accents`, `house_roofs` in `data/city_themes/`).
 - Le altezze (3,1 m il piano terra, 2,95 m i piani) sono anche costanti di `Palazzine`; un test controlla che coincidano.
+
+## Strada, traverse e Fiera
+
+Cinque script fanno i luoghi della città (SPEC §3.1), una funzione per modello col nome del `.glb`; coi nomi in fondo rifanno solo quelli. Usano `street_kit.py`: un `Batch` raccoglie centinaia di pezzi in una mesh sola, un materiale per superficie, perché qui contano i disegni più dei triangoli. `box`, `prism`, `lathe`, `ball` e `tube` sono pieni, `sheet` è un telo, `flat` e `decal` sono disegni piatti visti da un lato solo; `at(x, y, z, giro)` sposta tutto quello che viene dopo.
+
+- `models/street.py` → `street_lamp`, `street_furniture`, `street_trim` (cordoli, linee e strisce), `opening_ribbon`. L'arredo è già al suo posto nelle coordinate della città: le posizioni sono in `GROUPS`, e un test controlla che non finisca davanti alla porta di un negozio.
+- `models/hardware_store.py` → `hardware_store`, `hardware_shutter` (la saracinesca), `hardware_lights`: quello che brilla è a parte perché in Godot sta sotto `Lamp`, accesa solo la sera. Niente sporge più di 20 cm sul marciapiede.
+- `models/comics.py` → `comics_front`, `comics_street`; `models/gallery.py` → `gallery_front`, `gallery_street`. Le vie sono nelle coordinate della città (y = −z di Godot) e i loro oggetti hanno i nomi che cerca il codice: `Passage`, `Sign`, `Beyond` (e `FairPoster`, la transenna col manifesto che chiude la piazza). Nelle facciate `Wide` è disegnato largo 1 m, il codice lo allarga e ricolora tutta `Awning`: quello che non deve cambiare colore va in un'altra mesh.
+- `models/fair.py` → `fair_interior`, `fair_facade`, `fair_front`. Gli scaffali stanno a 2 cm dai teli: sotto 1,9 m niente sporge di più. La piazza, in `gallery.py`, si abbassa sotto il tavolato dove si monta il tendone (`TENT`).
+
+Le collisioni della Ferramenta, delle vie e del tendone restano scatole delle scene; arredo e bancarelle portano le loro (`-convcolonly`).
 
 ## Obiettivi, cancelli e fondali
 

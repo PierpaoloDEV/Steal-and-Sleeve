@@ -185,6 +185,11 @@ func test_the_tent_is_up_on_sunday_and_the_poster_the_other_days() -> void:
 	assert_object(_city.fair).is_null()
 	assert_bool(poster.visible).is_true()
 	assert_str((poster.get_node("Words") as Label3D).text).is_equal("FAIR_NEXT")
+	# Senza tendone la piazza è chiusa in fondo alla Galleria: la transenna non si scavalca neanche saltando.
+	for x: float in [-4.5, 0.0, 4.5]:
+		for y: float in [0.3, 1.2, 4.0]:
+			var middle := Vector3(CrossStreet.X[1] + x, y, CrossStreet.SQUARE_Z - 3.0)
+			assert_object(_first_hit(middle, middle + Vector3(0, 0, 6.0))).is_not_null()
 	_run.open_shop()
 	await _frames(3)
 	var fair := _city.fair

@@ -1,66 +1,19 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/city/shop_front.gd" id="1_e"]
-[ext_resource type="Material" path="res://assets/materials/metal_brass.tres" id="2_e"]
+[ext_resource type="PackedScene" path="res://assets/models/gallery_front.glb" id="model"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
-albedo_color = Color(0.353, 0.141, 0.2, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_2"]
-material = SubResource("StandardMaterial3D_1")
-size = Vector3(1, 0.14, 0.8)
-
-[sub_resource type="BoxMesh" id="BoxMesh_3"]
-material = ExtResource("2_e")
-size = Vector3(1, 0.06, 0.84)
-
-[sub_resource type="BoxMesh" id="BoxMesh_4"]
-material = ExtResource("2_e")
-size = Vector3(1, 0.1, 0.1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_5"]
-material = ExtResource("2_e")
-size = Vector3(5, 0.95, 0.1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
-albedo_color = Color(0.227, 0.11, 0.149, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_7"]
-material = SubResource("StandardMaterial3D_6")
-size = Vector3(4.8, 0.75, 0.1)
-
-[node name="GalleryFront" type="Node3D"]
+[node name="GalleryFront" instance=ExtResource("model")]
 script = ExtResource("1_e")
 editor_description = "Pensilina e insegna di un negozio della Galleria. L'origine è a terra al centro della facciata, verso la strada (+Z)."
 wall_colors = Array[Color]([Color(0.937, 0.902, 0.839, 1), Color(0.902, 0.835, 0.753, 1), Color(0.914, 0.863, 0.788, 1)])
 awning_colors = Array[Color]([Color(0.353, 0.141, 0.2, 1), Color(0.184, 0.31, 0.29, 1), Color(0.231, 0.227, 0.353, 1)])
 
-[node name="Wide" type="Node3D" parent="."]
-editor_description = "Quello che si allarga con la facciata: è disegnato largo 1 metro."
+[node name="Wide" parent="." index="0"]
+editor_description = "Quello che si allarga con la facciata: è disegnato largo 1 metro. `Awning` prende il colore del negozio, `Trim` resta d'oro."
 
-[node name="Awning" type="MeshInstance3D" parent="Wide"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0.4)
-mesh = SubResource("BoxMesh_2")
-
-[node name="Trim" type="MeshInstance3D" parent="Wide"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.51, 0.42)
-mesh = SubResource("BoxMesh_3")
-
-[node name="TrimTop" type="MeshInstance3D" parent="Wide"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.98, 0.04)
-mesh = SubResource("BoxMesh_4")
-
-[node name="Sign" type="Node3D" parent="."]
+[node name="Sign" parent="." index="1"]
 editor_description = "L'insegna luminosa col nome del negozio, sopra la pensilina."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0.12)
-
-[node name="Frame" type="MeshInstance3D" parent="Sign"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("BoxMesh_5")
-
-[node name="Board" type="MeshInstance3D" parent="Sign"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
-mesh = SubResource("BoxMesh_7")
 
 [node name="Words" type="Label3D" parent="Sign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)

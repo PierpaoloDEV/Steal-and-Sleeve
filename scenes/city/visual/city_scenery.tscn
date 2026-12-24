@@ -10,6 +10,7 @@
 [ext_resource type="Material" path="res://assets/materials/grass_lawn.tres" id="grass"]
 [ext_resource type="PackedScene" path="res://scenes/city/visual/west_square.tscn" id="west_square"]
 [ext_resource type="PackedScene" path="res://assets/models/west_square_province.glb" id="square_model"]
+[ext_resource type="PackedScene" path="res://scenes/city/visual/street_furniture.tscn" id="furniture"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cpcwa"]
 albedo_color = Color(0.55, 0.62, 0.42, 1)
@@ -144,6 +145,8 @@ mesh = SubResource("BoxMesh_8un14")
 
 [node name="HardwareStore" parent="." unique_id=696393343 instance=ExtResource("2_hardware")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.5)
+
+[node name="StreetFurniture" parent="." instance=ExtResource("furniture")]
 
 [node name="Edges" type="Node3D" parent="." unique_id=1100908263]
 

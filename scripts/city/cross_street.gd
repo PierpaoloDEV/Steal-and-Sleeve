@@ -205,6 +205,14 @@ func see(seen: bool) -> void:
 	(scenery.get_node("Beyond") as Node3D).visible = seen
 
 
+## Chiude o apre la piazza in fondo alla Galleria: senza il tendone c'è una transenna, col manifesto
+## della prossima Fiera (§3.1).
+func close_square(closed: bool) -> void:
+	var fence := scenery.get_node("Beyond/FairPoster") as Node3D
+	fence.visible = closed
+	(fence.get_node("Body/Shape") as CollisionShape3D).set_deferred("disabled", not closed)
+
+
 ## Le due metà del nastro cadono lungo i paletti e i palloncini volano via.
 func _snap(cut: Node3D) -> void:
 	(cut.get_node("Bow") as Node3D).visible = false

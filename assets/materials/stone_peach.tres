@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "stone_peach"
+albedo_color = Color(0.847, 0.706, 0.549, 1)
+roughness = 0.95

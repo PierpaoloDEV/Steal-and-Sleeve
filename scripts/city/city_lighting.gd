@@ -43,7 +43,23 @@ func setup(world: WorldEnvironment, sun: DirectionalLight3D) -> void:
 	environment = street_day.environment.duplicate(true)
 	world.environment = environment
 	_sun = sun
+	_apply_quality()
+	if not Settings.changed.is_connected(_on_setting_changed):
+		Settings.changed.connect(_on_setting_changed)
 	snap()
+
+
+func _on_setting_changed(key: String) -> void:
+	if key == "quality":
+		_apply_quality()
+
+
+## In qualità Bassa niente effetti: la scena resta leggibile e la scheda video lavora la metà.
+func _apply_quality() -> void:
+	var effects := Settings.has_effects()
+	environment.ssao_enabled = effects and street_day.environment.ssao_enabled
+	environment.ssil_enabled = effects and street_day.environment.ssil_enabled
+	environment.glow_enabled = effects and street_day.environment.glow_enabled
 
 
 ## Salta la dissolvenza: la luce va subito al preset (all'avvio della città).
