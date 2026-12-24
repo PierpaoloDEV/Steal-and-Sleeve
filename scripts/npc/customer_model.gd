@@ -66,6 +66,8 @@ func _init_nodes() -> void:
 	for part: GeometryInstance3D in get_node(SKELETON).find_children("*", "MeshInstance3D", true, false):
 		if part.name.ends_with("Far"):
 			part.visibility_range_begin = FAR
+			# Da lontano la sua ombra non si nota, e le lampade la ridisegnerebbero a ogni passo.
+			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		elif has_node(_path_of(part) + "Far"):
 			part.visibility_range_end = FAR
 	for look: Node3D in get_node(SKELETON + "Looks").get_children():

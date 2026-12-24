@@ -26,6 +26,13 @@ const EXPRESSION_SECONDS := 0.15
 ## Ogni quanto sbatte le palpebre, e quanto dura.
 const BLINK_EVERY := Vector2(3.0, 6.0)
 const BLINK_SECONDS := 0.16
+## Muovere lo scheletro costa: vicino e sullo schermo lo si fa a ogni fotogramma, da lontano ogni tanti
+## secondi, e ancora meno quando è dietro la camera. Metri e secondi.
+const NEAR := 10.0
+const FAR_AWAY := 25.0
+const FAR_STEP := 1.0 / 30.0
+const FAR_AWAY_STEP := 1.0 / 15.0
+const UNSEEN_STEP := 0.125
 ## I toni della pelle (guida di stile §2.1), scelti dal seed del personaggio.
 const SKIN_TONES: Array[Color] = [
 	Color("#f6d2b4"), Color("#f2c29b"), Color("#dba57c"),
@@ -49,7 +56,10 @@ var _blink_in := 4.0
 var _blink_left := 0.0
 var _rng := RandomNumberGenerator.new()
 var _tree: AnimationTree
+var _skeleton: Skeleton3D
 var _requested := -1
+## Il tempo che lo scheletro non ha ancora vissuto.
+var _owed := 0.0
 
 
 ## I nodi della scena: ci sono già appena istanziata, anche prima di entrare nell'albero.
@@ -57,6 +67,7 @@ func _init_nodes() -> void:
 	if _tree != null:
 		return
 	_tree = $AnimationTree
+	_skeleton = find_children("*", "Skeleton3D", true, false).front()
 	_faces = _with_material(self, "skin")
 	_hairs = _with_material(self, "hair")
 	_phone = find_child("Phone", true, false) as Node3D
@@ -65,7 +76,12 @@ func _init_nodes() -> void:
 
 func _ready() -> void:
 	_init_nodes()
+	_tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	_tree.active = true
+	if _skeleton != null:
+		_skeleton.modifier_callback_mode_process = Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_MANUAL
+	# Subito in posa, anche se è lontano.
+	_owed = UNSEEN_STEP
 	set_motion(motion)
 	_blink_in = _rng.randf_range(BLINK_EVERY.x, BLINK_EVERY.y)
 	_apply_face()
@@ -116,6 +132,15 @@ func expression_now() -> float:
 
 
 func _process(delta: float) -> void:
+	# Chi è nascosto (i tavoli vuoti, le feste) resta fermo.
+	if not is_visible_in_tree():
+		return
+	_owed += delta
+	if _owed >= step_for(get_viewport().get_camera_3d()):
+		_tree.advance(_owed)
+		if _skeleton != null:
+			_skeleton.advance(_owed)
+		_owed = 0.0
 	_expression_now = move_toward(_expression_now, float(mood), delta / EXPRESSION_SECONDS)
 	_blink_in -= delta
 	if _blink_in <= 0.0:
@@ -123,6 +148,18 @@ func _process(delta: float) -> void:
 		_blink_in = _rng.randf_range(BLINK_EVERY.x, BLINK_EVERY.y)
 	_blink_left = maxf(0.0, _blink_left - delta)
 	_apply_face()
+
+
+## Ogni quanti secondi si muove lo scheletro visto da `viewer`; 0 a ogni fotogramma.
+func step_for(viewer: Camera3D) -> float:
+	if viewer == null:
+		return 0.0
+	var away := viewer.global_position.distance_to(global_position)
+	if away <= NEAR:
+		return 0.0
+	if viewer.is_position_behind(global_position):
+		return UNSEEN_STEP
+	return FAR_STEP if away <= FAR_AWAY else FAR_AWAY_STEP
 
 
 func _apply_face() -> void:

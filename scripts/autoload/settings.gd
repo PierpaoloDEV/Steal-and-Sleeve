@@ -20,6 +20,9 @@ const BUSES := {
 ## Per qualità bassa, media e alta: quanto è fine l'immagine 3D e l'antialiasing.
 const QUALITY_SCALE: Array[float] = [0.7, 0.85, 1.0]
 const QUALITY_MSAA: Array[int] = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X]
+## Bordi netti alle ombre in Bassa, morbidi nelle altre (SPEC §12.6).
+const QUALITY_SHADOWS: Array[int] = [RenderingServer.SHADOW_QUALITY_HARD, RenderingServer.SHADOW_QUALITY_SOFT_LOW,
+		RenderingServer.SHADOW_QUALITY_SOFT_LOW]
 
 ## Il file; i test lo cambiano per non toccare quello vero.
 var path := "user://settings.cfg"
@@ -111,6 +114,9 @@ func _apply(key: String) -> void:
 		"quality":
 			get_tree().root.scaling_3d_scale = QUALITY_SCALE[value]
 			get_tree().root.msaa_3d = QUALITY_MSAA[value] as Viewport.MSAA
+			var shadows := QUALITY_SHADOWS[value] as RenderingServer.ShadowQuality
+			RenderingServer.directional_soft_shadow_filter_set_quality(shadows)
+			RenderingServer.positional_soft_shadow_filter_set_quality(shadows)
 		"ui_scale":
 			get_tree().root.content_scale_factor = value
 		"fullscreen", "resolution":
@@ -119,6 +125,11 @@ func _apply(key: String) -> void:
 			if _has_window():
 				DisplayServer.window_set_vsync_mode(
 						DisplayServer.VSYNC_ENABLED if value else DisplayServer.VSYNC_DISABLED)
+
+
+## Se la qualità scelta accende occlusione, luce rimbalzata e bagliore: in Bassa no (guida di stile §6).
+func has_effects() -> bool:
+	return values.get_value("quality") > 0
 
 
 func _apply_window() -> void:
