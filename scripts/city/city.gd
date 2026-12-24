@@ -499,8 +499,7 @@ func _start_next_day() -> void:
 
 
 func _ring_bell() -> void:
-	if _bell.stream != null:
-		_bell.play()
+	Audio.play(_bell)
 
 
 # --- l'obiettivo finale (§2.1) ------------------------------------------------------------
@@ -679,11 +678,7 @@ func _build_day_cycle() -> void:
 	confirm.name = "Confirm"
 	hud.add_child(confirm)
 	confirm.answered.connect(_on_confirm_answered)
-	_bell = AudioStreamPlayer.new()
-	_bell.name = "Bell"
-	_bell.stream = _bell_sound()
-	_bell.bus = &"Effects"
-	add_child(_bell)
+	_bell = Audio.flat(self, "Bell", &"closing_bell")
 
 
 ## Il tablet sulla destra: mentre è aperto si cammina col mouse libero per cliccare (§9.0).
@@ -794,26 +789,6 @@ func _on_tablet_shown(shown: bool) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif player != null and not player.locked:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
-
-## Il "drin" della campanella dei negozi: fatto qui finché non arrivano i suoni veri.
-static func _bell_sound() -> AudioStreamWAV:
-	var rate := 22050
-	var samples := int(rate * 1.6)
-	var data := PackedByteArray()
-	data.resize(samples * 2)
-	for i in samples:
-		var t := float(i) / rate
-		# Due colpi di campanello, uno dopo l'altro.
-		var hit := fmod(t, 0.4)
-		var ring := sin(TAU * 1320.0 * t) * 0.6 + sin(TAU * 1980.0 * t) * 0.3
-		var value := ring * exp(-hit * 9.0) if t < 1.2 else ring * exp(-(t - 0.8) * 9.0)
-		data.encode_s16(i * 2, int(clampf(value, -1.0, 1.0) * 20000.0))
-	var sound := AudioStreamWAV.new()
-	sound.format = AudioStreamWAV.FORMAT_16_BITS
-	sound.mix_rate = rate
-	sound.data = data
-	return sound
 
 
 ## Il centro della facciata del lotto `lot` sul marciapiede: da 1 a 8 sulla strada principale, poi 6 per

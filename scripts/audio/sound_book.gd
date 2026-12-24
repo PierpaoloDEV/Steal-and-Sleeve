@@ -1,0 +1,82 @@
+class_name SoundBook
+extends RefCounted
+## Tutti i suoni del gioco (SPEC §10.3): l'unico posto dove un nome diventa un suono. Per cambiarne
+## uno, o per passare da quelli fatti dal codice a un file, si tocca solo la sua riga. A suonarli
+## pensa `Audio`.
+
+static var _specs: Dictionary[StringName, SoundSpec] = {}
+static var _filled := false
+
+
+static func spec(id: StringName) -> SoundSpec:
+	_fill()
+	return _specs.get(id)
+
+
+static func stream(id: StringName, args: Array = []) -> AudioStream:
+	return spec(id).stream(args)
+
+
+static func ids() -> Array[StringName]:
+	spec(&"")
+	return _specs.keys()
+
+
+## Aggiunge o sostituisce una voce.
+static func add(id: StringName, kind: SoundSpec.Kind, make: Callable, options := {}) -> void:
+	_fill()
+	var made := SoundSpec.new(kind, make)
+	for option: String in options:
+		assert(option in made, "SoundBook: opzione sconosciuta " + option)
+		made.set(option, options[option])
+	_specs[id] = made
+
+
+static func _fill() -> void:
+	if _filled:
+		return
+	_filled = true
+	const K = SoundSpec.Kind
+	const D = SoundSpec.Duck
+	# Commessi, controllori e telecamere: quello che serve per non farsi beccare.
+	add(&"clerk_step", K.CUE, WatchSounds.step, {duck = D.LIGHT, copies = 4, semitones = 1.5, spread_db = 1.5})
+	add(&"guard_keys", K.CUE, WatchSounds.keys, {duck = D.LIGHT, copies = 3, semitones = 1.0, spread_db = 1.5})
+	add(&"guard_whistle", K.CUE, WatchSounds.whistle, {duck = D.WARN, copies = 2})
+	add(&"camera_hum", K.CUE, WatchSounds.hum, {duck = D.LIGHT, copies = 4})
+	add(&"camera_beep", K.CUE, WatchSounds.beep, {duck = D.WARN, copies = 4})
+	add(&"alarm", K.CUE, WatchSounds.alarm, {duck = D.ALARM, copies = 2})
+	add(&"closing_bell", K.CUE, WatchSounds.shop_bell, {duck = D.WARN})
+	# Granata e aspiratore.
+	add(&"grenade_tick", K.CUE, GrenadeSounds.tick, {duck = D.LIGHT})
+	add(&"grenade_wind", K.EFFECT, GrenadeSounds.wind, {copies = 2})
+	add(&"grenade_pop", K.EFFECT, GrenadeSounds.pop)
+	add(&"siren", K.CUE, GrenadeSounds.siren, {duck = D.ALARM, copies = 2})
+	add(&"vacuum", K.VACUUM, Vacuum.motor_sound, {duck = D.VACUUM})
+	# Corriere.
+	add(&"courier_bell", K.EFFECT, CourierSounds.bell, {copies = 3})
+	add(&"courier_horn", K.EFFECT, CourierSounds.horn, {copies = 3})
+	add(&"courier_engine", K.AMBIENCE, CourierSounds.engine, {copies = 3, db = -8.0})
+	# Villa, festa e rogito. Il borbottio non ha limite: chi tace romperebbe la conversazione.
+	add(&"mumble", K.VOICE, PartySounds.mumble)
+	add(&"applause", K.EFFECT, PartySounds.applause, {copies = 4})
+	add(&"firework", K.EFFECT, PartySounds.firework, {copies = 6, semitones = 2.0, spread_db = 2.0})
+	add(&"thermometer_pop", K.EFFECT, PartySounds.pop)
+	add(&"card_dive", K.EFFECT, PartySounds.dive)
+	add(&"stamp", K.EFFECT, PartySounds.stamp)
+	# Il tuo negozio, l'asta, il garage e la Bacheca.
+	add(&"guest_rich", K.EFFECT, YourShopSounds.rich)
+	add(&"guest_influencer", K.EFFECT, YourShopSounds.influencer)
+	add(&"auction_knock", K.EFFECT, YourShopSounds.knock)
+	add(&"auction_bid", K.EFFECT, YourShopSounds.bid)
+	add(&"auction_gavel", K.EFFECT, YourShopSounds.gavel)
+	add(&"garage_cough", K.EFFECT, GarageSounds.cough)
+	add(&"garage_honk", K.EFFECT, GarageSounds.honk)
+	add(&"garage_whirr", K.EFFECT, GarageSounds.whirr)
+	add(&"garage_wobble", K.EFFECT, GarageSounds.wobble)
+	add(&"polaroid", K.EFFECT, PolaroidSounds.click)
+	# Il banco da lavoro.
+	add(&"bench_tear", K.EFFECT, BenchSounds.tear_sound, {semitones = 1.3, spread_db = 1.0, db = -1.0})
+	add(&"bench_deal", K.EFFECT, BenchSounds.made.bind("deal"), {semitones = 2.7, db = -16.0})
+	for id: String in ["star", "drum", "swish", "golden", "rarity0", "rarity1", "rarity2", "rarity3",
+			"rarity4", "rarity5"]:
+		add("bench_" + id, K.EFFECT, BenchSounds.made.bind(id))

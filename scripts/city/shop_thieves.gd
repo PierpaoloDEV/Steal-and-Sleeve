@@ -16,7 +16,7 @@ var _vortices: Array[Vortex] = []
 
 func setup(shop: Shop) -> void:
 	_shop = shop
-	_wind = WatchSounds.player(self, "Wind", GrenadeSounds.wind(), 25.0)
+	_wind = Audio.speaker(self, "Wind", &"grenade_wind", 25.0)
 
 
 ## I ladri che si vedono adesso, compresi quelli che stanno uscendo.
@@ -38,7 +38,7 @@ func sync() -> void:
 		if vortex.time >= Vortex.SECONDS:
 			_vortices.erase(vortex)
 			vortex.queue_free()
-			_wind.stop()
+			Audio.stop(_wind)
 	var active := _shop.clerks_active()
 	if not active:
 		if _was_active:
@@ -99,4 +99,4 @@ func _show_blast(raid: Gang.Raid) -> void:
 	_shop.feed_vortex(vortex, raid.blast, places)
 	_vortices.append(vortex)
 	_wind.global_position = vortex.global_position + Vector3(0, 1.2, 0)
-	_wind.play()
+	Audio.play(_wind)

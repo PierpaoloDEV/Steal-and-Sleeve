@@ -13,10 +13,7 @@ var _sound: AudioStreamPlayer
 
 func _ready() -> void:
 	super()
-	_sound = AudioStreamPlayer.new()
-	_sound.name = "Stamp"
-	_sound.bus = &"Effects"
-	add_child(_sound)
+	_sound = Audio.flat(self, "Stamp", &"stamp")
 	EventBus.achievement_unlocked.connect(show_achievement)
 
 
@@ -41,5 +38,4 @@ func _make_note() -> PanelContainer:
 func _shown() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
-	_sound.stream = PartySounds.stamp()
-	_sound.play()
+	Audio.play(_sound)

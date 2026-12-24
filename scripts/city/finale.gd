@@ -158,7 +158,7 @@ func advance(delta: float) -> void:
 			if _time >= POP_SECONDS:
 				var at := _gate.pop()
 				_burst(CONFETTI_SCENE, at)
-				_play_at(PartySounds.pop(), at)
+				_play_at(&"thermometer_pop", at)
 				_gate.swing(true)
 				var entry := _spot("Party/EntrySpot")
 				_path = [Vector3(City.GATE_X - 1.6, 0, 0), Vector3(City.GATE_X + 1.0, 0, 0.1), entry]
@@ -229,7 +229,7 @@ func _dive() -> void:
 	_camera.global_transform = _from
 	for i in 3:
 		_burst(CONFETTI_SCENE, at + Vector3(i - 1, 0.3, 0))
-	_play_at(PartySounds.dive(), at)
+	_play_at(&"card_dive", at)
 	_enter(Stage.DIVE)
 	EventBus.villa_dived.emit()
 
@@ -265,7 +265,7 @@ func _celebrate() -> void:
 		var at := _spot("Party/Firework%d" % _rng.randi_range(0, 7))
 		_burst(FIREWORK_SCENE, at + Vector3(_rng.randf_range(-4, 4), _rng.randf_range(-3, 3), _rng.randf_range(-4, 4)),
 				COLORS[_rng.randi_range(0, COLORS.size() - 1)].darkened(0.5 if calm else 0.0))
-		_play_at(PartySounds.firework(), at, 200.0)
+		_play_at(&"firework", at, 200.0)
 	if stage == Stage.CLIMB and _clock >= _next_confetti:
 		_next_confetti = _clock + CONFETTI_EVERY
 		_burst(CONFETTI_SCENE, _spot("Party/Confetti%d" % _rng.randi_range(0, 3)))
@@ -284,8 +284,8 @@ func _place_guests() -> void:
 		add_child(figure)
 		figure.global_transform = (_hill.get_node("Party/Cutout%d" % i) as Marker3D).global_transform
 		cutouts.append(figure)
-		var voice := WatchSounds.player(figure, "Voice",
-				PartySounds.applause() if i % 3 == 0 else PartySounds.mumble(i), 16.0)
+		var voice := Audio.speaker(figure, "Voice", &"applause", 16.0) if i % 3 == 0 \
+				else Audio.speaker(figure, "Voice", &"mumble", 16.0, [i])
 		if i % 3 != 0:
 			var mutter := func() -> void:
 				EventBus.voice_heard.emit("CAPTION_GUEST", tr("CAPTION_MUMBLE"), voice, 16.0)
@@ -293,10 +293,10 @@ func _place_guests() -> void:
 			voice.finished.connect(func() -> void:
 				var pause := voice.create_tween()
 				pause.tween_interval(0.3 + 0.2 * (i % 4))
-				pause.tween_callback(voice.play)
+				pause.tween_callback(Audio.play.bind(voice))
 				pause.tween_callback(mutter))
 			mutter.call()
-		voice.play()
+		Audio.play(voice)
 
 
 ## Il veicolo di vendita di adesso, parcheggiato davanti alla villa.
@@ -317,12 +317,13 @@ func _burst(scene: PackedScene, at: Vector3, color := Color.WHITE) -> void:
 	burst.emitting = true
 
 
-func _play_at(stream: AudioStream, at: Vector3, heard_from := 40.0) -> void:
-	var speaker := WatchSounds.player(self, "Bang", stream, heard_from)
+func _play_at(sound: StringName, at: Vector3, heard_from := 40.0) -> void:
+	var speaker := Audio.speaker(self, "Bang", sound, heard_from)
 	speaker.global_position = at
 	speaker.unit_size = heard_from / 6.0
 	speaker.finished.connect(speaker.queue_free)
-	speaker.play()
+	if not Audio.play(speaker):
+		speaker.queue_free()
 
 
 func _spot(path: String) -> Vector3:

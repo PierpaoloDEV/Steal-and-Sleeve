@@ -28,12 +28,12 @@ func patrol_shop(shop: Shop, stops: PackedVector3Array) -> void:
 	cone.direct_angle = DIRECT_ANGLE
 	cone.direct_range = DIRECT_RANGE
 	brain.grace_seconds = GRACE_SECONDS
-	_keys = WatchSounds.player(self, "Keys", WatchSounds.keys(), KEYS_HEARD_FROM)
-	_whistle = WatchSounds.player(self, "Whistle", WatchSounds.whistle(), WHISTLE_HEARD_FROM)
+	_keys = Audio.speaker(self, "Keys", &"guard_keys", KEYS_HEARD_FROM)
+	_whistle = Audio.speaker(self, "Whistle", &"guard_whistle", WHISTLE_HEARD_FROM)
 	stepped.connect(func() -> void:
-		_keys.play()
+		Audio.play(_keys)
 		EventBus.sound_heard.emit("CAPTION_KEYS", _keys, KEYS_HEARD_FROM))
-	brain.caught.connect(func() -> void: _whistle.play())
+	brain.caught.connect(func() -> void: Audio.play(_whistle))
 
 
 ## Il giro di un'altra mattina: riparte dal suo inizio, senza sospetti.

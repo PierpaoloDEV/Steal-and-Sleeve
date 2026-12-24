@@ -55,10 +55,10 @@ func setup(shop: Shop) -> void:
 	var speaker := Node3D.new()
 	speaker.name = "Sounds"
 	add_child(speaker)
-	_tick = WatchSounds.player(speaker, "Tick", GrenadeSounds.tick(), 20.0)
-	_wind = WatchSounds.player(speaker, "Wind", GrenadeSounds.wind(), 40.0)
-	_pop = WatchSounds.player(speaker, "Pop", GrenadeSounds.pop(), 40.0)
-	_siren = WatchSounds.player(self, "Siren", GrenadeSounds.siren(), SIREN_HEARD_FROM)
+	_tick = Audio.speaker(speaker, "Tick", &"grenade_tick", 20.0)
+	_wind = Audio.speaker(speaker, "Wind", &"grenade_wind", 40.0)
+	_pop = Audio.speaker(speaker, "Pop", &"grenade_pop", 40.0)
+	_siren = Audio.speaker(self, "Siren", &"siren", SIREN_HEARD_FROM)
 	_siren.position.y = 2.5
 
 
@@ -135,7 +135,7 @@ func _fly() -> void:
 		# Sempre più in fretta.
 		_next_tick += lerpf(0.28, 0.06, _time / FUSE_SECONDS)
 		(_tick.get_parent() as Node3D).global_position = _ball.global_position
-		_tick.play()
+		Audio.play(_tick)
 
 
 ## Si apre: il bottino è già nel Deposito, da qui si guarda.
@@ -188,7 +188,7 @@ func _open() -> void:
 	vortex.swallow_papers(func(at: Vector3) -> bool:
 		return _shop.contains(at) and absf(_shop.ground_at(at) - at.y) < 0.1)
 	(_wind.get_parent() as Node3D).global_position = _center + Vector3(0, 1.2, 0)
-	_wind.play()
+	Audio.play(_wind)
 	_shop.refresh()
 	EventBus.vortex_opened.emit(_shop.index, taken.packs.size(), taken.boxes.size())
 	_start_siren(alerted)
@@ -205,8 +205,8 @@ func _nearest_first(spots: Array[int], places: Dictionary) -> void:
 func _end_vortex() -> void:
 	vortex.queue_free()
 	vortex = null
-	_wind.stop()
-	_pop.play()
+	Audio.stop(_wind)
+	Audio.play(_pop)
 	_steady()
 	if not _took:
 		return
@@ -246,7 +246,7 @@ func _start_siren(alerted: Array[Clerk]) -> void:
 	_chasers = alerted
 	for clerk in _chasers:
 		clerk.startle(_center, STUN_SECONDS)
-	_siren.play()
+	Audio.play(_siren)
 	EventBus.sound_heard.emit("CAPTION_SIREN", _siren, SIREN_HEARD_FROM)
 	EventBus.siren_started.emit(_shop.index)
 
@@ -278,7 +278,7 @@ func end_siren(escaped: bool) -> void:
 	if _chasers.is_empty():
 		return
 	siren_left = 0.0
-	_siren.stop()
+	Audio.stop(_siren)
 	for clerk in _chasers:
 		clerk.stop_chase()
 	_chasers = []

@@ -73,7 +73,7 @@ func setup(p_run: Run, scene: Node3D) -> void:
 	use.prompt_key = "AGENT_TALK"
 	use.interacted.connect(_on_talk)
 	agent.add_child(use)
-	_voice = WatchSounds.player(agent, "Voice", PartySounds.mumble(2), 14.0)
+	_voice = Audio.speaker(agent, "Voice", &"mumble", 14.0, [2])
 	_set_open(1.0 if run.owns_villa() else 0.0)
 	sync()
 
@@ -153,7 +153,7 @@ func shown_percent() -> String:
 
 
 func _on_talk(_by: Node) -> void:
-	_voice.play()
+	Audio.play(_voice)
 	if not run.is_evening():
 		# Di giorno non si compra (l'acquisto salva subito, §12.5): indica il cartello.
 		_say(MUMBLE)

@@ -1,23 +1,29 @@
 class_name WatchSounds
 extends RefCounted
-## I suoni di controllori e telecamere (SPEC §4.4, §10.3): chiavi, fischietto, ronzio, "bip bip" e
-## allarme. Fatti qui finché non arrivano i suoni veri; ognuno si genera una volta sola.
+## I suoni di commessi, controllori e telecamere (SPEC §4.4, §10.3): passi, chiavi, fischietto, ronzio,
+## "bip bip", allarme e campanella. Fatti qui finché non arrivano i suoni veri; ognuno si genera una volta sola.
 
 const RATE := 22050
 
 static var _made := {}
 
 
-## Un altoparlante 3D figlio di `parent`, che si sente fino a `heard_from` metri.
-static func player(parent: Node3D, name: String, stream: AudioStream, heard_from: float) -> AudioStreamPlayer3D:
-	var speaker := AudioStreamPlayer3D.new()
-	speaker.name = name
-	speaker.stream = stream
-	speaker.max_distance = heard_from
-	speaker.unit_size = 3.0
-	speaker.bus = &"Effects"
-	parent.add_child(speaker)
-	return speaker
+## Un passo: un tonfo breve e sordo.
+static func step() -> AudioStreamWAV:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	# Una variabile catturata si copia: il filtro tiene la sua memoria in un array.
+	var smooth := [0.0]
+	return sound("step", 0.08, false, func(t: float) -> float:
+		smooth[0] = lerpf(smooth[0], rng.randf_range(-1.0, 1.0), 0.15)
+		return (sin(TAU * 90.0 * t) * 0.6 + smooth[0] * 0.8) * exp(-t * 45.0) * 0.87)
+
+
+## Il "drin" della campanella dei negozi: due colpi, uno dopo l'altro.
+static func shop_bell() -> AudioStreamWAV:
+	return sound("shop_bell", 1.6, false, func(t: float) -> float:
+		var ring := sin(TAU * 1320.0 * t) * 0.6 + sin(TAU * 1980.0 * t) * 0.3
+		return ring * exp(-(fmod(t, 0.4) if t < 1.2 else t - 0.8) * 9.0) * 0.67)
 
 
 ## Il mazzo di chiavi che tintinna a ogni passo.

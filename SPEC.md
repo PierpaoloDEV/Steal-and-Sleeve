@@ -1836,6 +1836,8 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 3. Rumori di fondo.
 4. Musica, che scende quasi a zero durante allarme e sirena.
 
+Lo fa l'autoload `Audio`: ogni suono è una riga di `SoundBook` (che posto ha, quanto fa abbassare il resto, quante copie se ne sentono, quanto varia) e nessuno chiama `play()` da solo. Le regole per aggiungere un file sono in `assets/audio/README.md`.
+
 **Rumori di fondo**
 - **Strada:** traffico leggero e uccellini, diversi per tema della città (gabbiani al mare, campanacci in montagna, §3.1).
 - **Negozi:** brusio dei clienti, che cresce col livello del negozio.
@@ -1912,6 +1914,7 @@ res://
 | `SaveSystem` | salvataggio automatico in JSON, un file per partita (`user://save_1.json` … `save_3.json`) più le copie delle ultime 3 mattine (§12.5) |
 | `EventBus` | segnali dei fatti avvenuti (furto riuscito, flagrante, cacciata, tasche svuotate, vendita, carta nell'album…) |
 | `Settings` | impostazioni comuni alle 3 partite (lingua, audio, sensibilità, comandi, accessibilità), in un file a parte |
+| `Audio` | come i suoni stanno insieme: chi fa abbassare chi, e il limite di copie dello stesso suono (§10.3) |
 | `CardArt` | prepara e tiene in memoria le immagini delle carte (§12.4) |
 
 Il timer della giornata, l'economia, la vendita (veicolo, Centralina, clienti, asta) e il prestigio non sono autoload: sono parti del `Run`, e vendite e clienti girano dentro il tick.

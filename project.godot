@@ -20,6 +20,7 @@ Game="*res://scripts/autoload/game.gd"
 SaveSystem="*res://scripts/autoload/save_system.gd"
 EventBus="*res://scripts/autoload/event_bus.gd"
 Settings="*res://scripts/autoload/settings.gd"
+Audio="*res://scripts/autoload/audio.gd"
 CardArt="*res://scripts/autoload/card_art.gd"
 
 [display]

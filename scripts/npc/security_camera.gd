@@ -53,15 +53,15 @@ func setup(shop: Shop, start := 0.0) -> void:
 	cone_view = ConeView.new()
 	cone_view.name = "ConeView"
 	add_child(cone_view)
-	_hum = WatchSounds.player(self, "Hum", WatchSounds.hum(), HUM_HEARD_FROM)
-	_beep = WatchSounds.player(self, "Beep", WatchSounds.beep(), BEEP_HEARD_FROM)
-	_alarm = WatchSounds.player(self, "Alarm", WatchSounds.alarm(), ALARM_HEARD_FROM)
+	_hum = Audio.speaker(self, "Hum", &"camera_hum", HUM_HEARD_FROM)
+	_beep = Audio.speaker(self, "Beep", &"camera_beep", BEEP_HEARD_FROM)
+	_alarm = Audio.speaker(self, "Alarm", &"alarm", ALARM_HEARD_FROM)
 	eye.beeped.connect(func() -> void:
-		_beep.play()
+		Audio.play(_beep)
 		EventBus.sound_heard.emit("CAPTION_BEEP", _beep, BEEP_HEARD_FROM))
-	eye.relented.connect(func() -> void: _beep.stop())
+	eye.relented.connect(func() -> void: Audio.stop(_beep))
 	eye.tripped.connect(func() -> void:
-		_beep.stop()
+		Audio.stop(_beep)
 		_shop.start_alarm(self))
 	_turn()
 
@@ -70,10 +70,10 @@ func setup(shop: Shop, start := 0.0) -> void:
 func ring(on: bool) -> void:
 	_ringing = on
 	if on:
-		_alarm.play()
+		Audio.play(_alarm)
 		EventBus.sound_heard.emit("CAPTION_ALARM", _alarm, ALARM_HEARD_FROM)
 	else:
-		_alarm.stop()
+		Audio.stop(_alarm)
 
 
 ## Accesa o ferma, insieme ai commessi del negozio (§12.4).
@@ -113,10 +113,12 @@ func _physics_process(delta: float) -> void:
 	_turn()
 	_light.visible = not (eye.is_beeping() or _ringing) \
 			or fmod(eye.time * _blinks(), 1.0) < 0.5
-	if inside != _hum.playing:
-		_hum.playing = inside
+	if inside != Audio.is_on(_hum):
 		if inside:
+			Audio.play(_hum)
 			EventBus.sound_heard.emit("CAPTION_HUM", _hum, HUM_HEARD_FROM)
+		else:
+			Audio.stop(_hum)
 	var shown := player != null and player.glasses_on \
 			and Perks.glasses(_shop.run) >= Perks.GLASSES_FOR_GUARDS
 	cone_view.visible = shown

@@ -66,11 +66,8 @@ func setup(p_run: Run, building: Node3D) -> void:
 	_customers = Node3D.new()
 	_customers.name = "Customers"
 	add_child(_customers)
-	_sound = AudioStreamPlayer3D.new()
-	_sound.name = "Sound"
-	_sound.bus = &"Effects"
+	_sound = Audio.speaker(self, "Sound", &"guest_rich")
 	_sound.position = _marker("DoorInside").position + Vector3(0, 1.6, 0)
-	add_child(_sound)
 	decor = DECOR_SCENE.instantiate()
 	decor.name = "Decor"
 	decor.transform = _marker("DecorSpot").transform
@@ -315,16 +312,16 @@ func _arrive(visit: YourShopSales.Visit) -> void:
 	customer.left.connect(customer.queue_free)
 	match visit.kind:
 		YourShopSales.Kind.RICH:
-			_play(YourShopSounds.rich())
+			_play(&"guest_rich")
 			EventBus.sound_heard.emit("CAPTION_RICH", _sound, GUEST_HEARD_FROM)
 		YourShopSales.Kind.INFLUENCER:
-			_play(YourShopSounds.influencer())
+			_play(&"guest_influencer")
 			EventBus.sound_heard.emit("CAPTION_INFLUENCER", _sound, GUEST_HEARD_FROM)
 
 
-func _play(stream: AudioStream) -> void:
-	_sound.stream = stream
-	_sound.play()
+func _play(sound: StringName) -> void:
+	Audio.load_sound(_sound, sound)
+	Audio.play(_sound)
 
 
 func _on_paying() -> void:

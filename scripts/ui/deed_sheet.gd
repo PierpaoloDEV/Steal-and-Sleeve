@@ -138,7 +138,7 @@ func _process(delta: float) -> void:
 	var before := _t
 	_t += delta
 	if before < _stamp_at and _t >= _stamp_at:
-		_sound.play()
+		Audio.play(_sound)
 	_refresh()
 
 
@@ -435,10 +435,7 @@ func _build() -> void:
 	add_child(_hint_box)
 	_hint = Cartoleria.ink_label(18)
 	_hint_box.add_child(_hint)
-	_sound = AudioStreamPlayer.new()
-	_sound.bus = &"Effects"
-	_sound.stream = PartySounds.stamp()
-	add_child(_sound)
+	_sound = Audio.flat(self, "Stamp", &"stamp")
 
 
 func _rule() -> Label:
