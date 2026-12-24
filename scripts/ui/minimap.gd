@@ -25,6 +25,9 @@ var _city: City
 var _page := -1
 ## Le linee fisse già tremolate: [punti, colore, spessore].
 var _strokes: Array = []
+## La freccetta sta in un nodo suo che si sposta e basta: ridisegnare il foglietto a ogni fotogramma
+## costerebbe quanto un negozio pieno.
+var _arrow: Control
 
 
 ## Disegna la città `city`; da chiamare quando i negozi cambiano.
@@ -37,8 +40,13 @@ func setup(city: City) -> void:
 	rotation_degrees = TILT_DEGREES
 	if not draw.is_connected(_draw_tape):
 		draw.connect(_draw_tape)
+	if _arrow == null:
+		_arrow = Control.new()
+		_arrow.name = "Arrow"
+		_arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_arrow.draw.connect(_draw_arrow)
+		add_child(_arrow)
 	_sketch()
-	queue_redraw()
 
 
 ## Dove cade sul foglietto un punto `world` della città, in pixel.
@@ -52,9 +60,15 @@ func to_map(world: Vector3) -> Vector2:
 
 func _process(_delta: float) -> void:
 	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
-	if player != null:
-		turn_to(City.street_at(player.global_position))
-	queue_redraw()
+	if _arrow == null:
+		return
+	_arrow.visible = player != null
+	if player == null:
+		return
+	turn_to(City.street_at(player.global_position))
+	var ahead := -player.global_basis.z
+	_arrow.position = to_map(player.global_position)
+	_arrow.rotation = Vector2(ahead.x, ahead.z).angle()
 
 
 ## Gira il foglietto alla pagina della traversa `street`; -1 per la strada principale.
@@ -70,7 +84,6 @@ func _draw() -> void:
 	draw_style_box(style, Rect2(Vector2.ZERO, CARD))
 	for stroke in _strokes:
 		draw_polyline(stroke[0], stroke[1], stroke[2], true)
-	_draw_player()
 
 
 ## Il nastro adesivo che tiene il foglietto, sopra a tutto.
@@ -80,22 +93,14 @@ func _draw_tape() -> void:
 	draw_set_transform(Vector2.ZERO)
 
 
-func _draw_player() -> void:
-	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
-	if player == null:
-		return
-	var at := to_map(player.global_position)
-	var ahead := -player.global_basis.z
-	var forward := Vector2(ahead.x, ahead.z).normalized()
-	if forward == Vector2.ZERO:
-		forward = Vector2.UP
-	var right := forward.orthogonal()
-	var points := PackedVector2Array([at + forward * ARROW, at - forward * ARROW * 0.6 + right * ARROW * 0.6,
-			at - forward * ARROW * 0.3, at - forward * ARROW * 0.6 - right * ARROW * 0.6])
-	draw_colored_polygon(points, Cartoleria.STAMP_RED)
+## La freccetta, che punta verso +X.
+func _draw_arrow() -> void:
+	_arrow.draw_colored_polygon(PackedVector2Array([Vector2(1, 0) * ARROW, Vector2(-0.6, 0.6) * ARROW,
+			Vector2(-0.3, 0) * ARROW, Vector2(-0.6, -0.6) * ARROW]), Cartoleria.STAMP_RED)
 
 
 func _sketch() -> void:
+	queue_redraw()
 	_strokes.clear()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3110

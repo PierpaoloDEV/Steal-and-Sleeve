@@ -99,15 +99,26 @@ def cabinet_door():
 
 
 def mirror_frame():
-    """La cornice dello specchio: guarda −Y, già inclinata di 25° da chi l'appende; il tirante sale
-    dritto fino al soffitto, anche sopra le isole."""
+    """La cornice dello specchio: guarda −Y, già inclinata di 25° da chi la monta; la regge un'asta di
+    metallo dritta, avvitata sul cielo dello scaffale (`Shop.MIRROR_HEIGHT` − 1,8 m più in basso)."""
     lean = math.radians(25)
-    up = (0, math.sin(lean), math.cos(lean))
+
+    def at(back, up, x=0.0):
+        """Un punto dello scaffale (dietro e sopra il centro dello specchio) nello specchio inclinato."""
+        return (x, back * math.cos(lean) + up * math.sin(lean), up * math.cos(lean) - back * math.sin(lean))
+
+    pole, top = 0.182, 1.8 - 2.45
     parts = [
         kit.hoop((0, -0.012, 0), 0.325, 0.032, "paint_shop", sides=28),
         pipeline.lathe([(0.32, 0.0), (0.27, 0.035), (0.14, 0.06)], (0, 0, 0), "plastic_dark", 20, rot=(-90, 0, 0)),
-        kit.rod((0, 0.05, 0), tuple(0.05 * (i == 1) + 0.76 * u for i, u in enumerate(up)), 0.014, "plastic_dark", 8),
-        pipeline.ball((0.035, 0.03, 0.035), (0, 0.055, 0), "plastic_dark", 10, 6),
+        # asta, braccio fino al dietro dello specchio, pomello e piastra coi due bulloni
+        kit.rod(at(pole, top), at(pole, 0.03), 0.015, "paint_steel", 6),
+        kit.rod(at(pole, -0.02), (0, 0.05, 0), 0.012, "paint_steel", 5),
+        pipeline.ball((0.024, 0.024, 0.024), at(pole, 0.035), "paint_steel", 6, 4),
+        pipeline.ball((0.035, 0.03, 0.035), (0, 0.055, 0), "plastic_dark", 6, 4),
+        rbox((0.16, 0.055, 0.014), at(0.17, top + 0.007), 0.004, "paint_steel", segments=1, rot=(-25, 0, 0)),
+        pipeline.ball((0.01, 0.01, 0.007), at(0.17, top + 0.016, -0.055), "plastic_dark", 4, 3),
+        pipeline.ball((0.01, 0.01, 0.007), at(0.17, top + 0.016, 0.055), "plastic_dark", 4, 3),
     ]
     pipeline.join(parts, "mirror_frame")
 
@@ -137,11 +148,4 @@ def shutter_roll():
 
 
 if __name__ == "__main__":
-    for build in (counter, cabinet, cabinet_door, mirror_frame, old_editions_board, shutter_slat, shutter_roll):
-        name = build.__name__
-        pipeline.empty_scene()
-        build()
-        if pipeline.triangles() > BUDGET[name]:
-            raise SystemExit("%s: %d triangoli, il budget è %d" % (name, pipeline.triangles(), BUDGET[name]))
-        pipeline.export(pipeline.path("assets", "models", name + ".glb"),
-                        pipeline.path("blender", "models", name + ".blend"))
+    pipeline.build_all((counter, cabinet, cabinet_door, mirror_frame, old_editions_board, shutter_slat, shutter_roll), BUDGET)

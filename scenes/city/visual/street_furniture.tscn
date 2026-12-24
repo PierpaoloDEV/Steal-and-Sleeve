@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/street_furniture.glb" id="model"]
+[ext_resource type="PackedScene" path="res://assets/models/street_trim.glb" id="trim"]
+
+[node name="StreetFurniture" instance=ExtResource("model")]
+editor_description = "Panchine, cestini, idranti, buche, paletti e alberelli dei marciapiedi, un oggetto per gruppo con le sue collisioni; `Ground` sono cordoli, giunti, linee e strisce pedonali. Coordinate della città; le posizioni si cambiano in blender/models/street.py."
+
+[node name="Ground" parent="." instance=ExtResource("trim")]

@@ -126,3 +126,17 @@ func test_day_turns_into_evening_without_jumps() -> void:
 	await _frames(2)
 	await _settle()
 	assert_float(_sun().light_energy).is_equal_approx(day.sun_energy, 0.01)
+
+
+## In qualità Bassa niente occlusione, luce rimbalzata e bagliore; rialzandola tornano subito.
+func test_low_quality_turns_the_effects_off() -> void:
+	await _load()
+	var environment := _city.lighting.environment
+	var before: Variant = Settings.values.get_value("quality")
+	assert_bool(environment.ssao_enabled and environment.ssil_enabled and environment.glow_enabled).is_true()
+	Settings.values.set_value("quality", 0)
+	Settings.changed.emit("quality")
+	assert_bool(environment.ssao_enabled or environment.ssil_enabled or environment.glow_enabled).is_false()
+	Settings.values.set_value("quality", before)
+	Settings.changed.emit("quality")
+	assert_bool(environment.ssao_enabled and environment.ssil_enabled and environment.glow_enabled).is_true()

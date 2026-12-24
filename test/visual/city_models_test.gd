@@ -1,0 +1,96 @@
+extends GdUnitTestSuite
+## I luoghi della città fatti in Blender (guida di stile §1 e §8): strada, Ferramenta, traverse e Fiera.
+## Stanno nel budget, non ingombrano dove si passa e la sera la Ferramenta è l'unica accesa.
+
+const VISUAL := "res://scenes/city/visual/%s.tscn"
+## Tutta la scena, quello che contiene compreso (lampioni, grata, porta).
+const BUDGETS: Dictionary[String, int] = {
+	"street_lamp": 600,
+	"street_furniture": 9000,
+	"opening_ribbon": 2300,
+	"hardware_store": 13000,
+	"comics_front": 1200,
+	"gallery_front": 1200,
+	"comics_street": 17000,
+	"gallery_street": 24000,
+	"fair_interior": 9000,
+	"fair_facade": 3000,
+	"fair_front": 11000,
+}
+## Dove aspettano i corrieri e si apre la porta di un negozio: davanti alla facciata, per ogni lotto.
+const DOOR_ROOM := 1.2
+
+
+func test_every_place_is_within_the_budget() -> void:
+	for place: String in BUDGETS:
+		assert_int(_triangles(_scene(place))).override_failure_message(
+				"%s: %d" % [place, _triangles(_scene(place))]).is_between(100, BUDGETS[place])
+
+
+## Ogni superficie dei modelli usa un materiale della libreria: uno sconosciuto resterebbe dentro il `.glb`.
+func test_models_use_only_library_materials() -> void:
+	for place: String in BUDGETS:
+		for mesh: MeshInstance3D in _scene(place).find_children("*", "MeshInstance3D", true, false):
+			if mesh.mesh is not ArrayMesh:
+				continue
+			for surface in mesh.mesh.get_surface_count():
+				assert_str(mesh.mesh.surface_get_material(surface).resource_path).override_failure_message(
+						"%s/%s, superficie %d" % [place, mesh.name, surface]).starts_with("res://assets/materials/")
+
+
+## L'arredo dei marciapiedi non sta davanti alla porta di nessun negozio, a nessun livello.
+func test_street_furniture_leaves_the_shop_doors_free() -> void:
+	var shapes := _scene("street_furniture").find_children("*", "CollisionShape3D", true, false)
+	assert_int(shapes.size()).is_greater(12)
+	for lot in range(1, City.LOT_ORDER.size() + 1):
+		for level in range(1, 7):
+			var data := ShopData.for_level(level)
+			var facade := auto_free((load(data.facade_scene) as PackedScene).instantiate()) as Node3D
+			var door := City.lot_transform(lot, data.size) * (facade.get_node("Sidewalk") as Node3D).position
+			for shape: CollisionShape3D in shapes:
+				var at := (shape.get_parent() as Node3D).position + (shape.get_parent().get_parent() as Node3D).position
+				var gap := Vector2(at.x - door.x, at.z - door.z)
+				assert_bool(absf(gap.x) < DOOR_ROOM and absf(gap.y) < 2.0).override_failure_message(
+						"%s davanti alla porta del lotto %d, livello %d" % [shape.get_parent().name, lot, level]).is_false()
+
+
+## Nelle altre città ai marciapiedi si aggiungono abeti, palme e altro: non crescono dentro l'arredo.
+func test_street_furniture_does_not_touch_the_decor_of_other_cities() -> void:
+	var boxes: Array[AABB] = []
+	for shape: CollisionShape3D in _scene("street_furniture").find_children("*", "CollisionShape3D", true, false):
+		var body := shape.get_parent() as Node3D
+		var at := body.transform.origin + (body.get_parent() as Node3D).transform.origin
+		boxes.append(Transform3D(Basis.IDENTITY, at) * shape.shape.get_debug_mesh().get_aabb())
+	for theme: String in ["sea_decor", "mountain_decor", "tropical_decor"]:
+		var touched := {}
+		for mesh: MeshInstance3D in _scene(theme).find_children("*", "MeshInstance3D", true, false):
+			for point in mesh.mesh.get_faces():
+				for i in boxes.size():
+					if boxes[i].has_point(point):
+						touched[i] = boxes[i].get_center()
+		assert_dict(touched).override_failure_message("%s: %s" % [theme, touched]).is_empty()
+
+
+## Le lampadine della Ferramenta stanno sotto `Lamp`, che di giorno è spenta con tutto quello che ha dentro.
+func test_only_the_evening_lights_the_hardware_store() -> void:
+	var store := _scene("hardware_store")
+	assert_bool((store.get_node("Lamp") as Node3D).visible).is_false()
+	for mesh: MeshInstance3D in store.find_children("*", "MeshInstance3D", true, false):
+		for surface in mesh.mesh.get_surface_count():
+			var material := mesh.mesh.surface_get_material(surface)
+			if material != null and material.resource_path.get_file().begins_with("emissive"):
+				assert_bool(store.get_node("Lamp").is_ancestor_of(mesh)).override_failure_message(mesh.name).is_true()
+
+
+func _scene(place: String) -> Node3D:
+	return auto_free((load(VISUAL % place) as PackedScene).instantiate()) as Node3D
+
+
+func _triangles(node: Node) -> int:
+	var count := 0
+	if node is MeshInstance3D:
+		@warning_ignore("integer_division")
+		count += (node as MeshInstance3D).mesh.get_faces().size() / 3
+	for child in node.get_children():
+		count += _triangles(child)
+	return count

@@ -1076,8 +1076,8 @@ func _house_row(parent: Node3D, row_name: String, at: Vector3, inward: Vector3) 
 	return out
 
 
-## La domenica mattina il tendone è in piazza, il lunedì mattina non c'è più (§7.1). Al suo posto resta
-## il manifesto della prossima Fiera.
+## La domenica mattina il tendone è in piazza, il lunedì mattina non c'è più (§7.1). Senza
+## tendone la piazza è chiusa da una transenna, col manifesto della prossima Fiera.
 func _sync_fair() -> void:
 	if (run.fair != null) == (fair != null):
 		return
@@ -1097,7 +1097,7 @@ func _sync_fair() -> void:
 		front.position.z = run.fair.data.size.y / 2.0 + Shop.WALL_THICKNESS
 		fair.add_child(front)
 		_show_lots()
-	(cross_streets[Run.CrossStreets.GALLERY].scenery.get_node("Beyond/FairPoster") as Node3D).visible = fair == null
+	cross_streets[Run.CrossStreets.GALLERY].close_square(fair == null)
 	if minimap != null:
 		minimap.setup(self)
 

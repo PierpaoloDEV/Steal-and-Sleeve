@@ -21,4 +21,4 @@ material_override = SubResource("ShaderMaterial_gbehr")
 mesh = SubResource("QuadMesh_y1aj5")
 
 [node name="Frame" parent="." instance=ExtResource("3_frame")]
-editor_description = "La cornice e il tirante, che sale dritto fino al soffitto quando lo specchio è appeso inclinato."
+editor_description = "La cornice e l'asta di metallo, dritta quando lo specchio è inclinato, avvitata sul cielo dello scaffale."

@@ -1,51 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/materials/plastic_dark.tres" id="1_dark"]
-[ext_resource type="Material" path="res://assets/materials/emissive_warm.tres" id="2_bulb"]
+[ext_resource type="PackedScene" path="res://assets/models/street_lamp.glb" id="model"]
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_pole"]
-material = ExtResource("1_dark")
-top_radius = 0.06
-bottom_radius = 0.08
-height = 4.0
-radial_segments = 12
-
-[sub_resource type="BoxMesh" id="BoxMesh_arm"]
-material = ExtResource("1_dark")
-size = Vector3(0.08, 0.08, 0.8)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_hood"]
-material = ExtResource("1_dark")
-top_radius = 0.1
-bottom_radius = 0.3
-height = 0.18
-radial_segments = 16
-
-[sub_resource type="SphereMesh" id="SphereMesh_bulb"]
-material = ExtResource("2_bulb")
-radius = 0.14
-height = 0.14
-radial_segments = 12
-rings = 6
-
-[node name="StreetLamp" type="Node3D"]
+[node name="StreetLamp" instance=ExtResource("model")]
 editor_description = "Un lampione: palo sul marciapiede, braccio verso la strada (-Z). La luce la accende di sera il preset della strada (gruppo street_lamps)."
-
-[node name="Pole" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
-mesh = SubResource("CylinderMesh_pole")
-
-[node name="Arm" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.95, -0.35)
-mesh = SubResource("BoxMesh_arm")
-
-[node name="Hood" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.92, -0.7)
-mesh = SubResource("CylinderMesh_hood")
-
-[node name="Bulb" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.83, -0.7)
-mesh = SubResource("SphereMesh_bulb")
 
 [node name="Light" type="OmniLight3D" parent="." groups=["street_lamps"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, -0.7)

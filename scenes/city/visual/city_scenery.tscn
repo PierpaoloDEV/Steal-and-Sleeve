@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/city/visual/villa_hill.tscn" id="v_hill"]
 [ext_resource type="PackedScene" path="res://scenes/city/visual/street_lamp.tscn" id="1_lamp"]
 [ext_resource type="PackedScene" path="res://scenes/city/visual/hardware_store.tscn" id="2_hardware"]
+[ext_resource type="PackedScene" path="res://scenes/city/visual/street_furniture.tscn" id="furniture"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cpcwa"]
 albedo_color = Color(0.55, 0.62, 0.42, 1)
@@ -109,7 +110,6 @@ size = Vector3(10, 9, 8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_SouthEast"]
 size = Vector3(10, 9, 8)
 
-
 [node name="CityScenery" type="Node3D" unique_id=1430417115]
 editor_description = "Il fondale fisso della città: terreno, strada, Ferramenta, edifici ai bordi, cancello e collinetta con la villa. Coordinate della città."
 
@@ -138,6 +138,8 @@ mesh = SubResource("BoxMesh_8un14")
 
 [node name="HardwareStore" parent="." unique_id=696393343 instance=ExtResource("2_hardware")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.5)
+
+[node name="StreetFurniture" parent="." instance=ExtResource("furniture")]
 
 [node name="Edges" type="Node3D" parent="." unique_id=1100908263]
 

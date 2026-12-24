@@ -44,6 +44,11 @@ Senza effetti, per confronto (la forma deve reggere anche così, è la qualità 
   | Stanza del retrobottega col garage | ≤ 10.000; il capannone (dal livello 5) ≤ 16.000 |
   | Pezzo di palazzina (piano terra o piano; tetto) | ≤ 1.100; ≤ 400 |
   | Negozio visto da fuori (facciata, insegna, tende e arredo) | ≤ 8.000 fino al livello 3; ≤ 10.000 al 4; ≤ 12.000 al 5 e al Megastore |
+  | Lampione; arredo di tutta la strada (panchine, cestini, buche…); cordoli e strisce; nastro da inaugurazione | ≤ 600; ≤ 7.500; ≤ 3.000; ≤ 2.300 |
+  | Ferramenta Industriale, interno compreso | ≤ 11.000, più 1.500 per le luci |
+  | Una traversa intera (passaggio, insegna e via) | ≤ 12.000 le fumetterie; ≤ 17.500 la Galleria, che ha anche la volta, la piazza e la transenna |
+  | Tenda e insegna di un negozio delle traverse | ≤ 1.200 |
+  | Tendone della Fiera (tetto, teli e luci); piazza davanti (insegna, ingresso, bancarelle) | ≤ 9.000; ≤ 11.000 |
   | Creatura di una carta (corpo + parti) | ≤ 3.000 |
 
 - Le cose ripetute tante volte (bustine sugli scaffali, carte a terra) vanno in `MultiMeshInstance3D` con il colore per istanza.
@@ -186,12 +191,15 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 **Attrezzi del ladro**
 - definitivi (#141): Aspiratore ✅ (tubo, bocchettone di serie e largo), granata ✅, vortici ✅ (tromba d'aria, gorgo, buco nero): grandi forme piatte a pochi colori, che girano con uno shader
 - arredo esterno `shop_front_l<n>` ✅, definitivo (#139): dehors con tavolini, fioriere, parcheggetto delle bici, tende, insegne (con le lampade fino al livello 3, luminosa al 4, con le lampadine al 5, al neon al Megastore)
-- Fiera: tendone ✅ (dentro usa scaffali e bancone dei negozi), bancarelle, manifesto "Prossima Fiera" ✅
+- definitivi (#145): Fiera, tendone `fair_interior` e `fair_facade` ✅ rosso e crema a tre punte, con le lampadine in fila (dentro usa scaffali e bancone dei negozi); `fair_front` ✅ con insegna a lampadine, pennoni, baldacchino d'ingresso e cinque bancarelle (palloncini, popcorn, carte, zucchero filato, tiro a segno); transenna a strisce col manifesto "Prossima Fiera" ✅ a forma di tendone
 
 **Città** (un set di esterni per tema: provincia, mare, montagna, tropicale)
-- strada, marciapiedi, lampioni, palazzine ✅ (kit modulare `palazzine_kit`: piani terra, piani, tetti; colori, persiane e tetti dal tema), grata "Lavori in corso" ✅ (`street_grate`), nastro con palloncini ✅
+- definitivi (#145): lampione `street_lamp` ✅ di ghisa col collo di cigno e gli anelli d'oro; `street_furniture` ✅ con panchine, cestini, idranti, buche delle lettere, paletti e alberelli, più cordoli, giunti, linee e strisce pedonali; nastro con palloncini ✅
+- palazzine ✅ (kit modulare `palazzine_kit`: piani terra, piani, tetti; colori, persiane e tetti dal tema), grata "Lavori in corso" ✅ (`street_grate`)
 - edifici di bordo, collinetta e villa ✅ (e yacht, castello, isola per gli altri temi), giardino con la piscina di carte ✅, cancello con agente e cartellone a termometro ✅, cartonati della festa ✅
-- Ferramenta Industriale, Via delle fumetterie (facciate piccole e colorate) ✅, Galleria coperta ✅, piazza della Fiera ✅
+- definitivi (#145): Ferramenta Industriale ✅ di lamiera grecata grigia, col giallo da cantiere e le strisce di pericolo; insegna con ingranaggio e chiave inglese, dentro scaffalature pesanti e la parete degli attrezzi. Lampadine, vetri alti e chiarore sul marciapiede stanno sotto `Lamp`: la sera è l'unica accesa
+- definitivi (#145): Via delle fumetterie ✅, tutta scoppi e nuvolette: l'eroe mascherato sull'arco, copertine giganti appese, il retino a puntini sull'asfalto, le edicole e il murale a vignette in fondo; tende a strisce e insegne a nuvoletta sui negozi
+- definitivi (#145): Galleria coperta ✅, bordeaux e oro: portale con l'orologio e il rosone di vetri colorati, volta di vetro su archi d'oro, colonne, lampadari e marmo intarsiato; in fondo la piazza della Fiera ✅ col portico cieco sui muri
 - definitivi (#144): veicoli di vendita pickup ✅, furgone ✅, camion ✅, Tir ✅, elicottero ✅, UFO ✅, Astronave ✅; drone ✅ e drone cargo ✅
 - **come si legge la scala dei veicoli:** ognuno ha il suo colore e la sua sagoma. Il pickup è storto, celeste sbiadito e rattoppato; il furgone pulito, bianco e blu; il camion alto e arancione; il Tir rosso, cromato e lunghissimo; poi si vola, sempre più assurdi. Il carico sono scatoloni e confezioni interi, che compaiono uno alla volta: quanto è pieno si vede dal varco
 
