@@ -227,6 +227,9 @@ func test_the_clerk_rings_up_the_sale() -> void:
 	while not customer.has_paid():
 		customer.advance(0.05)
 	assert_int(_floor.clerk.motion).is_equal(CharacterModel.Motion.WORK)
+	var voice := customer.get_node("Voice") as AudioStreamPlayer3D
+	assert_bool(voice.playing).is_true()
+	assert_str(voice.bus).is_equal("Voices")
 
 
 func test_the_rich_customer_and_the_influencer_have_their_look_and_sound() -> void:

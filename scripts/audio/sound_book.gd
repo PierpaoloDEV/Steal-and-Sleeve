@@ -56,8 +56,13 @@ static func _fill() -> void:
 	add(&"courier_bell", K.EFFECT, CourierSounds.bell, {copies = 3})
 	add(&"courier_horn", K.EFFECT, CourierSounds.horn, {copies = 3})
 	add(&"courier_engine", K.AMBIENCE, CourierSounds.engine, {copies = 3, db = -8.0})
-	# Villa, festa e rogito. Il borbottio non ha limite: chi tace romperebbe la conversazione.
-	add(&"mumble", K.VOICE, PartySounds.mumble)
+	# Le voci (`Babble`). Quelle che dicono cosa sta per succedere abbassano il resto; il borbottio no, e
+	# non ha limite: chi tace romperebbe la conversazione.
+	add(&"voice_ah", K.VOICE, _voice.bind("ah"), {duck = D.WARN, semitones = 0.7, spread_db = 1.0})
+	add(&"voice_mh", K.VOICE, _voice.bind("mh"), {duck = D.LIGHT, semitones = 0.7, spread_db = 1.0})
+	add(&"voice_ehi", K.VOICE, _voice.bind("ehi"), {duck = D.WARN, semitones = 0.7, spread_db = 1.0})
+	add(&"voice_talk", K.VOICE, _voice.bind("talk"), {semitones = 1.2, spread_db = 1.0})
+	# Villa, festa e rogito.
 	add(&"applause", K.EFFECT, PartySounds.applause, {copies = 4})
 	add(&"firework", K.EFFECT, PartySounds.firework, {copies = 6, semitones = 2.0, spread_db = 2.0})
 	add(&"thermometer_pop", K.EFFECT, PartySounds.pop)
@@ -80,3 +85,7 @@ static func _fill() -> void:
 	for id: String in ["star", "drum", "swish", "golden", "rarity0", "rarity1", "rarity2", "rarity3",
 			"rarity4", "rarity5"]:
 		add("bench_" + id, K.EFFECT, BenchSounds.made.bind(id))
+
+
+static func _voice(file: String) -> AudioStream:
+	return load("res://assets/audio/voices/%s.wav" % file)

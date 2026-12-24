@@ -76,6 +76,10 @@ func warn(point: Vector3) -> void:
 	_say(HM)
 
 
+func _voice_tone() -> float:
+	return Babble.GUARD
+
+
 func _speaker_key() -> String:
 	return "CAPTION_GUARD"
 

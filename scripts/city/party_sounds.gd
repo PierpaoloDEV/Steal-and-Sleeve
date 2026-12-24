@@ -1,18 +1,8 @@
 class_name PartySounds
 extends RefCounted
-## I suoni della festa in villa e dell'agente (SPEC §2.1, §10.3): borbottio, applausi, fuochi, lo
+## I suoni della festa in villa e del rogito (SPEC §2.1, §10.3): applausi, fuochi, lo
 ## scoppio del termometro, il tuffo nelle carte e il timbro. Fatti qui finché non arrivano i suoni
 ## veri; ognuno si genera una volta sola.
-
-
-## Il borbottio di un personaggio: sillabe senza parole. `voice` (da 0) cambia l'altezza.
-static func mumble(voice: int) -> AudioStreamWAV:
-	var pitch := 110.0 + 28.0 * (voice % 5)
-	return WatchSounds.sound("mumble%d" % (voice % 5), 1.1, false, func(t: float) -> float:
-		var syllable := fmod(t, 0.18) / 0.18
-		var bend := pitch * (1.0 + 0.25 * sin(TAU * 2.3 * t))
-		return (sin(TAU * bend * t) + 0.5 * sin(TAU * bend * 2.0 * t) + 0.25 * sin(TAU * bend * 5.0 * t)) \
-				* sin(PI * syllable) * minf(1.0, (1.1 - t) * 6.0) * 0.28)
 
 
 ## Gli applausi, che vanno in loop.

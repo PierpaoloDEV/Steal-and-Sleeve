@@ -58,6 +58,8 @@ func _data(kinds: Array[ShopData.ClerkKind]) -> ShopData:
 func test_level_two_has_a_wanderer_among_the_shelves() -> void:
 	await _open(load(LEVEL_2))
 	assert_int(_shop.clerks.size()).is_equal(1)
+	assert_float((_shop.clerks[0].get_node("Voice") as AudioStreamPlayer3D).pitch_scale) \
+			.is_equal_approx(Babble.WANDERER, 0.001)
 	var clerk := _shop.clerks[0]
 	assert_int(clerk.kind).is_equal(ShopData.ClerkKind.WANDERER)
 	assert_object(clerk.patrol).is_not_null()

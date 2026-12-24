@@ -17,12 +17,14 @@ const MODEL_SCENE := preload("res://scenes/npc/visual/customer_model.tscn")
 const SPEED := 1.4
 const BROWSE_SECONDS := 2.6
 const PAY_SECONDS := 1.4
+const VOICE_HEARD_FROM := 10.0
 ## Gli accessori di un cliente qualunque: uno a caso, o niente.
 const EVERYDAY_LOOKS: Array[String] = ["Cap", "Beanie", ""]
 
 var kind := YourShopSales.Kind.NORMAL
 var model: CharacterModel
 
+var _voice: AudioStreamPlayer3D
 var _path: Array[Vector3] = []
 ## Dopo quale punto del percorso si ferma a guardare, e dopo quale paga.
 var _browse_at := -1
@@ -51,15 +53,19 @@ func setup(p_kind: YourShopSales.Kind, path: Array[Vector3], browse_at: int, bro
 	add_child(model)
 	model.set_skin(CharacterModel.SKIN_TONES[dice.randi_range(0, CharacterModel.SKIN_TONES.size() - 1)])
 	var look := ""
+	var tone := Babble.CUSTOMER
 	match kind:
 		YourShopSales.Kind.RICH:
 			look = "TopHat"
+			tone = Babble.RICH
 		YourShopSales.Kind.INFLUENCER:
 			look = "Shades"
+			tone = Babble.INFLUENCER
 		_:
 			look = EVERYDAY_LOOKS[dice.randi_range(0, EVERYDAY_LOOKS.size() - 1)]
 	if look != "":
 		(_looks().get_node(look) as Node3D).visible = true
+	_voice = Babble.speaker(self, tone, VOICE_HEARD_FROM)
 	position = path[0]
 	_reached = 0
 	model.set_motion(CharacterModel.Motion.WALK, SPEED)
@@ -128,6 +134,8 @@ func advance(delta: float) -> void:
 		(model.get_node("Model/armature/Skeleton3D/Carry/Bag") as Node3D).visible = true
 		if kind == YourShopSales.Kind.RICH:
 			model.react(CharacterModel.SURPRISE)
+		Babble.say(_voice)
+		EventBus.voice_heard.emit("CAPTION_CUSTOMER", tr("CAPTION_MUMBLE"), _voice, VOICE_HEARD_FROM)
 		paying.emit()
 
 

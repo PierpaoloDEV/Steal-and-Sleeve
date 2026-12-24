@@ -73,7 +73,7 @@ func setup(p_run: Run, scene: Node3D) -> void:
 	use.prompt_key = "AGENT_TALK"
 	use.interacted.connect(_on_talk)
 	agent.add_child(use)
-	_voice = Audio.speaker(agent, "Voice", &"mumble", 14.0, [2])
+	_voice = Babble.speaker(agent, Babble.AGENT, 14.0)
 	_set_open(1.0 if run.owns_villa() else 0.0)
 	sync()
 
@@ -153,7 +153,6 @@ func shown_percent() -> String:
 
 
 func _on_talk(_by: Node) -> void:
-	Audio.play(_voice)
 	if not run.is_evening():
 		# Di giorno non si compra (l'acquisto salva subito, §12.5): indica il cartello.
 		_say(MUMBLE)
@@ -166,6 +165,7 @@ func _on_talk(_by: Node) -> void:
 		_say(tr("AGENT_SOLD"))
 		change_asked.emit()
 	elif run.can_buy_villa():
+		Babble.say(_voice)
 		buy_asked.emit()
 	else:
 		_say(tr("AGENT_POOR") % MoneyText.text(run.villa_price() - run.money))
@@ -174,6 +174,7 @@ func _on_talk(_by: Node) -> void:
 func _say(text: String) -> void:
 	_label().text = text
 	_label().visible = true
+	Babble.say(_voice)
 	EventBus.voice_heard.emit("CAPTION_AGENT", text, _voice, 14.0)
 	_bubble_left = BUBBLE_SECONDS
 

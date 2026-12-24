@@ -1,0 +1,40 @@
+Pack downloaded from Freesound
+----------------------------------------
+
+"Fearful Speech"
+
+This Pack of sounds contains sounds by the following user:
+ - Flynn413 ( https://freesound.org/people/Flynn413/ )
+
+You can find this pack online at: https://freesound.org/people/Flynn413/packs/34142/
+
+
+Licenses in this Pack (see below for individual sound licenses)
+---------------------------------------------------------------
+
+Creative Commons 0: http://creativecommons.org/publicdomain/zero/1.0/
+
+
+Sounds in this Pack
+-------------------
+
+  * 618176__flynn413__talk_fear_med01.wav.wav
+    * url: https://freesound.org/s/618176/
+    * license: Creative Commons 0
+  * 618175__flynn413__talk_fear_med02.wav.wav
+    * url: https://freesound.org/s/618175/
+    * license: Creative Commons 0
+  * 618174__flynn413__talk_fear_high01.wav.wav
+    * url: https://freesound.org/s/618174/
+    * license: Creative Commons 0
+  * 618173__flynn413__talk_fear_high02.wav.wav
+    * url: https://freesound.org/s/618173/
+    * license: Creative Commons 0
+  * 618172__flynn413__talk_fear_low01.wav.wav
+    * url: https://freesound.org/s/618172/
+    * license: Creative Commons 0
+  * 618171__flynn413__talk_fear_low02.wav.wav
+    * url: https://freesound.org/s/618171/
+    * license: Creative Commons 0
+
+

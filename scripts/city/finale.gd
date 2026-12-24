@@ -285,14 +285,14 @@ func _place_guests() -> void:
 		figure.global_transform = (_hill.get_node("Party/Cutout%d" % i) as Marker3D).global_transform
 		cutouts.append(figure)
 		var voice := Audio.speaker(figure, "Voice", &"applause", 16.0) if i % 3 == 0 \
-				else Audio.speaker(figure, "Voice", &"mumble", 16.0, [i])
+				else Babble.speaker(figure, Babble.CUSTOMER + 0.04 * (i % 5 - 2), 16.0)
 		if i % 3 != 0:
 			var mutter := func() -> void:
 				EventBus.voice_heard.emit("CAPTION_GUEST", tr("CAPTION_MUMBLE"), voice, 16.0)
 			# Il borbottio finisce e ricomincia dopo un po', ognuno per conto suo.
 			voice.finished.connect(func() -> void:
 				var pause := voice.create_tween()
-				pause.tween_interval(0.3 + 0.2 * (i % 4))
+				pause.tween_interval(0.6 + 0.35 * (i % 4))
 				pause.tween_callback(Audio.play.bind(voice))
 				pause.tween_callback(mutter))
 			mutter.call()
