@@ -1,13 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yys3w"]
-albedo_color = Color(0.96, 0.93, 0.85, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_skbwm"]
-material = SubResource("StandardMaterial3D_yys3w")
-size = Vector3(0.8, 0.32, 0.03)
+[ext_resource type="PackedScene" path="res://assets/models/open_sign.glb" id="open_sign"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_se132"]
 size = Vector3(0.8, 0.32, 0.03)
@@ -15,15 +9,13 @@ size = Vector3(0.8, 0.32, 0.03)
 [node name="Sign" type="StaticBody3D" unique_id=1399711304]
 editor_description = "Il Cartello appeso alla vetrina: la faccia Inside guarda +Z (il locale), Outside la strada oltre il vetro."
 
-[node name="Board" type="MeshInstance3D" parent="." unique_id=533424268]
-mesh = SubResource("BoxMesh_skbwm")
+[node name="Board" parent="." instance=ExtResource("open_sign")]
+
+[node name="OutsideBoard" parent="." instance=ExtResource("open_sign")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.245)
 
 [node name="Shape" type="CollisionShape3D" parent="." unique_id=1421443435]
 shape = SubResource("BoxShape3D_se132")
-
-[node name="OutsideBoard" type="MeshInstance3D" parent="." unique_id=867408710]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.245)
-mesh = SubResource("BoxMesh_skbwm")
 
 [node name="Inside" type="Label3D" parent="." unique_id=1891853017]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.018)

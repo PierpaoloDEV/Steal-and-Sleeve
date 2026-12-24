@@ -1,0 +1,34 @@
+[gd_resource type="ArrayMesh" format=4 uid="uid://b2lewk1d2wvrq"]
+
+[ext_resource type="Material" path="res://assets/materials/wood_light.tres" id="1_tnluc"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_vdqxi"]
+_surfaces = [{
+"aabb": AABB(0, -0.15, -0.08, 1.5, 0.15, 0.16),
+"format": 34896613377,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAgABAAQAAgAEAAUABQAEAAYABQAGAAcABwAGAAgABwAIAAkACQAIAAoACQAKAAsA"),
+"name": "wood_light",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAD//wAAAAD//5kZAAAAAAAAmRkAAAAA/////wAAAAD//wAA/xcAAAAAAAD/FwAA//8AAP/nAAAAAAAA/+cAAP//mRn//wAAAACZGf//AAD///////8AAAAA/////wAA")
+}]
+blend_shape_mode = 0
+
+[resource]
+resource_name = "backroom_kit_home_beam"
+_surfaces = [{
+"aabb": AABB(0, -0.15, -0.08, 1.5, 0.15, 0.16),
+"format": 34896613383,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEA"),
+"material": ExtResource("1_tnluc"),
+"name": "wood_light",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 20,
+"vertex_data": PackedByteArray("AAD//wAA/7///5kZAAD/vwAAmRkAAP+//////wAA/78AAJkZAABA3P//AAD/F0DcAAAAAP8XQNz//5kZAABA3AAAAAD/F/////8AAP/n//8AAAAA/+f/////AAD/F///AAAAAP/nlvH//5kZ//+W8QAAmRn//5bx//8AAP/nlvEAAJkZ////////////////AAD//////////5kZ//////9//3//f/9//3//f/9//3/ZkI2g2ZCNoNmQjaDZkI2g/3//v/9//7//f/+//3//v729TCK9vUwivb1MIr29TCL/P/+//z//v/8//7//P/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_vdqxi")

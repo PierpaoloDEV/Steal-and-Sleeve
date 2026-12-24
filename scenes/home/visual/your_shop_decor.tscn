@@ -1,48 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://assets/materials/emissive_warm.tres" id="1_glow"]
-[ext_resource type="Material" path="res://assets/materials/plastic_dark.tres" id="2_dark"]
-[ext_resource type="Material" path="res://assets/materials/metal_gold.tres" id="3_gold"]
-[ext_resource type="Material" path="res://assets/materials/plastic_red.tres" id="4_red"]
-[ext_resource type="Material" path="res://assets/materials/plastic_terracotta.tres" id="5_pot"]
-[ext_resource type="Material" path="res://assets/materials/plastic_leaf.tres" id="6_leaf"]
-
-[sub_resource type="BoxMesh" id="Mesh_SignBoard"]
-material = ExtResource("2_dark")
-size = Vector3(2.6, 0.6, 0.08)
-
-[sub_resource type="BoxMesh" id="Mesh_Tube"]
-material = ExtResource("1_glow")
-size = Vector3(2.5, 0.03, 0.03)
-
-[sub_resource type="BoxMesh" id="Mesh_Carpet"]
-material = ExtResource("4_red")
-size = Vector3(3.0, 0.01, 5.6)
-
-[sub_resource type="CylinderMesh" id="Mesh_Pot"]
-material = ExtResource("5_pot")
-top_radius = 0.2
-bottom_radius = 0.15
-height = 0.4
-
-[sub_resource type="SphereMesh" id="Mesh_Leaves"]
-material = ExtResource("6_leaf")
-radius = 0.32
-height = 0.7
-
-[sub_resource type="TorusMesh" id="Mesh_Ring"]
-material = ExtResource("3_gold")
-inner_radius = 0.45
-outer_radius = 0.5
-
-[sub_resource type="SphereMesh" id="Mesh_Bulb"]
-material = ExtResource("1_glow")
-radius = 0.06
-height = 0.12
-
-[sub_resource type="BoxMesh" id="Mesh_GoldBoard"]
-material = ExtResource("3_gold")
-size = Vector3(2.0, 0.4, 0.06)
+[ext_resource type="PackedScene" path="res://assets/models/home_neon_sign.glb" id="home_neon_sign"]
+[ext_resource type="PackedScene" path="res://assets/models/home_boutique.glb" id="home_boutique"]
+[ext_resource type="PackedScene" path="res://assets/models/home_luxury.glb" id="home_luxury"]
 
 [node name="YourShopDecor" type="Node3D"]
 editor_description = "Quello che cambia nel tuo negozio coi livelli (SPEC §5.4), nelle coordinate dell'edificio: origine al centro della porta sul lato strada, il negozio va verso -Z. Il codice accende ogni gruppo dal suo livello."
@@ -51,20 +11,9 @@ editor_description = "Quello che cambia nel tuo negozio coi livelli (SPEC §5.4)
 editor_description = "Livello 2, Insegna luminosa: l'insegna sopra la porta, verso la strada."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, 0.1)
 
-[node name="Board" type="MeshInstance3D" parent="NeonSign"]
-mesh = SubResource("Mesh_SignBoard")
-
-[node name="TubeTop" type="MeshInstance3D" parent="NeonSign"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0.05)
-mesh = SubResource("Mesh_Tube")
-
-[node name="TubeBottom" type="MeshInstance3D" parent="NeonSign"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, 0.05)
-mesh = SubResource("Mesh_Tube")
-
 [node name="Words" type="Label3D" parent="NeonSign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
-pixel_size = 0.004
+pixel_size = 0.0037
 modulate = Color(1, 0.55, 0.85, 1)
 outline_modulate = Color(0.45, 0.05, 0.3, 1)
 text = "Steal&Sleeve"
@@ -76,57 +25,25 @@ light_color = Color(1, 0.55, 0.85, 1)
 light_energy = 0.8
 omni_range = 3.0
 
+[node name="Model" parent="NeonSign" instance=ExtResource("home_neon_sign")]
+
 [node name="Luxury" type="Node3D" parent="."]
 editor_description = "Livello 4, Arredo di lusso: il tappeto rosso dalla porta al bancone, due piante accanto alla porta e il lampadario dorato."
 
-[node name="Carpet" type="MeshInstance3D" parent="Luxury"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.015, -3.6)
-mesh = SubResource("Mesh_Carpet")
+[node name="Model" parent="Luxury" instance=ExtResource("home_luxury")]
 
-[node name="PotLeft" type="MeshInstance3D" parent="Luxury"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.2, -0.5)
-mesh = SubResource("Mesh_Pot")
+[node name="Carpet" parent="Luxury/Model"]
+cast_shadow = 0
 
-[node name="LeavesLeft" type="MeshInstance3D" parent="Luxury"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.75, -0.5)
-mesh = SubResource("Mesh_Leaves")
+[node name="Chandelier" parent="Luxury/Model"]
+cast_shadow = 0
 
-[node name="PotRight" type="MeshInstance3D" parent="Luxury"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.2, -0.5)
-mesh = SubResource("Mesh_Pot")
-
-[node name="LeavesRight" type="MeshInstance3D" parent="Luxury"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.75, -0.5)
-mesh = SubResource("Mesh_Leaves")
-
-[node name="Chandelier" type="Node3D" parent="Luxury"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, -4.2)
-
-[node name="Ring" type="MeshInstance3D" parent="Luxury/Chandelier"]
-mesh = SubResource("Mesh_Ring")
-
-[node name="Bulb0" type="MeshInstance3D" parent="Luxury/Chandelier"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.475, 0.08, 0)
-mesh = SubResource("Mesh_Bulb")
-
-[node name="Bulb1" type="MeshInstance3D" parent="Luxury/Chandelier"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.475, 0.08, 0)
-mesh = SubResource("Mesh_Bulb")
-
-[node name="Bulb2" type="MeshInstance3D" parent="Luxury/Chandelier"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.475)
-mesh = SubResource("Mesh_Bulb")
-
-[node name="Bulb3" type="MeshInstance3D" parent="Luxury/Chandelier"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -0.475)
-mesh = SubResource("Mesh_Bulb")
+[node name="Bulbs" parent="Luxury/Model"]
+cast_shadow = 0
 
 [node name="Boutique" type="Node3D" parent="."]
 editor_description = "Livello 5, Boutique: la targa dorata sotto l'insegna."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0.08)
-
-[node name="Board" type="MeshInstance3D" parent="Boutique"]
-mesh = SubResource("Mesh_GoldBoard")
 
 [node name="Words" type="Label3D" parent="Boutique"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04)
@@ -135,3 +52,5 @@ modulate = Color(0.25, 0.15, 0.05, 1)
 outline_size = 0
 text = "YOUR_SHOP_BOUTIQUE"
 font_size = 96
+
+[node name="Model" parent="Boutique" instance=ExtResource("home_boutique")]

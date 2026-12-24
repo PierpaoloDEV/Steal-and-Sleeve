@@ -1,59 +1,12 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
-[ext_resource type="Material" path="res://assets/materials/wood_light.tres" id="1_ayl06"]
-[ext_resource type="Material" path="res://assets/materials/metal_gold.tres" id="2_5wy2t"]
-[ext_resource type="Material" path="res://assets/materials/plastic_leaf.tres" id="3_rara8"]
-[ext_resource type="Material" path="res://assets/materials/paper_white.tres" id="4_j3maa"]
-[ext_resource type="Material" path="res://assets/materials/plastic_terracotta.tres" id="5_kfiuh"]
-[ext_resource type="Material" path="res://assets/materials/wood_dark.tres" id="6_1x57b"]
-[ext_resource type="Material" path="res://assets/materials/glass_glow.tres" id="7_8hbhw"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_p8nm7"]
-material = ExtResource("1_ayl06")
-size = Vector3(0.36, 0.06, 0.28)
-
-[sub_resource type="BoxMesh" id="BoxMesh_nmbwe"]
-material = ExtResource("2_5wy2t")
-size = Vector3(0.3, 0.045, 0.006)
-
-[sub_resource type="SphereMesh" id="SphereMesh_ovw0q"]
-material = ExtResource("3_rara8")
-radius = 0.15
-height = 0.12
-radial_segments = 16
-rings = 8
-
-[sub_resource type="BoxMesh" id="BoxMesh_sk7ly"]
-material = ExtResource("4_j3maa")
-size = Vector3(0.17, 0.09, 0.12)
-
-[sub_resource type="PrismMesh" id="PrismMesh_jkuun"]
-material = ExtResource("5_kfiuh")
-size = Vector3(0.19, 0.05, 0.14)
-
-[sub_resource type="BoxMesh" id="BoxMesh_op7kd"]
-material = ExtResource("6_1x57b")
-size = Vector3(0.03, 0.05, 0.004)
-
-[sub_resource type="BoxMesh" id="BoxMesh_iwvcc"]
-material = ExtResource("7_8hbhw")
-size = Vector3(0.03, 0.035, 0.004)
-
-[sub_resource type="BoxMesh" id="BoxMesh_fvi72"]
-material = ExtResource("7_8hbhw")
-size = Vector3(0.03, 0.035, 0.004)
+[ext_resource type="PackedScene" path="res://assets/models/trophy_villa.glb" id="trophy_villa"]
 
 [node name="TrophyVilla" type="Node3D" unique_id=1936229987]
 editor_description = "Il modellino della villa (SPEC §2.1), su una basetta con la targhetta; origine in basso al centro, fronte +Z."
 
-[node name="Base" type="MeshInstance3D" parent="." unique_id=1181747628]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
-mesh = SubResource("BoxMesh_p8nm7")
-
-[node name="Plaque" type="MeshInstance3D" parent="." unique_id=1342270956]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.142)
-mesh = SubResource("BoxMesh_nmbwe")
+[node name="Model" parent="." instance=ExtResource("trophy_villa")]
 
 [node name="Words" type="Label3D" parent="." unique_id=234073210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.147)
@@ -63,27 +16,3 @@ font_size = 40
 outline_size = 0
 script = ExtResource("fitted_sign")
 max_width = 0.29
-
-[node name="Hill" type="MeshInstance3D" parent="." unique_id=63629765]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -0.01)
-mesh = SubResource("SphereMesh_ovw0q")
-
-[node name="House" type="MeshInstance3D" parent="." unique_id=430747260]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, -0.02)
-mesh = SubResource("BoxMesh_sk7ly")
-
-[node name="Roof" type="MeshInstance3D" parent="." unique_id=1834794001]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, -0.02)
-mesh = SubResource("PrismMesh_jkuun")
-
-[node name="Door" type="MeshInstance3D" parent="." unique_id=2104219084]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.135, 0.041)
-mesh = SubResource("BoxMesh_op7kd")
-
-[node name="Window0" type="MeshInstance3D" parent="." unique_id=1331555514]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.16, 0.041)
-mesh = SubResource("BoxMesh_iwvcc")
-
-[node name="Window1" type="MeshInstance3D" parent="." unique_id=1885679495]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.16, 0.041)
-mesh = SubResource("BoxMesh_fvi72")

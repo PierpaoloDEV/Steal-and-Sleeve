@@ -1,122 +1,169 @@
 [gd_scene format=3]
 
-[sub_resource type="StandardMaterial3D" id="Mat_floor"]
-albedo_color = Color(0.62, 0.45, 0.3, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_wall"]
-albedo_color = Color(0.95, 0.88, 0.74, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_roof"]
-albedo_color = Color(0.7, 0.3, 0.22, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_gfloor"]
-albedo_color = Color(0.42, 0.42, 0.44, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_gwall"]
-albedo_color = Color(0.72, 0.7, 0.66, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_door"]
-albedo_color = Color(0.55, 0.6, 0.64, 1)
-metallic = 0.4
-roughness = 0.5
+[ext_resource type="Material" path="res://assets/materials/floor_hall.tres" id="floor_hall"]
+[ext_resource type="Material" path="res://assets/materials/plaster_white.tres" id="plaster_white"]
+[ext_resource type="Material" path="res://assets/materials/paint_steel.tres" id="paint_steel"]
+[ext_resource type="Material" path="res://assets/materials/plaster_ceiling.tres" id="plaster_ceiling"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/backroom/hall_wall.tres" id="hall_wall"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/backroom/hall_doorway.tres" id="hall_doorway"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/backroom/hall_bay_wide.tres" id="hall_bay_wide"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/backroom/garage.tres" id="garage"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/backroom/neon_lamp.tres" id="neon_lamp"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/backroom/helipad.tres" id="helipad"]
+[ext_resource type="ArrayMesh" path="res://assets/meshes/backroom/hall_beam.tres" id="hall_beam"]
 
 [sub_resource type="BoxMesh" id="Box_1"]
-material = SubResource("Mat_floor")
+material = ExtResource("floor_hall")
 size = Vector3(30, 0.02, 22.5)
 
 [sub_resource type="BoxMesh" id="Box_2"]
-material = SubResource("Mat_roof")
+material = ExtResource("plaster_ceiling")
 size = Vector3(30.6, 0.2, 22.7)
 
 [sub_resource type="BoxShape3D" id="Shape_2"]
 size = Vector3(30.6, 0.2, 22.7)
 
 [sub_resource type="BoxMesh" id="Box_3"]
-material = SubResource("Mat_wall")
+material = ExtResource("plaster_white")
 size = Vector3(0.2, 3.5, 22.9)
 
 [sub_resource type="BoxShape3D" id="Shape_3"]
 size = Vector3(0.2, 3.5, 22.9)
 
 [sub_resource type="BoxMesh" id="Box_4"]
-material = SubResource("Mat_wall")
+material = ExtResource("plaster_white")
 size = Vector3(0.2, 3.5, 22.9)
 
 [sub_resource type="BoxShape3D" id="Shape_4"]
 size = Vector3(0.2, 3.5, 22.9)
 
 [sub_resource type="BoxMesh" id="Box_5"]
-material = SubResource("Mat_wall")
+material = ExtResource("plaster_white")
 size = Vector3(7.7, 3.5, 0.2)
 
 [sub_resource type="BoxShape3D" id="Shape_5"]
 size = Vector3(7.7, 3.5, 0.2)
 
 [sub_resource type="BoxMesh" id="Box_6"]
-material = SubResource("Mat_wall")
+material = ExtResource("plaster_white")
 size = Vector3(10.7, 3.5, 0.2)
 
 [sub_resource type="BoxShape3D" id="Shape_6"]
 size = Vector3(10.7, 3.5, 0.2)
 
 [sub_resource type="BoxMesh" id="Box_7"]
-material = SubResource("Mat_wall")
+material = ExtResource("plaster_white")
 size = Vector3(11.5, 3.5, 0.2)
 
 [sub_resource type="BoxShape3D" id="Shape_7"]
 size = Vector3(11.5, 3.5, 0.2)
 
 [sub_resource type="BoxMesh" id="Box_8"]
-material = SubResource("Mat_wall")
+material = ExtResource("plaster_white")
 size = Vector3(14.5, 3.5, 0.2)
 
 [sub_resource type="BoxShape3D" id="Shape_8"]
 size = Vector3(14.5, 3.5, 0.2)
 
 [sub_resource type="BoxMesh" id="Box_9"]
-material = SubResource("Mat_wall")
+material = ExtResource("plaster_white")
 size = Vector3(4.4, 0.9, 0.2)
 
 [sub_resource type="BoxShape3D" id="Shape_9"]
 size = Vector3(4.4, 0.9, 0.2)
 
 [sub_resource type="BoxMesh" id="Box_10"]
-material = SubResource("Mat_gfloor")
+material = ExtResource("floor_hall")
 size = Vector3(4.4, 0.02, 6.4)
 
 [sub_resource type="BoxMesh" id="Box_11"]
-material = SubResource("Mat_gwall")
+material = ExtResource("plaster_white")
 size = Vector3(0.2, 3.5, 6.6)
 
 [sub_resource type="BoxShape3D" id="Shape_11"]
 size = Vector3(0.2, 3.5, 6.6)
 
 [sub_resource type="BoxMesh" id="Box_12"]
-material = SubResource("Mat_gwall")
+material = ExtResource("plaster_white")
 size = Vector3(0.2, 3.5, 6.6)
 
 [sub_resource type="BoxShape3D" id="Shape_12"]
 size = Vector3(0.2, 3.5, 6.6)
 
 [sub_resource type="BoxMesh" id="Box_13"]
-material = SubResource("Mat_door")
+material = ExtResource("paint_steel")
 size = Vector3(4.8, 3.5, 0.2)
 
 [sub_resource type="BoxShape3D" id="Shape_13"]
 size = Vector3(4.8, 3.5, 0.2)
 
 [sub_resource type="BoxMesh" id="Box_14"]
-material = SubResource("Mat_roof")
+material = ExtResource("plaster_ceiling")
 size = Vector3(4.8, 0.2, 6.8)
 
 [sub_resource type="BoxShape3D" id="Shape_14"]
 size = Vector3(4.8, 0.2, 6.8)
+
+[sub_resource type="MultiMesh" id="Grid_LeftWall_Trim"]
+transform_format = 1
+instance_count = 15
+mesh = ExtResource("hall_wall")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 3, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 4.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 6, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 7.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 9, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 10.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 12, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 13.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 15, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 16.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 18, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 19.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 21, 0, 1, 0, 0, 0, 0, 1, 0)
+
+[sub_resource type="MultiMesh" id="Grid_RightWall_Trim"]
+transform_format = 1
+instance_count = 15
+mesh = ExtResource("hall_wall")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 3, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 4.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 6, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 7.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 9, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 10.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 12, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 13.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 15, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 16.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 18, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 19.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 21, 0, 1, 0, 0, 0, 0, 1, 0)
+
+[sub_resource type="MultiMesh" id="Grid_FrontWallLeft_Trim"]
+transform_format = 1
+instance_count = 5
+mesh = ExtResource("hall_wall")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 3, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 4.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 6, 0, 1, 0, 0, 0, 0, 1, 0)
+
+[sub_resource type="MultiMesh" id="Grid_FrontWallRight_Trim"]
+transform_format = 1
+instance_count = 7
+mesh = ExtResource("hall_wall")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 3, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 4.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 6, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 7.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 9, 0, 1, 0, 0, 0, 0, 1, 0)
+
+[sub_resource type="MultiMesh" id="Grid_BackWall_Left_Trim"]
+transform_format = 1
+instance_count = 7
+mesh = ExtResource("hall_wall")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 3, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 4.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 6, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 7.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 9, 0, 1, 0, 0, 0, 0, 1, 0)
+
+[sub_resource type="MultiMesh" id="Grid_BackWall_Right_Trim"]
+transform_format = 1
+instance_count = 9
+mesh = ExtResource("hall_wall")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 3, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 4.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 6, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 7.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 9, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 10.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 12, 0, 1, 0, 0, 0, 0, 1, 0)
+
+[sub_resource type="MultiMesh" id="Grid_FrontTrim"]
+transform_format = 1
+instance_count = 6
+mesh = ExtResource("hall_wall")
+buffer = PackedFloat32Array(1, 0, 0, -6, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -4.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -3, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -1.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 3, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 4.5, 0, 1, 0, 0, 0, 0, 1, 0)
+
+[sub_resource type="MultiMesh" id="Grid_Roof_Beams"]
+transform_format = 1
+instance_count = 100
+mesh = ExtResource("hall_beam")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 3, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 4.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 6, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 7.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 9, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 10.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 12, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 13.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 15, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 16.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 18, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 19.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 21, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 22.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 24, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 25.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 27, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 28.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 1.5, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 3, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 4.5, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 6, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 7.5, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 9, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 10.5, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 12, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 13.5, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 15, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 16.5, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 18, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 19.5, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 21, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 22.5, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 24, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 25.5, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 27, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 28.5, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 1.5, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 3, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 4.5, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 6, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 7.5, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 9, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 10.5, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 12, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 13.5, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 15, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 16.5, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 18, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 19.5, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 21, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 22.5, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 24, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 25.5, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 27, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 28.5, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 1.5, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 3, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 4.5, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 6, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 7.5, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 9, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 10.5, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 12, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 13.5, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 15, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 16.5, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 18, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 19.5, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 21, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 22.5, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 24, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 25.5, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 27, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 28.5, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 1.5, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 3, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 4.5, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 6, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 7.5, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 9, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 10.5, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 12, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 13.5, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 15, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 16.5, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 18, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 19.5, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 21, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 22.5, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 24, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 25.5, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 27, 0, 1, 0, 0, 0, 0, 1, -18, 1, 0, 0, 28.5, 0, 1, 0, 0, 0, 0, 1, -18)
+
+[sub_resource type="MultiMesh" id="Grid_Roof_Neons"]
+transform_format = 1
+instance_count = 24
+mesh = ExtResource("neon_lamp")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 4.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 9, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 13.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 18, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 22.5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 4.5, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 9, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 13.5, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 18, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 22.5, 0, 1, 0, 0, 0, 0, 1, -4.5, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 4.5, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 9, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 13.5, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 18, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 22.5, 0, 1, 0, 0, 0, 0, 1, -9, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 4.5, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 9, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 13.5, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 18, 0, 1, 0, 0, 0, 0, 1, -13.5, 1, 0, 0, 22.5, 0, 1, 0, 0, 0, 0, 1, -13.5)
 
 [node name="Backroom" type="Node3D" unique_id=1700005001]
 editor_description = "Il retrobottega di livello 5, Grande magazzino: 20×15 celle da 1,5 m (SPEC §6.1). Verso il lotto accanto (-X) si ferma al confine e cresce di più dall'altra parte. Origine a terra al centro del muro di mezzo, sul lato del retrobottega: la stanza si allunga verso -Z. LeftWall, RightWall e BackWall (col garage dietro) sono i muri che si spostano quando la si espande."
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=1700005002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.01, -11.25)
+instance_shader_parameters/shift = Vector2(1.5, -11.25)
 mesh = SubResource("Box_1")
 
 [node name="Roof" type="StaticBody3D" parent="." unique_id=1700005003]
@@ -128,6 +175,22 @@ mesh = SubResource("Box_2")
 [node name="Shape" type="CollisionShape3D" parent="Roof" unique_id=1700005005]
 shape = SubResource("Shape_2")
 
+[node name="Beams" type="MultiMeshInstance3D" parent="Roof"]
+editor_description = "Le travi del soffitto, a moduli: `Backroom` ne aggiunge quando la stanza cresce."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, -0.1, 9)
+cast_shadow = 0
+multimesh = SubResource("Grid_Roof_Beams")
+metadata/step = Vector2(1.5, -4.5)
+metadata/count = Vector2i(20, 5)
+
+[node name="Neons" type="MultiMeshInstance3D" parent="Roof"]
+editor_description = "Le plafoniere al neon: la luce vera la fanno le `Lamp*`."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, -0.1, 6.75)
+cast_shadow = 0
+multimesh = SubResource("Grid_Roof_Neons")
+metadata/step = Vector2(4.5, -4.5)
+metadata/count = Vector2i(6, 4)
+
 [node name="LeftWall" type="StaticBody3D" parent="." unique_id=1700005006]
 editor_description = "Il muro di sinistra: si sposta verso -X quando la stanza si allarga."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, 1.75, -11.25)
@@ -137,6 +200,14 @@ mesh = SubResource("Box_3")
 
 [node name="Shape" type="CollisionShape3D" parent="LeftWall" unique_id=1700005008]
 shape = SubResource("Shape_3")
+
+[node name="Trim" type="MultiMeshInstance3D" parent="LeftWall"]
+editor_description = "Il rivestimento del muro, un modulo per cella: `Backroom` ne aggiunge quando allunga il muro."
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.1, -1.75, 11.25)
+cast_shadow = 0
+multimesh = SubResource("Grid_LeftWall_Trim")
+metadata/step = Vector2(1.5, 0)
+metadata/count = Vector2i(15, 1)
 
 [node name="RightWall" type="StaticBody3D" parent="." unique_id=1700005009]
 editor_description = "Il muro di destra: si sposta verso +X quando la stanza si allarga."
@@ -148,25 +219,53 @@ mesh = SubResource("Box_4")
 [node name="Shape" type="CollisionShape3D" parent="RightWall" unique_id=1700005011]
 shape = SubResource("Shape_4")
 
+[node name="Trim" type="MultiMeshInstance3D" parent="RightWall"]
+editor_description = "Il rivestimento del muro, un modulo per cella: `Backroom` ne aggiunge quando allunga il muro."
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.1, -1.75, -11.25)
+cast_shadow = 0
+multimesh = SubResource("Grid_RightWall_Trim")
+metadata/step = Vector2(1.5, 0)
+metadata/count = Vector2i(15, 1)
+
 [node name="FrontWallLeft" type="StaticBody3D" parent="." unique_id=1700005012]
 editor_description = "Il pezzo di muro davanti che chiude la stanza dove è più larga del locale; scorre col muro di sinistra."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.85, 1.75, 0.1)
 
 [node name="Mesh" type="MeshInstance3D" parent="FrontWallLeft" unique_id=1700005013]
+editor_description = "Sporge di 4 mm: il retro delle palazzine accanto sta sullo stesso piano del muro."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
 mesh = SubResource("Box_5")
 
 [node name="Shape" type="CollisionShape3D" parent="FrontWallLeft" unique_id=1700005014]
 shape = SubResource("Shape_5")
+
+[node name="Trim" type="MultiMeshInstance3D" parent="FrontWallLeft"]
+editor_description = "Il rivestimento del muro, un modulo per cella: `Backroom` ne aggiunge quando allunga il muro."
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.85, -1.75, -0.1)
+cast_shadow = 0
+multimesh = SubResource("Grid_FrontWallLeft_Trim")
+metadata/step = Vector2(1.5, 0)
+metadata/count = Vector2i(5, 1)
 
 [node name="FrontWallRight" type="StaticBody3D" parent="." unique_id=1700005015]
 editor_description = "Lo stesso a destra; scorre col muro di destra."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.35, 1.75, 0.1)
 
 [node name="Mesh" type="MeshInstance3D" parent="FrontWallRight" unique_id=1700005016]
+editor_description = "Sporge di 4 mm: il retro delle palazzine accanto sta sullo stesso piano del muro."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
 mesh = SubResource("Box_6")
 
 [node name="Shape" type="CollisionShape3D" parent="FrontWallRight" unique_id=1700005017]
 shape = SubResource("Shape_6")
+
+[node name="Trim" type="MultiMeshInstance3D" parent="FrontWallRight"]
+editor_description = "Il rivestimento del muro, un modulo per cella: `Backroom` ne aggiunge quando allunga il muro."
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.15, -1.75, -0.1)
+cast_shadow = 0
+multimesh = SubResource("Grid_FrontWallRight_Trim")
+metadata/step = Vector2(1.5, 0)
+metadata/count = Vector2i(7, 1)
 
 [node name="BackWall" type="Node3D" parent="." unique_id=1700005018]
 editor_description = "Il muro di fondo col varco del garage, e il garage dietro: si spostano insieme verso -Z quando la stanza si allunga."
@@ -181,6 +280,14 @@ mesh = SubResource("Box_7")
 [node name="Shape" type="CollisionShape3D" parent="BackWall/Left" unique_id=1700005021]
 shape = SubResource("Shape_7")
 
+[node name="Trim" type="MultiMeshInstance3D" parent="BackWall/Left"]
+editor_description = "Il rivestimento del muro, un modulo per cella: `Backroom` ne aggiunge quando allunga il muro."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.55, -1.75, 0.1)
+cast_shadow = 0
+multimesh = SubResource("Grid_BackWall_Left_Trim")
+metadata/step = Vector2(1.5, 0)
+metadata/count = Vector2i(7, 1)
+
 [node name="Right" type="StaticBody3D" parent="BackWall" unique_id=1700005022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.45, 1.75, 0)
 
@@ -189,6 +296,14 @@ mesh = SubResource("Box_8")
 
 [node name="Shape" type="CollisionShape3D" parent="BackWall/Right" unique_id=1700005024]
 shape = SubResource("Shape_8")
+
+[node name="Trim" type="MultiMeshInstance3D" parent="BackWall/Right"]
+editor_description = "Il rivestimento del muro, un modulo per cella: `Backroom` ne aggiunge quando allunga il muro."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.45, -1.75, 0.1)
+cast_shadow = 0
+multimesh = SubResource("Grid_BackWall_Right_Trim")
+metadata/step = Vector2(1.5, 0)
+metadata/count = Vector2i(9, 1)
 
 [node name="Lintel" type="StaticBody3D" parent="BackWall" unique_id=1700005025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, 0)
@@ -242,6 +357,12 @@ mesh = SubResource("Box_14")
 [node name="Shape" type="CollisionShape3D" parent="BackWall/Garage/Roof" unique_id=1700005041]
 shape = SubResource("Shape_14")
 
+[node name="Helipad" type="MeshInstance3D" parent="BackWall/Garage/Roof"]
+editor_description = "L'eliporto dell'elicottero cargo (SPEC §5.2), sul tetto del garage."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+cast_shadow = 0
+mesh = ExtResource("helipad")
+
 [node name="Lamp" type="OmniLight3D" parent="BackWall/Garage" unique_id=1700005042 groups=["backroom_lamps"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, -3.4)
 light_color = Color(1, 0.92, 0.8, 1)
@@ -267,6 +388,32 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -6.5)
 [node name="GarageMax" type="Marker3D" parent="BackWall/Garage" unique_id=1700005045]
 editor_description = "L'angolo opposto del garage, contro il varco nel muro di fondo."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 3.5, -0.1)
+
+[node name="Kit" type="MeshInstance3D" parent="BackWall/Garage"]
+cast_shadow = 0
+mesh = ExtResource("garage")
+
+[node name="LampModel" type="MeshInstance3D" parent="BackWall/Garage"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 3.95, -3.4)
+cast_shadow = 0
+mesh = ExtResource("neon_lamp")
+
+[node name="Bay" type="MeshInstance3D" parent="BackWall"]
+editor_description = "La baia di carico attorno al varco del garage."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+cast_shadow = 0
+mesh = ExtResource("hall_bay_wide")
+
+[node name="FrontTrim" type="MultiMeshInstance3D" parent="."]
+editor_description = "Il rivestimento del muro di mezzo, che sta nell'edificio."
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+cast_shadow = 0
+multimesh = SubResource("Grid_FrontTrim")
+
+[node name="Doorway" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+cast_shadow = 0
+mesh = ExtResource("hall_doorway")
 
 [node name="Lamp" type="OmniLight3D" parent="." groups=["backroom_lamps"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.1, -5.625)

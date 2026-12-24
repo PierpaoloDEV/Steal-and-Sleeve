@@ -1,13 +1,12 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="fitted_sign"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/goals/trophy_yacht.res" id="1_80a75"]
+[ext_resource type="PackedScene" path="res://assets/models/trophy_yacht.glb" id="trophy_yacht"]
 
 [node name="TrophyYacht" type="Node3D" unique_id=1932603385]
 editor_description = "Il modellino dello yacht (SPEC §2.1), su una basetta con la targhetta; origine in basso al centro, fronte +Z."
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=937036751]
-mesh = ExtResource("1_80a75")
+[node name="Model" parent="." instance=ExtResource("trophy_yacht")]
 
 [node name="Words" type="Label3D" parent="." unique_id=149724166]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.147)

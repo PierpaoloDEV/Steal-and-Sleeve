@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "paint_slate"
+albedo_color = Color(0.165, 0.208, 0.2, 1)
+roughness = 0.9
