@@ -266,11 +266,11 @@ def box_object(name, size, location, mat, bevel=0.0, parent=None):
 
 
 def triangles():
-    """Triangoli di tutte le mesh visibili (le collisioni `-colonly` non contano)."""
+    """Triangoli di tutte le mesh visibili (le collisioni `-colonly` e `-convcolonly` non contano)."""
     return sum(
         sum(len(p.vertices) - 2 for p in obj.data.polygons)
         for obj in bpy.data.objects
-        if obj.type == "MESH" and not obj.name.endswith("-colonly")
+        if obj.type == "MESH" and not obj.name.endswith("colonly")
     )
 
 

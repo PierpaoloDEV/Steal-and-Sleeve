@@ -36,6 +36,7 @@ Senza effetti, per confronto (la forma deve reggere anche così, è la qualità 
   |---|---|
   | Personaggio | ≤ 12.000 (LOD ~3.000 per la folla della Fiera) |
   | Mobile grande (scaffale, bancone, macchinario) | ≤ 4.000 |
+  | Veicolo di vendita col carico; mezzo del corriere; drone | ≤ 4.000 |
   | Nastro trasportatore (una cella, dritta o in curva) | ≤ 600: nel capannone ce ne sono centinaia |
   | Oggetto piccolo (bustina, box, chiave, granata) | ≤ 600 |
   | Telecamera; Aspiratore coi due bocchettoni; nascondiglio della chiave; vortice | ≤ 1.100; ≤ 1.800; ≤ 1.600; ≤ 2.000 |
@@ -177,7 +178,7 @@ Gli stili Fumetto, Pixel, Neon e Schizzo restano **filtri** sulla foto della cre
 Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visiva** (§12.6 dello SPEC): stessi nomi dei `Marker3D`, stesso ingombro, logica e test non si toccano. ✅ = c'è già un modello o una scena segnaposto da rifare nel nuovo stile.
 
 **Personaggi** (scheletro condiviso, faccia a shader)
-- definitivi (#137): commesso ✅ (dodici persone), il tuo commesso ✅, controllore ✅, agente immobiliare ✅, corriere ✅ (la bici e il motorino sono ancora segnaposto)
+- definitivi (#137): commesso ✅ (dodici persone), il tuo commesso ✅, controllore ✅, agente immobiliare ✅, corriere ✅; i suoi mezzi (#144): bicicletta ✅, motorino ✅
 - definitivi (#138): clienti ✅ (dodici persone su quattro corpi, più il Riccone e l'Influencer), membri della Banda ✅ (tre, più il Capobanda), incappucciati ✅, giocatore nelle Polaroid ✅
 - animazioni comuni fatte in #95: `idle`, `walk`, `phone`, `work` (cassa, scaffale), `surprise`, `shout` ("EHI!"), `grab` (colletto); la testa la gira il codice. Da aggiungere quando servono: spinge fuori, spacchetta al banco
 
@@ -199,7 +200,8 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 - definitivi (#145): Ferramenta Industriale ✅ di lamiera grecata grigia, col giallo da cantiere e le strisce di pericolo; insegna con ingranaggio e chiave inglese, dentro scaffalature pesanti e la parete degli attrezzi. Lampadine, vetri alti e chiarore sul marciapiede stanno sotto `Lamp`: la sera è l'unica accesa
 - definitivi (#145): Via delle fumetterie ✅, tutta scoppi e nuvolette: l'eroe mascherato sull'arco, copertine giganti appese, il retino a puntini sull'asfalto, le edicole e il murale a vignette in fondo; tende a strisce e insegne a nuvoletta sui negozi
 - definitivi (#145): Galleria coperta ✅, bordeaux e oro: portale con l'orologio e il rosone di vetri colorati, volta di vetro su archi d'oro, colonne, lampadari e marmo intarsiato; in fondo la piazza della Fiera ✅ col portico cieco sui muri
-- veicoli: pickup, furgone, camion, tir, elicottero, UFO, astronave; drone ✅ e drone cargo ✅
+- definitivi (#144): veicoli di vendita pickup ✅, furgone ✅, camion ✅, Tir ✅, elicottero ✅, UFO ✅, Astronave ✅; drone ✅ e drone cargo ✅
+- **come si legge la scala dei veicoli:** ognuno ha il suo colore e la sua sagoma. Il pickup è storto, celeste sbiadito e rattoppato; il furgone pulito, bianco e blu; il camion alto e arancione; il Tir rosso, cromato e lunghissimo; poi si vola, sempre più assurdi. Il carico sono scatoloni e confezioni interi, che compaiono uno alla volta: quanto è pieno si vede dal varco
 
 **Il tuo negozio**
 - definitivi (#142): facciata e locale `your_shop` ✅, novità dei livelli `home_neon_sign`, `home_luxury`, `home_boutique` ✅

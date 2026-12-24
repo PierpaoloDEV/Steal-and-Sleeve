@@ -219,6 +219,16 @@ Quattro script fanno più modelli ciascuno, una funzione per modello col nome de
 - **I nastri** hanno tre forme nello stesso file (`Straight`, `FromLeft`, `FromRight`) e il codice tiene quella giusta. La gomma la dipinge `belt_band.gdshader`: nei tratti dritti legge le UV (u di traverso, v lungo il percorso), nelle curve u dice solo da che parte si gira e il resto lo ricava dalla posizione.
 - **Quanto pesano:** `tools/backroom_bench/backroom_bench.tscn` misura i millisecondi di un capannone pieno. La scheda video rallenta il clock quando ha poco da fare, quindi i numeri di giorni diversi non si confrontano: fai girare prima e dopo **a turno**, più volte, e guarda la mediana.
 
+## Veicoli, mezzi del corriere e droni
+
+`models/vehicles.py` → un `.glb` per veicolo della scala (`pickup`, `van`, `truck`, `semi`, `helicopter`, `ufo`, `spaceship`); `models/courier_rides.py` → `courier_bike`, `courier_scooter`, `drone`, `cargo_drone`. I pezzi comuni (scocche, vetri, ruote, fari, scatoloni) stanno in `vehicle_kit.py`. Coi nomi in fondo si rifanno solo quelli. Il davanti è **+Y** (in Godot −Z), l'origine a terra; per i droni è il centro del corpo.
+
+- **La scena eredita dal `.glb`**: gli oggetti di Blender sono già i nodi che il codice cerca (`Wheel…`, `Rotor…`, `Crank`, `Cargo`), quindi non rinominarli. `Cab-convcolonly` e `Bed-convcolonly` diventano i due `StaticBody3D` che portano i comandi del garage.
+- **Quello che si muove** (ruote, eliche, portelli, sponde) è un oggetto a parte con l'origine sul perno: `part`.
+- **`hollow` toglie le facce che non si vedono**, per stare nei 4.000 triangoli. `V.LOW` dice quanto si può guardare da sotto: `ON_WHEELS` per chi sta a terra, `-1` per chi vola.
+- **Il carico** (`stack` o `cargo`) ha il materiale `cargo`. Il garage schiaccia `Bed/Cargo` in altezza quanto è pieno il veicolo; `cargo.gdshader` lo legge al contrario e fa comparire gli scatoloni interi, uno alla volta. Colore e turno stanno nella prima UV, la quota dal fondo nella seconda: li scrive `cargo`, non toccarli a mano.
+- **Il posto è contato:** nel garage stanno due gemelli affiancati, quindi larghezza ≤ 2,2 m, muso entro 2,7 m dall'origine (tranne il Tir) e coda entro 2,9 m. Bici e motorino hanno sella, pedali e manopole dove li cercano i segnaposto `Foot…` e `Grip…` della scena.
+
 ## Palazzine
 
 `models/palazzine.py` → `assets/models/palazzine.glb`: il kit delle palazzine che riempiono la strada (SPEC §3.1). Ogni pezzo è un oggetto, col numero di metri di facciata nel nome: `ground_<1-8>_<a|b>` (portone e finestre, o bottega chiusa), `storey_<1-8>_<a|b|c>` (persiane, balcone, fioriere), `roof_<1-8>_<pitched|flat>`, più `edge`, `dormer`, `chimney`. Non tutte le larghezze hanno tutte le varianti: i pezzi stretti non hanno balcone né bottega.
