@@ -336,9 +336,11 @@ def driveway():
     return s
 
 
+# Nella città tutto sta 12 m più a est. Le colline restano fuori dalle traverse e dalla piazza della Fiera (z da -121,5
+# a 165): lo controlla test/city/backdrop_test.gd.
 HILLS = [(236, -40, 52, 21, 46, "hill_near"), (246, 4, 44, 25, 58, "hill_near"), (268, 40, 60, 27, 56, "hill_far"), (228, 74, 46, 17, 42, "hill_near"), (292, -92, 70, 34, 64, "hill_far"),
-         (224, -104, 44, 15, 40, "hill_near"), (300, 110, 80, 32, 60, "hill_far"), (150, 170, 110, 26, 52, "hill_far"), (40, 190, 90, 22, 56, "hill_near"), (150, -170, 100, 28, 54, "hill_far"),
-         (30, -180, 110, 24, 60, "hill_near"), (-120, -70, 56, 24, 90, "hill_near"), (-150, 60, 60, 30, 110, "hill_far"), (-90, 150, 70, 20, 60, "hill_near")]
+         (224, -104, 44, 15, 40, "hill_near"), (300, 110, 80, 32, 60, "hill_far"), (150, 226, 120, 34, 56, "hill_far"), (40, 228, 104, 27, 58, "hill_near"), (150, -170, 100, 28, 54, "hill_far"),
+         (30, -186, 112, 25, 60, "hill_near"), (-120, -70, 56, 24, 90, "hill_near"), (-150, 60, 60, 30, 110, "hill_far"), (-90, 150, 70, 20, 60, "hill_near")]
 
 
 def backdrop():

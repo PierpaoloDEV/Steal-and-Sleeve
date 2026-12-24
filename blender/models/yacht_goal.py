@@ -329,7 +329,7 @@ def bay():
     for x, z, k, mat, ry in ((205, 34, 1.9, HULL, 20), (246, 60, 2.4, NAVY, -30), (238, -62, 2.2, HULL, 200), (290, 18, 3.0, RED, 10), (196, -44, 1.6, RED, 160)):
         sailboat(s, x, z, k, mat, ry)
     for x, z, rx, h, rz, mat in ((420, -140, 90, 34, 60, "hill_far"), (470, 90, 120, 42, 90, "hill_far"), (360, 210, 70, 26, 60, "hill_near"),
-                                 (-110, -90, 70, 26, 90, "hill_near"), (-150, 40, 60, 34, 110, "hill_far"), (-80, 150, 70, 22, 60, "hill_near"), (20, 200, 80, 26, 60, "hill_far"), (20, -190, 90, 26, 60, "hill_far")):
+                                 (-110, -90, 70, 26, 90, "hill_near"), (-150, 40, 60, 34, 110, "hill_far"), (-80, 150, 70, 22, 60, "hill_near"), (20, 231, 92, 30, 60, "hill_far"), (20, -190, 90, 26, 60, "hill_far")):
         s.dome(x, z, rx, h, rz, mat, 12)
     # le case bianche sulla costa
     for i, (x, z) in enumerate(((360, 188), (368, 200), (352, 206), (366, 214))):
