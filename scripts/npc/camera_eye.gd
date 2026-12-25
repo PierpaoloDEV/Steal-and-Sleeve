@@ -2,11 +2,11 @@ class_name CameraEye
 extends RefCounted
 ## Il ritmo e l'allarme di una telecamera (SPEC §4.4), senza nodi: gira 4 s verso destra, sta
 ## ferma 1,5 s, 4 s verso sinistra, ferma 1,5 s, sempre uguale. Con un cono di 40° copre 100°. Se
-## ti riprende mentre rubi fa "bip bip" per 0,8 s: se smetti in tempo non succede niente, se no
-## parte l'allarme. Niente sospetto: o vede o no.
+## ti riprende mentre rubi la lucina lampeggia per 0,8 s, in silenzio: se smetti in tempo non succede
+## niente, se no parte l'allarme. Niente sospetto: o vede o no.
 
-## Ha cominciato a riprenderti mentre rubi: "bip bip".
-signal beeped
+## Ha cominciato a riprenderti mentre rubi: la lucina lampeggia.
+signal warned
 ## Hai smesso in tempo.
 signal relented
 ## Non hai smesso: parte l'allarme.
@@ -20,7 +20,7 @@ const CONE_RANGE := 9.0
 const COVERAGE := 100.0
 ## Quanto gira per lato, in gradi.
 const SWING := (COVERAGE - CONE_ANGLE) / 2.0
-const BEEP_SECONDS := 0.8
+const WARN_SECONDS := 0.8
 
 var time := 0.0
 
@@ -35,20 +35,20 @@ func _init(start := 0.0) -> void:
 func update(delta: float, theft: bool) -> void:
 	time += delta
 	if not theft:
-		if is_beeping():
+		if is_warning():
 			_recording = 0.0
 			relented.emit()
 		return
-	if not is_beeping():
-		beeped.emit()
+	if not is_warning():
+		warned.emit()
 	_recording += delta
-	if _recording + 1e-6 >= BEEP_SECONDS:
+	if _recording + 1e-6 >= WARN_SECONDS:
 		_recording = 0.0
 		tripped.emit()
 
 
-## Se sta facendo "bip bip".
-func is_beeping() -> bool:
+## Se ti sta riprendendo e la lucina lampeggia.
+func is_warning() -> bool:
 	return _recording > 0.0
 
 

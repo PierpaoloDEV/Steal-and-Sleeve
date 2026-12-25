@@ -9,7 +9,7 @@ editor_description = "Una telecamera appesa al soffitto: l'origine è a terra so
 [node name="Mount" parent="." instance=ExtResource("1")]
 
 [node name="Head" type="Node3D" parent="."]
-editor_description = "La testa che gira: la muove il codice. Dentro Case c'è Light, le lucine rosse che lampeggiano mentre fa bip bip."
+editor_description = "La testa che gira: la muove il codice. Dentro Case c'è Light, le lucine rosse che lampeggiano mentre ti riprende."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 
 [node name="Case" parent="Head" instance=ExtResource("2")]

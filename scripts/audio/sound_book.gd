@@ -41,16 +41,14 @@ static func _fill() -> void:
 	# Commessi, controllori e telecamere: quello che serve per non farsi beccare.
 	add(&"clerk_step", K.CUE, _takes.bind("world/clerk_step", 6), {duck = D.LIGHT, copies = 4, semitones = 1.0, spread_db = 1.5})
 	add(&"guard_keys", K.CUE, _takes.bind("world/guard_keys", 4), {duck = D.LIGHT, copies = 3, semitones = 1.0, spread_db = 1.5, db = -3.0})
-	add(&"guard_whistle", K.CUE, WatchSounds.whistle, {duck = D.WARN, copies = 2})
-	add(&"camera_hum", K.CUE, WatchSounds.hum, {duck = D.LIGHT, copies = 4})
-	add(&"camera_beep", K.CUE, WatchSounds.beep, {duck = D.WARN, copies = 4})
+	add(&"guard_whistle", K.CUE, _takes.bind("world/guard_whistle", 3), {duck = D.WARN, copies = 2, semitones = 0.5})
 	add(&"alarm", K.CUE, _file.bind("world/alarm_loop"), {duck = D.ALARM, copies = 2})
-	add(&"closing_bell", K.CUE, WatchSounds.shop_bell, {duck = D.WARN})
+	add(&"closing_bell", K.CUE, _file.bind("flat/closing_bell"), {duck = D.WARN})
 	# Granata e aspiratore.
 	add(&"grenade_tick", K.CUE, GrenadeSounds.tick, {duck = D.LIGHT})
 	add(&"grenade_wind", K.EFFECT, GrenadeSounds.wind, {copies = 2})
 	add(&"grenade_pop", K.EFFECT, GrenadeSounds.pop)
-	add(&"siren", K.CUE, GrenadeSounds.siren, {duck = D.ALARM, copies = 2})
+	add(&"siren", K.CUE, _file.bind("world/siren_loop"), {duck = D.ALARM, copies = 2})
 	add(&"vacuum", K.VACUUM, _file.bind("flat/vacuum_loop"), {duck = D.VACUUM})
 	# Corriere.
 	add(&"courier_bell", K.EFFECT, CourierSounds.bell, {copies = 3})

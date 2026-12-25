@@ -200,12 +200,12 @@ func test_a_camera_sees_nine_meters_with_a_blind_spot_below() -> void:
 	assert_bool(camera.sees(_player)).is_false()
 
 
-func test_stopping_during_the_beeps_is_free() -> void:
+func test_stopping_while_the_light_blinks_is_free() -> void:
 	await _open(4)
 	var camera := _shop.cameras[0]
 	await _put_player(_in_front_of(camera), true)
 	_pass(0.6, [camera])
-	assert_bool(camera.eye.is_beeping()).is_true()
+	assert_bool(camera.eye.is_warning()).is_true()
 	_player.picking = false
 	_pass(1.0, [camera])
 	assert_object(_shop.alarm_clerk).is_null()

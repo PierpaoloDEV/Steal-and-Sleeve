@@ -5,7 +5,7 @@ extends Control
 ## `EventBus.sound_heard` e `EventBus.voice_heard`: un suono nuovo si aggiunge emettendo uno dei due
 ## quando parte, e mettendo la sua chiave in `ORDER` se deve passare avanti agli altri.
 ## Dice solo quello che sentiresti: un suono troppo lontano non si scrive, uno che si ripete da solo
-## (il ronzio, l'allarme) resta finché suona. Non è un indicatore "ti vedono" (§4.1).
+## (l'allarme, la sirena) resta finché suona. Non è un indicatore "ti vedono" (§4.1).
 
 ## Quanto resta una riga di un suono breve, e di una voce.
 const SOUND_SECONDS := 1.5
@@ -19,8 +19,8 @@ const RIGHT := "▶"
 const BEHIND := "▼"
 const LEFT := "◀"
 ## Se le righe sono troppe restano queste, dalla più importante; poi le voci.
-const ORDER: Array[String] = ["CAPTION_SIREN", "CAPTION_ALARM", "CAPTION_BEEP", "CAPTION_GASP",
-		"CAPTION_KEYS", "CAPTION_RICH", "CAPTION_INFLUENCER", "CAPTION_STEPS", "CAPTION_HUM"]
+const ORDER: Array[String] = ["CAPTION_SIREN", "CAPTION_ALARM", "CAPTION_GASP",
+		"CAPTION_KEYS", "CAPTION_RICH", "CAPTION_INFLUENCER", "CAPTION_STEPS"]
 
 
 ## Un suono che si sta sentendo.

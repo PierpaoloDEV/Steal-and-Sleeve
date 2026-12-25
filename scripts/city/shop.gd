@@ -222,12 +222,12 @@ func sees_theft(player: Player) -> bool:
 	return player.is_stealing() or not run.unpaid_boxes(index).is_empty()
 
 
-## Se qualcuno ti sta beccando adesso: un commesso o un controllore ti ha visto, una telecamera fa
-## "bip bip" o suona l'allarme. L'Aspiratore si abbassa, così si sente (§3.8 A).
+## Se qualcuno ti sta beccando adesso: un commesso o un controllore ti ha visto, una telecamera ti
+## riprende o suona l'allarme. L'Aspiratore si abbassa, così si sente (§3.8 A).
 func is_onto_you() -> bool:
 	return alarm_clerk != null or _catch_left > 0.0 \
 			or staff().any(func(c: Clerk) -> bool: return c.brain.is_alarmed()) \
-			or cameras.any(func(c: SecurityCamera) -> bool: return c.eye.is_beeping())
+			or cameras.any(func(c: SecurityCamera) -> bool: return c.eye.is_warning())
 
 
 ## Aspira la prossima bustina (o il prossimo box) nel cono davanti a `player` (§3.8 A): la più
