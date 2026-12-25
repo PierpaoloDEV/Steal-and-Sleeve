@@ -28,6 +28,10 @@ Nessun file per ora.
 | `assets/audio/flat/tear.wav` | da confermare | — | da confermare | con #57 | strappo della bustina (`BenchSounds`) | il codice la dice "registrazione vera" ma non chi l'ha fatta: **da chiarire prima di pubblicare** |
 | `assets/audio/voices/ah.wav`, `mh.wav`, `talk.wav` | Flynn413 | [Talk_Default_High01](https://freesound.org/people/Flynn413/sounds/618161/) | CC0 1.0 | 2026-12-24 | voci di tutti i personaggi (`Babble`) | primi tre pezzi del file, in mono e allo stesso volume |
 | `assets/audio/voices/ehi.wav` | Flynn413 | [Talk_Fear_High02](https://freesound.org/people/Flynn413/sounds/618173/) | CC0 1.0 | 2026-12-24 | "EHI!" e "FUORI!" di commessi e controllori (`Babble`) | secondo pezzo del file, in mono e allo stesso volume |
+| `assets/audio/world/clerk_step_1.wav` … `_6.wav` | Red Library (USC, Craig Smith) | [R10-05 Footsteps on Hard Tile Floor](https://archive.org/details/Red_Library_Footsteps_1) | CC0 1.0 | 2026-12-25 | passi dei commessi (`clerk_step`) | sei passi tagliati dal file |
+| `assets/audio/world/guard_keys_1.wav` … `_4.wav` | Red Library (USC, Craig Smith) | [R15-81 Metal Clanking Coins](https://archive.org/details/Red_Library_Foley_Props_1) | CC0 1.0 | 2026-12-25 | chiavi del controllore (`guard_keys`) | monetine rese più acute |
+| `assets/audio/flat/vacuum_loop.wav` | Red Library (USC, Craig Smith) | [R16-47 Vacuum Running Closer](https://archive.org/details/Red_Library_Machines_1) | CC0 1.0 | 2026-12-25 | motore dell'aspiratore (`vacuum`) | reso più acuto, con meno forza attorno ai "bip" delle telecamere |
+| `assets/audio/world/alarm_loop.wav` | Red Library (USC, Craig Smith) | [R20-21 Telephone Rings - Metal Bell](https://archive.org/details/Red_Library_Communications) | CC0 1.0 | 2026-12-25 | allarme dei negozi (`alarm`) | due squilli tagliati dal file, resi più acuti |
 
 ## Caratteri
 

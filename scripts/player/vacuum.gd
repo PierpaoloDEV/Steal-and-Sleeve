@@ -13,7 +13,7 @@ const CONE_ANGLE := 60.0
 const RETRY_SECONDS := 0.08
 ## Il motore a pieno regime e senza silenziatore; il silenziatore lo abbassa di altrettanto quanto
 ## abbassa il rumore. `DUCK_DB` è quanto scende mentre qualcuno ti sta beccando.
-const MOTOR_DB := -16.0
+const MOTOR_DB := -19.0
 const DUCK_DB := -10.0
 ## Quanto in fretta il motore prende giri, si abbassa e torna su.
 const REV_SPEED := 5.0
@@ -22,8 +22,6 @@ const UNDUCK_SPEED := 12.0
 ## A sacco pieno il motore si strozza.
 const CHOKED_PITCH := 0.75
 const SHAKE := 0.003
-
-static var _motor_sound: AudioStreamWAV
 
 var _on := false
 ## Interrotto (flagrante, scena): per riaccenderlo il tasto va mollato e ripremuto.
@@ -131,37 +129,3 @@ func _refresh() -> void:
 ## Il volume del motore a pieno regime col rumore `p_noise` (`Perks.vacuum_noise`).
 static func motor_db(p_noise: float) -> float:
 	return MOTOR_DB + linear_to_db(p_noise / Balance.shared().vacuum_noises[0])
-
-
-## Il motore: un ronzio con del soffio, quasi tutto sotto i 700 Hz, per lasciare liberi i "bip bip"
-## (1760 Hz). Un secondo che si ripete, fatto qui finché non arrivano i suoni veri.
-static func motor_sound() -> AudioStreamWAV:
-	if _motor_sound != null:
-		return _motor_sound
-	var rate := WatchSounds.RATE
-	var dice := RandomNumberGenerator.new()
-	dice.seed = 76
-	var hiss := PackedFloat32Array()
-	for i in rate:
-		hiss.append(dice.randf_range(-1.0, 1.0))
-	var data := PackedByteArray()
-	data.resize(rate * 2)
-	var low := 0.0
-	var lower := 0.0
-	# Il filtro parte già a regime, così la fine si attacca all'inizio senza stacco.
-	for i in range(-1000, rate):
-		low += (hiss[posmod(i, rate)] - low) * 0.12
-		lower += (low - lower) * 0.2
-		if i < 0:
-			continue
-		var t := float(i) / rate
-		var wave := lower * 1.2 + sin(TAU * 110.0 * t) * 0.2 + sin(TAU * 220.0 * t) * 0.1 \
-				+ sin(TAU * 330.0 * t) * 0.06
-		data.encode_s16(i * 2, int(clampf(wave * (0.85 + 0.15 * sin(TAU * 14.0 * t)), -1.0, 1.0) * 30000.0))
-	_motor_sound = AudioStreamWAV.new()
-	_motor_sound.format = AudioStreamWAV.FORMAT_16_BITS
-	_motor_sound.mix_rate = rate
-	_motor_sound.data = data
-	_motor_sound.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	_motor_sound.loop_end = rate
-	return _motor_sound
