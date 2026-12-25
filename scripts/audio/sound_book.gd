@@ -45,15 +45,15 @@ static func _fill() -> void:
 	add(&"alarm", K.CUE, _file.bind("world/alarm_loop"), {duck = D.ALARM, copies = 2})
 	add(&"closing_bell", K.CUE, _file.bind("flat/closing_bell"), {duck = D.WARN})
 	# Granata e aspiratore.
-	add(&"grenade_tick", K.CUE, GrenadeSounds.tick, {duck = D.LIGHT})
-	add(&"grenade_wind", K.EFFECT, GrenadeSounds.wind, {copies = 2})
-	add(&"grenade_pop", K.EFFECT, GrenadeSounds.pop)
+	add(&"grenade_tick", K.CUE, _takes.bind("world/grenade_tick", 6), {duck = D.LIGHT})
+	add(&"grenade_wind", K.EFFECT, _file.bind("world/grenade_wind_loop"), {copies = 2, db = -4.0})
+	add(&"grenade_pop", K.EFFECT, _takes.bind("world/grenade_pop", 3), {semitones = 0.5})
 	add(&"siren", K.CUE, _file.bind("world/siren_loop"), {duck = D.ALARM, copies = 2})
 	add(&"vacuum", K.VACUUM, _file.bind("flat/vacuum_loop"), {duck = D.VACUUM})
 	# Corriere.
-	add(&"courier_bell", K.EFFECT, CourierSounds.bell, {copies = 3})
-	add(&"courier_horn", K.EFFECT, CourierSounds.horn, {copies = 3})
-	add(&"courier_engine", K.AMBIENCE, CourierSounds.engine, {copies = 3, db = -8.0})
+	add(&"courier_bell", K.EFFECT, _takes.bind("world/courier_bell", 3), {copies = 3, semitones = 0.5, spread_db = 1.0})
+	add(&"courier_horn", K.EFFECT, _takes.bind("world/courier_horn", 2), {copies = 3, semitones = 0.5, spread_db = 1.0})
+	add(&"courier_engine", K.AMBIENCE, _file.bind("world/courier_engine_loop"), {copies = 3, db = -14.0})
 	# Le voci (`Babble`). Quelle che dicono cosa sta per succedere abbassano il resto; il borbottio no, e
 	# non ha limite: chi tace romperebbe la conversazione.
 	add(&"voice_ah", K.VOICE, _voice.bind("ah"), {duck = D.WARN, semitones = 0.7, spread_db = 1.0})

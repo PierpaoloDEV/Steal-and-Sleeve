@@ -18,6 +18,8 @@ const MAX_FLIGHT := 1.2
 ## La saracinesca scende piano fin qui, poi negli ultimi istanti cade di colpo.
 const SLOW_DROP := 0.6
 const SLAM_SECONDS := 0.25
+## Di quanto si alza il ticchettio, dal lancio allo scatto: 0.5 è una volta e mezza più acuto.
+const TICK_RISE := 0.5
 ## Quanto trema la vista accanto al vortice, in metri.
 const SHAKE := 0.012
 
@@ -132,9 +134,10 @@ func _fly() -> void:
 	_ball.global_position = _path[i].lerp(_path[mini(i + 1, _path.size() - 1)], along - i)
 	_ball.rotation = Vector3(_time * 7.0, _time * 4.0, 0)
 	if _time >= _next_tick:
-		# Sempre più in fretta.
+		# Sempre più in fretta, e sempre più acuto.
 		_next_tick += lerpf(0.28, 0.06, _time / FUSE_SECONDS)
 		(_tick.get_parent() as Node3D).global_position = _ball.global_position
+		_tick.pitch_scale = 1.0 + TICK_RISE * minf(1.0, _time / FUSE_SECONDS)
 		Audio.play(_tick)
 
 
