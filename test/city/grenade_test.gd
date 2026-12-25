@@ -402,3 +402,15 @@ func test_with_press_once_a_tap_aims_and_another_throws() -> void:
 	Settings.path = old_path
 	assert_bool(aiming).is_true()
 	assert_bool(_shop.grenade.is_busy()).is_true()
+
+
+func test_the_ticking_rises_until_it_goes_off() -> void:
+	await _open(1)
+	await _middle()
+	var here := _shop.to_global(Vector3(0, 0.5, 0))
+	assert_bool(_shop.grenade.throw_along(PackedVector3Array([here, here]), 0.1, _player)).is_true()
+	var tick := _shop.grenade.get_node("Sounds/Tick") as AudioStreamPlayer3D
+	_pass(STEP * 2.0)
+	assert_float(tick.pitch_scale).is_less(1.05)
+	_pass(ShopGrenade.FUSE_SECONDS - STEP * 6.0)
+	assert_float(tick.pitch_scale).is_greater(1.4)

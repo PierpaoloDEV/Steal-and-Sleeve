@@ -35,6 +35,12 @@ Nessun file per ora.
 | `assets/audio/flat/closing_bell.wav` | Red Library (USC, Craig Smith) | [R04-40 Department Store Chimes](https://archive.org/details/Red_Library_Bells_Horns_Whistles) | CC0 1.0 | 2026-12-25 | campanella di chiusura (`closing_bell`) | tre rintocchi tagliati dal file, resi più acuti |
 | `assets/audio/world/siren_loop.wav` | Red Library (USC, Craig Smith) | [R18-45 European Siren](https://archive.org/details/Red_Library_Sirens) | CC0 1.0 | 2026-12-25 | sirena della granata (`siren`) | due "ni-no" tagliati dal file, resi un po' più lenti e gravi |
 | `assets/audio/world/alarm_loop.wav` | Red Library (USC, Craig Smith) | [R20-21 Telephone Rings - Metal Bell](https://archive.org/details/Red_Library_Communications) | CC0 1.0 | 2026-12-25 | allarme dei negozi (`alarm`) | due squilli tagliati dal file, resi più acuti |
+| `assets/audio/world/grenade_tick_1.wav` … `_6.wav` | Red Library (USC, Craig Smith) | [R20-16 Mechanical Clock Tick-Tocks](https://archive.org/details/Red_Library_Machines_2) | CC0 1.0 | 2026-12-25 | ticchettio della granata (`grenade_tick`) | sei ticchettii tagliati dal file, resi più acuti |
+| `assets/audio/world/grenade_wind_loop.wav` | Red Library (USC, Craig Smith) | [R21-38 Good Mechanical Wind](https://archive.org/details/Red_Library_Nature_Wind) | CC0 1.0 | 2026-12-25 | risucchio della granata (`grenade_wind`) | reso più acuto |
+| `assets/audio/world/grenade_pop_1.wav` … `_3.wav` | Red Library (USC, Craig Smith) | [R30-41 Pull Corks Out of Bottle](https://archive.org/details/Red_Library_Foley_Props_5) | CC0 1.0 | 2026-12-25 | vortice che si chiude (`grenade_pop`) | tre tappi tagliati dal file, resi più gravi |
+| `assets/audio/world/courier_bell_1.wav` … `_3.wav` | Red Library (USC, Craig Smith) | [R04-61 Bicycle Bell](https://archive.org/details/Red_Library_Bells_Horns_Whistles) | CC0 1.0 | 2026-12-25 | campanello del corriere (`courier_bell`) | tre scampanellate tagliate dal file |
+| `assets/audio/world/courier_horn_1.wav`, `_2.wav` | Red Library (USC, Craig Smith) | [R12-45 Car Horn Beeps](https://archive.org/details/Red_Library_Bells_Horns_Whistles) | CC0 1.0 | 2026-12-25 | clacson del corriere (`courier_horn`) | due colpi di clacson, resi più acuti |
+| `assets/audio/world/courier_engine_loop.wav` | Red Library (USC, Craig Smith) | [R16-55 Outdoor Small Gas Engine](https://archive.org/details/Red_Library_Machines_1) | CC0 1.0 | 2026-12-25 | motorino del corriere (`courier_engine`) | reso più veloce e acuto |
 
 ## Caratteri
 
