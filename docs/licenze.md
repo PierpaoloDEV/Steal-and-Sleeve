@@ -25,7 +25,7 @@ Nessun file per ora.
 
 | Nome | Autore | Pagina | Licenza | Scaricato | Dove si usa | Note |
 |---|---|---|---|---|---|---|
-| `assets/audio/flat/tear.wav` | da confermare | — | da confermare | con #57 | strappo della bustina (`BenchSounds`) | il codice la dice "registrazione vera" ma non chi l'ha fatta: **da chiarire prima di pubblicare** |
+| `assets/audio/flat/tear.wav` | noi (registrazione propria) | — | nostra | con #57 | strappo della bustina (`BenchSounds`) | confermato da Domenico il 2026-12-25; si tiene questo |
 | `assets/audio/voices/ah.wav`, `mh.wav`, `talk.wav` | Flynn413 | [Talk_Default_High01](https://freesound.org/people/Flynn413/sounds/618161/) | CC0 1.0 | 2026-12-24 | voci di tutti i personaggi (`Babble`) | primi tre pezzi del file, in mono e allo stesso volume |
 | `assets/audio/voices/ehi.wav` | Flynn413 | [Talk_Fear_High02](https://freesound.org/people/Flynn413/sounds/618173/) | CC0 1.0 | 2026-12-24 | "EHI!" e "FUORI!" di commessi e controllori (`Babble`) | secondo pezzo del file, in mono e allo stesso volume |
 | `assets/audio/world/clerk_step_1.wav` … `_6.wav` | Red Library (USC, Craig Smith) | [R10-05 Footsteps on Hard Tile Floor](https://archive.org/details/Red_Library_Footsteps_1) | CC0 1.0 | 2026-12-25 | passi dei commessi (`clerk_step`) | sei passi tagliati dal file |
