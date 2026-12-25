@@ -76,8 +76,8 @@ func test_every_sound_goes_on_a_bus_that_exists() -> void:
 		assert_str(AudioServer.get_bus_send(AudioServer.get_bus_index(bus[0]))).is_equal(bus[1])
 
 
-## Con aspiratore, fondo e musica accesi, allarme e "bip bip" stanno sopra a tutti.
-func test_cameras_are_heard_over_everything(id: String, test_parameters := [["alarm"], ["camera_beep"]]) -> void:
+## Con aspiratore, fondo e musica accesi, l'allarme sta sopra a tutti.
+func test_the_alarm_is_heard_over_everything() -> void:
 	Audio.play(Audio.flat(_root, "Music", LOUD))
 	Audio.play(Audio.flat(_root, "Floor", FLOOR))
 	var motor := Audio.flat(_root, "Motor", &"vacuum")
@@ -85,14 +85,14 @@ func test_cameras_are_heard_over_everything(id: String, test_parameters := [["al
 	Audio.play(motor)
 	await _wait(0.3)
 	# Alla distanza massima da cui una telecamera ti riprende.
-	Audio.play(_at(id, CameraEye.CONE_RANGE))
+	Audio.play(_at("alarm", CameraEye.CONE_RANGE))
 	await _wait(0.25)
 	var levels := {}
 	for i in 8:
 		for bus: StringName in [&"Cues", &"Vacuum", &"Ambience", &"MusicDuck"]:
 			levels[bus] = maxf(levels.get(bus, -200.0), await _loudest(bus, 0.015))
 	for bus: StringName in [&"Vacuum", &"Ambience", &"MusicDuck"]:
-		assert_float(levels[bus]).override_failure_message("%s copre %s: %s" % [bus, id, levels]) \
+		assert_float(levels[bus]).override_failure_message("%s copre l'allarme: %s" % [bus, levels]) \
 				.is_less(levels[&"Cues"])
 
 

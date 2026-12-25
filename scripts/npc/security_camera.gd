@@ -2,19 +2,18 @@ class_name SecurityCamera
 extends Node3D
 ## Una telecamera del negozio (SPEC §4.4), appesa al soffitto: gira sempre con lo stesso ritmo
 ## (`CameraEye`) e guarda con un cono di 40° lungo 9 m, che scaffali e muri fermano; sotto di lei
-## c'è un punto cieco. Si nota dalla lucina rossa e dal ronzio. Non ti becca lei: se non smetti
-## entro il "bip bip" chiede l'allarme al negozio, che manda il commesso più vicino.
+## c'è un punto cieco. Si nota dalla lucina rossa, e l'unico suono che fa è l'allarme. Non ti
+## becca lei: se non smetti mentre la lucina lampeggia chiede l'allarme al negozio, che manda il
+## commesso più vicino.
 ## Il suo cono si vede solo con gli Occhiali di livello 3 (§9.1.3).
 
 const CAMERA_SCENE := preload("res://scenes/city/visual/security_camera.tscn")
 ## Il punto cieco: più vicino di così, in orizzontale, non ti vede.
 const BLIND_SPOT := 1.5
-## Quante volte al secondo lampeggia la lucina durante il "bip bip" e l'allarme.
+## Quante volte al secondo lampeggia la lucina mentre ti riprende e durante l'allarme.
 const BLINKS_PER_SECOND := 6.0
 ## Con "riduci i lampi" (§10.2): sotto i 3 lampi al secondo.
 const CALM_BLINKS_PER_SECOND := 1.5
-const HUM_HEARD_FROM := 7.0
-const BEEP_HEARD_FROM := 25.0
 const ALARM_HEARD_FROM := 60.0
 
 var eye: CameraEye
@@ -24,8 +23,6 @@ var cone_view: ConeView
 var _shop: Shop
 var _head: Node3D
 var _light: Node3D
-var _hum: AudioStreamPlayer3D
-var _beep: AudioStreamPlayer3D
 var _alarm: AudioStreamPlayer3D
 var _ringing := false
 
@@ -53,16 +50,8 @@ func setup(shop: Shop, start := 0.0) -> void:
 	cone_view = ConeView.new()
 	cone_view.name = "ConeView"
 	add_child(cone_view)
-	_hum = Audio.speaker(self, "Hum", &"camera_hum", HUM_HEARD_FROM)
-	_beep = Audio.speaker(self, "Beep", &"camera_beep", BEEP_HEARD_FROM)
 	_alarm = Audio.speaker(self, "Alarm", &"alarm", ALARM_HEARD_FROM)
-	eye.beeped.connect(func() -> void:
-		Audio.play(_beep)
-		EventBus.sound_heard.emit("CAPTION_BEEP", _beep, BEEP_HEARD_FROM))
-	eye.relented.connect(func() -> void: Audio.stop(_beep))
-	eye.tripped.connect(func() -> void:
-		Audio.stop(_beep)
-		_shop.start_alarm(self))
+	eye.tripped.connect(func() -> void: _shop.start_alarm(self))
 	_turn()
 
 
@@ -111,14 +100,8 @@ func _physics_process(delta: float) -> void:
 	var theft := inside and _shop.alarm_clerk == null and _shop.sees_theft(player) and sees(player)
 	eye.update(delta, theft)
 	_turn()
-	_light.visible = not (eye.is_beeping() or _ringing) \
+	_light.visible = not (eye.is_warning() or _ringing) \
 			or fmod(eye.time * _blinks(), 1.0) < 0.5
-	if inside != Audio.is_on(_hum):
-		if inside:
-			Audio.play(_hum)
-			EventBus.sound_heard.emit("CAPTION_HUM", _hum, HUM_HEARD_FROM)
-		else:
-			Audio.stop(_hum)
 	var shown := player != null and player.glasses_on \
 			and Perks.glasses(_shop.run) >= Perks.GLASSES_FOR_GUARDS
 	cone_view.visible = shown

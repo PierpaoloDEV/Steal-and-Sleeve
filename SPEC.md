@@ -365,7 +365,7 @@ Rubando una bustina alla volta si arriva a qualche decina di bustine al giorno. 
 - **I box** (Bocchettone largo) si aspirano solo dalle vetrinette già aperte e stanno solo nel sacco, non nelle tasche: lì non sono "in mano", quindi non rallentano e nessuno te li toglie.
 - **La capienza dell'aspiratore si somma alle tasche**, che si riempiono per prime: quando è pieno devi svuotarlo nello Scivolo o darlo a Corriere/Droni, come le tasche.
 - **È rumoroso:** mentre aspiri, il sospetto degli osservatori che ti hanno in periferia sale **3 volte più in fretta**. Se un commesso o un controllore ti vede direttamente mentre aspiri è un flagrante: prendi 1 richiamo (§4.3), ma le bustine già aspirate restano tue.
-- Il motore ha un suono basso, sotto i "bip bip" delle telecamere (§4.4), che devono restare sempre udibili; si abbassa ancora quando qualcuno ti sta beccando.
+- Il motore ha un suono basso, sotto l'allarme delle telecamere (§4.4), che deve restare sempre udibile; si abbassa ancora quando qualcuno ti sta beccando.
 
 | Potenziamento | Livelli | Costo indicativo |
 |---|---|---|
@@ -531,9 +531,9 @@ Il commesso lavora e ogni tanto guarda; il controllore **guarda sempre**. Punisc
 
 #### Le telecamere
 - **Movimento:** 4 s verso destra, 1,5 s ferma, 4 s verso sinistra, 1,5 s ferma, sempre con lo stesso ritmo. Copre 100° con un cono di 40° lungo 9 m. Scaffali e muri la bloccano, le persone no (guarda dal soffitto), e sotto di lei c'è un punto cieco di 1,5 m.
-- **Si nota** dalla lucina rossa e da un leggero ronzio. Niente periferia e niente sospetto: o vede o no.
+- **Si nota** dalla lucina rossa: è muta, l'unico suono che fa è l'allarme. Niente periferia e niente sospetto: o vede o no.
 - **Non ti becca lei: fa scattare l'allarme.**
-  1. Se ti riprende mentre rubi, o con un box rubato in mano, lampeggia e fa "bip bip" per **0,8 s**: se smetti in tempo non succede niente.
+  1. Se ti riprende mentre rubi, o con un box rubato in mano, la lucina lampeggia per **0,8 s**, senza suoni: se smetti in tempo non succede niente.
   2. Altrimenti parte l'**allarme** e il **commesso più vicino ti corre incontro**, lasciando il suo posto. Corre a ~5,5 m/s: un po' più di te in ciabatte (~5 m/s), meno di te già con le scarpe da ginnastica.
   3. Se ti raggiunge prendi **1 richiamo** e l'allarme finisce. Il box rubato che hai in mano torna sullo scaffale; le bustine in tasca e nel sacco restano tue.
   4. Se esci dal negozio prima, niente richiamo e puoi rientrare subito: l'allarme finisce.
@@ -1799,7 +1799,7 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 - Pulsanti del tablet: ✓ su quelli che si possono premere, oltre al verde (§9.0). L'ora dopo la campanella ha un "!" oltre al rosso.
 
 **Opzioni di accessibilità**
-- **Sottotitoli dei suoni** (spenti di default): una riga breve con la direzione, es. "◀ passi", "▲ Ah!", solo per i suoni che servono a giocare: passi, "Ah!" della grazia, ronzio delle telecamere, chiavi del controllore, "bip bip" e allarme, sirena, arrivo del Riccone e dell'Influencer. Non è un indicatore "ti vedono": dice solo quello che sentiresti.
+- **Sottotitoli dei suoni** (spenti di default): una riga breve con la direzione, es. "◀ passi", "▲ Ah!", solo per i suoni che servono a giocare: passi, "Ah!" della grazia, chiavi del controllore, allarme, sirena, arrivo del Riccone e dell'Influencer. Non è un indicatore "ti vedono": dice solo quello che sentiresti.
 - **Sottotitoli delle voci**, opzione separata.
 - **Premi una volta invece di tenere premuto**, per ognuna di queste azioni: rubare, aspiratore, raffica, stendere nastri, scatto, accovacciarsi, mirare la granata, saltare le scene. Ognuna ha la sua voce. Nel furto, con l'opzione attiva, la grazia di 0,4 s (§4.1) si sfrutta premendo di nuovo per fermarsi.
 - Oscillazione della testa camminando: sì/no.
@@ -1831,7 +1831,7 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 - **Musica royalty-free** con licenza commerciale nella prima versione; l'elenco dei brani e di dove si usano sta in `docs/licenze.md`, così si possono sostituire senza toccare il gioco.
 
 **Chi si sente sopra chi** (dall'alto in basso):
-1. **Suoni che servono a giocare**, tutti in 3D dalla loro posizione: passi, "Ah!" della grazia, ronzio e "bip bip" delle telecamere, chiavi del controllore, allarme, sirena. Quando suonano, il resto si abbassa.
+1. **Suoni che servono a giocare**, tutti in 3D dalla loro posizione: passi, "Ah!" della grazia, chiavi del controllore, allarme, sirena. Quando suonano, il resto si abbassa.
 2. Aspiratore (§3.8), sempre sotto le telecamere.
 3. Rumori di fondo.
 4. Musica, che scende quasi a zero durante allarme e sirena.

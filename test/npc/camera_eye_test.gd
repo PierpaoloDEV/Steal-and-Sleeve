@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Il ritmo e il "bip bip" della telecamera (SPEC §4.4), senza scene.
+## Il ritmo e l'avviso della telecamera (SPEC §4.4), senza scene.
 
 const STEP := 0.05
 
@@ -19,17 +19,17 @@ func test_it_sweeps_right_holds_sweeps_left_and_holds() -> void:
 func test_stopping_in_time_does_nothing() -> void:
 	var eye := CameraEye.new()
 	var heard: Array[String] = []
-	eye.beeped.connect(func() -> void: heard.append("bip"))
+	eye.warned.connect(func() -> void: heard.append("avviso"))
 	eye.relented.connect(func() -> void: heard.append("ok"))
 	eye.tripped.connect(func() -> void: heard.append("allarme"))
 	for i in 14:
 		eye.update(STEP, true)
-	assert_bool(eye.is_beeping()).is_true()
+	assert_bool(eye.is_warning()).is_true()
 	eye.update(STEP, false)
 	# Ricominciare riparte da zero: i secondi non si sommano.
 	for i in 14:
 		eye.update(STEP, true)
-	assert_array(heard).is_equal(["bip", "ok", "bip"])
+	assert_array(heard).is_equal(["avviso", "ok", "avviso"])
 
 
 func test_going_on_for_long_trips_the_alarm() -> void:

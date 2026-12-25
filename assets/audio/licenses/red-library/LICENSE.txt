@@ -3,9 +3,11 @@ Licenza indicata sulla pagina di ogni raccolta: CC0 1.0 Universal
 https://creativecommons.org/publicdomain/zero/1.0/
 
 Raccolte usate:
+- Bells, Horns and Whistles: https://archive.org/details/Red_Library_Bells_Horns_Whistles
 - Communications: https://archive.org/details/Red_Library_Communications
 - Footsteps 1: https://archive.org/details/Red_Library_Footsteps_1
 - Foley Props 1: https://archive.org/details/Red_Library_Foley_Props_1
 - Machines 1: https://archive.org/details/Red_Library_Machines_1
+- Sirens: https://archive.org/details/Red_Library_Sirens
 
 Licenza controllata e file scaricati il 2026-12-25.

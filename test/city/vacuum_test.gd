@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 ## L'Aspiratore nel negozio (SPEC §3.8 A): cono, raggio e ritmo, rumore in periferia, flagrante e
-## motore sotto i suoni delle telecamere. Chi sorveglia lo fa avanzare il test, passo per passo.
+## motore sotto l'allarme delle telecamere. Chi sorveglia lo fa avanzare il test, passo per passo.
 
 const SHOP_SCENE := preload("res://scenes/city/shop.tscn")
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
@@ -257,10 +257,9 @@ func test_the_engine_stays_under_the_cameras() -> void:
 	var camera := _shop.cameras[0]
 	var engine := _peak(SoundBook.stream(&"vacuum")) * db_to_linear(Vacuum.motor_db(Balance.shared().vacuum_noises[0]))
 	# Il più lontano possibile dalla telecamera che ti riprende.
-	var beep := _heard(camera.get_node("Beep"), CameraEye.CONE_RANGE)
 	var alarm := _heard(camera.get_node("Alarm"), CameraEye.CONE_RANGE)
-	assert_float(engine).is_less(beep)
-	assert_float(engine * db_to_linear(Vacuum.DUCK_DB)).is_less(minf(beep, alarm) * 0.7)
+	assert_float(engine).is_less(alarm)
+	assert_float(engine * db_to_linear(Vacuum.DUCK_DB)).is_less(alarm * 0.7)
 	assert_float(Vacuum.motor_db(1.5)).is_less(Vacuum.motor_db(3.0))
 
 
