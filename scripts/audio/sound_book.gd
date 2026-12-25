@@ -39,19 +39,19 @@ static func _fill() -> void:
 	const K = SoundSpec.Kind
 	const D = SoundSpec.Duck
 	# Commessi, controllori e telecamere: quello che serve per non farsi beccare.
-	add(&"clerk_step", K.CUE, WatchSounds.step, {duck = D.LIGHT, copies = 4, semitones = 1.5, spread_db = 1.5})
-	add(&"guard_keys", K.CUE, WatchSounds.keys, {duck = D.LIGHT, copies = 3, semitones = 1.0, spread_db = 1.5})
+	add(&"clerk_step", K.CUE, _takes.bind("world/clerk_step", 6), {duck = D.LIGHT, copies = 4, semitones = 1.0, spread_db = 1.5})
+	add(&"guard_keys", K.CUE, _takes.bind("world/guard_keys", 4), {duck = D.LIGHT, copies = 3, semitones = 1.0, spread_db = 1.5, db = -3.0})
 	add(&"guard_whistle", K.CUE, WatchSounds.whistle, {duck = D.WARN, copies = 2})
 	add(&"camera_hum", K.CUE, WatchSounds.hum, {duck = D.LIGHT, copies = 4})
 	add(&"camera_beep", K.CUE, WatchSounds.beep, {duck = D.WARN, copies = 4})
-	add(&"alarm", K.CUE, WatchSounds.alarm, {duck = D.ALARM, copies = 2})
+	add(&"alarm", K.CUE, _file.bind("world/alarm_loop"), {duck = D.ALARM, copies = 2})
 	add(&"closing_bell", K.CUE, WatchSounds.shop_bell, {duck = D.WARN})
 	# Granata e aspiratore.
 	add(&"grenade_tick", K.CUE, GrenadeSounds.tick, {duck = D.LIGHT})
 	add(&"grenade_wind", K.EFFECT, GrenadeSounds.wind, {copies = 2})
 	add(&"grenade_pop", K.EFFECT, GrenadeSounds.pop)
 	add(&"siren", K.CUE, GrenadeSounds.siren, {duck = D.ALARM, copies = 2})
-	add(&"vacuum", K.VACUUM, Vacuum.motor_sound, {duck = D.VACUUM})
+	add(&"vacuum", K.VACUUM, _file.bind("flat/vacuum_loop"), {duck = D.VACUUM})
 	# Corriere.
 	add(&"courier_bell", K.EFFECT, CourierSounds.bell, {copies = 3})
 	add(&"courier_horn", K.EFFECT, CourierSounds.horn, {copies = 3})
@@ -88,4 +88,16 @@ static func _fill() -> void:
 
 
 static func _voice(file: String) -> AudioStream:
-	return load("res://assets/audio/voices/%s.wav" % file)
+	return _file("voices/" + file)
+
+
+static func _file(path: String) -> AudioStream:
+	return load("res://assets/audio/%s.wav" % path)
+
+
+## Le riprese diverse di uno stesso suono: `<path>_1.wav`, `<path>_2.wav`...
+static func _takes(path: String, count: int) -> Array[AudioStream]:
+	var takes: Array[AudioStream] = []
+	for i in range(1, count + 1):
+		takes.append(_file("%s_%d" % [path, i]))
+	return takes

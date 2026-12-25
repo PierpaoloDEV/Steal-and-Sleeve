@@ -1,0 +1,11 @@
+Red Library (USC Optical Sound Effects Library), raccolta di effetti messa in linea da Craig Smith su Internet Archive.
+Licenza indicata sulla pagina di ogni raccolta: CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Raccolte usate:
+- Communications: https://archive.org/details/Red_Library_Communications
+- Footsteps 1: https://archive.org/details/Red_Library_Footsteps_1
+- Foley Props 1: https://archive.org/details/Red_Library_Foley_Props_1
+- Machines 1: https://archive.org/details/Red_Library_Machines_1
+
+Licenza controllata e file scaricati il 2026-12-25.
