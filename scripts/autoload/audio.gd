@@ -29,6 +29,9 @@ const REVIEW_SECONDS := 0.1
 ## Chi si sente già resta finché un altro non è più vicino di così, in metri: niente andirivieni.
 const STICKY := 1.0
 
+## La musica del posto dove sei: sta qui perché passa da una scena all'altra senza stacchi.
+var music: PlaceMusic
+
 ## Gli altoparlanti accesi, per suono.
 var _on: Dictionary[StringName, Array] = {}
 var _wait := 0.0
@@ -38,6 +41,9 @@ var _hold: Dictionary[StringName, float] = {}
 
 
 func _ready() -> void:
+	music = PlaceMusic.new()
+	music.name = "Music"
+	add_child(music)
 	for bus in BASE:
 		_wanted[bus] = 0.0
 		_ducked[bus] = 0.0

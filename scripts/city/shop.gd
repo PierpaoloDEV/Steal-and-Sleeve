@@ -124,6 +124,8 @@ var boxes: ShopBoxes
 var grenade: ShopGrenade
 ## I ladri della Banda che si vedono qui (§3.8 C).
 var thieves: ShopThieves
+## La radio, col brano del livello.
+var radio: ShopRadio
 ## I tavoli con chi gioca a carte (§3.7); vuoto se il centro è degli scaffali.
 var tables: Array[GameTable] = []
 
@@ -199,6 +201,8 @@ func _process(delta: float) -> void:
 	if run != null and _run_state() != _shown_state:
 		_sync()
 	_track_player()
+	radio.listener_inside = _player_inside
+	radio.on = run != null and (run.shops_open() or _player_inside)
 
 
 ## Se `point` (nel mondo) è dentro il negozio, tra i suoi muri.
@@ -939,6 +943,10 @@ func _build() -> void:
 	thieves.name = "Thieves"
 	add_child(thieves)
 	thieves.setup(self)
+	radio = ShopRadio.new()
+	radio.name = "Radio"
+	add_child(radio)
+	radio.setup(self)
 	_build_paths(placed)
 	_build_mirrors(placed)
 	_build_old_editions_sign(placed)
