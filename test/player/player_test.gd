@@ -90,15 +90,17 @@ func test_walk_and_sprint() -> void:
 	_runner.simulate_action_release("move_forward")
 
 
-func test_sprint_runs_out() -> void:
-	_player.stamina.fraction = 0.05
-	_runner.simulate_action_press("move_left")
+func test_sprint_never_runs_out() -> void:
+	_runner.simulate_action_press("move_forward")
 	_runner.simulate_action_press("sprint")
-	await _physics_frames(30)
-	assert_bool(_player.is_sprinting).is_false()
-	assert_float(_horizontal_speed()).is_equal_approx(Player.WALK_SPEED, 0.01)
+	for second in 6:
+		# Sempre da capo, così non arriva al muro.
+		_player.global_position = Vector3(-3, 0, 5)
+		await _physics_frames(60)
+		assert_bool(_player.is_sprinting).is_true()
+		assert_float(_horizontal_speed()).is_equal_approx(Player.SPRINT_SPEED, 0.01)
 	_runner.simulate_action_release("sprint")
-	_runner.simulate_action_release("move_left")
+	_runner.simulate_action_release("move_forward")
 
 
 func test_jump_leaves_the_floor() -> void:

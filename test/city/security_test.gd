@@ -244,7 +244,10 @@ func test_the_running_clerk_is_faster_than_slippers_not_than_running_shoes() -> 
 	clerk.global_position = _shop.to_global(Vector3(0, 0, 6.0))
 	var before := clerk.global_position
 	_pass(1.0, [clerk])
-	assert_float(before.distance_to(clerk.global_position)).is_between(5.0, Clerk.CHASE_SPEED + 0.05)
+	assert_float(before.distance_to(clerk.global_position)).is_between(7.0, Clerk.CHASE_SPEED + 0.05)
+	assert_float(Clerk.CHASE_SPEED).is_greater(Player.SPRINT_SPEED)
+	Game.run.upgrades["shoes"] = 1
+	assert_float(Clerk.CHASE_SPEED).is_less(Player.SPRINT_SPEED * Perks.speed_factor(Game.run))
 
 
 func test_leaving_the_shop_ends_the_alarm_for_free() -> void:
