@@ -73,7 +73,7 @@ class Parked:
 
 var run: Run
 var parked: Array[Parked] = []
-## Se il giocatore ha le mani occupate da un pezzo da costruire: R e Q servono a quello.
+## Se il giocatore ha un pezzo in mano o la modalità costruzione accesa: R e Q servono a quello.
 var hands_busy := Callable()
 ## La scena del primo veicolo (per i test e per chi guarda solo quello).
 var pickup: Node3D:

@@ -735,6 +735,9 @@ func _build_tablet() -> void:
 	tablet.parts_changed.connect(SaveSystem.save_now)
 	# Un pezzo preso dalla scheda I miei pezzi finisce in mano (§6.1).
 	tablet.part_picked.connect(func(id: String) -> void: your_shop.builder.hold(id))
+	tablet.is_building = func() -> bool: return your_shop.builder.building
+	tablet.can_build_here = func() -> bool: return your_shop.builder.can_build_here()
+	tablet.build_mode_asked.connect(func(on: bool) -> void: your_shop.builder.set_building(on))
 	whole_shelf = WholeShelfPanel.new()
 	whole_shelf.name = "WholeShelf"
 	hud.add_child(whole_shelf)

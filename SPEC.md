@@ -711,7 +711,8 @@ L'espansione si compra come potenziamento (§9.6); la stanza si allarga con un'a
 - **Verso il primo negozio** la stanza si ferma a 9 celle dal centro, il confine del tuo lotto: dal Grande magazzino in poi quello che manca alla larghezza cresce tutto dall'altra parte. Gli edifici che chiudono la città a ovest e dietro la stradina si spostano quanto serve.
 - **Dal Capannone +1** la stanza è quella del Capannone allungata. L'ultimo livello è il 14: costa più di mille miliardi di euro, quindi per chi gioca non finisce mai.
 
-**Come si costruisce** (dal livello 2, di sera). Sempre in **prima persona**: niente camera dall'alto né modalità a parte, stile factory game moderno molto semplificato.
+**Come si costruisce** (dal livello 2, di sera). Sempre in **prima persona**: niente camera dall'alto, stile factory game moderno molto semplificato.
+- **Modalità costruzione:** i pezzi piazzati si ruotano e si smontano solo con la modalità accesa, così non se ne toglie uno per sbaglio. Si accende col pulsante in cima alla scheda "I miei pezzi" del tablet, stando nel retrobottega, oppure da sola prendendo in mano un pezzo (preso da fuori, si accende entrando). Finché è accesa, in basso si leggono "Modalità costruzione" e i tasti da usare. Si spegne con **Q** a mani vuote, con lo stesso pulsante, uscendo dal retrobottega o quando finisce la sera.
 - **Pezzi da montare:** i macchinari e i nastri comprati e non ancora piazzati. Si tengono nella scheda "I miei pezzi" del **tablet** (§9.0): **Tab** lo tira fuori sulla destra dello schermo, il mondo resta visibile e puoi continuare a camminare. Non occupano spazio nel retrobottega.
   - **Una lista divisa per livello del retrobottega** (Livello 2 · Stanza, Livello 3 · Piccolo magazzino…): ogni riga ha il colore del tipo di macchinario, il nome, l'ingombro e quanti ne hai (×15). I pezzi che hai finito restano in grigio con ×0.
   - **I livelli futuri** stanno in fondo, con l'intestazione "bloccato" e le righe in grigio: si vede cosa arriverà con la prossima espansione.
@@ -719,11 +720,11 @@ L'espansione si compra come potenziamento (§9.6); la stanza si allarga con un'a
   - **Scheda Ferramenta:** accanto a "I miei pezzi", con prezzi e pulsante Compra; il pezzo comprato finisce subito nella lista. È attiva al bancone della Ferramenta e, con il Catalogo online (§6.3), ovunque; altrimenti è grigia ("serve Catalogo online").
   - Con il tablet in mano il mouse serve a scegliere e la visuale resta ferma; la logistica continua a girare (§6.7).
 - Con un pezzo in mano la **griglia** compare per terra intorno a dove guardi, e sulla cella mirata c'è l'**anteprima** del pezzo: verde se ci sta, rossa se no. Si arriva a circa **7 m**, sempre uguale in ogni livello.
-- **Clic** piazza. Dopo averlo piazzato tieni in mano lo stesso pezzo finché ne hai; poi mani vuote. **Q** rimette via quello che hai in mano.
+- **Clic** piazza. Dopo averlo piazzato tieni in mano lo stesso pezzo finché ne hai; poi mani vuote. **Q** rimette via quello che hai in mano e, a mani vuote, esce dalla modalità costruzione.
 - Con un nastro in mano, **tenendo premuto** e camminando o guardandoti intorno lo stendi cella per cella. **Le curve si fanno da sole** quando cambi direzione: non esiste un pezzo "curva" da comprare (vale anche per nastri veloci ed express).
 - **Anche gli incastri si fanno da soli:** il nastro è largo quanto la bocca dei macchinari e, se ne tocca uno, si allunga fin dentro la bocca o contro lo scivolo, su tutti i lati della scrivania e della cassetta. La merce sparisce dentro la bocca e scende dalla fessura dello scivolo. Chi si immette di fianco in un nastro dritto ne scavalca la sponda. È solo la vista: portate e simulazione non cambiano.
-- **R** ruota di 90°: il pezzo piazzato che guardi, se ne guardi uno (anche con un altro pezzo in mano), altrimenti l'anteprima di quello in mano. Un pezzo piazzato ruota sul posto con la merce che ha dentro; se dopo la rotazione non ci sta, non ruota e lampeggia rosso.
-- **Clic destro** su un pezzo piazzato lo smonta e lo rimette nei Pezzi da montare.
+- **R** ruota di 90°, in modalità costruzione: il pezzo piazzato che guardi, se ne guardi uno (anche con un altro pezzo in mano), altrimenti l'anteprima di quello in mano. Un pezzo piazzato ruota sul posto con la merce che ha dentro; se dopo la rotazione non ci sta, non ruota e lampeggia rosso.
+- **Clic destro** su un pezzo piazzato, in modalità costruzione, lo smonta e lo rimette nei Pezzi da montare. Fuori dalla modalità non fa niente.
 - Un macchinario non si piazza sulla cella dove sei in piedi (anteprima rossa); un nastro sì.
 - **I nastri trascinano anche il giocatore:** se ci sali sopra ti porta con sé come la merce.
 
@@ -1761,9 +1762,9 @@ Tutti i comandi passano dalle azioni dell'**Input Map** di Godot, mai da tasti s
 | Tablet | Tab | §9.0 |
 | Foglietto | J | solo finché non è finito (§2.2) |
 | Piazzare / stendere nastri | clic (nastri: tieni premuto) | §6.1 |
-| Ruotare | R | §6.1 |
-| Rimettere via il pezzo in mano | Q | §6.1 |
-| Smontare / staccare un adesivo | clic destro | §6.1, §6.4 |
+| Ruotare | R | in modalità costruzione (§6.1) |
+| Rimettere via il pezzo in mano / uscire dalla modalità costruzione | Q | §6.1 |
+| Smontare / staccare un adesivo | clic destro | smontare: solo in modalità costruzione (§6.1); adesivi: §6.4 |
 | Raffica al banco da lavoro | Spazio (tieni premuto) | §6.2; al banco non si cammina, quindi non si scontra col salto |
 | Pausa | Esc | §12.5 |
 
@@ -2202,7 +2203,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Olografiche 4% di tutte le carte, Full art 5% di Segrete e Leggendarie, errori di stampa 1 su 1.000, cumulabili (§7.2).
 - Il jolly Raro o superiore arriva coperto e ha la sua scalata; la Bustina d'oro ne ha 5 in fila (§6.2).
 - Valore medio della bustina salito da ~3,3 a ~4 €, prezzi in negozio invariati: comprare a prezzo pieno è una scommessa che va male 2 box su 3 (§3.5, §8.1).
-- Costruzione nel retrobottega in prima persona, griglia intorno al mirino; pezzi comprati nel menu dei Pezzi da montare, niente area di consegna; curve automatiche, nessun pezzo curva; macchinari con ingresso dietro e uscita davanti tranne la scrivania sbustatore; si ruotano anche da piazzati; i nastri trascinano il giocatore; colli di bottiglia solo a vista (§6.1).
+- Costruzione nel retrobottega in prima persona, griglia intorno al mirino; pezzi comprati nel menu dei Pezzi da montare, niente area di consegna; curve automatiche, nessun pezzo curva; macchinari con ingresso dietro e uscita davanti tranne la scrivania sbustatore; si ruotano anche da piazzati; ruotare e smontare i pezzi piazzati solo in modalità costruzione; i nastri trascinano il giocatore; colli di bottiglia solo a vista (§6.1).
 - Pezzi da montare in un tablet tirato fuori con Tab: lista per livello del retrobottega, livelli futuri bloccati in fondo, clic per prenderli in mano; scheda Ferramenta per comprare col Catalogo online (§6.1).
 - Salvataggio solo automatico; chi esce di giorno ricomincia la giornata da quando ha girato il cartello, di sera riprende dal punto esatto. 3 partite separate, nessun ritorno a giorni passati, copie nascoste delle ultime 3 mattine solo per i file rovinati (§12.5).
 - Ordine di sblocco: il livello del retrobottega apre tutti i gruppi di potenziamenti, dentro un gruppo si compra liberamente e per espandere bastano i soldi; si vede solo il prossimo gruppo. Aspiratore → Banda → granata. Un negozio non supera mai il livello del retrobottega (§9.0).
