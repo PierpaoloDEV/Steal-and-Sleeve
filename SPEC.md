@@ -1842,8 +1842,8 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 Lo fa l'autoload `Audio`: ogni suono è una riga di `SoundBook` (che posto ha, quanto fa abbassare il resto, quante copie se ne sentono, quanto varia) e nessuno chiama `play()` da solo. Le regole per aggiungere un file sono in `assets/audio/README.md`.
 
 **Rumori di fondo**
-- **Strada:** traffico leggero e uccellini, diversi per tema della città (gabbiani al mare, campanacci in montagna, §3.1).
-- **Negozi:** brusio dei clienti, che cresce col livello del negozio.
+- **Strada:** traffico leggero e uccellini, diversi per tema della città (gabbiani al mare, campanacci in montagna, §3.1). Di sera gli animali tacciono; al chiuso la strada si sente appena.
+- **Negozi:** brusio dei clienti, che cresce col livello del negozio; a negozi chiusi non c'è.
 - **Retrobottega:** ogni macchinario ha il suo rumore (ronzio dei nastri, clac dello smistatore, fruscio dello sbustatore) e lo senti da dove si trova; più la fabbrica cresce, più si sente lavorare. Oltre un certo numero di copie dello stesso suono le più lontane tacciono, così cento nastri non diventano un frastuono.
 
 **Suoni dell'interfaccia: la Cartoleria (§10).** Tutti i suoni di menu e HUD sono di carta e cancelleria, niente "bip" elettronici: fruscio dei fogli, penna che scrive quando un numero si aggiorna, timbro per "RECORD!" e "COMPRATO", nastro adesivo, stampante a scontrini e strappo dello scontrino per il resoconto serale (§5.5).

@@ -56,6 +56,8 @@ var standing_override := BackroomLayout.NOWHERE
 
 ## La merce che si muove sui nastri e nei macchinari, e gli sbustatori (§6.7).
 var goods: BackroomGoods
+## I rumori dei macchinari (§10.3).
+var sounds: MachineSounds
 
 var _pieces: Node3D
 ## Le viste dei pezzi piazzati, per pezzo.
@@ -100,6 +102,10 @@ func setup(p_run: Run) -> void:
 	goods.name = "Goods"
 	add_child(goods)
 	goods.setup(run)
+	sounds = MachineSounds.new()
+	sounds.name = "Sounds"
+	add_child(sounds)
+	sounds.setup(run)
 	_sync_pieces()
 
 
