@@ -11,7 +11,8 @@ extends RefCounted
 ##   davanti appena c'è posto.
 ## - **La scrivania sbustatore** prende una bustina alla volta da un nastro che punta dentro, la
 ##   apre in base alla scala "Velocità sbustatori" (§9.6) e ne dà le 5 carte, una per tick, ai
-##   nastri accanto che vanno via, a turno. Mentre le carte escono prende già la bustina dopo;
+##   nastri accanto che vanno via, a turno. Se non ne ha nessuno le mette nel suo **cestino**, fino
+##   a `BASKET_SLOTS`, e da lì le prendi tu; pieno, si ferma. Mentre le carte escono prende già la bustina dopo;
 ##   le sue carte escono quando quelle di prima sono andate via. Lavora solo se ha uno
 ##   sbustatore: gli sbustatori assunti (§6.5) vanno alle scrivanie nell'ordine in cui sono
 ##   state piazzate.
@@ -77,6 +78,8 @@ const LINE_STATIONS := 5
 const LINE_BUFFER := 10
 ## Quante carte tiene una cassetta prima di fermare il nastro.
 const CARD_BOX_SLOTS := 100
+## Quante carte tiene il cestino di una scrivania senza nastri in uscita prima di fermarla.
+const BASKET_SLOTS := 100
 
 const LOADING_BAY_ID := "loading_bay"
 const DESK_ID := "unpacker_desk"
@@ -210,13 +213,17 @@ static func desk_state(piece: BackroomLayout.Piece, staffed: bool) -> DeskState:
 ## Se la merce dentro `piece` è possibile, per controllare un salvataggio: i nastri non oltre i
 ## loro posti, la baia con una bustina al massimo, la scrivania con le carte di una bustina e
 ## dietro al massimo la prossima (il braccio lo stesso), la linea con le carte davanti e le
-## bustine in lavorazione dietro, la cassetta con sole carte e non oltre la sua capienza.
+## bustine in lavorazione dietro, la cassetta con sole carte e non oltre la sua capienza. Il cestino
+## ce l'ha solo la scrivania, con sole carte e non oltre la sua capienza.
 static func holds_valid(piece: BackroomLayout.Piece) -> bool:
 	var data := piece.data()
 	var goods := piece.goods
 	var packs := goods.filter(func(g: Goods) -> bool: return g.is_pack()).size()
 	var most_work := FINE_WORK_PER_PACK if piece.id in [ARM_ID, LINE_ID] else WORK_PER_PACK
 	if piece.work < 0 or piece.work > most_work or piece.next_output < 0:
+		return false
+	if not piece.basket.is_empty() and (piece.id != DESK_ID or piece.basket.size() > BASKET_SLOTS \
+			or piece.basket.any(func(g: Goods) -> bool: return g.is_pack())):
 		return false
 	if data.belt:
 		return goods.size() <= BELT_SLOTS
@@ -299,6 +306,12 @@ func _hand_off(piece: BackroomLayout.Piece) -> void:
 				return
 			# Una carta per tick, al prossimo nastro in uscita che la prende, a turno.
 			var outputs := _layout.handoffs_of(piece)
+			if outputs.is_empty():
+				# Senza nastri in uscita vanno nel cestino, finché c'è posto.
+				piece.stuck = piece.basket.size() >= BASKET_SLOTS
+				if not piece.stuck:
+					piece.basket.append(piece.goods.pop_front())
+				return
 			piece.stuck = true
 			for i in outputs.size():
 				var pick := (piece.next_output + i) % outputs.size()

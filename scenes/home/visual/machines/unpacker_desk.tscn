@@ -16,3 +16,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.99)
 [node name="Worker" type="Marker3D" parent="."]
 editor_description = "I piedi dello sbustatore, in mezzo al banco: guarda verso -Z."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3)
+
+[node name="Basket" type="Marker3D" parent="."]
+editor_description = "Il fondo del cestino delle carte pronte: ci si impilano quando la scrivania non ha nastri in uscita."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.97, 0.8, -0.2)

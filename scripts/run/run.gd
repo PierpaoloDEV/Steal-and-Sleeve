@@ -1167,12 +1167,13 @@ func _take_apart(piece: BackroomLayout.Piece) -> void:
 	parts[piece.id] = part_count(piece.id) + 1
 	if piece.rules != null:
 		sorter_memory.append(piece.rules)
-	for goods in piece.goods:
+	for goods in piece.basket + piece.goods:
 		if goods.is_pack():
 			deposit.append(goods.pack)
 		else:
 			tray.append(goods.card)
 	piece.goods.clear()
+	piece.basket.clear()
 
 
 ## Che cosa sta facendo la scrivania sbustatore `piece` (§6.1): senza sbustatore, dorme senza
@@ -1182,16 +1183,18 @@ func desk_state(piece: BackroomLayout.Piece) -> BackroomSim.DeskState:
 	return BackroomSim.desk_state(piece, piece in staffed)
 
 
-## E sulla cassetta carte della cella `cell`: le sue carte passano nel mazzetto in mano (§7.4),
-## e il nastro che la riempiva riparte. Restituisce quante; 0 se lì non c'è una cassetta piena.
+## E sulla cassetta carte o sulla scrivania della cella `cell`: le carte della cassetta, o del
+## cestino, passano nel mazzetto in mano (§7.4), e chi la riempiva riparte. Restituisce quante; 0
+## se lì non ce ne sono.
 func take_card_box(cell: Vector2i) -> int:
 	var piece := layout.piece_at(cell)
-	if piece == null or piece.id != BackroomSim.CARD_BOX_ID:
+	if piece == null:
 		return 0
-	var count := piece.goods.size()
-	for goods in piece.goods:
+	var cards := piece.collected()
+	var count := cards.size()
+	for goods in cards:
 		bundle.append(goods.card)
-	piece.goods.clear()
+	cards.clear()
 	return count
 
 

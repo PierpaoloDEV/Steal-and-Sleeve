@@ -145,6 +145,61 @@ func test_a_desk_with_its_way_out_blocked_looks_around() -> void:
 	assert_int(_desk(run).goods.size()).is_equal(Pack.CARD_COUNT - 2)
 
 
+## Una scrivania col suo sbustatore e senza nastri attorno.
+func _lone_desk() -> Run:
+	var run := _run()
+	run.close_shops()
+	run.arrive_home()
+	run.bundle.clear()
+	run.tray.clear()
+	run.upgrades[Upgrades.UNPACKER_ID] = 1
+	run.layout.add("unpacker_desk", Vector2i(0, 6), 0)
+	return run
+
+
+func test_a_desk_with_no_way_out_puts_the_cards_in_its_basket() -> void:
+	var run := _lone_desk()
+	# Un nastro che punta dentro porta bustine: non è un'uscita.
+	run.layout.add("belt", Vector2i(0, 5), 0)
+	var pack := Pack.new(CardSets.base_set(), 7)
+	_desk(run).goods.append(Goods.of_pack(pack))
+	_ticks(run, 200)
+	assert_int(run.desk_state(_desk(run))).is_equal(BackroomSim.DeskState.SLEEPING)
+	# Si salva con le sue carte.
+	var loaded := Run.from_dict(JSON.parse_string(JSON.stringify(run.to_dict())))
+	assert_int(_desk(loaded).basket.size()).is_equal(Pack.CARD_COUNT)
+	assert_int(run.take_card_box(Vector2i(1, 7))).is_equal(Pack.CARD_COUNT)
+	assert_array(run.bundle).contains_exactly(pack.cards)
+	assert_int(run.take_card_box(Vector2i(1, 7))).is_equal(0)
+
+
+func test_a_full_basket_stops_the_desk_until_it_is_emptied() -> void:
+	var run := _lone_desk()
+	for card in _cards(BackroomSim.BASKET_SLOTS - 1, 50):
+		_desk(run).basket.append(Goods.of_card(card))
+	_desk(run).goods.append(Goods.of_pack(Pack.new(CardSets.base_set(), 7)))
+	_ticks(run, 200)
+	assert_int(_desk(run).basket.size()).is_equal(BackroomSim.BASKET_SLOTS)
+	assert_int(run.desk_state(_desk(run))).is_equal(BackroomSim.DeskState.BLOCKED)
+	run.take_card_box(Vector2i(0, 6))
+	_ticks(run, 10)
+	assert_int(_desk(run).basket.size()).is_equal(Pack.CARD_COUNT - 1)
+
+
+func test_with_a_belt_going_out_the_basket_is_left_alone() -> void:
+	var run := _lone_desk()
+	_desk(run).basket.append(Goods.of_card(_cards(1)[0]))
+	run.layout.add("belt", Vector2i(2, 6), 1)
+	run.layout.add("card_box", Vector2i(3, 6), 0)
+	_desk(run).goods.append(Goods.of_pack(Pack.new(CardSets.base_set(), 7)))
+	_ticks(run, 250)
+	assert_int(run.layout.piece_at(Vector2i(3, 6)).goods.size()).is_equal(Pack.CARD_COUNT)
+	assert_int(_desk(run).basket.size()).is_equal(1)
+	# Smontandola le carte del cestino vanno nel vassoio.
+	run.dismantle(Vector2i(0, 6))
+	assert_int(run.tray.size()).is_equal(1)
+
+
 func test_only_the_hired_unpackers_work_in_the_order_desks_were_placed() -> void:
 	var run := _run()
 	run.upgrades[Upgrades.UNPACKER_ID] = 1

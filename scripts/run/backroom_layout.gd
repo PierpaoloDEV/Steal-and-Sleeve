@@ -35,6 +35,9 @@ class Piece:
 	## bustina che si apre o le sue carte che escono (il braccio lo stesso, e la linea ne ha di più);
 	## nella cassetta le carte raccolte.
 	var goods: Array[Goods] = []
+	## Il cestino della scrivania (§6.1): le carte pronte, quando non ha nastri in uscita. Restano lì
+	## finché non le prendi, anche se intanto le metti accanto un nastro.
+	var basket: Array[Goods] = []
 	## Il lavoro fatto sulla bustina della scrivania, in unità di `BackroomSim.WORK_PER_PACK`; per
 	## bracci e linee, di `BackroomSim.FINE_WORK_PER_PACK`.
 	var work := 0
@@ -60,6 +63,11 @@ class Piece:
 		if _data == null:
 			_data = Machines.find(id)
 		return _data
+
+	## Le carte che aspettano che tu le prenda con E: quelle della cassetta o del cestino della
+	## scrivania; vuoto per gli altri pezzi.
+	func collected() -> Array[Goods]:
+		return goods if id == BackroomSim.CARD_BOX_ID else basket
 
 	## Le celle che occupa.
 	func cells() -> Array[Vector2i]:
@@ -380,6 +388,8 @@ func to_list() -> Array:
 		var out := {"id": piece.id, "x": piece.origin.x, "z": piece.origin.y, "turns": piece.turns}
 		if not piece.goods.is_empty():
 			out["goods"] = piece.goods.map(func(g: Goods) -> Dictionary: return g.to_dict())
+		if not piece.basket.is_empty():
+			out["basket"] = piece.basket.map(func(g: Goods) -> Dictionary: return g.to_dict())
 		if piece.work > 0:
 			out["work"] = piece.work
 		if piece.next_output > 0:
@@ -408,6 +418,11 @@ static func from_list(data: SaveReader, items: Array) -> BackroomLayout:
 				var goods := Goods.from_reader(piece.child(saved))
 				if goods != null:
 					added.goods.append(goods)
+		if piece.optional("basket") != null:
+			for saved: Variant in piece.list("basket"):
+				var card := Goods.from_reader(piece.child(saved))
+				if card != null:
+					added.basket.append(card)
 		if piece.optional("work") != null:
 			added.work = piece.integer("work")
 		if piece.optional("next") != null:

@@ -104,6 +104,30 @@ func test_e_on_the_card_box_puts_its_cards_in_the_bundle() -> void:
 	assert_array(box.goods).is_empty()
 
 
+func test_the_basket_shows_its_cards_and_e_takes_them() -> void:
+	await _load()
+	var desk := _run.layout.piece_at(Vector2i(0, 6))
+	var use := _desk_use()
+	assert_bool(use.enabled).is_false()
+	for card in Pack.new(CardSets.base_set(), 9).cards:
+		desk.basket.append(Goods.of_card(card))
+	await _frames(2)
+	assert_int(_goods.shown_cards()).is_equal(1)
+	assert_bool(use.enabled).is_true()
+	_run.bundle.clear()
+	use.interacted.emit(null)
+	assert_int(_run.bundle.size()).is_equal(Pack.CARD_COUNT)
+	await _frames(2)
+	assert_int(_goods.shown_cards()).is_equal(0)
+
+
+func _desk_use() -> Interactable:
+	for use: Interactable in _city.your_shop.builder.find_children("Interactable", "Interactable", true, false):
+		if use.get_parent().get_meta("backroom_cell", null) == Vector2i(0, 6):
+			return use
+	return null
+
+
 func test_goods_follow_the_belt_and_its_curve() -> void:
 	var layout := BackroomLayout.new()
 	var belt := layout.add("belt", Vector2i(0, 0), 1)

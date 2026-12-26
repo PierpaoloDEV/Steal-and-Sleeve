@@ -245,7 +245,7 @@ func _process(_delta: float) -> void:
 	_sync_pieces()
 	_move_machines()
 	for piece: BackroomLayout.Piece in _box_uses:
-		(_box_uses[piece] as Interactable).enabled = not piece.goods.is_empty()
+		(_box_uses[piece] as Interactable).enabled = not piece.collected().is_empty()
 	_update_aim()
 	if _laying and Settings.get_value("once_belts") and not _active():
 		# "Premi una volta": uscendo dal retrobottega il nastro finisce lì.
@@ -434,7 +434,7 @@ func _view_of(piece: BackroomLayout.Piece) -> Node3D:
 		var solid := MachineView.body(data)
 		solid.set_meta("backroom_cell", piece.origin)
 		view.add_child(solid)
-		if piece.id == BackroomSim.CARD_BOX_ID:
+		if piece.id in [BackroomSim.CARD_BOX_ID, BackroomSim.DESK_ID]:
 			var use := Interactable.new()
 			use.name = "Interactable"
 			use.prompt_key = "TAKE_CARD_BOX"
@@ -474,7 +474,7 @@ func cycle_sorter_threshold(origin: Vector2i) -> int:
 	return threshold
 
 
-## E sulla cassetta carte di `origin`: le sue carte vanno nel mazzetto in mano (§7.4).
+## E sulla cassetta carte o sulla scrivania di `origin`: le sue carte vanno nel mazzetto in mano (§7.4).
 ## Restituisce quante.
 func take_card_box(origin: Vector2i) -> int:
 	var count := run.take_card_box(origin)
