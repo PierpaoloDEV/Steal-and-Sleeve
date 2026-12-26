@@ -7,6 +7,7 @@
 [node name="Splitter" type="Node3D"]
 editor_description = "Lo splitter: il piatto gira verso l'uscita di turno (SPEC §6.1). L'origine è a terra al centro dell'ingombro, il davanti è -Z."
 script = ExtResource("2_machine")
+chute_slope = 0.42
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

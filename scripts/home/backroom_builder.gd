@@ -68,7 +68,7 @@ var _models := {}
 var _works: MachineWorks
 ## La E delle cassette carte, per pezzo: si accende quando c'è qualcosa da prendere.
 var _box_uses := {}
-## Com'è ogni pezzo che si vede (cella, verso, curva): se non cambia, la sua vista resta.
+## Com'è ogni pezzo che si vede (cella, verso, curva, incastri): se non cambia, la sua vista resta.
 var _looks := {}
 var _shown_version := -1
 var _shown_level := -1
@@ -365,7 +365,7 @@ func _after_use() -> void:
 # --- cosa si vede --------------------------------------------------------------------------
 
 ## Ridisegna i pezzi quando la disposizione cambia. Si rifanno solo quelli cambiati (un nastro
-## anche quando i vicini gli cambiano la curva): nel capannone sono centinaia.
+## anche quando i vicini gli cambiano la curva o gli incastri): nel capannone sono centinaia.
 func _sync_pieces() -> void:
 	if run.layout.version == _shown_version and run.backroom_level == _shown_level:
 		return
@@ -378,7 +378,8 @@ func _sync_pieces() -> void:
 	_looks = {}
 	for piece in run.layout.pieces:
 		var look := [piece.origin, piece.turns,
-				run.layout.belt_shape(piece) if piece.data().belt else 0]
+				run.layout.belt_shape(piece) if piece.data().belt else 0,
+				run.layout.belt_joints(piece) if piece.data().belt else []]
 		_looks[piece] = look
 		if old_looks.get(piece) == look:
 			_views[piece] = old[piece]
@@ -431,8 +432,8 @@ static func _in_view(model: Node3D, data: MachineData, frustum: Array[Plane]) ->
 
 func _view_of(piece: BackroomLayout.Piece) -> Node3D:
 	var data := piece.data()
-	var shape := run.layout.belt_shape(piece) if data.belt else BackroomLayout.BeltShape.STRAIGHT
-	var view := MachineView.build(data, shape)
+	var view := MachineView.build(data, run.layout.belt_shape(piece), run.layout.belt_joints(piece)) \
+			if data.belt else MachineView.build(data)
 	MachineView.drop_shadows(view)
 	view.position = MachineView.center(data, piece.origin, piece.turns)
 	view.rotation.y = MachineView.yaw(piece.turns)

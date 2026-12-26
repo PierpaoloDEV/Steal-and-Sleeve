@@ -136,21 +136,85 @@ func test_goods_follow_the_belt_and_its_curve() -> void:
 	# Entrata da dietro (andava verso destra): dal bordo sinistro al bordo destro.
 	var straight := Goods.new()
 	straight.entered = 1
-	assert_vector(BackroomGoods.belt_point(belt, straight, 0.0)).is_equal_approx(
+	assert_vector(BackroomGoods.belt_point(layout, belt, straight, 0.0)).is_equal_approx(
 			center + Vector3(-half, 0, 0), Vector3.ONE * 0.001)
 	straight.progress = BackroomSim.CELL_STEPS
 	straight.last_progress = BackroomSim.CELL_STEPS
-	assert_vector(BackroomGoods.belt_point(belt, straight, 0.0)).is_equal_approx(
+	assert_vector(BackroomGoods.belt_point(layout, belt, straight, 0.0)).is_equal_approx(
 			center + Vector3(half, 0, 0), Vector3.ONE * 0.001)
 	# Entrata andando verso il fondo: arriva dal lato del muro di mezzo, poi gira a destra.
 	var bend := Goods.new()
 	bend.entered = 0
 	bend.last_progress = 0
 	bend.progress = BackroomSim.SPACING
-	assert_vector(BackroomGoods.belt_point(belt, bend, 0.0)).is_equal_approx(
+	assert_vector(BackroomGoods.belt_point(layout, belt, bend, 0.0)).is_equal_approx(
 			center + Vector3(0, 0, half), Vector3.ONE * 0.001)
-	assert_vector(BackroomGoods.belt_point(belt, bend, 1.0)).is_equal_approx(
+	assert_vector(BackroomGoods.belt_point(layout, belt, bend, 1.0)).is_equal_approx(
 			center, Vector3.ONE * 0.001)
+
+
+## In curva la merce sta sul mezzo della gomma, che gira attorno all'angolo.
+func test_goods_stay_on_the_rubber_of_a_curve() -> void:
+	var layout := BackroomLayout.new()
+	layout.add("belt", Vector2i(0, 0), 0)
+	var belt := layout.add("belt", Vector2i(0, 1), 1)
+	var half := Backroom.CELL / 2.0
+	var center := Backroom.cell_center(Vector2i(0, 1)) + Vector3(0, BackroomGoods.BELT_TOP, 0)
+	var corner := center + Vector3(half, 0, half)
+	var goods := Goods.new()
+	assert_vector(BackroomGoods.belt_point(layout, belt, goods, 0.0)).is_equal_approx(
+			center + Vector3(0, 0, half), Vector3.ONE * 0.001)
+	for step in BackroomSim.CELL_STEPS + 1:
+		goods.progress = step
+		goods.last_progress = step
+		assert_float(BackroomGoods.belt_point(layout, belt, goods, 0.0).distance_to(corner)).is_equal_approx(half, 0.001)
+	assert_vector(BackroomGoods.belt_point(layout, belt, goods, 0.0)).is_equal_approx(
+			center + Vector3(half, 0, 0), Vector3.ONE * 0.001)
+
+
+## Chi si immette di fianco in un nastro dritto ne scavalca la sponda e poi segue il nastro.
+func test_goods_merging_from_the_side_climb_over_the_rail() -> void:
+	var layout := BackroomLayout.new()
+	layout.add("belt", Vector2i(0, 0), 0)
+	var belt := layout.add("belt", Vector2i(0, 1), 0)
+	layout.add("belt", Vector2i(-1, 1), 1)
+	var center := Backroom.cell_center(Vector2i(0, 1)) + Vector3(0, BackroomGoods.BELT_TOP, 0)
+	var goods := Goods.new()
+	goods.entered = 1
+	var highest := 0.0
+	for step in BackroomSim.CELL_STEPS + 1:
+		goods.progress = step
+		goods.last_progress = step
+		highest = maxf(highest, BackroomGoods.belt_point(layout, belt, goods, 0.0).y - center.y)
+	assert_float(highest).is_greater(0.04)
+	assert_vector(BackroomGoods.belt_point(layout, belt, goods, 0.0)).is_equal_approx(
+			center + Vector3(0, 0, -Backroom.CELL / 2.0), Vector3.ONE * 0.001)
+
+
+## La merce sparisce dentro la bocca e nasce dentro la fessura dello scivolo, non al bordo della cella (§6.1).
+func test_goods_go_into_the_mouth_and_come_down_the_chute() -> void:
+	var layout := BackroomLayout.new()
+	layout.add("splitter", Vector2i(0, 0), 0)
+	var belt := layout.add("belt", Vector2i(0, 1), 0)
+	layout.add("card_box", Vector2i(0, 2), 0)
+	var center := Backroom.cell_center(Vector2i(0, 1)) + Vector3(0, BackroomGoods.BELT_TOP, 0)
+	var goods := Goods.new()
+	var start := BackroomGoods.belt_point(layout, belt, goods, 0.0)
+	# La faccia dello splitter è a 0,25 m dal bordo, e la fessura è più alta del nastro.
+	assert_float(start.z - center.z).is_greater(Backroom.CELL / 2.0 + 0.25)
+	assert_float(start.y - center.y).is_greater(0.1)
+	var last := start
+	for step in range(1, BackroomSim.CELL_STEPS + 1):
+		goods.progress = step
+		goods.last_progress = step
+		var at := BackroomGoods.belt_point(layout, belt, goods, 0.0)
+		assert_float(at.z).is_less(last.z)
+		assert_float(at.y).is_less_equal(last.y + 0.0001)
+		if step == BackroomSim.SPACING:
+			assert_vector(at).is_equal_approx(center, Vector3.ONE * 0.001)
+		last = at
+	assert_float(last.y).is_equal_approx(center.y, 0.001)
+	assert_float(center.z - last.z).is_greater(Backroom.CELL / 2.0 + 0.19)
 
 
 func test_e_on_the_rarity_sorter_changes_its_threshold_and_the_prompt_says_it() -> void:

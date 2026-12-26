@@ -10,8 +10,9 @@ const BELT_BUDGET := 600
 const EPS := 0.01
 
 
-func _view(data: MachineData, shape := BackroomLayout.BeltShape.STRAIGHT) -> Node3D:
-	var view := MachineView.build(data, shape)
+func _view(data: MachineData, shape := BackroomLayout.BeltShape.STRAIGHT,
+		joints: Array[BackroomLayout.Joint] = []) -> Node3D:
+	var view := MachineView.build(data, shape, joints)
 	add_child(auto_free(view))
 	return view
 
@@ -50,6 +51,48 @@ func test_every_machine_has_its_model_within_footprint_and_budget() -> void:
 			if data.belt:
 				# Ci si cammina sopra, e la merce scorre appena sopra la gomma.
 				assert_float(box.end.y).is_less(0.25)
+
+
+## La gomma guarda in su in ogni forma e in ogni incastro: al rovescio non si vedrebbe.
+func test_the_rubber_of_every_belt_faces_up() -> void:
+	for data: MachineData in Machines.all():
+		if not data.belt:
+			continue
+		for shape: int in BackroomLayout.BeltShape.values():
+			var view := _view(data, shape, [BackroomLayout.Joint.MOUTH, BackroomLayout.Joint.NONE,
+					BackroomLayout.Joint.MOUTH, BackroomLayout.Joint.NONE])
+			var bands := 0
+			for part: MeshInstance3D in _parts(view):
+				for surface in part.mesh.get_surface_count():
+					if not part.mesh.surface_get_material(surface) in MachineView.BANDS:
+						continue
+					bands += 1
+					for normal: Vector3 in part.mesh.surface_get_arrays(surface)[Mesh.ARRAY_NORMAL]:
+						assert_float(normal.y).override_failure_message("%s (%d)" % [data.id, shape]).is_greater(0.9)
+			assert_int(bands).is_equal(3)
+
+
+## Un nastro si allunga solo verso i macchinari che tocca, abbastanza da entrare nella bocca (§6.1).
+func test_a_belt_reaches_into_the_machines_it_touches() -> void:
+	var half := Backroom.CELL / 2.0
+	for data: MachineData in Machines.all():
+		if not data.belt:
+			continue
+		var joints: Array[BackroomLayout.Joint] = []
+		joints.assign([1, 0, 0, 0])
+		var into := _box(_view(data, 0, joints))
+		assert_float(into.position.z).is_less(-half - 0.28)
+		assert_float(into.end.z).is_equal_approx(half, EPS)
+		joints.assign([0, 0, 0, 1])
+		var from_left := _box(_view(data, BackroomLayout.BeltShape.FROM_LEFT, joints))
+		assert_float(from_left.position.x).is_less(-half - 0.28)
+		assert_float(from_left.position.z).is_greater(-half - EPS)
+		joints.assign([0, 0, 2, 0])
+		assert_float(_box(_view(data, 0, joints)).end.z).is_greater(half + 0.004)
+		# Dritto è largo quanto la luce delle bocche, 0,75 m, e chi si immette di fianco parte dal bordo.
+		assert_float(_box(_view(data)).size.x).is_less(0.75)
+		joints.assign([0, 0, 0, BackroomLayout.Joint.BELT])
+		assert_float(_box(_view(data, 0, joints)).position.x).is_equal_approx(-half, EPS)
 
 
 func test_the_paint_is_the_color_of_the_tablet() -> void:

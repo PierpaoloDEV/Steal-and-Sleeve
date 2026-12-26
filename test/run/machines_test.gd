@@ -102,3 +102,24 @@ func test_the_layout_round_trips_and_spots_broken_saves() -> void:
 	var broken := SaveReader.new({})
 	BackroomLayout.from_list(broken, [{"id": "teleporter", "x": 0, "z": 1, "turns": 0}])
 	assert_bool(broken.broken).is_true()
+
+
+## Un nastro si incastra da solo nei macchinari che tocca (§6.1): davanti in chi prende, dagli altri lati da chi dà.
+func test_a_belt_knows_which_machines_it_joins() -> void:
+	var none := BackroomLayout.Joint.NONE
+	var mouth := BackroomLayout.Joint.MOUTH
+	var chute := BackroomLayout.Joint.CHUTE
+	var layout := BackroomLayout.new()
+	var belt := layout.add("belt", Vector2i(0, 5), 0)
+	assert_array(layout.belt_joints(belt)).is_equal([none, none, none, none])
+	var before := layout.add("splitter", Vector2i(0, 4), 0)
+	var after := layout.add("collector", Vector2i(0, 6), 0)
+	assert_array(layout.belt_joints(belt)).is_equal([mouth, none, chute, none])
+	# Il Raccoglitore girato dà le spalle al nastro: lì non si entra. Lo splitter al contrario non gli dà niente.
+	layout.turn(after, 2)
+	layout.turn(before, 2)
+	assert_array(layout.belt_joints(belt)).is_equal([none, none, none, none])
+	# La scrivania dà a chi le corre accanto, da una bocca; un nastro si immette dall'altro lato.
+	layout.add("unpacker_desk", Vector2i(1, 5), 0)
+	layout.add("belt", Vector2i(-1, 5), 1)
+	assert_array(layout.belt_joints(belt)).is_equal([none, mouth, none, BackroomLayout.Joint.BELT])

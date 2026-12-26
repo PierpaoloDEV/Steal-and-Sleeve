@@ -10,12 +10,17 @@ extends RefCounted
 ##   quelle degli altri pezzi; un macchinario non va sulla cella dove sei in piedi, un nastro sì.
 ## - **Le curve** dei nastri non si comprano: si vedono da sole quando un nastro riceve la merce
 ##   da un lato invece che da dietro (`belt_shape`).
+## - **Gli incastri** coi macchinari nemmeno: un nastro che dà a un macchinario, o ne riceve, si allunga da
+##   solo fin dentro la bocca o contro lo scivolo (`belt_joints`).
 ## - **La merce dentro** (`Piece.goods`) è quella della simulazione (`BackroomSim`, §6.7): resta
 ##   nel pezzo quando lo si ruota e si salva con lui.
 ## Qui ci sono solo i fatti; soldi, Pezzi da montare e quando si costruisce li decide il Run.
 
 ## Come appare un nastro: dritto, o curvo perché la merce gli arriva da sinistra o da destra.
 enum BeltShape { STRAIGHT, FROM_LEFT, FROM_RIGHT }
+## Che cosa tocca un lato di un nastro: niente da raggiungere, la bocca o lo scivolo di un macchinario, o un
+## altro nastro che gli si immette di fianco.
+enum Joint { NONE, MOUTH, CHUTE, BELT }
 
 ## Il passo di una cella per ogni verso, nell'ordine di `turns`.
 const DIRS: Array[Vector2i] = [Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, -1), Vector2i(-1, 0)]
@@ -380,6 +385,29 @@ func belt_shape(piece: Piece) -> BeltShape:
 	if from_right and not from_left:
 		return BeltShape.FROM_RIGHT
 	return BeltShape.STRAIGHT
+
+
+## Come il nastro `piece` si incastra nei macchinari accanto (§6.1), un `Joint` per lato: davanti, a destra,
+## dietro, a sinistra (come `side_of`). Davanti entra nella bocca di chi prende la sua merce; dagli altri lati
+## parte dallo scivolo di chi gliene dà, o dalla bocca della scrivania, che non ha scivoli. Di fianco conta anche
+## un nastro che ci si immette.
+func belt_joints(piece: Piece) -> Array[Joint]:
+	var out: Array[Joint] = [Joint.NONE, Joint.NONE, Joint.NONE, Joint.NONE]
+	var cell := piece.origin
+	for side in 4:
+		var beside := cell + DIRS[(piece.turns + side) % 4]
+		var there := piece_at(beside)
+		if there == null:
+			continue
+		if there.data().belt:
+			if side in [1, 3] and feeds(beside, cell):
+				out[side] = Joint.BELT
+		elif side == 0:
+			if takes_from(there, cell, beside):
+				out[side] = Joint.MOUTH
+		elif feeds(beside, cell):
+			out[side] = Joint.MOUTH if there.data().ports == MachineData.Ports.FREE else Joint.CHUTE
+	return out
 
 
 ## La disposizione come dati semplici, per il salvataggio.
