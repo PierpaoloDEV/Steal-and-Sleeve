@@ -41,6 +41,11 @@ Nessun file per ora.
 | `assets/audio/world/courier_bell_1.wav` … `_3.wav` | Red Library (USC, Craig Smith) | [R04-61 Bicycle Bell](https://archive.org/details/Red_Library_Bells_Horns_Whistles) | CC0 1.0 | 2026-12-25 | campanello del corriere (`courier_bell`) | tre scampanellate tagliate dal file |
 | `assets/audio/world/courier_horn_1.wav`, `_2.wav` | Red Library (USC, Craig Smith) | [R12-45 Car Horn Beeps](https://archive.org/details/Red_Library_Bells_Horns_Whistles) | CC0 1.0 | 2026-12-25 | clacson del corriere (`courier_horn`) | due colpi di clacson, resi più acuti |
 | `assets/audio/world/courier_engine_loop.wav` | Red Library (USC, Craig Smith) | [R16-55 Outdoor Small Gas Engine](https://archive.org/details/Red_Library_Machines_1) | CC0 1.0 | 2026-12-25 | motorino del corriere (`courier_engine`) | reso più veloce e acuto |
+| `assets/audio/flat/bench_deal_1.wav` … `_6.wav` | Red Library (USC, Craig Smith) | [R17-43 Card Game](https://archive.org/details/Red_Library_Foley_Props_4) | CC0 1.0 | 2026-12-26 | carte posate (`bench_deal`) | sei colpi di carta tagliati dal file |
+| `assets/audio/flat/bench_flip_1.wav` … `_3.wav` | Red Library (USC, Craig Smith) | [R17-43 Card Game](https://archive.org/details/Red_Library_Foley_Props_4) | CC0 1.0 | 2026-12-26 | carta che si gira (`bench_flip`) | tre fruscii tagliati dal file |
+| `assets/audio/flat/bench_rarity0.wav` | Red Library (USC, Craig Smith) | [R17-43 Card Game](https://archive.org/details/Red_Library_Foley_Props_4) | CC0 1.0 | 2026-12-26 | carta Comune girata (`bench_rarity0`) | un fruscio tagliato dal file |
+| `assets/audio/flat/bench_star0.wav` … `bench_star5.wav`, `bench_rarity1.wav` … `bench_rarity5.wav`, `bench_golden.wav`, `bench_holo.wav` | noi, con i campioni di Versilian Studios | [VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE) | CC0 1.0 | 2026-12-26 | stelle, frasi delle rarità, luce dorata e olografiche (`BenchSounds`) | composti in REAPER con arpa, glockenspiel, timpani e trombe |
+| `assets/audio/flat/bench_drum.wav` | noi, con i campioni di Versilian Studios e Virtuosity | [VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE), [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums) | CC0 1.0 | 2026-12-26 | tamburo della scalata (`bench_drum`) | timpano e cassa insieme |
 
 ## Caratteri
 
