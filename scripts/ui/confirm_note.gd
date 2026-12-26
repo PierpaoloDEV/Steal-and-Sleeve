@@ -27,6 +27,7 @@ func ask(key: String, yes_key := "CONFIRM_YES", no_key := "CONFIRM_NO") -> void:
 	_yes.text = yes_key
 	_no.text = no_key
 	visible = true
+	Audio.paper.sheet()
 	_mouse_before = Input.mouse_mode
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -38,6 +39,7 @@ func answer(yes: bool) -> void:
 	if not visible:
 		return
 	visible = false
+	Audio.paper.sheet()
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = _mouse_before
 	answered.emit(yes)

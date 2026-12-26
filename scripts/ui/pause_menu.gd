@@ -63,6 +63,7 @@ func resume() -> void:
 	_settings.close()
 	_confirm.answer(false)
 	visible = false
+	Audio.paper.sheet()
 	Game.paused = false
 	get_tree().paused = false
 	if DisplayServer.get_name() != "headless":

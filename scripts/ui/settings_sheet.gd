@@ -49,6 +49,7 @@ func close() -> void:
 	if not visible:
 		return
 	visible = false
+	Audio.paper.sheet()
 	closed.emit()
 
 

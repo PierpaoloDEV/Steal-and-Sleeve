@@ -49,6 +49,7 @@ func open(p_run: Run) -> void:
 	_opened_frame = Engine.get_process_frames()
 	_fill()
 	visible = true
+	Audio.paper.sheet()
 	_scroll_to(0.0)
 	_show_first_new.call_deferred(run.achievements.unseen.duplicate())
 	_changed = run.achievements.see_all()
@@ -60,6 +61,7 @@ func close() -> void:
 	if not visible:
 		return
 	visible = false
+	Audio.paper.sheet()
 	closed.emit(_changed)
 
 

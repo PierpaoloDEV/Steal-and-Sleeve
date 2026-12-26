@@ -40,6 +40,9 @@ func _process(_delta: float) -> void:
 func show_strikes(strikes: int) -> void:
 	if strikes == _shown:
 		return
+	# Entrando in un negozio si vedono quelli già presi: la penna scrive solo i nuovi.
+	if _shown >= 0 and strikes > _shown:
+		Audio.paper.pen()
 	_shown = strikes
 	_note.visible = strikes >= 0
 	if strikes >= 0:

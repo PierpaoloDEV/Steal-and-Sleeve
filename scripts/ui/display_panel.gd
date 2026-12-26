@@ -59,6 +59,7 @@ func close() -> void:
 	if not visible:
 		return
 	visible = false
+	Audio.paper.sheet()
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = _mouse_before
 	closed.emit()

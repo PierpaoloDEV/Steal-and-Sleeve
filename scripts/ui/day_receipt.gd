@@ -85,6 +85,9 @@ func press() -> void:
 func print_all() -> void:
 	if state != State.PRINTING:
 		return
+	if _printed.any(func(line: Dictionary) -> bool: return line.stamp != null and _t <= line.stamp_at):
+		Audio.paper.stamp()
+	Audio.paper.stop_printing()
 	_t = _end
 	_refresh()
 
@@ -94,6 +97,7 @@ func tear() -> void:
 	if state != State.DONE:
 		return
 	state = State.TEARING
+	Audio.paper.tear()
 	_hint_box.visible = false
 	_tear = create_tween().set_parallel()
 	_tear.tween_property(_holder, "position:y", -size.y - 200.0, TEAR_SECONDS) \
@@ -138,7 +142,9 @@ func shown_stamps() -> int:
 func _process(delta: float) -> void:
 	if state != State.PRINTING:
 		return
+	var before := _t
 	_t += delta
+	_sound(before)
 	_refresh()
 
 
@@ -176,6 +182,16 @@ func _refresh() -> void:
 		state = State.DONE
 	_write_hint()
 	_hint_box.visible = state == State.PRINTING or state == State.DONE
+
+
+## I suoni di quello che è comparso da `before` ad adesso: la stampante finché la riga si stampa, il
+## timbro quando sbatte.
+func _sound(before: float) -> void:
+	for line in _printed:
+		if before <= line.start and line.start < _t:
+			Audio.paper.print_row(line.step)
+		if line.stamp != null and before <= line.stamp_at and line.stamp_at < _t:
+			Audio.paper.stamp()
 
 
 ## Cosa fa il tasto adesso, col suo nome attuale.

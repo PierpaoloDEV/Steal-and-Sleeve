@@ -134,6 +134,7 @@ func is_printing() -> bool:
 
 func print_all() -> void:
 	if not _printed.is_empty():
+		Audio.paper.stop_printing()
 		_t = _printed.back().start + COUNT_SECONDS
 		_refresh_print()
 
@@ -152,6 +153,8 @@ func _put_away() -> bool:
 		return false
 	visible = false
 	change = null
+	Audio.paper.stop_printing()
+	Audio.paper.sheet()
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = _mouse_before
 	return true
@@ -162,6 +165,9 @@ func _process(delta: float) -> void:
 		return
 	_fit()
 	if is_printing():
+		for line in _printed:
+			if _t <= line.start and line.start < _t + delta:
+				Audio.paper.print_row(COUNT_SECONDS)
 		_t += delta
 		_refresh_print()
 	if _model != null:

@@ -93,6 +93,8 @@ func close() -> void:
 		return
 	visible = false
 	state = State.HIDDEN
+	Audio.paper.stop_printing()
+	Audio.paper.sheet()
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = _mouse_before
 
@@ -100,6 +102,9 @@ func close() -> void:
 ## Spazio o clic: mentre stampa stampa subito tutto; poi, se non c'è una scelta da fare, va avanti.
 func press() -> void:
 	if state == State.PRINTING:
+		Audio.paper.stop_printing()
+		if _t <= _stamp_at:
+			Audio.play(_sound)
 		_t = _end
 		_refresh()
 	elif state == State.DONE and mode == Mode.FIRST:
@@ -137,8 +142,13 @@ func _process(delta: float) -> void:
 		return
 	var before := _t
 	_t += delta
-	if before < _stamp_at and _t >= _stamp_at:
+	for line in _printed:
+		if before <= line.start and line.start < _t:
+			Audio.paper.print_row(COUNT_SECONDS)
+	if before <= _stamp_at and _stamp_at < _t:
 		Audio.play(_sound)
+	if before <= _sign_at and _sign_at < _t:
+		Audio.paper.signature()
 	_refresh()
 
 

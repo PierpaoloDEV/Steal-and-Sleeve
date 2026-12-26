@@ -67,6 +67,7 @@ func take() -> void:
 	lowered = false
 	visible = true
 	_refresh()
+	Audio.paper.sheet()
 	_slide_to(0.0)
 
 
@@ -80,6 +81,7 @@ func toggle() -> bool:
 	if not in_hand():
 		return false
 	lowered = not lowered
+	Audio.paper.sheet()
 	_slide_to(1.0 if lowered else 0.0)
 	return true
 
@@ -113,6 +115,7 @@ func _did(task: FirstDay.Task) -> void:
 		return
 	if visible and not lowered:
 		_strike[task] = 0.01
+		Audio.paper.pen()
 		create_tween().tween_method(_strike_to.bind(task), 0.0, 1.0, STRIKE_SECONDS)
 	else:
 		_strike_to(1.0, task)

@@ -52,6 +52,7 @@ func open(p_run: Run, p_studio: PolaroidStudio) -> void:
 	_opened_frame = Engine.get_process_frames()
 	visible = true
 	_mouse_before = Input.mouse_mode
+	Audio.paper.sheet()
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_hint.text = tr("PIN_BOARD_HINT") % InputKeys.label_for("interact")
@@ -63,6 +64,7 @@ func close() -> void:
 	if not visible:
 		return
 	visible = false
+	Audio.paper.sheet()
 	put_down()
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = _mouse_before

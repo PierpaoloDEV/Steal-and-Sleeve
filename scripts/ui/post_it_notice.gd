@@ -61,5 +61,6 @@ func _next() -> void:
 	_left = SECONDS
 	# Prima la misura delle parole nuove, poi la caduta: parte da dov'è adesso.
 	_note.reset_size()
-	Cartoleria.drop_in([_note], 0.0)
+	Cartoleria.drop_in([_note], 0.0, false)
+	Audio.paper.tape()
 	_shown()

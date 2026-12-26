@@ -31,6 +31,8 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	var shop := run.tipped_shop() if run != null else -1
+	if shop >= 0 and not _note.visible:
+		Audio.paper.tape()
 	_note.visible = shop >= 0
 	if shop < 0:
 		return

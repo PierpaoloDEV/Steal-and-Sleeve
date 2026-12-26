@@ -1848,7 +1848,10 @@ Lo fa l'autoload `Audio`: ogni suono è una riga di `SoundBook` (che posto ha, q
 - **Negozi:** brusio dei clienti, che cresce col livello del negozio; a negozi chiusi non c'è.
 - **Retrobottega:** ogni macchinario ha il suo rumore (ronzio dei nastri, clac dello smistatore, fruscio dello sbustatore) e lo senti da dove si trova; più la fabbrica cresce, più si sente lavorare. Oltre un certo numero di copie dello stesso suono le più lontane tacciono, così cento nastri non diventano un frastuono.
 
-**Suoni dell'interfaccia: la Cartoleria (§10).** Tutti i suoni di menu e HUD sono di carta e cancelleria, niente "bip" elettronici: fruscio dei fogli, penna che scrive quando un numero si aggiorna, timbro per "RECORD!" e "COMPRATO", nastro adesivo, stampante a scontrini e strappo dello scontrino per il resoconto serale (§5.5).
+**Suoni dell'interfaccia: la Cartoleria (§10).** Tutti i suoni di menu e HUD sono di carta e cancelleria, niente "bip" elettronici: fruscio dei fogli, penna che scrive quando un numero si aggiorna, timbro per "RECORD!" e "COMPRATO", nastro adesivo, stampante a scontrini e strappo dello scontrino per il resoconto serale (§5.5). Li suona `Audio.paper` (`PaperSounds`).
+- Ogni pulsante risponde da solo quando ci arrivi sopra e quando lo premi; scorrendo in fretta i suoni non si sommano.
+- La stampante suona finché la riga si stampa e tace durante il timbro.
+- La penna scrive un numero che cambia dopo essere stato fermo; se cambia di continuo tace.
 
 **Da dove vengono gli effetti:** librerie libere da licenza (CC0, es. Kenney e Freesound CC0) più registrazioni proprie per i suoni importanti, come lo strappo della bustina (§6.2).
 

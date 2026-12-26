@@ -948,7 +948,8 @@ func _show_banner(card: Card) -> void:
 		info += "  ·  " + tr("NEW_CARD")
 	_banner_info.text = info
 	_banner.visible = true
-	Cartoleria.drop_in([_banner])
+	# Zitto: qui parlano le frasi delle rarità.
+	Cartoleria.drop_in([_banner], 0.07, false)
 
 
 func _hint_for_state() -> String:
