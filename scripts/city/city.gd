@@ -138,6 +138,8 @@ var set_notice: SetCompletedNotice
 var achievement_notice: AchievementNotice
 ## La luce dei preset (`res://assets/environments/`), secondo l'ora e dove sei.
 var lighting: CityLighting
+## I rumori di fondo della strada e dei negozi (§10.3).
+var ambience: PlaceAmbience
 ## Il tablet (§9.0): Tab lo tira fuori, anche di giorno, ovunque tu sia.
 var tablet: Tablet
 ## La schermata di Tutto lo scaffale (§3.5), aperta al bancone di un negozio.
@@ -181,6 +183,7 @@ func setup(p_run: Run) -> void:
 	_build_street_houses()
 	_build_lots()
 	_build_minimap()
+	_build_ambience()
 	_build_day_cycle()
 	_build_tablet()
 	_build_finale()
@@ -363,7 +366,7 @@ func _apply_light() -> void:
 	lighting.evening = run.phase == Run.Phase.EVENING
 
 
-## Dove sei decide l'ambiente: strada, un negozio o il tuo negozio.
+## Dove sei decide la luce e i rumori di fondo: strada, un negozio o il tuo negozio.
 func _update_place() -> void:
 	if lighting == null:
 		return
@@ -371,12 +374,15 @@ func _update_place() -> void:
 	if player == null:
 		return
 	var at := player.global_position
+	var shop := shop_with_player()
 	if your_shop.contains(at):
 		lighting.place = CityLighting.Place.YOUR_SHOP
-	elif shop_with_player() != null or hardware.contains(at):
+	elif shop != null or hardware.contains(at):
 		lighting.place = CityLighting.Place.SHOP
 	else:
 		lighting.place = CityLighting.Place.STREET
+	ambience.listen(PlaceAmbience.sounds_for(theme.id, lighting.place != CityLighting.Place.STREET,
+			shop.data.level if shop != null and run.shops_open() else 0, not run.is_evening()))
 
 
 ## Girato il Cartello (§2): prima di aprire si chiede conferma.
@@ -496,6 +502,12 @@ func _start_next_day() -> void:
 	if player != null:
 		player.unlock()
 	_watch_day()
+
+
+func _build_ambience() -> void:
+	ambience = PlaceAmbience.new()
+	ambience.name = "Ambience"
+	add_child(ambience)
 
 
 func _ring_bell() -> void:

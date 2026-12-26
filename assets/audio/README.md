@@ -15,5 +15,6 @@ Come si aggiunge un suono (SPEC §10.3). `test/audio/audio_files_test.gd` contro
 3. **Volume uniforme:** picco tra −12 e −0,5 dBFS nei WAV ✔ (`edit/normalize` resta spento, altrimenti un fruscio diventa forte come un allarme); musica a circa −20 LUFS, uguale per tutti i brani. Quanto si sente un suono nel gioco si decide con `db` in `SoundBook`, non rifacendo il file.
 4. **Nessun clic:** un loop finisce dove comincia; un suono breve parte e finisce a zero.
 5. **Riprese diverse:** `<nome>_1.wav`, `<nome>_2.wav`… In `SoundBook` la riga dà un array e ogni volta ne esce una.
-6. **La riga in `scripts/audio/sound_book.gd`:** che posto ha nel mix, quanto fa abbassare il resto, quante copie, quanto varia. Si suona con `Audio.speaker` o `Audio.flat` e `Audio.play`, mai con `play()`.
-7. **La licenza** in `docs/licenze.md`, nello stesso commit. Il file di licenza originale resta in `assets/audio/licenses/<pacchetto>/`.
+6. **Rumori di fondo:** 24 kHz bastano, e un loop lungo pesa la metà. Quelli di un posto li accende `PlaceAmbience`, quelli dei macchinari `MachineSounds`.
+7. **La riga in `scripts/audio/sound_book.gd`:** che posto ha nel mix, quanto fa abbassare il resto, quante copie, quanto varia. Si suona con `Audio.speaker` o `Audio.flat` e `Audio.play`, mai con `play()`.
+8. **La licenza** in `docs/licenze.md`, nello stesso commit. Il file di licenza originale resta in `assets/audio/licenses/<pacchetto>/`.
