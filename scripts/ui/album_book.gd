@@ -99,6 +99,7 @@ func close() -> void:
 	if not visible:
 		return
 	visible = false
+	Audio.paper.sheet()
 	for flyer in _flyers.get_children():
 		flyer.queue_free()
 	if DisplayServer.get_name() != "headless":
@@ -118,12 +119,14 @@ func turn_to(card_set: CardSetData) -> void:
 		return
 	_page = page
 	_selected = -1
+	Audio.paper.sheet()
 	_refresh_page()
 
 
 ## Gira di `step` pagine, avanti o indietro, ricominciando dall'altra parte.
 func turn(step: int) -> void:
 	_page = posmod(_page + step, _sets.size())
+	Audio.paper.sheet()
 	_selected = -1
 	_refresh_page()
 
@@ -250,6 +253,7 @@ func _announce(card: Card, result: Run.AlbumResult) -> void:
 		_stamp.scale = Vector2(2.2, 2.2)
 		_stamp.modulate.a = 0.0
 		var tween := _stamp.create_tween().set_parallel()
+		tween.tween_callback(Audio.paper.stamp).set_delay(FLY_SECONDS + 0.2)
 		tween.tween_property(_stamp, "scale", Vector2.ONE, 0.25).set_delay(FLY_SECONDS) \
 				.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 		tween.tween_property(_stamp, "modulate:a", 1.0, 0.15).set_delay(FLY_SECONDS)

@@ -115,6 +115,7 @@ func notify(text: String) -> void:
 	_notice_text.text = text
 	_notice.visible = true
 	_notice_left = NOTICE_SECONDS
+	Audio.paper.tape()
 	_place.call_deferred()
 
 

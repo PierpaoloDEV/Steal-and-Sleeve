@@ -69,6 +69,8 @@ func cart_text() -> String:
 func show_pockets(filled: int, slots: int, full := false) -> void:
 	if filled == _shown_filled and slots == _shown_slots and full == _shown_full:
 		return
+	if full and not _shown_full:
+		Audio.paper.tape()
 	_shown_full = full
 	_shown_filled = filled
 	_shown_slots = slots

@@ -112,6 +112,7 @@ func open(p_run: Run, p_tab := -1, p_at_counter := false) -> void:
 	if p_tab >= 0:
 		_select_tab(p_tab)
 	visible = true
+	Audio.paper.sheet()
 	_shown_key = ""
 	_refresh()
 	opened.emit()
@@ -122,6 +123,7 @@ func close() -> void:
 	if not visible:
 		return
 	visible = false
+	Audio.paper.sheet()
 	at_counter = false
 	if run != null and run.is_evening():
 		run.see_news()
@@ -874,6 +876,8 @@ func _stamp(id: String) -> void:
 	tween.tween_property(stamp, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK) \
 			.set_ease(Tween.EASE_IN)
 	tween.tween_property(stamp, "modulate:a", 1.0, 0.1)
+	# Il colpo quando si appoggia sulla riga.
+	tween.tween_callback(Audio.paper.stamp).set_delay(0.12)
 
 
 func _new_tag() -> Control:

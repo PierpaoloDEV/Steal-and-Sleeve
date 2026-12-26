@@ -65,6 +65,15 @@ static func _fill() -> void:
 	add(&"thermometer_pop", K.EFFECT, _file.bind("world/thermometer_pop"))
 	add(&"card_dive", K.EFFECT, _file.bind("world/card_dive"))
 	add(&"stamp", K.EFFECT, _file.bind("flat/stamp"), {semitones = 0.5})
+	# L'interfaccia, di carta e cancelleria (`PaperSounds`).
+	add(&"ui_touch", K.EFFECT, _takes.bind("flat/ui_touch", 4), {semitones = 1.0, spread_db = 1.5, db = -17.0})
+	add(&"ui_press", K.EFFECT, _takes.bind("flat/ui_press", 3), {semitones = 1.0, spread_db = 1.0, db = -10.0})
+	add(&"ui_sheet", K.EFFECT, _takes.bind("flat/ui_sheet", 3), {semitones = 1.0, spread_db = 1.0, db = -12.0})
+	add(&"ui_pen", K.EFFECT, _takes.bind("flat/ui_pen", 3), {semitones = 1.0, spread_db = 1.0, db = -15.0})
+	add(&"ui_signature", K.EFFECT, _file.bind("flat/ui_signature"), {db = -12.0})
+	add(&"ui_tape", K.EFFECT, _file.bind("flat/ui_tape"), {semitones = 1.0, spread_db = 1.0, db = -12.0})
+	add(&"receipt_print", K.EFFECT, _takes.bind("flat/receipt_print", 4), {semitones = 0.3, db = -14.0})
+	add(&"receipt_tear", K.EFFECT, _file.bind("flat/receipt_tear"), {semitones = 0.7, db = -5.0})
 	# Il tuo negozio, l'asta, il garage e la Bacheca.
 	add(&"guest_rich", K.EFFECT, _file.bind("world/guest_rich"))
 	add(&"guest_influencer", K.EFFECT, _file.bind("world/guest_influencer"))

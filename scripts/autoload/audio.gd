@@ -35,6 +35,8 @@ var _wait := 0.0
 var _wanted: Dictionary[StringName, float] = {}
 var _ducked: Dictionary[StringName, float] = {}
 var _hold: Dictionary[StringName, float] = {}
+## I suoni di carta dell'interfaccia: qui perché servono in ogni scena, menu e pausa compresi.
+var paper: PaperSounds
 
 
 func _ready() -> void:
@@ -43,6 +45,9 @@ func _ready() -> void:
 		_ducked[bus] = 0.0
 		_hold[bus] = 0.0
 		_apply(bus)
+	paper = PaperSounds.new()
+	paper.name = "Paper"
+	add_child(paper)
 
 
 # --- gli altoparlanti ---------------------------------------------------------------------

@@ -130,8 +130,10 @@ static func theme() -> Theme:
 
 
 ## Fa cadere i pezzi `pieces` uno dopo l'altro, un po' storti, finché si raddrizzano al loro
-## posto (§10). Da chiamare quando sono già al loro posto.
-static func drop_in(pieces: Array, step := 0.07) -> void:
+## posto (§10), con un fruscio solo per tutti se `rustle`. Da chiamare quando sono già al loro posto.
+static func drop_in(pieces: Array, step := 0.07, rustle := true) -> void:
+	if rustle:
+		Audio.paper.sheet()
 	var delay := 0.0
 	for piece: Control in pieces:
 		if not is_instance_valid(piece):
@@ -151,8 +153,9 @@ static func drop_in(pieces: Array, step := 0.07) -> void:
 		delay += step
 
 
-## Riscrive `label` con il testo nuovo e un piccolo tremolio, come cancellato e riscritto.
+## Riscrive `label` con il testo nuovo e un piccolo tremolio, come cancellato e riscritto a penna.
 static func rewrite(label: Label, text: String) -> void:
+	Audio.paper.number()
 	label.text = text
 	label.pivot_offset = label.size / 2.0
 	var tween := label.create_tween()
