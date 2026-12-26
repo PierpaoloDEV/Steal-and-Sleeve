@@ -5,6 +5,7 @@ extends Node3D
 ## merce, è -Z. Il codice ci trova:
 ## - `Goods` (`Marker3D`): dove si vede la merce che il macchinario ha dentro;
 ## - `Worker` (`Marker3D`): dove sta lo sbustatore, solo nella scrivania;
+## - `Basket` (`Marker3D`): il fondo del cestino delle carte pronte, solo nella scrivania;
 ## - i `MachineMotion`, che muovono le parti mobili.
 ## Quello che mostra lo decide la simulazione (`follow`): da qui non si decide niente.
 

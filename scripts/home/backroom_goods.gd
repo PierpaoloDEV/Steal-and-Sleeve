@@ -8,7 +8,8 @@ extends Node3D
 ##   carte del colore della rarità, con le sue stelle. Sui nastri seguono il percorso della cella, dal lato da cui
 ##   sono entrate al lato davanti, così le curve si vedono.
 ## - **Nei macchinari** la bustina della baia e della scrivania sta sopra il piano, le carte che
-##   escono dalla scrivania in un mazzetto, quelle della cassetta in una pila che cresce.
+##   escono dalla scrivania in un mazzetto, quelle della cassetta, o del cestino della
+##   scrivania, in una pila che cresce.
 ## - **Nei macchinari** la merce sta sul segnaposto `Goods` della loro scena.
 ## - **Lo sbustatore** sta in mezzo alla scrivania (§6.1, colli di bottiglia solo a vista): lavora,
 ##   dorme a testa bassa ("z Z") se non ha bustine, si guarda intorno ("?") se l'uscita è bloccata.
@@ -167,7 +168,7 @@ func _process(delta: float) -> void:
 	# calcola una volta sola, e le istanze si scrivono subito al loro posto.
 	var most := 0
 	for piece in run.layout.pieces:
-		most += piece.goods.size()
+		most += piece.goods.size() + mini(1, piece.basket.size())
 	var packs := _room_for(_packs.multimesh, most)
 	var cards := _room_for(_cards.multimesh, most)
 	var pack_count := 0
@@ -180,6 +181,12 @@ func _process(delta: float) -> void:
 		ways.append(_dir3(BackroomLayout.DIRS[turns]))
 		bases.append(Basis(Vector3.UP, MachineView.yaw(turns)))
 	for piece in run.layout.pieces:
+		if not piece.basket.is_empty():
+			var under := MachineView.center(piece.data(), piece.origin, piece.turns) \
+					+ bases[piece.turns] * MachineView.basket_spot(piece.data())
+			cards.set_instance_transform(card_count, _pile(piece.basket.size(), bases[piece.turns], under))
+			cards.set_instance_color(card_count, _tint(piece.basket.back().card))
+			card_count += 1
 		if piece.goods.is_empty():
 			continue
 		var belt := piece.data().belt
@@ -242,13 +249,17 @@ func _tint(card: Card) -> Color:
 ## nella stanza è in `top`. Nella cassetta le carte sono una pila sola, alta quanto sono.
 static func _inside(piece: BackroomLayout.Piece, index: int, turned: Basis, top: Vector3) -> Transform3D:
 	if piece.id == BackroomSim.CARD_BOX_ID:
-		var count := piece.goods.size()
-		var height := maxf(1.0, count * 0.5)
-		return Transform3D(turned.scaled_local(Vector3(1, height, 1)),
-				top + Vector3(0, CARD_SIZE.y * height / 2.0, 0))
+		return _pile(piece.goods.size(), turned, top)
 	if piece.id == BackroomSim.LINE_ID:
 		return _on_line(piece, index, turned, top)
 	return Transform3D(turned * Basis(Vector3.UP, index * 0.3), top + Vector3(0, index * 0.012, 0))
+
+
+## La pila di `count` carte girata di `turned` e appoggiata in `top`: una scatola sola, alta quanto sono.
+static func _pile(count: int, turned: Basis, top: Vector3) -> Transform3D:
+	var height := maxf(1.0, count * 0.5)
+	return Transform3D(turned.scaled_local(Vector3(1, height, 1)),
+			top + Vector3(0, CARD_SIZE.y * height / 2.0, 0))
 
 
 ## Sulla linea automatica (§6.5) le bustine in lavorazione stanno in fila dal fondo verso le

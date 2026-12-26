@@ -74,6 +74,11 @@ static func goods_spot(data: MachineData) -> Vector3:
 	return _spot(data, "Goods")
 
 
+## Dove sta la pila di carte nel cestino della scrivania `data`.
+static func basket_spot(data: MachineData) -> Vector3:
+	return _spot(data, "Basket")
+
+
 ## Dove sta in piedi lo sbustatore, nello spazio della scrivania `data`.
 static func worker_spot(data: MachineData) -> Vector3:
 	return _spot(data, "Worker")
