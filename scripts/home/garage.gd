@@ -210,6 +210,9 @@ func _leave(index: int) -> void:
 	var slot := parked[index]
 	var body := slot.model
 	var start := body.transform
+	# Il suono parte da questo veicolo, non dal centro del garage.
+	if is_inside_tree():
+		_sound.global_position = body.global_position + Vector3.UP
 	var tween := create_tween()
 	slot.leaving = tween
 	var seconds := DEPARTURE_SECONDS[slot.tier]
@@ -224,27 +227,27 @@ func _leave(index: int) -> void:
 					.set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_IN)
 		1:
 			# Il furgone suona due volte e parte impennandosi sulle sospensioni.
-			_play(&"garage_honk", [2, 520.0])
+			_play(&"garage_van_horn")
 			tween.tween_interval(0.5)
 			tween.tween_property(body, "rotation:x", deg_to_rad(6.0), 0.2)
 			tween.parallel().tween_property(body, "position:z", start.origin.z - 6.0, seconds - 0.5) \
 					.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		2:
 			# Il camion fa la clacsonata bassa e alza il muso come in un'impennata.
-			_play(&"garage_honk", [1, 190.0])
+			_play(&"garage_truck_horn")
 			tween.tween_property(body, "rotation:x", deg_to_rad(12.0), 0.5) \
 					.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 			tween.tween_property(body, "position:z", start.origin.z - 7.0, seconds - 0.5) \
 					.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		3:
 			# Il Tir suona la tromba, prende la rincorsa all'indietro e sfila via lentissimo.
-			_play(&"garage_honk", [1, 140.0, 1.0])
+			_play(&"garage_semi_horn")
 			tween.tween_property(body, "position:z", start.origin.z + 0.4, 0.6)
 			tween.tween_property(body, "position:z", start.origin.z - 10.0, seconds - 0.6) \
 					.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 		4:
 			# L'elicottero fa girare il rotore, si stacca a fatica e sale col muso giù.
-			_play(&"garage_whirr", [seconds])
+			_play(&"garage_rotor")
 			var rotor := body.get_node_or_null("Rotor") as Node3D
 			if rotor != null:
 				tween.parallel().tween_property(rotor, "rotation:y", TAU * 12.0, seconds) \
@@ -256,7 +259,7 @@ func _leave(index: int) -> void:
 					.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		5:
 			# L'UFO accende il raggio traente, gira su sé stesso e schizza in alto.
-			_play(&"garage_wobble", [seconds])
+			_play(&"garage_ufo")
 			var beam := body.get_node_or_null("Beam") as Node3D
 			if beam != null:
 				beam.visible = true
@@ -280,7 +283,7 @@ func _leave(index: int) -> void:
 			for n in [3, 2, 1]:
 				tween.tween_callback(func() -> void:
 					count.text = str(n)
-					_play(&"garage_honk", [1, 880.0, 0.15]))
+					_play(&"garage_countdown"))
 				tween.tween_property(body, "position:x", start.origin.x + 0.05, 0.25)
 				tween.tween_property(body, "position:x", start.origin.x, 0.25)
 			var flame := body.get_node_or_null("Flame") as Node3D
@@ -288,7 +291,7 @@ func _leave(index: int) -> void:
 				count.queue_free()
 				if flame != null:
 					flame.visible = true
-				_play(&"garage_whirr", [1.8]))
+				_play(&"garage_rocket"))
 			tween.tween_property(body, "position:y", start.origin.y + 15.0, seconds - 1.5) \
 					.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
 	# Tornato a terra e com'era, pronto per quando il veicolo rientra.
@@ -309,10 +312,10 @@ func _reset_model(index: int, start: Transform3D) -> void:
 		rotor.rotation = Vector3.ZERO
 
 
-func _play(sound: StringName, args: Array = []) -> void:
+func _play(sound: StringName) -> void:
 	if not is_inside_tree():
 		return
-	Audio.load_sound(_sound, sound, args)
+	Audio.load_sound(_sound, sound)
 	Audio.play(_sound)
 
 

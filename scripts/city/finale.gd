@@ -297,6 +297,9 @@ func _place_guests() -> void:
 				pause.tween_callback(mutter))
 			mutter.call()
 		Audio.play(voice)
+		if i % 3 == 0:
+			# Ognuno batte le mani da un punto diverso, o sembrerebbero uno solo.
+			voice.seek(_rng.randf() * voice.stream.get_length())
 
 
 ## Il veicolo di vendita di adesso, parcheggiato davanti alla villa.

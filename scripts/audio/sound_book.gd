@@ -1,8 +1,7 @@
 class_name SoundBook
 extends RefCounted
 ## Tutti i suoni del gioco (SPEC §10.3): l'unico posto dove un nome diventa un suono. Per cambiarne
-## uno, o per passare da quelli fatti dal codice a un file, si tocca solo la sua riga. A suonarli
-## pensa `Audio`.
+## uno si tocca solo la sua riga. A suonarli pensa `Audio`.
 
 static var _specs: Dictionary[StringName, SoundSpec] = {}
 static var _filled := false
@@ -61,22 +60,26 @@ static func _fill() -> void:
 	add(&"voice_ehi", K.VOICE, _voice.bind("ehi"), {duck = D.WARN, semitones = 0.7, spread_db = 1.0})
 	add(&"voice_talk", K.VOICE, _voice.bind("talk"), {semitones = 1.2, spread_db = 1.0})
 	# Villa, festa e rogito.
-	add(&"applause", K.EFFECT, PartySounds.applause, {copies = 4})
-	add(&"firework", K.EFFECT, PartySounds.firework, {copies = 6, semitones = 2.0, spread_db = 2.0})
-	add(&"thermometer_pop", K.EFFECT, PartySounds.pop)
-	add(&"card_dive", K.EFFECT, PartySounds.dive)
-	add(&"stamp", K.EFFECT, PartySounds.stamp)
+	add(&"applause", K.EFFECT, _file.bind("world/applause_loop"), {copies = 4, db = -3.0})
+	add(&"firework", K.EFFECT, _takes.bind("world/firework", 3), {copies = 6, semitones = 2.0, spread_db = 2.0})
+	add(&"thermometer_pop", K.EFFECT, _file.bind("world/thermometer_pop"))
+	add(&"card_dive", K.EFFECT, _file.bind("world/card_dive"))
+	add(&"stamp", K.EFFECT, _file.bind("flat/stamp"), {semitones = 0.5})
 	# Il tuo negozio, l'asta, il garage e la Bacheca.
-	add(&"guest_rich", K.EFFECT, YourShopSounds.rich)
-	add(&"guest_influencer", K.EFFECT, YourShopSounds.influencer)
-	add(&"auction_knock", K.EFFECT, YourShopSounds.knock)
-	add(&"auction_bid", K.EFFECT, YourShopSounds.bid)
-	add(&"auction_gavel", K.EFFECT, YourShopSounds.gavel)
-	add(&"garage_cough", K.EFFECT, GarageSounds.cough)
-	add(&"garage_honk", K.EFFECT, GarageSounds.honk)
-	add(&"garage_whirr", K.EFFECT, GarageSounds.whirr)
-	add(&"garage_wobble", K.EFFECT, GarageSounds.wobble)
-	add(&"polaroid", K.EFFECT, PolaroidSounds.click)
+	add(&"guest_rich", K.EFFECT, _file.bind("world/guest_rich"))
+	add(&"guest_influencer", K.EFFECT, _file.bind("world/guest_influencer"))
+	add(&"auction_knock", K.EFFECT, _file.bind("flat/auction_knock"))
+	add(&"auction_bid", K.EFFECT, _bid, {db = -6.0})
+	add(&"auction_gavel", K.EFFECT, _file.bind("flat/auction_gavel"))
+	add(&"garage_cough", K.EFFECT, _file.bind("world/garage_cough"), {semitones = 0.7})
+	add(&"garage_van_horn", K.EFFECT, _file.bind("world/garage_van_horn"), {semitones = 0.3, db = -4.0})
+	add(&"garage_truck_horn", K.EFFECT, _file.bind("world/garage_truck_horn"), {semitones = 0.3, db = -4.0})
+	add(&"garage_semi_horn", K.EFFECT, _file.bind("world/garage_semi_horn"), {semitones = 0.3, db = -4.0})
+	add(&"garage_rotor", K.EFFECT, _file.bind("world/garage_rotor"), {semitones = 0.5})
+	add(&"garage_ufo", K.EFFECT, _file.bind("world/garage_ufo"), {semitones = 0.5, db = -4.0})
+	add(&"garage_countdown", K.EFFECT, _file.bind("world/garage_countdown"), {db = -4.0})
+	add(&"garage_rocket", K.EFFECT, _file.bind("world/garage_rocket"), {semitones = 0.5})
+	add(&"polaroid", K.EFFECT, _file.bind("world/polaroid"), {semitones = 0.5})
 	# Il banco da lavoro.
 	add(&"bench_tear", K.EFFECT, _file.bind("flat/tear"), {semitones = 1.3, spread_db = 1.0, db = -1.0})
 	add(&"bench_deal", K.EFFECT, _takes.bind("flat/bench_deal", 6), {semitones = 1.0, spread_db = 1.5, db = -10.0})
@@ -91,6 +94,11 @@ static func _fill() -> void:
 
 static func _voice(file: String) -> AudioStream:
 	return _file("voices/" + file)
+
+
+## Il rilancio numero `count` dell'asta (da 1): due note, più alte a ogni rilancio.
+static func _bid(count := 1) -> AudioStream:
+	return _file("flat/auction_bid_%d" % clampi(count, 1, IllegalAuction.MAX_RAISES))
 
 
 static func _file(path: String) -> AudioStream:
