@@ -793,6 +793,27 @@ func load_deposit_box(index := -1) -> bool:
 	return true
 
 
+## Se si può riprendere quello che c'è sul veicolo `index`: di sera, se è qui e non è vuoto (§5.2).
+func can_unload_vehicle(index := -1) -> bool:
+	return can_depart(index)
+
+
+## Riprende tutto quello che c'è sul veicolo `index`, caricato per sbaglio: le carte tornano nel
+## mazzetto, bustine e box in cima al Deposito. Restituisce quanti pezzi erano; 0 se non si può.
+func unload_vehicle(index := -1) -> int:
+	if not can_unload_vehicle(index):
+		return 0
+	var target := vehicle_at(index)
+	var count := target.cards.size() + target.packs.size() + target.boxes.size()
+	bundle.append_array(target.cards)
+	deposit = target.packs + deposit
+	deposit_boxes = target.boxes + deposit_boxes
+	target.cards.clear()
+	target.packs.clear()
+	target.boxes.clear()
+	return count
+
+
 ## Se si può far partire a mano il veicolo `index` ("Parti adesso", anche con la Centralina,
 ## §5.3): di sera, in garage e con qualcosa a bordo (§5.2).
 func can_depart(index := -1) -> bool:

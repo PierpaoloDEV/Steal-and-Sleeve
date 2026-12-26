@@ -126,7 +126,7 @@ NEW_CARD,NUOVA!,NEW!,¡NUEVA!,NOUVELLE !,NEU!,NOVA!
 HOLO_CARD,olografica,holo,holográfica,holographique,holografisch,holográfica
 LOAD_BUNDLE,Carica il mazzetto,Load the bundle,Cargar el montón,Charger la pile,Stapel aufladen,Carregar o maço
 LOAD_PACK,Carica una bustina dal deposito,Load a pack from storage,Cargar un sobre del depósito,Charger un booster du dépôt,Einen Booster aus dem Lager aufladen,Carregar um pacote do depósito
-DEPART_TO_SELL,Parti a vendere,Go and sell,Ir a vender,Partir vendre,Losfahren und verkaufen,Partir para vender
+DEPART_TO_SELL,Manda a vendere,Send off to sell,Mandar a vender,Envoyer vendre,Zum Verkauf schicken,Mandar vender
 DEPART_CONFIRM,"A bordo: %d carte, %d bustine sigillate. Valore stimato: %s. Partire a vendere?","On board: %d cards, %d sealed packs. Estimated value: %s. Go and sell?","A bordo: %d cartas, %d sobres cerrados. Valor estimado: %s. ¿Ir a vender?","À bord : %d cartes, %d boosters scellés. Valeur estimée : %s. Partir vendre ?","An Bord: %d Karten, %d versiegelte Booster. Geschätzter Wert: %s. Losfahren und verkaufen?","A bordo: %d cartas, %d pacotes lacrados. Valor estimado: %s. Partir para vender?"
 DEPART_YES,Parti!,Go!,¡Vamos!,En route !,Los!,Partiu!
 VEHICLE_AWAY,In viaggio: %d s,On the road: %d s,De viaje: %d s,En route : %d s,Unterwegs: %d s,Na estrada: %d s
@@ -214,6 +214,8 @@ BENCH_BOXES,box: %d,boxes: %d,cajas: %d,boîtes : %d,Displays: %d,caixas: %d
 BENCH_ONLY_BOXES,Bustine finite: alzati e apri un box,No packs left: stand up and open a box,No quedan sobres: levántate y abre una caja,Plus de boosters : lève-toi et ouvre une boîte,Keine Booster mehr: steh auf und öffne ein Display,Acabaram os pacotes: levante e abra uma caixa
 LOAD_BOX,Carica un box dal deposito,Load a box from storage,Cargar una caja del depósito,Charger une boîte du dépôt,Ein Display aus dem Lager aufladen,Carregar uma caixa do depósito
 LOAD_BOX_NOTE,[%s] un box,[%s] a box,[%s] una caja,[%s] une boîte,[%s] ein Display,[%s] uma caixa
+LOAD_PACK_NOTE,[%s] una bustina,[%s] a pack,[%s] un sobre,[%s] un booster,[%s] einen Booster,[%s] um pacote
+TAKE_BACK,[%s] riprendi tutto,[%s] take it all back,[%s] recupera todo,[%s] tout reprendre,[%s] alles zurücknehmen,[%s] pegar tudo de volta
 DEPART_CONFIRM_BOXES,"A bordo: %d carte, %d bustine e %d box sigillati. Valore stimato: %s. Partire a vendere?","On board: %d cards, %d sealed packs and %d sealed boxes. Estimated value: %s. Go and sell?","A bordo: %d cartas, %d sobres y %d cajas cerrados. Valor estimado: %s. ¿Ir a vender?","À bord : %d cartes, %d boosters et %d boîtes scellés. Valeur estimée : %s. Partir vendre ?","An Bord: %d Karten, %d versiegelte Booster und %d Displays. Geschätzter Wert: %s. Losfahren und verkaufen?","A bordo: %d cartas, %d pacotes e %d caixas lacrados. Valor estimado: %s. Partir para vender?"
 FILL_DISPLAYS,Riempi gli espositori,Fill the displays,Llenar los expositores,Remplir les présentoirs,Auslagen befüllen,Encher os expositores
 DISPLAYS_TITLE,Gli espositori del negozio,Your shop's displays,Los expositores de la tienda,Les présentoirs de la boutique,Die Auslagen deines Ladens,Os expositores da loja

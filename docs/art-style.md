@@ -41,7 +41,7 @@ Senza effetti, per confronto (la forma deve reggere anche così, è la qualità 
   | Oggetto piccolo (bustina, box, chiave, granata) | ≤ 600 |
   | Telecamera; Aspiratore coi due bocchettoni; nascondiglio della chiave; vortice | ≤ 1.100; ≤ 1.800; ≤ 1.600; ≤ 2.000 |
   | Kit di pareti di un angolo di negozio | ≤ 10.000 |
-  | Stanza del retrobottega col garage | ≤ 10.000; il capannone (dal livello 5) ≤ 16.000 |
+  | Stanza del retrobottega con la stradina del veicolo | ≤ 10.000; il capannone (dal livello 5) ≤ 16.000 |
   | Pezzo di palazzina (piano terra o piano; tetto) | ≤ 1.100; ≤ 400 |
   | Negozio visto da fuori (facciata, insegna, tende e arredo) | ≤ 8.000 fino al livello 3; ≤ 10.000 al 4; ≤ 12.000 al 5 e al Megastore |
   | Lampione; arredo di tutta la strada (panchine, cestini, buche…); cordoli e strisce; nastro da inaugurazione | ≤ 600; ≤ 7.500; ≤ 3.000; ≤ 2.300 |
@@ -146,7 +146,7 @@ Ogni negozio ha **un colore principale** che sta su divisa del commesso, insegna
 - **Ferramenta Industriale:** grigio e giallo da cantiere, metallo e lamiera, l'unica con le luci accese la sera.
 - **Il tuo negozio:** crema e legno, colore d'accento **rosso pomodoro** `#d9483b` (cartello APERTO/CHIUSO, grembiule del tuo commesso). Cresce con il retrobottega ma resta riconoscibile.
   - **Il locale (#142)** è uguale a ogni livello: tende a righe pomodoro e crema, fascia pomodoro coi semi delle carte, doghe chiare, boiserie crema, travi di legno. I livelli aggiungono l'insegna al neon (2), tappeto, alberelli e lampadario (4) e la targa Boutique (5).
-  - **Il retrobottega (#142)** ha tre epoche: doghe e boiserie di legno come il locale (livelli 1–2), magazzino con la fascia pomodoro, i pilastrini e le lastre grandi quanto una cella (3–4), capannone di lamiera con capriate rosse e cemento (dal 5). Neon freddi a ogni livello; attorno al varco del garage la baia a strisce gialle e nere. È un kit di moduli larghi come una cella (1,5 m): sotto i 2 m niente sporge dai muri più di 2 cm.
+  - **Il retrobottega (#142)** ha tre epoche: doghe e boiserie di legno come il locale (livelli 1–2), magazzino con la fascia pomodoro, i pilastrini e le lastre grandi quanto una cella (3–4), capannone di lamiera con capriate rosse e cemento (dal 5). Neon freddi a ogni livello; attorno al varco del veicolo la baia a strisce gialle e nere. È un kit di moduli larghi come una cella (1,5 m): sotto i 2 m niente sporge dai muri più di 2 cm.
   - `wood_walnut` è il legno scuro **opaco** di questi mobili: `wood_dark` ha uno strato lucido che di giorno riflette il cielo e diventa blu sui piani larghi.
 - **Temi delle città** (§3.1 dello SPEC) cambiano solo l'esterno: provincia (intonaci caldi, tegole), mare (bianco e azzurro, legno sbiancato), montagna (pietra grigia, legno scuro, tetti spioventi), tropicale (colori accesi, legno chiaro, palme).
 
@@ -221,7 +221,7 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 - definitivi (#143): nastri ✅ (normale, veloce, express; dritti e in curva), baia di carico ✅, scrivania ✅ con lo sbustatore ✅ in piedi in mezzo, cassetta delle carte ✅, splitter ✅ e unione ✅, smistatore per rarità ✅ e programmabile ✅, Raccoglitore ✅, Duplicatore ✅, Nastro al veicolo ✅, Alimentatore vetrine ✅, Centralina di spedizione ✅, braccio meccanico ✅ (Mk1, Mk2, Mk3: uno, due, tre bracci), linea automatica ✅
 - **come si leggono i macchinari:** uno zoccolo basso nel colore del pulsante del tablet (`MachineData.color`) e sopra una cosa sola, grande, che dice cosa fa (la stella, l'album aperto, il coperchio della fotocopiatrice, il braccio). Dove la merce **entra** c'è una bocca con la tendina di strisce verdi, dove **esce** uno scivolo d'acciaio col labbro arancione; la scrivania, che prende e dà da ogni lato, ha le strisce scure
 - **i tre nastri** non si distinguono solo dal colore: una, due o tre frecce e altrettanti bulloni sulla sponda, e l'express ha il filo luminoso
-- definitivi (#142): garage con saracinesca e pannelli degli attrezzi ✅, eliporto sul tetto dal livello 4 ✅
+- definitivi (#142): stradina sul retro dove aspetta il veicolo ✅, fatta di palazzine, lampione e strisce: ha preso il posto del garage con la saracinesca e dell'eliporto
 
 **Carte**
 - 32 parti comuni delle creature + 5 accessori e 1 sfondo per ognuno degli 11 set della prima città (§7.2 dello SPEC)

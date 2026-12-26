@@ -214,7 +214,7 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 
 ### 3.1 Layout
 - Una **strada centrale** con negozi ai due lati.
-- **A inizio strada c'è il tuo negozio** (lotto 0): davanti il locale (bancone, espositori per i clienti — §5.4), dietro il retrobottega/magazzino (§6). Garage ed eliporto stanno dietro e sopra il tuo negozio, non sulla strada.
+- **A inizio strada c'è il tuo negozio** (lotto 0): davanti il locale (bancone, espositori per i clienti — §5.4), dietro il retrobottega/magazzino (§6). Il veicolo di vendita aspetta dietro, su una stradina sul retro, non sulla via dei negozi.
 - **In fondo alla strada principale c'è la Villa in vendita**, l'obiettivo finale (§2.1), su una collinetta alta ~8 m che si vede sopra i tetti già dalla tua porta.
 - **All'inizio della strada**, accanto al tuo negozio, c'è una **piazzetta** di circa 30 × 28 m, chiusa dalle case e aperta solo sulla strada: da quella parte la città finisce lì. In mezzo sta il monumento della Statua (§9.8).
 - Di fronte al tuo negozio, a ~15 m di strada da attraversare, c'è la **Ferramenta Industriale**, il negozio dove si comprano macchinari e nastri per il retrobottega (§6.3). Lì non si ruba: è un fornitore onesto e sorvegliatissimo. È aperta **solo la sera**, quando gli altri negozi sono chiusi: è l'unica con le luci accese.
@@ -557,9 +557,11 @@ Potenziare un negozio = merce più costosa (set migliori, più box) **ma** più 
 - Dal deposito puoi: spacchettare (§6), caricare bustine/box sul veicolo per venderli sigillati, o mandarli sui nastri.
 
 ### 5.2 Il veicolo di vendita (vendita all'ingrosso)
-- All'inizio è un **pickup scassato**, parcheggiato nel garage dietro il retrobottega.
+- All'inizio è un **pickup scassato**, che aspetta **fuori**, sulla stradina dietro il retrobottega: dal varco si vede il retro, col carico. Non c'è saracinesca, ma un muro invisibile ti ferma sulla soglia: oltre va solo il veicolo.
 - Ci carichi dentro **carte, bustine sigillate e box**: a mano all'inizio, poi con il **Nastro al veicolo** (§6.3).
-- Vendita manuale: "[E] Parti a vendere" → schermata di **conferma** con riepilogo e valore stimato → confermi. Il veicolo parte, vende tutto a un grossista e **l'incasso arriva subito**; torna dopo il tempo di viaggio, durante il quale non puoi caricarlo.
+- **Dal varco**, col mirino sul veicolo: **E** carica il mazzetto che hai in mano, **F** una bustina, **R** un box, **Q** riprende tutto quello che c'è a bordo (le carte tornano nel mazzetto, bustine e box nel Deposito), se ci hai messo qualcosa per sbaglio.
+- Vendita manuale: quando **non hai più carte nel mazzetto, o il veicolo è pieno**, E diventa "Manda a vendere" → schermata di **conferma** con riepilogo e valore stimato → confermi. Il veicolo parte, vende tutto a un grossista e **l'incasso arriva subito**; torna dopo il tempo di viaggio, durante il quale non puoi caricarlo.
+- **Il viaggio si vede:** il veicolo va dritto fino alla strada e gira a destra; al ritorno passa davanti alla stradina, fa manovra e rientra in retromarcia dov'era. Il viaggio dura pochi secondi apposta, e un cartellino dice quanto manca.
 - A mano si fa partire **la sera**; di giorno parte solo in automatico, se hai la Centralina (§5.3).
 
 | Cosa vendi | Prezzo dal grossista | Spazio occupato |
@@ -575,20 +577,20 @@ Potenziare un negozio = merce più costosa (set migliori, più box) **ma** più 
 #### Scala dei veicoli (ognuno sostituisce il precedente)
 | Tier | Veicolo | Capienza | Viaggio | Costo indicativo | Note |
 |---|---|---|---|---|---|
-| 0 | Pickup scassato | 40 slot | 30 s | — | tossisce quando parte |
-| 1 | Furgone | 120 slot | 30 s | 400 € | |
-| 2 | Camion | 400 slot | 40 s | 2.500 € | |
-| 3 | Tir | 1.200 slot | 50 s | 30.000 € | il rimorchio sporge dal garage |
-| 4 | Elicottero cargo | 3.000 slot | 30 s | 200.000 € | atterra su un eliporto sul tetto |
+| 0 | Pickup scassato | 40 slot | 8 s | — | tossisce quando parte |
+| 1 | Furgone | 120 slot | 8 s | 400 € | |
+| 2 | Camion | 400 slot | 10 s | 2.500 € | |
+| 3 | Tir | 1.200 slot | 12 s | 30.000 € | il più lungo: riempie tutta la stradina |
+| 4 | Elicottero cargo | 3.000 slot | 10 s | 200.000 € | decolla e atterra sulla stradina |
 | 5 | UFO | 10.000 slot | 8 s | 1,5 M € | carica la merce con un raggio traente |
-| 6 | Astronave | 40.000 slot | 5 s | 12 M € | decolla dal cortile con conto alla rovescia |
+| 6 | Astronave | 40.000 slot | 5 s | 12 M € | decolla dalla stradina con conto alla rovescia |
 | 7+ | Astronave +1, +2… | ×1,5 a livello | 5 s | ×3 a livello | per il loop infinito |
 
 **Secondo veicolo** (150.000 €, dal retrobottega 5): un **gemello** di quello che hai, così uno parte mentre l'altro è in viaggio.
 - Resta sempre uguale al primo: comprando il veicolo successivo cambiano tutti e due, senza pagare di nuovo.
 - Si carica **un veicolo alla volta**: quando parte, il Nastro al veicolo riempie l'altro. Se sono in viaggio tutti e due, il nastro aspetta.
 - Le regole della Centralina (§5.3) valgono per entrambi.
-- Costa meno dell'Elicottero, ma conviene comprare prima quello: due Tir portano circa metà della merce di un Elicottero.
+- Costa meno dell'Elicottero, ma conviene comprare prima quello: due Tir portano circa due terzi della merce di un Elicottero.
 
 ### 5.3 Vendita automatica
 - Si compra alla Ferramenta la **Centralina di spedizione** (§6.3): da quel momento il veicolo parte **da solo**, di giorno e di sera.
@@ -689,7 +691,7 @@ Il retrobottega è una **griglia di celle**. 1 cella = 1,5 m × 1,5 m (abbastanz
 | Scrivania sbustatore, braccio meccanico, smistatore per rarità | 2×2 |
 | Smistatore programmabile, **duplicatore** | 2×3 |
 | Linea di spacchettamento automatica | 3×5 |
-| *Fissi:* banco da lavoro (2), deposito (2), scivolo (1), porta del garage (1) | 6 in tutto (8 dal livello 4, porta del garage più larga) |
+| *Fissi:* banco da lavoro (2), deposito (2), scivolo (1), varco del veicolo (1) | 6 in tutto (8 dal livello 4, varco più largo) |
 
 **Come ho calcolato lo spazio:** `celle libere ≈ celle totali − elementi fissi − 25% di corridoi` (serve spazio per camminare e raggiungere i macchinari). Ogni livello è dimensionato per contenere comodamente quello che si sblocca in quella fase, con un piccolo margine: quando il layout tipico riempie la stanza, è il momento giusto per l'espansione successiva.
 
@@ -705,8 +707,8 @@ Il retrobottega è una **griglia di celle**. 1 cella = 1,5 m × 1,5 m (abbastanz
 
 **Nel capannone lo spazio va ai nastri.** Quattro linee fanno 96 carte/s, cioè 12 nastri express in uscita: aggiungere tutti e 15 i bracci ne chiederebbe 22 e non ci stanno. Con una buona disposizione si aprono ~1.200–1.400 bustine al minuto, quindi ~14.000 al giorno.
 
-L'espansione si compra come potenziamento (§9.6); la stanza si allarga con un'animazione di muri che si spostano, e i macchinari già piazzati restano dove sono. Si allarga ai due lati e verso il fondo, partendo dal muro di mezzo col locale: banco da lavoro e leggio stanno contro quel muro e non si muovono mai, il garage sta dietro il muro di fondo e va indietro con lui. Dal Piccolo magazzino (15 m) la stanza è più larga del locale (12 m) e lo sporge ai lati.
-- **Verso il primo negozio** la stanza si ferma a 9 celle dal centro, il confine del tuo lotto: dal Grande magazzino in poi quello che manca alla larghezza cresce tutto dall'altra parte. Gli edifici che chiudono la città a ovest e dietro il garage si spostano quanto serve.
+L'espansione si compra come potenziamento (§9.6); la stanza si allarga con un'animazione di muri che si spostano, e i macchinari già piazzati restano dove sono. Si allarga ai due lati e verso il fondo, partendo dal muro di mezzo col locale: banco da lavoro e leggio stanno contro quel muro e non si muovono mai, la stradina del veicolo sta dietro il muro di fondo e va indietro con lui. Dal Piccolo magazzino (15 m) la stanza è più larga del locale (12 m) e lo sporge ai lati.
+- **Verso il primo negozio** la stanza si ferma a 9 celle dal centro, il confine del tuo lotto: dal Grande magazzino in poi quello che manca alla larghezza cresce tutto dall'altra parte. Gli edifici che chiudono la città a ovest e dietro la stradina si spostano quanto serve.
 - **Dal Capannone +1** la stanza è quella del Capannone allungata. L'ultimo livello è il 14: costa più di mille miliardi di euro, quindi per chi gioca non finisce mai.
 
 **Come si costruisce** (dal livello 2, di sera). Sempre in **prima persona**: niente camera dall'alto né modalità a parte, stile factory game moderno molto semplificato.
@@ -800,7 +802,7 @@ Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0,
 | **Smistatore per rarità** | 2 uscite: carte ≥ rarità scelta **ai lati**, il resto (e le bustine) **davanti**. **E** cambia la soglia, da Non comune a Leggendaria; nuovo parte da Rara | 2×2 | 3 | 400 € |
 | **Raccoglitore** | mette nell'album le carte che mancano e **lascia passare le altre** sul nastro davanti (§7.4) | 1×2 | 3 | 200 € |
 | **Smistatore programmabile** | 3 uscite, a ognuna dici con gli adesivi quali carte vuole (§6.4) | 2×3 | 4 | 4.000 € |
-| **Nastro al veicolo** | porta la merce dentro il veicolo di vendita | 1×2 (a muro, lato garage) | 4 | 1.500 € |
+| **Nastro al veicolo** | porta la merce dentro il veicolo di vendita | 1×2 (a muro, lato veicolo) | 4 | 1.500 € |
 | **Alimentatore espositori** | porta le carte agli espositori del negozio (serve "Apri il bancone") | 1×2 (a muro, lato negozio) | 4 | 2.500 € |
 | **Centralina di spedizione** | abilita la vendita automatica del veicolo (§5.3) | 1×1 | 4 | 10.000 € |
 | **Duplicatore di carte** | con una certa probabilità crea una copia della carta che riceve (§6.8) | 2×3 | 4 | 40.000 € |
@@ -1181,7 +1183,7 @@ godot --headless --path . -s res://tools/balance_sim/balance_sim.gd -- tutti par
 | 5 | 38–63 | 4,4 | ~700–5.500 | ~700–5.500 | ~35.000 € – 1 M € |
 | 6 | 63–100 | 7,3 | ~5.500–17.000 | ~5.500–16.500 | ~1–2,9 M € (~3,6 M € nei giorni di Fiera) |
 
-**Villa (60 M €) verso il giorno 100, in circa 17 ore.** Con fortuna o stile diversi (a metà classifica di 6 partite, tra parentesi la prima e l'ultima):
+**Villa (60 M €) verso il giorno 100, in circa 17 ore.** (Coi viaggi del veicolo accorciati, §5.2, il giocatore tipico ci arriva verso il giorno 95, in circa 16 ore: 3 partite. Le tabelle sono di prima.) Con fortuna o stile diversi (a metà classifica di 6 partite, tra parentesi la prima e l'ultima):
 
 | Chi gioca | Villa (giorno) | Ore |
 |---|---|---|
@@ -2051,10 +2053,11 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `npc/visual/hooded_model.tscn` | un incappucciato dell'asta illegale (§5.4): modello `hooded.glb`, faccia in ombra e occhi che brillano | gli stessi del commesso; `Bid` il prezzo sopra la testa; sotto `Model/armature/Skeleton3D/Hood/`: `Rim0`…`Rim2` il bordo colorato, uno per incappucciato |
 | `npc/visual/thief_model.tscn` | un ladro della Banda (§3.8 C): `ThiefModel` sceglie uno dei tre membri o il Capobanda | gli stessi del commesso |
 | `home/visual/auction_stand.tscn` | il piedistallo della carta all'asta, sul bancone | `Card` la carta, il cui materiale riceve l'immagine |
-| `home/visual/backroom_l<n>.tscn` | la stanza del retrobottega di livello n, grande quanto `Backroom.size` (§6.1), col garage dietro il muro di fondo; origine al centro del muro di mezzo, si allunga verso -Z | `LeftWall`, `RightWall`, `BackWall` (col garage dentro) i muri che si spostano all'espansione, e `FrontWallLeft`/`FrontWallRight` dove la stanza è più larga del locale; oltre il 6 il codice allunga la stanza del Capannone (`Backroom.build`) e aggiunge moduli a `Trim` (sui muri che si allungano), `Roof/Beams` e `Roof/Neons`, che dicono passo e numero nei metadati `step` e `count`; `BackWall/Garage/GarageSpot` il veicolo, con `Twin0`/`Twin1` dove stanno i due gemelli col Secondo veicolo; `GarageMin`/`GarageMax`; `InteriorMin`/`InteriorMax` |
+| `home/visual/backroom_l<n>.tscn` | la stanza del retrobottega di livello n, grande quanto `Backroom.size` (§6.1), con la stradina del veicolo (`backroom_yard.tscn`) dietro il muro di fondo; origine al centro del muro di mezzo, si allunga verso -Z | `LeftWall`, `RightWall`, `BackWall` (con la stradina dentro, nel nodo `Garage`) i muri che si spostano all'espansione, e `FrontWallLeft`/`FrontWallRight` dove la stanza è più larga del locale; oltre il 6 il codice allunga la stanza del Capannone (`Backroom.build`) e aggiunge moduli a `Trim` (sui muri che si allungano), `Roof/Beams` e `Roof/Neons`, che dicono passo e numero nei metadati `step` e `count`; `InteriorMin`/`InteriorMax` |
+| `home/visual/backroom_yard.tscn` | la stradina dietro il varco (§5.2), uguale a ogni livello; le palazzine attorno le mette il codice | `Threshold` il muro invisibile sulla soglia (strato fisico 4, ferma solo il giocatore); `GarageSpot` dove arriva il retro del veicolo, con `Twin0`/`Twin1` per i due gemelli col Secondo veicolo; `RoadSpot` la strada dove si gira; `GarageMin`/`GarageMax` lo spazio occupato |
 | `home/visual/machines/<id>.tscn` | un macchinario del retrobottega (§6.1), radice `MachineModel` (i nastri un `Node3D`); origine a terra al centro dell'ingombro, il davanti da dove esce la merce è **-Z**. Non ha collisioni: il corpo solido lo fa il codice da `MachineData`. Bocche con la tendina verde dove la merce entra, scivoli col labbro arancione dove esce. Le parti mobili le muovono i nodi `MachineMotion` della scena, seguendo i tick della simulazione: se il macchinario è fermo stanno ferme | `Goods` dove si vede la merce che ha dentro; nella scrivania `Worker` dove sta lo sbustatore; nei nastri `Model/Straight`, `Model/FromLeft`, `Model/FromRight` le tre forme, di cui il codice tiene una; nel braccio `TierFront`/`TierBack` la scritta Mk1–Mk3 |
 | `home/visual/machines/floor_arrow_in.tscn`, `floor_arrow_out.tscn` | le frecce per terra: chevron verde dove la merce entra, freccia piena arancione dove esce; disegnate verso -Z | — |
-| `home/visual/pickup.tscn`, `van.tscn`, `truck.tscn`, `semi.tscn`, `helicopter.tscn`, `ufo.tscn`, `spaceship.tscn` | i veicoli della scala (§5.2), uno per tier; la cabina guarda -Z, il carico +Z verso il varco; larghi al massimo metà garage, così due gemelli stanno affiancati. Il Tir sporge dalla saracinesca | `Cab`, `Bed`, `Bed/Cargo` (il carico, che il codice alza tenendo fermo il fondo: `cargo.gdshader` ne fa comparire gli scatoloni uno alla volta), `StatusSpot` il cartellino; `Rotor` (elicottero), `Beam` (UFO) e `Flame` (Astronave) per la partenza; ruote (`Wheel`, `Wheel2`…) e portelli (`Tailgate`, `Tailboard`, `DoorL`/`DoorR`, `Ramp`, `Hatch`) sono nodi a parte col perno al posto giusto |
+| `home/visual/pickup.tscn`, `van.tscn`, `truck.tscn`, `semi.tscn`, `helicopter.tscn`, `ufo.tscn`, `spaceship.tscn` | i veicoli della scala (§5.2), uno per tier; la cabina guarda -Z, il carico +Z verso il varco; larghi al massimo metà stradina, così due gemelli stanno affiancati | `Cab`, `Bed`, `Bed/Cargo` (il carico, che il codice alza tenendo fermo il fondo: `cargo.gdshader` ne fa comparire gli scatoloni uno alla volta), `StatusSpot` il cartellino; `Rotor` (elicottero), `Beam` (UFO) e `Flame` (Astronave) per la partenza; ruote (`Wheel`, `Wheel2`…) e portelli (`Tailgate`, `Tailboard`, `DoorL`/`DoorR`, `Ramp`, `Hatch`) sono nodi a parte col perno al posto giusto |
 | `city/visual/old_editions_sign.tscn` | la targa "Vecchie edizioni" sulla fascia del primo scaffale delle Vecchie edizioni (§7.1) | `Words` |
 | `city/visual/cabinet.tscn` | la vetrinetta chiusa a chiave dei box (§3.6), con l'ingombro di uno scaffale | `Door`, `Door/Lock`, `BoxSpot0`…`BoxSpot3` |
 | `city/visual/box.tscn` | un box da 12 bustine, nella vetrinetta e in mano. `box.tres` è salvata nelle misure della bustina, così la confezione del set ci cade giusta, e la scala di `Mesh` la riporta alle sue | `Mesh`; sotto, `Trim` la fascia col bollino e `Trim/Count` la scritta «×12» |

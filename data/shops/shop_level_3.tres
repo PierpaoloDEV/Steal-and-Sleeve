@@ -7,7 +7,7 @@
 script = ExtResource("2_key")
 name_key = "KEY_SPOT_REGISTER"
 scene = "res://scenes/city/visual/key_spot_register.tscn"
-position = Vector3(-5.45, 1, 5.78)
+position = Vector3(-5.45, 1, 5.44)
 turn_degrees = 180.0
 
 [sub_resource type="Resource" id="Key_1"]

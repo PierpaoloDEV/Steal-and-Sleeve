@@ -65,9 +65,9 @@ const WEST_SQUARE_SOUTH_DEPTH := 1.5
 ## Il tuo negozio: il locale sulla strada e il retrobottega dietro (§3.1, §6).
 const YOUR_SHOP_WIDTH := 12.0
 ## Quanto resta libero tra i muri del retrobottega e gli edifici che gli fanno posto: a ovest
-## niente, dietro il garage lo spazio per uscire.
+## niente, dietro la stradina del veicolo le palazzine che la chiudono.
 const HOME_WEST_GAP := 0.3
-const HOME_SOUTH_GAP := 4.0
+const HOME_SOUTH_GAP := Palazzine.DEPTH + 0.2
 ## La Ferramenta Industriale, di fronte (§6.3): per ora chiusa e al buio.
 const HARDWARE_SIZE := Vector2(16, 12)
 ## I commessi ragionano nel negozio dove sei e in quelli accanto: quelli entro questa

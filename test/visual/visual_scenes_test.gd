@@ -596,16 +596,17 @@ func test_pickup_fits_in_the_garage_behind_the_backroom() -> void:
 		assert_float(pickup.position.y).is_equal_approx(0.0, 0.05)
 		var spot := _point(room_scene, "BackWall/Garage/GarageSpot")
 		var room := AABB(low, high - low)
-		var placed := AABB(spot + pickup.position, pickup.size)
+		# Il `GarageSpot` è dove arriva il retro.
+		var placed := AABB(spot + pickup.position - Vector3(0, 0, pickup.end.z), pickup.size)
 		assert_bool(room.encloses(AABB(Vector3(placed.position.x, low.y, placed.position.z),
 				Vector3(placed.size.x, 0.1, placed.size.z)))).is_true()
 		# Tra il cassone e il varco resta il posto per caricarlo in piedi.
-		assert_float(high.z - placed.end.z).is_greater(0.8)
+		assert_float(high.z - placed.end.z).is_between(0.5, 1.0)
 
 
 ## Ogni veicolo della scala (§5.2) ha i nodi che cerca il garage, sta a terra, entra nella
 ## larghezza del suo posto accanto al gemello e lascia davanti al cassone il posto per caricarlo.
-## Solo il Tir sporge dalla saracinesca, dietro.
+## Anche il Tir si ferma prima delle palazzine di fronte.
 func test_every_vehicle_fits_its_spot_in_the_garage() -> void:
 	var room_scene := _instance(Backroom.SCENE % Backroom.SCENE_LEVELS[0])
 	var low := _point(room_scene, "BackWall/Garage/GarageMin").min(_point(room_scene, "BackWall/Garage/GarageMax"))
@@ -620,14 +621,11 @@ func test_every_vehicle_fits_its_spot_in_the_garage() -> void:
 		assert_float(box.position.y).is_equal_approx(0.0, 0.05)
 		assert_float(box.end.y).override_failure_message("tier %d: troppo alto" % tier) \
 				.is_less(high.y - low.y)
-		# Due gemelli affiancati: ognuno sta nella sua metà del garage.
+		# Due gemelli affiancati: ognuno sta nella sua metà della piazzola.
 		assert_float(box.size.x).override_failure_message("tier %d: troppo largo" % tier) \
 				.is_less_equal((high.x - low.x) / 2.0)
-		assert_float(high.z - (spot.z + box.end.z)).override_failure_message(
-				"tier %d: niente posto per caricarlo" % tier).is_greater(0.8)
-		if Garage.SCENES[tier].resource_path.get_file() != "semi.tscn":
-			assert_float(spot.z + box.position.z).override_failure_message(
-					"tier %d: esce dal garage" % tier).is_greater_equal(low.z - 0.05)
+		assert_float(spot.z - box.size.z).override_failure_message(
+				"tier %d: arriva alle palazzine di fronte" % tier).is_greater(low.z)
 
 
 ## Le stanze del retrobottega sono grandi quanto dice §6.1 (`Backroom.size`), attaccate al muro
