@@ -78,11 +78,15 @@ static func _fill() -> void:
 	add(&"garage_wobble", K.EFFECT, GarageSounds.wobble)
 	add(&"polaroid", K.EFFECT, PolaroidSounds.click)
 	# Il banco da lavoro.
-	add(&"bench_tear", K.EFFECT, BenchSounds.tear_sound, {semitones = 1.3, spread_db = 1.0, db = -1.0})
-	add(&"bench_deal", K.EFFECT, BenchSounds.made.bind("deal"), {semitones = 2.7, db = -16.0})
-	for id: String in ["star", "drum", "swish", "golden", "rarity0", "rarity1", "rarity2", "rarity3",
-			"rarity4", "rarity5"]:
-		add("bench_" + id, K.EFFECT, BenchSounds.made.bind(id))
+	add(&"bench_tear", K.EFFECT, _file.bind("flat/tear"), {semitones = 1.3, spread_db = 1.0, db = -1.0})
+	add(&"bench_deal", K.EFFECT, _takes.bind("flat/bench_deal", 6), {semitones = 1.0, spread_db = 1.5, db = -10.0})
+	add(&"bench_flip", K.EFFECT, _takes.bind("flat/bench_flip", 3), {semitones = 1.0, spread_db = 1.0, db = -10.0})
+	add(&"bench_drum", K.EFFECT, _file.bind("flat/bench_drum"), {db = -4.0})
+	add(&"bench_golden", K.EFFECT, _file.bind("flat/bench_golden"), {db = -1.0})
+	add(&"bench_holo", K.EFFECT, _file.bind("flat/bench_holo"), {db = -10.0})
+	for i in 6:
+		add("bench_star%d" % i, K.EFFECT, _file.bind("flat/bench_star%d" % i), {db = -8.0})
+		add("bench_rarity%d" % i, K.EFFECT, _file.bind("flat/bench_rarity%d" % i))
 
 
 static func _voice(file: String) -> AudioStream:

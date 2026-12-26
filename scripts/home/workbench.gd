@@ -467,7 +467,7 @@ func _reveal(node: Node3D) -> bool:
 		# L'attesa: il banco si scurisce, battiti, la carta trema.
 		_darken(DARK[rarity])
 		for beat in rarity - 2:
-			_sounds.drum(0.9 + beat * 0.12)
+			_sounds.drum(beat)
 			_shake(0.003 + beat * 0.002)
 			var pulse := node.create_tween()
 			pulse.tween_property(node, "scale", Vector3.ONE * 1.06, 0.07)
