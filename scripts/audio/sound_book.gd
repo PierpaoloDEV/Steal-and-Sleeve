@@ -71,8 +71,8 @@ static func _fill() -> void:
 	add(&"ui_sheet", K.EFFECT, _takes.bind("flat/ui_sheet", 3), {semitones = 1.0, spread_db = 1.0, db = -12.0})
 	add(&"ui_pen", K.EFFECT, _takes.bind("flat/ui_pen", 3), {semitones = 1.0, spread_db = 1.0, db = -15.0})
 	add(&"ui_signature", K.EFFECT, _file.bind("flat/ui_signature"), {db = -12.0})
-	add(&"ui_tape", K.EFFECT, _file.bind("flat/ui_tape"), {semitones = 1.0, spread_db = 1.0, db = -12.0})
-	add(&"receipt_print", K.EFFECT, _takes.bind("flat/receipt_print", 4), {semitones = 0.3, db = -14.0})
+	add(&"ui_tape", K.EFFECT, _file.bind("flat/ui_tape"), {semitones = 1.0, spread_db = 1.0, db = -16.0})
+	add(&"receipt_print", K.EFFECT, _takes.bind("flat/receipt_print", 4), {semitones = 0.3, db = -12.0})
 	add(&"receipt_tear", K.EFFECT, _file.bind("flat/receipt_tear"), {semitones = 0.7, db = -5.0})
 	# Il tuo negozio, l'asta, il garage e la Bacheca.
 	add(&"guest_rich", K.EFFECT, _file.bind("world/guest_rich"))
