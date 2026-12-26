@@ -32,6 +32,7 @@ var _erasing := 0
 
 
 func _ready() -> void:
+	Audio.music.listen({PlaceMusic.MENU: 0.0})
 	if files == null:
 		files = SaveSystem.files
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -42,6 +43,10 @@ func _ready() -> void:
 	await get_tree().process_frame
 	if is_inside_tree():
 		Cartoleria.drop_in([_notebook] + _cards)
+
+
+func _exit_tree() -> void:
+	Audio.music.listen({})
 
 
 func _notification(what: int) -> void:

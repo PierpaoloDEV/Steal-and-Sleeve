@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="MusicList" format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/music_list.gd" id="1_list"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/menu.ogg" id="menu"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/street_province.ogg" id="street_province"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/street_sea.ogg" id="street_sea"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/street_mountain.ogg" id="street_mountain"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/street_tropical.ogg" id="street_tropical"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/radio_1.ogg" id="radio_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/radio_2.ogg" id="radio_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/radio_3.ogg" id="radio_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/radio_4.ogg" id="radio_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/radio_5.ogg" id="radio_5"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/radio_6.ogg" id="radio_6"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/radio_fair.ogg" id="radio_fair"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/backroom.ogg" id="backroom"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/villa.ogg" id="villa"]
+
+[resource]
+script = ExtResource("1_list")
+tracks = Dictionary[StringName, AudioStream]({
+&"menu": ExtResource("menu"),
+&"street_province": ExtResource("street_province"),
+&"street_sea": ExtResource("street_sea"),
+&"street_mountain": ExtResource("street_mountain"),
+&"street_tropical": ExtResource("street_tropical"),
+&"radio_1": ExtResource("radio_1"),
+&"radio_2": ExtResource("radio_2"),
+&"radio_3": ExtResource("radio_3"),
+&"radio_4": ExtResource("radio_4"),
+&"radio_5": ExtResource("radio_5"),
+&"radio_6": ExtResource("radio_6"),
+&"radio_fair": ExtResource("radio_fair"),
+&"backroom": ExtResource("backroom"),
+&"villa": ExtResource("villa")
+})
+volumes = Dictionary[StringName, float]({})

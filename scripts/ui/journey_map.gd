@@ -27,6 +27,7 @@ func setup(from: String, to: String) -> void:
 
 
 func _ready() -> void:
+	Audio.music.listen({PlaceMusic.MENU: 0.0})
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_opened_frame = Engine.get_process_frames()
@@ -56,6 +57,10 @@ func _ready() -> void:
 		name_label.position = town[1] + Vector2(-150, 26)
 		_board.add_child(name_label)
 	_fit()
+
+
+func _exit_tree() -> void:
+	Audio.music.listen({})
 
 
 func _process(delta: float) -> void:

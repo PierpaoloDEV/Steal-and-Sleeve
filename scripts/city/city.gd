@@ -383,6 +383,24 @@ func _update_place() -> void:
 		lighting.place = CityLighting.Place.STREET
 	ambience.listen(PlaceAmbience.sounds_for(theme.id, lighting.place != CityLighting.Place.STREET,
 			shop.data.level if shop != null and run.shops_open() else 0, not run.is_evening()))
+	Audio.music.listen(PlaceMusic.sounds_for(theme.id, _music_place(shop), run.is_evening(), your_shop.workbench.is_seated()))
+
+
+## Per la musica conta anche la villa: durante il finale, e quando ci sali a piedi dopo averla comprata.
+func _music_place(shop: Shop) -> PlaceMusic.Place:
+	# La città si guarda intorno già mentre si costruisce, prima che ci sia il finale.
+	if (finale != null and finale.stage != VillaFinale.Stage.IDLE) or (run.owns_villa() and _player.global_position.x > GATE_X):
+		return PlaceMusic.Place.VILLA
+	if shop != null:
+		return PlaceMusic.Place.SHOP
+	if lighting.place == CityLighting.Place.YOUR_SHOP:
+		return PlaceMusic.Place.YOUR_SHOP
+	return PlaceMusic.Place.STREET if lighting.place == CityLighting.Place.STREET else PlaceMusic.Place.INDOORS
+
+
+## Uscendo dalla città la sua musica si spegne piano; il menu mette la sua.
+func _exit_tree() -> void:
+	Audio.music.listen({})
 
 
 ## Girato il Cartello (§2): prima di aprire si chiede conferma.

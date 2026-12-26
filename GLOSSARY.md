@@ -203,7 +203,7 @@ L'aspetto esterno di una città, legato al suo **Obiettivo finale**: facciate, a
 _Evita_: bioma, ambientazione, tema del set
 
 **Radio del negozio**:
-La musichetta da supermercato che esce dall'altoparlante di un **Negozio** e si sente solo lì dentro.
+La musichetta da supermercato che esce dall'altoparlante di un **Negozio** e da fuori arriva appena, smorzata dai muri.
 _Evita_: colonna sonora, musica di sottofondo
 
 ## Furto e sorveglianza
