@@ -122,6 +122,16 @@ static func _fill() -> void:
 	for i in 6:
 		add("bench_star%d" % i, K.EFFECT, _file.bind("flat/bench_star%d" % i), {db = -8.0})
 		add("bench_rarity%d" % i, K.EFFECT, _file.bind("flat/bench_rarity%d" % i))
+	_add_music()
+
+
+## La musica: un suono `music_<posto>` per ogni riga dell'elenco dei brani (`data/music.tres`).
+static func _add_music() -> void:
+	var list := load(MusicList.PATH) as MusicList
+	for place in list.tracks:
+		var track := list.tracks[place]
+		add(StringName("music_" + place), SoundSpec.Kind.MUSIC, func() -> AudioStream: return track,
+				{db = float(list.volumes.get(place, 0.0))})
 
 
 static func _voice(file: String) -> AudioStream:

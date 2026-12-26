@@ -17,4 +17,5 @@ Come si aggiunge un suono (SPEC §10.3). `test/audio/audio_files_test.gd` contro
 5. **Riprese diverse:** `<nome>_1.wav`, `<nome>_2.wav`… In `SoundBook` la riga dà un array e ogni volta ne esce una. I suoni dell'interfaccia (`ui_*`, `receipt_*`) li suona `Audio.paper` (`PaperSounds`), e i pulsanti sono già collegati.
 6. **Rumori di fondo:** 24 kHz bastano, e un loop lungo pesa la metà. Quelli di un posto li accende `PlaceAmbience`, quelli dei macchinari `MachineSounds`.
 7. **La riga in `scripts/audio/sound_book.gd`:** che posto ha nel mix, quanto fa abbassare il resto, quante copie, quanto varia. Si suona con `Audio.speaker` o `Audio.flat` e `Audio.play`, mai con `play()`.
-8. **La licenza** in `docs/licenze.md`, nello stesso commit. Il file di licenza originale resta in `assets/audio/licenses/<pacchetto>/`.
+8. **Un brano:** il file in `music/` e la sua riga in `data/music.tres`, che dice quale brano ha ogni posto. ✔ Niente da toccare nel codice.
+9. **La licenza** in `docs/licenze.md`, nello stesso commit. Il file di licenza originale resta in `assets/audio/licenses/<pacchetto>/`.
