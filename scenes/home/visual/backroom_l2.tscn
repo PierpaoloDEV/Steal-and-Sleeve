@@ -2,16 +2,13 @@
 
 [ext_resource type="Material" path="res://assets/materials/floor_home.tres" id="floor_home"]
 [ext_resource type="Material" path="res://assets/materials/plaster_warm.tres" id="plaster_warm"]
-[ext_resource type="Material" path="res://assets/materials/floor_hall.tres" id="floor_hall"]
-[ext_resource type="Material" path="res://assets/materials/plaster_white.tres" id="plaster_white"]
-[ext_resource type="Material" path="res://assets/materials/paint_steel.tres" id="paint_steel"]
 [ext_resource type="Material" path="res://assets/materials/plaster_ceiling.tres" id="plaster_ceiling"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/backroom/home_wall.tres" id="home_wall"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/backroom/home_doorway.tres" id="home_doorway"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/backroom/home_bay.tres" id="home_bay"]
-[ext_resource type="ArrayMesh" path="res://assets/meshes/backroom/garage.tres" id="garage"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/backroom/neon_lamp.tres" id="neon_lamp"]
 [ext_resource type="ArrayMesh" path="res://assets/meshes/backroom/home_beam.tres" id="home_beam"]
+[ext_resource type="PackedScene" path="res://scenes/home/visual/backroom_yard.tscn" id="yard"]
 
 [sub_resource type="BoxMesh" id="Box_1"]
 material = ExtResource("floor_home")
@@ -58,38 +55,6 @@ size = Vector3(3.4, 0.9, 0.2)
 
 [sub_resource type="BoxShape3D" id="Shape_7"]
 size = Vector3(3.4, 0.9, 0.2)
-
-[sub_resource type="BoxMesh" id="Box_8"]
-material = ExtResource("floor_hall")
-size = Vector3(4.4, 0.02, 6.4)
-
-[sub_resource type="BoxMesh" id="Box_9"]
-material = ExtResource("plaster_white")
-size = Vector3(0.2, 3.5, 6.6)
-
-[sub_resource type="BoxShape3D" id="Shape_9"]
-size = Vector3(0.2, 3.5, 6.6)
-
-[sub_resource type="BoxMesh" id="Box_10"]
-material = ExtResource("plaster_white")
-size = Vector3(0.2, 3.5, 6.6)
-
-[sub_resource type="BoxShape3D" id="Shape_10"]
-size = Vector3(0.2, 3.5, 6.6)
-
-[sub_resource type="BoxMesh" id="Box_11"]
-material = ExtResource("paint_steel")
-size = Vector3(4.8, 3.5, 0.2)
-
-[sub_resource type="BoxShape3D" id="Shape_11"]
-size = Vector3(4.8, 3.5, 0.2)
-
-[sub_resource type="BoxMesh" id="Box_12"]
-material = ExtResource("plaster_ceiling")
-size = Vector3(4.8, 0.2, 6.8)
-
-[sub_resource type="BoxShape3D" id="Shape_12"]
-size = Vector3(4.8, 0.2, 6.8)
 
 [sub_resource type="MultiMesh" id="Grid_LeftWall_Trim"]
 transform_format = 1
@@ -249,83 +214,7 @@ mesh = SubResource("Box_7")
 [node name="Shape" type="CollisionShape3D" parent="BackWall/Lintel" unique_id=1700002021]
 shape = SubResource("Shape_7")
 
-[node name="Garage" type="Node3D" parent="BackWall" unique_id=1700002022]
-
-[node name="Floor" type="MeshInstance3D" parent="BackWall/Garage" unique_id=1700002023]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -3.3)
-mesh = SubResource("Box_8")
-
-[node name="SideWall" type="StaticBody3D" parent="BackWall/Garage" unique_id=1700002024]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 1.75, -3.4)
-
-[node name="Mesh" type="MeshInstance3D" parent="BackWall/Garage/SideWall" unique_id=1700002025]
-mesh = SubResource("Box_9")
-
-[node name="Shape" type="CollisionShape3D" parent="BackWall/Garage/SideWall" unique_id=1700002026]
-shape = SubResource("Shape_9")
-
-[node name="SideWall2" type="StaticBody3D" parent="BackWall/Garage" unique_id=1700002027]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 1.75, -3.4)
-
-[node name="Mesh" type="MeshInstance3D" parent="BackWall/Garage/SideWall2" unique_id=1700002028]
-mesh = SubResource("Box_10")
-
-[node name="Shape" type="CollisionShape3D" parent="BackWall/Garage/SideWall2" unique_id=1700002029]
-shape = SubResource("Shape_10")
-
-[node name="Door" type="StaticBody3D" parent="BackWall/Garage" unique_id=1700002030]
-editor_description = "La saracinesca del garage, chiusa."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -6.6)
-
-[node name="Mesh" type="MeshInstance3D" parent="BackWall/Garage/Door" unique_id=1700002031]
-mesh = SubResource("Box_11")
-
-[node name="Shape" type="CollisionShape3D" parent="BackWall/Garage/Door" unique_id=1700002032]
-shape = SubResource("Shape_11")
-
-[node name="Roof" type="StaticBody3D" parent="BackWall/Garage" unique_id=1700002033]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, -3.4)
-
-[node name="Mesh" type="MeshInstance3D" parent="BackWall/Garage/Roof" unique_id=1700002034]
-mesh = SubResource("Box_12")
-
-[node name="Shape" type="CollisionShape3D" parent="BackWall/Garage/Roof" unique_id=1700002035]
-shape = SubResource("Shape_12")
-
-[node name="Lamp" type="OmniLight3D" parent="BackWall/Garage" unique_id=1700002036 groups=["backroom_lamps"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, -3.4)
-light_color = Color(1, 0.92, 0.8, 1)
-light_energy = 0.6
-omni_range = 7.0
-
-[node name="GarageSpot" type="Marker3D" parent="BackWall/Garage" unique_id=1700002037]
-editor_description = "Dove sta il veicolo di vendita, a terra nel garage; il suo +Z guarda il varco verso il retrobottega, da dove lo si carica."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.8)
-
-[node name="Twin0" type="Marker3D" parent="BackWall/Garage/GarageSpot"]
-editor_description = "Col Secondo veicolo: dove sta il primo dei due, accanto al gemello. Stesso verso di GarageSpot."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, 0)
-
-[node name="Twin1" type="Marker3D" parent="BackWall/Garage/GarageSpot"]
-editor_description = "Col Secondo veicolo: dove sta il gemello."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, 0)
-
-[node name="GarageMin" type="Marker3D" parent="BackWall/Garage" unique_id=1700002038]
-editor_description = "Un angolo dello spazio dentro i muri del garage."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -6.5)
-
-[node name="GarageMax" type="Marker3D" parent="BackWall/Garage" unique_id=1700002039]
-editor_description = "L'angolo opposto del garage, contro il varco nel muro di fondo."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 3.5, -0.1)
-
-[node name="Kit" type="MeshInstance3D" parent="BackWall/Garage"]
-cast_shadow = 0
-mesh = ExtResource("garage")
-
-[node name="LampModel" type="MeshInstance3D" parent="BackWall/Garage"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 3.95, -3.4)
-cast_shadow = 0
-mesh = ExtResource("neon_lamp")
+[node name="Garage" parent="BackWall" instance=ExtResource("yard")]
 
 [node name="Bay" type="MeshInstance3D" parent="BackWall"]
 editor_description = "La baia di carico attorno al varco del garage."

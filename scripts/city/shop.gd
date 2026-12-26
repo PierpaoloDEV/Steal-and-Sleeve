@@ -33,7 +33,7 @@ const OLD_EDITIONS_SCENE := preload("res://scenes/city/visual/old_editions_sign.
 ## Lo spessore dei muri: la facciata sta a filo del lotto (`City.lot_transform`).
 const WALL_THICKNESS := 0.2
 ## Dalla porta in là lungo i muri laterali non si mettono scaffali: resta l'ingresso.
-const ENTRANCE_DEPTH := 1.5
+const ENTRANCE_DEPTH := 1.78
 ## Distanza tra i centri di due scaffali affiancati (larghi 1,2 m).
 const SHELF_STEP := 1.4
 const SHELF_DEPTH := 0.4
@@ -65,7 +65,8 @@ const PACK_SIZE := Vector3(0.15, 0.22, 0.025)
 ## Il suo ingombro (quello di `counter.tscn`) tiene libera la strada dei commessi.
 const COUNTER_SIZE := Vector3(2.0, 1.0, 0.6)
 const COUNTER_WALL_GAP := 0.2
-const COUNTER_FRONT_GAP := 0.7
+## Dietro ci sta il commesso, girato da che parte vuole senza entrare nel muro né nel bancone.
+const COUNTER_FRONT_GAP := 1.04
 ## Con le vetrinette dietro al bancone (dal livello 5) il bancone sta più avanti, e l'ingresso
 ## senza scaffali è più profondo di altrettanto.
 const COUNTER_BOXES_GAP := 2.2

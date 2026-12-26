@@ -61,7 +61,7 @@ pack_prices = Dictionary[int, int]({
 7: 40000
 })
 vehicle_slots = Array[int]([40, 120, 400, 1200, 3000, 10000, 40000])
-vehicle_trip_seconds = Array[int]([30, 30, 40, 50, 30, 8, 5])
+vehicle_trip_seconds = Array[int]([8, 8, 10, 12, 10, 8, 5])
 vehicle_plus_growth = 1.5
 sealed_pack_share = 0.4
 sealed_box_share = 0.45

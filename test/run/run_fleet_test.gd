@@ -56,7 +56,7 @@ func _through_json(run: Run) -> Run:
 
 func test_the_vehicle_ladder_has_the_slots_and_trips_of_the_spec() -> void:
 	var slots := [40, 120, 400, 1200, 3000, 10000, 40000]
-	var seconds := [30, 30, 40, 50, 30, 8, 5]
+	var seconds := [8, 8, 10, 12, 10, 8, 5]
 	for tier in 7:
 		assert_int(Vehicle.slots_for(tier)).is_equal(slots[tier])
 		assert_int(Vehicle.trip_ticks_for(tier)).is_equal(seconds[tier] * TickClock.TICKS_PER_SECOND)
@@ -95,7 +95,7 @@ func test_a_bigger_vehicle_comes_back_no_later_than_its_own_trip() -> void:
 	_buy(run, Upgrades.VEHICLE_ID, 4)
 	run.vehicle.cards.append(_card())
 	run.depart_vehicle()
-	assert_int(run.vehicle.away_ticks).is_equal(30 * TickClock.TICKS_PER_SECOND)
+	assert_int(run.vehicle.away_ticks).is_equal(10 * TickClock.TICKS_PER_SECOND)
 	_buy(run, Upgrades.VEHICLE_ID)
 	assert_int(run.vehicle.away_ticks).is_equal(8 * TickClock.TICKS_PER_SECOND)
 

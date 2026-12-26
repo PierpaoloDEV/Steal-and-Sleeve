@@ -11,8 +11,8 @@ extends Node3D
 ##   Foglietto quando non è in mano.
 ## - Il **leggio con l'Album** (§7.4, `AlbumLectern`), a muro accanto al banco: di sera si apre
 ##   il librone e ci si mettono le carte del mazzetto.
-## - Il **garage** (§5.2, `Garage`), dietro il retrobottega oltre il varco nel muro di fondo:
-##   di sera si carica il pickup e lo si fa partire a vendere, dopo una conferma
+## - Il **garage** (§5.2, `Garage`), la piazzola sulla stradina oltre il varco nel muro di fondo:
+##   di sera, restando dentro, si carica il pickup e lo si manda a vendere, dopo una conferma
 ##   (`depart_requested`).
 ## - Il **retrobottega** (§6.1) è la stanza del suo livello (`Backroom`), attaccata dietro il muro
 ##   di mezzo. Quando lo espandi i muri si spostano fin dove arriva quella nuova, col garage
@@ -46,6 +46,10 @@ const SIGN_SCENE := preload("res://scenes/home/visual/sign.tscn")
 const OPEN_GREEN := Color(0.15, 0.5, 0.2)
 ## Quanto ci mettono i muri del retrobottega a spostarsi dopo un'espansione (§6.1).
 const GROW_SECONDS := 1.6
+## Le palazzine attorno alla piazzola del veicolo: quanto vanno indietro dal varco quelle ai lati, e
+## quanto è lungo il tratto di quelle di fronte.
+const YARD_SIDES := 6.5
+const YARD_FRONT := 25.0
 ## Dove sta la Bacheca rispetto al banco: in alto, appena davanti al muro di mezzo.
 const PIN_BOARD_SPOT := Vector3(0, 1.55, -0.47)
 
@@ -111,12 +115,11 @@ func _process(_delta: float) -> void:
 			_grow_backroom()
 
 
-## Se `point` (nel mondo) è dentro il tuo negozio: locale, retrobottega o garage.
+## Se `point` (nel mondo) è dentro il tuo negozio: locale o retrobottega.
 func contains(point: Vector3) -> bool:
 	var local := to_local(point)
 	return _inside(local, _inside_min, _inside_max) \
-			or _inside_markers(local, backroom.get_node("InteriorMin"), backroom.get_node("InteriorMax")) \
-			or _inside_markers(local, _garage_marker("GarageMin"), _garage_marker("GarageMax"))
+			or _inside_markers(local, backroom.get_node("InteriorMin"), backroom.get_node("InteriorMax"))
 
 
 ## Se i muri del retrobottega si stanno ancora spostando dopo un'espansione.
@@ -132,8 +135,8 @@ func backroom_size() -> Vector2:
 	return Vector2(absf(b.x - a.x), absf(b.z - a.z))
 
 
-## Fin dove arrivano, a muri fermi, il retrobottega e il garage, nello spazio di questo nodo: `x`
-## il fianco destro della stanza, `y` quanto è lontano dalla strada il fondo del garage.
+## Fin dove arrivano, a muri fermi, il retrobottega e la stradina dietro, nello spazio di questo nodo: `x`
+## il fianco destro della stanza, `y` quanto è lontano dalla strada la fine della stradina.
 func backroom_reach() -> Vector2:
 	var size := Backroom.size(run.backroom_level)
 	var start := _marker("BackroomSpot").position
@@ -251,6 +254,7 @@ func _build_garage() -> void:
 	_garage_marker("GarageSpot").add_child(garage)
 	garage.setup(run)
 	garage.depart_requested.connect(depart_requested.emit)
+	garage.hands_busy = func() -> bool: return builder != null and builder.is_holding()
 
 
 ## Il locale che vende: espositori, Scaffale sigillati, commesso, clienti e arredo dei livelli.
@@ -313,6 +317,29 @@ func _build_backroom() -> void:
 	backroom.name = "Backroom"
 	backroom.transform = _marker("BackroomSpot").transform
 	add_child(backroom)
+	_dress_yard()
+
+
+## Le palazzine attorno alla piazzola del veicolo, coi colori della città: due ai lati, che coprono
+## dove finisce la stradina, e una fila di fronte.
+func _dress_yard() -> void:
+	var yard := backroom.get_node("BackWall/Garage")
+	var low := _garage_marker("GarageMin").position
+	var high := _garage_marker("GarageMax").position
+	var theme := CityTheme.of_city(run.city)
+	var rows := {
+		"HousesLeft": [Transform3D(Basis(Vector3.UP, PI / 2.0), Vector3(low.x, 0, high.z)), 0.0, YARD_SIDES],
+		"HousesRight": [Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3(high.x, 0, high.z)), -YARD_SIDES, 0.0],
+		"HousesFront": [Transform3D(Basis.IDENTITY, Vector3(0, 0, low.z)), -YARD_FRONT / 2.0, YARD_FRONT / 2.0],
+	}
+	for row: String in rows:
+		var houses := Palazzine.new(theme, row.hash())
+		houses.name = row
+		houses.balconies = false
+		houses.row(rows[row][1], rows[row][2])
+		houses.finish()
+		houses.transform = rows[row][0]
+		yard.add_child(houses)
 
 
 ## L'espansione (§6.1): arriva la stanza nuova, coi muri messi dove stavano quelli vecchi, e i

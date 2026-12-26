@@ -101,7 +101,6 @@ func test_expanding_the_backroom_moves_its_walls() -> void:
 	# Il garage segue il muro di fondo; banco e leggio restano dove sono.
 	assert_float(home.garage.global_position.distance_to(garage_before)).is_equal_approx(3.0, 0.05)
 	assert_vector(home.workbench.global_position).is_equal_approx(bench, Vector3.ONE * 0.01)
-	assert_bool(home.contains(home.garage.global_position)).is_true()
 	assert_bool(home.contains(home.workbench.global_position)).is_true()
 
 
@@ -130,11 +129,11 @@ func test_the_city_makes_room_for_the_big_rooms() -> void:
 		assert_float(ground.end.z).is_greater(room.end.z)
 
 
-## L'ingombro nel mondo di tutte le mesh sotto `node`, senza i veicoli del garage.
+## L'ingombro nel mondo di tutte le mesh sotto `node`, senza la stradina dei veicoli.
 func _box_of(node: Node) -> AABB:
 	var out := AABB()
 	for mesh: MeshInstance3D in node.find_children("*", "MeshInstance3D", true, false):
-		if _city.your_shop.garage.is_ancestor_of(mesh):
+		if _city.your_shop.backroom.get_node("BackWall/Garage").is_ancestor_of(mesh):
 			continue
 		var box := mesh.global_transform * mesh.get_aabb()
 		out = box if out.size == Vector3.ZERO else out.merge(box)

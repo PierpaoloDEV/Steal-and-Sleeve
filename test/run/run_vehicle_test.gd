@@ -35,7 +35,7 @@ func _trip(run: Run) -> void:
 func test_the_starting_vehicle_is_the_broken_pickup() -> void:
 	var run := Run.new_game(1)
 	assert_int(run.vehicle.slots).is_equal(40)
-	assert_int(run.vehicle.trip_ticks).is_equal(30 * TickClock.TICKS_PER_SECOND)
+	assert_int(run.vehicle.trip_ticks).is_equal(8 * TickClock.TICKS_PER_SECOND)
 	assert_bool(run.vehicle.is_empty()).is_true()
 	assert_bool(run.vehicle.is_away()).is_false()
 
@@ -80,6 +80,33 @@ func test_loading_and_departing_by_hand_happen_only_in_the_evening() -> void:
 	assert_bool(run.can_depart()).is_false()
 	run.arrive_home()
 	assert_bool(run.can_depart()).is_true()
+
+
+## Quello caricato per sbaglio si riprende: le carte in mano, bustine e box in cima al Deposito.
+func test_a_load_put_on_by_mistake_comes_back() -> void:
+	var run := Run.new_game(77)
+	for spot in 2:
+		run.steal_pack(0, spot)
+	run.empty_pockets()
+	run.deposit_boxes.append(Box.new(CardSets.base_set(), 0))
+	run.bundle.append(Card.new(CardSets.base_set(), 3))
+	var first := run.deposit[0]
+	assert_int(run.unload_vehicle()).is_equal(0)
+	run.close_shops()
+	run.arrive_home()
+	run.load_bundle()
+	run.load_deposit_pack()
+	run.load_deposit_box()
+	assert_int(run.unload_vehicle()).is_equal(3)
+	assert_bool(run.vehicle.is_empty()).is_true()
+	assert_int(run.bundle.size()).is_equal(1)
+	assert_int(run.deposit_boxes.size()).is_equal(1)
+	assert_int(run.deposit.size()).is_equal(2)
+	assert_object(run.deposit[0]).is_same(first)
+	# In viaggio non c'è più niente da riprendere.
+	run.load_bundle()
+	run.depart_vehicle()
+	assert_int(run.unload_vehicle()).is_equal(0)
 
 
 func test_an_empty_vehicle_does_not_leave() -> void:
@@ -132,12 +159,12 @@ func test_sales_apply_the_saturation_of_the_day() -> void:
 	assert_int(run.market.wholesale_price(card)).is_equal(run.market.price(card))
 
 
-func test_during_the_trip_nothing_loads_and_the_vehicle_comes_back_after_30_seconds() -> void:
+func test_during_the_trip_nothing_loads_and_the_vehicle_comes_back_after_its_trip() -> void:
 	var run := _evening(3)
 	run.load_deposit_pack()
 	run.depart_vehicle()
 	assert_bool(run.vehicle.is_away()).is_true()
-	assert_int(run.vehicle.away_seconds()).is_equal(30)
+	assert_int(run.vehicle.away_seconds()).is_equal(8)
 	assert_bool(run.can_load_vehicle()).is_false()
 	assert_bool(run.load_deposit_pack()).is_false()
 	run.bundle.append(_card())

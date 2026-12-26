@@ -95,6 +95,7 @@ func test_shops_with_boxes_have_three_to_five_key_spots() -> void:
 			assert_array(data.key_spots).is_empty()
 			continue
 		assert_int(data.key_spots.size()).is_between(3, 5)
+		_check_register(data)
 		var room := Rect2(-data.size / 2.0, data.size).grow(0.01)
 		var taken: Array[Rect2] = []
 		var shelves := Shop.shelves_of(data)
@@ -194,3 +195,12 @@ func test_shelf_units_cover_every_shelf() -> void:
 				assert_vector(unit.transform.basis.z).is_equal_approx(placed[shelf].basis.z, Vector3.ONE * 0.01)
 		assert_int(seen.size()).is_equal(data.shelf_count())
 		assert_int(long).override_failure_message("Livello %d" % data.level).is_greater(0)
+
+
+## La cassa con la chiave sta sul bancone: se il bancone si sposta, deve seguirlo.
+func _check_register(data: ShopData) -> void:
+	for spot in data.key_spots:
+		if spot.name_key == "KEY_SPOT_REGISTER":
+			var offset := spot.position - Shop.counter_position(data)
+			assert_float(absf(offset.x)).is_less(Shop.COUNTER_SIZE.x / 2.0)
+			assert_float(absf(offset.z)).is_less(Shop.COUNTER_SIZE.z / 2.0)
