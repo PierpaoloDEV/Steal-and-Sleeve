@@ -7,6 +7,7 @@
 [node name="RobotArm" type="Node3D"]
 editor_description = "Il braccio meccanico: prende la bustina dietro e la apre sul banco davanti. Mk1 ha un braccio, Mk2 due, Mk3 tre (SPEC §6.1). L'origine è a terra al centro dell'ingombro, il davanti è -Z."
 script = ExtResource("2_machine")
+chute_slope = 0.375
 tiers = PackedStringArray("Model/TurretA", "Model/TurretB Model/TurretC", "Model/TurretA Model/TurretB Model/TurretC")
 
 [node name="Model" parent="." instance=ExtResource("1_model")]

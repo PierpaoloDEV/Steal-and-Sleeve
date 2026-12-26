@@ -2,7 +2,8 @@ class_name MachineView
 extends RefCounted
 ## Le viste dei pezzi del retrobottega (SPEC §6.1, §12.6): prende la scena visiva di ogni macchinario da
 ## `scenes/home/visual/machines/<id>.tscn` e la mette al suo posto. Le forme stanno tutte lì: qui ci sono
-## solo dove va un pezzo, il suo corpo solido e quale forma del nastro serve, dritto o curvo.
+## solo dove va un pezzo, il suo corpo solido, quale forma del nastro serve, dritto o curvo, e i suoi incastri
+## nei macchinari accanto.
 ## Ogni vista guarda il suo -Z (il davanti, da dove esce la merce) ed è centrata sull'ingombro.
 ## Le **frecce per terra** (`arrows`) dicono dove entra e dove esce la merce: chevron verdi che
 ## puntano dentro all'ingresso, frecce piene arancioni che puntano fuori all'uscita.
@@ -16,6 +17,14 @@ const BELT_SHAPES := {
 	BackroomLayout.BeltShape.FROM_LEFT: "FromLeft",
 	BackroomLayout.BeltShape.FROM_RIGHT: "FromRight",
 }
+## Gli incastri nella scena di un nastro: quello davanti e, disegnati dietro, quelli da cui arriva la merce.
+const INTO := "Into"
+const FROM_JOINTS := {
+	BackroomLayout.Joint.MOUTH: "OutOf",
+	BackroomLayout.Joint.CHUTE: "Slide",
+}
+## Il tratto di chi si immette di fianco in un nastro dritto: arriva dal bordo della cella e scavalca la sponda.
+const SIDE_JOINT := "Side"
 ## La gomma dei tre nastri: scorre con la simulazione (`run_belts`).
 const BANDS: Array[ShaderMaterial] = [preload("res://assets/materials/belt_band.tres"),
 		preload("res://assets/materials/fast_belt_band.tres"), preload("res://assets/materials/express_belt_band.tres")]
@@ -29,6 +38,7 @@ const SIDES: Array[Vector3] = [Vector3(0, 0, -1), Vector3(1, 0, 0), Vector3(0, 0
 ## Le scene già caricate, per id, e i loro segnaposto già letti, per nome e per id.
 static var _scenes := {}
 static var _spots := {}
+static var _slopes := {}
 
 
 ## La rotazione attorno a Y che fa guardare a un pezzo girato di `turns` il suo verso.
@@ -44,16 +54,40 @@ static func center(data: MachineData, origin: Vector2i, turns: int) -> Vector3:
 	return (low + high) / 2.0
 
 
-## La vista di `data`; per un nastro `shape` dice se è dritto o curvo.
-static func build(data: MachineData,
-		shape := BackroomLayout.BeltShape.STRAIGHT) -> Node3D:
+## La vista di `data`; per un nastro `shape` dice se è dritto o curvo e `joints` come si incastra nei
+## macchinari accanto (`BackroomLayout.belt_joints`); senza, finisce ai bordi della cella.
+static func build(data: MachineData, shape := BackroomLayout.BeltShape.STRAIGHT,
+		joints: Array[BackroomLayout.Joint] = []) -> Node3D:
 	var root := _scene(data.id).instantiate() as Node3D
 	if data.belt:
 		var model := root.get_node("Model")
 		for other: int in BELT_SHAPES:
 			if other != shape:
 				model.get_node(BELT_SHAPES[other]).free()
+		_join(model, shape, joints)
 	return root
+
+
+## Tiene nel nastro `model` solo gli incastri di `joints`, ognuno girato verso il suo lato.
+static func _join(model: Node, shape: BackroomLayout.BeltShape, joints: Array[BackroomLayout.Joint]) -> void:
+	for side in range(1, joints.size()):
+		if joints[side] == BackroomLayout.Joint.NONE:
+			continue
+		if joints[side] in FROM_JOINTS:
+			_add_joint(model, FROM_JOINTS[joints[side]], side)
+		if side != 2 and shape == BackroomLayout.BeltShape.STRAIGHT:
+			_add_joint(model, SIDE_JOINT, side)
+	for drawn: String in FROM_JOINTS.values() + [SIDE_JOINT]:
+		model.get_node(drawn).free()
+	if joints.is_empty() or joints[0] == BackroomLayout.Joint.NONE:
+		model.get_node(INTO).free()
+
+
+static func _add_joint(model: Node, drawn: String, side: int) -> void:
+	var joint := model.get_node(drawn).duplicate() as Node3D
+	joint.name = "%s%d" % [drawn, side]
+	joint.rotation.y = yaw(side - 2)
+	model.add_child(joint)
 
 
 ## Toglie le ombre a `view`: nel retrobottega le lampade non ne fanno e il sole si ferma al tetto, ma disegnarle
@@ -82,6 +116,15 @@ static func basket_spot(data: MachineData) -> Vector3:
 ## Dove sta in piedi lo sbustatore, nello spazio della scrivania `data`.
 static func worker_spot(data: MachineData) -> Vector3:
 	return _spot(data, "Worker")
+
+
+## Quanto salgono gli scivoli di `data`, in metri per metro.
+static func chute_slope(data: MachineData) -> float:
+	if not _slopes.has(data.id):
+		var root := _scene(data.id).instantiate()
+		_slopes[data.id] = (root as MachineModel).chute_slope if root is MachineModel else 0.0
+		root.free()
+	return _slopes[data.id]
 
 
 static func _spot(data: MachineData, spot: String) -> Vector3:

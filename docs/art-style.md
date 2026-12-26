@@ -220,6 +220,7 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 - definitivi (#142): kit `backroom_kit` ✅ di pareti, travi, plafoniere, passaggio e baia di carico attorno al varco, pavimenti `floor_home`, `floor_store`, `floor_hall` ✅
 - definitivi (#143): nastri ✅ (normale, veloce, express; dritti e in curva), baia di carico ✅, scrivania ✅ con lo sbustatore ✅ in piedi in mezzo, cassetta delle carte ✅, splitter ✅ e unione ✅, smistatore per rarità ✅ e programmabile ✅, Raccoglitore ✅, Duplicatore ✅, Nastro al veicolo ✅, Alimentatore vetrine ✅, Centralina di spedizione ✅, braccio meccanico ✅ (Mk1, Mk2, Mk3: uno, due, tre bracci), linea automatica ✅
 - **come si leggono i macchinari:** uno zoccolo basso nel colore del pulsante del tablet (`MachineData.color`) e sopra una cosa sola, grande, che dice cosa fa (la stella, l'album aperto, il coperchio della fotocopiatrice, il braccio). Dove la merce **entra** c'è una bocca con la tendina di strisce verdi, dove **esce** uno scivolo d'acciaio col labbro arancione; la scrivania, che prende e dà da ogni lato, ha le strisce scure
+- **i nastri** sono larghi 0,73 m, sponde comprese, per passare fra i montanti delle bocche (0,75 m): chi cambia una bocca o un nastro cambia anche l'altro
 - **i tre nastri** non si distinguono solo dal colore: una, due o tre frecce e altrettanti bulloni sulla sponda, e l'express ha il filo luminoso
 - definitivi (#142): stradina sul retro dove aspetta il veicolo ✅, fatta di palazzine, lampione e strisce: ha preso il posto del garage con la saracinesca e dell'eliporto
 

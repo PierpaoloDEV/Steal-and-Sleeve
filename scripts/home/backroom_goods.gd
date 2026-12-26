@@ -6,7 +6,8 @@ extends Node3D
 ## niente, ma la logica è la stessa.
 ## - **Bustine e carte** sono istanze di due `MultiMesh`, non nodi: bustine del colore del set,
 ##   carte del colore della rarità, con le sue stelle. Sui nastri seguono il percorso della cella, dal lato da cui
-##   sono entrate al lato davanti, così le curve si vedono.
+##   sono entrate al lato davanti, così le curve si vedono. Dove il nastro si incastra in un macchinario il
+##   percorso si allunga fin dentro la bocca o la fessura dello scivolo: ci spariscono dentro, non davanti.
 ## - **Nei macchinari** la bustina della baia e della scrivania sta sopra il piano, le carte che
 ##   escono dalla scrivania in un mazzetto, quelle della cassetta, o del cestino della
 ##   scrivania, in una pila che cresce.
@@ -34,6 +35,22 @@ const STAMP_LIFT := 0.005
 const STAMP_TILT := -0.35
 ## A che altezza scorre la merce sui nastri.
 const BELT_TOP := 0.11
+## Quanto si allunga il percorso oltre il bordo della cella, dentro un macchinario: la faccia più lontana è a
+## 0,28 m e una bustina, lunga 0,3, ci sparisce tutta.
+const INSIDE := 0.42
+## Un nastro dritto che non tocca niente.
+const NO_JOINTS: PackedFloat32Array = []
+## Lo scivolo: dove comincia a salire, oltre il labbro, a che altezza lì sta la merce, e fin dove sale.
+const CHUTE_FROM := 0.03
+const CHUTE_LOW := 0.14
+const CHUTE_TO := 0.36
+## Chi si immette di fianco in un nastro dritto ne scavalca la sponda, come il pezzo `Side` del modello: di quanto
+## sale, a che distanza dal centro è in cima e da dove ricade sulla gomma.
+const SIDE_RISE := 0.055
+const SIDE_TOP := 0.43
+const SIDE_DROP := 0.28
+## Metà di una bustina: sullo scivolo si inclina quanto il fondo fra la sua testa e la sua coda.
+const HALF_PACK := 0.15
 ## Lo sbustatore è un tuo dipendente, vestito come il commesso del negozio; ogni scrivania ne ha uno diverso.
 const WORKER := preload("res://scenes/npc/visual/your_clerk_model.tscn")
 ## Di quanto china la testa dormendo e quanto la gira quando si guarda intorno, in radianti.
@@ -52,6 +69,10 @@ var _trays: Array[MultiMeshInstance3D] = []
 ## Gli sbustatori, uno per scrivania: [pezzo, nodo, etichetta].
 var _workers: Array[Array] = []
 var _workers_version := -1
+## Le curve e gli incastri dei nastri che ne hanno (`_joints_of`), per pezzo, rifatti quando la disposizione cambia.
+var _joints := {}
+var _joints_version := -1
+var _joints_layout: BackroomLayout
 var _clock := 0.0
 ## La tinta di ogni carta, per set e per numero: la rarità si conta a ogni richiesta, qui serve a ogni fotogramma.
 var _tints := {}
@@ -125,10 +146,15 @@ func worker_mark(origin: Vector2i) -> String:
 	return ""
 
 
-## Dove si vede `goods` sul nastro `piece` dopo `fraction` del tick, nello spazio della stanza.
-static func belt_point(piece: BackroomLayout.Piece, goods: Goods, fraction: float) -> Vector3:
-	return _along(Backroom.cell_center(piece.origin) + Vector3(0, BELT_TOP, 0), _dir3(BackroomLayout.DIRS[goods.entered]),
-			_dir3(piece.facing()), lerpf(goods.last_progress, goods.progress, fraction))
+## Dove si vede `goods` sul nastro `piece` di `layout` dopo `fraction` del tick, nello spazio della stanza.
+static func belt_point(layout: BackroomLayout, piece: BackroomLayout.Piece, goods: Goods, fraction: float) -> Vector3:
+	var center := Backroom.cell_center(piece.origin) + Vector3(0, BELT_TOP, 0)
+	var came := _dir3(BackroomLayout.DIRS[goods.entered])
+	var steps := lerpf(goods.last_progress, goods.progress, fraction)
+	var joints := _joints_of(layout, piece)
+	if joints.is_empty():
+		return _along(center, came, _dir3(piece.facing()), steps)
+	return _along_joined(joints, goods.entered, Basis.IDENTITY, center, came, _dir3(piece.facing()), steps).origin
 
 
 ## Il punto a `steps` passi in una cella col centro in `center`: si entra andando verso `came` e si esce verso
@@ -136,6 +162,92 @@ static func belt_point(piece: BackroomLayout.Piece, goods: Goods, fraction: floa
 static func _along(center: Vector3, came: Vector3, goes: Vector3, steps: float) -> Vector3:
 	var past := (steps - BackroomSim.SPACING) / BackroomSim.SPACING * Backroom.CELL / 2.0
 	return center + (came if past < 0.0 else goes) * past
+
+
+## Come sta la merce a `steps` passi in un nastro che non è solo un tratto dritto: `joints` viene da `_joints_of`,
+## `entered` è il verso in cui è entrata, il resto è come in `_along`. In curva segue l'arco della gomma e gira con
+## lei; oltre i bordi incastrati la mezza cella dura gli stessi passi ma arriva `INSIDE` più in là; sullo scivolo
+## scende inclinata, e chi si immette di fianco scavalca la sponda.
+static func _along_joined(joints: PackedFloat32Array, entered: int, turned: Basis, center: Vector3, came: Vector3,
+		goes: Vector3, steps: float) -> Transform3D:
+	var half := Backroom.CELL / 2.0
+	var across := absf(came.dot(goes)) < 0.5
+	var bends := across and joints[5] > 0.0
+	var length := half * PI / 2.0 if bends else Backroom.CELL
+	var rise := joints[entered]
+	var part := steps / BackroomSim.SPACING
+	# Quanta strada ha fatto dal bordo da cui è entrata.
+	var gone := lerpf(-INSIDE if rise >= 0.0 else 0.0, length / 2.0, part) if part < 1.0 \
+			else lerpf(length / 2.0, length + (INSIDE if joints[4] >= 0.0 else 0.0), part - 1.0)
+	var at := Transform3D(turned, center)
+	if bends:
+		var angle := clampf(gone / half, 0.0, PI / 2.0)
+		at.basis = Basis(Vector3.UP, signf(came.cross(goes).y) * (angle - PI / 2.0)) * turned
+		at.origin += (goes - came) * half - goes * half * cos(angle) + came * half * sin(angle)
+		at.origin += came * minf(gone, 0.0) + goes * maxf(gone - length, 0.0)
+	else:
+		at.origin += (came if gone < half else goes) * (gone - half)
+		if across and gone < half:
+			at.origin.y += _side_height(half - gone)
+	if rise > 0.0 and -gone > -HALF_PACK:
+		var head := _chute_height(-gone - HALF_PACK, rise)
+		var tail := _chute_height(-gone + HALF_PACK, rise)
+		at.origin.y += (head + tail) / 2.0
+		at.basis = Basis(came.cross(Vector3.UP), atan2(head - tail, HALF_PACK * 2.0)) * at.basis
+	return at
+
+
+## Di quanto è più alta del nastro la merce che si immette di fianco, a `away` metri dal suo centro.
+static func _side_height(away: float) -> float:
+	if away >= SIDE_TOP:
+		return SIDE_RISE * clampf((Backroom.CELL / 2.0 - away) / (Backroom.CELL / 2.0 - SIDE_TOP), 0.0, 1.0)
+	return SIDE_RISE * clampf(away / SIDE_DROP, 0.0, 1.0)
+
+
+## Di quanto è più alto del nastro lo scivolo che sale di `rise`, a `beyond` metri oltre il bordo della cella.
+static func _chute_height(beyond: float, rise: float) -> float:
+	if beyond <= 0.0:
+		return 0.0
+	if beyond < CHUTE_FROM:
+		return (CHUTE_LOW - BELT_TOP) * beyond / CHUTE_FROM
+	return CHUTE_LOW - BELT_TOP + rise * (minf(beyond, CHUTE_TO) - CHUTE_FROM)
+
+
+## Curva e incastri del nastro `piece` di `layout`, pronti per il percorso della merce: per ognuno dei quattro
+## versi in cui può essere entrata quanto sale da lì (0 da una bocca, -1 se non c'è un macchinario), poi 0 se
+## davanti c'è una bocca e -1 se no, e per ultimo 1 se è una curva. Vuoto se è dritto e non tocca niente.
+static func _joints_of(layout: BackroomLayout, piece: BackroomLayout.Piece) -> PackedFloat32Array:
+	var sides := layout.belt_joints(piece)
+	var bends := layout.belt_shape(piece) != BackroomLayout.BeltShape.STRAIGHT
+	if not bends and sides.count(BackroomLayout.Joint.NONE) == sides.size():
+		return PackedFloat32Array()
+	var out := PackedFloat32Array([-1, -1, -1, -1, -1, 1 if bends else 0])
+	if sides[0] != BackroomLayout.Joint.NONE:
+		out[4] = 0.0
+	for side in range(1, 4):
+		# Chi arriva da dietro si muove nel verso del nastro, chi da un lato nel verso opposto a quel lato.
+		var toward := (piece.turns + side) % 4
+		var entered := (toward + 2) % 4
+		match sides[side]:
+			BackroomLayout.Joint.MOUTH:
+				out[entered] = 0.0
+			BackroomLayout.Joint.CHUTE:
+				out[entered] = MachineView.chute_slope(
+						layout.piece_at(piece.origin + BackroomLayout.DIRS[toward]).data())
+	return out
+
+
+func _sync_joints() -> void:
+	if _joints_layout == run.layout and _joints_version == run.layout.version:
+		return
+	_joints_layout = run.layout
+	_joints_version = run.layout.version
+	_joints.clear()
+	for piece in run.layout.pieces:
+		if piece.data().belt:
+			var joints := _joints_of(run.layout, piece)
+			if not joints.is_empty():
+				_joints[piece] = joints
 
 
 ## Se adesso si disegna: il giocatore è nel retrobottega.
@@ -163,6 +275,7 @@ func _process(delta: float) -> void:
 		for worker in _workers:
 			_show_worker(worker[1], false)
 		return
+	_sync_joints()
 	var fraction := tick_fraction()
 	# Qui si passa per ogni bustina e ogni carta a ogni fotogramma: quello che è uguale per tutto il nastro si
 	# calcola una volta sola, e le istanze si scrivono subito al loro posto.
@@ -190,6 +303,7 @@ func _process(delta: float) -> void:
 		if piece.goods.is_empty():
 			continue
 		var belt := piece.data().belt
+		var joints: PackedFloat32Array = _joints.get(piece, NO_JOINTS)
 		var boxed := piece.id == BackroomSim.CARD_BOX_ID
 		var at: Transform3D
 		var turned := bases[piece.turns]
@@ -206,8 +320,11 @@ func _process(delta: float) -> void:
 		for i in (1 if boxed else piece.goods.size()):
 			var goods := piece.goods[i]
 			if belt:
-				at.origin = _along(center, ways[goods.entered], goes,
-						lerpf(goods.last_progress, goods.progress, fraction))
+				var steps := lerpf(goods.last_progress, goods.progress, fraction)
+				if joints.is_empty():
+					at.origin = _along(center, ways[goods.entered], goes, steps)
+				else:
+					at = _along_joined(joints, goods.entered, turned, center, ways[goods.entered], goes, steps)
 			else:
 				at = _inside(piece, i, turned, center)
 			if goods.pack != null:

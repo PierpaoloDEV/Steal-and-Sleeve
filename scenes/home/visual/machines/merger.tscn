@@ -7,6 +7,7 @@
 [node name="Merger" type="Node3D"]
 editor_description = "L'unione: la paletta indica da che lato ha preso (SPEC §6.1). L'origine è a terra al centro dell'ingombro, il davanti è -Z."
 script = ExtResource("2_machine")
+chute_slope = 0.42
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

@@ -14,6 +14,9 @@ extends Node3D
 ## Per lo smistatore per rarità: le stelle della soglia, accese quante ne ha la rarità.
 @export var stars: Array[NodePath] = []
 
+## Quanto salgono i suoi scivoli dal nastro alla fessura, in metri per metro: la merce ci scende sopra.
+@export var chute_slope := 0.66
+
 var _motions: Array[MachineMotion] = []
 var _clock := -1.0
 var _tick := -1

@@ -6,6 +6,7 @@ dell'ingombro (celle da 1,5 m). Il linguaggio è lo stesso per tutti:
 - dove si **entra** c'è una bocca (`mouth`) con la tendina di strisce verdi;
 - da dove si **esce** c'è uno scivolo (`chute`) d'acciaio col labbro arancione;
 - la scrivania, che prende e dà da ogni lato, ha bocche con le strisce scure.
+Bocche e scivoli stanno dentro l'ingombro: il vuoto fino al nastro lo colma il nastro, che si allunga (`_joints`).
 Quello che si muove è un oggetto a parte con l'origine sul perno (`part`): lo muovono i
 `MachineMotion` delle scene in `scenes/home/visual/machines/`.
 Lancio: blender -b -P blender/models/machines.py [-- splitter merger]
@@ -28,7 +29,7 @@ CELL = 1.5
 MACHINES = ["loading_bay", "unpacker_desk", "card_box", "splitter", "merger", "rarity_sorter", "collector",
             "programmable_sorter", "duplicator", "vehicle_belt", "display_feeder", "shipping_hub", "robot_arm",
             "unpacking_line"]
-BUDGET = dict({name: 4000 for name in MACHINES}, belt=1500, fast_belt=1700, express_belt=1900,
+BUDGET = dict({name: 4000 for name in MACHINES}, belt=1800, fast_belt=2000, express_belt=2200,
               floor_arrow_in=20, floor_arrow_out=20)
 
 FRONT, RIGHT, BACK, LEFT = range(4)
@@ -87,7 +88,7 @@ def mouth(reach, side, lane=0.0, w=0.84, h=0.28, strips="plastic_green"):
     step = (w - 0.1) / count
     for i in range(count):
         x = lane + (i - (count - 1) / 2) * step
-        low = 0.085 + 0.018 * (i % 2)
+        low = 0.15 + 0.018 * (i % 2)  # sopra le sponde e le bustine dei nastri che entrano (`_joints`)
         objs.append(rbox((step * 0.82, 0.014, h - low + 0.03), (x, reach + 0.045, (h + 0.03 + low) / 2), 0, strips,
                          rot=(4 if i % 2 else 1, 0, 0)))
     return turned(objs, side)
@@ -187,8 +188,12 @@ def sharp(obj, angle=35):
 
 # --- nastri -----------------------------------------------------------------------------------
 
-BAND = 0.55  # metà della gomma (1,1 m, come WIDTH in belt_band.gdshader)
-RAIL = (0.55, 0.69)
+# Il nastro è largo 0,73 m, sponde comprese: passa giusto fra i montanti delle bocche (0,75 m, `mouth`) e sotto
+# le loro strisce.
+BAND = 0.29  # metà della gomma (0,58 m, come WIDTH in belt_band.gdshader)
+RAIL = (0.29, 0.365)
+RAIL_TOP = 0.13
+CAP = 0.014  # metà del filo sulle sponde
 STEPS = 9
 CURVE = 10.0
 
@@ -242,25 +247,30 @@ def _band(path, mat):
     return obj
 
 
+def _frame(path, paint, cap):
+    """Il fondo e le due sponde lungo `path`, col filo di `cap`."""
+    a, b = RAIL
+    rail = [(a, 0.0), (a, RAIL_TOP - 0.012), (a + 0.012, RAIL_TOP), (b - 0.016, RAIL_TOP), (b, RAIL_TOP - 0.018), (b, 0.0)]
+    objs = [_sweep([(-BAND, 0.012), (-BAND, 0.092), (BAND, 0.092), (BAND, 0.012)], path, DARK, False),
+            _sweep(rail, path, paint), _sweep([(-o, z) for o, z in rail], path, paint)]
+    low, high = RAIL_TOP - 0.004, RAIL_TOP + 0.006
+    for mid in (-(a + b) / 2, (a + b) / 2):
+        objs.append(_sweep([(mid - CAP, low), (mid - CAP, high), (mid + CAP, high), (mid + CAP, low)], path, cap, False))
+    return objs
+
+
 def _belt(name, tier):
     """Un nastro: `tier` 1 normale, 2 veloce, 3 express. I bulloni sulle sponde sono tanti quante le
-    frecce, e l'express ha anche il filo luminoso."""
+    frecce, e l'express ha anche il filo luminoso. Nei dritti stanno verso il davanti: in mezzo passa chi si
+    immette di fianco (`Side`)."""
     paint = "paint_machine_" + name
+    cap = "emissive_cold" if tier == 3 else STEEL
+    mid = sum(RAIL) / 2
     for shape in ("Straight", "FromLeft", "FromRight"):
         path = _belt_path(shape != "Straight")
-        a, b = RAIL
-        rail = [(a, 0.0), (a, 0.165), (a + 0.025, 0.185), (b - 0.03, 0.185), (b, 0.155), (b, 0.0)]
-        objs = [_sweep([(-BAND, 0.012), (-BAND, 0.092), (BAND, 0.092), (BAND, 0.012)], path, DARK, False),
-                _sweep(rail, path, paint), _sweep([(-o, z) for o, z in rail], path, paint),
-                _band(path, name + "_band")]
-        cap = "emissive_cold" if tier == 3 else STEEL
-        mid = (a + b) / 2
-        for s in (-1, 1):
-            w = 0.022
-            objs.append(_sweep([(s * mid - w, 0.18), (s * mid - w, 0.194), (s * mid + w, 0.194), (s * mid + w, 0.18)],
-                               path, cap, False))
+        objs = _frame(path, paint, cap) + [_band(path, name + "_band")]
         for i in range(tier):
-            along = 0.5 + (i - (tier - 1) / 2) * 0.16
+            along = (0.885 if len(path) == 2 else 0.5) + (i - (tier - 1) / 2) * (0.085 if len(path) == 2 else 0.1)
             if len(path) == 2:
                 p, n = (0, -CELL / 2 + CELL * along), (1, 0)
             else:
@@ -269,16 +279,71 @@ def _belt(name, tier):
                 p = (-CELL / 2 + n[0] * CELL / 2, CELL / 2 + n[1] * CELL / 2)
             for s in ((-1, 1) if len(path) == 2 else (1,)):
                 at = (p[0] + n[0] * s * mid, p[1] + n[1] * s * mid, 0)
-                objs.append(lathe([(0.046, 0.18), (0.046, 0.205), (0.03, 0.217)], at, YELLOW, 6))
+                objs.append(lathe([(0.036, RAIL_TOP - 0.002), (0.036, RAIL_TOP + 0.022), (0.024, RAIL_TOP + 0.032)], at, YELLOW, 6))
         belt = pipeline.join(objs, shape)
         if shape == "FromRight":
             belt.scale.x = -1
             pipeline._activate(belt)
             bpy.ops.object.transform_apply(scale=True)
-            belt.data.flip_normals()
+            # Specchiare può rovesciare le facce o no, secondo la versione di Blender: la gomma guarda in su.
+            band = belt.data.materials.find(name + "_band")
+            if next(p for p in belt.data.polygons if p.material_index == band).normal.z < 0:
+                belt.data.flip_normals()
             for loop in belt.data.uv_layers[0].data:
                 if loop.uv.x > CURVE / 2:
                     loop.uv.x = CURVE * 2
+    _joints(name, paint, cap)
+
+
+TONGUE = 0.34  # fin dove arriva la linguetta oltre il bordo: la faccia più lontana è a 0,28 m
+HUMP = 0.055  # di quanto sale chi si immette di fianco, per scavalcare la sponda
+
+
+def _joints(name, paint, cap):
+    """I pezzi in più di un nastro che tocca qualcosa, tutti larghi come lui: `Into` davanti, dentro una bocca;
+    `OutOf` dietro, da una bocca (la scrivania); `Slide` dietro, il filo che tocca il labbro di uno scivolo;
+    `Side` dietro, il tratto di chi si immette di fianco in un nastro dritto e ne scavalca la sponda. Li
+    accende e li gira `MachineView`."""
+    half = CELL / 2
+    for joint, y0, y1 in (("Into", half, half + TONGUE), ("OutOf", -half - TONGUE, -half),
+                          ("Slide", -half - 0.006, -half)):
+        path = [((0, y0), (1, 0)), ((0, y1), (1, 0))]
+        pipeline.join(_frame(path, paint, cap) + [_rubber([(y0, 0.1), (y1, 0.1)], name + "_band")], joint)
+    a, b = RAIL
+    up, top, over = 0.43, 0.28, RAIL_TOP + 0.008
+    objs = [kit.side_plate([(-half, 0.012), (-half, 0.092), (-up, 0.092 + HUMP), (-top, 0.092 + HUMP), (-top, over),
+                            (-b - 0.005, over), (-b - 0.005, 0.012)], -BAND, BAND, DARK),
+            _rubber([(-half, 0.1), (-up, 0.1 + HUMP), (-top, 0.1 + HUMP)], name + "_band")]
+    high = RAIL_TOP + HUMP
+    for s in (-1, 1):
+        x0, x1 = sorted((s * a, s * b))
+        mid = (x0 + x1) / 2
+        objs += [kit.side_plate([(-half, 0.0), (-half, RAIL_TOP), (-up, high), (-top, high), (-top, over),
+                                 (-b - 0.005, over), (-b - 0.005, 0.0)], x0, x1, paint),
+                 kit.side_plate([(-half, RAIL_TOP - 0.004), (-half, RAIL_TOP + 0.006), (-up, high + 0.006),
+                                 (-top, high + 0.006), (-top, high - 0.004), (-up, high - 0.004)],
+                                mid - CAP, mid + CAP, cap)]
+    pipeline.join(objs, "Side")
+
+
+def _rubber(rows, mat):
+    """La gomma dritta fuori dalla cella, a righe (y, quota): continua le UV della cella, così le frecce
+    scorrono senza salti."""
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new("UVMap")
+    verts = [[bm.verts.new((x, y, z)) for x in (-BAND, BAND)] for y, z in rows]
+    for a, b in zip(verts, verts[1:]):
+        face = bm.faces.new((a[0], a[1], b[1], b[0]))
+        for loop in face.loops:
+            x, y, _ = loop.vert.co
+            loop[uv].uv = (0.5 + x / (2 * BAND), 0.5 - y / CELL)
+    mesh = bpy.data.meshes.new("band")
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new("band", mesh)
+    bpy.context.collection.objects.link(obj)
+    mesh.materials.append(pipeline.material(mat))
+    return obj
 
 
 def belt():
@@ -639,7 +704,7 @@ def vehicle_belt():
     verts = [[bm.verts.new((x, y, z)) for x in (-0.41, 0.41)] for y, z, _ in rows]
     for i in range(2):
         face = bm.faces.new((verts[i][0], verts[i][1], verts[i + 1][1], verts[i + 1][0]))
-        for loop, (u, v) in zip(face.loops, ((0.13, rows[i][2]), (0.87, rows[i][2]), (0.87, rows[i + 1][2]), (0.13, rows[i + 1][2]))):
+        for loop, (u, v) in zip(face.loops, ((-0.207, rows[i][2]), (1.207, rows[i][2]), (1.207, rows[i + 1][2]), (-0.207, rows[i + 1][2]))):
             loop[uv].uv = (u, v)
     mesh = bpy.data.meshes.new("band")
     bm.to_mesh(mesh)

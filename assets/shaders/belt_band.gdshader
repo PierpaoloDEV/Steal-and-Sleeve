@@ -13,7 +13,7 @@ uniform int chevrons : hint_range(1, 3) = 1;
 uniform int speed = 1;
 uniform float travel = 0.0;
 
-const float WIDTH = 1.1;
+const float WIDTH = 0.58;
 const float GROUPS = 2.0;
 const float CELL = 1.5;
 const float CURVE = 10.0;
