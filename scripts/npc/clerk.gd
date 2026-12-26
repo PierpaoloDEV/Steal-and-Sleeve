@@ -143,6 +143,9 @@ func setup(shop: Shop, post: Transform3D, p_kind := ShopData.ClerkKind.DISTRACTE
 ## e angoli sono globali.
 func _settle(world: Transform3D, rng: RandomNumberGenerator) -> void:
 	top_level = true
+	# `top_level` conserva la rotazione ereditata dal negozio, che è già dentro `body_yaw`: contata
+	# due volte, nei negozi di fronte girerebbe corpo e cono al contrario.
+	global_basis = Basis.IDENTITY
 	_post = world.origin
 	_post_yaw = world.basis.get_euler().y
 	head_yaw = _post_yaw
