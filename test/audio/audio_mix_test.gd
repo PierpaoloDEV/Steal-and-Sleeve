@@ -39,8 +39,19 @@ func after_test() -> void:
 
 
 func _tone(pitch: float, looped: bool) -> AudioStreamWAV:
-	return WatchSounds.sound("tone%d%s" % [pitch, looped], 1.0, looped, func(t: float) -> float:
-		return sin(TAU * pitch * t) * 0.95)
+	const RATE := 22050
+	var data := PackedByteArray()
+	data.resize(RATE * 2)
+	for i in RATE:
+		data.encode_s16(i * 2, int(sin(TAU * pitch * i / RATE) * 0.95 * 30000.0))
+	var made := AudioStreamWAV.new()
+	made.format = AudioStreamWAV.FORMAT_16_BITS
+	made.mix_rate = RATE
+	made.data = data
+	if looped:
+		made.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		made.loop_end = RATE
+	return made
 
 
 func _at(id: StringName, distance: float, heard_from := 60.0) -> AudioStreamPlayer3D:

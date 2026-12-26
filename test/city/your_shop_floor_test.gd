@@ -238,11 +238,11 @@ func test_the_rich_customer_and_the_influencer_have_their_look_and_sound() -> vo
 	await _frames(1)
 	assert_str(_floor.customers()[0].look_name()).is_equal("TopHat")
 	var sound := _floor.get_node("Sound") as AudioStreamPlayer3D
-	assert_object(sound.stream).is_same(YourShopSounds.rich())
+	assert_object(sound.stream).is_same(SoundBook.stream(&"guest_rich"))
 	_visit(YourShopSales.Kind.INFLUENCER)
 	await _frames(1)
 	assert_str(_floor.customers()[1].look_name()).is_equal("Shades")
-	assert_object(sound.stream).is_same(YourShopSounds.influencer())
+	assert_object(sound.stream).is_same(SoundBook.stream(&"guest_influencer"))
 
 
 func test_a_sealed_customer_goes_to_the_shelf() -> void:

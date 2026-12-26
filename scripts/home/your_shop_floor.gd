@@ -12,7 +12,7 @@ extends Node3D
 ## - I **clienti** (`ShopCustomer`): ogni visita decisa dal Run entra dalla porta, guarda,
 ##   paga e se ne va. Al massimo `MAX_CUSTOMERS` insieme: le altre visite si saltano (i soldi
 ##   sono già contati). Il Riccone entra con la cassa che fa "ka-ching", l'Influencer con gli
-##   scatti della fotocamera (`YourShopSounds`).
+##   scatti della fotocamera.
 ## - L'**arredo dei livelli** (`your_shop_decor.tscn`): insegna luminosa dal 2, arredo di lusso
 ##   dal 4, la targa Boutique al 5.
 ## Senza il negozio (livello 0) il locale resta com'è. La scena non tocca i dati: chiede le
