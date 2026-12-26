@@ -1,8 +1,11 @@
 class_name BackroomBuilder
 extends Node3D
-## Costruire nel retrobottega in prima persona (SPEC §6.1): niente camera dall'alto né modalità
-## a parte. Sta nello spazio della stanza (origine al centro del muro di mezzo, la stanza verso
+## Costruire nel retrobottega in prima persona (SPEC §6.1): niente camera dall'alto. Sta nello spazio della stanza (origine al centro del muro di mezzo, la stanza verso
 ## -Z) e disegna i pezzi della disposizione del Run.
+## - **La modalità costruzione** (`building`) si accende dal tablet (scheda I miei pezzi,
+##   `set_building`) o prendendo in mano un pezzo. Solo da accesa si ruotano e si smontano i pezzi
+##   piazzati, così non se ne toglie uno per sbaglio; a schermo si vede coi suoi tasti. Si spegne con
+##   **Q** a mani vuote, uscendo dal retrobottega o quando non è più sera.
 ## - **Il pezzo in mano** arriva dal tablet (scheda I miei pezzi, `hold`). Con un pezzo in mano
 ##   la **griglia** compare per terra intorno a dove guardi e sulla cella mirata c'è
 ##   l'**anteprima**, verde se ci sta e rossa se no. Si arriva a `REACH` metri.
@@ -10,8 +13,8 @@ extends Node3D
 ##   nastro, **tenendo premuto** e muovendo lo sguardo lo si stende cella per cella e quello
 ##   prima si gira verso il nuovo: le curve vengono da sole.
 ## - **R** ruota il pezzo piazzato che guardi, se ne guardi uno, altrimenti l'anteprima; un pezzo
-##   che girato non ci sta non ruota e lampeggia rosso. **Q** rimette via il pezzo in mano.
-##   **Clic destro** smonta il pezzo che guardi e lo rimette nei Pezzi da montare.
+##   che girato non ci sta non ruota e lampeggia rosso. **Q** rimette via il pezzo in
+##   mano, e a mani vuote esce dalla modalità costruzione. **Clic destro** smonta il pezzo che guardi e lo rimette nei Pezzi da montare.
 ## - **Le frecce per terra** (verdi dove entra, arancioni dove esce) compaiono sotto l'anteprima e
 ##   sotto il pezzo piazzato che guardi da vicino.
 ## - **La merce** che si muove sui nastri e nei macchinari la disegna `BackroomGoods`, e con **E**
@@ -46,6 +49,8 @@ var run: Run
 ## Il pezzo in mano (un id di `Machines`), vuoto a mani vuote, e il verso dell'anteprima.
 var held_id := ""
 var held_turns := 0
+## Se la modalità costruzione è accesa.
+var building := false
 ## La cella mirata adesso (`BackroomLayout.NOWHERE` se non ne miri una) e se l'anteprima ci sta.
 var aimed := BackroomLayout.NOWHERE
 var preview_ok := false
@@ -118,10 +123,26 @@ func hold(id: String) -> bool:
 		held_turns = 0
 	held_id = id
 	_laying = false
+	# Preso da fuori, la modalità si accende entrando nel retrobottega (`_process`).
+	building = can_build_here()
 	return true
 
 
-## Rimette via il pezzo in mano (Q): resta nei Pezzi da montare.
+## Accende o spegne la modalità costruzione (dal tablet, o Q a mani vuote); spegnendola si rimette
+## via il pezzo in mano. Restituisce se adesso è accesa: fuori dal retrobottega o di giorno no.
+func set_building(on: bool) -> bool:
+	building = on and can_build_here()
+	if not building and is_holding():
+		put_away()
+	return building
+
+
+## Se adesso si può costruire: di sera, stando nel retrobottega.
+func can_build_here() -> bool:
+	return run != null and run.can_build() and _in_room()
+
+
+## Rimette via il pezzo in mano (Q): resta nei Pezzi da montare, e la modalità resta accesa.
 func put_away() -> void:
 	var laid := _laying and _laid_any
 	held_id = ""
@@ -131,7 +152,7 @@ func put_away() -> void:
 		changed.emit()
 
 
-## Se in questo momento si sta costruendo: un pezzo in mano.
+## Se c'è un pezzo in mano.
 func is_holding() -> bool:
 	return not held_id.is_empty()
 
@@ -168,9 +189,9 @@ func release_place() -> void:
 
 
 ## R: ruota il pezzo piazzato mirato o, se non ne miri uno, l'anteprima. False se il pezzo
-## mirato girato non ci sta (e allora lampeggia rosso).
+## mirato girato non ci sta (e allora lampeggia rosso) o la modalità costruzione è spenta.
 func press_rotate() -> bool:
-	var piece := _aimed_piece()
+	var piece := _aimed_piece() if building else null
 	if piece != null:
 		if run.rotate_part(aimed, _standing()):
 			changed.emit()
@@ -183,9 +204,10 @@ func press_rotate() -> bool:
 	return true
 
 
-## Clic destro: smonta il pezzo mirato e lo rimette nei Pezzi da montare. Restituisce il suo id.
+## Clic destro: smonta il pezzo mirato e lo rimette nei Pezzi da montare. Restituisce il suo id;
+## vuoto, senza toccare niente, fuori dalla modalità costruzione.
 func press_dismantle() -> String:
-	if aimed == BackroomLayout.NOWHERE:
+	if not building or aimed == BackroomLayout.NOWHERE:
 		return ""
 	var id := run.dismantle(aimed)
 	if not id.is_empty():
@@ -238,9 +260,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("rotate"):
 		press_rotate()
-	elif event.is_action_pressed("put_away") and is_holding():
+	elif event.is_action_pressed("put_away") and (is_holding() or building):
 		get_viewport().set_input_as_handled()
-		put_away()
+		if is_holding():
+			put_away()
+		else:
+			set_building(false)
 
 
 func _process(_delta: float) -> void:
@@ -248,6 +273,8 @@ func _process(_delta: float) -> void:
 		return
 	if is_holding() and (run.part_count(held_id) <= 0 and not _laying or not run.can_build()):
 		put_away()
+	# Uscendo dal retrobottega si spegne; rientrando con un pezzo ancora in mano si riaccende.
+	building = can_build_here() and (building or is_holding())
 	_sync_pieces()
 	_move_machines()
 	for piece: BackroomLayout.Piece in _box_uses:
@@ -272,7 +299,15 @@ func _active() -> bool:
 	if aim_override != BackroomLayout.NOWHERE:
 		return true
 	var player := _player()
-	return player != null and not player.locked and not player.cursor_free \
+	return player != null and not player.locked and not player.cursor_free and _in_room()
+
+
+## Se il giocatore è nel retrobottega, anche col tablet aperto o fermo a un pannello.
+func _in_room() -> bool:
+	if aim_override != BackroomLayout.NOWHERE:
+		return true
+	var player := _player()
+	return player != null \
 			and Backroom.in_room(run.backroom_level, Backroom.cell_at(to_local(player.global_position)))
 
 
@@ -624,7 +659,8 @@ func _resize_grid() -> void:
 	_grid_material.set_shader_parameter("offset", middle)
 
 
-## Il promemoria dei tasti col pezzo in mano: nome, quanti ne restano e cosa fanno i tasti.
+## Il promemoria della modalità costruzione: che è accesa, cosa fanno i tasti e, col pezzo in mano, il
+## suo nome e quanti ne restano.
 func _build_hint() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "BuildHud"
@@ -650,11 +686,18 @@ func _build_hint() -> void:
 
 
 func _show_hint() -> void:
-	_hint.visible = is_holding() and _active()
+	var player := _player()
+	# Resta anche col tablet aperto; sotto i pannelli che fermano il giocatore no.
+	_hint.visible = building and player != null and not player.locked
 	if not _hint.visible:
 		return
+	if not is_holding():
+		_hint.text = "%s\n%s" % [tr("BUILD_MODE"), tr("BUILD_MODE_KEYS_HINT") % [
+				InputKeys.label_for("rotate"), InputKeys.label_for("build_remove"),
+				InputKeys.label_for("put_away")]]
+		return
 	var data := Machines.find(held_id)
-	_hint.text = "%s ×%d\n%s" % [tr(data.name_key), run.part_count(held_id),
+	_hint.text = "%s\n%s ×%d\n%s" % [tr("BUILD_MODE"), tr(data.name_key), run.part_count(held_id),
 			tr("BUILD_KEYS_ONCE_HINT" if Settings.get_value("once_belts") else "BUILD_KEYS_HINT") % [
 			InputKeys.label_for("build_place"), InputKeys.label_for("rotate"),
 			InputKeys.label_for("put_away"), InputKeys.label_for("build_remove")]]

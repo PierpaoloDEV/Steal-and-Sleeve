@@ -6,7 +6,8 @@ extends Control
 ## - **I miei pezzi** (§6.1): i Pezzi da montare divisi per livello del retrobottega, col
 ##   gruppo del prossimo livello sotto il lucchetto. Ogni riga ha colore, nome, ingombro e "×N"
 ##   (grigia a zero). Di sera un clic prende il pezzo in mano (`part_picked`) e rimette via il
-##   tablet.
+##   tablet. In cima c'è il pulsante della **modalità costruzione** (`build_mode_asked`), che si
+##   preme solo stando nel retrobottega.
 ## - **Ferramenta** (§6.3): i macchinari sbloccati coi prezzi, ×1 e ×10 per i nastri, e
 ##   "Vendi" a metà prezzo per quelli che hai da montare; NUOVO su quelli dell'ultima
 ##   espansione. Si compra solo di sera, al bancone della Ferramenta (`open` con `at_counter`)
@@ -35,6 +36,8 @@ signal shop_leveled(shop: int, level: int)
 signal parts_changed
 ## Il giocatore ha preso in mano il pezzo `id` dalla scheda I miei pezzi.
 signal part_picked(id: String)
+## Il giocatore ha acceso o spento la modalità costruzione dalla scheda I miei pezzi.
+signal build_mode_asked(on: bool)
 
 enum Tab { PARTS, HARDWARE, UPGRADES }
 const TAB_KEYS: Array[String] = ["TABLET_TAB_PARTS", "TABLET_TAB_HARDWARE", "TABLET_TAB_UPGRADES"]
@@ -59,6 +62,9 @@ var run: Run
 var tab: int = Tab.UPGRADES
 ## Se è aperto al bancone della Ferramenta: lì si compra anche senza Catalogo online.
 var at_counter := false
+## Se la modalità costruzione è accesa e se adesso si può accendere: li dice la città.
+var is_building := func() -> bool: return false
+var can_build_here := func() -> bool: return false
 ## Il filtro scelto: -1 per Tutti, altrimenti un `UpgradeData.Category`.
 var category := -1
 ## Se la sezione Al massimo è aperta (si apre con un clic).
@@ -84,6 +90,8 @@ var _tabs: Array[Button] = []
 var _part_rows := {}
 var _machine_buttons := {}
 var _hardware_notice := ""
+## Il pulsante della modalità costruzione, quando si vede.
+var _build_mode: Button
 var _list: VBoxContainer
 var _scroll: ScrollContainer
 ## I pulsanti dei prezzi, per id: per i test e per il timbro.
@@ -145,6 +153,22 @@ func pick(id: String) -> bool:
 	close()
 	part_picked.emit(id)
 	return true
+
+
+## Accende o spegne la modalità costruzione, come col suo pulsante, e rimette via il tablet. False
+## se adesso non si può.
+func toggle_build_mode() -> bool:
+	if run == null or not can_build_here.call():
+		return false
+	var on: bool = not is_building.call()
+	close()
+	build_mode_asked.emit(on)
+	return true
+
+
+## Se il pulsante della modalità costruzione si vede ed è attivo (per i test).
+func can_press_build_mode() -> bool:
+	return _build_mode != null and not _build_mode.disabled
 
 
 ## Compra `count` macchinari `id`, come col pulsante del prezzo nella Ferramenta.
@@ -309,9 +333,10 @@ static func compact_money(cents: int) -> String:
 func _refresh() -> void:
 	_refresh_header()
 	var levels := run.shops.map(func(shop: RunShop) -> int: return shop.level())
-	var key := "%d|%d|%d|%d|%d|%s|%s|%s|%s|%s|%d|%s|%s" % [run.money, run.phase,
+	var key := "%d|%d|%d|%d|%d|%s|%s|%s|%s|%s|%d|%s|%s|%s|%s" % [run.money, run.phase,
 			run.backroom_level, run.news_level, category, maxed_open, str(run.upgrades),
-			str(run.supplies), str(levels), shops_open, tab, at_counter, str(run.parts)]
+			str(run.supplies), str(levels), shops_open, tab, at_counter, str(run.parts),
+			is_building.call(), can_build_here.call()]
 	if key == _shown_key:
 		return
 	_shown_key = key
@@ -366,6 +391,7 @@ func _clear_list() -> void:
 	_part_rows.clear()
 	_machine_buttons.clear()
 	_hardware_notice = ""
+	_build_mode = null
 
 
 func _rebuild_list() -> void:
@@ -399,6 +425,8 @@ func _rebuild_parts() -> void:
 	_clear_list()
 	if run.backroom_level < Machines.FIRST_BACKROOM:
 		_list.add_child(_notice(tr("TABLET_PARTS_FROM") % Machines.FIRST_BACKROOM))
+	else:
+		_list.add_child(_build_mode_button())
 	for level in _machine_levels():
 		var locked := level > run.backroom_level
 		_list.add_child(_level_title(level, locked))
@@ -427,6 +455,22 @@ func _rebuild_hardware() -> void:
 			if not locked:
 				_rows_by_id[data.id] = line
 			_list.add_child(line)
+
+
+## Il pulsante della modalità costruzione (§6.1): fuori dal retrobottega o di giorno è spento e dice
+## dove si usa.
+func _build_mode_button() -> Button:
+	var can: bool = can_build_here.call()
+	_build_mode = _price_button(17)
+	_build_mode.name = "BuildMode"
+	_build_mode.text = "TABLET_BUILD_MODE_WHERE"
+	if can:
+		_build_mode.text = "TABLET_BUILD_MODE_OFF" if is_building.call() else "TABLET_BUILD_MODE_ON"
+	_build_mode.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_build_mode.disabled = not can
+	_paint_button(_build_mode, can)
+	_build_mode.pressed.connect(toggle_build_mode)
+	return _build_mode
 
 
 func _notice(text: String) -> Label:

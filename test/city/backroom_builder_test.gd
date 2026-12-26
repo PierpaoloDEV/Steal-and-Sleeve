@@ -2,7 +2,7 @@ extends GdUnitTestSuite
 ## Costruire nel retrobottega in prima persona (SPEC §6.1) e la Ferramenta della strada
 ## (§6.3): dal tablet il pezzo finisce in mano, griglia e anteprima verde o rossa, clic piazza,
 ## i nastri si stendono tenendo premuto e curvano da soli, R ruota, Q rimette via, clic destro
-## smonta; la Ferramenta apre di sera e il suo bancone apre il tablet sulla sua scheda.
+## smonta, ma solo in modalità costruzione; la Ferramenta apre di sera e il suo bancone apre il tablet sulla sua scheda.
 
 const CITY := "res://scenes/city/city.tscn"
 
@@ -105,6 +105,91 @@ func test_r_rotates_q_puts_away_and_right_click_dismantles() -> void:
 	assert_int(_run.part_count("loading_bay")).is_equal(1)
 	assert_str(_builder.press_dismantle()).is_equal("loading_bay")
 	assert_int(_run.part_count("loading_bay")).is_equal(2)
+
+
+func _place_bay() -> void:
+	await _load()
+	_run.parts["loading_bay"] = 1
+	_builder.hold("loading_bay")
+	await _aim(Vector2i(-2, 2))
+	_builder.press_place()
+	_builder.set_building(false)
+
+
+func _hint() -> Label:
+	return _builder.get_node("BuildHud/Hint") as Label
+
+
+func test_outside_build_mode_placed_parts_are_left_alone() -> void:
+	await _place_bay()
+	await _frames(1)
+	assert_bool(_builder.building).is_false()
+	assert_bool(_hint().visible).is_false()
+	_click("build_remove", true)
+	_click("rotate", true)
+	assert_int(_run.layout.pieces.size()).is_equal(1)
+	assert_int(_run.layout.piece_at(Vector2i(-2, 2)).turns).is_equal(0)
+	assert_int(_run.part_count("loading_bay")).is_equal(0)
+
+
+func test_the_tablet_button_turns_build_mode_on_and_q_leaves_it() -> void:
+	await _place_bay()
+	_city.open_tablet(Tablet.Tab.PARTS)
+	assert_bool(_city.tablet.can_press_build_mode()).is_true()
+	assert_bool(_city.tablet.toggle_build_mode()).is_true()
+	assert_bool(_city.tablet.visible).is_false()
+	await _frames(1)
+	assert_bool(_builder.building).is_true()
+	assert_bool(_hint().visible).is_true()
+	assert_str(_hint().text).contains(tr("BUILD_MODE"))
+	_click("put_away", true)
+	await _frames(1)
+	assert_bool(_builder.building).is_false()
+	assert_bool(_hint().visible).is_false()
+	_builder.set_building(true)
+	_click("build_remove", true)
+	assert_int(_run.part_count("loading_bay")).is_equal(1)
+
+
+func test_q_puts_the_part_away_first_and_then_leaves_build_mode() -> void:
+	await _load()
+	_run.parts["card_box"] = 1
+	_builder.hold("card_box")
+	await _aim(Vector2i(1, 2))
+	assert_bool(_builder.building).is_true()
+	_click("put_away", true)
+	assert_bool(_builder.is_holding()).is_false()
+	assert_bool(_builder.building).is_true()
+	_click("put_away", true)
+	assert_bool(_builder.building).is_false()
+
+
+func test_build_mode_ends_outside_the_back_room_and_by_day() -> void:
+	await _load()
+	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
+	var street := player.global_position
+	player.global_position = _builder.to_global(Backroom.cell_center(Vector2i(0, 3)))
+	assert_bool(_builder.set_building(true)).is_true()
+	await _frames(1)
+	assert_bool(_builder.building).is_true()
+	player.global_position = _builder.to_global(Vector3(0, 0, 4))
+	await _frames(1)
+	assert_bool(_builder.building).is_false()
+	assert_bool(_builder.set_building(true)).is_false()
+	_city.open_tablet(Tablet.Tab.PARTS)
+	assert_bool(_city.tablet.can_press_build_mode()).is_false()
+	_city.tablet.close()
+	# Un pezzo preso da fuori accende la modalità entrando.
+	_run.parts["card_box"] = 1
+	_builder.hold("card_box")
+	assert_bool(_builder.building).is_false()
+	player.global_position = _builder.to_global(Backroom.cell_center(Vector2i(0, 3)))
+	await _frames(1)
+	assert_bool(_builder.building).is_true()
+	_run.open_shop()
+	await _frames(1)
+	assert_bool(_builder.building).is_false()
+	player.global_position = street
 
 
 func test_a_piece_seen_up_close_shows_its_arrows() -> void:

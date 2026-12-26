@@ -254,7 +254,7 @@ func _build_garage() -> void:
 	_garage_marker("GarageSpot").add_child(garage)
 	garage.setup(run)
 	garage.depart_requested.connect(depart_requested.emit)
-	garage.hands_busy = func() -> bool: return builder != null and builder.is_holding()
+	garage.hands_busy = func() -> bool: return builder != null and (builder.is_holding() or builder.building)
 
 
 ## Il locale che vende: espositori, Scaffale sigillati, commesso, clienti e arredo dei livelli.
