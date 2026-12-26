@@ -48,12 +48,9 @@ func test_shoes_raise_the_speed_tier_by_tier() -> void:
 		assert_float(Perks.speed_factor(_run)).is_equal_approx(expected[tier], 1e-6)
 
 
-func test_pro_racing_shoes_lengthen_the_sprint_and_springs_the_jump() -> void:
-	_with("shoes", 2)
-	assert_float(Perks.sprint_seconds(_run)).is_equal(Perks.BASE_SPRINT_SECONDS)
-	assert_float(Perks.jump_velocity(_run)).is_equal(Perks.BASE_JUMP)
+func test_springs_raise_the_jump() -> void:
 	_with("shoes", 3)
-	assert_float(Perks.sprint_seconds(_run)).is_greater(Perks.BASE_SPRINT_SECONDS)
+	assert_float(Perks.jump_velocity(_run)).is_equal(Perks.BASE_JUMP)
 	_with("shoes", 4)
 	assert_float(Perks.jump_velocity(_run)).is_greater(Perks.BASE_JUMP)
 

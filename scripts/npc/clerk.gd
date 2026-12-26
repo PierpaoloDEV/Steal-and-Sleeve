@@ -19,8 +19,9 @@ const EYES_HEIGHT := 1.62
 ## Da Indaga ti raggiunge camminando svelto; dopo torna al suo posto con calma.
 const INVESTIGATE_SPEED := 2.0
 const RETURN_SPEED := 1.6
-## Durante l'allarme ti corre incontro (§4.4): un po' più di te in ciabatte.
-const CHASE_SPEED := 5.5
+## Durante l'allarme ti corre incontro (§4.4): un po' più di te che corri in ciabatte,
+## meno di te con le scarpe da ginnastica.
+const CHASE_SPEED := 7.5
 ## Così vicino, durante l'allarme, ti ha preso.
 const CHASE_REACH := 0.9
 ## Oltre questo dislivello siete su due piani diversi: non ti può controllare né prendere.

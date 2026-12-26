@@ -53,7 +53,6 @@ var picking := false
 ## Il mouse resta libero per un pannello che si usa camminando (il tablet, §9.0): niente
 ## sguardo, e un clic non lo ricattura.
 var cursor_free := false
-var stamina := SprintStamina.new()
 ## Gli Occhiali speciali accesi (V, §9.1.3): si vedono i coni. Si accendono solo se li hai.
 var glasses_on := false
 var focused: Interactable = null
@@ -248,11 +247,9 @@ func _physics_process(delta: float) -> void:
 
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var sprint_on := _sprint_once.read(&"sprint")
-	var wants_sprint := sprint_on and not is_crouching and input != Vector2.ZERO
-	stamina.duration = Perks.sprint_seconds(Game.run)
-	is_sprinting = stamina.update(delta, wants_sprint)
+	is_sprinting = sprint_on and not is_crouching and input != Vector2.ZERO
 	if not is_sprinting:
-		# "Premi una volta": fermandosi, o senza più fiato, si torna al passo.
+		# "Premi una volta": fermandosi si torna al passo.
 		_sprint_once.stop()
 
 	if not is_on_floor():

@@ -7,10 +7,6 @@ extends RefCounted
 
 ## Gli Occhiali speciali fanno vedere i coni di controllori e telecamere da questo livello (§9.1.3).
 const GLASSES_FOR_GUARDS := 3
-## Il tier da cui lo scatto dura di più (corsa professionali) e quanto dura (§9.1.1, §10.1).
-const LONG_SPRINT_TIER := 3
-const BASE_SPRINT_SECONDS := 2.5
-const LONG_SPRINT_SECONDS := 4.0
 ## Il tier col saltello in più (con le molle) e la spinta del salto con e senza (§9.1.1).
 const SPRING_TIER := 4
 const BASE_JUMP := 4.2
@@ -81,11 +77,6 @@ static func speed_factor(run: Run) -> float:
 ## Quanto rallenta quello che hai in mano: un box fa andare al 60% (§3.6), nel Borsone no.
 static func load_factor(run: Run) -> float:
 	return BOX_SPEED if run != null and not run.boxes_in_hand().is_empty() else 1.0
-
-
-## Quanti secondi dura uno scatto da pieno: di più dalle scarpe da corsa professionali.
-static func sprint_seconds(run: Run) -> float:
-	return LONG_SPRINT_SECONDS if _level(run, "shoes") >= LONG_SPRINT_TIER else BASE_SPRINT_SECONDS
 
 
 ## La spinta del salto: un po' di più con le scarpe con le molle.

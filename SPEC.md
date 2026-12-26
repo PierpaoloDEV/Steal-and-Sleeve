@@ -409,7 +409,7 @@ Esempio di fine partita: sacco +400 con tasche 20 (420 bustine), 15 bustine/s �
   | livello 4 | nessuno |
 
   Chi ti vede lanciarla (cono diretto) se ne accorge comunque, anche al livello 4. Se quando si apre sei già fuori, la sirena non parte.
-- **Se qualcuno la sente:** suona la **sirena**. Chi ha sentito resta di sasso per 1 s, poi ti insegue a ~5,5 m/s, e in **7 s** scende la saracinesca.
+- **Se qualcuno la sente:** suona la **sirena**. Chi ha sentito resta di sasso per 1 s, poi ti insegue a ~7,5 m/s, e in **7 s** scende la saracinesca.
   - **Se scappi in tempo** il negozio non chiude: la sirena finisce, la saracinesca risale e puoi rientrare subito.
   - **Se ti prendono**, o la saracinesca si chiude con te dentro, finisci fuori e il negozio resta chiuso per te fino a domani, come dopo una cacciata. La scena è quella lampo (§4.2); non prendi richiami e non conta come cacciata della giornata.
   - In entrambi i casi ti tieni le bustine in tasca e nel sacco, e quello che la granata ha mandato nello Scivolo. Se non riesci a scappare, il box rubato che hai in mano torna sullo scaffale.
@@ -534,7 +534,7 @@ Il commesso lavora e ogni tanto guarda; il controllore **guarda sempre**. Punisc
 - **Si nota** dalla lucina rossa: è muta, l'unico suono che fa è l'allarme. Niente periferia e niente sospetto: o vede o no.
 - **Non ti becca lei: fa scattare l'allarme.**
   1. Se ti riprende mentre rubi, o con un box rubato in mano, la lucina lampeggia per **0,8 s**, senza suoni: se smetti in tempo non succede niente.
-  2. Altrimenti parte l'**allarme** e il **commesso più vicino ti corre incontro**, lasciando il suo posto. Corre a ~5,5 m/s: un po' più di te in ciabatte (~5 m/s), meno di te già con le scarpe da ginnastica.
+  2. Altrimenti parte l'**allarme** e il **commesso più vicino ti corre incontro**, lasciando il suo posto. Corre a ~7,5 m/s: un po' più di te in ciabatte (7 m/s), meno di te già con le scarpe da ginnastica (~8 m/s).
   3. Se ti raggiunge prendi **1 richiamo** e l'allarme finisce. Il box rubato che hai in mano torna sullo scaffale; le bustine in tasca e nel sacco restano tue.
   4. Se esci dal negozio prima, niente richiamo e puoi rientrare subito: l'allarme finisce.
 - Con un allarme in corso, le altre telecamere non ne fanno partire un secondo. Se intanto ti becca un altro commesso o un controllore, il richiamo è uno solo e l'allarme finisce lì.
@@ -1454,7 +1454,7 @@ Tutto ciò che si compra la sera passa da un solo oggetto, il **tablet** dei Pez
 | 0 | Ciabatte (di partenza) | 100% | — | — |
 | 1 | Scarpe da ginnastica | 115% | 50 € | — |
 | 2 | Scarpe da running | 130% | 150 € | — |
-| 3 | Scarpe da corsa professionali | 150% | 1.500 € | scatto più lungo (4 s invece di 2,5) |
+| 3 | Scarpe da corsa professionali | 150% | 1.500 € | — |
 | 4 | Scarpe con le molle | 175% | 8.000 € | piccolo salto extra (spinta 5,6 invece di 4,2) |
 | 5 | Scarpe a razzo | 200% | 40.000 € | scia di fumo comica; un po' rumorose (+sospetto in periferia) |
 | 6+ | Scarpe a razzo +1, +2… | +5% a livello | ×1,5 ogni livello | per il loop infinito |
@@ -1745,7 +1745,7 @@ Tutti i comandi passano dalle azioni dell'**Input Map** di Godot, mai da tasti s
 |---|---|---|
 | Camminare | WASD | |
 | Guardarsi intorno | mouse | |
-| Scatto | Shift (tieni premuto) | dura poco e si ricarica; le Scarpe da corsa professionali lo allungano (§9.1.1) |
+| Scatto | Shift (tieni premuto) | senza limite di tempo: non c'è stamina |
 | Salto | Spazio | piccolo; più alto con le Scarpe con le molle |
 | Accovacciarsi | C oppure Ctrl (tieni premuto) | vedi sotto |
 | Interagire / Rubare | E (rubare: tieni premuto) | "[E] Ruba", "[E] Paga", "[E] Svuota tasche" (§3.5) |
