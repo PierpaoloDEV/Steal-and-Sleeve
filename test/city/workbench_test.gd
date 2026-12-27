@@ -202,6 +202,38 @@ func test_e_on_the_tray_takes_the_bundle_and_puts_it_back() -> void:
 	assert_int(_run.tray.size()).is_equal(Pack.CARD_COUNT)
 
 
+func test_in_the_day_e_puts_the_bundle_down_even_on_a_full_tray() -> void:
+	await _load_day(2)
+	var tray := _use(_bench.get_node("Visual/Tray"))
+	# Un mazzetto già in mano, come dal cestino della scrivania, e altre carte nel vassoio.
+	_run.open_packs()
+	_run.take_tray()
+	_run.open_packs()
+	var cards := _run.tray.duplicate()
+	cards.append_array(_run.bundle)
+	assert_int(cards.size()).is_equal(2 * Pack.CARD_COUNT)
+	await _frames(2)
+	assert_bool(_run.is_evening()).is_false()
+	assert_bool(tray.enabled).is_true()
+	assert_str(tray.prompt_key).is_equal("PUT_BACK_BUNDLE")
+	tray.interact(_player)
+	assert_array(_run.bundle).is_empty()
+	assert_bool(_run.tray == cards).is_true()
+	# Posate, di giorno non si riprendono.
+	await _frames(2)
+	assert_bool(tray.enabled).is_false()
+	tray.interact(_player)
+	assert_array(_run.bundle).is_empty()
+	# La sera sono ancora tutte lì, e si prendono.
+	_run.close_shops()
+	await _frames(3)
+	assert_bool(_run.is_evening()).is_true()
+	assert_bool(_run.tray == cards).is_true()
+	assert_str(tray.prompt_key).is_equal("TAKE_BUNDLE")
+	tray.interact(_player)
+	assert_bool(_run.bundle == cards).is_true()
+
+
 func test_without_sleight_of_hand_space_does_not_burst() -> void:
 	await _load()
 	_bench.sit(_player)

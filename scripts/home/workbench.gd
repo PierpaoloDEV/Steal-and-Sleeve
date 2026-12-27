@@ -10,7 +10,7 @@ extends Node3D
 ##   accendono una alla volta con la nota che sale, poi la carta si gira con l'enfasi della
 ##   sua rarità. Con più bustine insieme le carte scoperte piovono nel vassoio.
 ## - Un clic manda tutto nel **vassoio** e arriva la bustina dopo. Dal vassoio, in piedi e di sera,
-##   **E** prende tutte le carte come **mazzetto** (e le rimette, se ne hai già uno).
+##   **E** prende tutte le carte come **mazzetto**; rimetterle si può anche di giorno.
 ## - **La raffica:** con Mani da prestigiatore 2, tenendo premuto Spazio (l'azione `burst`) le bustine si aprono
 ##   da sole; si ferma sulle carte dalla soglia delle impostazioni in su e sempre sulla
 ##   Bustina d'oro, e riparte lasciando e ripremendo Spazio.
@@ -512,9 +512,8 @@ func _sync() -> void:
 		_wait_release = false
 	_table_use.enabled = not is_seated() and not _wait_release and (run.can_open_packs() or run.can_open_box())
 	_table_use.prompt_key = "OPEN_BOX" if run.can_open_box() else "OPEN_PACKS"
-	_tray_use.enabled = not is_seated() and not _wait_release and run.is_evening() \
-			and not (run.tray.is_empty() and run.bundle.is_empty())
-	_tray_use.prompt_key = "TAKE_BUNDLE" if not run.tray.is_empty() else "PUT_BACK_BUNDLE"
+	_tray_use.enabled = not is_seated() and not _wait_release and (_can_take_tray() or not run.bundle.is_empty())
+	_tray_use.prompt_key = "TAKE_BUNDLE" if _can_take_tray() else "PUT_BACK_BUNDLE"
 	var waiting := run.deposit.size() - (_pack_nodes.size() if state in [State.ARRIVING, State.TEAR] else 0)
 	if waiting != _shown_deposit:
 		_shown_deposit = waiting
@@ -543,9 +542,17 @@ func _on_table_used(by: Node) -> void:
 		sit(by as Player)
 
 
-## E sul vassoio: prende il mazzetto, o lo rimette se il vassoio è vuoto (§7.4).
+## Il mazzetto si prende dal vassoio solo di sera; posarlo si può sempre (§6.2).
+func _can_take_tray() -> bool:
+	return run.is_evening() and not run.tray.is_empty()
+
+
+## E sul vassoio: di sera prende il mazzetto, o lo rimette se il vassoio è vuoto; di giorno lo
+## rimette e basta, anche sopra altre carte (§7.4).
 func _on_tray_used(_by: Node) -> void:
-	if not run.take_tray():
+	if _can_take_tray():
+		run.take_tray()
+	else:
 		run.put_back_bundle()
 	_sync()
 
