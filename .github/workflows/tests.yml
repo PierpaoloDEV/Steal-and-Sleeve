@@ -20,7 +20,20 @@ jobs:
           echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
 
       - name: Importa il progetto
-        run: timeout 300 "$GODOT_BIN" --headless --path . --import || true
+        # Ogni tanto Godot va in crash mentre importa: si riparte da zero, fino a 3 volte.
+        run: |
+          for tentativo in 1 2 3; do
+            codice=0
+            timeout --kill-after=10 80 "$GODOT_BIN" --headless --path . --import || codice=$?
+            if [ "$codice" -eq 0 ]; then
+              echo "Importazione riuscita al tentativo $tentativo."
+              exit 0
+            fi
+            echo "::warning::Importazione fallita al tentativo $tentativo di 3 (codice $codice)."
+            rm -rf .godot
+          done
+          echo "::error::Godot non riesce a importare il progetto dopo 3 tentativi: i test non partono."
+          exit 1
 
       - name: Lancia i test gdUnit4
         run: |
