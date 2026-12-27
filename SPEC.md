@@ -57,7 +57,7 @@ Le carte **non** si ispirano a nessun brand esistente: sono generate proceduralm
 ```
 
 **Regola delle due fasi:**
-- **Giorno = furti.** Durante il giorno nel tuo negozio puoi svuotare le tasche nello Scivolo, appena entri dalla porta, e **aprire bustine e box al banco da lavoro** (§6.2): serve solo a divertirsi, e l'orologio intanto scorre. Prendere il mazzetto dal vassoio, costruzione nel retrobottega, carico del veicolo, espositori, Ferramenta e ogni acquisto di potenziamenti sono disponibili **solo di sera**. Il tablet si può aprire anche di giorno, ma solo per guardare (§9.0).
+- **Giorno = furti.** Durante il giorno nel tuo negozio puoi svuotare le tasche nello Scivolo, appena entri dalla porta, e **aprire bustine e box al banco da lavoro** (§6.2): serve solo a divertirsi, e l'orologio intanto scorre. Nel vassoio del banco puoi anche posare il mazzetto che hai in mano. Prendere il mazzetto dal vassoio, costruzione nel retrobottega, carico del veicolo, espositori, Ferramenta e ogni acquisto di potenziamenti sono disponibili **solo di sera**. Il tablet si può aprire anche di giorno, ma solo per guardare (§9.0).
 - **Sera = tutto il resto**, senza timer: finisci quando vuoi girando il **cartello** sulla vetrina del tuo negozio da CHIUSO ad APERTO (con conferma, "Apri il negozio e inizia la giornata?"). Confermato, si legge lo scontrino del resoconto (§5.5): quando lo strappi il tuo negozio apre come gli altri e parte l'orologio. A fine giornata, quando chiudono i negozi, il cartello torna su CHIUSO da solo.
 - Le cose **automatiche** che hai comprato (macchinari, vendita automatica, clienti col tuo commesso) continuano a lavorare anche di giorno: non richiedono la tua presenza, quindi non ti distraggono dal rubare. All'inizio della partita non ce n'è nessuna e la sera fai tutto a mano.
 
@@ -744,7 +744,7 @@ L'espansione si compra come potenziamento (§9.6); la stanza si allarga con un'a
 ### 6.2 Spacchettare a mano
 Al **banco da lavoro** apri le bustine del deposito. È lento ma divertente, ed è l'unico modo al livello 1 del retrobottega.
 
-**Quando:** di giorno e di sera, con le stesse regole, box compresi. Di giorno l'orologio continua a scorrere, e le carte aspettano nel vassoio: il **mazzetto** si prende solo di sera. Se la giornata finisce mentre sei seduto, continui ad aprire; se quella sera c'è l'asta illegale (§5.4) ti alzi da solo, e le carte già strappate sono nel vassoio.
+**Quando:** di giorno e di sera, con le stesse regole, box compresi. Di giorno l'orologio continua a scorrere, e le carte aspettano nel vassoio: il **mazzetto** si prende solo di sera, ma quello che hai già in mano si può posare nel vassoio anche di giorno. Se la giornata finisce mentre sei seduto, continui ad aprire; se quella sera c'è l'asta illegale (§5.4) ti alzi da solo, e le carte già strappate sono nel vassoio.
 
 **Come si apre una bustina**
 1. **Lo strappo:** la bustina arriva davanti a te; trascini il mouse verso destra, la pellicola resiste per un attimo, poi cede e si strappa insieme al suono. Un clic secco fa lo strappo da solo.
@@ -1108,7 +1108,7 @@ I nomi della prima città sono scritti a mano. Nella tabella i chi sono sempre n
 
 **Mettere le carte a mano**
 - L'Album è un **librone su un leggio a muro**, accanto al banco da lavoro. Non occupa celle.
-- Dal vassoio del banco, da una Cassetta carte o dal cestino di una scrivania prendi in mano il **mazzetto** con **E**: tutte le carte insieme, senza limite. È lo stesso mazzetto che si usa per gli espositori (§5.4) e per il veicolo (§5.2). Le carte che avanzano si rimettono nel vassoio.
+- Dal vassoio del banco, da una Cassetta carte o dal cestino di una scrivania prendi in mano il **mazzetto** con **E**: tutte le carte insieme, senza limite. È lo stesso mazzetto che si usa per gli espositori (§5.4) e per il veicolo (§5.2). Le carte che avanzano si rimettono nel vassoio: di sera **E** le posa quando il vassoio è vuoto, di giorno sempre, anche se ci sono già carte, perché dal vassoio il mazzetto si prende solo di sera (§6.2).
 - **E** sull'Album apre il libro: a sinistra la pagina del set, a destra la **griglia del mazzetto**, con le "NUOVA!" in cima e poi le altre dalla più preziosa. Passando il mouse su una carta se ne vede il valore.
 - **Clic** su una carta: vola da sola al suo posto e il libro gira alla pagina giusta. **"Metti tutte le nuove"** mette in un colpo quelle con un numero mancante.
 - Doppioni e copie sono in grigio e non si possono mettere. **Un'errata di una carta che hai già** appare anche lei grigia, e il valore di qualunque errata è mostrato senza l'errore, così la griglia non la svela. Se però te ne accorgi e la clicchi, entra.
