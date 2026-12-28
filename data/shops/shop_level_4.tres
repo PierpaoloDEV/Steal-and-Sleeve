@@ -44,6 +44,7 @@ turn_degrees = 0.0
 script = ExtResource("1_shop")
 level = 4
 size = Vector2(14, 18)
+table_spots = PackedVector2Array(-3, 0.3, 3, 0.3)
 packs = 400
 boxes = 5
 key_spots = Array[ExtResource("2_key")]([SubResource("Key_0"), SubResource("Key_1"), SubResource("Key_2"), SubResource("Key_3"), SubResource("Key_4")])

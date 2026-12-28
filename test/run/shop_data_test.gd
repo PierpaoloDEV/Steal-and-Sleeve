@@ -150,18 +150,24 @@ func test_the_big_shops_follow_the_stock_table() -> void:
 		assert_int(placed.size()).is_equal(data.shelf_count() + data.cabinet_count())
 
 
-## I tavoli dei giocatori (§3.7) stanno solo dove gli scaffali lasciano vuoto il centro, e lì ci sono.
-func test_tables_only_where_no_shelf_fills_the_middle() -> void:
+## Ogni livello ha i suoi tavoli dei giocatori (§3.7), la Fiera no; attorno ci si passa.
+func test_every_level_has_tables_clear_of_the_furniture() -> void:
 	var shops: Array[ShopData] = [Run.FAIR_DATA]
 	for level in ShopData.LEVELS:
 		shops.append(ShopData.for_level(level))
 	for data in shops:
-		# Le isole sono gli unici scaffali col retro verso la porta.
-		var islands := Shop.shelves_of(data).any(func(t: Transform3D) -> bool: return t.basis.z.z < -0.5)
-		assert_bool(data.tables > 0).override_failure_message("Livello %d" % data.level).is_equal(not islands)
-		assert_int(Shop.table_transforms(data).size()).is_equal(data.tables)
+		assert_bool(data.table_spots.is_empty()).override_failure_message("Livello %d" % data.level) \
+				.is_equal(data.is_fair())
+		var counter := Shop._footprint(Transform3D(Basis.IDENTITY, Shop.counter_position(data)),
+				Vector2(Shop.COUNTER_SIZE.x, Shop.COUNTER_SIZE.z))
+		var taken: Array[Rect2] = [counter]
+		if data.stairs.has_area():
+			taken.append(data.stairs)
 		for t in Shop.table_transforms(data):
-			var place := Shop._footprint(t, Vector2.ONE * GameTable.FOOTPRINT)
+			var place := Shop._footprint(t, GameTable.FOOTPRINT)
+			for other in taken:
+				assert_bool(place.grow(0.35).intersects(other)).override_failure_message("Livello %d" % data.level).is_false()
+			taken.append(place)
 			assert_bool(Rect2(-data.size / 2.0, data.size).encloses(place)).is_true()
 			for other in Shop.shelves_of(data) + Shop.cabinet_transforms(data):
 				assert_bool(place.intersects(Shop._footprint(other, Vector2(1.2, Shop.SHELF_DEPTH)))).is_false()

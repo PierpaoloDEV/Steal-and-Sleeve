@@ -3,22 +3,54 @@
 [ext_resource type="PackedScene" path="res://assets/models/game_table.glb" id="1_table"]
 
 [node name="GameTable" type="Node3D"]
-editor_description = "Il tavolo dei giocatori (SPEC §3.7) coi suoi quattro sgabelli; origine a terra, al centro."
+editor_description = "Il tavolo dei duelli (SPEC §3.7) coi suoi quattro sgabelli; origine a terra, al centro. Il giocatore 0 sfida l'1, il 2 sfida il 3."
 
 [node name="Model" type="Node3D" parent="." instance=ExtResource("1_table")]
 
 [node name="Seat0" type="Marker3D" parent="."]
 editor_description = "Il giocatore 0: a terra sotto il suo sgabello, guarda il tavolo (-Z)."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0, 0.9)
+
+[node name="Monster0" type="Marker3D" parent="."]
+editor_description = "Il mostro in campo del giocatore 0: il centro della carta, dritta per lui."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.67, 0.21)
+
+[node name="TablePack0" type="Marker3D" parent="."]
+editor_description = "La bustina del giocatore 0 quando la tiene sul tavolo: il centro, dritta per lui."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.66, 0.25)
 
 [node name="Seat1" type="Marker3D" parent="."]
 editor_description = "Il giocatore 1: a terra sotto il suo sgabello, guarda il tavolo (-Z)."
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.9, 0, 0)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.42, 0, -0.9)
+
+[node name="Monster1" type="Marker3D" parent="."]
+editor_description = "Il mostro in campo del giocatore 1: il centro della carta, dritta per lui."
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.42, 0.67, -0.21)
+
+[node name="TablePack1" type="Marker3D" parent="."]
+editor_description = "La bustina del giocatore 1 quando la tiene sul tavolo: il centro, dritta per lui."
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.9, 0.66, -0.25)
 
 [node name="Seat2" type="Marker3D" parent="."]
 editor_description = "Il giocatore 2: a terra sotto il suo sgabello, guarda il tavolo (-Z)."
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0, 0.9)
+
+[node name="Monster2" type="Marker3D" parent="."]
+editor_description = "Il mostro in campo del giocatore 2: il centro della carta, dritta per lui."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.67, 0.21)
+
+[node name="TablePack2" type="Marker3D" parent="."]
+editor_description = "La bustina del giocatore 2 quando la tiene sul tavolo: il centro, dritta per lui."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.66, 0.25)
 
 [node name="Seat3" type="Marker3D" parent="."]
 editor_description = "Il giocatore 3: a terra sotto il suo sgabello, guarda il tavolo (-Z)."
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.9, 0, 0)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.42, 0, -0.9)
+
+[node name="Monster3" type="Marker3D" parent="."]
+editor_description = "Il mostro in campo del giocatore 3: il centro della carta, dritta per lui."
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.42, 0.67, -0.21)
+
+[node name="TablePack3" type="Marker3D" parent="."]
+editor_description = "La bustina del giocatore 3 quando la tiene sul tavolo: il centro, dritta per lui."
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.9, 0.66, -0.25)

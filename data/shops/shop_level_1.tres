@@ -7,7 +7,7 @@
 script = ExtResource("1_shop")
 level = 1
 size = Vector2(8, 8)
-tables = 1
+table_spots = PackedVector2Array(0, -0.62)
 packs = 40
 boxes = 0
 pack_price = 400

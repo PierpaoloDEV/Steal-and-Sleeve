@@ -37,6 +37,7 @@ footprint = Vector2(0.4, 0.4)
 script = ExtResource("1_shop")
 level = 5
 size = Vector2(18, 24)
+table_spots = PackedVector2Array(3.2, 9.6, 6.2, 9.6)
 packs = 800
 boxes = 10
 boxes_behind_counter = true

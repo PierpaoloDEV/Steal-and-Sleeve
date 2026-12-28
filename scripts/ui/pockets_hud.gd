@@ -38,7 +38,7 @@ func _process(_delta: float) -> void:
 		show_pockets(0, 0)
 		_cart.visible = false
 	else:
-		show_pockets(mini(run.pockets.size(), run.pocket_slots), run.pocket_slots, run.pockets_full())
+		show_pockets(mini(run.pockets.size() + run.pocket_cards.size(), run.pocket_slots), run.pocket_slots, run.pockets_full())
 		var carried := run.hands_used()
 		var lines: Array[String] = []
 		if run.bag_slots() > 0:

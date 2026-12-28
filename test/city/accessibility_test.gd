@@ -223,7 +223,8 @@ func test_the_crosshair_can_show_only_on_things() -> void:
 func test_the_head_bobs_only_if_you_want() -> void:
 	for wanted: bool in [true, false]:
 		Settings.set_value("head_bob", wanted)
-		_player.global_position = Vector3(0, 0, 0)
+		# Lontano dal tavolo dei giocatori, che sta al centro.
+		_player.global_position = Vector3(2.5, 0, 1)
 		Input.action_press("move_forward")
 		var moved := 0.0
 		for i in 30:

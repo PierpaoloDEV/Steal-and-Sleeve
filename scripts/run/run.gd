@@ -44,6 +44,9 @@ var money := 0
 ## dell'Aspiratore, che si somma alle tasche (§3.8 A).
 var pockets: Array[Pack] = []
 var pocket_slots := Balance.shared().pocket_slots
+## Le carte rubate dai tavoli dei giocatori (§3.7): occupano un posto come una bustina e dallo Scivolo
+## vanno nel vassoio, perché sono già fuori dalla bustina.
+var pocket_cards: Array[Card] = []
 ## I box aspirati col Bocchettone largo (§3.8 A): stanno nel sacco, non si vedono e nessuno te li
 ## toglie. Occupano `BOX_BAG_SLOTS` posti l'uno.
 var bag_boxes: Array[Box] = []
@@ -545,7 +548,7 @@ func cross_out(task: FirstDay.Task) -> bool:
 ## Se lo Scivolo ha qualcosa da svuotare: le tasche, o le bustine pagate nel Carrello.
 func can_empty_pockets() -> bool:
 	return not pockets.is_empty() or not cart_paid.is_empty() or not boxes.is_empty() \
-			or not bag_boxes.is_empty()
+			or not bag_boxes.is_empty() or not pocket_cards.is_empty()
 
 
 ## "Svuota tasche" allo Scivolo (§3.4): tutte le bustine in tasca, e quelle pagate nel
@@ -573,13 +576,18 @@ func hand_over(index: int) -> int:
 
 
 ## Manda nel Deposito tutte le bustine che hai con te e al massimo `box_limit` box: prima quelli in
-## vista, che ingombrano, poi il Borsone e il sacco. Restituisce quante cose sono scese.
+## vista, che ingombrano, poi il Borsone e il sacco. Le carte rubate vanno nel vassoio. Restituisce
+## quante cose sono scese.
 func _send_down(box_limit: int) -> int:
 	var packs := pockets.size() + cart_paid.size()
 	deposit.append_array(pockets)
 	deposit.append_array(cart_paid)
 	pockets.clear()
 	cart_paid.clear()
+	var cards := pocket_cards.size()
+	tray.append_array(pocket_cards)
+	stats.found(pocket_cards, market.value_factor)
+	pocket_cards.clear()
 	var sent := 0
 	while sent < box_limit and not (boxes.is_empty() and bag_boxes.is_empty()):
 		if boxes.is_empty():
@@ -595,11 +603,11 @@ func _send_down(box_limit: int) -> int:
 		sent += 1
 	packs_home_today += packs
 	boxes_home_today += sent
-	if packs + sent > 0 and first_day_here() != null:
+	if packs + sent + cards > 0 and first_day_here() != null:
 		first_day_here().release_clock()
 	if is_evening():
 		achievements.end_day(self)
-	return packs + sent
+	return packs + sent + cards
 
 
 ## Apre il primo box del Deposito (§3.6): le sue 12 bustine si aggiungono a quelle sfuse e la
@@ -1390,7 +1398,8 @@ func pockets_full() -> bool:
 
 ## Quante bustine ci stanno ancora, tra tasche e sacco dell'Aspiratore (§3.8 A).
 func room() -> int:
-	return pocket_slots + bag_slots() - pockets.size() - bag_boxes.size() * BOX_BAG_SLOTS
+	return pocket_slots + bag_slots() - pockets.size() - pocket_cards.size() \
+			- bag_boxes.size() * BOX_BAG_SLOTS
 
 
 ## Quanti posti ha il sacco dell'Aspiratore; 0 senza.
@@ -1400,7 +1409,7 @@ func bag_slots() -> int:
 
 ## Quanti posti del sacco sono occupati: i box, e le bustine che non stanno in tasca.
 func bag_used() -> int:
-	return bag_boxes.size() * BOX_BAG_SLOTS + maxi(0, pockets.size() - pocket_slots)
+	return bag_boxes.size() * BOX_BAG_SLOTS + maxi(0, pockets.size() + pocket_cards.size() - pocket_slots)
 
 
 ## Se la bustina al posto `spot` del negozio `shop` si può rubare adesso.
@@ -1419,7 +1428,7 @@ func steal_pack(shop: int, spot: int) -> bool:
 	return true
 
 
-## Se si può sfilare adesso la bustina dalla tasca del giocatore `seat`, ai tavoli del negozio `shop`
+## Se si può sfilare adesso la bustina, dalla tasca o dal tavolo, al giocatore `seat` del negozio `shop`
 ## (§3.7): serve quello che serve per rubare dallo scaffale.
 func can_pick_pocket(shop: int, seat: int) -> bool:
 	return hands_free() and _open_for_you(shop) and shop_at(shop).has_seat_pack(seat) and not pockets_full()
@@ -1432,6 +1441,19 @@ func pick_pocket(shop: int, seat: int) -> bool:
 		return false
 	pockets.append(shop_at(shop).take_seat_pack(seat))
 	stats.packs_stolen += 1
+	return true
+
+
+## Se si può rubare adesso la carta rara dal tavolo `table` del negozio `shop` (§3.7).
+func can_steal_table_card(shop: int, table: int) -> bool:
+	return hands_free() and _open_for_you(shop) and shop_at(shop).has_table_card(table) and not pockets_full()
+
+
+## La carta rara del tavolo `table` va in tasca. False, senza cambiare niente, se non si può.
+func steal_table_card(shop: int, table: int) -> bool:
+	if not can_steal_table_card(shop, table):
+		return false
+	pocket_cards.append(shop_at(shop).take_table_card(table))
 	return true
 
 
@@ -2008,6 +2030,7 @@ func to_dict() -> Dictionary:
 		"city": city,
 		"money": money,
 		"pockets": pockets.map(func(p: Pack) -> Dictionary: return p.to_dict()),
+		"pocket_cards": pocket_cards.map(func(c: Card) -> Dictionary: return c.to_dict()),
 		"pocket_slots": pocket_slots,
 		"bag_boxes": bag_boxes.map(func(b: Box) -> Dictionary: return b.to_dict()),
 		"shops": shops.map(func(s: RunShop) -> Dictionary: return s.to_dict()),
@@ -2120,6 +2143,9 @@ static func from_dict(source: Variant) -> Run:
 	run._apply_city()
 	for item in data.list("pockets"):
 		run.pockets.append(Pack.from_reader(data.child(item)))
+	# Le carte rubate ai tavoli sono arrivate dopo: i salvataggi di prima non le hanno.
+	for item: Variant in _optional_list(data, "pocket_cards"):
+		run.pocket_cards.append(Card.from_reader(data.child(item)))
 	# Il sacco è arrivato con l'Aspiratore: i salvataggi di prima non l'hanno.
 	for item: Variant in _optional_list(data, "bag_boxes"):
 		run.bag_boxes.append(Box.from_reader(data.child(item)))
@@ -2362,6 +2388,7 @@ func _stranded() -> void:
 	boxes.clear()
 	bag_boxes.clear()
 	pockets.clear()
+	pocket_cards.clear()
 	cart_paid.clear()
 	_begin_evening()
 

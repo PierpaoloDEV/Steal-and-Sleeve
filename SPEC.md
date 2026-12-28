@@ -320,7 +320,7 @@ Radar e clienti (+30%) aiutano ancora.
 
 L'esito dipende da chi ti vede **durante** la barra di furto (vedi §4).
 
-Ai tavoli dei negozi più piccoli si può anche sfilare una bustina dalla tasca di chi gioca a carte (§3.7).
+Ai tavoli dei negozi si può anche sfilare una bustina, dalla tasca o dal tavolo, a chi gioca a carte, e a volte rubargli una carta rara (§3.7).
 
 ### 3.6 Box (merce di valore)
 - Un **box** contiene **12 bustine** dello stesso set, più una "carta promo" garantita (una Non comune del set, sempre olografica). È un **bonus**, non una tappa obbligata: chi ne ruba circa uno al giorno arriva al retrobottega 3 un paio di giorni prima di chi li ignora, e con l'aspiratore contano sempre meno.
@@ -348,10 +348,12 @@ Dal livello 2, il **20% delle bustine sugli scaffali** è di un set più vecchio
 
 **Scaffali:** ce n'è uno piccolo (1,2 m, 8 bustine) e uno lungo (4 m, 24 bustine). Ogni fila affiancata è fatta di scaffali lunghi, coi piccoli ai capi per i posti che avanzano. Gli scaffali riempiono prima i muri, poi il centro a isole. Le bustine stanno sul ripiano appoggiate allo schienale, un po' inclinate.
 
-**Tavoli dei giocatori:** dove gli scaffali non arrivano al centro (livelli 1, 2 e 3) ci sono tavoli con quattro persone sedute che giocano a carte: uno ai livelli 1 e 2, due al livello 3.
+**Tavoli dei giocatori:** in ogni negozio ci sono tavoli con quattro persone sedute che si sfidano a carte: uno ai livelli 1 e 2, due dal livello 3 in su. Stanno dove gli scaffali lasciano posto: al centro fino al livello 3, tra le file di isole al 4, accanto all'ingresso al 5, ai lati delle scale al Megastore (`ShopData.table_spots`). Alla Fiera non ci sono.
+- Sono due duelli affiancati, uno contro uno. Davanti a ogni giocatore c'è il suo tappetino: **un mostro in campo**, il mazzo a destra, gli scarti, una carta coperta e il dado dei punti vita. A turno un mostro avanza e attacca l'altro.
 - Non badano a te, ma coprono la vista a chi sorveglia: dietro di loro ci si nasconde.
-- Ognuna ha una **bustina nella tasca dietro**, del set nuovo del negozio. Tieni premuto **"[E] Sfila la bustina dalla tasca"**: dura il doppio di un furto dallo scaffale e i Guanti calamita non ci arrivano da lontano. Per chi sorveglia è un furto come gli altri (§4); se ti beccano la bustina resta al giocatore.
+- Ognuna ha una **bustina** del set nuovo del negozio, **nella tasca dietro** o, circa una volta su tre, **sul tavolo** accanto a sé: cambia ogni mattina. Tieni premuto **"[E] Sfila la bustina dalla tasca"** (o "Ruba la bustina dal tavolo"): dura il doppio di un furto dallo scaffale e i Guanti calamita non ci arrivano da lontano. Per chi sorveglia è un furto come gli altri (§4); se ti beccano la bustina resta al giocatore.
 - Queste bustine **non sono della scorta** della tabella: sono 4 per tavolo e tornano ogni mattina.
+- **Carta rara sul tavolo:** una mattina su quattro, a ogni tavolo, uno dei mostri è una carta del set nuovo Rara (50%), Ultra rara (40%) o Segreta (10%), con una cornice dorata. Tieni premuto **"[E] Ruba la carta dal tavolo"**: stesse regole della bustina. Prende un posto in tasca e dallo Scivolo va nel **vassoio** del banco, perché è già fuori dalla bustina. Se non rientri in tempo la perdi.
 
 Le scorte sono il "tetto" di quanto si può rubare in una giornata: a fine partita (20 negozi, quasi tutti di livello 5–6) la città contiene fino a circa **24.000 bustine al giorno** (~18.000 per un giocatore tipico). Gli strumenti qui sotto servono a portarsene via il più possibile.
 
@@ -2012,7 +2014,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `city/visual/counter.tscn` | bancone e cassa, con la sua collisione; ingombro `Shop.COUNTER_SIZE`. Come scaffali, vetrinette, specchi e serranda, prende i materiali del livello da `ShopLook` | `ClerkSpot` dove sta il commesso, a terra, guardando -Z |
 | `city/visual/shelf.tscn` | lo scaffale piccolo (`shelf_small.glb`), 1,2 × `Shop.SHELF_DEPTH` | `PackSpot0`…`PackSpot7` la base di ogni bustina, dall'alto a sinistra |
 | `city/visual/shelf_long.tscn` | lo scaffale lungo (`shelf_long.glb`), 4 × `Shop.SHELF_DEPTH`: prende il posto di tre scaffali affiancati (`ShelfUnit`) | `PackSpot0`…`PackSpot23`, otto per campata da sinistra, ordinati come nel piccolo |
-| `city/visual/game_table.tscn` | il tavolo dei giocatori coi quattro sgabelli (`game_table.glb`); con chi è seduto sta in un quadrato di `GameTable.FOOTPRINT` | `Seat0`…`Seat3` a terra sotto ogni sgabello, -Z verso il tavolo |
+| `city/visual/game_table.tscn` | il tavolo dei due duelli coi quattro sgabelli (`game_table.glb`); con chi è seduto sta nel rettangolo `GameTable.FOOTPRINT` | `Seat0`…`Seat3` a terra sotto ogni sgabello, -Z verso il tavolo (0 contro 1, 2 contro 3); `Monster0`…`3` il centro del mostro in campo; `TablePack0`…`3` la bustina tenuta sul tavolo |
 | `city/visual/pack.tscn` | la bustina e il suo corpo per il raggio; ingombro `Shop.PACK_SIZE`. La confezione la mette il codice: `CardArt.pack_material(set)`, uno per set (shader `pack_face.gdshader` con la faccia fotografata da `pack_face.tscn`); la bustina in mano e quelle del banco usano la stessa `assets/meshes/pack.tres` (da `pack.glb`), che ha una fila di spigoli dove il banco la strappa (`Workbench.STRIP`); sui nastri e nei macchinari del retrobottega c'è `pack_goods.tres`, sdraiata e colorata per istanza | `Mesh` |
 | `city/anti_theft_mirror.tscn` | vetro, cornice e asta che lo regge sullo scaffale (shader in `assets/shaders/`) | `Glass`, il cui materiale riceve l'immagine della camera |
 | `city/visual/security_camera.tscn` | la telecamera appesa al soffitto; origine a terra sotto di lei, guarda -Z | `Head` la parte che gira; `Head/Case` il modello `security_camera_head.glb`, con dentro `Light` le lucine rosse; `Sight` da dove parte il cono, ad altezza occhi così gli scaffali lo fermano |
