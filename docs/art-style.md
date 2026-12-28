@@ -165,7 +165,7 @@ Effetti del prototipo (Forward+): **ombre morbide**, **SSAO**, **SSIL**, **bagli
 - **Il passaggio giorno→sera** interpola tra i due preset della strada, senza scatti. Entrando da una porta l'ambiente passa a quello dell'interno nello stesso modo; dalla vetrina si vede sempre il cielo dell'ora.
 - **I negozi hanno il soffitto:** dentro la luce viene dalla lampada (con ombre morbide), non dal sole.
 - **Lampioni** lungo i marciapiedi (`street_lamp.tscn`), spenti di giorno e accesi dal preset della sera.
-- **Qualità "Bassa"** spegne SSAO, SSIL, bagliore e ombre morbide: la scena deve restare leggibile (vedi lo screenshot senza effetti).
+- **Qualità "Bassa"** spegne SSAO, SSIL, bagliore e ombre morbide: la scena deve restare leggibile (vedi lo screenshot senza effetti). Le ombre hanno una voce loro (SPEC §10.2): si parte da spente in Bassa, ridotte in Media, complete in Alta.
 
 ## 7. Creature delle carte
 

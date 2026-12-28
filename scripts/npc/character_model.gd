@@ -60,6 +60,7 @@ var _skeleton: Skeleton3D
 var _requested := -1
 ## Il tempo che lo scheletro non ha ancora vissuto.
 var _owed := 0.0
+var _shadow: MovingShadow
 
 
 ## I nodi della scena: ci sono già appena istanziata, anche prima di entrare nell'albero.
@@ -85,6 +86,9 @@ func _ready() -> void:
 	set_motion(motion)
 	_blink_in = _rng.randf_range(BLINK_EVERY.x, BLINK_EVERY.y)
 	_apply_face()
+	# Chi posa per una foto, in un mondo suo, la sua ombra la tiene.
+	if get_world_3d() == get_tree().root.find_world_3d():
+		_shadow = MovingShadow.new(self)
 
 
 ## Mette il corpo a fare `p_motion`; `speed` (m/s) dà il passo quando cammina.

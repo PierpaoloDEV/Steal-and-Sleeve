@@ -23,6 +23,8 @@ const QUALITY_MSAA: Array[int] = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, View
 ## Bordi netti alle ombre in Bassa, morbidi nelle altre (SPEC §12.6).
 const QUALITY_SHADOWS: Array[int] = [RenderingServer.SHADOW_QUALITY_HARD, RenderingServer.SHADOW_QUALITY_SOFT_LOW,
 		RenderingServer.SHADOW_QUALITY_SOFT_LOW]
+## Quanto è grande l'immagine con le ombre delle lampade, quella di partenza di Godot.
+const LAMP_SHADOW_ATLAS := 4096
 
 ## Il file; i test lo cambiano per non toccare quello vero.
 var path := "user://settings.cfg"
@@ -47,6 +49,8 @@ func _ready() -> void:
 static func fill_quality(settings: GameSettings, quality: int) -> void:
 	if not settings.get_value("quality") in GameSettings.QUALITIES:
 		settings.set_value("quality", quality)
+	if not settings.get_value("shadows") in GameSettings.SHADOWS:
+		settings.set_value("shadows", settings.get_value("quality"))
 
 
 ## I tasti dei comandi (§10.1); per cambiarli `rebind` e `reset_keys`.
@@ -124,6 +128,9 @@ func _apply(key: String) -> void:
 			var shadows := QUALITY_SHADOWS[value] as RenderingServer.ShadowQuality
 			RenderingServer.directional_soft_shadow_filter_set_quality(shadows)
 			RenderingServer.positional_soft_shadow_filter_set_quality(shadows)
+		"shadows":
+			# Senza atlante le lampade non disegnano ombre; quella del sole la spegne `CityLighting`.
+			get_tree().root.positional_shadow_atlas_size = LAMP_SHADOW_ATLAS if has_shadows() else 0
 		"ui_scale":
 			get_tree().root.content_scale_factor = value
 		"fullscreen", "resolution":
@@ -137,6 +144,11 @@ func _apply(key: String) -> void:
 ## Se la qualità scelta accende occlusione, luce rimbalzata e bagliore: in Bassa no (guida di stile §6).
 func has_effects() -> bool:
 	return values.get_value("quality") > 0
+
+
+## Se sole e lampade fanno ombra.
+func has_shadows() -> bool:
+	return values.get_value("shadows") != GameSettings.SHADOWS_OFF
 
 
 func _apply_window() -> void:

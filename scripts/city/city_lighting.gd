@@ -44,6 +44,7 @@ func setup(world: WorldEnvironment, sun: DirectionalLight3D) -> void:
 	world.environment = environment
 	_sun = sun
 	_apply_quality()
+	_apply_shadows()
 	if not Settings.changed.is_connected(_on_setting_changed):
 		Settings.changed.connect(_on_setting_changed)
 	snap()
@@ -52,6 +53,8 @@ func setup(world: WorldEnvironment, sun: DirectionalLight3D) -> void:
 func _on_setting_changed(key: String) -> void:
 	if key == "quality":
 		_apply_quality()
+	elif key == "shadows":
+		_apply_shadows()
 
 
 ## In qualità Bassa niente effetti: la scena resta leggibile e la scheda video lavora la metà.
@@ -60,6 +63,11 @@ func _apply_quality() -> void:
 	environment.ssao_enabled = effects and street_day.environment.ssao_enabled
 	environment.ssil_enabled = effects and street_day.environment.ssil_enabled
 	environment.glow_enabled = effects and street_day.environment.glow_enabled
+
+
+## L'ombra del sole; quelle delle lampade le spegne `Settings`.
+func _apply_shadows() -> void:
+	_sun.shadow_enabled = Settings.has_shadows()
 
 
 ## Salta la dissolvenza: la luce va subito al preset (all'avvio della città).
@@ -85,6 +93,9 @@ func target() -> Dictionary:
 	out.merge(here.values(LightPreset.PLACE_KEYS))
 	out.merge(SHOP_INTERIOR.lamp_values())
 	out.merge(YOUR_SHOP.lamp_values())
+	# Senza ombre il tetto non ferma il sole: al chiuso si spegne lui, se no i negozi si schiariscono.
+	if place != Place.STREET and not Settings.has_shadows():
+		out[&"sun:energy"] = 0.0
 	return out
 
 

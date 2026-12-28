@@ -18,6 +18,7 @@ const LANGUAGE_NAMES := {
 	"pt_BR": "Português (Brasil)",
 }
 const QUALITY_KEYS: Array[String] = ["QUALITY_LOW", "QUALITY_MEDIUM", "QUALITY_HIGH"]
+const SHADOW_KEYS: Array[String] = ["SHADOWS_OFF", "SHADOWS_REDUCED", "SHADOWS_FULL"]
 
 var _sheet: PanelContainer
 var _tabs: HBoxContainer
@@ -181,6 +182,8 @@ func _choice_text(key: String, choice: Variant) -> String:
 			return tr("FPS_UNLIMITED") if choice == 0 else str(choice)
 		"quality":
 			return tr(QUALITY_KEYS[choice])
+		"shadows":
+			return tr(SHADOW_KEYS[choice])
 		"burst_stop":
 			return tr(CardSetData.RARITY_KEYS[choice])
 		"resolution":

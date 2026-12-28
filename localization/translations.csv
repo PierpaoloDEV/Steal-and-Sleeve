@@ -95,6 +95,7 @@ SETTING_RESOLUTION,Risoluzione,Resolution,Resolución,Résolution,Auflösung,Res
 SETTING_VSYNC,Sincronia verticale,V-Sync,Sincronización vertical,Synchro verticale,V-Sync,Sincronização vertical
 SETTING_MAX_FPS,Limite fps,FPS limit,Límite de fps,Limite d'IPS,FPS-Limit,Limite de fps
 SETTING_QUALITY,Qualità,Quality,Calidad,Qualité,Qualität,Qualidade
+SETTING_SHADOWS,Ombre,Shadows,Sombras,Ombres,Schatten,Sombras
 SETTING_FOV,Campo visivo,Field of view,Campo de visión,Champ de vision,Sichtfeld,Campo de visão
 SETTING_MOUSE_SENSITIVITY,Sensibilità del mouse,Mouse sensitivity,Sensibilidad del ratón,Sensibilité de la souris,Mausempfindlichkeit,Sensibilidade do mouse
 SETTING_INVERT_Y,Asse Y invertito,Invert Y axis,Invertir eje Y,Inverser l'axe Y,Y-Achse invertieren,Inverter eixo Y
@@ -103,6 +104,9 @@ FPS_UNLIMITED,senza limite,unlimited,sin límite,illimité,unbegrenzt,sem limite
 QUALITY_LOW,bassa,low,baja,basse,niedrig,baixa
 QUALITY_MEDIUM,media,medium,media,moyenne,mittel,média
 QUALITY_HIGH,alta,high,alta,haute,hoch,alta
+SHADOWS_OFF,spente,off,desactivadas,désactivées,aus,desativadas
+SHADOWS_REDUCED,ridotte,reduced,reducidas,réduites,reduziert,reduzidas
+SHADOWS_FULL,complete,full,completas,complètes,voll,completas
 SETTINGS_BACK,Indietro,Back,Volver,Retour,Zurück,Voltar
 ACCESSIBILITY_COLOR_NOTE,"Nessuna informazione è data solo dal colore: ci sono sempre anche croci, parole e timbri.","No information is given by color alone: there are always crosses, words and stamps too.","Ninguna información se da solo con el color: siempre hay también cruces, palabras y sellos.","Aucune information n'est donnée par la seule couleur : il y a toujours des croix, des mots et des tampons.","Keine Information wird nur durch Farbe gezeigt: Es gibt immer auch Kreuze, Wörter und Stempel.","Nenhuma informação é dada só pela cor: sempre há também cruzes, palavras e carimbos."
 RARITY_COMMON,Comune,Common,Común,Commune,Gewöhnlich,Comum

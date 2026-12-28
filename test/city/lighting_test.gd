@@ -140,3 +140,55 @@ func test_low_quality_turns_the_effects_off() -> void:
 	Settings.values.set_value("quality", before)
 	Settings.changed.emit("quality")
 	assert_bool(environment.ssao_enabled and environment.ssil_enabled and environment.glow_enabled).is_true()
+
+
+func _set_shadows(value: int) -> void:
+	Settings.values.set_value("shadows", value)
+	Settings._apply("shadows")
+	Settings.changed.emit("shadows")
+
+
+## Ombre spente: né sole né lampade; ridotte: non le fa chi si muove; complete: tutto come prima (§10.2).
+func test_the_shadow_setting() -> void:
+	await _load()
+	var before: int = Settings.values.get_value("shadows")
+	_set_shadows(GameSettings.SHADOWS_FULL)
+	var moving: Array[GeometryInstance3D] = []
+	for model in _city.find_children("*", "CharacterModel", true, false):
+		moving.append_array(model.find_children("*", "GeometryInstance3D", true, false))
+	for camera in _city.find_children("*", "SecurityCamera", true, false):
+		moving.append_array(camera.get_node("Visual/Head").find_children("*", "GeometryInstance3D", true, false))
+	assert_array(moving).is_not_empty()
+	var full := moving.map(func(mesh: GeometryInstance3D) -> int: return mesh.cast_shadow)
+	assert_array(full).contains([GeometryInstance3D.SHADOW_CASTING_SETTING_ON])
+	_set_shadows(GameSettings.SHADOWS_REDUCED)
+	assert_bool(_sun().shadow_enabled).is_true()
+	assert_int(get_tree().root.positional_shadow_atlas_size).is_greater(0)
+	for mesh in moving:
+		assert_int(mesh.cast_shadow).is_equal(GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	_set_shadows(GameSettings.SHADOWS_OFF)
+	assert_bool(_sun().shadow_enabled).is_false()
+	assert_int(get_tree().root.positional_shadow_atlas_size).is_equal(0)
+	_set_shadows(GameSettings.SHADOWS_FULL)
+	assert_bool(_sun().shadow_enabled).is_true()
+	assert_int(get_tree().root.positional_shadow_atlas_size).is_equal(Settings.LAMP_SHADOW_ATLAS)
+	assert_array(moving.map(func(mesh: GeometryInstance3D) -> int: return mesh.cast_shadow)).is_equal(full)
+	_set_shadows(before)
+
+
+## Senza ombre il tetto non ferma il sole: dentro si spegne lui, fuori resta (#232).
+func test_without_shadows_the_sun_stays_out_of_the_rooms() -> void:
+	await _load()
+	var before: int = Settings.values.get_value("shadows")
+	var lighting := _city.lighting
+	var day := lighting.street_day.sun_energy
+	for place: CityLighting.Place in [CityLighting.Place.SHOP, CityLighting.Place.YOUR_SHOP]:
+		lighting.place = place
+		_set_shadows(GameSettings.SHADOWS_OFF)
+		assert_float(lighting.target()[&"sun:energy"]).is_equal(0.0)
+		_set_shadows(GameSettings.SHADOWS_REDUCED)
+		assert_float(lighting.target()[&"sun:energy"]).is_equal(day)
+	lighting.place = CityLighting.Place.STREET
+	_set_shadows(GameSettings.SHADOWS_OFF)
+	assert_float(lighting.target()[&"sun:energy"]).is_equal(day)
+	_set_shadows(before)
