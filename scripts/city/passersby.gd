@@ -72,9 +72,10 @@ func advance(delta: float) -> void:
 			_remove(person)
 			continue
 		if person.entering >= 0 and not run.shops_open() and absf(person.position.z) < City.STREET_HALF:
-			# Hanno chiuso prima che entrasse: va da un'altra parte.
+			# Hanno chiuso prima che entrasse: va da un'altra parte. Si ferma, così se adesso non c'è posto
+			# non tira dritto dentro: `_send` qui sotto ci riprova a ogni passo.
 			person.entering = -1
-			_send(person)
+			person.halt()
 		if person.entering >= 0 and not person.is_walking():
 			# È oltre la soglia: dentro non si vede. Niente dissolvenza: la prima volta la scheda video
 			# si fermerebbe più di un secondo a preparare i materiali trasparenti.
