@@ -1051,13 +1051,19 @@ I nomi della prima città sono scritti a mano. Nella tabella i chi sono sempre n
 **Uguali per tutti o no.** Le carte della prima città sono **identiche in ogni partita e per ogni giocatore** (seed fisso): due amici possono parlare della stessa Leggendaria. Dalla seconda città abbinamenti e carte cambiano da partita a partita.
 
 ### 7.2 Carta
+- **Nuova direzione, "Scrigno"** (decisione con l'utente, 2026-12-28, #221). Il resto di questa sezione descrive le carte di oggi e si aggiorna man mano che le issue di produzione (#224–#228) la portano nel gioco.
+  - **Carta:** cornice scolpita del colore della rarità, con l'illustrazione in un **arco**; gemma della rarità in alto a sinistra, tipo in alto a destra; il nome su un **nastro**; sotto, in un riquadro color carta, stelle, titolo, set e numero; Attacco e Difesa in due **medaglie grandi** negli angoli in basso.
+  - **Rarità:** i colori e le stelle restano questi, ma cambia anche la materia dei profili: ferro (Comune), bronzo (Non comune), argento (Rara e Ultra rara), oro con corona (Segreta e Leggendaria).
+  - **Scena:** la rarità cambia anche l'illustrazione. Comune e Non comune sono tranquille e stanno dentro l'arco; dalla Rara in su la creatura alza le braccia, prende una luce colorata ed **esce dalla cornice**; Segreta e Leggendaria sono viste dal basso, con raggi e scintille. Le parti della creatura restano quelle del suo seed.
+  - **Scartate:** "Racconto" (scena larga e riquadro con la frase: in piccolo il testo non si legge) e "Manifesto" (illustrazione a tutta carta e nome in diagonale). Scartati anche, sulla Scrigno, il segnalibro con le stelle (copre l'arco e in piccolo non si legge meglio) e la frase buffa sulla carta: resta nell'Album.
+  - **Da decidere:** Full art e olografiche (#226), cosa cambia lo stile del set ora che la finestra è un arco (#227).
 - **Nome**: parola inventata da sillabe (uguale in tutte le lingue) + titolo tradotto dal tema del set (es. "Brontolauro il Furibondo" / "Brontolauro the Furious"). Dentro un set nessun nome inventato si ripete.
 - **Titoli: 10 per set**, 5 legati al chi ("Mai Lessato") e 5 al dove ("senza Ascensore"), così si rimescolano anche loro nelle altre città (§7.1). Sono 110 in tutto; ognuno torna su circa 12 carte del set.
 - **Frasi buffe:** solo le **Segrete e Leggendarie della prima città** (122 carte) hanno una frase comica scritta a mano, che si legge nell'Album (§7.4) e non sulla carta, dove non c'è spazio. Nessuna carta ha effetti o mosse: nel gioco non si combatte.
 - **Creatura/illustrazione**: modellino 3D assemblato da parti modulari modellate in Blender, su una pedana con lo sfondo del set. **Segue il cartoon del resto del gioco** (decisione con l'utente, #91): parti smussate, materiali condivisi colorati con la palette del set, al massimo ~3.000 triangoli per creatura così la foto resta nei tempi qui sotto; occhi e bocche possono essere modelli o la faccia a shader dei personaggi con un'espressione fissa (guida di stile §7). Scartato il low-poly a colori piatti: le creature sarebbero sembrate di un altro gioco.
   - **Parti comuni a tutti i set:** 8 corpi, 8 paia di occhi, 8 bocche, 8 corna/orecchie (32 modelli), più pose delle braccia, motivo sul corpo, sopracciglia e proporzioni variabili.
   - **Parti proprie di ogni set:** 5 accessori da mettere in testa, 1 sfondo e la palette di colori. Un set della prima città costa quindi 6 modelli (66 in tutto); nelle città successive si rimescolano (§7.1).
-  - La rarità **non** cambia la creatura.
+  - La rarità **non** cambia le parti della creatura; con la nuova direzione cambia posa, luce e scena (#225).
 - **Stile grafico:** i 2 set dello stesso livello condividono uno stile e si distinguono per tema, colori e accessori. Lo stile cambia tre cose: il modo in cui è disegnata la creatura, la **cornice dell'illustrazione** e l'intera **confezione della bustina**. Il resto della carta è uguale in tutti gli stili: **la carta dice quanto è rara, la bustina da quale set viene**.
 
   | Set del livello | Stile | Illustrazione | Cornice | Bustina |
