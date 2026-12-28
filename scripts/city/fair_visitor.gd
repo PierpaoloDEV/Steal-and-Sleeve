@@ -73,6 +73,13 @@ func is_done() -> bool:
 	return _held > PATIENCE if is_walking() else _wait <= 0.0
 
 
+## Si ferma dov'è e lascia perdere dove andava: gli serve un posto nuovo.
+func halt() -> void:
+	_path = PackedVector3Array()
+	_wait = 0.0
+	model.set_motion(CharacterModel.Motion.IDLE)
+
+
 ## Non guarda più: lascia il posto.
 func leave() -> void:
 	if not is_walking():

@@ -182,15 +182,18 @@ func test_walking_alone_they_leave_the_run_alone() -> void:
 	assert_str(JSON.stringify(_run.to_dict())).is_equal(before)
 
 
-func test_who_was_going_in_turns_away_when_the_shops_close() -> void:
-	var going: Passerby = null
+## Va avanti finché uno sta per entrare in un negozio, ancora in strada.
+func _going_in() -> Passerby:
 	for step in 3000:
 		_street.advance(STEP)
 		for person in _street.people:
 			if person.entering >= 0 and absf(person.position.z) < City.STREET_HALF - 1.0:
-				going = person
-		if going != null:
-			break
+				return person
+	return null
+
+
+func test_who_was_going_in_turns_away_when_the_shops_close() -> void:
+	var going := _going_in()
 	assert_object(going).is_not_null()
 	_run.close_shops()
 	for step in 600:
@@ -198,3 +201,19 @@ func test_who_was_going_in_turns_away_when_the_shops_close() -> void:
 		if not is_instance_valid(going) or going not in _street.people:
 			break
 		assert_float(absf(going.position.z)).is_less(City.STREET_HALF)
+
+
+## Se alla chiusura non trova subito un altro posto non tira dritto dentro: aspetta, e poi se ne va.
+func test_who_was_going_in_waits_outside_until_there_is_somewhere_to_go() -> void:
+	var going := _going_in()
+	assert_object(going).is_not_null()
+	_run.close_shops()
+	# Nessun posto libero: ogni tentativo di mandarlo altrove fallisce.
+	_street._grid.fill_solid_region(_street._grid.region)
+	var stopped := going.position
+	_advance(10.0)
+	assert_bool(going in _street.people).is_true()
+	assert_vector(going.position).is_equal(stopped)
+	_street._build_grid()
+	_advance(5.0)
+	assert_bool(going not in _street.people or going.position.distance_to(stopped) > 1.0).is_true()
