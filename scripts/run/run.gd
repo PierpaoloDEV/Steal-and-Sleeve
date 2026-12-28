@@ -675,7 +675,7 @@ func _guaranteed_secret(pack: Pack) -> void:
 	first.secret_pending = false
 
 
-## E sul vassoio (§7.4): tutte le carte del vassoio passano nel mazzetto in mano.
+## E sul vassoio, di giorno e di sera (§7.4): tutte le carte del vassoio passano nel mazzetto in mano.
 ## False, senza cambiare niente, se il vassoio è vuoto.
 func take_tray() -> bool:
 	if tray.is_empty():
@@ -685,7 +685,7 @@ func take_tray() -> bool:
 	return true
 
 
-## Le carte che avanzano nel mazzetto si rimettono nel vassoio (§7.4). False a mani vuote.
+## F sul vassoio (§7.4): il mazzetto in mano si posa sopra le carte che ci sono già. False a mani vuote.
 func put_back_bundle() -> bool:
 	if bundle.is_empty():
 		return false
@@ -712,13 +712,14 @@ func put_in_album(card: Card) -> AlbumResult:
 	return AlbumResult.ADDED
 
 
-## Se si possono riempire a mano gli espositori del tuo negozio (§5.4): di sera, col bancone aperto.
+## Se si possono riempire a mano gli espositori del tuo negozio (§5.4): di giorno e di sera, col
+## bancone aperto.
 func can_fill_displays() -> bool:
-	return is_evening() and your_shop.is_open()
+	return your_shop.is_open()
 
 
 ## Mette negli espositori la carta `card` del mazzetto (§5.4). False, senza cambiare niente, se
-## non è nel mazzetto, non è sera o gli espositori sono pieni.
+## non è nel mazzetto, il bancone non c'è o gli espositori sono pieni.
 func show_card(card: Card) -> bool:
 	if not can_fill_displays() or not bundle.has(card) or not your_shop.show_card(card):
 		return false
@@ -759,10 +760,10 @@ func vehicle_at(index := -1) -> Vehicle:
 
 
 ## Se adesso si può caricare a mano il veicolo `index` (-1: quello che si sta caricando): di
-## sera (§2), in garage e con posto libero (§5.2).
+## giorno e di sera (§2), se è in garage e ha posto libero (§5.2).
 func can_load_vehicle(index := -1) -> bool:
 	var target := vehicle_at(index)
-	return is_evening() and not target.is_away() and target.free_slots() > 0
+	return not target.is_away() and target.free_slots() > 0
 
 
 ## Carica sul veicolo `index` le carte del mazzetto (§7.4), quante ne entrano: le altre
@@ -801,7 +802,7 @@ func load_deposit_box(index := -1) -> bool:
 	return true
 
 
-## Se si può riprendere quello che c'è sul veicolo `index`: di sera, se è qui e non è vuoto (§5.2).
+## Se si può riprendere quello che c'è sul veicolo `index`: se è qui e non è vuoto (§5.2).
 func can_unload_vehicle(index := -1) -> bool:
 	return can_depart(index)
 
@@ -823,10 +824,10 @@ func unload_vehicle(index := -1) -> int:
 
 
 ## Se si può far partire a mano il veicolo `index` ("Parti adesso", anche con la Centralina,
-## §5.3): di sera, in garage e con qualcosa a bordo (§5.2).
+## §5.3): di giorno e di sera, se è in garage e con qualcosa a bordo (§5.2).
 func can_depart(index := -1) -> bool:
 	var target := vehicle_at(index)
-	return is_evening() and not target.is_away() and not target.is_empty()
+	return not target.is_away() and not target.is_empty()
 
 
 ## "Parti a vendere" confermato (§5.2): il veicolo `index` vende tutto, l'incasso arriva subito

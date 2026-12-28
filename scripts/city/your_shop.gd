@@ -5,14 +5,14 @@ extends Node3D
 ## verso -Z. Qui ci sono le cose che si usano e quello che dice se sei a casa.
 ## - Lo **Scivolo** (§3.4), appena dentro la porta: "[E] Svuota tasche" manda le bustine
 ##   nel Deposito del retrobottega. Si usa sempre, di giorno e di sera.
-## - Il **banco da lavoro** (§6.2, `Workbench`), nel retrobottega: di sera ci si siede ad
+## - Il **banco da lavoro** (§6.2, `Workbench`), nel retrobottega: ci si siede ad
 ##   aprire le bustine del Deposito, e dal suo vassoio si prende il mazzetto.
 ## - La **Bacheca** (§2.2, `PinBoard`), appesa al muro di mezzo sopra il banco: ci sta il
 ##   Foglietto quando non è in mano.
 ## - Il **leggio con l'Album** (§7.4, `AlbumLectern`), a muro accanto al banco: di sera si apre
 ##   il librone e ci si mettono le carte del mazzetto.
 ## - Il **garage** (§5.2, `Garage`), la piazzola sulla stradina oltre il varco nel muro di fondo:
-##   di sera, restando dentro, si carica il pickup e lo si manda a vendere, dopo una conferma
+##   restando dentro, di giorno e di sera, si carica il pickup e lo si manda a vendere, dopo una conferma
 ##   (`depart_requested`).
 ## - Il **retrobottega** (§6.1) è la stanza del suo livello (`Backroom`), attaccata dietro il muro
 ##   di mezzo. Quando lo espandi i muri si spostano fin dove arriva quella nuova, col garage

@@ -252,15 +252,25 @@ func test_fill_with_the_priciest_takes_the_dearest_cards_first() -> void:
 	assert_int(run.fill_displays_with_priciest()).is_equal(0)
 
 
-func test_by_day_and_without_the_counter_nothing_goes_on_display_by_hand() -> void:
+func test_without_the_counter_nothing_goes_on_display_by_hand() -> void:
 	var run := _evening(0)
 	run.bundle.append_array(_cards(2))
 	assert_bool(run.show_card(run.bundle[0])).is_false()
-	run = _evening(1)
-	run.bundle.append_array(_cards(2))
-	run.open_shop()
-	assert_bool(run.show_card(run.bundle[0])).is_false()
 	assert_int(run.fill_displays_with_priciest()).is_equal(0)
+
+
+func test_by_day_displays_and_sealed_shelf_fill_by_hand_too() -> void:
+	var run := _evening(3)
+	run.bundle.append_array(_cards(2))
+	run.deposit.append(Pack.new(CardSets.base_set(), 1))
+	run.deposit_boxes.append(Box.new(CardSets.base_set(), 2))
+	run.open_shop()
+	assert_bool(run.is_evening()).is_false()
+	assert_bool(run.show_card(run.bundle[0])).is_true()
+	assert_int(run.fill_displays_with_priciest()).is_equal(1)
+	assert_bool(run.show_deposit_pack()).is_true()
+	assert_bool(run.show_deposit_box()).is_true()
+	assert_int(run.your_shop.cards.size()).is_equal(2)
 
 
 func test_the_sealed_shelf_takes_packs_and_boxes_from_the_deposit() -> void:

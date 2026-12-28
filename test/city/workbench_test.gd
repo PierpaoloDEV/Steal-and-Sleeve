@@ -184,27 +184,28 @@ func test_standing_up_mid_climb_keeps_the_cards_in_the_tray() -> void:
 	assert_int(_bench.tray_shown()).is_equal(Pack.CARD_COUNT)
 
 
-func test_e_on_the_tray_takes_the_bundle_and_puts_it_back() -> void:
+func test_e_on_the_tray_takes_the_bundle_and_f_puts_it_back() -> void:
 	await _load()
-	var tray := _use(_bench.get_node("Visual/Tray"))
-	assert_bool(tray.enabled).is_false()
+	var tray := _bench.get_node("Visual/Tray")
+	assert_object(Interactable.find_on(tray)).is_null()
 	_run.open_packs()
 	await _frames(2)
-	assert_bool(tray.enabled).is_true()
-	assert_str(tray.prompt_key).is_equal("TAKE_BUNDLE")
-	tray.interact(_player)
+	assert_str(Interactable.find_on(tray).prompt_text()).is_equal("[E] " + tr("TAKE_BUNDLE"))
+	Interactable.find_on(tray).interact(_player)
 	assert_int(_run.bundle.size()).is_equal(Pack.CARD_COUNT)
 	await _frames(2)
-	assert_str(tray.prompt_key).is_equal("PUT_BACK_BUNDLE")
+	assert_str(Interactable.find_on(tray).prompt_text()).is_equal("[F] " + tr("PUT_BACK_BUNDLE"))
 	assert_int(_bench.tray_shown()).is_equal(0)
-	tray.interact(_player)
+	Interactable.find_on(tray).interact(_player)
 	assert_array(_run.bundle).is_empty()
 	assert_int(_run.tray.size()).is_equal(Pack.CARD_COUNT)
 
 
-func test_in_the_day_e_puts_the_bundle_down_even_on_a_full_tray() -> void:
+## Con carte in mano e nel vassoio si sceglie: E prende anche quelle, F posa. Nessuna si perde.
+func test_by_day_with_cards_in_both_places_e_takes_and_f_puts_down() -> void:
 	await _load_day(2)
-	var tray := _use(_bench.get_node("Visual/Tray"))
+	var tray := _bench.get_node("Visual/Tray")
+	var put := tray.get_node("PutBundle") as Interactable
 	# Un mazzetto già in mano, come dal cestino della scrivania, e altre carte nel vassoio.
 	_run.open_packs()
 	_run.take_tray()
@@ -214,24 +215,24 @@ func test_in_the_day_e_puts_the_bundle_down_even_on_a_full_tray() -> void:
 	assert_int(cards.size()).is_equal(2 * Pack.CARD_COUNT)
 	await _frames(2)
 	assert_bool(_run.is_evening()).is_false()
-	assert_bool(tray.enabled).is_true()
-	assert_str(tray.prompt_key).is_equal("PUT_BACK_BUNDLE")
-	tray.interact(_player)
+	var take := Interactable.find_on(tray)
+	assert_str(take.prompt_text()).is_equal("[E] %s · %s" % [tr("TAKE_BUNDLE"), tr("PUT_BACK_BUNDLE_NOTE") % "F"])
+	assert_bool(put.enabled and not put.show_prompt).is_true()
+	assert_str(put.input_action).is_equal("grab")
+	put.interact(_player)
 	assert_array(_run.bundle).is_empty()
 	assert_bool(_run.tray == cards).is_true()
-	# Posate, di giorno non si riprendono.
 	await _frames(2)
-	assert_bool(tray.enabled).is_false()
-	tray.interact(_player)
-	assert_array(_run.bundle).is_empty()
-	# La sera sono ancora tutte lì, e si prendono.
-	_run.close_shops()
-	await _frames(3)
-	assert_bool(_run.is_evening()).is_true()
-	assert_bool(_run.tray == cards).is_true()
-	assert_str(tray.prompt_key).is_equal("TAKE_BUNDLE")
-	tray.interact(_player)
+	assert_bool(put.enabled).is_false()
+	take.interact(_player)
+	assert_array(_run.tray).is_empty()
 	assert_bool(_run.bundle == cards).is_true()
+	# E sopra un mazzetto già in mano aggiunge le carte nuove.
+	_run.tray.append(cards.pop_back())
+	_run.bundle.pop_back()
+	await _frames(2)
+	take.interact(_player)
+	assert_int(_run.bundle.size()).is_equal(2 * Pack.CARD_COUNT)
 
 
 func test_without_sleight_of_hand_space_does_not_burst() -> void:
@@ -341,7 +342,7 @@ func test_with_press_once_a_tap_bursts_through_the_deposit() -> void:
 	assert_array(_run.deposit).is_empty()
 
 
-func test_in_the_day_the_bench_opens_packs_but_the_bundle_waits() -> void:
+func test_in_the_day_the_bench_opens_packs_and_gives_the_bundle() -> void:
 	await _load_day()
 	var left := _run.ticks_left
 	_use(_bench.get_node("Visual/Table")).interact(_player)
@@ -356,11 +357,13 @@ func test_in_the_day_the_bench_opens_packs_but_the_bundle_waits() -> void:
 	_bench.stand_up()
 	await _frames(3)
 	assert_bool(_run.shops_open()).is_true()
-	assert_bool(_use(_bench.get_node("Visual/Tray")).enabled).is_false()
+	_use(_bench.get_node("Visual/Tray")).interact(_player)
+	assert_int(_run.bundle.size()).is_equal(Pack.CARD_COUNT)
+	# La sera ti trova col mazzetto in mano: è ancora tutto lì.
 	_run.close_shops()
 	await _frames(3)
 	assert_bool(_run.is_evening()).is_true()
-	assert_bool(_use(_bench.get_node("Visual/Tray")).enabled).is_true()
+	assert_int(_run.bundle.size()).is_equal(Pack.CARD_COUNT)
 
 
 func test_the_evening_finds_you_opening_and_nothing_breaks() -> void:

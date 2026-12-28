@@ -239,6 +239,17 @@ func _deliver(kit: Model.Kit, seconds: float) -> void:
 		run.hand_over(free)
 	if run.can_empty_pockets():
 		run.empty_pockets()
+		_restock()
+
+
+## Già che è a casa rimette negli espositori le carte pronte, anche di giorno (§5.4). Il tempo che ci
+## mette non si conta: è il guadagno massimo che può dare.
+func _restock() -> void:
+	if run.phase != Run.Phase.DAY or not run.can_fill_displays() or run.your_shop.card_room() == 0:
+		return
+	_empty_boxes()
+	run.take_tray()
+	run.fill_displays_with_priciest()
 
 
 func _shop_around(kit: Model.Kit) -> void:

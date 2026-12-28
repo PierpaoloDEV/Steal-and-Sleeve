@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Vendere col pickup (SPEC §5.2, §7.3): di sera si carica dal mazzetto e dal Deposito, 1 carta
+## Vendere col pickup (SPEC §5.2, §7.3): di giorno e di sera si carica dal mazzetto e dal Deposito, 1 carta
 ## = 1 posto su 40; si parte, il grossista paga le carte al prezzo di mercato con la saturazione
 ## del giorno e le bustine sigillate al 40%, i soldi arrivano subito e l'incasso entra nel
 ## resoconto della sera dopo; durante i 30 s di viaggio non si carica.
@@ -64,22 +64,26 @@ func test_sealed_packs_load_from_the_deposit_one_at_a_time() -> void:
 	assert_bool(run.load_deposit_pack()).is_false()
 
 
-func test_loading_and_departing_by_hand_happen_only_in_the_evening() -> void:
+func test_by_day_you_load_and_sell_too_and_the_income_is_in_that_evening_report() -> void:
 	var run := Run.new_game(3)
 	run.steal_pack(0, 0)
 	run.empty_pockets()
 	run.bundle.append(_card())
+	assert_bool(run.is_evening()).is_false()
+	assert_bool(run.can_depart()).is_false()
+	assert_bool(run.load_deposit_pack()).is_true()
+	assert_int(run.load_bundle()).is_equal(1)
+	# Caricate per sbaglio si riprendono anche di giorno.
+	assert_int(run.unload_vehicle()).is_equal(2)
+	run.load_bundle()
+	run.load_deposit_pack()
+	var earned := run.depart_vehicle()
+	assert_int(earned).is_greater(0)
+	assert_int(run.money).is_equal(earned)
 	assert_bool(run.can_load_vehicle()).is_false()
-	assert_bool(run.load_deposit_pack()).is_false()
-	assert_int(run.load_bundle()).is_equal(0)
-	run.vehicle.cards.append(_card())
-	assert_bool(run.can_depart()).is_false()
-	assert_int(run.depart_vehicle()).is_equal(0)
-	assert_int(run.money).is_equal(0)
 	run.close_shops()
-	assert_bool(run.can_depart()).is_false()
 	run.arrive_home()
-	assert_bool(run.can_depart()).is_true()
+	assert_int(run.report.vehicle_income).is_equal(earned)
 
 
 ## Quello caricato per sbaglio si riprende: le carte in mano, bustine e box in cima al Deposito.

@@ -17,6 +17,8 @@ const MARGIN := 28.0
 ## Quanto dura la riga di penna, e quanto si aspetta dopo l'ultima prima di riappenderlo.
 const STRIKE_SECONDS := 0.35
 const LAST_PAUSE := 1.2
+## Chi sta sopra di lui a schermo lo trova qui, per fargli posto (`BundleHud`).
+const GROUP := &"todo_note"
 
 var run: Run
 ## Abbassato con J: ne resta in vista solo il bordo in alto.
@@ -38,6 +40,7 @@ var _leaving := false
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_to_group(GROUP)
 	_build()
 	visible = false
 
@@ -76,6 +79,11 @@ func take() -> void:
 ## Se adesso si vede in mano (anche abbassato).
 func in_hand() -> bool:
 	return visible and not _leaving
+
+
+## Fin dove arriva in alto, dal bordo dello schermo; tutto lo schermo è libero se non si vede.
+func top() -> float:
+	return _sheet.position.y + _sheet.size.y * (1.0 - _sheet.scale.y) / 2.0 if visible else size.y
 
 
 ## J: lo abbassa o lo riprende. False se non è in mano.

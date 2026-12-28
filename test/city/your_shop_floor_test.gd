@@ -1,7 +1,7 @@
 extends GdUnitTestSuite
 ## Il locale del tuo negozio quando vende (SPEC §5.4): gli espositori del livello dentro i muri
 ## con le carte in mostra, lo Scaffale sigillati dal livello 3, il commesso al bancone con la
-## targhetta, l'arredo dei livelli, il pannello che si apre di sera da un espositore, e i clienti
+## targhetta, l'arredo dei livelli, il pannello che si apre da un espositore, e i clienti
 ## che entrano, guardano, pagano e se ne vanno, col suono del Riccone e dell'Influencer.
 
 const CITY := "res://scenes/city/city.tscn"
@@ -150,14 +150,38 @@ func test_the_sealed_shelf_shows_boxes_and_packs() -> void:
 
 # --- il pannello ----------------------------------------------------------------------------
 
-func test_a_display_opens_the_panel_only_in_the_evening() -> void:
-	await _load(1)
+func test_by_day_a_display_opens_the_panel_and_the_clock_runs() -> void:
+	await _load(1, _cards(3))
 	assert_bool(_use().enabled).is_true()
 	_run.open_shop()
 	await _frames(1)
-	assert_bool(_use().enabled).is_false()
+	assert_bool(_use().enabled).is_true()
+	_use().interact(_player)
+	assert_bool(_floor.is_open()).is_true()
+	var left := _run.ticks_left
+	assert_int(_floor.panel.fill_priciest()).is_equal(3)
+	await _frames(20)
+	assert_int(_run.ticks_left).is_less(left)
+	# Un cliente ne compra una mentre il pannello è aperto: il conto in alto lo segue.
+	_run.your_shop.cards.resize(1)
+	await _frames(2)
+	assert_str(_floor.panel.cards_count_text()).is_equal(tr("DISPLAYS_CARDS") % [1, 40])
+
+
+## La sera dell'asta può trovarti col pannello aperto: si chiude, e resti fermo a guardare.
+func test_the_auction_closes_the_panel_left_open_by_day() -> void:
+	await _load(1)
+	_run.open_shop()
+	await _frames(1)
 	_floor.open_for(_player)
+	_run.close_shops()
+	_run.arrive_home()
+	var card: Card = _cards(1)[0]
+	_run.your_shop.cards.append(card)
+	_run.auction = IllegalAuction.hold(card, 1000, RandomNumberGenerator.new())
+	await _frames(2)
 	assert_bool(_floor.is_open()).is_false()
+	assert_bool(_player.locked).is_true()
 
 
 func test_the_panel_fills_the_displays_and_frees_the_player_when_closed() -> void:

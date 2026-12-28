@@ -6,7 +6,7 @@ extends Control
 ## - **Parti quando il carico è pieno almeno al X%**, **oppure ogni N minuti**, **ma non se
 ##   vale meno di X €**: "—" vuol dire che la regola è spenta.
 ## - **Parti adesso** fa partire a mano il veicolo che si sta caricando, come la cabina in
-##   garage: solo di sera (§5.2).
+##   garage, di giorno e di sera (§5.2).
 ## Le modifiche valgono subito, per tutti i veicoli. Mentre è aperto il mouse è libero; Esc o E
 ## chiudono. Chi lo apre blocca il giocatore e lo sblocca quando si chiude; la logistica intanto
 ## continua.
@@ -122,7 +122,6 @@ func _refresh() -> void:
 	if _vehicles.text != lines:
 		_vehicles.text = lines
 	_depart.disabled = not run.can_depart()
-	_depart.tooltip_text = "" if run.is_evening() else tr("HUB_DEPART_EVENING")
 
 
 func _build() -> void:

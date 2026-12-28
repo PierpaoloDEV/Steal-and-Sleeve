@@ -181,7 +181,6 @@ func _sync() -> void:
 		if slot.status.text != text:
 			slot.status.text = text
 		slot.status.position = _spot(i) * (slot.model.get_node("StatusSpot") as Node3D).position
-		slot.status.visible = run.is_evening() or away
 
 
 ## Che cosa si può fare adesso col veicolo `index`. Una sola azione ha il prompt, le altre stanno
