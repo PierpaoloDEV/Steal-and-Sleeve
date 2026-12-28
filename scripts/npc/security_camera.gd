@@ -23,6 +23,7 @@ var cone_view: ConeView
 var _shop: Shop
 var _head: Node3D
 var _light: Node3D
+var _shadow: MovingShadow
 var _alarm: AudioStreamPlayer3D
 var _ringing := false
 
@@ -36,6 +37,7 @@ func setup(shop: Shop, start := 0.0) -> void:
 	add_child(visual)
 	_head = visual.get_node("Head")
 	_light = visual.get_node("Head/Case/Light")
+	_shadow = MovingShadow.new(_head)
 	cone = VisionCone.new()
 	cone.name = "VisionCone"
 	# Tutto il cono è diretto: la telecamera non ha periferia.

@@ -12,6 +12,11 @@ const RESOLUTIONS: PackedStringArray = ["1280x720", "1600x900", "1920x1080", "25
 const FPS_LIMITS: Array[int] = [0, 30, 60, 120, 144, 240]
 ## Bassa, media, alta.
 const QUALITIES: Array[int] = [0, 1, 2]
+## Le ombre: spente, ridotte (non quelle di chi si muove, `MovingShadow`), complete.
+const SHADOWS_OFF := 0
+const SHADOWS_REDUCED := 1
+const SHADOWS_FULL := 2
+const SHADOWS: Array[int] = [SHADOWS_OFF, SHADOWS_REDUCED, SHADOWS_FULL]
 ## Le rarità dove può fermarsi la raffica: Rara, Ultra rara, Segreta, Leggendaria.
 const BURST_STOPS: Array[int] = [2, 3, 4, 5]
 
@@ -33,6 +38,8 @@ const FIELDS := {
 	"max_fps": {"tab": "video", "default": 0, "choices": FPS_LIMITS},
 	# -1: non ancora scelta, la decide `Settings` dalla scheda video (`VideoCard`).
 	"quality": {"tab": "video", "default": -1, "choices": QUALITIES},
+	# -1: non ancora scelte, partono come la qualità.
+	"shadows": {"tab": "video", "default": -1, "choices": SHADOWS},
 	"fov": {"tab": "video", "default": 75, "min": 70, "max": 100, "step": 1},
 	"mouse_sensitivity": {"tab": "controls", "default": 1.0, "min": 0.25, "max": 3.0, "step": 0.05},
 	"invert_y": {"tab": "controls", "default": false},

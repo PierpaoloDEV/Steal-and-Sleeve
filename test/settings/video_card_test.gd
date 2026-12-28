@@ -67,3 +67,20 @@ func test_the_game_always_has_a_quality() -> void:
 
 func _check(name: String, type: RenderingDevice.DeviceType, quality: int) -> void:
 	assert_int(VideoCard.quality_for(name, type)).override_failure_message(name).is_equal(quality)
+
+
+func test_missing_shadows_start_like_the_quality_and_saved_ones_stay() -> void:
+	for quality in GameSettings.QUALITIES:
+		var fresh := GameSettings.new()
+		Settings.fill_quality(fresh, quality)
+		assert_int(fresh.get_value("shadows")).is_equal(quality)
+	# Un file di prima della #232 ha la qualità ma non le ombre.
+	var old := GameSettings.new()
+	old.set_value("quality", VideoCard.MEDIUM)
+	Settings.fill_quality(old, VideoCard.LOW)
+	assert_int(old.get_value("shadows")).is_equal(GameSettings.SHADOWS_REDUCED)
+	var chosen := GameSettings.new()
+	chosen.set_value("quality", VideoCard.LOW)
+	chosen.set_value("shadows", GameSettings.SHADOWS_FULL)
+	Settings.fill_quality(chosen, VideoCard.LOW)
+	assert_int(chosen.get_value("shadows")).is_equal(GameSettings.SHADOWS_FULL)

@@ -5,6 +5,7 @@ extends Node
 ##   godot --path . --disable-vsync res://tools/city_bench/city_bench.tscn -- [opzioni]
 ## Opzioni (niente viene salvato):
 ##   --quality=0..2      Bassa, Media, Alta
+##   --shadows=0..2      spente, ridotte, complete (senza, come la qualità)
 ##   --city=1..4         provincia, mare, montagna, tropicale
 ##   --evening           la sera, coi lampioni accesi (niente negozi per livello né Fiera: sono chiusi)
 ##   --statue=N          la Statua comprata N volte: da 8 è il monumento nella piazzetta
@@ -91,6 +92,9 @@ func _ready() -> void:
 		# Solo per questa prova: le impostazioni salvate non cambiano.
 		Settings.values.set_value("quality", int(_options.quality))
 		Settings._apply("quality")
+	var shadows := int(_options.get("shadows", Settings.get_value("quality")))
+	Settings.values.set_value("shadows", shadows)
+	Settings._apply("shadows")
 	var run := FairBench.sunday(City.all_lots(), int(_options.get("city", "1")))
 	if _options.has("statue"):
 		run.prestige.bonuses[PrestigeBonuses.STATUE_ID] = int(_options.statue)
@@ -116,7 +120,7 @@ func _run() -> void:
 		await get_tree().process_frame
 	_player().set_physics_process(false)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	print("BENCH_INFO %s  qualita=%d  finestra=%s  scheda=%s" % [_tag, Settings.get_value("quality"),
+	print("BENCH_INFO %s  qualita=%d  ombre=%d  finestra=%s  scheda=%s" % [_tag, Settings.get_value("quality"), Settings.get_value("shadows"),
 			get_viewport().get_visible_rect().size, RenderingServer.get_video_adapter_name()])
 	if _options.has("party"):
 		await _start_party()
