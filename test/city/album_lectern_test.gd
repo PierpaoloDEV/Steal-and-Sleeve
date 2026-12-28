@@ -1,8 +1,7 @@
 extends GdUnitTestSuite
 ## Il leggio con l'Album accanto al banco (SPEC §7.4): di sera "[E] Apri l'Album" apre il
-## librone; a destra il mazzetto con le "NUOVA!" in cima e i doppioni in grigio, un'errata di
-## una carta che hai è grigia e mostrata senza l'errore ma cliccandola entra, e solo dopo
-## averla messa si legge "ERRORE DI STAMPA"; le Segrete mostrano la frase buffa; "Metti tutte
+## librone; a destra il mazzetto con le "NUOVA!" in cima e i doppioni in grigio, un'errata si
+## vede col suo errore, anche ingrandita passandoci il mouse, ma solo dopo averla messa si legge "ERRORE DI STAMPA"; le Segrete mostrano la frase buffa; "Metti tutte
 ## le nuove"; un set completato dà avviso, timbro e riga nel resoconto, passando dall'EventBus.
 
 const CITY := "res://scenes/city/city.tscn"
@@ -46,6 +45,14 @@ func _card(index: int, holo := false, misprint := Card.Misprint.NONE) -> Card:
 	card.holo = holo
 	card.misprint = misprint
 	return card
+
+
+## Il riquadro di `card` nella griglia del mazzetto.
+func _cell(card: Card) -> Control:
+	for cell: Control in _book._bundle_cells:
+		if cell.get_meta("card") == card:
+			return cell
+	return null
 
 
 func _use() -> Interactable:
@@ -115,14 +122,17 @@ func test_clicking_a_card_puts_it_in_and_turns_to_its_page() -> void:
 	assert_array(events).contains_exactly([["VER", 4]])
 
 
-func test_a_misprint_of_a_card_you_have_looks_grey_but_goes_in_and_then_shows_its_label() -> void:
+func test_a_misprint_shows_its_error_in_the_grid_and_its_label_only_once_put_in() -> void:
 	var misprint := _card(30, false, Card.Misprint.NAME)
 	await _load([misprint])
 	_run.album.add(_card(30))
 	await _open()
-	assert_bool(_book.is_grey(misprint)).is_true()
+	assert_bool(_book.is_grey(misprint)).is_false()
 	assert_bool(_book.is_new(misprint)).is_false()
-	assert_int(_book.shown_value(misprint)).is_equal(_run.market.price(_card(30)))
+	assert_int(_book.shown_value(misprint)).is_equal(_run.market.price(misprint))
+	assert_int(_book.shown_value(misprint)).is_greater(_run.market.price(_card(30)))
+	assert_object(_cell(misprint).get_node("Thumb").get_meta("card")).is_same(misprint)
+	assert_str(_book.misprint_text()).is_empty()
 	assert_bool(_book.pick(misprint)).is_true()
 	_book.click_slot(30)
 	assert_object(_book.detail_card()).is_same(misprint)
@@ -132,6 +142,48 @@ func test_a_misprint_of_a_card_you_have_looks_grey_but_goes_in_and_then_shows_it
 	_book.click_slot(30)
 	assert_int(_book.detail_card().misprint).is_equal(Card.Misprint.NONE)
 	assert_str(_book.misprint_text()).is_empty()
+
+
+func test_a_second_misprint_and_a_copy_stay_grey() -> void:
+	var misprint := _card(30, false, Card.Misprint.ART)
+	var copy := _card(31)
+	copy.is_copy = true
+	await _load([misprint, copy])
+	_run.album.add(_card(30, false, Card.Misprint.NAME))
+	await _open()
+	assert_bool(_book.is_grey(misprint)).is_true()
+	assert_bool(_book.is_grey(copy)).is_true()
+
+
+func test_hovering_a_bundle_card_enlarges_it_beside_the_grid() -> void:
+	var misprint := _card(30, false, Card.Misprint.NAME)
+	var other := _card(31)
+	await _load([misprint, other])
+	# Senza schermo la finestra è minuscola: il libro prende la misura vera del gioco.
+	_book.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	_book.size = Vector2(1280, 720)
+	await _open()
+	await _frames(2)
+	var zoom := _book.get_node("Zoom") as Control
+	assert_bool(zoom.visible).is_false()
+	_cell(misprint).mouse_entered.emit()
+	assert_object(_book.zoomed()).is_same(misprint)
+	assert_bool(zoom.visible).is_true()
+	assert_float(zoom.size.x).is_greater(AlbumBook.BUNDLE_WIDTH * 3.0)
+	# Sta tutta nello schermo e non copre le carte del mazzetto.
+	assert_bool(_book.get_global_rect().encloses(zoom.get_global_rect())).is_true()
+	for card: Card in [misprint, other]:
+		assert_bool(zoom.get_global_rect().intersects(_cell(card).get_global_rect())).is_false()
+	_cell(misprint).mouse_exited.emit()
+	assert_object(_book.zoomed()).is_null()
+	assert_bool(zoom.visible).is_false()
+	# Messa nell'album, o chiuso il libro, non resta ingrandita.
+	_cell(misprint).mouse_entered.emit()
+	_book.pick(misprint)
+	assert_bool(zoom.visible).is_false()
+	_cell(other).mouse_entered.emit()
+	_book.close()
+	assert_bool(zoom.visible).is_false()
 
 
 func test_a_secret_shows_its_quip_once_its_slot_is_filled() -> void:

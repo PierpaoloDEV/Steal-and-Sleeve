@@ -1088,7 +1088,7 @@ I nomi della prima città sono scritti a mano. Nella tabella i chi sono sempre n
 - **Varianti** (moltiplicatori, cumulabili: una Leggendaria Full art olografica vale ×6). Ogni carta le tira a sorte per conto suo, in qualunque slot, senza un massimo per bustina:
   - **Olografica ×2**, il **4%** di tutte le carte di qualunque rarità (almeno una in ~1 bustina su 5, due o più in ~1 su 70): riflessi arcobaleno e brillantini che si muovono inclinando la carta, solo sull'illustrazione: il colore della rarità resta sempre leggibile. Sulle zone scure il riflesso aggiunge luce, su quelle chiare le colora, altrimenti sul foglio bianco dello Schizzo non si vedrebbe.
   - **Full art ×3**, il **5%** delle **sole Segrete e Leggendarie** (~1 ogni 600 bustine). L'illustrazione copre tutta la carta, senza bordo colorato; la rarità si legge dalle stelle, più grandi e del colore della rarità. Non c'è nemmeno la cornice dello stile, che si riconosce dall'illustrazione. Se è anche olografica, i riflessi sfumano prima di stelle, Attacco e Difesa, per non cambiarne il colore.
-  - **Errore di stampa**, **1 carta su 1.000** di qualunque rarità (~1 bustina su 200): un dato della carta è sbagliato, e più l'errore è vistoso più vale: **nome storpiato ×3**, **Attacco/Difesa assurdi ×5** (es. −7 e 9999), **illustrazione capovolta ×7**. Uno solo per carta, con la stessa probabilità: in media ×5. **Il gioco non lo segnala**: sta al giocatore accorgersene. L'unico posto dove è scritto è l'Album, dopo che ce l'hai messa (§7.4). Lo smistatore programmabile può riconoscerlo (§6.4).
+  - **Errore di stampa**, **1 carta su 1.000** di qualunque rarità (~1 bustina su 200): un dato della carta è sbagliato, e più l'errore è vistoso più vale: **nome storpiato ×3**, **Attacco/Difesa assurdi ×5** (es. −7 e 9999), **illustrazione capovolta ×7**. Uno solo per carta, con la stessa probabilità: in media ×5. **Il gioco non lo segnala**: l'errore si vede sulla carta, anche nel mazzetto dell'Album, ma sta al giocatore accorgersene. L'unico posto dove è scritto è l'Album, dopo che ce l'hai messa (§7.4). Lo smistatore programmabile può riconoscerlo (§6.4).
 
 ### 7.3 Prezzo di mercato
 `prezzo = valore_base_rarità × moltiplicatore_set × varianti × domanda × moltiplicatore_Notorietà × (qualità_copia se è una copia)`
@@ -1109,9 +1109,9 @@ I nomi della prima città sono scritti a mano. Nella tabella i chi sono sempre n
 **Mettere le carte a mano**
 - L'Album è un **librone su un leggio a muro**, accanto al banco da lavoro. Non occupa celle.
 - Dal vassoio del banco, da una Cassetta carte o dal cestino di una scrivania prendi in mano il **mazzetto** con **E**: tutte le carte insieme, senza limite. È lo stesso mazzetto che si usa per gli espositori (§5.4) e per il veicolo (§5.2). Le carte che avanzano si rimettono nel vassoio: di sera **E** le posa quando il vassoio è vuoto, di giorno sempre, anche se ci sono già carte, perché dal vassoio il mazzetto si prende solo di sera (§6.2).
-- **E** sull'Album apre il libro: a sinistra la pagina del set, a destra la **griglia del mazzetto**, con le "NUOVA!" in cima e poi le altre dalla più preziosa. Passando il mouse su una carta se ne vede il valore.
+- **E** sull'Album apre il libro: a sinistra la pagina del set, a destra la **griglia del mazzetto**, con le "NUOVA!" in cima e poi le altre dalla più preziosa. Passando il mouse su una carta se ne vede il valore e la carta compare **ingrandita** accanto alla griglia, sopra la pagina del set.
 - **Clic** su una carta: vola da sola al suo posto e il libro gira alla pagina giusta. **"Metti tutte le nuove"** mette in un colpo quelle con un numero mancante.
-- Doppioni e copie sono in grigio e non si possono mettere. **Un'errata di una carta che hai già** appare anche lei grigia, e il valore di qualunque errata è mostrato senza l'errore, così la griglia non la svela. Se però te ne accorgi e la clicchi, entra.
+- Doppioni e copie sono in grigio e non si possono mettere. **Un'errata** si vede con il suo errore (nome, Attacco/Difesa o illustrazione), e valore e ordine nella griglia ne tengono conto; è grigia solo se non può entrare, cioè se in quel posto c'è già un errore di stampa. L'etichetta "ERRORE DI STAMPA" compare comunque solo dopo averla messa.
 - Niente va nell'album da solo: all'inizio una Segreta può servirti di più venduta.
 
 **Regole della collezione**
@@ -2177,7 +2177,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Traguardi: 32 senza vantaggi (12 dei set e 20 scherzosi), una volta per partita, anche sovrapposti alle Polaroid; sulla Lavagnetta dei traguardi a gessetto nel locale davanti, accanto alla Mensola, da vicino con E e da scorrere; quelli da sbloccare sono "???" con il conteggio in cima; un post-it storto quando se ne sblocca uno (§2.4).
 - Album con un posto per numero che raccoglie anche le singole varianti; il Raccoglitore tiene ciò che manca e lascia passare doppioni e copie. "Manca nell'album" guarda solo il numero (§6.4, §7.4).
 - A mano: l'Album è un librone su un leggio accanto al banco da lavoro, dove si porta il mazzetto e si sceglie da una griglia (§7.4).
-- Errori di stampa di valore diverso: nome ×3, Attacco/Difesa ×5, illustrazione capovolta ×7; li segnala solo l'Album, a cose fatte (§7.2, §7.4).
+- Errori di stampa di valore diverso: nome ×3, Attacco/Difesa ×5, illustrazione capovolta ×7; si vedono anche nel mazzetto dell'Album, ma l'etichetta compare solo a cose fatte (§7.2, §7.4).
 - Moltiplicatori dei set per livello del negozio (§7.1) e curva di bilanciamento verso la villa (§8.1).
 - Sbustatori comprati una volta, tutti uguali, nessuno stipendio; scala di velocità poi bracci meccanici (§6.5, §9.6).
 - 3 richiami per qualunque negozio, in tutto e non per commesso; anche il controllore ne dà 1 alla volta (§4.3).
