@@ -114,7 +114,8 @@ RARITY_LEGENDARY,Leggendaria,Legendary,Legendaria,Légendaire,Legendär,Lendári
 SETTING_BURST_STOP,La raffica al banco si ferma da,Burst opening at the bench stops at,La ráfaga en el banco se detiene desde,La rafale à l'établi s'arrête à partir de,Die Serie an der Werkbank stoppt ab,A rajada na bancada para a partir de
 OPEN_PACKS,Apri le bustine,Open packs,Abrir sobres,Ouvrir les boosters,Booster öffnen,Abrir pacotes
 TAKE_BUNDLE,Prendi il mazzetto,Take the bundle,Coger el montón,Prendre la pile,Stapel nehmen,Pegar o maço
-PUT_BACK_BUNDLE,Rimetti il mazzetto nel vassoio,Put the bundle back in the tray,Devolver el montón a la bandeja,Remettre la pile dans le plateau,Stapel zurück in die Ablage,Devolver o maço à bandeja
+PUT_BACK_BUNDLE,Posa il mazzetto nel vassoio,Put the bundle in the tray,Dejar el montón en la bandeja,Poser la pile dans le plateau,Stapel in die Ablage legen,Deixar o maço na bandeja
+PUT_BACK_BUNDLE_NOTE,[%s] posa quello in mano,[%s] put down yours,[%s] deja el tuyo,[%s] pose la tienne,[%s] deinen ablegen,[%s] deixe o seu
 BENCH_TEAR,Trascina il mouse verso destra per strappare (o fai clic),Drag the mouse to the right to tear (or click),Arrastra el ratón a la derecha para rasgar (o haz clic),Glisse la souris vers la droite pour déchirer (ou clique),Zieh die Maus nach rechts zum Aufreißen (oder klick),Arraste o mouse para a direita para rasgar (ou clique)
 BENCH_COLLECT,Clic: tutto nel vassoio,Click: everything into the tray,Clic: todo a la bandeja,Clic : tout dans le plateau,Klick: alles in die Ablage,Clique: tudo na bandeja
 BENCH_BURST,[%s] tieni premuto: raffica,[%s] hold: burst,[%s] mantén pulsado: ráfaga,[%s] maintiens : rafale,[%s] gedrückt halten: Serie,[%s] segure: rajada
@@ -146,7 +147,6 @@ HUB_OFF,—,—,—,—,—,—
 HUB_PERCENT,%d%%,%d%%,%d%%,%d %%,%d %%,%d%%
 HUB_MINUTES,%d min,%d min,%d min,%d min,%d Min.,%d min
 HUB_DEPART_NOW,Parti adesso,Leave now,Sal ahora,Pars maintenant,Jetzt losfahren,Partir agora
-HUB_DEPART_EVENING,"A mano si parte solo di sera","By hand you can only leave in the evening","A mano solo se sale por la noche","À la main, on ne part que le soir","Von Hand fährt man nur abends los","Manualmente só se parte à noite"
 HUB_VEHICLE_LINE,"%s: %d/%d","%s: %d/%d","%s: %d/%d","%s : %d/%d","%s: %d/%d","%s: %d/%d"
 HUB_VEHICLE_AWAY,"%s: in viaggio, %d s","%s: on the road, %d s","%s: de viaje, %d s","%s : en route, %d s","%s: unterwegs, %d s","%s: na estrada, %d s"
 PACK_FIVE_CARDS,5 CARTE,5 CARDS,5 CARTAS,5 CARTES,5 KARTEN,5 CARTAS

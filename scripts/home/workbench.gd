@@ -9,8 +9,8 @@ extends Node3D
 ##   lo slot raro, tutte e 5 in una Bustina d'oro) fanno la **scalata**: le stelle si
 ##   accendono una alla volta con la nota che sale, poi la carta si gira con l'enfasi della
 ##   sua rarità. Con più bustine insieme le carte scoperte piovono nel vassoio.
-## - Un clic manda tutto nel **vassoio** e arriva la bustina dopo. Dal vassoio, in piedi e di sera,
-##   **E** prende tutte le carte come **mazzetto**; rimetterle si può anche di giorno.
+## - Un clic manda tutto nel **vassoio** e arriva la bustina dopo. Dal vassoio, in piedi,
+##   di giorno e di sera, **E** prende tutte le carte come **mazzetto** e **F** lo posa.
 ## - **La raffica:** con Mani da prestigiatore 2, tenendo premuto Spazio (l'azione `burst`) le bustine si aprono
 ##   da sole; si ferma sulle carte dalla soglia delle impostazioni in su e sempre sulla
 ##   Bustina d'oro, e riparte lasciando e ripremendo Spazio.
@@ -93,7 +93,8 @@ var _wait_release := false
 var _shaking := 0.0
 var _visual: Node3D
 var _table_use: Interactable
-var _tray_use: Interactable
+var _take_use: Interactable
+var _put_use: Interactable
 var _sounds: BenchSounds
 var _glow: OmniLight3D
 var _rays: MeshInstance3D
@@ -115,7 +116,11 @@ func setup(p_run: Run) -> void:
 	add_child(_visual)
 	_table_use = _add_use(_visual.get_node("Table"), "OPEN_PACKS", _on_table_used)
 	_table_use.prompt_note = radar_note
-	_tray_use = _add_use(_visual.get_node("Tray"), "TAKE_BUNDLE", _on_tray_used)
+	_take_use = _add_use(_visual.get_node("Tray"), "TAKE_BUNDLE", _on_tray_taken)
+	_take_use.prompt_note = _put_note
+	_put_use = _add_use(_visual.get_node("Tray"), "PUT_BACK_BUNDLE", _on_bundle_put)
+	_put_use.name = "PutBundle"
+	_put_use.input_action = "grab"
 	_sounds = BenchSounds.new()
 	_sounds.name = "Sounds"
 	add_child(_sounds)
@@ -512,8 +517,10 @@ func _sync() -> void:
 		_wait_release = false
 	_table_use.enabled = not is_seated() and not _wait_release and (run.can_open_packs() or run.can_open_box())
 	_table_use.prompt_key = "OPEN_BOX" if run.can_open_box() else "OPEN_PACKS"
-	_tray_use.enabled = not is_seated() and not _wait_release and (_can_take_tray() or not run.bundle.is_empty())
-	_tray_use.prompt_key = "TAKE_BUNDLE" if _can_take_tray() else "PUT_BACK_BUNDLE"
+	_take_use.enabled = not is_seated() and not _wait_release and not run.tray.is_empty()
+	_put_use.enabled = not is_seated() and not run.bundle.is_empty()
+	# Con carte in mano e nel vassoio si legge E, e F sta nella sua nota.
+	_put_use.show_prompt = not _take_use.enabled
 	var waiting := run.deposit.size() - (_pack_nodes.size() if state in [State.ARRIVING, State.TEAR] else 0)
 	if waiting != _shown_deposit:
 		_shown_deposit = waiting
@@ -542,18 +549,20 @@ func _on_table_used(by: Node) -> void:
 		sit(by as Player)
 
 
-## Il mazzetto si prende dal vassoio solo di sera; posarlo si può sempre (§6.2).
-func _can_take_tray() -> bool:
-	return run.is_evening() and not run.tray.is_empty()
+## Accanto a "Prendi il mazzetto", l'altra cosa che si può fare: "[F] posa quello in mano".
+func _put_note() -> String:
+	return tr("PUT_BACK_BUNDLE_NOTE") % _put_use.key_label() if _put_use.enabled else ""
 
 
-## E sul vassoio: di sera prende il mazzetto, o lo rimette se il vassoio è vuoto; di giorno lo
-## rimette e basta, anche sopra altre carte (§7.4).
-func _on_tray_used(_by: Node) -> void:
-	if _can_take_tray():
-		run.take_tray()
-	else:
-		run.put_back_bundle()
+## E sul vassoio: le sue carte si aggiungono al mazzetto in mano (§7.4).
+func _on_tray_taken(_by: Node) -> void:
+	run.take_tray()
+	_sync()
+
+
+## F sul vassoio: il mazzetto si posa, anche sopra altre carte (§7.4).
+func _on_bundle_put(_by: Node) -> void:
+	run.put_back_bundle()
 	_sync()
 
 

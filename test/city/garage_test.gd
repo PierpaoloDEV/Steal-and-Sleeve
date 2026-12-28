@@ -110,6 +110,23 @@ func test_departing_asks_with_a_summary_and_pays_at_once() -> void:
 	assert_str(_garage.status_text()).is_equal(tr("VEHICLE_AWAY") % 8)
 
 
+## Anche di giorno, con l'orologio che corre (§2).
+func test_by_day_the_pickup_loads_and_sells() -> void:
+	await _load(1)
+	_run.open_shop()
+	_run.bundle.append(Card.new(CardSets.base_set(), 3))
+	await _frames(1)
+	assert_str(_shown()).is_equal("LoadBundle")
+	_use("Bed", "LoadBundle").interact(_player)
+	await _frames(1)
+	_use("Bed", "Depart").interact(_player)
+	assert_bool(_city.confirm.visible).is_true()
+	_city.confirm.answer(true)
+	assert_int(_run.money).is_greater(0)
+	assert_bool(_run.vehicle.is_away()).is_true()
+	assert_bool(_player.locked).is_false()
+
+
 func test_saying_no_keeps_the_load() -> void:
 	await _load(1)
 	_run.load_deposit_pack()

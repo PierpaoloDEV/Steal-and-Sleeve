@@ -13,6 +13,8 @@
 [ext_resource type="Script" path="res://scripts/player/grenade_aim.gd" id="11_grenadeaim"]
 [ext_resource type="Script" path="res://scripts/ui/grenade_hud.gd" id="12_grenadehud"]
 [ext_resource type="Script" path="res://scripts/ui/captions_hud.gd" id="13_captions"]
+[ext_resource type="Script" path="res://scripts/player/held_bundle.gd" id="14_heldbundle"]
+[ext_resource type="Script" path="res://scripts/ui/bundle_hud.gd" id="15_bundlehud"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.35
@@ -48,6 +50,10 @@ script = ExtResource("4_held")
 [node name="HeldBox" type="Node3D" parent="Head/Camera"]
 visible = false
 script = ExtResource("9_heldbox")
+
+[node name="HeldBundle" type="Node3D" parent="Head/Camera"]
+visible = false
+script = ExtResource("14_heldbundle")
 
 [node name="Vacuum" type="Node3D" parent="Head/Camera"]
 visible = false
@@ -97,6 +103,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("6_clock")
+
+[node name="BundleHud" type="Control" parent="Hud"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("15_bundlehud")
 
 [node name="GrenadeHud" type="Control" parent="Hud"]
 layout_mode = 3

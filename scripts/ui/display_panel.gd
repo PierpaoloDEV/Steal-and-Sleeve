@@ -1,7 +1,7 @@
 class_name DisplayPanel
 extends Control
 ## Il pannello degli espositori del tuo negozio (SPEC §5.4), a tutto schermo e nell'aspetto
-## Cartoleria (§10). Si apre di sera da un espositore.
+## Cartoleria (§10). Si apre da un espositore, di giorno e di sera: di giorno i clienti intanto comprano.
 ## - **La griglia del mazzetto**, dalla carta più cara: passando il mouse se ne legge il valore,
 ##   un clic la mette negli espositori.
 ## - **"Riempi con le più care"** mette le più care finché c'è posto.
@@ -31,6 +31,8 @@ var _hover: Label
 var _fill: Button
 var _add_pack: Button
 var _add_box: Button
+## Quanto c'era in mostra e nel Deposito all'ultima scritta: di giorno cambia anche da solo.
+var _seen: Array[int] = []
 
 
 func _ready() -> void:
@@ -114,7 +116,19 @@ func _input(event: InputEvent) -> void:
 		close()
 
 
-func _refresh() -> void:
+func _process(_delta: float) -> void:
+	if visible and run != null and _stock() != _seen:
+		_refresh_counts()
+
+
+func _stock() -> Array[int]:
+	var shop := run.your_shop
+	return [shop.cards.size(), shop.sealed_room(), run.deposit.size(), run.deposit_boxes.size()]
+
+
+## Le scritte in alto e quali bottoni si possono premere.
+func _refresh_counts() -> void:
+	_seen = _stock()
 	var shop := run.your_shop
 	_cards_count.text = tr("DISPLAYS_CARDS") % [shop.cards.size(), shop.card_capacity()]
 	var sealed := shop.has_sealed_shelf()
@@ -130,6 +144,10 @@ func _refresh() -> void:
 		_add_box.disabled = run.deposit_boxes.is_empty() \
 				or shop.sealed_room() < YourShopSales.BOX_SLOTS
 	_fill.disabled = run.bundle.is_empty() or shop.card_room() == 0
+
+
+func _refresh() -> void:
+	_refresh_counts()
 	_shown = run.bundle.duplicate()
 	var market := run.market
 	_shown.sort_custom(func(a: Card, b: Card) -> bool: return market.price(a) > market.price(b))

@@ -30,7 +30,7 @@ Le carte **non** si ispirano a nessun brand esistente: sono generate proceduralm
 
 ```
 ┌──────────────────────── GIORNO (a tempo) ────────────────────────┐
-│  Si fa SOLO una cosa: RUBARE (o comprare) bustine e box          │
+│  Si pensa a una cosa: RUBARE (o comprare) bustine e box          │
 │  Esci dal TUO NEGOZIO (inizio strada) → entri negli altri negozi │
 │  Mano, aspiratore, granate; la Banda ruba con te                 │
 │  Tasche piene → torni al tuo negozio → le svuoti nello SCIVOLO   │
@@ -57,7 +57,7 @@ Le carte **non** si ispirano a nessun brand esistente: sono generate proceduralm
 ```
 
 **Regola delle due fasi:**
-- **Giorno = furti.** Durante il giorno nel tuo negozio puoi svuotare le tasche nello Scivolo, appena entri dalla porta, e **aprire bustine e box al banco da lavoro** (§6.2): serve solo a divertirsi, e l'orologio intanto scorre. Nel vassoio del banco puoi anche posare il mazzetto che hai in mano. Prendere il mazzetto dal vassoio, costruzione nel retrobottega, carico del veicolo, espositori, Ferramenta e ogni acquisto di potenziamenti sono disponibili **solo di sera**. Il tablet si può aprire anche di giorno, ma solo per guardare (§9.0).
+- **Giorno = furti.** Durante il giorno nel tuo negozio puoi svuotare le tasche nello Scivolo, appena entri dalla porta, e **aprire bustine e box al banco da lavoro** (§6.2): serve solo a divertirsi, e l'orologio intanto scorre. Puoi anche prendere e posare il **mazzetto** al vassoio del banco, riempire gli **espositori** (§5.4) e caricare il **veicolo** e mandarlo a vendere (§5.2): tutto a mano, mentre l'orologio corre. Album, costruzione nel retrobottega, Ferramenta e ogni acquisto di potenziamenti sono disponibili **solo di sera**. Il tablet si può aprire anche di giorno, ma solo per guardare (§9.0).
 - **Sera = tutto il resto**, senza timer: finisci quando vuoi girando il **cartello** sulla vetrina del tuo negozio da CHIUSO ad APERTO (con conferma, "Apri il negozio e inizia la giornata?"). Confermato, si legge lo scontrino del resoconto (§5.5): quando lo strappi il tuo negozio apre come gli altri e parte l'orologio. A fine giornata, quando chiudono i negozi, il cartello torna su CHIUSO da solo.
 - Le cose **automatiche** che hai comprato (macchinari, vendita automatica, clienti col tuo commesso) continuano a lavorare anche di giorno: non richiedono la tua presenza, quindi non ti distraggono dal rubare. All'inizio della partita non ce n'è nessuna e la sera fai tutto a mano.
 
@@ -564,7 +564,7 @@ Potenziare un negozio = merce più costosa (set migliori, più box) **ma** più 
 - **Dal varco**, col mirino sul veicolo: **E** carica il mazzetto che hai in mano, **F** una bustina, **R** un box, **Q** riprende tutto quello che c'è a bordo (le carte tornano nel mazzetto, bustine e box nel Deposito), se ci hai messo qualcosa per sbaglio.
 - Vendita manuale: quando **non hai più carte nel mazzetto, o il veicolo è pieno**, E diventa "Manda a vendere" → schermata di **conferma** con riepilogo e valore stimato → confermi. Il veicolo parte, vende tutto a un grossista e **l'incasso arriva subito**; torna dopo il tempo di viaggio, durante il quale non puoi caricarlo.
 - **Il viaggio si vede:** il veicolo va dritto fino alla strada e gira a destra; al ritorno passa davanti alla stradina, fa manovra e rientra in retromarcia dov'era. Il viaggio dura pochi secondi apposta, e un cartellino dice quanto manca.
-- A mano si fa partire **la sera**; di giorno parte solo in automatico, se hai la Centralina (§5.3).
+- A mano si carica e si fa partire **di giorno e di sera**; di giorno l'orologio intanto corre. Con la Centralina (§5.3) parte anche da solo.
 
 | Cosa vendi | Prezzo dal grossista | Spazio occupato |
 |---|---|---|
@@ -632,8 +632,8 @@ Un **guadagno in più**: rispetto a vendere tutto al grossista, +12–19% fino a
 A fine partita: 20 clienti × 2 carte × 10 minuti = **400 carte al giorno**. Con i Contatti all'ingrosso al massimo (+20%) il loro +30% vale meno: a fine partita il guadagno in più è circa +4–8%.
 
 **Riempire gli espositori.** Ognuno tiene **20 carte**; bustine e box vanno solo nello Scaffale sigillati, che ha **20 posti**: una bustina ne occupa uno, un box 5, come sul veicolo. I clienti pagano bustine e box al **prezzo in negozio** (il Riccone il doppio), senza il +30%: altrimenti venderle chiuse renderebbe più che aprirle.
-- **A mano, la sera:** E sull'espositore apre il tuo **mazzetto** (§7.4); clicchi quelle da esporre, oppure **"Riempi con le più care"**.
-- **Bustine e box, a mano la sera:** dallo Scaffale sigillati si prendono dal Deposito, dalla prima.
+- **A mano, di giorno e di sera:** E sull'espositore apre il tuo **mazzetto** (§7.4); clicchi quelle da esporre, oppure **"Riempi con le più care"**.
+- **Bustine e box, a mano, di giorno e di sera:** dallo Scaffale sigillati si prendono dal Deposito, dalla prima.
 - **In automatico:** l'uscita **Negozio** dello smistatore e l'**Alimentatore espositori** (§6.3, §6.4), che porta negli espositori le carte e, con lo Scaffale sigillati, anche le bustine.
 - Le carte non vendute restano esposte per il giorno dopo.
 
@@ -746,7 +746,7 @@ L'espansione si compra come potenziamento (§9.6); la stanza si allarga con un'a
 ### 6.2 Spacchettare a mano
 Al **banco da lavoro** apri le bustine del deposito. È lento ma divertente, ed è l'unico modo al livello 1 del retrobottega.
 
-**Quando:** di giorno e di sera, con le stesse regole, box compresi. Di giorno l'orologio continua a scorrere, e le carte aspettano nel vassoio: il **mazzetto** si prende solo di sera, ma quello che hai già in mano si può posare nel vassoio anche di giorno. Se la giornata finisce mentre sei seduto, continui ad aprire; se quella sera c'è l'asta illegale (§5.4) ti alzi da solo, e le carte già strappate sono nel vassoio.
+**Quando:** di giorno e di sera, con le stesse regole, box compresi. Di giorno l'orologio continua a scorrere, e le carte aspettano nel vassoio, da cui il **mazzetto** si prende quando vuoi (§7.4). Se la giornata finisce mentre sei seduto, continui ad aprire; se quella sera c'è l'asta illegale (§5.4) ti alzi da solo, e le carte già strappate sono nel vassoio.
 
 **Come si apre una bustina**
 1. **Lo strappo:** la bustina arriva davanti a te; trascini il mouse verso destra, la pellicola resiste per un attimo, poi cede e si strappa insieme al suono. Un clic secco fa lo strappo da solo.
@@ -1110,7 +1110,8 @@ I nomi della prima città sono scritti a mano. Nella tabella i chi sono sempre n
 
 **Mettere le carte a mano**
 - L'Album è un **librone su un leggio a muro**, accanto al banco da lavoro. Non occupa celle.
-- Dal vassoio del banco, da una Cassetta carte o dal cestino di una scrivania prendi in mano il **mazzetto** con **E**: tutte le carte insieme, senza limite. È lo stesso mazzetto che si usa per gli espositori (§5.4) e per il veicolo (§5.2). Le carte che avanzano si rimettono nel vassoio: di sera **E** le posa quando il vassoio è vuoto, di giorno sempre, anche se ci sono già carte, perché dal vassoio il mazzetto si prende solo di sera (§6.2).
+- Dal vassoio del banco, da una Cassetta carte o dal cestino di una scrivania prendi in mano il **mazzetto** con **E**: tutte le carte insieme, senza limite. È lo stesso mazzetto che si usa per gli espositori (§5.4) e per il veicolo (§5.2). Al vassoio, di giorno e di sera, **E** prende (le carte si aggiungono a quelle già in mano) e **F** posa tutto il mazzetto, anche sopra altre carte. Si posa solo lì, e non si divide.
+- **Il mazzetto in mano si vede:** una pila a sinistra, più spessa quando le carte sono di più, e sotto l'orologio un foglietto con quante sono e quante per rarità, dalla più rara, su due colonne: solo stelle e colore, senza nome, così resta piccolo. A mani vuote non c'è niente. Gli errori di stampa non li segnala (§7.2).
 - **E** sull'Album apre il libro: a sinistra la pagina del set, a destra la **griglia del mazzetto**, con le "NUOVA!" in cima e poi le altre dalla più preziosa. Passando il mouse su una carta se ne vede il valore e la carta compare **ingrandita** accanto alla griglia, sopra la pagina del set.
 - **Clic** su una carta: vola da sola al suo posto e il libro gira alla pagina giusta. **"Metti tutte le nuove"** mette in un colpo quelle con un numero mancante.
 - Doppioni e copie sono in grigio e non si possono mettere. **Un'errata** si vede con il suo errore (nome, Attacco/Difesa o illustrazione), e valore e ordine nella griglia ne tengono conto; è grigia solo se non può entrare, cioè se in quel posto c'è già un errore di stampa. L'etichetta "ERRORE DI STAMPA" compare comunque solo dopo averla messa.
@@ -1715,7 +1716,7 @@ Tutte le schermate (HUD, tablet, resoconto serale, menu, pausa, impostazioni) ha
 - **Numeri che cambiano:** il numero viene riscritto con un piccolo tremolio e accanto sale una scritta a mano ("+350 €" in verde, "−2.400 €" in rosso). Un acquisto mette un timbro rosso "COMPRATO" sulla riga; un record un timbro "RECORD!".
 - **Mai un'informazione solo col colore** (§10.2): le croci, le parole e i timbri dicono la stessa cosa del rosso e del verde.
 - **Caratteri:** tutti a licenza libera (SIL OFL) e inclusi nel gioco, con le lettere delle 6 lingue (§11): Patrick Hand per la scrittura a mano, tutta da `Cartoleria`; Courier Prime per lo scontrino; Barlow per le carte; Comic Neue, Pixelify Sans e Gelasio per le bustine. L'elenco è in `assets/fonts/README.md`.
-- **Disposizione dell'HUD:** il post-it con giorno, ora e soldi in alto a sinistra; in alto a destra la minimappa e sotto il foglietto dei richiami; tasche in basso al centro.
+- **Disposizione dell'HUD:** il post-it con giorno, ora e soldi in alto a sinistra; in alto a destra la minimappa e sotto il foglietto dei richiami; tasche in basso al centro; sotto l'orologio il foglietto del mazzetto, solo quando lo hai in mano (§7.4); se il Foglietto del primo giorno gli toglie il posto, sta accanto all'orologio.
 
 **Fase giorno**
 - Orologio della giornata e soldi (in alto)
@@ -2161,7 +2162,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Aspiratore a ritmo costante, con le bustine che ondeggiano senza ruotare; il rumore conta solo per chi ti ha in periferia (§3.8 A).
 - Vortice della granata che cambia col raggio: Tromba d'aria, Sciacquone, Buco nero (§3.8 B).
 - Dopo la granata decide il rumore: se qualcuno la sente, sirena e 7 s per uscire prima della saracinesca; se scappi il negozio resta aperto, se non ci riesci chiude fino a domani. Se nessuno la sente non succede niente. Granata silenziosa a 4 livelli (§3.8 B).
-- Giornata da 4 a 10 minuti (Sveglia presto); di giorno furti e, volendo, bustine al banco; tutto il resto la sera (§2, §3.2).
+- Giornata da 4 a 10 minuti (Sveglia presto); di giorno furti e, volendo, bustine al banco, espositori e veicolo a mano; tutto il resto la sera (§2, §3.2).
 - Scorte dei negozi finite, rifornite ogni mattina (§3.7).
 - 11 set per città da 120 carte, con più Segrete e Leggendarie nei set avanzati; il primo negozio che raggiunge un livello porta un set, il secondo l'altro (§7.1).
 - Set vecchi sul 20% degli scaffali, "Vecchie edizioni": un solo set al giorno per negozio, a caso (§7.1).
