@@ -3,7 +3,7 @@ extends Node
 ## `GameSettings` e qui si applicano al gioco (lingua, volumi dei bus audio, finestra, fps,
 ## qualità, scala dell'interfaccia). Campo visivo e mouse li legge il giocatore, che ascolta
 ## `changed`. La lingua di partenza è quella del sistema, se è tra quelle del gioco, altrimenti
-## l'inglese.
+## l'inglese; la qualità di partenza la sceglie la scheda video (`VideoCard`).
 
 ## È cambiata la voce `key`; `KEYS` se sono cambiati i tasti dei comandi.
 signal changed(key: String)
@@ -37,9 +37,16 @@ func _ready() -> void:
 	values.load(path)
 	if (values.get_value("language") as String).is_empty():
 		values.set_value("language", pick_language(OS.get_locale()))
+	fill_quality(values, VideoCard.quality_here())
 	for key: String in GameSettings.FIELDS:
 		_apply(key)
 	values.keys.apply()
+
+
+## Mette in `settings` la qualità `quality` se non ce n'è ancora una: quella nel file non si tocca.
+static func fill_quality(settings: GameSettings, quality: int) -> void:
+	if not settings.get_value("quality") in GameSettings.QUALITIES:
+		settings.set_value("quality", quality)
 
 
 ## I tasti dei comandi (§10.1); per cambiarli `rebind` e `reset_keys`.

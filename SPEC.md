@@ -1803,11 +1803,13 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 |---|---|
 | **Generale** | lingua (§11) |
 | **Audio** | volume generale, musica, effetti, voci |
-| **Video** | finestra / schermo intero, risoluzione, vsync, limite fps, qualità (bassa/media/alta), campo visivo 70–100 |
+| **Video** | finestra / schermo intero, risoluzione, vsync, limite fps, qualità (bassa/media/alta; al primo avvio la sceglie la scheda video, vedi sotto), campo visivo 70–100 |
 | **Controlli** | sensibilità del mouse, asse Y invertito, rimappatura (§10.1) |
 | **Accessibilità** | vedi sotto |
 
-**Dove stanno:** un solo file `user://settings.cfg`, una sezione per scheda. Valori di partenza: volumi 80% / 70% / 100% / 100%, finestra 1280 × 720, vsync acceso, fps senza limite, qualità alta, campo visivo 75°, sensibilità ×1, interfaccia 100%; la lingua è quella del sistema finché non la scegli. Un valore rovinato nel file torna al suo valore di partenza senza toccare gli altri. Nella sezione `keys` ci sono solo i comandi cambiati.
+**Dove stanno:** un solo file `user://settings.cfg`, una sezione per scheda. Valori di partenza: volumi 80% / 70% / 100% / 100%, finestra 1280 × 720, vsync acceso, fps senza limite, qualità scelta dalla scheda video, campo visivo 75°, sensibilità ×1, interfaccia 100%; la lingua è quella del sistema finché non la scegli. Un valore rovinato nel file torna al suo valore di partenza senza toccare gli altri. Nella sezione `keys` ci sono solo i comandi cambiati.
+
+**Qualità di partenza** (#230): finché nel file non ce n'è una, la decide `VideoCard` dal nome e dal tipo della scheda video. Bassa per le schede integrate e quelle deboli (GTX 1050, 1060, 1650, RX 580), Media per quelle medie e per le dedicate che non riconosce (GTX 1070, 1660, RTX 2060, 3050), Alta per quelle potenti (RTX 2070, 3060, RX 6600 in su). Misurato su una GTX 1050 con `tools/city_bench`: 21–30 fps in Alta, 28–42 in Media, 67–91 in Bassa, e il limite è la scheda video; le altre schede sono messe in fila a stima. Una qualità già scritta nel file non cambia mai da sola.
 
 **Mai solo colore** (regola fissa, non un'opzione): ogni informazione data da un colore ha anche una forma, così non serve una modalità per daltonici.
 - Rarità: le stelle sulla carta (§7.2), anche sulle carte piccole di nastri, espositori e smistatore.
