@@ -31,7 +31,8 @@ const FIELDS := {
 	"resolution": {"tab": "video", "default": "1280x720", "choices": RESOLUTIONS},
 	"vsync": {"tab": "video", "default": true},
 	"max_fps": {"tab": "video", "default": 0, "choices": FPS_LIMITS},
-	"quality": {"tab": "video", "default": 2, "choices": QUALITIES},
+	# -1: non ancora scelta, la decide `Settings` dalla scheda video (`VideoCard`).
+	"quality": {"tab": "video", "default": -1, "choices": QUALITIES},
 	"fov": {"tab": "video", "default": 75, "min": 70, "max": 100, "step": 1},
 	"mouse_sensitivity": {"tab": "controls", "default": 1.0, "min": 0.25, "max": 3.0, "step": 0.05},
 	"invert_y": {"tab": "controls", "default": false},
