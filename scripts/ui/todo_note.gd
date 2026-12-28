@@ -3,16 +3,16 @@ extends Control
 ## Il **Foglietto** in mano (SPEC §2.2): "Cose da fare per diventare ricco", scritto a penna,
 ## in basso a sinistra. Le cinque cose hanno ognuna il suo tasto (quello attuale, anche dopo
 ## la rimappatura) e si cancellano con una riga di penna quando le fai: le ascolta
-## dall'`EventBus` e le chiede al Run. Con J si abbassa e si riprende; mentre lo leggi si
-## cammina e il gioco non va in pausa. Finite tutte e cinque torna sulla Bacheca (`finished`)
-## e J non serve più.
+## dall'`EventBus` e le chiede al Run. Con J si abbassa e si riprende, e il tasto è scritto in
+## cima al foglio; mentre lo leggi si cammina e il gioco non va in pausa. Finite tutte e
+## cinque torna sulla Bacheca (`finished`) e J non serve più.
 
 ## Le cinque cose sono cancellate: il Foglietto è tornato appeso.
 signal finished
 
 ## Quanto ci mette a salire o scendere, e quanto ne resta in vista da abbassato.
 const SLIDE_SECONDS := 0.3
-const LOWERED_PEEK := 44.0
+const LOWERED_PEEK := 48.0
 const MARGIN := 28.0
 ## Quanto dura la riga di penna, e quanto si aspetta dopo l'ultima prima di riappenderlo.
 const STRIKE_SECONDS := 0.35
@@ -23,6 +23,8 @@ var run: Run
 var lowered := false
 
 var _sheet: PanelContainer
+## Il tasto che lo muove, in cima: resta in vista anche da abbassato.
+var _hint: Label
 var _title: Label
 var _lines: Array[Label] = []
 ## Quanto è avanti la riga di penna su ogni cosa, da 0 a 1.
@@ -81,6 +83,7 @@ func toggle() -> bool:
 	if not in_hand():
 		return false
 	lowered = not lowered
+	_hint.text = hint_text()
 	Audio.paper.sheet()
 	_slide_to(1.0 if lowered else 0.0)
 	return true
@@ -94,6 +97,11 @@ func is_crossed(task: FirstDay.Task) -> bool:
 ## Il testo della riga `task`, con il tasto: "Ruba una bustina [E]".
 func line_text(task: FirstDay.Task) -> String:
 	return "%s  [%s]" % [tr(FirstDay.TASK_KEYS[task]), InputKeys.label_for(FirstDay.TASK_ACTIONS[task])]
+
+
+## Il tasto che muove il Foglietto: "Abbassa [J]", o "Riprendi [J]" se è abbassato.
+func hint_text() -> String:
+	return "%s  [%s]" % [tr("NOTE_RAISE" if lowered else "NOTE_LOWER"), InputKeys.label_for("note")]
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -173,6 +181,7 @@ func _strike_to(value: float, task: FirstDay.Task) -> void:
 
 
 func _refresh() -> void:
+	_hint.text = hint_text()
 	_title.text = tr("NOTE_TITLE")
 	var first := run.first_day_here() if run != null else null
 	for task in FirstDay.Task.size():
@@ -191,6 +200,11 @@ func _build() -> void:
 	column.add_theme_constant_override("separation", 4)
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_sheet.add_child(column)
+	_hint = Cartoleria.ink_label(16)
+	_hint.name = "Hint"
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_hint.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	column.add_child(_hint)
 	_title = Cartoleria.ink_label(24)
 	_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	column.add_child(_title)

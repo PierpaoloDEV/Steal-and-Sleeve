@@ -99,7 +99,7 @@ Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sblocc
 
 **Inizio partita**
 - Si comincia nel retrobottega, davanti alla **Bacheca** appesa sopra il banco da lavoro, con il **Foglietto** attaccato sopra. Una breve animazione te lo fa staccare e prendere in mano.
-- È scritto a penna da te stesso ("Cose da fare per diventare ricco"). Con **J** lo abbassi e lo riprendi; mentre lo leggi puoi camminare e il gioco non va in pausa.
+- È scritto a penna da te stesso ("Cose da fare per diventare ricco"). Con **J** lo abbassi e lo riprendi, e il tasto è scritto in cima al foglio: "Abbassa [J]" quando è alzato, "Riprendi [J]" nel bordo che resta in vista quando è abbassato. Mentre lo leggi puoi camminare e il gioco non va in pausa.
 - Ci sono cinque cose, ognuna col suo tasto, che si cancellano con una riga di penna quando le fai:
   1. ruba una bustina;
   2. svuota le tasche nello Scivolo;
