@@ -146,6 +146,8 @@ func test_the_note_and_the_receipt_are_rewritten_when_a_key_changes() -> void:
 	assert_str(note._lines[0].text).contains("[E]")
 	Settings.rebind("interact", 0, "key:%d" % KEY_H)
 	assert_str(note._lines[0].text).contains("[H]")
+	Settings.rebind("note", 0, "key:%d" % KEY_L)
+	assert_str(note._hint.text).contains("[L]")
 	var receipt: DayReceipt = auto_free(DayReceipt.new())
 	add_child(receipt)
 	Settings.rebind("jump", 0, "key:%d" % KEY_K)

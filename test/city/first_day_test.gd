@@ -105,6 +105,22 @@ func test_j_lowers_and_raises_the_note() -> void:
 	assert_bool(note.lowered).is_false()
 
 
+func test_the_note_shows_the_key_that_moves_it() -> void:
+	await _load(Run.new_game(5))
+	await _wait_note_in_hand()
+	var note := _city.todo_note
+	assert_str(note._hint.text).is_equal("Abbassa  [J]")
+	await _press_note()
+	await await_millis(int(TodoNote.SLIDE_SECONDS * 1000) + 200)
+	assert_str(note._hint.text).is_equal("Riprendi  [J]")
+	# Abbassato, la scritta sta tutta nel bordo che resta in vista.
+	assert_float((note._hint.get_global_transform() * Rect2(Vector2.ZERO, note._hint.size)).end.y) \
+			.is_less(note.get_global_rect().end.y)
+	TranslationServer.set_locale("en")
+	await _frames(1)
+	assert_str(note._hint.text).is_equal("Pick up  [J]")
+
+
 func test_after_the_five_tasks_the_note_goes_back_on_the_board() -> void:
 	await _load(Run.new_game(5))
 	await _wait_note_in_hand()
