@@ -9,6 +9,7 @@ const COUNTER := "res://scenes/city/visual/counter.tscn"
 const SHELF := "res://scenes/city/visual/shelf.tscn"
 const SHELF_LONG := "res://scenes/city/visual/shelf_long.tscn"
 const GAME_TABLE := "res://scenes/city/visual/game_table.tscn"
+const PASSERBY := "res://scenes/npc/visual/passerby_model.tscn"
 const TABLE_PLAYER := "res://scenes/npc/visual/table_player.tscn"
 const PACK := "res://scenes/city/visual/pack.tscn"
 const MIRROR := "res://scenes/city/anti_theft_mirror.tscn"
@@ -57,6 +58,8 @@ const NAMED := {
 			"PackSpot6", "PackSpot7"],
 	SHELF_LONG: ["PackSpot0", "PackSpot7", "PackSpot8", "PackSpot15", "PackSpot16", "PackSpot23"],
 	GAME_TABLE: ["Seat0", "Seat1", "Seat2", "Seat3"],
+	PASSERBY: ["Model", "AnimationTree", "Head", "Model/armature/Skeleton3D/Hips/PocketR",
+			"Model/armature/Skeleton3D/Hips/PocketL"],
 	TABLE_PLAYER: ["Model", "AnimationTree", "Head", "HandL", "HandR", "FootL", "FootR", "Pocket",
 			"Model/armature/Skeleton3D/PhotoPose"],
 	PACK: ["Mesh"],

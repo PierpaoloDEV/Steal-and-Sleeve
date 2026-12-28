@@ -193,6 +193,7 @@ TODO_OPEN,Apri le bustine al banco da lavoro,Open the packs at the workbench,Abr
 TODO_SELL,Vendi le carte con il pickup,Sell the cards with the pickup,Vende las cartas con la camioneta,Vends les cartes avec le pick-up,Verkauf die Karten mit dem Pick-up,Venda as cartas com a picape
 TODO_UPGRADE,Compra il primo potenziamento,Buy your first upgrade,Compra tu primera mejora,Achète ta première amélioration,Kauf dein erstes Upgrade,Compre a primeira melhoria
 PICK_POCKET,Sfila la bustina dalla tasca,Pick the pocket,Birlar el sobre del bolsillo,Faire les poches,Päckchen aus der Tasche ziehen,Bater a carteira
+PICK_CARD,Sfila la carta dalla tasca,Pick the card from the pocket,Birlar la carta del bolsillo,Subtiliser la carte de la poche,Karte aus der Tasche ziehen,Surrupiar a carta do bolso
 STEAL_TABLE_PACK,Ruba la bustina dal tavolo,Steal the pack from the table,Robar el sobre de la mesa,Voler le booster sur la table,Booster vom Tisch klauen,Roubar o pacote da mesa
 STEAL_TABLE_CARD,Ruba la carta dal tavolo,Steal the card from the table,Robar la carta de la mesa,Voler la carte sur la table,Karte vom Tisch klauen,Roubar a carta da mesa
 STEAL_KEY,Ruba la chiave,Steal the key,Robar la llave,Voler la clé,Schlüssel klauen,Roubar a chave

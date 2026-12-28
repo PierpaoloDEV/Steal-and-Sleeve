@@ -125,6 +125,8 @@ var minimap: Minimap
 var your_shop: YourShop
 ## Corriere e droni che ti seguono per strada (§9.5.1).
 var couriers: StreetCouriers
+## Chi passa per strada, a volte con qualcosa che sporge dalla tasca (§3.9).
+var passersby: Passersby
 ## La Ferramenta Industriale (§6.3), di fronte al tuo negozio.
 var hardware: HardwareStore
 ## La domanda "Apri il negozio e inizia la giornata?", aperta quando giri il Cartello, o la
@@ -190,6 +192,7 @@ func setup(p_run: Run) -> void:
 	_build_todo_note()
 	_place_player()
 	_build_couriers()
+	_build_passersby()
 	_start_first_day()
 	_update_clerks()
 	_watch_day()
@@ -1292,6 +1295,14 @@ func _build_couriers() -> void:
 	couriers.name = "Couriers"
 	add_child(couriers)
 	couriers.setup(self)
+
+
+## I passanti sui marciapiedi della strada principale.
+func _build_passersby() -> void:
+	passersby = Passersby.new()
+	passersby.name = "Passersby"
+	add_child(passersby)
+	passersby.setup(self)
 
 
 ## La minimappa disegnata a mano, in alto a destra nell'HUD.

@@ -458,6 +458,15 @@ Esempio di fine partita: 20 ladri × 15 bustine/min × 10 min × 95% ≈ **2.850
 
 ---
 
+### 3.9 I passanti
+
+Per strada c'è gente: circa **8 passanti** di giorno, sui marciapiedi della strada principale. Si fermano davanti alle vetrine, attraversano in fondo alla strada, **entrano nei negozi e ne escono**; dentro i negozi non si vedono. Sono solo di scena: non comprano, non coprono la vista e non fermano il giocatore.
+- **1 su 4 ha qualcosa che sporge da una delle due tasche dietro**, destra o sinistra: 4 volte su 5 una **bustina**, 1 su 5 una **carta rara** con la cornice dorata (Rara 50%, Ultra rara 40%, Segreta 10%, come ai tavoli, §3.7). È del set nuovo di uno dei tuoi negozi in città, a caso.
+- **Si sfila da dietro, anche mentre cammina:** tieni premuto **"[E] Sfila la bustina dalla tasca"** (o "Sfila la carta dalla tasca") restandogli dietro al suo passo. Dura come ai tavoli, il doppio di un furto dallo scaffale; se resti indietro la barra si azzera. Quando si ferma a una vetrina è più facile. I Guanti calamita non ci arrivano da lontano.
+- **Nessuno ti becca:** in strada non ci sono richiami, e il passante non se ne accorge.
+- Bustina e carta prendono un posto in tasca, come quelle rubate ai tavoli: la carta dallo Scivolo va nel **vassoio**. Se non rientri in tempo le perdi. Vale anche per "Ruba una bustina" del Foglietto (§2.2).
+- **La sera** ce ne sono 3, con le tasche vuote: senza timer si potrebbe rubare all'infinito.
+
 ## 4. Stealth: commessi, controllori, telecamere
 
 ### 4.1 Coni visivi
@@ -1937,7 +1946,7 @@ Il timer della giornata, l'economia, la vendita (veicolo, Centralina, clienti, a
 - Lo **stato** si legge direttamente quando serve (il retrobottega a ogni fotogramma, interpolando tra un tick e l'altro).
 - I **fatti** partono come segnali sull'`EventBus` e li ascolta chi è interessato: Polaroid, Foglietto, sottotitoli, audio, HUD.
 
-**Cosa vive solo nelle scene:** commessi, controllori, telecamere, coni visivi e inseguimenti. Di giorno non si salva niente (§12.5), quindi non entrano nel `Run`: gli arrivano solo i risultati (bustine in tasca, richiami, negozio chiuso dalla granata). Anche i visitatori della Fiera (`FairCrowd`, §7.1) vivono solo nella scena, con un caso loro che non tocca quello del `Run`. La Banda è un timer dentro il tick; i ladri che si vedono recitano un furto già deciso, come i clienti.
+**Cosa vive solo nelle scene:** commessi, controllori, telecamere, coni visivi e inseguimenti. Di giorno non si salva niente (§12.5), quindi non entrano nel `Run`: gli arrivano solo i risultati (bustine in tasca, richiami, negozio chiuso dalla granata). Anche i visitatori della Fiera (`FairCrowd`, §7.1) e i passanti (`Passersby`, §3.9) vivono solo nella scena, con un caso loro che non tocca quello del `Run`. La Banda è un timer dentro il tick; i ladri che si vedono recitano un furto già deciso, come i clienti.
 
 **Pronto per un futuro coop (non nella prima versione):** con un solo `Run`, le azioni come unico modo di cambiarlo e la simulazione deterministica, chi ospita può tenere il `Run` e ricevere le azioni degli altri in rete. Andranno adattati gli NPC (comandati da chi ospita, attivi vicino a ogni giocatore) e decise le regole (pausa, giornata che ricomincia, soldi).
 
@@ -2061,6 +2070,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `player/visual/player_model.tscn` | il giocatore visto da fuori, nelle Polaroid: modello `player.glb` | gli stessi del commesso |
 | `npc/visual/customer_model.tscn` | un cliente del tuo negozio: `CustomerModel` accende una delle dodici persone, il Riccone o l'Influencer; oltre i 12 m passa alla versione leggera | gli stessi del commesso; sotto `Model/armature/Skeleton3D/`: `Looks/Cap`, `Looks/Beanie`, `Looks/TopHat` (il Riccone), `Looks/Shades` (l'Influencer), `Carry/Bag` la borsa dopo aver pagato |
 | `npc/visual/table_player.tscn` | chi gioca a carte ai tavoli dei negozi (§3.7): eredita `customer_model.tscn`, seduto, con le carte in mano | gli stessi del cliente; `HandL`, `HandR`, `FootL`, `FootR` dove vanno mani e piedi (`PhotoPose`); `Pocket` la base della bustina nella tasca dietro |
+| `npc/visual/passerby_model.tscn` | un passante della strada (§3.9): eredita `customer_model.tscn`, con due tasche dietro in fondo alla maglia (`back_pocket.glb`) che seguono il bacino | gli stessi del cliente; sotto `Model/armature/Skeleton3D/Hips/`: `PocketR`, `PocketL` la base di quello che sporge |
 | `npc/visual/hooded_model.tscn` | un incappucciato dell'asta illegale (§5.4): modello `hooded.glb`, faccia in ombra e occhi che brillano | gli stessi del commesso; `Bid` il prezzo sopra la testa; sotto `Model/armature/Skeleton3D/Hood/`: `Rim0`…`Rim2` il bordo colorato, uno per incappucciato |
 | `npc/visual/thief_model.tscn` | un ladro della Banda (§3.8 C): `ThiefModel` sceglie uno dei tre membri o il Capobanda | gli stessi del commesso |
 | `home/visual/auction_stand.tscn` | il piedistallo della carta all'asta, sul bancone | `Card` la carta, il cui materiale riceve l'immagine |
@@ -2183,6 +2193,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Errori di stampa di valore diverso: nome ×3, Attacco/Difesa ×5, illustrazione capovolta ×7; si vedono anche nel mazzetto dell'Album, ma l'etichetta compare solo a cose fatte (§7.2, §7.4).
 - Moltiplicatori dei set per livello del negozio (§7.1) e curva di bilanciamento verso la villa (§8.1).
 - Sbustatori comprati una volta, tutti uguali, nessuno stipendio; scala di velocità poi bracci meccanici (§6.5, §9.6).
+- Passanti in strada, 1 su 4 con una bustina o una carta che sporge: si sfila da dietro mentre camminano, nessuno ti becca, la sera hanno le tasche vuote (§3.9).
 - 3 richiami per qualunque negozio, in tutto e non per commesso; anche il controllore ne dà 1 alla volta (§4.3).
 - Nessuna confisca: chi ti prende non ti toglie mai le bustine in tasca o nel sacco; torna sullo scaffale solo l'oggetto rubato che hai in mano, box compreso (§4.3).
 - Controllore: guarda sempre, giro fisso per la giornata. Telecamere: fanno scattare l'allarme e il commesso ti insegue; se ti raggiunge è 1 richiamo, se esci prima niente (§4.4).
