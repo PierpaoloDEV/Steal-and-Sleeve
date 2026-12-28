@@ -100,7 +100,7 @@ func test_damaged_data_gives_no_run() -> void:
 	var optional := ["tray", "bundle", "album", "sleight_level", "fleet",
 			"vehicle_income_since_report", "sets_completed_since_report", "backroom_level",
 			"upgrades", "news_level", "held_items", "cart_paid", "supplies", "disguise_used_today",
-			"first_day", "parts", "layout", "sorter_memory",
+			"first_day", "pocket_cards", "parts", "layout", "sorter_memory",
 			"boxes", "key_shop", "deposit_boxes", "boxes_home_today", "your_shop",
 			"last_auction_day", "grenades_used_today", "gang", "bag_boxes", "couriers",
 			"cross_street_days", "stats", "prestige", "polaroids", "achievements"]

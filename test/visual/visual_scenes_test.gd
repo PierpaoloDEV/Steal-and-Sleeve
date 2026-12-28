@@ -361,17 +361,20 @@ func _collect_faces(node: Node, to_root: Transform3D, faces: PackedVector3Array)
 		_collect_faces(child, t, faces)
 
 
-## Il tavolo coi quattro posti attorno, voltati verso il centro, sta nell'ingombro che la griglia dei
+## Il tavolo coi quattro posti, ognuno voltato verso il suo avversario, sta nell'ingombro che la griglia dei
 ## percorsi tiene libero; chi gioca sta seduto, più basso di chi è in piedi.
 func test_game_table_and_its_players_fit_their_footprint() -> void:
 	var table := _instance(GAME_TABLE)
 	var half := GameTable.FOOTPRINT / 2.0
 	for i in ShopData.PLAYERS_PER_TABLE:
 		var seat := table.get_node("Seat%d" % i) as Marker3D
-		assert_vector(-seat.basis.z).is_equal_approx(-seat.position.normalized(), Vector3.ONE * EPS)
-		assert_float(seat.position.length() + GameTable.BODY_RADIUS).is_less(half)
+		var rival := table.get_node("Seat%d" % (i ^ 1)) as Marker3D
+		assert_vector(-seat.basis.z).is_equal_approx(seat.position.direction_to(rival.position), Vector3.ONE * EPS)
+		assert_float(absf(seat.position.x) + GameTable.BODY_RADIUS).is_less(half.x)
+		assert_float(absf(seat.position.z) + GameTable.BODY_RADIUS).is_less(half.y)
 	var box := _aabb(table)
-	assert_float(maxf(box.end.x, box.end.z)).is_less(half)
+	assert_float(box.end.x).is_less(half.x)
+	assert_float(box.end.z).is_less(half.y)
 	var player := _instance(TABLE_PLAYER)
 	var clerk := _instance(CLERK)
 	assert_float(_point(player, "Head").y).is_less(_point(clerk, "Head").y)

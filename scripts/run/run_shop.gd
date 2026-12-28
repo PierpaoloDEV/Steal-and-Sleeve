@@ -10,7 +10,8 @@ extends RefCounted
 ## ogni mattina (`old_set`), scelto dal Run.
 ## I box (§3.6) stanno in vetrinette chiuse finché oggi non le apri (`cabinet_open`); dov'è la
 ## chiave viene da `stock_seed`, come il loro contenuto. I box sono sempre del set nuovo.
-## Chi gioca ai tavoli (§3.7) ha in tasca una bustina del set nuovo, sua: non è della scorta.
+## Chi gioca ai tavoli (§3.7) ha una bustina del set nuovo, sua, in tasca o sul tavolo: non è della
+## scorta. Certe mattine a un tavolo uno dei mostri in campo è una carta rara, che si può rubare.
 
 ## I richiami sono sempre 3, qualunque sia il livello del negozio (§4.3).
 const MAX_STRIKES := 3
@@ -20,6 +21,11 @@ const NAMES: Array[String] = [
 	"Il Mazzo", "Carte & Co.", "Pianeta Carte", "Jolly Carte", "Il Collezionista",
 	"Mondo Figurine", "Carta Vincente", "Asso Pigliatutto", "Il Doppione", "Bottega delle Carte",
 ]
+## Quante mattine, a ogni tavolo, uno dei mostri in campo è una carta rara, e di che rarità è.
+const TABLE_CARD_CHANCE := 0.25
+const TABLE_CARD_ODDS: Array[float] = [0.0, 0.0, 0.5, 0.4, 0.1, 0.0]
+## Quante volte la bustina di chi gioca sta sul tavolo invece che in tasca.
+const ON_TABLE_CHANCE := 0.35
 ## La Fiera non è nella lista: il suo nome si traduce.
 const FAIR_NAME := "FAIR_NAME"
 
@@ -51,6 +57,8 @@ var _on_shelf := PackedByteArray()
 var _boxes := PackedByteArray()
 ## I giocatori ai tavoli che hanno ancora la bustina in tasca.
 var _seats := PackedByteArray()
+## I tavoli dove oggi nessuno ha ancora rubato la carta rara, anche se non c'era.
+var _table_cards := PackedByteArray()
 
 
 func _init(shop_data: ShopData, p_name := "", p_stock_seed := 0) -> void:
@@ -60,6 +68,7 @@ func _init(shop_data: ShopData, p_name := "", p_stock_seed := 0) -> void:
 	_on_shelf.resize(data.packs)
 	_boxes.resize(data.boxes)
 	_seats.resize(data.table_seats())
+	_table_cards.resize(data.table_spots.size())
 	restock(p_stock_seed)
 
 
@@ -177,21 +186,80 @@ func put_back_box(spot: int) -> void:
 		_boxes[spot] = 1
 
 
-## Quanti giocatori ai tavoli hanno ancora la bustina in tasca.
+## Quanti giocatori ai tavoli hanno ancora la loro bustina.
 func seat_packs() -> int:
 	return _seats.count(1)
 
 
-## Se il giocatore al posto `seat` dei tavoli ha ancora la bustina in tasca.
+## Se il giocatore al posto `seat` dei tavoli ha ancora la sua bustina.
 func has_seat_pack(seat: int) -> bool:
 	return seat >= 0 and seat < _seats.size() and _seats[seat] == 1
 
 
-## Toglie la bustina dalla tasca del giocatore `seat` e la restituisce, col contenuto deciso
+## Se stamattina il giocatore `seat` tiene la bustina sul tavolo invece che in tasca.
+func is_seat_pack_on_table(seat: int) -> bool:
+	return _roller("seat place", seat).randf() < ON_TABLE_CHANCE
+
+
+## Toglie la bustina al giocatore `seat` e la restituisce, col contenuto deciso
 ## stamattina. Chi chiama ha già controllato `has_seat_pack`.
 func take_seat_pack(seat: int) -> Pack:
 	_seats[seat] = 0
 	return Pack.new(card_set, hash([stock_seed, "seat", seat]))
+
+
+## La carta che il giocatore `seat` ha in campo stamattina: di solito una Comune o una Non comune, che
+## non interessa a nessuno; la carta rara del tavolo se tocca a lui.
+func monster_of(seat: int) -> Card:
+	@warning_ignore("integer_division")
+	var table := seat / ShopData.PLAYERS_PER_TABLE
+	if seat == rare_seat(table):
+		return _rare_card(table)
+	var dice := _roller("monster", seat)
+	return Card.new(card_set, dice.randi_range(0, card_set.first_index(CardSetData.Rarity.RARE) - 1))
+
+
+## Chi al tavolo `table` ha in campo la carta rara stamattina, anche se l'hanno già rubata; -1 se
+## oggi lì non ce n'è.
+func rare_seat(table: int) -> int:
+	if table < 0 or table >= _table_cards.size():
+		return -1
+	var dice := _roller("rare", table)
+	if dice.randf() >= TABLE_CARD_CHANCE:
+		return -1
+	return table * ShopData.PLAYERS_PER_TABLE + dice.randi_range(0, ShopData.PLAYERS_PER_TABLE - 1)
+
+
+## Se al tavolo `table` c'è ancora una carta rara da rubare.
+func has_table_card(table: int) -> bool:
+	return rare_seat(table) >= 0 and _table_cards[table] == 1
+
+
+## Quante carte rare ci sono ancora sui tavoli.
+func table_cards() -> int:
+	return range(_table_cards.size()).filter(has_table_card).size()
+
+
+## Toglie la carta rara dal tavolo `table` e la restituisce. Chi chiama ha già controllato
+## `has_table_card`.
+func take_table_card(table: int) -> Card:
+	_table_cards[table] = 0
+	return _rare_card(table)
+
+
+func _rare_card(table: int) -> Card:
+	var dice := _roller("rare card", table)
+	var rarity := Pack._roll_rarity(dice, TABLE_CARD_ODDS)
+	var card := Card.new(card_set, card_set.first_index(rarity) + dice.randi_range(0, card_set.rarity_count(rarity) - 1))
+	card.holo = dice.randf() < Pack.HOLO_CHANCE
+	return card
+
+
+## Il caso di stamattina per la cosa `what` numero `number`: sempre lo stesso fino a domani.
+func _roller(what: String, number: int) -> RandomNumberGenerator:
+	var dice := RandomNumberGenerator.new()
+	dice.seed = hash([stock_seed, what, number])
+	return dice
 
 
 ## In quale dei punti di `ShopData.key_spots` è nascosta oggi la chiave (§3.6); -1 se il negozio
@@ -217,6 +285,7 @@ func restock(p_stock_seed: int, p_old_set: CardSetData = null) -> void:
 	_on_shelf.fill(1)
 	_boxes.fill(1)
 	_seats.fill(1)
+	_table_cards.fill(1)
 	cabinet_open = false
 	grenaded = false
 
@@ -230,6 +299,7 @@ func level_up(new_data: ShopData, new_set: CardSetData, p_old_set: CardSetData) 
 	_on_shelf.resize(data.packs)
 	_boxes.resize(data.boxes)
 	_seats.resize(data.table_seats())
+	_table_cards.resize(data.table_spots.size())
 	restock(stock_seed, p_old_set)
 
 
@@ -249,6 +319,7 @@ func to_dict() -> Dictionary:
 		"on_shelf": "".join(Array(_on_shelf).map(func(b: int) -> String: return str(b))),
 		"boxes": "".join(Array(_boxes).map(func(b: int) -> String: return str(b))),
 		"seats": "".join(Array(_seats).map(func(b: int) -> String: return str(b))),
+		"table_cards": "".join(Array(_table_cards).map(func(b: int) -> String: return str(b))),
 		"cabinet_open": cabinet_open,
 		"grenaded": grenaded,
 		"stock_seed": str(stock_seed),
@@ -293,8 +364,13 @@ static func from_reader(saved: SaveReader) -> RunShop:
 	if saved.optional("boxes") != null:
 		_read_spots(saved, "boxes", shop._boxes)
 		shop.cabinet_open = saved.boolean("cabinet_open")
-	# I giocatori ai tavoli sono arrivati dopo: nei salvataggi di prima hanno tutti la loro bustina.
-	if saved.optional("seats") != null:
+	# I giocatori ai tavoli sono arrivati dopo: nei salvataggi di prima hanno tutti la loro bustina. Le
+	# carte rare sono arrivate coi tavoli ai livelli 4–6: senza di loro i posti di prima non tornano.
+	var with_cards := saved.optional("table_cards") != null
+	if with_cards:
+		_read_spots(saved, "table_cards", shop._table_cards)
+	var seats: Variant = saved.optional("seats")
+	if seats != null and (with_cards or str(seats).length() == shop._seats.size()):
 		_read_spots(saved, "seats", shop._seats)
 	# La Granata è arrivata dopo: nei salvataggi di prima non è stata lanciata.
 	if saved.optional("grenaded") != null:

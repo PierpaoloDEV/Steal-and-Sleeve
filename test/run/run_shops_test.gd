@@ -300,3 +300,42 @@ func test_pockets_at_the_tables() -> void:
 	assert_int(again.shop_at(shop).seat_packs()).is_equal(ShopData.PLAYERS_PER_TABLE)
 	here.restock(99)
 	assert_int(here.seat_packs()).is_equal(ShopData.PLAYERS_PER_TABLE)
+
+
+## La carta rara di un tavolo (§3.7) prende un posto in tasca, si salva, e dallo Scivolo va nel vassoio.
+func test_a_table_card_goes_from_the_pocket_to_the_tray() -> void:
+	var run := Run.new()
+	var shop := run.add_shop(ShopData.for_level(4))
+	var here := run.shop_at(shop)
+	var mornings := 0
+	for morning in 400:
+		here.restock(morning)
+		mornings += 1 if here.has_table_card(0) else 0
+	assert_int(mornings).is_between(60, 140)
+	var morning := 0
+	while here.rare_seat(0) < 0 or here.rare_seat(1) >= 0:
+		morning += 1
+		here.restock(morning)
+	var card := here.monster_of(here.rare_seat(0))
+	assert_int(card.rarity()).is_between(CardSetData.Rarity.RARE, CardSetData.Rarity.SECRET)
+	var room := run.room()
+	assert_bool(run.steal_table_card(shop, 1)).is_false()
+	assert_bool(run.steal_table_card(shop, 0)).is_true()
+	assert_bool(run.steal_table_card(shop, 0)).is_false()
+	assert_int(run.room()).is_equal(room - 1)
+
+	var saved := run.to_dict()
+	var again := Run.from_dict(JSON.parse_string(JSON.stringify(saved)))
+	assert_bool(again.shop_at(shop).has_table_card(0)).is_false()
+	assert_bool(again.pocket_cards[0].same_as(card)).is_true()
+	assert_bool(again.can_empty_pockets()).is_true()
+	assert_int(again.empty_pockets()).is_equal(1)
+	assert_array(again.pocket_cards).is_empty()
+	assert_bool(again.tray.back().same_as(card)).is_true()
+	# Un salvataggio di prima: niente carte rubate, e al livello 4 nessun posto ai tavoli.
+	saved.erase("pocket_cards")
+	saved.shops[shop].erase("table_cards")
+	saved.shops[shop]["seats"] = ""
+	again = Run.from_dict(JSON.parse_string(JSON.stringify(saved)))
+	assert_int(again.shop_at(shop).seat_packs()).is_equal(8)
+	assert_array(again.pocket_cards).is_empty()

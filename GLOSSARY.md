@@ -131,7 +131,7 @@ Lo scaffale di un **Negozio** con le **Bustine** di un solo **Set** più vecchio
 _Evita_: cestone, offerte, usato
 
 **Tavolo dei giocatori**:
-Il tavolo in mezzo ai **Negozi** più piccoli, con quattro persone che giocano a carte; ognuna ha in tasca una **Bustina** da sfilare.
+Il tavolo nei **Negozi** con quattro persone che si sfidano a carte in due duelli, uno contro uno; ognuna ha una **Bustina** da sfilare, in tasca o sul tavolo, e a volte una carta rara in campo.
 _Evita_: tavolo da gioco, clienti (che sono quelli del tuo negozio)
 
 **Lotto**:

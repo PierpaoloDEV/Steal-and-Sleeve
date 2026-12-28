@@ -18,7 +18,7 @@ extends Node3D
 ## sospettoso avvisa il controllore più vicino, una telecamera che ti riprende mentre rubi fa partire
 ## l'allarme e il commesso più vicino ti corre incontro. Il **Megastore** ha due piani: metà scaffali
 ## per piano, una griglia dei percorsi per piano e le scale in mezzo (`ShopData.stairs`).
-## Dove gli scaffali lasciano vuoto il centro ci sono i **tavoli** con chi gioca a carte (§3.7, `GameTable`).
+## Dove gli scaffali lasciano posto ci sono i **tavoli** con chi si sfida a carte (§3.7, `GameTable`).
 ## L'aspetto sta nelle scene visive (§12.6): dentro e facciata indicate da `ShopData`, bancone,
 ## scaffale, bustina, specchio e targa delle Vecchie edizioni. Porta, posti delle bustine e del commesso si trovano coi loro
 ## `Marker3D`; qui restano solo le misure che servono alle regole (ingombri e disposizione). I mobili
@@ -126,7 +126,7 @@ var grenade: ShopGrenade
 var thieves: ShopThieves
 ## La radio, col brano del livello.
 var radio: ShopRadio
-## I tavoli con chi gioca a carte (§3.7); vuoto se il centro è degli scaffali.
+## I tavoli con chi si sfida a carte (§3.7).
 var tables: Array[GameTable] = []
 
 var _packs: Array[StaticBody3D] = []
@@ -627,14 +627,11 @@ static func _furniture_of(shop_data: ShopData) -> Array[Transform3D]:
 	return out
 
 
-## Dove vanno i tavoli dei giocatori (§3.7), al piano terra: in fila al centro, distribuiti tra gli
-## scaffali di fondo e il bancone.
+## Dove vanno i tavoli dei giocatori (§3.7), al piano terra.
 static func table_transforms(shop_data: ShopData) -> Array[Transform3D]:
 	var out: Array[Transform3D] = []
-	var back := -shop_data.size.y / 2.0 + SHELF_DEPTH
-	var front := counter_position(shop_data).z - COUNTER_SIZE.z / 2.0
-	for i in shop_data.tables:
-		out.append(Transform3D(Basis.IDENTITY, Vector3(0, 0, lerpf(back, front, (i + 0.5) / shop_data.tables))))
+	for spot in shop_data.table_spots:
+		out.append(Transform3D(Basis.IDENTITY, Vector3(spot.x, 0, spot.y)))
 	return out
 
 
@@ -662,7 +659,7 @@ func _run_state() -> Array:
 			run.can_disguise(index), run.day, run.key_shop, run.boxes.size(), run.hands_used(),
 			run.shop_at(index).stock_seed,
 			run.has_to_pay(index), run.can_ask_box(index), boxes.state(),
-			run.shop_at(index).seat_packs()]
+			run.shop_at(index).seat_packs(), run.shop_at(index).table_cards()]
 
 
 ## Se la porta va tenuta chiusa per te: cacciato (§4.2), o a negozi chiusi (§3.2). Chi è
@@ -1220,7 +1217,7 @@ func _build_grid(shelves: Array[Transform3D], level: int) -> AStarGrid2D:
 		obstacles.append(_footprint(Transform3D(Basis.IDENTITY, counter_position(data)),
 				Vector2(COUNTER_SIZE.x, COUNTER_SIZE.z)))
 		for t in table_transforms(data):
-			obstacles.append(_footprint(t, Vector2.ONE * GameTable.FOOTPRINT))
+			obstacles.append(_footprint(t, GameTable.FOOTPRINT))
 	if data.floors > 1:
 		obstacles.append(data.stairs)
 	var half := data.size / 2.0

@@ -10,7 +10,7 @@ extends Resource
 ## - **I box** (§3.6): quanti ce ne sono nelle vetrinette chiuse e i punti dove può essere
 ##   nascosta la chiave, uno a caso ogni mattina.
 ## - **Chi sorveglia** (§4.4): commessi, controllori e telecamere.
-## - **I tavoli dei giocatori** (§3.7) stanno solo dove gli scaffali lasciano vuoto il centro.
+## - **I tavoli dei giocatori** (§3.7) ci sono a ogni livello, dove gli scaffali lasciano posto.
 ## - **Il Megastore** (livello 6) ha due piani di scaffali e le scale.
 ## - **La Fiera** (`fair.tres`, §7.1) è un negozio come gli altri nei dati, ma non è uno dei livelli.
 
@@ -52,9 +52,9 @@ const CAMERAS_BY_LEVEL := {4: 2, 5: 3, 6: 6}
 ## Il vano delle scale tra i due piani, visto da sopra (x e z dal centro del pavimento): si sale
 ## verso -Z. Vuoto con un piano solo.
 @export var stairs := Rect2()
-## I tavoli con le persone che giocano a carte, in mezzo al negozio: solo dove non ci sono isole di
-## scaffali (lo controlla un test).
-@export var tables := 0
+## Dove stanno i tavoli con le persone che si sfidano a carte, al piano terra (x e z dal centro del
+## pavimento): lontani da scaffali, bancone e scale (lo controlla un test).
+@export var table_spots := PackedVector2Array()
 ## Bustine sugli scaffali alla mattina.
 @export var packs := 40
 ## Box nella vetrinetta alla mattina.
@@ -101,7 +101,7 @@ func cabinet_count() -> int:
 
 ## Quante persone giocano ai tavoli.
 func table_seats() -> int:
-	return tables * PLAYERS_PER_TABLE
+	return table_spots.size() * PLAYERS_PER_TABLE
 
 
 ## Quanto costa un box al bancone a prezzo pieno, in centesimi (§7.1).

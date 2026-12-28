@@ -1,6 +1,7 @@
-"""Il tavolo dei giocatori in mezzo ai negozi (#154): tondo, su un piede solo, col tappetino da
-gioco, e quattro sgabelli bassi attorno. Le carte e i giocatori li mette la scena
-(`scenes/city/visual/game_table.tscn`). La collisione è quella del tavolo; ogni giocatore ha la sua.
+"""Il tavolo dei duelli in mezzo ai negozi (#154, #167): lungo, con due duelli affiancati, uno contro
+uno. Davanti a ognuno il tappetino col posto del mostro (la carta la mette `GameTable`), il mazzo a
+destra, gli scarti, una carta coperta e il dado dei punti vita; quattro sgabelli bassi. I giocatori
+li mette la scena (`scenes/city/visual/game_table.tscn`). La collisione è quella del tavolo.
 Lancio: blender -b -P blender/models/game_table.py
 """
 
@@ -13,9 +14,12 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import pipeline  # noqa: E402
 
 TOP = 0.66  # altezza del piano
-RADIUS = 0.58
+WIDTH, DEPTH = 2.0, 1.0
 SEAT = 0.34  # altezza degli sgabelli
-SEAT_AT = 0.9  # distanza degli sgabelli dal centro
+SEAT_AT = 0.9  # distanza degli sgabelli dalla mezzeria
+DUEL_AT = 0.42  # distanza di ogni duello dal centro
+CARD = (0.1, 0.14)
+MAT_TOP = TOP + 0.006
 
 pipeline.empty_scene()
 
@@ -37,40 +41,50 @@ def disc(radius, low, high, bevel, mat, center=(0, 0), segments=32, steps=3):
 
 
 parts = [
-    disc(RADIUS, TOP - 0.05, TOP, 0.02, "wood_dark", segments=36),
-    disc(RADIUS - 0.07, TOP - 0.01, TOP + 0.006, 0.004, "fabric_shop", segments=36, steps=2),
-    disc(0.07, 0.05, TOP - 0.04, 0.01, "wood_dark", segments=16),
-    disc(0.3, 0.0, 0.06, 0.025, "wood_dark", segments=28),
+    pipeline.rbox((WIDTH, DEPTH, 0.05), (0, 0, TOP - 0.025), 0.02, "wood_dark", 2),
+    pipeline.rbox((WIDTH - 0.4, 0.05, 0.08), (0, 0, 0.2), 0.015, "wood_dark", 2),
 ]
-for i in range(4):
-    a = math.pi / 2 * i
-    at = (math.sin(a) * SEAT_AT, -math.cos(a) * SEAT_AT)
-    parts.append(disc(0.2, SEAT - 0.07, SEAT, 0.03, "plastic_shop", at, 16, 2))
-    parts.append(disc(0.035, 0.03, SEAT - 0.06, 0.005, "metal_steel", at, 8, 2))
-    parts.append(disc(0.17, 0.0, 0.035, 0.015, "metal_steel", at, 16, 2))
-
-# Le carte: il mazzo, gli scarti e quelle giocate davanti a ognuno.
-CARD = (0.075, 0.105)
-FACES = ("plastic_sky", "plastic_orange", "plastic_leaf", "plastic_pink")
+for x in (-0.8, 0.8):
+    parts.append(pipeline.rbox((0.07, 0.6, TOP - 0.08), (x, 0, (TOP - 0.04) / 2 + 0.01), 0.02, "wood_dark", 2))
+    parts.append(pipeline.rbox((0.12, 0.8, 0.05), (x, 0, 0.025), 0.02, "wood_dark", 2))
 
 
-def card(x, y, turn, face, height=0.004, z=TOP + 0.006):
-    parts.append(pipeline.rbox((CARD[0], CARD[1], height), (x, y, z + height / 2), 0, "paper_white", rot=(0, 0, turn)))
-    parts.append(pipeline.rbox((CARD[0] - 0.014, CARD[1] - 0.014, 0.002), (x, y, z + height + 0.0005), 0, face,
-                               rot=(0, 0, turn)))
+def player(side, front, mat):
+    """Il posto di un giocatore: `side` il duello (-1 o 1), `front` da che lato siede (1 = -Y).
+    Le misure sono viste da lui: `x` alla sua destra, `y` da lui verso la mezzeria."""
+    turn = 0 if front > 0 else 180
+
+    def at(x, y, z):
+        return (side * DUEL_AT + front * x, front * (y - SEAT_AT), z)
+
+    def flat(size, x, y, z, material, bevel=0, spin=0):
+        parts.append(pipeline.rbox(size, at(x, y, z + size[2] / 2), bevel, material, 1, rot=(0, 0, turn + spin)))
+
+    def card(x, y, material, height=0.003, spin=0):
+        flat((CARD[0], CARD[1], height), x, y, MAT_TOP, "paper_white", 0, spin)
+        flat((CARD[0] - 0.016, CARD[1] - 0.016, 0.001), x, y, MAT_TOP + height, material, 0, spin)
+
+    flat((0.68, 0.37, 0.006), 0, 0.69, TOP, mat, 0)
+    # Il posto del mostro: una cornice chiara attorno alla carta.
+    flat((0.156, 0.206, 0.001), 0, 0.69, MAT_TOP, "paper_cream")
+    flat((0.14, 0.19, 0.001), 0, 0.69, MAT_TOP + 0.001, mat)
+    card(0.26, 0.6, "plastic_purple", 0.045)
+    card(0.26, 0.775, "plastic_grey", 0.012, -7)
+    card(-0.25, 0.6, "plastic_purple", spin=4)
+    flat((0.032, 0.032, 0.032), -0.25, 0.79, MAT_TOP, "plastic_red", 0.005, 20)
+
+    x, y, _ = at(0, 0, 0)
+    parts.append(disc(0.2, SEAT - 0.07, SEAT, 0.03, "plastic_shop", (x, y), 16, 2))
+    parts.append(disc(0.035, 0.03, SEAT - 0.06, 0.005, "metal_steel", (x, y), 8, 1))
+    parts.append(disc(0.17, 0.0, 0.035, 0.015, "metal_steel", (x, y), 16, 1))
 
 
-card(-0.07, 0.02, 8, "plastic_purple", 0.04)
-card(0.06, 0.0, -14, "plastic_red", 0.012)
-for i in range(4):
-    a = math.pi / 2 * i
-    for k in range(2):
-        side, ahead = (k - 0.5) * 0.12, 0.27
-        card(math.sin(a) * ahead + math.cos(a) * side, -math.cos(a) * ahead + math.sin(a) * side,
-             math.degrees(a) + (k * 9 - 5), FACES[(i + k * 2) % 4])
+for side in (-1, 1):
+    player(side, 1, "fabric_shop")
+    player(side, -1, "fabric_navy")
 
 table = pipeline.join(parts, "game_table")
-pipeline.box_object("game_table_hitbox-colonly", (1.0, 1.0, TOP), (0, 0, 0), "plastic_dark", parent=table)
+pipeline.box_object("game_table_hitbox-colonly", (WIDTH, DEPTH, TOP), (0, 0, 0), "plastic_dark", parent=table)
 pipeline.export(
     pipeline.path("assets", "models", "game_table.glb"),
     pipeline.path("blender", "models", "game_table.blend"),
