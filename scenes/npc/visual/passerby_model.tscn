@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/npc/visual/customer_model.tscn" id="1_customer"]
+[ext_resource type="PackedScene" path="res://assets/models/back_pocket.glb" id="2_pocket"]
+
+[node name="PasserbyModel" instance=ExtResource("1_customer")]
+editor_description = "Un passante della strada (SPEC §3.9), guarda verso -Z: il cliente con due tasche dietro, in fondo alla maglia (sui pantaloni non si vedrebbero), che seguono il bacino. PocketR e PocketL sono la base di quello che sporge."
+
+[node name="Hips" type="BoneAttachment3D" parent="Model/armature/Skeleton3D"]
+bone_name = "hips"
+bone_idx = 1
+
+[node name="PatchR" parent="Model/armature/Skeleton3D/Hips" instance=ExtResource("2_pocket")]
+transform = Transform3D(-0.9397, -0.0119, -0.3418, 0.0000, 0.9994, -0.0349, 0.3420, -0.0328, -0.9391, -0.1080, 0.0426, -0.2340)
+
+[node name="PocketR" type="Marker3D" parent="Model/armature/Skeleton3D/Hips"]
+editor_description = "La base della bustina o della carta che sporge da questa tasca; +Z è la schiena."
+transform = Transform3D(-0.9397, -0.0594, -0.3368, 0.0000, 0.9848, -0.1736, 0.3420, -0.1632, -0.9254, -0.1120, 0.1026, -0.2450)
+
+[node name="PatchL" parent="Model/armature/Skeleton3D/Hips" instance=ExtResource("2_pocket")]
+transform = Transform3D(-0.9397, 0.0119, 0.3418, 0.0000, 0.9994, -0.0349, -0.3420, -0.0328, -0.9391, 0.1080, 0.0426, -0.2340)
+
+[node name="PocketL" type="Marker3D" parent="Model/armature/Skeleton3D/Hips"]
+editor_description = "La base della bustina o della carta che sporge da questa tasca; +Z è la schiena."
+transform = Transform3D(-0.9397, 0.0594, 0.3368, 0.0000, 0.9848, -0.1736, -0.3420, -0.1632, -0.9254, 0.1120, 0.1026, -0.2450)
+
+[editable path="Model"]

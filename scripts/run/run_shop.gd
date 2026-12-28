@@ -248,9 +248,13 @@ func take_table_card(table: int) -> Card:
 
 
 func _rare_card(table: int) -> Card:
-	var dice := _roller("rare card", table)
+	return rare_card(card_set, _roller("rare card", table))
+
+
+## Una carta rara di `from_set` a caso, come quelle dei tavoli (§3.7) e dei passanti (§3.9).
+static func rare_card(from_set: CardSetData, dice: RandomNumberGenerator) -> Card:
 	var rarity := Pack._roll_rarity(dice, TABLE_CARD_ODDS)
-	var card := Card.new(card_set, card_set.first_index(rarity) + dice.randi_range(0, card_set.rarity_count(rarity) - 1))
+	var card := Card.new(from_set, from_set.first_index(rarity) + dice.randi_range(0, from_set.rarity_count(rarity) - 1))
 	card.holo = dice.randf() < Pack.HOLO_CHANCE
 	return card
 

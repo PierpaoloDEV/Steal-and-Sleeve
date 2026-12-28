@@ -301,6 +301,10 @@ Il gemello del **Veicolo di vendita**, sempre uguale al primo: uno può partire 
 Il calo di prezzo che il grossista applica alle **Carte** uguali vendute nello stesso giorno; si azzera ogni mattina.
 _Evita_: inflazione, svalutazione, domanda (che è l'oscillazione giornaliera del prezzo)
 
+**Passante**:
+Un personaggio che cammina sui marciapiedi della strada; a volte ha una bustina o una carta che sporge dalla tasca, e gliela si può sfilare senza essere beccati.
+_Evita_: pedone, **Cliente** (che compra nel **Tuo negozio**)
+
 **Cliente**:
 Un personaggio che entra nel **Tuo negozio** durante la **Giornata** e compra a caso dagli **Espositori**, pagando più del grossista.
 _Evita_: compratore, acquirente

@@ -1458,6 +1458,27 @@ func steal_table_card(shop: int, table: int) -> bool:
 	return true
 
 
+# --- i passanti (§3.9) --------------------------------------------------------------------
+
+## Se si può sfilare adesso a un passante quello che gli sporge dalla tasca: finché non è sera, con le
+## mani libere e un posto in tasca. Per strada non sorveglia nessuno.
+func can_rob_passerby() -> bool:
+	return not is_evening() and hands_free() and not pockets_full()
+
+
+## Quello che sporgeva dalla tasca di un passante va in tasca a te. False, senza cambiare niente,
+## se non si può.
+func rob_passerby(loot: StreetLoot) -> bool:
+	if loot == null or not can_rob_passerby():
+		return false
+	if loot.card != null:
+		pocket_cards.append(loot.card)
+	else:
+		pockets.append(loot.pack)
+		stats.packs_stolen += 1
+	return true
+
+
 # --- l'Aspiratore (§3.8 A) ----------------------------------------------------------------
 
 ## Se nel negozio `shop` si può tenere acceso l'Aspiratore adesso: ce l'hai, il negozio è aperto per

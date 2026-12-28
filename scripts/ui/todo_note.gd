@@ -53,6 +53,7 @@ func setup(p_run: Run) -> void:
 			_refresh())
 	EventBus.pack_stolen.connect(_did.bind(FirstDay.Task.STEAL).unbind(2))
 	EventBus.pocket_picked.connect(_did.bind(FirstDay.Task.STEAL).unbind(2))
+	EventBus.passerby_robbed.connect(_did.bind(FirstDay.Task.STEAL))
 	EventBus.pockets_emptied.connect(_did.bind(FirstDay.Task.CHUTE).unbind(1))
 	EventBus.packs_opened.connect(_did.bind(FirstDay.Task.OPEN).unbind(1))
 	EventBus.vehicle_sold.connect(_did.bind(FirstDay.Task.SELL).unbind(1))

@@ -33,7 +33,7 @@ var _dice := RandomNumberGenerator.new()
 ## La persona `index` di `CustomerModel.PEOPLE`, ferma in `at` per `seconds`.
 func setup(index: int, at: Transform3D, seconds: float, dice_seed: int) -> void:
 	_dice.seed = dice_seed
-	model = MODEL_SCENE.instantiate()
+	model = _model_scene().instantiate()
 	model.name = "Model"
 	model.set_person(index)
 	model.keep_only_person()
@@ -47,6 +47,11 @@ func setup(index: int, at: Transform3D, seconds: float, dice_seed: int) -> void:
 	position = at.origin
 	rotation.y = at.basis.get_euler().y
 	_wait = seconds
+
+
+## La scena del modello: i passanti della strada ne hanno una con la tasca.
+func _model_scene() -> PackedScene:
+	return MODEL_SCENE
 
 
 ## Si incammina lungo `path` verso `to`, dove resterà a guardare per `seconds`.
