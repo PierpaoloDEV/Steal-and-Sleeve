@@ -9,11 +9,11 @@ extends Control
 ##   la **frase buffa** delle Segrete e Leggendarie della prima città. Un set completo ha il
 ##   timbro dorato **"COMPLETO"**.
 ## - **A destra la griglia del mazzetto:** prima le "NUOVA!", poi le altre dalla più preziosa;
-##   passando il mouse se ne legge il valore. Doppioni e copie sono grigi e non entrano;
-##   un'errata di una carta che hai già è grigia anche lei e mostrata senza l'errore, ma
-##   cliccandola entra (§7.4). Un clic manda la carta al suo posto: il libro gira alla pagina
-##   giusta e la carta ci vola. **"Metti tutte le nuove"** mette in un colpo quelle col numero
-##   mancante.
+##   passando il mouse se ne legge il valore e la si vede ingrandita sopra la pagina del set.
+##   Un'errata si vede col suo errore e vale di conseguenza, ma nessuna scritta lo dice (§7.4).
+##   Doppioni e copie sono grigi e non entrano. Un clic manda la carta al suo posto: il libro
+##   gira alla pagina giusta e la carta ci vola. **"Metti tutte le nuove"** mette in un colpo
+##   quelle col numero mancante.
 ## Le carte entrano chiedendolo al Run (`Run.put_in_album`); il fatto si dice sull'EventBus
 ## (`card_put_in_album`, `set_completed`). **E** o **Esc** chiudono il libro.
 
@@ -28,6 +28,9 @@ const SLOT_COLUMNS := 15
 const SLOT_WIDTH := 36.0
 const BUNDLE_COLUMNS := 7
 const BUNDLE_WIDTH := 64.0
+## La carta ingrandita passando il mouse sul mazzetto: quanto è larga e quanto sta staccata.
+const ZOOM_WIDTH := 300.0
+const ZOOM_MARGIN := 16.0
 const FLY_SECONDS := 0.35
 const GOLD := Color(0.83, 0.62, 0.16)
 
@@ -56,6 +59,9 @@ var _browse_label: Label
 var _bundle_title: Label
 var _bundle_grid: GridContainer
 var _hover: Label
+var _zoom: TextureRect
+## La carta ingrandita; null se nessuna.
+var _zoomed: Card
 var _put_all: Button
 var _flyers: Control
 var _book_panel: PanelContainer
@@ -99,6 +105,7 @@ func close() -> void:
 	if not visible:
 		return
 	visible = false
+	_unhover()
 	Audio.paper.sheet()
 	for flyer in _flyers.get_children():
 		flyer.queue_free()
@@ -136,9 +143,9 @@ func bundle_shown() -> Array[Card]:
 	return _shown_bundle.duplicate()
 
 
-## Se nella griglia `card` è grigia: un doppione, una copia, o un'errata di una carta che hai.
+## Se nella griglia `card` è grigia, perché non può entrare: un doppione o una copia.
 func is_grey(card: Card) -> bool:
-	return not run.album.looks_addable(card)
+	return not run.album.can_add(card)
 
 
 ## Se sulla griglia `card` ha la scritta "NUOVA!".
@@ -146,9 +153,14 @@ func is_new(card: Card) -> bool:
 	return not card.is_copy and run.album.is_missing(card)
 
 
-## Il valore che la griglia mostra per `card`: senza l'errore di stampa, così non lo svela.
+## Il valore che la griglia mostra per `card`, errore di stampa compreso.
 func shown_value(card: Card) -> int:
-	return run.market.price(Album.apparent(card))
+	return run.market.price(card)
+
+
+## La carta del mazzetto ingrandita sotto il mouse; null se nessuna.
+func zoomed() -> Card:
+	return _zoomed
 
 
 ## Clic su una carta del mazzetto: se porta qualcosa che manca, il libro gira alla sua pagina
@@ -300,7 +312,7 @@ func _refresh_bundle() -> void:
 	_bundle_title.text = tr("ALBUM_BUNDLE") % _shown_bundle.size() if not _shown_bundle.is_empty() \
 			else tr("ALBUM_EMPTY_BUNDLE")
 	_put_all.disabled = run.album.new_cards(run.bundle).is_empty()
-	_hover.text = ""
+	_unhover()
 
 
 func _refresh_detail() -> void:
@@ -373,6 +385,8 @@ func _on_art_ready(key: String) -> void:
 	var card := detail_card()
 	if card != null and card.art_key() == key:
 		_detail_art.texture = CardArt.big_texture(card)
+	if _zoomed != null and _zoomed.art_key() == key:
+		_zoom.texture = CardArt.big_texture(_zoomed)
 
 
 # --- costruzione ------------------------------------------------------------------------
@@ -411,6 +425,13 @@ func _build() -> void:
 	_flyers.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_flyers.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_flyers)
+	_zoom = TextureRect.new()
+	_zoom.name = "Zoom"
+	_zoom.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_zoom.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_zoom.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_zoom.visible = false
+	add_child(_zoom)
 
 
 func _page_panel(page_name: String) -> PanelContainer:
@@ -579,8 +600,7 @@ func _make_bundle_cell(card: Card) -> Control:
 	thumb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cell.add_child(thumb)
-	# L'errata si mostra senza l'errore: la griglia non la svela (§7.4).
-	_paint(thumb, Album.apparent(card), grey)
+	_paint(thumb, card, grey)
 	var mark := _holo_mark()
 	mark.visible = card.holo
 	cell.add_child(mark)
@@ -593,10 +613,10 @@ func _make_bundle_cell(card: Card) -> Control:
 		badge.add_theme_color_override("font_outline_color", Color.WHITE)
 		badge.add_theme_constant_override("outline_size", 5)
 		cell.add_child(badge)
-	cell.mouse_entered.connect(func() -> void:
-		_hover.text = "%s  %s" % [CardFace.stars_text(Album.apparent(card).rarity()),
-				tr("ALBUM_VALUE") % MoneyText.text(shown_value(card))])
-	cell.mouse_exited.connect(func() -> void: _hover.text = "")
+	cell.mouse_entered.connect(_hover_card.bind(card))
+	cell.mouse_exited.connect(func() -> void:
+		if _zoomed == card:
+			_unhover())
 	cell.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed \
 				and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
@@ -620,6 +640,32 @@ func _small_button(text: String) -> Button:
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.custom_minimum_size = Vector2(36, 0)
 	return button
+
+
+# --- la carta sotto il mouse ------------------------------------------------------------
+
+## Il mouse è su `card` nella griglia: se ne legge il valore e la si vede ingrandita accanto
+## alla griglia, sopra la pagina del set, così non copre le altre carte del mazzetto.
+func _hover_card(card: Card) -> void:
+	_hover.text = "%s  %s" % [CardFace.stars_text(card.rarity()),
+			tr("ALBUM_VALUE") % MoneyText.text(shown_value(card))]
+	_zoomed = card
+	_zoom.texture = CardArt.big_texture(card)
+	var cell := _cell_rect(card)
+	var grid_left := (_bundle_grid.get_parent() as Control).get_global_rect().position.x
+	var room := Vector2(grid_left, size.y) - Vector2.ONE * ZOOM_MARGIN * 2.0
+	var width := maxf(minf(ZOOM_WIDTH, minf(room.x, room.y / CARD_RATIO)), 0.0)
+	_zoom.size = Vector2(width, width * CARD_RATIO)
+	_zoom.position = Vector2(grid_left - ZOOM_MARGIN - width,
+			clampf(cell.get_center().y - _zoom.size.y / 2.0, ZOOM_MARGIN,
+					maxf(size.y - _zoom.size.y - ZOOM_MARGIN, ZOOM_MARGIN)))
+	_zoom.visible = true
+
+
+func _unhover() -> void:
+	_hover.text = ""
+	_zoomed = null
+	_zoom.visible = false
 
 
 # --- piccoli movimenti ------------------------------------------------------------------

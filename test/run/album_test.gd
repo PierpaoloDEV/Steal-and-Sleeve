@@ -97,11 +97,6 @@ func test_a_misprint_of_a_number_you_have_is_not_new_but_still_goes_in() -> void
 	album.add(_card(5))
 	var misprint := _card(5, false, false, Card.Misprint.NAME)
 	assert_bool(album.is_missing(misprint)).is_false()
-	# Nella griglia è grigia come un doppione e mostrata senza l'errore…
-	assert_bool(album.looks_addable(misprint)).is_false()
-	assert_int(Album.apparent(misprint).misprint).is_equal(Card.Misprint.NONE)
-	assert_float(Market.base_price(Album.apparent(misprint))).is_equal(Market.base_price(_card(5)))
-	# …ma cliccandola entra.
 	assert_bool(album.add(misprint)).is_true()
 
 
@@ -112,11 +107,12 @@ func test_the_bundle_grid_puts_new_cards_first_then_the_most_precious() -> void:
 	var precious_new := _card(110)
 	var old_precious := _card(100)
 	var old_misprint := _card(100, false, false, Card.Misprint.ART)
-	var order := album.book_order([cheap_new, old_misprint, old_precious, precious_new] as Array[Card])
+	var order := album.book_order([cheap_new, old_precious, old_misprint, precious_new] as Array[Card])
 	assert_object(order[0]).is_same(precious_new)
 	assert_object(order[1]).is_same(cheap_new)
-	# L'errata vale come la normale, a vederla: non sale in cima.
-	assert_float(Market.base_price(Album.apparent(order[2]))).is_equal(Market.base_price(old_precious))
+	# L'errata conta col suo errore: sta prima della normale, ma dopo le nuove.
+	assert_object(order[2]).is_same(old_misprint)
+	assert_object(order[3]).is_same(old_precious)
 
 
 func test_put_all_new_takes_one_card_per_missing_number_the_most_precious() -> void:

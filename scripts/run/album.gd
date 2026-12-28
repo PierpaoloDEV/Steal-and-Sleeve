@@ -69,26 +69,8 @@ func count() -> int:
 	return total
 
 
-## Come la griglia del mazzetto fa vedere `card` (§7.4): un'errata è mostrata senza l'errore,
-## così la griglia non la svela. Le altre carte sono loro stesse.
-static func apparent(card: Card) -> Card:
-	if card.misprint == Card.Misprint.NONE:
-		return card
-	var shown := Card.new(card.card_set, card.index)
-	shown.holo = card.holo
-	shown.full_art = card.full_art
-	shown.is_copy = card.is_copy
-	return shown
-
-
-## Se `card` sembra poter entrare, a vederla nella griglia: un'errata di una carta che hai
-## già appare grigia come un doppione, anche se cliccandola entra (§7.4).
-func looks_addable(card: Card) -> bool:
-	return can_add(apparent(card))
-
-
 ## Le carte di `cards` nell'ordine della griglia del mazzetto (§7.4): prima le "NUOVA!",
-## poi le altre, ognuna dalla più preziosa (col valore mostrato, senza l'errore di stampa).
+## poi le altre, ognuna dalla più preziosa (errore di stampa compreso).
 func book_order(cards: Array[Card]) -> Array[Card]:
 	var out := cards.duplicate()
 	out.sort_custom(func(a: Card, b: Card) -> bool:
@@ -96,7 +78,7 @@ func book_order(cards: Array[Card]) -> Array[Card]:
 		var b_new := is_missing(b) and not b.is_copy
 		if a_new != b_new:
 			return a_new
-		return Market.base_price(apparent(a)) > Market.base_price(apparent(b)))
+		return Market.base_price(a) > Market.base_price(b))
 	return out
 
 
