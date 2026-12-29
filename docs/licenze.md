@@ -122,7 +122,7 @@ Servono a sviluppare; il file di licenza è nella loro cartella.
 |---|---|---|
 | gdUnit4 | MIT | `addons/gdUnit4/` |
 | Funplay MCP for Godot | MIT | `addons/funplay_mcp/` |
-| Skill di Claude per grafica e audio | MIT e Apache 2.0 | `.claude/skills/`, provenienza in [`CREDITS-grafica-audio.md`](../.claude/skills/CREDITS-grafica-audio.md) |
+| Skill di Claude per grafica, audio e codice | MIT e Apache 2.0 | `.claude/skills/`, provenienza in [`CREDITS-grafica-audio.md`](../.claude/skills/CREDITS-grafica-audio.md) |
 
 ## Fonti scelte
 

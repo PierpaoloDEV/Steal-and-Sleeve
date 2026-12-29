@@ -1,4 +1,4 @@
-# Provenienza delle skill di grafica e audio
+# Provenienza delle skill di grafica, audio e codice
 
 | Skill | Fonte | Commit | Licenza |
 |---|---|---|---|
@@ -6,6 +6,7 @@
 | `object-modeling` | [arthur-pedro/blender-object-bundle](https://github.com/arthur-pedro/blender-object-bundle) | `a6a6734` | MIT (`object-modeling/LICENSE`) |
 | `godot-audio`, `audio-design`, `performance-optimization` | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | `2edd54a` | Apache 2.0 (`LICENSE-` e `NOTICE-awesome-gamedev-agent-skills.txt`) |
 | `canvas-design` | [anthropics/skills](https://github.com/anthropics/skills) | `719bc4d` | Apache 2.0 (`canvas-design/LICENSE.txt`); i font in `canvas-fonts/` sono OFL, ognuno con la sua licenza accanto |
+| `ponytail`, `ponytail-audit` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `c018488` | MIT (`LICENSE-ponytail.txt`) |
 
 Unica modifica: tolta da `blender-director/SKILL.md` la chiave `role` doppia nell'intestazione.
 
@@ -15,3 +16,4 @@ Alcune rimandano a skill dello stesso pacchetto non installate (`materials`, `uv
 - `lod-pipeline`: i nomi e le percentuali sono solo una guida; per la folla valgono i ~3.000 triangoli della guida di stile.
 - `performance-optimization`: prima si misura, poi si cambia una cosa alla volta; aspetto, regole e tick della simulazione non si toccano senza chiederlo. `frame_stats.gd` si usa su una copia o su una scena di prova, non sui salvataggi veri.
 - `canvas-design`: è pensata per poster astratti e minimalisti, "non cartoon". Per le carte si usano solo composizione, gerarchia e cura dei dettagli; lo stile resta quello di `docs/art-style.md`.
+- `ponytail`: vale per ogni lavoro sul codice; si spegne con "stop ponytail". "Meno codice" non toglie nulla di quello che chiedono la issue, `SPEC.md` o i test. Sono installate solo le due skill, non il plugin: niente hook, barra o registro delle sessioni. Per le review resta `code-review`.
