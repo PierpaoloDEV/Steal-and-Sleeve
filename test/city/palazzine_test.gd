@@ -44,6 +44,8 @@ func _load(theme: int, level := 1, shops := 2, open := false) -> void:
 func _hit(from: Vector3, to: Vector3) -> Dictionary:
 	var query := PhysicsRayQueryParameters3D.create(from, to)
 	query.exclude = [_player.get_rid()]
+	# Lo sguardo passa dai muri che fermano solo il giocatore (strato 4).
+	query.collision_mask = ~8
 	return _city.get_world_3d().direct_space_state.intersect_ray(query)
 
 

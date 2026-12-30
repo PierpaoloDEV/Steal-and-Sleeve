@@ -181,6 +181,154 @@ size = Vector3(40.2, 3, 1.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_r6b5r"]
 size = Vector3(1.2, 3, 45)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_North0"]
+size = Vector3(3.000, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North1"]
+size = Vector3(1.046, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North2"]
+size = Vector3(0.428, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North3"]
+size = Vector3(0.989, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North4"]
+size = Vector3(0.639, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North5"]
+size = Vector3(1.305, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North6"]
+size = Vector3(4.551, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North7"]
+size = Vector3(1.391, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North8"]
+size = Vector3(1.799, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North9"]
+size = Vector3(1.792, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North10"]
+size = Vector3(4.036, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North11"]
+size = Vector3(1.347, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North12"]
+size = Vector3(1.181, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North13"]
+size = Vector3(1.194, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North14"]
+size = Vector3(0.999, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North15"]
+size = Vector3(1.293, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North16"]
+size = Vector3(0.573, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North17"]
+size = Vector3(0.988, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North18"]
+size = Vector3(1.048, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North19"]
+size = Vector3(0.973, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North20"]
+size = Vector3(0.679, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North21"]
+size = Vector3(0.998, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North22"]
+size = Vector3(2.053, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_North23"]
+size = Vector3(4.112, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South0"]
+size = Vector3(4.400, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South1"]
+size = Vector3(4.212, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South2"]
+size = Vector3(1.785, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South3"]
+size = Vector3(1.121, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South4"]
+size = Vector3(2.893, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South5"]
+size = Vector3(0.623, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South6"]
+size = Vector3(0.685, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South7"]
+size = Vector3(0.752, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South8"]
+size = Vector3(1.598, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South9"]
+size = Vector3(1.740, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South10"]
+size = Vector3(4.011, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South11"]
+size = Vector3(1.270, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South12"]
+size = Vector3(2.073, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South13"]
+size = Vector3(1.213, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South14"]
+size = Vector3(0.999, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South15"]
+size = Vector3(1.306, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South16"]
+size = Vector3(1.170, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South17"]
+size = Vector3(0.921, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South18"]
+size = Vector3(1.374, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South19"]
+size = Vector3(1.253, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South20"]
+size = Vector3(4.496, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_South21"]
+size = Vector3(2.712, 7.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_GardenNorth"]
+size = Vector3(0.600, 7.0, 16.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_GardenSouth"]
+size = Vector3(0.600, 7.0, 16.2)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_turn"]
+height = 6.0
+radius = 0.6
+
 [node name="Hill" type="Node3D" unique_id=1071931740]
 editor_description = "La collinetta della villa (SPEC §2.1), nelle coordinate della città: il vialetto dal cancello, la villa che si attraversa, il giardino con la piscina di carte e le siepi che lo chiudono."
 
@@ -684,3 +832,204 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.38371, 8.195008, -5.21349
 [node name="Confetti3" type="Marker3D" parent="Party" unique_id=818478303]
 editor_description = "Da dove piovono i coriandoli."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128.90218, 10.199443, -1.1460433)
+
+[node name="Limits" type="StaticBody3D" parent="."]
+editor_description = "Muri invisibili che tengono chi gioca fuori dal prato (#182): fermano solo il giocatore (strato 4), lo sguardo passa: North e South seguono i cordoli dal cancello alla facciata, i due Garden vanno dalla villa alle siepi. Il prato si vede e basta."
+collision_layer = 8
+collision_mask = 0
+
+[node name="North0" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, 0.00000, 0, 1.00000, 110.900, 2.043, -2.700)
+shape = SubResource("BoxShape3D_North0")
+
+[node name="North1" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.00000, 0, -1.00000, 0, 1, 0, 1.00000, 0, -0.00000, 112.700, 2.197, -1.877)
+shape = SubResource("BoxShape3D_North1")
+
+[node name="North2" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.94247, 0, -0.33428, 0, 1, 0, 0.33428, 0, 0.94247, 112.702, 2.308, -1.565)
+shape = SubResource("BoxShape3D_North2")
+
+[node name="North3" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.83877, 0, -0.54449, 0, 1, 0, 0.54449, 0, 0.83877, 113.381, 2.384, -1.193)
+shape = SubResource("BoxShape3D_North3")
+
+[node name="North4" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.70360, 0, -0.71059, 0, 1, 0, 0.71059, 0, 0.70360, 114.071, 2.528, -0.657)
+shape = SubResource("BoxShape3D_North4")
+
+[node name="North5" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.51500, 0, -0.85719, 0, 1, 0, 0.85719, 0, 0.51500, 114.675, 2.689, 0.186)
+shape = SubResource("BoxShape3D_North5")
+
+[node name="North6" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.30810, 0, -0.95135, 0, 1, 0, 0.95135, 0, 0.30810, 115.741, 3.364, 2.973)
+shape = SubResource("BoxShape3D_North6")
+
+[node name="North7" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.57041, 0, 0.82136, 0, 1, 0, -0.82136, 0, 0.57041, 116.307, 5.060, 4.487)
+shape = SubResource("BoxShape3D_North7")
+
+[node name="North8" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.47788, 0, 0.87842, 0, 1, 0, -0.87842, 0, 0.47788, 117.116, 5.481, 3.154)
+shape = SubResource("BoxShape3D_North8")
+
+[node name="North9" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.31801, 0, 0.94809, 0, 1, 0, -0.94809, 0, 0.31801, 117.810, 5.976, 1.562)
+shape = SubResource("BoxShape3D_North9")
+
+[node name="North10" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.26867, 0, 0.96323, 0, 1, 0, -0.96323, 0, 0.26867, 118.633, 6.687, -1.216)
+shape = SubResource("BoxShape3D_North10")
+
+[node name="North11" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.37910, 0, 0.92535, 0, 1, 0, -0.92535, 0, 0.37910, 119.442, 7.288, -3.816)
+shape = SubResource("BoxShape3D_North11")
+
+[node name="North12" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.51726, 0, 0.85583, 0, 1, 0, -0.85583, 0, 0.51726, 120.023, 7.535, -4.986)
+shape = SubResource("BoxShape3D_North12")
+
+[node name="North13" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.61841, 0, 0.78586, 0, 1, 0, -0.78586, 0, 0.61841, 120.719, 7.776, -5.991)
+shape = SubResource("BoxShape3D_North13")
+
+[node name="North14" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.70781, 0, 0.70641, 0, 1, 0, -0.70641, 0, 0.70781, 121.466, 7.995, -6.840)
+shape = SubResource("BoxShape3D_North14")
+
+[node name="North15" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.82027, 0, 0.57197, 0, 1, 0, -0.57197, 0, 0.82027, 122.390, 8.252, -7.597)
+shape = SubResource("BoxShape3D_North15")
+
+[node name="North16" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.92333, 0, 0.38401, 0, 1, 0, -0.38401, 0, 0.92333, 123.241, 8.420, -8.107)
+shape = SubResource("BoxShape3D_North16")
+
+[node name="North17" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.97965, 0, 0.20072, 0, 1, 0, -0.20072, 0, 0.97965, 124.044, 8.508, -8.333)
+shape = SubResource("BoxShape3D_North17")
+
+[node name="North18" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.98804, 0, -0.15419, 0, 1, 0, 0.15419, 0, 0.98804, 125.152, 8.709, -8.354)
+shape = SubResource("BoxShape3D_North18")
+
+[node name="North19" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.87192, 0, -0.48965, 0, 1, 0, 0.48965, 0, 0.87192, 126.194, 8.761, -8.000)
+shape = SubResource("BoxShape3D_North19")
+
+[node name="North20" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.73854, 0, -0.67421, 0, 1, 0, 0.67421, 0, 0.73854, 126.924, 8.904, -7.493)
+shape = SubResource("BoxShape3D_North20")
+
+[node name="North21" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.56686, 0, -0.82381, 0, 1, 0, 0.82381, 0, 0.56686, 127.503, 9.009, -6.802)
+shape = SubResource("BoxShape3D_North21")
+
+[node name="North22" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(0.46218, 0, -0.88678, 0, 1, 0, 0.88678, 0, 0.46218, 128.279, 9.271, -5.449)
+shape = SubResource("BoxShape3D_North22")
+
+[node name="North23" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, 0.00000, 0, 1.00000, 130.544, 9.726, -4.700)
+shape = SubResource("BoxShape3D_North23")
+
+[node name="South0" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, -1.00000, 130.400, 10.000, 4.700)
+shape = SubResource("BoxShape3D_South0")
+
+[node name="South1" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, -0.00000, 127.900, 10.000, 2.294)
+shape = SubResource("BoxShape3D_South1")
+
+[node name="South2" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.71480, 0, 0.69932, 0, 1, 0, -0.69932, 0, -0.71480, 127.772, 9.998, -0.651)
+shape = SubResource("BoxShape3D_South2")
+
+[node name="South3" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.52391, 0, 0.85178, 0, 1, 0, -0.85178, 0, -0.52391, 126.375, 9.968, -1.381)
+shape = SubResource("BoxShape3D_South3")
+
+[node name="South4" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.45565, 0, 0.89016, 0, 1, 0, -0.89016, 0, -0.45565, 125.411, 9.433, -3.166)
+shape = SubResource("BoxShape3D_South4")
+
+[node name="South5" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.60412, 0, 0.79689, 0, 1, 0, -0.79689, 0, -0.60412, 124.591, 8.317, -4.658)
+shape = SubResource("BoxShape3D_South5")
+
+[node name="South6" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.87209, 0, -0.48934, 0, 1, 0, 0.48934, 0, -0.87209, 124.490, 8.156, -4.658)
+shape = SubResource("BoxShape3D_South6")
+
+[node name="South7" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.70780, 0, -0.70641, 0, 1, 0, 0.70641, 0, -0.70780, 123.991, 7.938, -4.274)
+shape = SubResource("BoxShape3D_South7")
+
+[node name="South8" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.56126, 0, -0.82764, 0, 1, 0, 0.82764, 0, -0.56126, 123.313, 7.613, -3.391)
+shape = SubResource("BoxShape3D_South8")
+
+[node name="South9" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.33189, 0, -0.94332, 0, 1, 0, 0.94332, 0, -0.33189, 122.610, 7.129, -1.979)
+shape = SubResource("BoxShape3D_South9")
+
+[node name="South10" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.26619, 0, -0.96392, 0, 1, 0, 0.96392, 0, -0.26619, 121.794, 6.426, 0.755)
+shape = SubResource("BoxShape3D_South10")
+
+[node name="South11" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.35493, 0, -0.93489, 0, 1, 0, 0.93489, 0, -0.35493, 121.026, 5.828, 3.309)
+shape = SubResource("BoxShape3D_South11")
+
+[node name="South12" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.47730, 0, -0.87874, 0, 1, 0, 0.87874, 0, -0.47730, 120.289, 5.468, 4.850)
+shape = SubResource("BoxShape3D_South12")
+
+[node name="South13" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.54652, 0, -0.83744, 0, 1, 0, 0.83744, 0, -0.54652, 119.450, 5.110, 6.290)
+shape = SubResource("BoxShape3D_South13")
+
+[node name="South14" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.61649, 0, -0.78736, 0, 1, 0, 0.78736, 0, -0.61649, 118.796, 4.875, 7.212)
+shape = SubResource("BoxShape3D_South14")
+
+[node name="South15" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.74985, 0, -0.66161, 0, 1, 0, 0.66161, 0, -0.74985, 117.961, 4.668, 8.077)
+shape = SubResource("BoxShape3D_South15")
+
+[node name="South16" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.95610, 0, -0.29304, 0, 1, 0, 0.29304, 0, -0.95610, 116.801, 4.412, 8.743)
+shape = SubResource("BoxShape3D_South16")
+
+[node name="South17" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.99467, 0, 0.10311, 0, 1, 0, -0.10311, 0, -0.99467, 115.665, 4.399, 8.878)
+shape = SubResource("BoxShape3D_South17")
+
+[node name="South18" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.83699, 0, 0.54721, 0, 1, 0, -0.54721, 0, -0.83699, 114.499, 4.177, 8.407)
+shape = SubResource("BoxShape3D_South18")
+
+[node name="South19" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.47791, 0, 0.87841, 0, 1, 0, -0.87841, 0, -0.47791, 113.525, 4.138, 7.374)
+shape = SubResource("BoxShape3D_South19")
+
+[node name="South20" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-0.30629, 0, 0.95194, 0, 1, 0, -0.95194, 0, -0.30629, 112.515, 3.524, 4.632)
+shape = SubResource("BoxShape3D_South20")
+
+[node name="South21" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(-1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, -1.00000, 110.756, 2.845, 2.700)
+shape = SubResource("BoxShape3D_South21")
+
+[node name="GardenNorth" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, 0.00000, 0, 1.00000, 147.700, 11.000, -13.900)
+shape = SubResource("BoxShape3D_GardenNorth")
+
+[node name="GardenSouth" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, 0.00000, 0, 1.00000, 147.700, 11.000, 13.900)
+shape = SubResource("BoxShape3D_GardenSouth")
+
+[node name="Turn" type="CollisionShape3D" parent="Limits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116.2, 4, 5.35)
+shape = SubResource("CylinderShape3D_turn")
