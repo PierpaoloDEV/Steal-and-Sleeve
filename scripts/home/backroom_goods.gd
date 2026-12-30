@@ -2,8 +2,8 @@ class_name BackroomGoods
 extends Node3D
 ## Come si vede la logistica del retrobottega (SPEC §6.7): solo una **vista** della simulazione
 ## (`BackroomSim`), che sta nel `Run`. Legge lo stato a ogni fotogramma e interpola le posizioni
-## tra un tick e l'altro con `Game.tick_fraction()`; quando non sei nel retrobottega non disegna
-## niente, ma la logica è la stessa.
+## tra un tick e l'altro con `Game.tick_fraction()`; da dove il retrobottega non si può
+## vedere (`can_see`) non disegna niente, ma la logica è la stessa.
 ## - **Bustine e carte** sono istanze di due `MultiMesh`, non nodi: bustine del colore del set,
 ##   carte del colore della rarità, con le sue stelle. Sui nastri seguono il percorso della cella, dal lato da cui
 ##   sono entrate al lato davanti, così le curve si vedono. Dove il nastro si incastra in un macchinario il
@@ -56,9 +56,15 @@ const WORKER := preload("res://scenes/npc/visual/your_clerk_model.tscn")
 ## Di quanto china la testa dormendo e quanto la gira quando si guarda intorno, in radianti.
 const NOD := -0.55
 const LOOK_AROUND := 0.9
+## Il locale davanti, dal muro di mezzo alla strada, e il bordo più lontano del passaggio nel muro di mezzo
+## (`your_shop_building.tscn`): da lì, attraverso la vetrina, il retrobottega si vede anche dalla strada.
+const FRONT_DEPTH := 8.4
+const PASSAGE_EDGE := 2.4
+## La piazzola e la stradina dietro il muro di fondo (`backroom_yard.tscn`).
+const YARD_DEPTH := 14.0
 
 var run: Run
-## Per i test: disegna anche se il giocatore non è nel retrobottega.
+## Per i test: disegna da qualunque punto si guardi.
 var always_draw := false
 
 var _packs: MultiMeshInstance3D
@@ -250,9 +256,25 @@ func _sync_joints() -> void:
 				_joints[piece] = joints
 
 
-## Se adesso si disegna: il giocatore è nel retrobottega.
+## Se adesso si disegna: da dove sta la camera il retrobottega si può vedere.
 func is_drawing() -> bool:
-	return always_draw or _player_inside()
+	if always_draw:
+		return true
+	var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
+	return camera != null and can_see(run.backroom_level, to_local(camera.global_position))
+
+
+## Se da `point`, nello spazio della stanza, si può vedere dentro il retrobottega di livello `level`: dalla
+## stanza e dalla piazzola dietro, dal locale davanti, e dalla strada fin dove una linea dritta passa dalla
+## vetrina e dal passaggio nel muro di mezzo. Conta dove sei, non dove guardi: girandosi non cambia niente.
+static func can_see(level: int, point: Vector3) -> bool:
+	if point.z <= 0.0:
+		var room := Backroom.size(level)
+		return absf(point.x - Backroom.center_x(level)) <= room.x / 2.0 and point.z >= -room.y - YARD_DEPTH
+	var half := City.YOUR_SHOP_WIDTH / 2.0
+	var outside := maxf(0.0, point.z - FRONT_DEPTH)
+	return outside <= City.STREET_HALF * 2.0 \
+			and absf(point.x) <= half + outside * (half + PASSAGE_EDGE) / FRONT_DEPTH + 0.5
 
 
 ## Quanto è passato dall'ultimo tick, da 0 a 1, per interpolare.
@@ -389,14 +411,6 @@ static func _on_line(piece: BackroomLayout.Piece, index: int, turned: Basis, top
 	# L'ultima bustina è la più indietro.
 	var back := piece.goods.size() - 1 - index
 	return Transform3D(turned, top + turned * Vector3(0, 0, size.y * 0.4 - back * Backroom.CELL * 0.8))
-
-
-func _player_inside() -> bool:
-	if not is_inside_tree():
-		return false
-	var player := get_tree().get_first_node_in_group(Player.GROUP) as Node3D
-	return player != null and Backroom.in_room(run.backroom_level,
-			Backroom.cell_at(to_local(player.global_position)))
 
 
 # --- gli sbustatori -------------------------------------------------------------------------

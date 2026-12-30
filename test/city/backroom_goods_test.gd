@@ -76,21 +76,63 @@ func test_with_no_unpacker_the_desk_stays_empty() -> void:
 	assert_object(_goods.worker_at(Vector2i(0, 6))).is_null()
 
 
-func test_out_of_the_backroom_nothing_is_drawn() -> void:
+func test_far_from_the_shop_nothing_is_drawn() -> void:
 	await _load()
 	_goods.always_draw = false
-	# Il primo giorno si parte nel retrobottega (§2.2): portiamo il giocatore fuori, nel negozio.
-	var player := get_tree().get_first_node_in_group(Player.GROUP) as Node3D
-	player.global_position = _goods.to_global(Vector3(0, 0, 12))
+	await _stand(Vector3(60, 0, 15))
 	_run.deposit.append(Pack.new(CardSets.base_set(), 1))
 	_ticks(12)
 	await _frames(1)
-	# Il giocatore è fuori: la simulazione va avanti ma non si disegna niente.
-	assert_bool(Backroom.in_room(_run.backroom_level,
-			Backroom.cell_at(_goods.to_local(player.global_position)))).is_false()
+	# La simulazione va avanti ma non si disegna niente.
 	assert_int(_goods.shown_packs()).is_equal(0)
+	assert_object(_goods.worker_at(Vector2i(0, 6))).is_null()
 	assert_array(_run.deposit).is_empty()
 	assert_int(_run.layout.piece_at(Vector2i(0, 5)).goods.size()).is_equal(1)
+
+
+## Dal locale davanti e dalla strada davanti alla vetrina il retrobottega è già al lavoro (#248).
+func test_from_the_front_room_and_the_street_the_goods_are_drawn() -> void:
+	await _load()
+	_goods.always_draw = false
+	_run.deposit.append(Pack.new(CardSets.base_set(), 1))
+	_ticks(12)
+	for spot: Vector3 in [Vector3(0, 0, 4), Vector3(0, 0, 10), Vector3(-8, 0, 20)]:
+		await _stand(Vector3(60, 0, 15))
+		assert_int(_goods.shown_packs()).is_equal(0)
+		await _stand(spot)
+		assert_int(_goods.shown_packs()).is_equal(1)
+		assert_object(_goods.worker_at(Vector2i(0, 6))).is_not_null()
+
+
+## Ogni linea dritta che dalla strada passa dalla vetrina e dal passaggio nel muro di mezzo parte da un punto da
+## cui si disegna; il negozio accanto e il resto della strada no.
+func test_every_line_of_sight_into_the_backroom_is_covered() -> void:
+	await _load()
+	var building := _city.your_shop.get_node("Building")
+	var edges: Array[float] = []
+	for wall_name: String in ["MiddleWall", "MiddleWall2"]:
+		var wall := building.get_node(wall_name) as Node3D
+		var half := ((wall.get_node("Shape") as CollisionShape3D).shape as BoxShape3D).size.x / 2.0
+		edges.append(wall.position.x + (half if wall.position.x < 0.0 else -half))
+	var glass := City.YOUR_SHOP_WIDTH / 2.0
+	for from in edges:
+		for to: float in [-glass, 0.0, glass]:
+			for out: float in [0.0, 1.0, 7.5, City.STREET_HALF * 2.0]:
+				var x := from + (to - from) * (BackroomGoods.FRONT_DEPTH + out) / BackroomGoods.FRONT_DEPTH
+				assert_bool(BackroomGoods.can_see(1, Vector3(x, 1.6, BackroomGoods.FRONT_DEPTH + out))) \
+						.override_failure_message("Da x=%.1f, a %.1f m dalla vetrina" % [x, out]).is_true()
+	for level: int in [1, 6, 8]:
+		var size := Backroom.size(level)
+		assert_bool(BackroomGoods.can_see(level, Vector3(Backroom.center_x(level), 1.6, -size.y - 10.0))).is_true()
+		assert_bool(BackroomGoods.can_see(level, Vector3(-20, 1.6, 4))).is_false()
+		assert_bool(BackroomGoods.can_see(level, Vector3(-40, 1.6, 15))).is_false()
+
+
+## Mette il giocatore, e la sua camera, in `spot` nello spazio della stanza.
+func _stand(spot: Vector3) -> void:
+	var player := get_tree().get_first_node_in_group(Player.GROUP) as Node3D
+	player.global_position = _goods.to_global(spot)
+	await _frames(2)
 
 
 func test_e_on_the_card_box_puts_its_cards_in_the_bundle() -> void:
