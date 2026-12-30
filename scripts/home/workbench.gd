@@ -14,6 +14,9 @@ extends Node3D
 ## - **La raffica:** con Mani da prestigiatore 2, tenendo premuto Spazio (l'azione `burst`) le bustine si aprono
 ##   da sole; si ferma sulle carte dalla soglia delle impostazioni in su e sempre sulla
 ##   Bustina d'oro, e riparte lasciando e ripremendo Spazio.
+## - **L'apertura automatica:** un tasto (l'azione `auto_open`) la accende e la spegne, e resta
+##   salvata nelle impostazioni. Fa i due clic al posto del giocatore, col ritmo di chi clicca; dove
+##   si ferma la raffica aspetta un clic vero, poi riparte da sola.
 ## Quali carte, in che ordine e con che tempi lo dice `PackOpening`; le carte sono già nel
 ## vassoio del Run appena la bustina si strappa (`Run.open_packs`), quindi alzarsi a metà, o
 ## ricaricare, non perde niente. **E** fa alzare.
@@ -59,6 +62,8 @@ const DARK: Array[float] = [1.0, 1.0, 1.0, 0.4, 0.22, 0.1]
 const SOFT_LIGHT := 0.3
 const SOFT_DARK := 0.6
 const GOLD := Color(1.0, 0.84, 0.35)
+## Dopo quante aperture a mano si suggerisce l'apertura automatica, una volta sola.
+const TIP_AFTER := 5
 
 var run: Run
 var state := State.IDLE
@@ -68,6 +73,10 @@ var opening: PackOpening = null
 var need_release := false
 ## Con "premi una volta" (§10.2): la raffica è accesa.
 var _burst_on := false
+## Da quanti secondi si aspetta un clic: l'apertura automatica lo fa lei dopo un po'.
+var _idle := 0.0
+## Quante volte si è aperto a mano, senza raffica né apertura automatica.
+var _by_hand := 0
 
 var _player: Player
 var _camera: Camera3D
@@ -101,6 +110,8 @@ var _rays: MeshInstance3D
 var _dim: MeshInstance3D
 var _hud: CanvasLayer
 var _hint: Label
+var _tip: PanelContainer
+var _tip_text: Label
 var _left: Label
 var _banner: PanelContainer
 var _banner_name: Label
@@ -142,6 +153,11 @@ func is_seated() -> bool:
 ## Il testo del suggerimento in basso, mentre si è seduti.
 func hint_text() -> String:
 	return _hint.text if _hint != null else ""
+
+
+## Se si vede il suggerimento dell'apertura automatica.
+func tip_shown() -> bool:
+	return _tip.visible
 
 
 ## Quante carte si vedono adesso nel vassoio.
@@ -189,6 +205,7 @@ func stand_up() -> void:
 	state = State.IDLE
 	opening = null
 	_hud.visible = false
+	_tip.visible = false
 	_camera.clear_current(true)
 	if _player != null:
 		_player.unlock()
@@ -217,9 +234,10 @@ func _process(delta: float) -> void:
 	for node in _card_nodes:
 		((node.get_node("Face") as MeshInstance3D).material_override as ShaderMaterial) \
 				.set_shader_parameter("tilt", tilt)
+	_idle += delta
 	match state:
 		State.TEAR:
-			if bursting() and not _tear_auto:
+			if (bursting() or _auto_clicks(PackOpening.AUTO_TEAR_SECONDS)) and not _tear_auto:
 				_give()
 			if _tear_auto:
 				_tear = minf(1.0, _tear + delta * _speed() / TEAR_SECONDS)
@@ -227,7 +245,7 @@ func _process(delta: float) -> void:
 			if _tear >= 1.0:
 				_open()
 		State.SHOWN:
-			if bursting():
+			if bursting() or (_auto_clicks(PackOpening.AUTO_LOOK_SECONDS) and not _auto_stopped()):
 				collect()
 	_hint.text = _hint_for_state()
 
@@ -243,6 +261,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		_burst_on = need_release or not _burst_on
 		need_release = false
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("auto_open"):
+		get_viewport().set_input_as_handled()
+		toggle_auto()
 	elif event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 		get_viewport().set_input_as_handled()
 		if event.is_pressed():
@@ -293,6 +314,26 @@ func _burst_wanted() -> bool:
 	return _burst_on if Settings.get_value("once_burst") else Input.is_action_pressed("burst")
 
 
+## Accende o spegne l'apertura automatica; la scelta resta nelle impostazioni.
+func toggle_auto() -> void:
+	_idle = 0.0
+	_tip.visible = false
+	Settings.set_value("auto_open", not Settings.get_value("auto_open"))
+	# Chi l'ha trovata da solo non ha bisogno del suggerimento.
+	Settings.set_value("auto_open_tip", true)
+
+
+## Se l'apertura automatica fa adesso il clic che si aspetta da `_idle` secondi. La pausa segue la
+## velocità di Mani da prestigiatore, come le animazioni.
+func _auto_clicks(pause: float) -> bool:
+	return Settings.get_value("auto_open") and _idle >= pause / _speed()
+
+
+## Se sulle carte mostrate l'apertura automatica aspetta un clic vero, come la raffica.
+func _auto_stopped() -> bool:
+	return opening != null and opening.stops_burst(burst_stop())
+
+
 ## Il clic a carte mostrate: tutto nel vassoio e arriva la bustina dopo.
 func collect() -> void:
 	if state != State.SHOWN:
@@ -337,6 +378,7 @@ func _bring_packs() -> void:
 		_move(node, _hold(_spread(i, packs.size(), 0.17), -0.01, 0.62), 0.28, 0.0, true)
 	_sounds.deal()
 	if await _wait(0.28 / _speed()):
+		_idle = 0.0
 		state = State.TEAR
 
 
@@ -359,6 +401,8 @@ func _open() -> void:
 		state = State.EMPTY
 		return
 	EventBus.packs_opened.emit(packs.size())
+	if not bursting() and not Settings.get_value("auto_open"):
+		_by_hand += 1
 	var from := _pack_nodes[0].global_transform.orthonormalized()
 	for node in _pack_nodes:
 		_foil_away(node)
@@ -388,7 +432,19 @@ func _open() -> void:
 	for turn in opening.rounds():
 		if not await _climb(turn, from) or session != _session:
 			return
+	_idle = 0.0
 	state = State.SHOWN
+	_suggest_auto()
+
+
+## Chi ha aperto un po' di bustine a mano scopre, una volta sola, il tasto che lo fa da solo.
+func _suggest_auto() -> void:
+	if _by_hand < TIP_AFTER or Settings.get_value("auto_open_tip") or Settings.get_value("auto_open"):
+		return
+	Settings.set_value("auto_open_tip", true)
+	_tip_text.text = tr("BENCH_AUTO_TIP") % InputKeys.label_for("auto_open")
+	_tip.visible = true
+	Cartoleria.drop_in([_tip], 0.07, false)
 
 
 ## Con più bustine insieme le carte scoperte non si guardano: piovono nel vassoio.
@@ -937,6 +993,20 @@ func _build_hud() -> void:
 	root.add_child(corner)
 	_left = Cartoleria.ink_label(18)
 	corner.add_child(_left)
+	_tip = Cartoleria.sheet(Vector2(18, 12), Cartoleria.POST_IT, 0.02, true)
+	_tip.name = "AutoTip"
+	_tip.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_tip.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_tip.offset_right = -24
+	# Sotto la mappa, che sta nello stesso angolo.
+	_tip.offset_top = 210
+	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip.visible = false
+	root.add_child(_tip)
+	_tip_text = Cartoleria.ink_label(20)
+	_tip_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_tip_text.custom_minimum_size = Vector2(240, 0)
+	_tip.add_child(_tip_text)
 	_banner = Cartoleria.sheet(Vector2(24, 10), Cartoleria.CARD, 0.0, true)
 	_banner.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	_banner.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -973,20 +1043,26 @@ func _show_banner(card: Card) -> void:
 func _hint_for_state() -> String:
 	var key := InputKeys.label_for("burst")
 	var once: bool = Settings.get_value("once_burst")
+	var auto: bool = Settings.get_value("auto_open")
 	var lines: Array[String] = []
+	var keys: Array[String] = []
 	match state:
 		State.TEAR:
 			lines.append(tr("BENCH_TEAR"))
 		State.SHOWN:
-			lines.append(tr("BENCH_COLLECT"))
+			lines.append(tr("BENCH_AUTO_STOPPED" if auto and _auto_stopped() else "BENCH_COLLECT"))
 		State.EMPTY:
 			lines.append(tr("BENCH_EMPTY" if run.deposit_boxes.is_empty() else "BENCH_ONLY_BOXES"))
 	if PackOpening.can_burst(run.sleight_level) and state != State.EMPTY:
 		var stopped := "BENCH_BURST_STOPPED_ONCE" if once else "BENCH_BURST_STOPPED"
 		var start := "BENCH_BURST_ONCE" if once else "BENCH_BURST"
-		lines.append(tr(stopped if need_release and _burst_wanted() else start) % key)
-	lines.append(tr("BENCH_LEAVE") % InputKeys.label_for("interact"))
-	return "   ·   ".join(lines)
+		keys.append(tr(stopped if need_release and _burst_wanted() else start) % key)
+	if state != State.EMPTY:
+		keys.append(tr("BENCH_AUTO_OFF" if auto else "BENCH_AUTO_ON") % InputKeys.label_for("auto_open"))
+	keys.append(tr("BENCH_LEAVE") % InputKeys.label_for("interact"))
+	# I tasti stanno sulla loro riga: tutto insieme non ci starebbe in larghezza.
+	lines.append("   ·   ".join(keys))
+	return "\n".join(lines)
 
 
 # --- posti --------------------------------------------------------------------------------

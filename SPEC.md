@@ -783,6 +783,8 @@ Il tempo si spende solo quando la carta è buona: una Non comune si vede in meno
 
 **La raffica:** tenendo premuto **Spazio** le bustine si aprono da sole una dopo l'altra. Si ferma da sola quando esce una carta **Ultra rara o superiore**, dallo slot raro o dal jolly, mostrata con la scena completa; per ripartire si lascia e si ripreme Spazio. La soglia si può cambiare da Rara a Leggendaria. Davanti a una Bustina d'oro si ferma sempre.
 
+**L'apertura automatica:** gratis e disponibile da subito. Da seduti **R** la accende e la spegne (all'inizio è spenta, e la scelta resta salvata nelle impostazioni). Fa i due clic al posto del giocatore, col ritmo di chi clicca: 0,3 s prima dello strappo e 0,6 s per guardare le carte, con le animazioni a velocità normale. Cliccando si va più in fretta senza spegnerla. Si ferma sulle stesse carte della raffica (dalla soglia in su, e sempre sulla Bustina d'oro): un clic e riparte da sola. Con Mani da prestigiatore segue velocità, pause comprese, e numero di bustine del livello; la raffica resta più veloce, perché corre ×2,4 e non ha pause. Dopo 5 aperture a mano un post-it suggerisce il tasto, una volta sola.
+
 **Mani da prestigiatore** (potenziamento, §9.6):
 
 | Livello | Effetto |
@@ -1784,6 +1786,7 @@ Tutti i comandi passano dalle azioni dell'**Input Map** di Godot, mai da tasti s
 | Rimettere via il pezzo in mano / uscire dalla modalità costruzione | Q | §6.1 |
 | Smontare / staccare un adesivo | clic destro | smontare: solo in modalità costruzione (§6.1); adesivi: §6.4 |
 | Raffica al banco da lavoro | Spazio (tieni premuto) | §6.2; al banco non si cammina, quindi non si scontra col salto |
+| Apertura automatica al banco da lavoro | R | accesa/spenta, da seduti (§6.2); al banco non si costruisce, quindi non si scontra con Ruotare |
 | Pausa | Esc | §12.5 |
 
 **Accovacciarsi**
@@ -1794,20 +1797,20 @@ Tutti i comandi passano dalle azioni dell'**Input Map** di Godot, mai da tasti s
 - Il **Curioso** si insospettisce se ti vede accovacciato (+25%/s, come quando corri): un cliente vero non gira a carponi. Gli altri osservatori non ci fanno caso (§4.4).
 - Non è nel Foglietto: come gli altri comandi di movimento, si scopre da soli.
 
-**Rimappatura:** dalle opzioni (scheda Controlli, sotto la sensibilità del mouse) si cambia ogni tasto, anche con un pulsante del mouse: si clicca il tasto e si preme quello nuovo, Esc lascia tutto com'era; accovacciarsi ha due tasti, ognuno per conto suo. Un pulsante rimette i tasti di partenza. Valgono per tutte e 3 le partite. Se due azioni finiscono sullo stesso tasto il gioco lo segnala con ⚠ e il nome dell'altra, ma lo permette, tranne quando non si usano mai insieme (salto in strada e raffica al banco). I prompt a schermo e il Foglietto mostrano sempre il tasto attuale.
+**Rimappatura:** dalle opzioni (scheda Controlli, sotto la sensibilità del mouse) si cambia ogni tasto, anche con un pulsante del mouse: si clicca il tasto e si preme quello nuovo, Esc lascia tutto com'era; accovacciarsi ha due tasti, ognuno per conto suo. Un pulsante rimette i tasti di partenza. Valgono per tutte e 3 le partite. Se due azioni finiscono sullo stesso tasto il gioco lo segnala con ⚠ e il nome dell'altra, ma lo permette, tranne quando non si usano mai insieme (salto in strada e raffica al banco, ruotare e apertura automatica). I prompt a schermo e il Foglietto mostrano sempre il tasto attuale.
 
 ### 10.2 Opzioni e accessibilità
 Le opzioni sono comuni alle 3 partite (§12.5).
 
 | Scheda | Cosa contiene |
 |---|---|
-| **Generale** | lingua (§11) |
+| **Generale** | lingua (§11), soglia della raffica e apertura automatica al banco (§6.2) |
 | **Audio** | volume generale, musica, effetti, voci |
 | **Video** | finestra / schermo intero, risoluzione, vsync, limite fps, qualità (bassa/media/alta; al primo avvio la sceglie la scheda video, vedi sotto), ombre (spente/ridotte/complete), campo visivo 70–100 |
 | **Controlli** | sensibilità del mouse, asse Y invertito, rimappatura (§10.1) |
 | **Accessibilità** | vedi sotto |
 
-**Dove stanno:** un solo file `user://settings.cfg`, una sezione per scheda. Valori di partenza: volumi 80% / 70% / 100% / 100%, finestra 1280 × 720, vsync acceso, fps senza limite, qualità scelta dalla scheda video, ombre come la qualità, campo visivo 75°, sensibilità ×1, interfaccia 100%; la lingua è quella del sistema finché non la scegli. Un valore rovinato nel file torna al suo valore di partenza senza toccare gli altri. Nella sezione `keys` ci sono solo i comandi cambiati.
+**Dove stanno:** un solo file `user://settings.cfg`, una sezione per scheda. Valori di partenza: volumi 80% / 70% / 100% / 100%, finestra 1280 × 720, vsync acceso, fps senza limite, qualità scelta dalla scheda video, ombre come la qualità, campo visivo 75°, sensibilità ×1, interfaccia 100%; la lingua è quella del sistema finché non la scegli. Un valore rovinato nel file torna al suo valore di partenza senza toccare gli altri. Nella sezione `keys` ci sono solo i comandi cambiati, in `hidden` quello che si ricorda senza mostrarlo (il suggerimento dell'apertura automatica già visto).
 
 **Qualità di partenza** (#230): finché nel file non ce n'è una, la decide `VideoCard` dal nome e dal tipo della scheda video. Bassa per le schede integrate e quelle deboli (GTX 1050, 1060, 1650, RX 580), Media per quelle medie e per le dedicate che non riconosce (GTX 1070, 1660, RTX 2060, 3050), Alta per quelle potenti (RTX 2070, 3060, RX 6600 in su). Misurato su una GTX 1050 con `tools/city_bench`: 21–30 fps in Alta, 28–42 in Media, 67–91 in Bassa, e il limite è la scheda video; le altre schede sono messe in fila a stima. Una qualità già scritta nel file non cambia mai da sola.
 

@@ -21,7 +21,7 @@ const ACTIONS := {
 	"vacuum": DAY, "grenade": DAY, "glasses": DAY | HOME, "coin": DAY | HOME,
 	"tablet": DAY | HOME, "note": DAY | HOME,
 	"build_place": HOME, "rotate": HOME, "put_away": DAY | HOME, "build_remove": HOME,
-	"burst": BENCH, "pause": DAY | HOME | BENCH,
+	"burst": BENCH, "auto_open": BENCH, "pause": DAY | HOME | BENCH,
 }
 ## Al banco il pulsante sinistro strappa la bustina: non è un comando che si cambia, ma chi gli
 ## finisce sopra va segnalato.
