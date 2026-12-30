@@ -101,6 +101,9 @@ var deposit_boxes: Array[Box] = []
 var tray: Array[Card] = []
 ## Il mazzetto (§7.4): le carte prese in mano dal vassoio, tutte insieme e senza limite.
 var bundle: Array[Card] = []
+## Se la modalità costruzione è accesa (§6.1): il mazzetto non si vede e le carte non si toccano.
+## La tiene il `BackroomBuilder`; non si salva, ricaricando è spenta.
+var building := false
 ## L'Album (§7.4): le carte messe, varianti comprese. Ci restano per sempre.
 var album := Album.new()
 ## I set completati nell'album da quando il resoconto è stato messo in pari (`update_report`), come

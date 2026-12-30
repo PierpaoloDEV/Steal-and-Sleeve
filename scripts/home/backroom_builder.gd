@@ -5,7 +5,8 @@ extends Node3D
 ## - **La modalità costruzione** (`building`) si accende dal tablet (scheda I miei pezzi,
 ##   `set_building`) o prendendo in mano un pezzo. Solo da accesa si ruotano e si smontano i pezzi
 ##   piazzati, così non se ne toglie uno per sbaglio; a schermo si vede coi suoi tasti. Si spegne con
-##   **Q** a mani vuote, uscendo dal retrobottega o quando non è più sera.
+##   **Q** a mani vuote, uscendo dal retrobottega o quando non è più sera. Finché è accesa il
+##   mazzetto non si vede e carte e mazzetti non si toccano (`Run.building`).
 ## - **Il pezzo in mano** arriva dal tablet (scheda I miei pezzi, `hold`). Con un pezzo in mano
 ##   la **griglia** compare per terra intorno a dove guardi e sulla cella mirata c'è
 ##   l'**anteprima**, verde se ci sta e rossa se no. Si arriva a `REACH` metri.
@@ -49,8 +50,14 @@ var run: Run
 ## Il pezzo in mano (un id di `Machines`), vuoto a mani vuote, e il verso dell'anteprima.
 var held_id := ""
 var held_turns := 0
-## Se la modalità costruzione è accesa.
-var building := false
+## Se la modalità costruzione è accesa: sta nel Run, così la leggono anche mazzetto, banco, Album
+## ed espositori.
+var building: bool:
+	get:
+		return run != null and run.building
+	set(on):
+		if run != null:
+			run.building = on
 ## La cella mirata adesso (`BackroomLayout.NOWHERE` se non ne miri una) e se l'anteprima ci sta.
 var aimed := BackroomLayout.NOWHERE
 var preview_ok := false
@@ -278,7 +285,7 @@ func _process(_delta: float) -> void:
 	_sync_pieces()
 	_move_machines()
 	for piece: BackroomLayout.Piece in _box_uses:
-		(_box_uses[piece] as Interactable).enabled = not piece.collected().is_empty()
+		(_box_uses[piece] as Interactable).enabled = not building and not piece.collected().is_empty()
 	_update_aim()
 	if _laying and Settings.get_value("once_belts") and not _active():
 		# "Premi una volta": uscendo dal retrobottega il nastro finisce lì.

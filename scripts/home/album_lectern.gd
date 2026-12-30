@@ -50,7 +50,7 @@ func is_open() -> bool:
 
 ## Apre il libro per `player`, che resta fermo finché non lo chiude.
 func open_for(player: Player) -> void:
-	if is_open() or not run.is_evening():
+	if is_open() or not _can_open():
 		return
 	_player = player
 	player.lock()
@@ -58,7 +58,12 @@ func open_for(player: Player) -> void:
 
 
 func _sync() -> void:
-	_use.enabled = run.is_evening() and not is_open()
+	_use.enabled = _can_open() and not is_open()
+
+
+## Di sera, e non mentre si costruisce (§6.1).
+func _can_open() -> bool:
+	return run.is_evening() and not run.building
 
 
 func _on_used(by: Node) -> void:

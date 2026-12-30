@@ -192,6 +192,104 @@ func test_build_mode_ends_outside_the_back_room_and_by_day() -> void:
 	player.global_position = street
 
 
+## Il mazzetto in mano, coperto o no: la pila e il foglietto vanno insieme.
+func _bundle_shown() -> bool:
+	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
+	var pile: bool = (player.get_node("Head/Camera/HeldBundle") as Node3D).visible
+	var note: bool = not (player.get_node("Hud/BundleHud") as BundleHud).shown_lines().is_empty()
+	assert_bool(pile).is_equal(note)
+	return pile
+
+
+## Le azioni accese su carte e mazzetti: banco, vassoio, cassetta, cestino, Album ed espositori.
+func _card_uses() -> Array[String]:
+	var shop := _city.your_shop
+	var spots := {
+		"bench": shop.workbench._table_use.get_parent(),
+		"tray": shop.workbench.get_node("Visual/Tray"),
+		"album": shop.lectern.get_node("Visual/Stand"),
+		"display": shop.floor_shop.displays[0].get_node("Stand"),
+	}
+	for piece in _run.layout.pieces:
+		if piece.id in [BackroomSim.CARD_BOX_ID, BackroomSim.DESK_ID]:
+			spots[piece.id] = _builder.view_at(piece.origin).find_children(
+					"Interactable", "", true, false)[0].get_parent()
+	var out: Array[String] = []
+	for spot: String in spots:
+		if not Interactable.all_on(spots[spot]).is_empty():
+			out.append(spot)
+	out.sort()
+	return out
+
+
+func _load_with_cards() -> void:
+	await _load()
+	_run.money += _run.upgrade_price(Upgrades.YOUR_SHOP_ID)
+	assert_bool(_run.buy_upgrade(Upgrades.YOUR_SHOP_ID)).is_true()
+	_run.parts = {BackroomSim.CARD_BOX_ID: 1, BackroomSim.DESK_ID: 1}
+	assert_object(_run.place_part(BackroomSim.CARD_BOX_ID, Vector2i(1, 2), 0, Vector2i(-3, 4))).is_not_null()
+	assert_object(_run.place_part(BackroomSim.DESK_ID, Vector2i(-2, 2), 0, Vector2i(-3, 4))).is_not_null()
+	for piece in _run.layout.pieces:
+		piece.collected().append(Goods.of_card(Card.new(CardSets.base_set(), 7)))
+	for i in 3:
+		_run.bundle.append(Card.new(CardSets.base_set(), i))
+	_run.tray.append(Card.new(CardSets.base_set(), 5))
+	_run.deposit_boxes.append(Box.new(CardSets.base_set()))
+	_builder.aim_override = Vector2i(0, 0)
+	await _frames(2)
+
+
+func test_build_mode_hides_the_bundle_and_leaves_the_cards_alone() -> void:
+	await _load_with_cards()
+	var all := _card_uses()
+	assert_array(all).contains_exactly(["album", "bench", BackroomSim.CARD_BOX_ID, "display", "tray",
+			BackroomSim.DESK_ID])
+	assert_bool(_bundle_shown()).is_true()
+	var cards := _run.bundle.duplicate()
+	assert_bool(_builder.set_building(true)).is_true()
+	await _frames(2)
+	assert_bool(_bundle_shown()).is_false()
+	assert_array(_card_uses()).is_empty()
+	_click("put_away", true)
+	await _frames(2)
+	assert_bool(_bundle_shown()).is_true()
+	assert_array(_card_uses()).contains_exactly(all)
+	assert_array(_run.bundle).contains_exactly(cards)
+
+
+func test_the_bundle_comes_back_however_build_mode_ends() -> void:
+	await _load_with_cards()
+	var cards := _run.bundle.duplicate()
+	# Fuori dal retrobottega: dentro lo tiene `aim_override`, finché c'è.
+	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
+	player.global_position = _builder.to_global(Vector3(0, 0, 4))
+	var ways: Array[Callable] = [
+		func() -> void: _city.tablet.build_mode_asked.emit(false),
+		func() -> void: _builder.aim_override = BackroomLayout.NOWHERE,
+		func() -> void: _run.open_shop(),
+	]
+	for way in ways:
+		_builder.aim_override = Vector2i(0, 0)
+		assert_bool(_builder.set_building(true)).is_true()
+		await _frames(2)
+		assert_bool(_bundle_shown()).is_false()
+		way.call()
+		await _frames(2)
+		assert_bool(_builder.building).is_false()
+		assert_bool(_bundle_shown()).is_true()
+		assert_array(_run.bundle).contains_exactly(cards)
+
+
+func test_saving_in_build_mode_keeps_the_bundle() -> void:
+	await _load_with_cards()
+	_builder.set_building(true)
+	var back := Run.from_dict(JSON.parse_string(JSON.stringify(_run.to_dict())))
+	assert_bool(back.building).is_false()
+	assert_int(back.bundle.size()).is_equal(3)
+	for i in 3:
+		assert_str(back.bundle[i].art_key()).is_equal(_run.bundle[i].art_key())
+
+
 func test_a_piece_seen_up_close_shows_its_arrows() -> void:
 	await _load()
 	_run.parts["splitter"] = 1
