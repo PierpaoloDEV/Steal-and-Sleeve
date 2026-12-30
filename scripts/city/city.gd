@@ -390,9 +390,11 @@ func _update_place() -> void:
 
 
 ## Per la musica conta anche la villa: durante il finale, e quando ci sali a piedi dopo averla comprata.
+## La Galleria e la piazza della Fiera passano anche loro a est del cancello, ma più in là della collina.
 func _music_place(shop: Shop) -> PlaceMusic.Place:
 	# La città si guarda intorno già mentre si costruisce, prima che ci sia il finale.
-	if (finale != null and finale.stage != VillaFinale.Stage.IDLE) or (run.owns_villa() and _player.global_position.x > GATE_X):
+	if (finale != null and finale.stage != VillaFinale.Stage.IDLE) \
+			or (run.owns_villa() and _player.global_position.x > GATE_X and absf(_player.global_position.z) < BACK_Z):
 		return PlaceMusic.Place.VILLA
 	if shop != null:
 		return PlaceMusic.Place.SHOP

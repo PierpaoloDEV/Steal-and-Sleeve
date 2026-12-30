@@ -110,8 +110,13 @@ def house():
     s.flag(tx, 22.8, tz, 2.9, 2.4, "paint_tomato", ry=118, r=0.06)
     # facciata sulla strada: porta, portico, finestre
     with s.at(132, GROUND, 0, ry=-90):
-        s.ring(kit.arch(2.9, 3.05), kit.arch(2.06, 2.72), 0.0, 0.22, TRIM, 0.04)
-        for side in (-1, 1):  # le ante aperte verso l'atrio
+        door = kit.arch(2.06, 2.72)
+        s.ring(kit.arch(2.9, 3.05), door, 0.0, 0.22, TRIM, 0.04, back=True)
+        # Il vano nel muro è squadrato (2 × 2,8 m): sopra l'arco lo chiude un timpano, dietro ai cardini.
+        (x0, y0), (x1, y1) = door[2:4]
+        side_y = y0 + (y1 - y0) * (x0 - 1.0) / (x0 - x1)
+        s.prism([(1.0, 2.8), (-1.0, 2.8), (-1.0, side_y)] + door[3:-1][::-1] + [(1.0, side_y)], -0.16, -0.07, WALL)
+        for side in (-1, 1):  # le ante aperte verso il portico
             with s.at(side * 1.0, 0, -0.06, ry=side * 82):
                 s.box(-side * 0.5, 1.32, 0, 0.98, 2.6, 0.09, WOOD, 0.025)
                 for y in (0.75, 1.95):
@@ -148,7 +153,7 @@ def house():
                     flower_box(s, x, 0.88, 1.45, "plastic_pink")
     # il retro sul giardino: portafinestra, porte ad arco e pergola
     with s.at(148, GROUND, 0, ry=90):
-        s.ring(kit.rect(3.4, 3.05), kit.rect(2.84, 2.78), 0.0, 0.2, TRIM, 0.04)
+        s.ring(kit.rect(3.4, 3.05), kit.rect(2.8, 2.8), 0.0, 0.2, TRIM, 0.04)
         for x in (-4.2, 4.2):
             s.window(x, 0.16, 1.7, 2.6, TRIM, WARM, None, sill=False, round_top=True, bars=(1, 2))
             s.window(x, 4.5, 1.2, 1.6, TRIM, PANE, GREEN, bars=(1, 1), head=True)

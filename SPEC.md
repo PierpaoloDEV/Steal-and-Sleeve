@@ -1849,7 +1849,7 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 | Dove | Musica |
 |---|---|
 | Strada, di giorno | allegra e leggera, un brano per ogni tema della città (§3.1) |
-| Dentro i negozi | la **radio del negozio**: musichetta da supermercato che esce da un altoparlante nel negozio; una per livello del negozio, una propria per la Fiera. Da fuori si sente smorzata e si perde lungo la strada |
+| Dentro i negozi | la **radio del negozio**: musichetta da supermercato che esce da un altoparlante nel negozio; una per livello del negozio, una propria per la Fiera. Si sente solo da dentro |
 | Retrobottega, di sera | lenta e rilassata (lo-fi) |
 | Banco da lavoro | la musica si abbassa e lascia spazio a strappo, tre note e fanfara (§6.2) |
 | Villa e finale | un tema proprio |
@@ -1857,6 +1857,7 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 
 - Niente musica di tensione quando ti scoprono: la tensione la fanno i suoni del gioco.
 - **Musica royalty-free** con licenza commerciale nella prima versione; l'elenco dei brani e di dove si usano sta in `data/music.tres`, così si possono sostituire senza toccare il codice; le licenze sono in `docs/licenze.md`.
+- **Una musica per volta:** due brani insieme si sentono solo durante la dissolvenza da un posto all'altro.
 - Da un posto all'altro si passa con una dissolvenza (`PlaceMusic`), e un brano che torna riprende da dove era rimasto. Di sera per strada non c'è musica.
 
 **Chi si sente sopra chi** (dall'alto in basso):

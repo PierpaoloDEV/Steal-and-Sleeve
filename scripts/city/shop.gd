@@ -201,8 +201,7 @@ func _process(delta: float) -> void:
 	if run != null and _run_state() != _shown_state:
 		_sync()
 	_track_player()
-	radio.listener_inside = _player_inside
-	radio.on = run != null and (run.shops_open() or _player_inside)
+	radio.on = _player_inside
 
 
 ## Se `point` (nel mondo) è dentro il negozio, tra i suoi muri.
