@@ -43,6 +43,16 @@ def roof_z(x, y):
     return EAVES + ridge * hip * side
 
 
+def tent_z(x, y):
+    """La quota del telo com'è nel modello, dritto tra una cucitura e l'altra: lì si appende quello che pende."""
+    i = min(int((x + HALF_X) / STRIPE), 19)
+    x0 = -HALF_X + i * STRIPE
+    j = max(k for k in range(len(ROWS) - 1) if ROWS[k] <= y)
+    s, t = (x - x0) / STRIPE, (y - ROWS[j]) / (ROWS[j + 1] - ROWS[j])
+    low, high = (roof_z(x0, r) * (1 - s) + roof_z(x0 + STRIPE, r) * s for r in (ROWS[j], ROWS[j + 1]))
+    return low * (1 - t) + high * t
+
+
 def panel(b, center, out, half, z0, z1, mat, swell=0.012):
     """Un telo del muro, appena gonfio al centro: `center` (x, y) sul muro, `out` la normale verso chi guarda."""
     ox, oy = out
@@ -93,6 +103,8 @@ def lerp_string(a, c, sag, n):
 ROWS = (-15.2, -12.6, -9.8, -7.0, -4.5, -2.2, -0.5, 0.5, 2.2, 4.5, 7.0, 9.8, 12.6, 15.2)
 RING = 8.3
 LAMPS = [(x, y) for x in (-13.0, 0.0, 13.0) for y in (-7.0, 7.0)]
+# Le telecamere della Fiera, da `Shop.camera_transforms` (un test controlla che ognuna abbia il suo palo).
+CAMERAS = [(-19, 14), (19, 14), (0, -13.8), (-19, 0), (19, 0), (0, 14), (-10, -13.8), (10, -13.8)]
 INSIDE = {"back": ((-20.0, 15.0), (20.0, 15.0), (0, -1)), "front": ((-20.0, -15.0), (17.9, -15.0), (0, 1)),
           "left": ((-20.0, -15.0), (-20.0, 15.0), (1, 0)), "right": ((20.0, -15.0), (20.0, 15.0), (-1, 0))}
 
@@ -102,11 +114,11 @@ def fair_interior():
     for i in range(20):
         x0, x1 = -HALF_X + i * STRIPE, -HALF_X + (i + 1) * STRIPE
         b.sheet([[(x, y, roof_z(x, y)) for x in (x0, x1)] for y in ROWS], stripe(i))
-    # I teli di fianco visti da fuori, in pari col filo del muro.
+    # I teli di fianco visti da fuori, 4 mm fuori dal muro come i bordi di quelli davanti: in pari sfarfallano.
     for side in (-1, 1):
         for i in range(0, 16, 2):
             y = -15.0 + (i + 0.5) * 30 / 16
-            b.sheet([[(side * 20.2, y - 0.9375, z), (side * 20.2, y + 0.9375, z)] for z in (0.0, 4.0)], RED, (side, 0, 0))
+            b.sheet([[(side * 20.204, y - 0.9375, z), (side * 20.204, y + 0.9375, z)] for z in (0.0, 4.0)], RED, (side, 0, 0))
     # Le punte: cappuccio d'oro, asta e bandiera a coda di rondine.
     for i, x in enumerate(PEAKS):
         top = roof_z(x, 0)
@@ -140,7 +152,7 @@ def fair_interior():
         b.tube([(x, 0, top - 0.3), (x, 0, roof_z(x, 0))], 0.02, GOLD, 3, caps=False)
         for dx in (-6.06, 6.06):
             for side in (-1, 1):
-                b.bunting((x + 0.5 * math.copysign(1, dx), side * 0.4, top), (x + dx * 0.98, side * 14.6, 4.25), 0.7, 13, FLAGS, 0.5, i)
+                b.bunting((x + 0.5 * math.copysign(1, dx), side * 0.4, top), (x + dx * 0.98, side * 14.6, tent_z(x + dx * 0.98, side * 14.6)), 0.7, 13, FLAGS, 0.5, i)
     # Dischi dipinti sul tavolato sotto le punte.
     for x in PEAKS:
         for r, mat, z in ((2.7, RED, 0.018), (2.45, CREAM, 0.021), (2.2, RED, 0.024)):
@@ -150,8 +162,11 @@ def fair_interior():
 
     b = Batch()
     for x, y in LAMPS:
-        b.tube([(x, y, 5.1), (x, y, roof_z(x, y) - 0.03)], 0.02, "plastic_dark", 4, caps=False)
-        b.lathe([(0.46, -0.03), (0.48, 0.0), (0.38, 0.16), (0.14, 0.32), (0.08, 0.42)], (x, y, 4.75), "plastic_glossy_yellow", 12)
+        b.tube([(x, y, 5.1), (x, y, tent_z(x, y))], 0.02, "plastic_dark", 4, caps=False)
+        b.lathe([(0.46, -0.03), (0.48, 0.0), (0.38, 0.16), (0.14, 0.32), (0.08, 0.42)], (x, y, 4.75), "plastic_glossy_yellow", 10)
+    for x, y in CAMERAS:  # i pali delle telecamere: la loro piastra sta a 3 m, il telo più su
+        top = tent_z(x, y)
+        b.tube([(x, y, 3.0), (x, y, top - 0.08), (x, y, top)], (0.03, 0.03, 0.09), "plastic_dark", 4, caps=False)
     for a, c, n in STRINGS:
         b.tube(lerp_string(a, c, 0.55, n), 0.014, "plastic_dark", 3, caps=False)
     b.finish("Lamps")
@@ -164,9 +179,11 @@ def fair_interior():
     b.finish("Bulbs")
 
 
-# Le file di lampadine da una punta all'altra e verso i due capi.
-STRINGS = [((-19.6, 0, 4.4), (-12.6, 0, 7.6), 8), ((-11.6, 0, 7.6), (-0.5, 0, 7.6), 12),
-           ((0.5, 0, 7.6), (11.6, 0, 7.6), 12), ((12.6, 0, 7.6), (19.6, 0, 4.4), 8)]
+# Le file di lampadine tra le stelle delle tre punte e, ai due capi, legate in cima ai pali delle telecamere.
+END = 18.97
+TIE = tent_z(END, 0) - 0.09
+STRINGS = [((-END, 0, TIE), (-12.6, 0, 7.7), 8), ((-11.64, 0, 7.7), (-0.48, 0, 7.7), 12),
+           ((0.48, 0, 7.7), (11.64, 0, 7.7), 12), ((12.6, 0, 7.7), (END, 0, TIE), 8)]
 
 
 def fair_facade():
