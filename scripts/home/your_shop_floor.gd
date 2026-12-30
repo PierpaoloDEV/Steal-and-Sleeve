@@ -120,7 +120,7 @@ func is_open() -> bool:
 
 ## Apre il pannello per `player`, che resta fermo finché non lo chiude.
 func open_for(player: Player) -> void:
-	if is_open() or not run.can_fill_displays():
+	if is_open() or not _can_fill():
 		return
 	_player = player
 	player.lock()
@@ -158,7 +158,7 @@ func _sync() -> void:
 		_show_sealed()
 	for display in displays:
 		(display.get_node("Stand/Interactable") as Interactable).enabled = \
-				run.can_fill_displays() and not is_open()
+				_can_fill() and not is_open()
 	for visit in shop.take_visits():
 		_arrive(visit)
 
@@ -328,6 +328,11 @@ func _on_paying() -> void:
 	if clerk != null:
 		clerk.set_motion(CharacterModel.Motion.WORK)
 		_working = ShopCustomer.PAY_SECONDS
+
+
+## Se gli espositori si possono riempire adesso: mentre si costruisce no (§6.1).
+func _can_fill() -> bool:
+	return run.can_fill_displays() and not run.building
 
 
 func _on_used(by: Node) -> void:

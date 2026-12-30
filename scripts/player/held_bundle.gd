@@ -2,7 +2,8 @@ class_name HeldBundle
 extends Node3D
 ## Il mazzetto che hai in mano, a sinistra davanti alla camera (SPEC §7.4): una pila di carte, più
 ## spessa quando sono di più, con in cima l'ultima presa. Senza collisioni, così il raggio
-## d'interazione ci passa attraverso. Legge il Run in corso.
+## d'interazione ci passa attraverso. In modalità costruzione non si vede (§6.1). Legge il Run in
+## corso.
 
 const CARD_SHADER := preload("res://assets/shaders/card_holo_3d.gdshader")
 const PAPER := preload("res://assets/materials/paper_white.tres")
@@ -57,7 +58,7 @@ static func thickness(count: int) -> float:
 
 func _refresh() -> void:
 	var run: Run = Game.run
-	var count := run.bundle.size() if run != null else 0
+	var count := run.bundle.size() if run != null and not run.building else 0
 	if run == _shown_run and count == _shown_count:
 		return
 	_shown_run = run

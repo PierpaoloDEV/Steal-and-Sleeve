@@ -44,9 +44,9 @@ func _process(_delta: float) -> void:
 		_place()
 
 
-## Mostra il mazzetto di `run`; senza Run o a mani vuote il foglietto è nascosto.
+## Mostra il mazzetto di `run`; senza Run, a mani vuote o costruendo (§6.1) il foglietto è nascosto.
 func show_run(run: Run) -> void:
-	var count := run.bundle.size() if run != null else 0
+	var count := run.bundle.size() if run != null and not run.building else 0
 	if run == _shown_run and count == _shown_count:
 		return
 	_shown_run = run
