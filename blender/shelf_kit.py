@@ -31,7 +31,7 @@ def build(name, width, bays=1):
     for side in (-1, 1):
         parts.append(rbox((SIDE, D, H), (side * (width - SIDE) / 2, 0, H / 2), 0.02, "wood_light"))
     # schienale
-    parts.append(rbox((inner, BACK, H - PLINTH), (0, PANEL + BACK / 2, (H + PLINTH) / 2), 0.008, "plastic_cream"))
+    parts.append(rbox((inner, BACK, H - PLINTH - 0.005), (0, PANEL + BACK / 2, (H + PLINTH - 0.005) / 2), 0.008, "plastic_cream"))
     # zoccolo, un po' rientrato
     parts.append(rbox((inner, D - BACK - 0.02, PLINTH), (0, -BACK / 2, PLINTH / 2), 0.015, "plastic_dark"))
     # montanti tra le campate
@@ -44,8 +44,8 @@ def build(name, width, bays=1):
         parts.append(rbox((inner, INSIDE - 0.01, SHELF), (0, (PANEL - D / 2 + 0.03) / 2, z - SHELF / 2), 0.01, "wood_light"))
         parts.append(rbox((inner, 0.02, 0.045), (0, -D / 2 + 0.01, z - SHELF / 2 + 0.005), 0.008, "paint_cream"))
     # cielo e fascia del colore del negozio, in alto davanti
-    parts.append(rbox((inner, depth, SHELF), (0, -BACK / 2, H - SHELF / 2), 0.01, "wood_light"))
-    parts.append(rbox((inner, 0.06, HEADER), (0, -D / 2 + 0.03, H - HEADER / 2), 0.02, "paint_shop"))
+    parts.append(rbox((inner, depth - 0.01, SHELF), (0, -BACK / 2 + 0.005, H - SHELF / 2), 0.01, "wood_light"))
+    parts.append(rbox((inner, 0.06, HEADER - 0.005), (0, -D / 2 + 0.03, H - (HEADER + 0.005) / 2), 0.02, "paint_shop"))
     parts.append(rbox((inner, 0.07, 0.025), (0, -D / 2 + 0.035, H - HEADER - 0.0125), 0.008, "paint_cream"))
 
     shelf = pipeline.join(parts, name)

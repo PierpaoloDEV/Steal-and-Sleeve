@@ -224,7 +224,7 @@ def cabins():
 def pool():
     s = Sculpt(5)
     for x, sx, z, sz in ((156.02, 0.1, 0, 9.0), (163.98, 0.1, 0, 9.0), (160, 8.0, -4.5, 0.1), (160, 8.0, 4.5, 0.1)):
-        s.box(x, 2.62, z, sx, 0.8, sz, "tile_pool", 0)
+        s.box(x, 2.58, z, sx, 0.72, sz, "tile_pool", 0)  # fin sotto il bordo bianco
     s.box(160, 2.12, 0, 8.2, 0.06, 9.2, "tile_pool", 0, skip="-y")
     for z in (-4.68, 4.68):
         s.box(160, 3.02, z, 9.0, 0.16, 0.46, HULL, 0.06, skip="-y")

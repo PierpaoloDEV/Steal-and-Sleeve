@@ -80,7 +80,7 @@ def house():
                 bamboo(s, (x, y, side * zz), (x, 4.6, side * zz), 0.16)
                 s.lathe([(0.2, 0), (0.22, 0.12), (0.2, 0.24)], x, 3.7, side * zz, "fabric_mustard", 7)
     # il tetto: due piani di paglia e il pennacchio
-    s.box(140, 4.3, 0, 15.4, 0.16, 13.6, LIGHT, 0, skip="+y")
+    s.box(140, 4.3, 0, 15.4, 0.16, 13.64, LIGHT, 0, skip="+y")
     thatch(s, 140, 0, 18.4, 16.4, 4.45, 4.1, 0.47, 6)
     s.box(140, 8.9, 0, 6.6, 1.5, 5.8, "wood_bleached", 0, skip="-y +y")
     for x in (-3.3, 3.3):
@@ -154,7 +154,7 @@ def surfboard(s, x, y, z, h, mat, band, lean=-4):
 def pier():
     s = Sculpt(4)
     for i in range(6):
-        s.box(111.25 + i * 0.43, 0.02 + i * 0.128, 0, 0.42, 0.12, 3.4, LIGHT if i % 2 else "wood_bleached", 0.03)
+        s.box(111.25 + i * 0.43, 0.02 + i * 0.128, 0, 0.42, 0.12, 3.36, LIGHT if i % 2 else "wood_bleached", 0.03)
     for i in range(16):
         s.box(113.6 + i * 0.64, 0.68, 0, 0.61, 0.14, 3.4, ("wood_bleached", LIGHT, LIGHT)[i % 3], 0.03)
     for z in (-1.35, 1.35):

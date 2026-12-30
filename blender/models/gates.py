@@ -253,7 +253,7 @@ def gate_mountain_leaf():
         z0, z1 = LEAF * i / 5 + 0.02, LEAF * (i + 1) / 5 - 0.02
         s.prism([(z0, 0.08), (z1, 0.08), (z1, top(z1)), (z0, top(z0))], -0.07, 0.07, WOOD if i % 2 else "wood_dark", axis="x", bevel=0.025)
     for y in (0.5, 1.75):
-        s.box(0, y, LEAF / 2, 0.22, 0.2, LEAF - 0.04, IRON, 0.03)
+        s.box(0, y, LEAF / 2, 0.22, 0.2, LEAF - 0.02, IRON, 0.03)
         for x in (-0.12, 0.12):
             for i in range(5):
                 s.ball(x, y, LEAF * (i + 0.5) / 5, 0.055, GOLD, 6, 4)

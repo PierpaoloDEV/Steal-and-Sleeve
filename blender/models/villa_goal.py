@@ -101,7 +101,7 @@ def house():
             outline = [(-1.4, 20.95), (-1.4, 20.1)] + [(math.cos(math.pi - math.pi * i / 6) * 1.34, 20.0 + math.sin(math.pi * i / 6) * 0.62) for i in range(7)] + [(1.4, 20.1), (1.4, 20.95)]
             s.prism(outline, 1.55, 1.95, WALL)
             s.lathe([(0.52, 0), (0.52, 0.1), (0.4, 0.14)], 0, 17.0, 2.0, TRIM, 12, rx=90)
-            s.lathe([(0.38, 0), (0.38, 0.03)], 0, 17.0, 2.11, WARM, 12, rx=90)
+            s.lathe([(0.38, 0), (0.38, 0.03)], 0, 17.0, 2.13, WARM, 12, rx=90)
     s.box(tx, 18.7, tz, 3.4, 0.05, 3.4, "wood_light", 0)
     s.slab(tx, 20.95, tz, 4.4, 0.24, 4.4, TRIM, 0.06)
     s.hip_roof(tx, 21.25, tz, 4, 4, 1.75, ROOF, ridge=0.02, over=0.5, courses=4, cap_r=0.12)

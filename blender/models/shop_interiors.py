@@ -544,7 +544,7 @@ def stairs(paint):
         z = 0.1 + rise * i
         parts.append(pipeline.rbox((2.16, run_, 0.05), (0, y, z - 0.025), 0, "plastic_grey"))
         parts.append(pipeline.rbox((2.16, 0.015, max(0.1, rise)), (0, y - run_ / 2 + 0.008, z - max(0.1, rise) / 2), 0, "paint_night"))
-        parts.append(pipeline.rbox((2.17, 0.045, 0.054), (0, y - run_ / 2 + 0.022, z - 0.024), 0, paint))
+        parts.append(pipeline.rbox((2.17, 0.045, 0.056), (0, y - run_ / 2 + 0.0185, z - 0.024), 0, paint))
     for side in (-1, 1):
         # il fianco della rampa, pieno fino a terra come la sua collisione
         parts.append(kit.side_plate([(-3.0, 0.0), (3.0, 0.0), (3.0, 3.3), (2.9, 3.3), (-3.0, 0.1)],

@@ -22,6 +22,7 @@ BUDGET = {"hardware_store": 11000, "hardware_shutter": 500, "hardware_lights": 1
 YELLOW, BLACK, SHEET, IRON = "paint_shop_6", "paint_night", "plastic_grey", "plastic_dark"
 WINDOWS = ((-6.9, -2.1), (2.1, 6.9))
 SILL, TOP = 0.95, 3.05
+GAP = 0.01  # quanto il muro sta dietro la lamiera: sullo stesso piano sfarfallano
 TRANSOM = SILL + (TOP - SILL) * 0.68
 SIGN_Z, SIGN_W, SIGN_H = 4.2, 9.0, 1.15
 LAMPS = [(x, y) for y in (4.0, 9.0) for x in (-4.0, 0.0, 4.0)]
@@ -75,11 +76,11 @@ def facade(b):
         x0, x1 = sorted((side * 1.2, side * 8.0))
         w0, w1 = sorted((side * 2.1, side * 6.9))
         mid, wide = (x0 + x1) / 2, x1 - x0
-        b.box((mid, 0.1, SILL / 2), (wide, 0.2, SILL), "stone_white")
-        b.box((mid, 0.1, (TOP + 5) / 2), (wide, 0.2, 5 - TOP), "stone_white")
+        b.box((mid, 0.1 + GAP / 2, SILL / 2), (wide, 0.2 - GAP, SILL), "stone_white")
+        b.box((mid, 0.1 + GAP / 2, (TOP + 5) / 2), (wide, 0.2 - GAP, 5 - TOP), "stone_white")
         for a, c in ((x0, w0), (w1, x1)):
-            b.box(((a + c) / 2, 0.1, (SILL + TOP) / 2), (c - a, 0.2, TOP - SILL), "stone_white", skip="bt")
-        b.box((mid, -0.03, 0.3), (wide, 0.14, 0.6), "stone_dark", 0.025, skip="br")
+            b.box(((a + c) / 2, 0.1 + GAP / 2, (SILL + TOP) / 2), (c - a, 0.2 - GAP, TOP - SILL), "stone_white", skip="bt")
+        b.box((mid, -0.045, 0.3), (wide - 0.04, 0.11, 0.6), "stone_dark", 0.025, skip="br")
         sheet_metal(b, x0, x1, 0.6, SILL)
         for a, c in ((x0, w0), (w1, x1)):
             sheet_metal(b, a, c, SILL, TOP)
@@ -96,14 +97,14 @@ def facade(b):
         # Pilastri gialli col bullone, in fondo e accanto alla porta.
         for x, wp in ((side * 7.72, 0.56), (side * 1.42, 0.44)):
             tall = 5.0 if wp > 0.5 else 3.2
-            b.box((x, -0.03, 0.4 + tall / 2 - 0.2), (wp, 0.22, tall - 0.4), YELLOW, 0.04, skip="r")
+            b.box((x, -0.065, 0.4 + tall / 2 - 0.2), (wp, 0.15, tall - 0.4), YELLOW, 0.04, skip="r")
             foot = min(abs(x) + wp / 2 + 0.05, 8.0)
             b.box((side * (foot - wp / 2 - 0.05), -0.04, 0.26), (wp + 0.1, 0.24, 0.52), "stone_grey", 0.04, skip="br")
             hazard(b, x - wp / 2 + 0.05, x + wp / 2 - 0.05, 0.62, 0.7, -0.1405)
             for z in (1.6, tall - 0.35):
                 b.lathe([(0.075, 0), (0.075, -0.03), (0.04, -0.05)], (x, -0.135, z), IRON, 6, "y")
     # Sopra la porta: architrave e cassonetto della saracinesca.
-    b.box((0, 0.1, 3.8), (2.4, 0.2, 2.4), "stone_white")
+    b.box((0, 0.1 + GAP / 2, 3.8), (2.4, 0.2 - GAP, 2.4), "stone_white")
     sheet_metal(b, -1.2, 1.2, 3.1, 5.0)
     b.box((0, -0.03, 2.9), (3.36, 0.24, 0.62), YELLOW, 0.05)
     hazard(b, -1.5, 1.5, 2.72, 0.36, -0.1505)
