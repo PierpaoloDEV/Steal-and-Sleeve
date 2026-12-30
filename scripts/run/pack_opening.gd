@@ -30,6 +30,10 @@ const FULL_SCENE_FROM := CardSetData.Rarity.ULTRA_RARE
 const LEGENDARY_SILENCE := 0.5
 ## Dove si ferma la raffica se non si cambia nelle impostazioni.
 const DEFAULT_BURST_STOP := CardSetData.Rarity.ULTRA_RARE
+## L'apertura automatica (§6.2): quanto aspetta prima dello strappo e quanto lascia guardare le
+## carte, in secondi a velocità normale. È il ritmo di chi clicca.
+const AUTO_TEAR_SECONDS := 0.3
+const AUTO_LOOK_SECONDS := 0.6
 
 var packs: Array[Pack] = []
 var sleight_level := 0
@@ -137,7 +141,7 @@ func best_rarity() -> CardSetData.Rarity:
 	return best
 
 
-## Se la raffica si ferma su queste bustine: è uscita una carta da `stop_at` in su, o c'è una
+## Se la raffica, o l'apertura automatica, si ferma su queste bustine: è uscita una carta da `stop_at` in su, o c'è una
 ## Bustina d'oro, che la ferma sempre.
 func stops_burst(stop_at: CardSetData.Rarity) -> bool:
 	return has_golden() or best_rarity() >= stop_at

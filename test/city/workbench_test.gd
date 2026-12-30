@@ -13,12 +13,18 @@ var _run: Run
 var _bench: Workbench
 var _old_path := ""
 var _old_stop := 0
+var _old_auto := false
+var _old_tip := false
 
 
 func before_test() -> void:
 	_old_path = Settings.path
 	_old_stop = Settings.get_value("burst_stop")
+	_old_auto = Settings.get_value("auto_open")
+	_old_tip = Settings.get_value("auto_open_tip")
 	Settings.path = "user://test_settings/workbench.cfg"
+	Settings.set_value("auto_open", false)
+	Settings.set_value("auto_open_tip", false)
 
 
 ## La città di sera, resoconto già strappato, con `count` bustine nel Deposito.
@@ -62,6 +68,8 @@ func _put_home() -> void:
 
 func after_test() -> void:
 	Settings.set_value("burst_stop", _old_stop)
+	Settings.set_value("auto_open", _old_auto)
+	Settings.set_value("auto_open_tip", _old_tip)
 	Settings.path = _old_path
 	Input.action_release("burst")
 	Input.action_release("interact")
@@ -426,3 +434,140 @@ func test_shake_and_flashes_can_be_turned_down() -> void:
 	_bench._shake(1.0)
 	Settings.set_value("camera_shake", true)
 	assert_float(_bench._shaking).is_equal(0.0)
+
+
+## Preme il tasto dell'apertura automatica.
+func _press_auto() -> void:
+	var event := InputEventAction.new()
+	event.action = "auto_open"
+	event.pressed = true
+	_bench._unhandled_input(event)
+
+
+## Il Deposito ha solo le bustine `packs`, senza la Segreta garantita del primo giorno (§2.2) che
+## fermerebbe l'apertura automatica.
+func _only(packs: Array[Pack]) -> void:
+	_run.first_day.secret_pending = false
+	_run.deposit.assign(packs)
+
+
+func _click() -> void:
+	_bench.press()
+	_bench.release()
+
+
+func test_automatic_opening_is_off_and_its_key_is_remembered() -> void:
+	await _load()
+	_bench.sit(_player)
+	await _until(Workbench.State.TEAR)
+	await get_tree().create_timer(PackOpening.AUTO_TEAR_SECONDS * 2.0).timeout
+	assert_int(_run.deposit.size()).is_equal(2)
+	assert_str(_bench.hint_text()).contains(tr("BENCH_AUTO_ON") % "R")
+	_press_auto()
+	await _frames(2)
+	assert_str(_bench.hint_text()).contains(tr("BENCH_AUTO_OFF") % "R")
+	var saved := GameSettings.new()
+	saved.load(Settings.path)
+	assert_bool(saved.get_value("auto_open")).is_true()
+	_press_auto()
+	assert_bool(Settings.get_value("auto_open")).is_false()
+
+
+## Senza potenziamenti e senza toccare niente il Deposito si svuota, col ritmo di chi clicca.
+func test_automatic_opening_empties_the_deposit_at_a_clickers_pace() -> void:
+	await _load(0)
+	var commons := [R.COMMON, R.COMMON, R.COMMON, R.COMMON, R.UNCOMMON]
+	_only([_pack(commons), _pack(commons), _pack(commons)])
+	Settings.set_value("auto_open", true)
+	var start := Time.get_ticks_msec()
+	_bench.sit(_player)
+	await _until(Workbench.State.EMPTY, 20.0)
+	assert_int(_run.tray.size()).is_equal(3 * Pack.CARD_COUNT)
+	# 2-3 secondi a bustina a mano (§6.2), con un po' di margine per i computer lenti.
+	assert_float((Time.get_ticks_msec() - start) / 3000.0).is_between(1.8, 3.8)
+
+
+## Aspetta che l'apertura automatica si fermi su una carta e controlla che riparta con un clic.
+func _auto_waits_for_a_click(packs: Array[Pack], stop_at: R) -> void:
+	await _load(0)
+	_only(packs)
+	Settings.set_value("burst_stop", stop_at)
+	Settings.set_value("auto_open", true)
+	_bench.sit(_player)
+	await _until(Workbench.State.SHOWN, 30.0)
+	await get_tree().create_timer(PackOpening.AUTO_LOOK_SECONDS * 2.0).timeout
+	assert_int(_bench.state).is_equal(Workbench.State.SHOWN)
+	assert_str(_bench.hint_text()).contains(tr("BENCH_AUTO_STOPPED"))
+	assert_int(_run.deposit.size()).is_equal(1)
+	_bench.press()
+	await _until(Workbench.State.EMPTY, 10.0)
+	assert_bool(Settings.get_value("auto_open")).is_true()
+
+
+func test_automatic_opening_waits_on_a_card_from_the_threshold_up() -> void:
+	var commons := [R.COMMON, R.COMMON, R.COMMON, R.COMMON]
+	await _auto_waits_for_a_click([_pack(commons + [R.RARE]), _pack(commons + [R.UNCOMMON])], R.RARE)
+
+
+func test_automatic_opening_always_waits_on_a_golden_pack() -> void:
+	var ultra := [R.ULTRA_RARE, R.ULTRA_RARE, R.ULTRA_RARE, R.ULTRA_RARE, R.ULTRA_RARE]
+	await _auto_waits_for_a_click([_pack(ultra, true), _pack([R.COMMON, R.COMMON, R.COMMON, R.COMMON,
+			R.UNCOMMON])], R.LEGENDARY)
+
+
+## Un clic anticipa l'apertura automatica e non la spegne.
+func test_clicking_hurries_the_automatic_opening() -> void:
+	await _load()
+	Settings.set_value("auto_open", true)
+	_bench.sit(_player)
+	await _until(Workbench.State.TEAR)
+	_click()
+	assert_bool(_bench._tear_auto).is_true()
+	assert_float(_bench._idle).is_less(PackOpening.AUTO_TEAR_SECONDS)
+	assert_bool(Settings.get_value("auto_open")).is_true()
+
+
+func test_standing_up_during_the_automatic_opening_keeps_the_cards() -> void:
+	await _load(3)
+	Settings.set_value("auto_open", true)
+	_bench.sit(_player)
+	await _until(Workbench.State.OPENING)
+	_bench.stand_up()
+	await get_tree().create_timer(1.0).timeout
+	assert_int(_run.deposit.size()).is_equal(2)
+	assert_int(_run.tray.size()).is_equal(Pack.CARD_COUNT)
+	assert_int(_bench.tray_shown()).is_equal(Pack.CARD_COUNT)
+
+
+## Con Mani da prestigiatore 3 ne apre 3 per volta.
+func test_automatic_opening_follows_sleight_of_hand() -> void:
+	await _load(0, 3)
+	var commons := [R.COMMON, R.COMMON, R.COMMON, R.COMMON, R.UNCOMMON]
+	_only([_pack(commons), _pack(commons), _pack(commons), _pack(commons)])
+	Settings.set_value("auto_open", true)
+	_bench.sit(_player)
+	await _until(Workbench.State.OPENING)
+	assert_int(_run.deposit.size()).is_equal(1)
+	await _until(Workbench.State.EMPTY, 15.0)
+
+
+func test_the_tip_comes_once_after_some_packs_by_hand() -> void:
+	await _load(0)
+	var commons := [R.COMMON, R.COMMON, R.COMMON, R.COMMON, R.UNCOMMON]
+	for i in 3:
+		_run.deposit.append(_pack(commons))
+	_bench.sit(_player)
+	_bench._by_hand = Workbench.TIP_AFTER - 2
+	for shown: bool in [false, true]:
+		await _until(Workbench.State.TEAR)
+		_click()
+		await _until(Workbench.State.SHOWN)
+		assert_bool(_bench.tip_shown()).is_equal(shown)
+		_bench.collect()
+	_bench.stand_up()
+	assert_bool(_bench.tip_shown()).is_false()
+	_bench.sit(_player)
+	await _until(Workbench.State.TEAR)
+	_click()
+	await _until(Workbench.State.SHOWN)
+	assert_bool(_bench.tip_shown()).is_false()

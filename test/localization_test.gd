@@ -127,6 +127,8 @@ func test_keys_built_from_a_set_are_in_the_files() -> void:
 			check.call("ACHIEVEMENT_" + id.to_upper())
 		check.call("ACHIEVEMENT_%s_JOKE" % id.to_upper())
 	for key: String in GameSettings.FIELDS:
+		if GameSettings.FIELDS[key].tab == GameSettings.HIDDEN:
+			continue
 		check.call("SETTING_" + key.to_upper())
 	assert_dict(missing).is_empty()
 

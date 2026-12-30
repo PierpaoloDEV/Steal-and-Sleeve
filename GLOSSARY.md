@@ -118,7 +118,11 @@ _Evita_: suspense, rivelazione
 
 **Raffica**:
 L'apertura a mano di **Bustine** una dopo l'altra tenendo premuto un tasto; si ferma da sola sulle **Carte** più rare.
-_Evita_: apertura automatica (che è quella di **Sbustatori** e macchinari), auto-open
+_Evita_: apertura automatica (che è un'altra cosa), auto-open
+
+**Apertura automatica**:
+L'apertura delle **Bustine** al banco da lavoro senza cliccare, col ritmo di chi clicca; si accende e si spegne con un tasto e aspetta un clic sulle **Carte** più rare.
+_Evita_: raffica, auto-open; per **Sbustatori** e macchinari si dice che aprono da soli
 
 ## Luoghi
 

@@ -129,9 +129,12 @@ func test_keys_have_a_name_in_every_language() -> void:
 			assert_str(InputKeys.label_for(action)).override_failure_message(code + action) \
 					.not_contains("KEYCAP").is_not_equal("?")
 		for key: String in GameSettings.FIELDS:
+			if GameSettings.FIELDS[key].tab == GameSettings.HIDDEN:
+				continue
 			assert_str(tr("SETTING_" + key.to_upper())).is_not_equal("SETTING_" + key.to_upper())
 		for key in ["ACTION_BENCH_TEAR", "KEYS_TITLE", "KEYS_PRESS", "KEYS_CONFLICT", "KEYS_RESET",
-				"BENCH_BURST_ONCE", "BENCH_BURST_STOPPED_ONCE", "BUILD_KEYS_HINT", "BUILD_KEYS_ONCE_HINT",
+				"BENCH_BURST_ONCE", "BENCH_BURST_STOPPED_ONCE", "BENCH_AUTO_ON", "BENCH_AUTO_OFF",
+				"BENCH_AUTO_STOPPED", "BENCH_AUTO_TIP", "BUILD_KEYS_HINT", "BUILD_KEYS_ONCE_HINT",
 				"FINALE_SKIP_ONCE", "CREDITS_FASTER_ONCE", "CAPTION_CLERK", "CAPTION_GUARD", "CAPTION_AGENT",
 				"CAPTION_GUEST", "CAPTION_CUSTOMER", "CAPTION_HOODED", "CAPTION_MUMBLE"] + CaptionsHud.ORDER:
 			assert_str(tr(key)).override_failure_message(code + " " + key).is_not_equal(key)

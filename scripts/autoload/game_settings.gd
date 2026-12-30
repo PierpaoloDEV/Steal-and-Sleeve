@@ -6,6 +6,8 @@ extends RefCounted
 
 ## Le schede delle impostazioni, nell'ordine in cui si vedono.
 const TABS: PackedStringArray = ["general", "audio", "video", "controls", "accessibility"]
+## La sezione delle voci che si ricordano ma non si vedono in nessuna scheda.
+const HIDDEN := "hidden"
 const LANGUAGES: PackedStringArray = ["it", "en", "es", "fr", "de", "pt_BR"]
 const RESOLUTIONS: PackedStringArray = ["1280x720", "1600x900", "1920x1080", "2560x1440"]
 ## 0 vuol dire senza limite.
@@ -28,6 +30,10 @@ const FIELDS := {
 	# Leggendaria, all'inizio Ultra rara. È un `CardSetData.Rarity`.
 	"burst_stop": {"tab": "general", "default": PackOpening.DEFAULT_BURST_STOP,
 			"choices": BURST_STOPS},
+	# L'apertura automatica al banco (§6.2): si accende anche col suo tasto, da seduti.
+	"auto_open": {"tab": "general", "default": false},
+	# Se il suo suggerimento è già comparso: si ricorda ma non è una voce da mostrare.
+	"auto_open_tip": {"tab": HIDDEN, "default": false},
 	"master_volume": {"tab": "audio", "default": 0.8, "min": 0.0, "max": 1.0, "step": 0.05},
 	"music_volume": {"tab": "audio", "default": 0.7, "min": 0.0, "max": 1.0, "step": 0.05},
 	"effects_volume": {"tab": "audio", "default": 1.0, "min": 0.0, "max": 1.0, "step": 0.05},
