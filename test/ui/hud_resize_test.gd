@@ -20,7 +20,7 @@ func test_pockets_stay_at_the_bottom_center() -> void:
 	_add(hud)
 	hud.show_pockets(3, 3, true)
 	await _shrink()
-	var slots := hud.get_node("Slots") as Control
+	var slots := hud.get_node("Pouch") as Control
 	assert_float(slots.position.x + slots.size.x / 2.0).is_equal_approx(AFTER.x / 2.0, 1.0)
 	assert_float(slots.position.y + slots.size.y).is_equal_approx(AFTER.y - 24.0, 1.0)
 	var note := hud.get_node("FullNote") as Control

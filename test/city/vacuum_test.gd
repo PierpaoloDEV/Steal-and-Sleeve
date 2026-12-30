@@ -287,7 +287,7 @@ func test_the_hud_shows_the_bag_beside_the_pockets() -> void:
 	for spot in 6:
 		_run.vacuum_pack(0, spot)
 	await _runner.simulate_frames(2)
-	assert_int(hud.shown_filled()).is_equal(4)
+	assert_str(hud.count_text()).is_equal("4/4")
 	assert_str(hud.cart_text()).is_equal("Sacco: 2/10")
 	assert_bool(hud.shows_full()).is_false()
 	for spot in range(6, 14):
