@@ -17,9 +17,8 @@ extends Node3D
 ## - L'**arredo dei livelli** (`your_shop_decor.tscn`): insegna luminosa dal 2, arredo di lusso
 ##   dal 4, la targa Boutique al 5.
 ## - Senza il negozio (livello 0) i posti dei primi espositori hanno le **teche coperte**
-##   (`covered_display.tscn`): un telo e un cartellino che dice come sbloccarle. Non si usano.
-## La scena non tocca i dati: chiede le
-## azioni al Run e si rimette in pari leggendolo.
+##   (`covered_display.tscn`): un telo e il cartellino "Bloccato". Non si usano.
+## La scena non tocca i dati: chiede le azioni al Run e si rimette in pari leggendolo.
 
 const DISPLAY_SCENE := preload("res://scenes/home/visual/display_case.tscn")
 const COVERED_SCENE := preload("res://scenes/home/visual/covered_display.tscn")
@@ -53,8 +52,6 @@ var panel: DisplayPanel
 
 var _building: Node3D
 var _shown := []
-## Il retrobottega per cui sono scritti i cartellini delle teche coperte.
-var _tags_for := 0
 var _customers: Node3D
 var _dice := RandomNumberGenerator.new()
 var _sound: AudioStreamPlayer3D
@@ -101,11 +98,6 @@ func _process(delta: float) -> void:
 		_working -= delta
 		if _working <= 0.0 and clerk != null:
 			clerk.set_motion(CharacterModel.Motion.IDLE)
-
-
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSLATION_CHANGED and run != null:
-		_write_tags()
 
 
 ## Quanti clienti sono dentro adesso.
@@ -166,8 +158,6 @@ func _sync() -> void:
 	var shop := run.your_shop
 	if shop.level != level:
 		_rebuild(shop.level)
-	if run.backroom_level != _tags_for:
-		_write_tags()
 	var shown := [shop.cards.size(), shop.packs.size(), shop.boxes.size()]
 	if shown != _shown:
 		_shown = shown
@@ -226,7 +216,6 @@ func _rebuild(p_level: int) -> void:
 			cover.transform = _marker("DisplaySpot%d" % i).transform
 			add_child(cover)
 			covered.append(cover)
-		_write_tags()
 	var wants_shelf := level >= YourShopSales.SEALED_FROM
 	if wants_shelf and sealed_shelf == null:
 		sealed_shelf = SEALED_SCENE.instantiate()
@@ -248,17 +237,6 @@ func _rebuild(p_level: int) -> void:
 	for group: String in DECOR_FROM:
 		(decor.get_node(group) as Node3D).visible = level >= int(DECOR_FROM[group])
 	_shown = []
-
-
-## I cartellini delle teche coperte: come si sbloccano e, finché manca, quale retrobottega serve.
-func _write_tags() -> void:
-	_tags_for = run.backroom_level
-	var upgrade := Upgrades.find(Upgrades.YOUR_SHOP_ID)
-	var words := tr("DISPLAY_COVERED") % tr(upgrade.gives_keys[0])
-	if upgrade.first_backroom() > run.backroom_level:
-		words += "\n" + tr("TABLET_SECTION_NEXT") % upgrade.first_backroom()
-	for cover in covered:
-		(cover.get_node("Words") as FittedSign).show_text(words)
 
 
 func _build_clerk() -> void:

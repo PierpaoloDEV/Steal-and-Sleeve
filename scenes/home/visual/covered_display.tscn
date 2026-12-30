@@ -21,15 +21,12 @@ shape = SubResource("Shape_Case")
 [node name="Cover" parent="Stand" instance=ExtResource("display_cover")]
 
 [node name="Words" type="Label3D" parent="."]
-editor_description = "La scritta del cartellino, inclinata come il telo: la scrive il codice."
+editor_description = "La scritta del cartellino, inclinata come il telo."
 transform = Transform3D(1, 0, 0, 0, 0.9597, 0.281, 0, -0.281, 0.9597, 0, 1.1073, 0.3589)
 pixel_size = 0.001
 modulate = Color(0.23, 0.21, 0.27, 1)
 outline_size = 0
 text = "DISPLAY_COVERED"
 font_size = 64
-autowrap_mode = 2
-width = 640.0
 script = ExtResource("1_sign")
-max_width = 0.64
-max_height = 0.3
+max_width = 0.36

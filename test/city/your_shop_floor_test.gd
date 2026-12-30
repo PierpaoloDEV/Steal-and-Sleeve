@@ -95,24 +95,16 @@ func test_the_first_displays_wait_under_a_cloth_and_nobody_can_use_them() -> voi
 	assert_int(_floor.customer_count()).is_equal(0)
 
 
-func test_the_tag_says_how_to_unlock_in_every_language() -> void:
+func test_the_tag_only_says_locked_and_fits_in_every_language() -> void:
 	var before := TranslationServer.get_locale()
 	await _load(0)
+	var words := _floor.covered[0].get_node("Words") as FittedSign
+	assert_str(words.text).is_equal("DISPLAY_COVERED")
 	for code in ["it", "en", "es", "fr", "de", "pt_BR"]:
 		TranslationServer.set_locale(code)
-		_run.backroom_level = 1
 		await _frames(1)
-		for cover in _floor.covered:
-			var words := cover.get_node("Words") as FittedSign
-			assert_str(words.text).contains(tr("UPG_YOUR_SHOP_1"))
-			assert_str(words.text).contains(tr("TABLET_SECTION_NEXT") % 2)
-			assert_bool(words.fits()).override_failure_message(code).is_true()
-			assert_int(words.font_size).override_failure_message(code).is_greater_equal(40)
-		_run.backroom_level = 2
-		await _frames(1)
-		for cover in _floor.covered:
-			assert_str((cover.get_node("Words") as FittedSign).text).is_equal(
-					tr("DISPLAY_COVERED") % tr("UPG_YOUR_SHOP_1"))
+		assert_bool(words.fits()).override_failure_message(code).is_true()
+		assert_int(words.font_size).override_failure_message(code).is_greater_equal(48)
 	TranslationServer.set_locale(before)
 
 

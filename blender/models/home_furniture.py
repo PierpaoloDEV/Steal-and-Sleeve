@@ -169,11 +169,11 @@ def display_cover():
         return -0.334 + v * up[0] + off * out[0], 1.1 + v * up[1] + off * out[1]
 
     turn = (-math.degrees(tilt), 0, 0)
-    parts.append(rbox((0.74, 0.016, 0.38), (0, *at(0, 0.010)), 0.007, WOOD, segments=2, rot=turn))
-    parts.append(rbox((0.7, 0.01, 0.34), (0, *at(0, 0.017)), 0.004, "paper_cream", segments=1, rot=turn))
+    parts.append(rbox((0.44, 0.016, 0.18), (0, *at(0, 0.010)), 0.007, WOOD, segments=2, rot=turn))
+    parts.append(rbox((0.4, 0.01, 0.14), (0, *at(0, 0.017)), 0.004, "paper_cream", segments=1, rot=turn))
     for side in (-1, 1):
-        parts.append(kit.rod((side * 0.3, *at(0.18, 0.012)), (0, *at(0.42, 0.012)), 0.007, GOLD, 6))
-    parts.append(ball((0.026, 0.026, 0.026), (0, *at(0.42, 0.012)), GOLD, 12, 8))
+        parts.append(kit.rod((side * 0.17, *at(0.08, 0.012)), (0, *at(0.24, 0.012)), 0.007, GOLD, 6))
+    parts.append(ball((0.026, 0.026, 0.026), (0, *at(0.24, 0.012)), GOLD, 12, 8))
     pipeline.join(parts, "display_cover")
 
 
