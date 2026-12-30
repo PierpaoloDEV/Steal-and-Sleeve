@@ -47,6 +47,9 @@ shape = SubResource("Shape_Lintel")
 [node name="Door" parent="." instance=ExtResource("1_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, 9.1)
 
+[node name="Panel" parent="Door" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.615, 1.155, -0.035)
+
 [node name="Paint" parent="Door/Panel/Model" index="0"]
 material_override = ExtResource("3_paint")
 

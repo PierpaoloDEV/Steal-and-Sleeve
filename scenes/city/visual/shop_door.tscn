@@ -17,7 +17,7 @@ size = Vector3(0.5, 0.2, 0.015)
 editor_description = "Il battente della porta del negozio. L'origine è il cardine, a terra; chiuso, il battente va verso -X."
 
 [node name="Panel" type="StaticBody3D" parent="." unique_id=2112462112]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.1, -0.035)
 
 [node name="Model" parent="Panel" instance=ExtResource("model")]
 editor_description = "`Paint` il telaio: la facciata gli dà il colore del livello."

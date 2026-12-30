@@ -91,18 +91,20 @@ def facade(level):
 def door():
     """Il battente: telaio e zoccolo dipinti, vetro, maniglia d'ottone più grande del vero."""
     y0, y1 = -0.03, 0.03
-    paint = [box(-0.09, 0, 0.18, 2.2, y0, y1, "paint_shop"), box(-1.11, 0, 0.18, 2.2, y0, y1, "paint_shop"),
-             box(-0.6, 2.02, 0.84, 0.18, y0, y1, "paint_shop", 0), box(-0.6, 0, 0.84, 0.62, y0, y1, "paint_shop", 0)]
+    # un dito più piccola del vano: le facciate la rialzano di 5,5 cm, così aprendosi non tocca il marciapiede
+    high = DOOR_TOP - 0.075
+    paint = [box(-0.085, 0, 0.17, high, y0, y1, "paint_shop"), box(-1.085, 0, 0.17, high, y0, y1, "paint_shop"),
+             box(-0.585, 1.965, 0.83, high - 1.965, y0, y1, "paint_shop", 0), box(-0.585, 0, 0.83, 0.565, y0, y1, "paint_shop", 0)]
     pipeline.join(paint, "Paint")
-    parts = [box(-0.6, 0.12, 0.62, 0.38, y0 - 0.012, y1 + 0.012, "paint_cream")]
-    glass = [kit.pane(-0.6, 0.62, 0.84, 1.4, 0.0, "glass_clear")]
-    back = kit.pane(-0.6, 0.62, 0.84, 1.4, 0.0, "glass_clear")
+    parts = [box(-0.585, 0.065, 0.62, 0.38, y0 - 0.012, y1 + 0.012, "paint_cream")]
+    glass = [kit.pane(-0.585, 0.565, 0.83, 1.4, 0.0, "glass_clear")]
+    back = kit.pane(-0.585, 0.565, 0.83, 1.4, 0.0, "glass_clear")
     back.data.flip_normals()
     glass.append(back)
     for y in (-0.075, 0.075):
-        parts.append(kit.rod((-1.1, y, 0.92), (-1.1, y, 1.4), 0.024, "metal_brass", 8))
-        for z in (0.97, 1.35):
-            parts.append(kit.rod((-1.1, 0, z), (-1.1, y, z), 0.018, "metal_brass", 6))
+        parts.append(kit.rod((-1.085, y, 0.865), (-1.085, y, 1.345), 0.024, "metal_brass", 8))
+        for z in (0.915, 1.295):
+            parts.append(kit.rod((-1.085, 0, z), (-1.085, y, z), 0.018, "metal_brass", 6))
     pipeline.join(parts + glass, "Fittings")
 
 

@@ -504,8 +504,8 @@ def merger():
     objs.append(arrow)
     pipeline.join(objs, "Body")
     # la paletta indica il lato da cui ha preso
-    part([disc(0.075, 0.0, 0.09, STEEL, 12), rbox((0.05, 0.26, 0.07), (0, 0.15, 0.05), 0.015, "plastic_red", segments=1),
-          pipeline.ball((0.045, 0.045, 0.045), (0, 0.29, 0.055), "plastic_red", 8, 6)], "Pointer", (0, -0.08, 0.36))
+    part([disc(0.075, 0.0, 0.22, STEEL, 12), rbox((0.05, 0.26, 0.07), (0, 0.15, 0.18), 0.015, "plastic_red", segments=1),
+          pipeline.ball((0.045, 0.045, 0.045), (0, 0.29, 0.185), "plastic_red", 8, 6)], "Pointer", (0, -0.08, 0.36))
 
 
 def _deck(w, d, z, mat=DARK):
@@ -596,9 +596,10 @@ def programmable_sorter():
             pipeline._place(symbol, (0, 0, 0.74))
         objs += turned(plate + [back], side)
     pipeline.join(objs, "Body")
-    part([disc(0.17, 0.0, 0.16, STEEL, 14), rbox((0.14, 0.72, 0.09), (0, 0.32, 0.2), 0.03, CREAM, segments=1),
-          kit.rod((0, 0.66, 0.2), (0, 0.66, 0.1), 0.03, STEEL, 8),
-          lathe([(0.1, 0.04), (0.05, 0.11)], (0, 0.66, 0), "plastic_red", 12)], "Pointer", (0, 0.25, 0.56))
+    # il braccio passa sopra i bordi delle vaschette
+    part([disc(0.17, 0.0, 0.29, STEEL, 14), rbox((0.14, 0.72, 0.09), (0, 0.32, 0.33), 0.03, CREAM, segments=1),
+          kit.rod((0, 0.66, 0.33), (0, 0.66, 0.23), 0.03, STEEL, 8),
+          lathe([(0.1, 0.17), (0.05, 0.24)], (0, 0.66, 0), "plastic_red", 12)], "Pointer", (0, 0.25, 0.56))
 
 
 def collector():
@@ -663,7 +664,7 @@ def duplicator():
         objs.append(button)
     # la pila dei fogli copiati, dietro ai fianchi del pannello
     for i in range(3):
-        objs.append(rbox((0.3, 0.42, 0.02), (0.82, 0.6, 0.8 + i * 0.022), 0, "paper_white", rot=(0, 0, 5 * (i - 1))))
+        objs.append(rbox((0.24, 0.42, 0.02), (0.92, 0.6, 0.8 + i * 0.022), 0, "paper_white", rot=(0, 0, 5 * (i - 1))))
     pipeline.join(objs, "Body")
     part([rbox((1.46, 0.12, 0.018), (0, 0, 0), 0, "emissive_cold"), rbox((1.5, 0.05, 0.03), (0, -0.085, 0), 0, STEEL)],
          "Scanner", (0, -0.4, 0.842))

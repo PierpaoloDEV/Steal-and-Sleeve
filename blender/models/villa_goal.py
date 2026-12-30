@@ -326,10 +326,10 @@ def driveway():
     s.sheet([[beside(i, off, up) for off, up in ((-1.34, 0.12), (0, 0.13), (1.34, 0.12))] for i in range(n)], "paving_villa")
     for side in (-1, 1):
         shape = [(1.68, -0.3), (1.66, 0.17), (1.58, 0.25), (1.4, 0.25), (1.31, 0.18), (1.3, -0.1)]
-        stop = n - 3
-        rows = [[beside(i, side * off, up) for off, up in (shape[::-1] if side > 0 else shape)] for i in range(1, stop)]
+        start, stop = 3 if side < 0 else 5, n - 3  # prima si aprono le ante del cancello
+        rows = [[beside(i, side * off, up) for off, up in (shape[::-1] if side > 0 else shape)] for i in range(start, stop)]
         s.sheet(rows, STONE, smooth=50)
-        for i in (1, stop - 1):
+        for i in (start, stop - 1):
             p = beside(i, side * 1.45, 0)
             s.lathe([(0.26, 0), (0.24, 0.42), (0.1, 0.5)], p[0], p[1] - 0.1, p[2], STONE, 9)
             s.ball(p[0], p[1] + 0.56, p[2], 0.2, STONE, 8, 5)

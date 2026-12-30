@@ -93,14 +93,15 @@ def gate_villa_leaf():
         return 2.05 + 0.5 * math.sin(math.pi / 2 * z / LEAF)
 
     s.box(0, 1.25, 0.06, 0.1, 2.3, 0.1, IRON, 0.02)
-    s.box(0, 1.4, LEAF - 0.06, 0.1, 2.55, 0.1, IRON, 0.02)
-    for y in (0.22, 1.02):
+    # sotto è rialzata: aprendosi passa sopra il vialetto che sale
+    s.box(0, 1.5, LEAF - 0.06, 0.1, 2.35, 0.1, IRON, 0.02)
+    for y in (0.36, 1.02):
         s.box(0, y, LEAF / 2, 0.09, 0.1, LEAF - 0.1, IRON, 0.02)
     s.tube([(0, top(LEAF * i / 6), LEAF * i / 6) for i in range(7)], 0.055, IRON, 6)
-    s.box(0, 0.62, LEAF / 2, 0.04, 0.7, LEAF - 0.2, IRON, 0.01)
+    s.box(0, 0.69, LEAF / 2, 0.04, 0.58, LEAF - 0.2, IRON, 0.01)
     for x in (-0.03, 0.03):
         for z in (0.62, 1.62):
-            s.box(x, 0.62, z, 0.03, 0.46, 0.72, GOLD, 0.01)
+            s.box(x, 0.69, z, 0.03, 0.4, 0.72, GOLD, 0.01)
     for i in range(1, 6):
         z = LEAF * i / 6
         if i == 3:
@@ -147,13 +148,13 @@ def gate_sea():
     both(side, s)
     gull(s, 0, 3.86, 7.1, 200)
     # l'arco leggero con la bandierine nautiche
-    s.tube([(0, 3.55 + math.sin(math.pi * i / 10) * 0.9, -2.5 + 5.0 * i / 10) for i in range(11)], 0.07, "plastic_white", 7)
+    s.tube([(0, 3.95 + math.sin(math.pi * i / 10) * 0.5, -2.55 + 5.1 * i / 10) for i in range(11)], 0.07, "plastic_white", 7)
     for i in range(1, 10):
-        z, y = -2.5 + 5.0 * i / 10, 3.55 + math.sin(math.pi * i / 10) * 0.9
+        z, y = -2.55 + 5.1 * i / 10, 3.95 + math.sin(math.pi * i / 10) * 0.5
         mat = ("paint_tomato", "plastic_blue", "plastic_glossy_yellow")[i % 3]
         tri = [(0, y - 0.03, z - 0.19), (0, y - 0.03, z + 0.19), (0, y - 0.44, z)]
         s.add([(-0.02, *p[1:]) for p in tri] + [(0.02, *p[1:]) for p in tri], [[0, 2, 1][::-1], [3, 4, 5][::-1]], mat, 1)
-    with s.at(0, 4.6, 0, ry=90):
+    with s.at(0, 4.96, 0, ry=90):
         anchor(s)
     return s
 
@@ -180,9 +181,9 @@ def gull(s, x, y, z, ry=0, wings=False):
 
 def gate_sea_leaf():
     s = Sculpt(3)
-    s.box(0, 1.3, 0.08, 0.12, 2.45, 0.14, "plastic_blue", 0.03)
-    s.box(0, 1.3, LEAF - 0.08, 0.12, 2.45, 0.14, "plastic_blue", 0.03)
-    for y in (0.2, 2.42):
+    s.box(0, 1.37, 0.08, 0.12, 2.31, 0.14, "plastic_blue", 0.03)
+    s.box(0, 1.37, LEAF - 0.08, 0.12, 2.31, 0.14, "plastic_blue", 0.03)
+    for y in (0.32, 2.42):
         s.box(0, y, LEAF / 2, 0.12, 0.16, LEAF, "plastic_blue", 0.03)
     for i in range(5):
         s.box(0, 1.3, 0.32 + i * 0.395, 0.06, 2.1, 0.35, "plastic_white", 0.02, skip="-y +y")
@@ -251,7 +252,7 @@ def gate_mountain_leaf():
 
     for i in range(5):
         z0, z1 = LEAF * i / 5 + 0.02, LEAF * (i + 1) / 5 - 0.02
-        s.prism([(z0, 0.08), (z1, 0.08), (z1, top(z1)), (z0, top(z0))], -0.07, 0.07, WOOD if i % 2 else "wood_dark", axis="x", bevel=0.025)
+        s.prism([(z0, 0.2), (z1, 0.2), (z1, top(z1)), (z0, top(z0))], -0.07, 0.07, WOOD if i % 2 else "wood_dark", axis="x", bevel=0.025)
     for y in (0.5, 1.75):
         s.box(0, y, LEAF / 2, 0.22, 0.2, LEAF - 0.02, IRON, 0.03)
         for x in (-0.12, 0.12):
@@ -348,8 +349,8 @@ def hibiscus(s, x, y, z, r, mat="plastic_pink"):
 
 def gate_tropical_leaf():
     s = Sculpt(6)
-    for z in (0.1, LEAF - 0.1):
-        bamboo(s, (0, 0.08, z), (0, 2.55, z), 0.095)
+    for z, low in ((0.1, 0.08), (LEAF - 0.1, 0.3)):
+        bamboo(s, (0, low, z), (0, 2.55, z), 0.095)
     for y in (0.35, 1.3, 2.25):
         bamboo(s, (0, y, 0.1), (0, y, LEAF - 0.1), 0.085)
     for y0, y1 in ((0.35, 1.3), (1.3, 2.25)):
@@ -374,7 +375,7 @@ def gate_board():
     for x in (-0.98, 0.98):
         s.slab(x, 0, -0.06, 0.2, 3.9, 0.2, WOOD, 0.04, skip="-y")
         s.slab(x, 0, -0.06, 0.42, 0.14, 0.62, STONE, 0.05, skip="-y")
-        s.ball(x, 4.0, -0.06, 0.15, GOLD, 9, 6)
+        s.ball(x, 3.9, -0.06, 0.14, GOLD, 9, 6)
     s.box(0, 2.1, 0, 2.12, 3.35, 0.12, "paper_cream", 0.03)
     s.ring(kit.rect(2.36, 3.6, 0, 0.3), kit.rect(2.06, 3.3, 0, 0.45), -0.08, 0.13, "paint_tomato", 0.04, back=True)
     s.box(0, 2.93, 0.065, 1.9, 0.045, 0.03, "paint_tomato", 0.01, skip="-z")

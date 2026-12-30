@@ -46,6 +46,9 @@ shape = SubResource("Shape_Lintel")
 [node name="Door" parent="." instance=ExtResource("1_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, 4.1)
 
+[node name="Panel" parent="Door" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.615, 1.155, -0.035)
+
 [node name="DoorInside" type="Marker3D" parent="."]
 editor_description = "Un punto a terra appena dentro la porta."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, 3.5)
@@ -67,3 +70,5 @@ occluder = SubResource("Occluder_Front")
 editor_description = "Nasconde quello che sta dietro questo muro (occlusion culling): un po' più sottile e piccolo del muro, dentro di lui."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 1.5, 4.1)
 occluder = SubResource("Occluder_FrontRight")
+
+[editable path="Door"]

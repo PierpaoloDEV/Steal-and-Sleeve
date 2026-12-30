@@ -19,4 +19,4 @@ script = ExtResource("3_motion")
 part = NodePath("Model/Spine/Page")
 drive = 4
 move = 2
-amount = 152.0
+amount = 145.0
