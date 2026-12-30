@@ -227,6 +227,8 @@ func test_machines_work_by_day_and_by_evening_without_any_scene() -> void:
 func _busy_run() -> Run:
 	var run := _run()
 	run.upgrades[Upgrades.UNPACKER_ID] = 2
+	# La seconda scrivania aspetta ancora di essere montata.
+	run.parts[BackroomSim.DESK_ID] = 1
 	run.upgrades[Upgrades.UNPACKER_SPEED_ID] = 2
 	_bay_to_box(run)
 	for i in 30:

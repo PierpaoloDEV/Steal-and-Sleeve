@@ -31,6 +31,7 @@ func test_the_biggest_plan_of_every_backroom_fits() -> void:
 			5: _plan(0, 12, 0, 2), 6: _plan(0, 15, 4, 3)}
 	for level: int in plans:
 		var run := _evening(level)
+		run.parts[Factory.DESK] = plans[level].desks
 		assert_bool(Factory.new().build(run, plans[level])).override_failure_message(
 				"Il piano del retrobottega %d non ci sta" % level).is_true()
 		assert_bool(run.layout.is_valid(level)).is_true()
@@ -56,6 +57,8 @@ func test_machines_open_what_the_plan_promises() -> void:
 func test_changing_plan_keeps_the_parts() -> void:
 	var run := _evening(4)
 	var factory := Factory.new()
+	assert_int(factory.missing_price(run, _plan(4))).is_equal(-1)
+	run.parts[Factory.DESK] = 4
 	assert_bool(factory.build(run, _plan(4))).is_true()
 	assert_int(factory.missing_price(run, _plan(4))).is_equal(0)
 	var money := run.money

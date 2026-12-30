@@ -77,7 +77,8 @@ func blueprint(level: int, plan: Plan) -> Variant:
 	return _found[key]
 
 
-## Quanto costa comprare quello che manca per montare `plan`, in centesimi; -1 se non ci sta.
+## Quanto costa comprare quello che manca per montare `plan`, in centesimi; -1 se non ci sta o
+## se manca una scrivania, che arriva solo con lo sbustatore.
 func missing_price(run: Run, plan: Plan) -> int:
 	var pieces: Variant = blueprint(run.backroom_level, plan)
 	if pieces == null:
@@ -87,7 +88,10 @@ func missing_price(run: Run, plan: Plan) -> int:
 		needed[piece[0]] = needed.get(piece[0], 0) + 1
 	var total := 0
 	for id: String in needed:
-		total += maxi(0, needed[id] - _owned(run, id)) * run.machine_price(id)
+		var missing := maxi(0, needed[id] - _owned(run, id))
+		if missing > 0 and not Machines.find(id).for_sale():
+			return -1
+		total += missing * run.machine_price(id)
 	return total
 
 

@@ -14,7 +14,8 @@ func test_every_file_in_the_folder_is_listed_and_loads() -> void:
 		assert_object(data).override_failure_message(id).is_not_null()
 		assert_str(data.id).is_equal(id)
 		assert_int(data.backroom).override_failure_message(id).is_between(2, 6)
-		assert_int(data.price).override_failure_message(id).is_greater(0)
+		# Solo la scrivania non si compra: arriva con lo sbustatore (§6.5).
+		assert_bool(data.for_sale()).override_failure_message(id).is_equal(id != BackroomSim.DESK_ID)
 
 
 func test_names_and_effects_are_translated() -> void:

@@ -803,7 +803,7 @@ Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0,
 - È un negozio vero della strada, di fronte al tuo. Ci entri in prima persona e al bancone premi **E**: si apre il **tuo tablet sulla scheda Ferramenta** (§6.1), la stessa schermata del Catalogo online.
 - **Il catalogo** è una lista divisa per livello del retrobottega, come "I miei pezzi": colore del tipo, nome, ingombro, effetto in breve, quanti ne hai e prezzo. I nastri hanno due pulsanti, **×1** e **×10**; gli altri si comprano uno alla volta. I macchinari appena sbloccati hanno l'etichetta NUOVO.
 - I pezzi comprati finiscono nei **Pezzi da montare** (§6.1), il menu da cui li prendi per piazzarli; nel retrobottega non c'è nessuna area di consegna.
-- Un pezzo smontato torna nei Pezzi da montare; si può rivendere alla Ferramenta al 50%.
+- Un pezzo smontato torna nei Pezzi da montare; si può rivendere alla Ferramenta al 50%, tranne la scrivania (§6.5).
 - Il catalogo mostra anche i macchinari del **prossimo** livello di retrobottega, con il lucchetto. Di quelli ancora dopo non si vede niente, come per i potenziamenti (§9.0).
 - Potenziamento **Catalogo online**: compri direttamente dalla scheda Ferramenta del tablet (§6.1), senza attraversare la strada.
 
@@ -811,7 +811,7 @@ Ritmo misurato nel prototipo, indicativo: 2–3 s a bustina a mano al livello 0,
 |---|---|---|---|---|
 | **Nastro trasportatore** | trasporta bustine o carte in una direzione; 1 cella/s, **2 oggetti/s** (§6.7) | 1×1 | 2 | 2 € |
 | **Baia di carico** | prende bustine dal deposito e le mette su un nastro (scegli tu: "manda 20 bustine del set X" o "tutto") | 1×2 | 2 | 30 € |
-| **Scrivania sbustatore** | uno sbustatore apre le bustine: ingresso bustine → uscita carte, o **cestino** da 100 carte se non ha nastri in uscita (§6.1) | 2×2 | 2 | 40 € (+ assumere lo sbustatore, §6.5) |
+| **Scrivania sbustatore** | uno sbustatore apre le bustine: ingresso bustine → uscita carte, o **cestino** da 100 carte se non ha nastri in uscita (§6.1) | 2×2 | 2 | non si vende: arriva con lo sbustatore (§6.5) |
 | **Cassetta carte** | raccoglie le carte a fine nastro, fino a **100**; se è piena il nastro si ferma. **E** mette le sue carte nel mazzetto (§7.4) | 1×1 | 2 | 10 € |
 | **Splitter / Unione** | divide un flusso in 2, un oggetto di qua e uno di là; **se un lato è pieno manda tutto dall'altro** / unisce 2 flussi | 1×1 | 3 | 30 € |
 | **Nastro veloce** | come il nastro, ×2 velocità: **4 oggetti/s** | 1×1 | 3 | 10 € |
@@ -878,7 +878,9 @@ Smistatore → (Negozio) → Splitter ─┬→ Alimentatore → espositori
   Così però metà delle carte va al veicolo anche quando in negozio c'è posto. Per fare meglio si alza la soglia dello smistatore, si fa crescere il negozio o si mettono due Splitter in fila.
 
 ### 6.5 Sbustatori e bracci meccanici
-- Gli **sbustatori** sono dipendenti tutti uguali. **Si comprano una volta sola** come un potenziamento ("Assumi sbustatore", ogni nuovo costa di più: 50, 100, 400, 800 €…) e **non hanno stipendio**. Ognuno ha bisogno di una scrivania.
+- Gli **sbustatori** sono dipendenti tutti uguali. **Si comprano una volta sola** come un potenziamento ("Assumi sbustatore", ogni nuovo costa di più: 90, 140, 440, 840 €…) e **non hanno stipendio**.
+- **Ognuno arriva con la sua scrivania**, compresa nel prezzo: finisce nei Pezzi da montare e, appena la piazzi, lui ci lavora. La Ferramenta non vende e non ricompra scrivanie.
+- **Salvataggi di quando si compravano a parte:** chi ha più sbustatori che scrivanie, montate o no, riceve quelle che mancano. Le scrivanie in più restano, e i prossimi sbustatori usano quelle invece di portarne altre.
 - La loro velocità sale con la scala "Velocità sbustatori" (§9.6).
 - I **bracci meccanici** sono macchinari (Ferramenta, livello 5): non servono persone, sono molto più veloci e si potenziano con la scala "Bracci meccanici".
 - La **linea di spacchettamento automatica** è il passo finale: un grosso macchinario industriale, tipo catena di montaggio al contrario. Visivamente è un tunnel lungo con dentro rulli, lame che tagliano le bustine, ventose che separano le carte e una fila di carte che esce dall'altro lato.
@@ -1156,7 +1158,7 @@ I nomi della prima città sono scritti a mano. Nella tabella i chi sono sempre n
 | Rivendita bustina sigillata (veicolo) | 1,6 € |
 | Prezzo box set base (12 bustine) | 40 € |
 | Rivendita box sigillato (veicolo) | 18 € |
-| Primo sbustatore | 50 € (una tantum), ~150 € con scrivania, baia, cassetta e nastri |
+| Primo sbustatore | 90 € con la sua scrivania (una tantum), ~150 € con baia, cassetta e nastri |
 | Giornata 1 attesa | ~14–20 bustine rubate → ~55–80 € (più la Segreta garantita, §2.2) |
 | Giornate 2–5 attese | ~20–24 bustine → ~80–95 € in media, molto variabili |
 | Potenziamento più economico | 35 €, la Giacca (§2.2) |
@@ -1277,8 +1279,8 @@ Prezzi dei livelli 1–3 del retrobottega, ricavati da una piccola simulazione (
 |---|---|
 | Potenziare a liv. 2 un negozio della strada: 1°, 2°, 3°, 4° | 60, 150, 150, 300 € |
 | Nuovo negozio: 3°, 4° | 150, 300 € |
-| Baia di carico, scrivania, cassetta carte, nastro | 30, 40, 10, 2 € |
-| Sbustatore: 1°, 2° | 50, 100 € |
+| Baia di carico, cassetta carte, nastro | 30, 10, 2 € |
+| Sbustatore con scrivania: 1°, 2° | 90, 140 € |
 | Taglierino | 200 € |
 | Giacca liv. 2, 3 | 90, 180 € |
 | Mani veloci liv. 2 | 100 € |
@@ -1304,7 +1306,7 @@ Prezzi dei livelli 1–3 del retrobottega, ricavati da una piccola simulazione (
 | Potenziare a liv. 2: 5°, 6° | 400, 500 € |
 | Banda: 1°, 2° ladro | 1.500, 2.500 € |
 | Corriere in bicicletta, in motorino | 1.000, 3.000 € |
-| Sbustatore: 3°, 4° | 400, 800 € |
+| Sbustatore con scrivania: 3°, 4° | 440, 840 € |
 | Guanti antiscivolo, Corso di formazione | 800, 2.000 € |
 | Splitter o unione, nastro veloce | 30, 10 € |
 | Smistatore per rarità, raccoglitore | 400, 200 € |
@@ -1351,7 +1353,7 @@ Prezzi usati dal simulatore (§8.1), da arrotondare e rifinire giocando. I prezz
 | Banda addestrata | 20.000 € | 120.000 € | 300.000 € |
 | Banda furtiva | 10.000 € | — | 150.000 € |
 | Capobanda | — | — | 400.000 € |
-| Sbustatore: 5°, 6°, 7° | 1.500, 2.500, 4.000 € | — | — |
+| Sbustatore con scrivania: 5°, 6°, 7° | 1.540, 2.540, 4.040 € | — | — |
 | Macchinetta del caffè | 8.000 € | — | — |
 | Mani da prestigiatore | 12.000 € | 60.000 € | — |
 | Bracci Mk2, Mk3 | — | 100.000, 250.000 € | — |
@@ -1400,7 +1402,7 @@ Ogni riga si aggiunge alle precedenti:
 | Retrobottega | Furto | Magazzino | Vendita |
 |---|---|---|---|
 | **1** Stanzetta | Giacca con tasche interne, Scarpe da ginnastica, Mani veloci, **Guanti calamita** (3 m) | — | pickup (di partenza) |
-| **2** Stanza | Guanti calamita 5 m, Scarpe da running, Scarpe silenziose, Occhiali 1, Radar 1, Borsone, Monetina, Parlantina, Carrello della spesa | nastri, baia di carico, scrivania, cassetta carte, sbustatori, Taglierino, Mani da prestigiatore 1 | Furgone, **Apri il bancone** |
+| **2** Stanza | Guanti calamita 5 m, Scarpe da running, Scarpe silenziose, Occhiali 1, Radar 1, Borsone, Monetina, Parlantina, Carrello della spesa | nastri, baia di carico, cassetta carte, sbustatori con la loro scrivania, Taglierino, Mani da prestigiatore 1 | Furgone, **Apri il bancone** |
 | **3** Piccolo magazzino | **Aspiratore**, **Banda**, **Corriere** (bicicletta e motorino), Scarpe da corsa professionali, Occhiali 2, Radar 2, Faccia d'angelo, Grimaldello, Soffiata, Travestimento, Saldi del giovedì | splitter e unione, nastri veloci, smistatore per rarità, raccoglitore, Guanti antiscivolo, Corso di formazione, Mani da prestigiatore 2 (raffica) | Camion, Insegna luminosa, Contatti all'ingrosso |
 | **4** Magazzino | **Granata**, **Drone**, Guanti calamita 8 m, Scarpe con le molle, Occhiali 3, Radar 3, Scontrino falso, Bocchettone largo, Tutto lo scaffale | smistatore programmabile, nastro al veicolo, alimentatore espositori, Centralina, **duplicatore**, Macchinetta del caffè, Mani da prestigiatore 3, Catalogo online | Tir, Scaffale sigillati |
 | **5** Grande magazzino (apre una nuova via) | Sciame di 2 droni, Risucchio potenziato, Scarpe a razzo, Radar 4 | **bracci meccanici** fino a Mk3, nastri express, Inchiostro olografico, Mani da prestigiatore 4 | Elicottero, Secondo veicolo, Arredo di lusso |
@@ -1582,7 +1584,7 @@ I **macchinari** si comprano alla Ferramenta (§6.3); qui ci sono i potenziament
 | Potenziamento | Effetto |
 |---|---|
 | **Espandi retrobottega** (livelli, §6.1) | più spazio, sblocca nuovi macchinari |
-| **Assumi sbustatore** (ognuno costa di più) | +1 dipendente, senza stipendio (serve una scrivania) |
+| **Assumi sbustatore** (ognuno costa di più) | +1 dipendente, senza stipendio, con la sua scrivania da montare (§6.5) |
 | **Mani da prestigiatore** (4 livelli, §6.2) | apri più in fretta al banco; liv. 2 sblocca la raffica, liv. 3 e 4 aprono 3 e 5 bustine insieme |
 | **Velocità sbustatori** (scala qui sotto) | gli sbustatori aprono più bustine al minuto |
 | **Bracci meccanici Mk2, Mk3** | potenziano tutti i bracci già piazzati |
@@ -2207,7 +2209,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - A mano: l'Album è un librone su un leggio accanto al banco da lavoro, dove si porta il mazzetto e si sceglie da una griglia (§7.4).
 - Errori di stampa di valore diverso: nome ×3, Attacco/Difesa ×5, illustrazione capovolta ×7; si vedono anche nel mazzetto dell'Album, ma l'etichetta compare solo a cose fatte (§7.2, §7.4).
 - Moltiplicatori dei set per livello del negozio (§7.1) e curva di bilanciamento verso la villa (§8.1).
-- Sbustatori comprati una volta, tutti uguali, nessuno stipendio; scala di velocità poi bracci meccanici (§6.5, §9.6).
+- Sbustatori comprati una volta, tutti uguali, con la loro scrivania, nessuno stipendio; scala di velocità poi bracci meccanici (§6.5, §9.6).
 - Passanti in strada, 1 su 4 con una bustina o una carta che sporge: si sfila da dietro mentre camminano, nessuno ti becca, la sera hanno le tasche vuote (§3.9).
 - 3 richiami per qualunque negozio, in tutto e non per commesso; anche il controllore ne dà 1 alla volta (§4.3).
 - Nessuna confisca: chi ti prende non ti toglie mai le bustine in tasca o nel sacco; torna sullo scaffale solo l'oggetto rubato che hai in mano, box compreso (§4.3).
