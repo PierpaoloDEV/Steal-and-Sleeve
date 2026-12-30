@@ -71,6 +71,17 @@ func test_nonsense_is_refused() -> void:
 	assert_bool(keys.is_default()).is_true()
 
 
+## La rotella non si tiene premuta: la prendono solo i comandi che vanno a scatti (§10.1).
+func test_only_the_bundle_takes_the_wheel() -> void:
+	var keys := KeyBindings.new()
+	var up := "mouse:%d" % MOUSE_BUTTON_WHEEL_UP
+	assert_str(keys.inputs("bundle_previous")[0]).is_equal(up)
+	assert_bool(keys.rebind("interact", 0, up)).is_false()
+	assert_bool(keys.rebind("bundle_next", 0, up)).is_true()
+	assert_array(keys.conflicts("bundle_next", 0)).contains_exactly(["bundle_previous"])
+	assert_bool(keys.rebind("bundle_next", 0, "key:%d" % KEY_N)).is_true()
+
+
 func test_changed_keys_come_back_from_the_file() -> void:
 	var settings := GameSettings.new()
 	settings.keys.rebind("crouch", 1, "key:%d" % KEY_X)

@@ -97,10 +97,22 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	_scroll_bundle(event)
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not locked:
 		look(event.screen_relative)
 	elif event is InputEventMouseButton and event.pressed and not locked and not cursor_free:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+## La rotella scorre il mazzetto in mano (§7.4). Si conta ogni scatto, anche più d'uno nello stesso
+## fotogramma. Con un pannello aperto o costruendo la rotella non è sua.
+func _scroll_bundle(event: InputEvent) -> void:
+	if locked or cursor_free or Game.run == null or Game.run.building:
+		return
+	if event.is_action_pressed("bundle_next", true):
+		Game.run.bundle_in_order().scroll(1)
+	elif event.is_action_pressed("bundle_previous", true):
+		Game.run.bundle_in_order().scroll(-1)
 
 
 ## Gira il corpo a destra/sinistra e la testa su/giù di uno spostamento del mouse in pixel,

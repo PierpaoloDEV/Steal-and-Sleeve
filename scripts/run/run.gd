@@ -101,6 +101,8 @@ var deposit_boxes: Array[Box] = []
 var tray: Array[Card] = []
 ## Il mazzetto (§7.4): le carte prese in mano dal vassoio, tutte insieme e senza limite.
 var bundle: Array[Card] = []
+## Il mazzetto in ordine di valore e la carta in cima (§7.4): si legge da `bundle_in_order`.
+var _bundle_order := BundleOrder.new()
 ## Se la modalità costruzione è accesa (§6.1): il mazzetto non si vede e le carte non si toccano.
 ## La tiene il `BackroomBuilder`; non si salva, ricaricando è spenta.
 var building := false
@@ -715,6 +717,12 @@ func put_in_album(card: Card) -> AlbumResult:
 	return AlbumResult.ADDED
 
 
+## Il mazzetto in ordine di valore, con la carta in cima, in pari con le carte che hai in mano.
+func bundle_in_order() -> BundleOrder:
+	_bundle_order.sync(bundle, market)
+	return _bundle_order
+
+
 ## Se si possono riempire a mano gli espositori del tuo negozio (§5.4): di giorno e di sera, col
 ## bancone aperto.
 func can_fill_displays() -> bool:
@@ -728,6 +736,17 @@ func show_card(card: Card) -> bool:
 		return false
 	bundle.erase(card)
 	return true
+
+
+## Se E su un espositore può esporre la carta in cima al mazzetto (§5.4): serve anche un posto.
+func can_show_top_card() -> bool:
+	return can_fill_displays() and not bundle.is_empty() and your_shop.card_room() > 0
+
+
+## Mette negli espositori la carta in cima al mazzetto; in cima resta quella dopo. False, senza
+## cambiare niente, se non si può.
+func show_top_card() -> bool:
+	return can_show_top_card() and show_card(bundle_in_order().top())
 
 
 ## "Riempi con le più care" (§5.4): le carte più care del mazzetto vanno negli espositori finché

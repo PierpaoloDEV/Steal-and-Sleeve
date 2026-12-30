@@ -4,6 +4,8 @@ extends Control
 ## sotto l'orologio, con quante carte sono e quante per rarità, dalla più rara. Per restare piccolo
 ## le rarità stanno su due colonne e senza nome: le dicono le stelle e il colore, come sulle carte. Se lì sotto il Foglietto (§2.2) non gli lascia posto, sta accanto all'orologio. Le rarità che non hai non si leggono; a mani vuote non c'è niente.
 ## Gli errori di stampa non li dice nessuno: se ne deve accorgere il giocatore (§7.2).
+## In fondo la carta in cima, quella che la rotella sceglie: nome, valore e che posto ha dalla più
+## cara, così si vede che si scorre anche tra carte uguali.
 ## Legge il Run in corso e riconta solo quando il mazzetto cambia: può avere migliaia di carte.
 
 const MARGIN := 24.0
@@ -11,13 +13,18 @@ const MARGIN := 24.0
 const TOP := 160.0
 ## Accanto al post-it dell'orologio, quando sotto non c'è posto.
 const BESIDE := Vector2(236, 24)
+const TOP_WIDTH := 190.0
 
 var _sheet: PanelContainer
 var _title: Label
 var _rows: GridContainer
+var _top_name: Label
+var _top_value: Label
 ## Il mazzetto già contato: di quale Run e quante carte.
 var _shown_run: Run
 var _shown_count := -1
+## La carta in cima già scritta: quale, quanto vale e che posto ha.
+var _shown_top := []
 ## Se adesso sta accanto all'orologio.
 var _beside := false
 
@@ -47,13 +54,23 @@ func _process(_delta: float) -> void:
 ## Mostra il mazzetto di `run`; senza Run, a mani vuote o costruendo (§6.1) il foglietto è nascosto.
 func show_run(run: Run) -> void:
 	var count := run.bundle.size() if run != null and not run.building else 0
-	if run == _shown_run and count == _shown_count:
+	var order := run.bundle_in_order() if count > 0 else null
+	var top := [order.top(), order.top_price(), order.at] if count > 0 else []
+	if run == _shown_run and count == _shown_count and top == _shown_top:
 		return
+	var recount := run != _shown_run or count != _shown_count
 	_shown_run = run
 	_shown_count = count
+	_shown_top = top
 	_sheet.visible = count > 0
-	if count > 0:
+	if count == 0:
+		return
+	if recount:
 		_write(run.bundle)
+	var card := order.top()
+	_top_name.text = card.printed_name()
+	_top_value.text = "%s · %d/%d" % [MoneyText.text(order.top_price()), order.at + 1, count]
+	_place.call_deferred()
 
 
 ## Quante carte di `cards` ci sono per ogni rarità, dalla Comune alla Leggendaria.
@@ -74,6 +91,11 @@ func shown_lines() -> Array[String]:
 	for entry in _rows.get_children():
 		out.append("%s %s" % [(entry.get_child(0) as Label).text, (entry.get_child(1) as Label).text])
 	return out
+
+
+## La carta in cima come si legge, nome e valore; vuoto a mani vuote.
+func top_text() -> String:
+	return "%s %s" % [_top_name.text, _top_value.text] if _sheet.visible else ""
 
 
 func _write(cards: Array[Card]) -> void:
@@ -101,7 +123,6 @@ func _write(cards: Array[Card]) -> void:
 		number.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		number.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		entry.add_child(number)
-	_place.call_deferred()
 
 
 ## Se il Foglietto in mano arriva a coprirlo.
@@ -139,3 +160,14 @@ func _build() -> void:
 	_rows.add_theme_constant_override("h_separation", 18)
 	_rows.add_theme_constant_override("v_separation", -2)
 	column.add_child(_rows)
+	_top_name = Cartoleria.ink_label(16)
+	_top_name.name = "TopName"
+	_top_name.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	# Larghezza fissa: scorrendo il foglietto non balla, e un nome lungo si tronca.
+	_top_name.custom_minimum_size = Vector2(TOP_WIDTH, 0)
+	_top_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	column.add_child(_top_name)
+	_top_value = Cartoleria.ink_label(16)
+	_top_value.name = "TopValue"
+	_top_value.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	column.add_child(_top_value)

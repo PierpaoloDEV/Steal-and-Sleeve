@@ -1,7 +1,8 @@
 class_name HeldBundle
 extends Node3D
 ## Il mazzetto che hai in mano, a sinistra davanti alla camera (SPEC §7.4): una pila di carte, più
-## spessa quando sono di più, con in cima l'ultima presa. Senza collisioni, così il raggio
+## spessa quando sono di più, con in cima l'ultima presa o quella scelta con la rotella. Senza
+## collisioni, così il raggio
 ## d'interazione ci passa attraverso. In modalità costruzione non si vede (§6.1). Legge il Run in
 ## corso.
 
@@ -59,19 +60,19 @@ static func thickness(count: int) -> float:
 func _refresh() -> void:
 	var run: Run = Game.run
 	var count := run.bundle.size() if run != null and not run.building else 0
-	if run == _shown_run and count == _shown_count:
+	var top := run.bundle_in_order().top() if count > 0 else null
+	if run == _shown_run and count == _shown_count and top == _card:
 		return
 	_shown_run = run
 	_shown_count = count
 	visible = count > 0
+	_card = top
 	if count == 0:
-		_card = null
 		return
 	var deep := thickness(count)
 	(_pile.mesh as BoxMesh).size = Vector3(CARD_SIZE.x * 0.99, CARD_SIZE.y * 0.99, deep)
 	# La pila cresce all'indietro: la carta in cima resta dov'è.
 	_pile.position.z = -deep / 2.0 - 0.0005
-	_card = run.bundle.back()
 	_paint.set_shader_parameter("tex", CardArt.big_texture(_card))
 	CardFace.set_holo(_paint, _card)
 
