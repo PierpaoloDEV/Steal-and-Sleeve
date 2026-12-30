@@ -10,6 +10,7 @@ editor_description = "Il cancello dell'isola (SPEC §2.1 e §3.1): gate_base coi
 [node name="Frame" parent="." instance=ExtResource("2_frame")]
 
 [node name="Model" parent="LeafLeft" instance=ExtResource("3_leaf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0, 0.01)
 
 [node name="Model" parent="LeafRight" instance=ExtResource("3_leaf")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.2, 0, -0.01)

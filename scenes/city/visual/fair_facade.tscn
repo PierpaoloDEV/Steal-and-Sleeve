@@ -70,6 +70,9 @@ shape = SubResource("BoxShape3D_7")
 [node name="Door" parent="." instance=ExtResource("1_e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 0, 15.1)
 
+[node name="Panel" parent="Door" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.615, 1.155, -0.035)
+
 [node name="DoorInside" type="Marker3D" parent="."]
 editor_description = "Un punto a terra appena dentro la porta."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, 14.5)
@@ -91,3 +94,5 @@ occluder = SubResource("BoxOccluder3D_11")
 editor_description = "Nasconde quello che sta dietro questo telo (occlusion culling): un po' più sottile e piccolo, dentro di lui."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.7, 2, 15.1)
 occluder = SubResource("BoxOccluder3D_12")
+
+[editable path="Door"]

@@ -150,7 +150,7 @@ def fair_interior():
 
     b = Batch()
     for x, y in LAMPS:
-        b.tube([(x, y, 5.1), (x, y, roof_z(x, y))], 0.02, "plastic_dark", 4, caps=False)
+        b.tube([(x, y, 5.1), (x, y, roof_z(x, y) - 0.03)], 0.02, "plastic_dark", 4, caps=False)
         b.lathe([(0.46, -0.03), (0.48, 0.0), (0.38, 0.16), (0.14, 0.32), (0.08, 0.42)], (x, y, 4.75), "plastic_glossy_yellow", 12)
     for a, c, n in STRINGS:
         b.tube(lerp_string(a, c, 0.55, n), 0.014, "plastic_dark", 3, caps=False)

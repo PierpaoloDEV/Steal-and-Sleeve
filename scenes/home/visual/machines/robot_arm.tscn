@@ -30,7 +30,7 @@ part = NodePath("Model/TurretA/UpperA")
 drive = 2
 move = 0
 amount = 0.0
-keys = PackedFloat32Array(-15, -41, -15, -15, -41, -38, -41, -15)
+keys = PackedFloat32Array(0, -41, 0, 0, -41, -38, 0, 0)
 phase = 0.0
 
 [node name="MoveForeA" type="Node" parent="."]
@@ -39,7 +39,7 @@ part = NodePath("Model/TurretA/UpperA/ForeA")
 drive = 2
 move = 0
 amount = 0.0
-keys = PackedFloat32Array(-80, -93, -80, -80, -93, -98, -93, -80)
+keys = PackedFloat32Array(-50, -93, -50, -50, -93, -98, -50, -50)
 phase = 0.0
 
 [node name="MoveHandA" type="Node" parent="."]
@@ -48,7 +48,7 @@ part = NodePath("Model/TurretA/UpperA/ForeA/HandA")
 drive = 2
 move = 0
 amount = 0.0
-keys = PackedFloat32Array(-85, -46, -85, -85, -46, -44, -46, -85)
+keys = PackedFloat32Array(-130, -46, -130, -130, -46, -44, -130, -130)
 phase = 0.0
 
 [node name="MoveTurretB" type="Node" parent="."]
@@ -65,7 +65,7 @@ part = NodePath("Model/TurretB/UpperB")
 drive = 2
 move = 0
 amount = 0.0
-keys = PackedFloat32Array(-15, -41, -15, -15, -41, -38, -41, -15)
+keys = PackedFloat32Array(0, -41, 0, 0, -41, -38, 0, 0)
 phase = 0.33
 
 [node name="MoveForeB" type="Node" parent="."]
@@ -74,7 +74,7 @@ part = NodePath("Model/TurretB/UpperB/ForeB")
 drive = 2
 move = 0
 amount = 0.0
-keys = PackedFloat32Array(-80, -93, -80, -80, -93, -98, -93, -80)
+keys = PackedFloat32Array(-50, -93, -50, -50, -93, -98, -50, -50)
 phase = 0.33
 
 [node name="MoveHandB" type="Node" parent="."]
@@ -83,7 +83,7 @@ part = NodePath("Model/TurretB/UpperB/ForeB/HandB")
 drive = 2
 move = 0
 amount = 0.0
-keys = PackedFloat32Array(-85, -46, -85, -85, -46, -44, -46, -85)
+keys = PackedFloat32Array(-130, -46, -130, -130, -46, -44, -130, -130)
 phase = 0.33
 
 [node name="MoveTurretC" type="Node" parent="."]
@@ -100,7 +100,7 @@ part = NodePath("Model/TurretC/UpperC")
 drive = 2
 move = 0
 amount = 0.0
-keys = PackedFloat32Array(-15, -41, -15, -15, -41, -38, -41, -15)
+keys = PackedFloat32Array(0, -41, 0, 0, -41, -38, 0, 0)
 phase = 0.67
 
 [node name="MoveForeC" type="Node" parent="."]
@@ -109,7 +109,7 @@ part = NodePath("Model/TurretC/UpperC/ForeC")
 drive = 2
 move = 0
 amount = 0.0
-keys = PackedFloat32Array(-80, -93, -80, -80, -93, -98, -93, -80)
+keys = PackedFloat32Array(-50, -93, -50, -50, -93, -98, -50, -50)
 phase = 0.67
 
 [node name="MoveHandC" type="Node" parent="."]
@@ -118,7 +118,7 @@ part = NodePath("Model/TurretC/UpperC/ForeC/HandC")
 drive = 2
 move = 0
 amount = 0.0
-keys = PackedFloat32Array(-85, -46, -85, -85, -46, -44, -46, -85)
+keys = PackedFloat32Array(-130, -46, -130, -130, -46, -44, -130, -130)
 phase = 0.67
 
 [node name="TierFront" type="Label3D" parent="."]

@@ -203,7 +203,7 @@ def truck():
     board += [rbox((0.1, 0.08, 0.5), (x, 0, -0.24), 0, paint) for x in (-0.8, 0.8)]
     part(board, "Tailboard", (0, -2.74, 1.06), (-10, 0, 0))
     V.wheels(lambda: V.wheel(0.45, 0.28, rim=CREAM, cap=paint),
-             [(s * 0.93, y, 0.45) for y in (1.8, -1.4, -2.3) for s in (1, -1)])
+             [(s * 0.93, y, 0.45) for y in (1.8, -1.38, -2.32) for s in (1, -1)])
     bodies(((2.1, 1.6, 2.3), (0, 1.85, 1.35)), ((2.1, 3.6, 1.7), (0, -0.9, 1.25)),
            V.stack(0.92, 0.82, -2.6, 1.105, [0.46, 0.44, 0.4], 2, 3, seed=8, seen_rows=1, open_top=True))
 
@@ -309,7 +309,7 @@ def helicopter():
         blade = rbox((0.025, 0.1, 0.34), (0.03, 0, 0.2), 0.01, CREAM, segments=1)
         pipeline._place(blade, (0, 0, 0), (120 * i, 0, 0))
         tail.append(blade)
-    part(tail, "TailRotor", (0.12, -2.46, 2.62))
+    part(tail, "TailRotor", (0.12, -2.56, 2.9))  # sulla deriva, sopra l'alettone
     part([rbox((1.44, 1.0, 0.07), (0, -0.5, 0), 0.02, STEEL, segments=1)]
          + [rbox((1.3, 0.05, 0.03), (0, -0.16 - 0.2 * i, 0.045), 0, YELLOW if i % 2 else DARK) for i in range(5)],
          "Ramp", (0, -1.56, 0.54), (28, 0, 0))
