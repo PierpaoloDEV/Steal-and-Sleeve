@@ -56,6 +56,54 @@ func test_selling_gives_back_half() -> void:
 	assert_bool(run.sell_machine("loading_bay", true)).is_false()
 
 
+## Un acquisto solo (§6.5): lo sbustatore arriva con la scrivania, e montata lui ci lavora.
+func test_an_unpacker_comes_with_his_desk_and_works_once_it_is_placed() -> void:
+	var run := _evening(230_00)
+	for count: int in [1, 2]:
+		assert_bool(run.buy_upgrade(Upgrades.UNPACKER_ID)).is_true()
+		assert_int(run.part_count(BackroomSim.DESK_ID)).is_equal(count)
+	assert_int(run.money).is_equal(0)
+	var desk := run.place_part(BackroomSim.DESK_ID, Vector2i(-3, 2), 1)
+	assert_int(run.desk_state(desk)).is_equal(BackroomSim.DeskState.SLEEPING)
+	desk.goods.append(Goods.of_pack(Pack.new(CardSets.base_set(), 7)))
+	assert_int(run.desk_state(desk)).is_equal(BackroomSim.DeskState.WORKING)
+
+
+func test_the_hardware_store_does_not_deal_in_desks() -> void:
+	var run := _evening(1_000_00)
+	assert_bool(run.buy_machine(BackroomSim.DESK_ID, 1, true)).is_false()
+	run.parts[BackroomSim.DESK_ID] = 1
+	assert_bool(run.sell_machine(BackroomSim.DESK_ID, true)).is_false()
+	assert_int(run.part_count(BackroomSim.DESK_ID)).is_equal(1)
+	assert_int(run.money).is_equal(1_000_00)
+
+
+## Un salvataggio di quando si compravano a parte: chi ha più sbustatori che scrivanie, montate o no,
+## riceve quelle che mancano. Rileggerlo di nuovo non ne dà altre.
+func test_old_saves_get_the_missing_desks() -> void:
+	var run := _evening(77_00)
+	run.upgrades[Upgrades.UNPACKER_ID] = 4
+	run.parts[BackroomSim.DESK_ID] = 1
+	run.layout.add(BackroomSim.DESK_ID, Vector2i(-3, 2), 1)
+	var back := _round_trip(_round_trip(run))
+	assert_int(back.part_count(BackroomSim.DESK_ID)).is_equal(3)
+	assert_int(back.layout.pieces.size()).is_equal(1)
+	assert_int(back.upgrade_level(Upgrades.UNPACKER_ID)).is_equal(4)
+	assert_int(back.money).is_equal(77_00)
+
+
+## Le scrivanie in più restano, e servono ai prossimi sbustatori.
+func test_spare_desks_of_old_saves_wait_for_the_next_unpackers() -> void:
+	var run := _evening(230_00)
+	run.parts[BackroomSim.DESK_ID] = 1
+	var back := _round_trip(run)
+	assert_int(back.part_count(BackroomSim.DESK_ID)).is_equal(1)
+	back.buy_upgrade(Upgrades.UNPACKER_ID)
+	assert_int(back.part_count(BackroomSim.DESK_ID)).is_equal(1)
+	back.buy_upgrade(Upgrades.UNPACKER_ID)
+	assert_int(back.part_count(BackroomSim.DESK_ID)).is_equal(2)
+
+
 func test_placing_takes_a_part_and_dismantling_gives_it_back() -> void:
 	var run := _evening(100_00)
 	run.buy_machine("card_box", 1, true)
@@ -94,7 +142,7 @@ func test_rotating_a_piece_that_does_not_fit_leaves_it() -> void:
 func test_parts_and_layout_are_saved() -> void:
 	var run := _evening(200_00)
 	run.buy_machine("belt", 10, true)
-	run.buy_machine("unpacker_desk", 1, true)
+	run.parts["unpacker_desk"] = 1
 	run.place_part("unpacker_desk", Vector2i(-3, 2), 1)
 	run.place_part("belt", Vector2i(0, 2), 3)
 	var back := _round_trip(run)

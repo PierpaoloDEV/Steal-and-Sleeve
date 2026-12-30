@@ -960,6 +960,7 @@ func buy_upgrade(id: String) -> bool:
 		return true
 	var staffed := _staffed_desks()
 	upgrades[id] = upgrade_level(id) + 1
+	_give_missing_desks()
 	if _staffed_desks() > staffed:
 		polaroids.offer(Polaroid.new(Polaroid.Moment.UNPACKER))
 		_shoot()
@@ -1019,11 +1020,21 @@ func expand_backroom() -> bool:
 	# L'Apprendista fedele arriva con la sua scrivania appena ci sta (§9.8).
 	if backroom_level == APPRENTICE_BACKROOM and prestige.level(PrestigeBonuses.APPRENTICE_ID) > 0:
 		upgrades[Upgrades.UNPACKER_ID] = upgrade_level(Upgrades.UNPACKER_ID) + 1
-		parts[BackroomSim.DESK_ID] = part_count(BackroomSim.DESK_ID) + 1
+		_give_missing_desks()
 	if backroom_level == Upgrades.MAX_BACKROOM:
 		polaroids.offer(Polaroid.new(Polaroid.Moment.BACKROOM))
 		_shoot()
 	return true
+
+
+## Ogni sbustatore arriva con la sua scrivania (§6.5): quelle che mancano finiscono nei Pezzi da
+## montare. Chi ne ha già una in più, dai salvataggi di quando si compravano a parte, usa quella.
+func _give_missing_desks() -> void:
+	var desks := part_count(BackroomSim.DESK_ID) + layout.pieces.filter(
+			func(p: BackroomLayout.Piece) -> bool: return p.id == BackroomSim.DESK_ID).size()
+	var missing := upgrade_level(Upgrades.UNPACKER_ID) - desks
+	if missing > 0:
+		parts[BackroomSim.DESK_ID] = part_count(BackroomSim.DESK_ID) + missing
 
 
 ## Le novità dell'ultima espansione sono state viste (tablet chiuso di sera): da ora vanno al
@@ -1061,10 +1072,11 @@ func machine_resale(id: String) -> int:
 	return machine_price(id) / 2
 
 
-## Se adesso si possono comprare `count` macchinari `id`: la Ferramenta è aperta per te, il
-## macchinario è sbloccato e bastano i soldi.
+## Se adesso si possono comprare `count` macchinari `id`: la Ferramenta è aperta per te e lo
+## vende, il macchinario è sbloccato e bastano i soldi.
 func can_buy_machine(id: String, count: int, at_counter: bool) -> bool:
 	return count > 0 and hardware_open(at_counter) and machine_open(id) \
+			and Machines.find(id).for_sale() \
 			and money >= machine_price(id) * count
 
 
@@ -1080,7 +1092,7 @@ func buy_machine(id: String, count: int, at_counter: bool) -> bool:
 
 ## Se adesso si può rivendere un macchinario `id` dei Pezzi da montare alla Ferramenta.
 func can_sell_machine(id: String, at_counter: bool) -> bool:
-	return part_count(id) > 0 and hardware_open(at_counter)
+	return part_count(id) > 0 and Machines.find(id).for_sale() and hardware_open(at_counter)
 
 
 ## Rivende alla Ferramenta un macchinario `id` dei Pezzi da montare, alla metà del prezzo (§6.3).
@@ -2327,6 +2339,8 @@ static func from_dict(source: Variant) -> Run:
 			run._take_apart(piece)
 	if not run.layout.is_valid(run.backroom_level):
 		return null
+	# La scrivania arriva con lo sbustatore: prima si comprava a parte, e qualcuna può mancare.
+	run._give_missing_desks()
 	if run.past_days < 0 or run.past_stolen < 0:
 		return null
 	if data.broken or run.day < 1 or run.city < 1 or run.money < 0 or run.pocket_slots < 0 \

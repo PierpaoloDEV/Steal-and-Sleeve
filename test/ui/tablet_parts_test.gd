@@ -63,14 +63,28 @@ func test_at_the_counter_belts_come_by_one_or_ten() -> void:
 
 
 func test_selling_is_at_half_price() -> void:
-	var run := _evening(40_00)
+	var run := _evening(30_00)
 	_tablet.open(run, Tablet.Tab.HARDWARE, true)
-	assert_bool(_tablet.can_sell("unpacker_desk")).is_false()
-	_tablet.buy_machine("unpacker_desk")
+	assert_bool(_tablet.can_sell("loading_bay")).is_false()
+	_tablet.buy_machine("loading_bay")
 	_tablet._refresh()
-	assert_bool(_tablet.can_sell("unpacker_desk")).is_true()
-	assert_bool(_tablet.sell_machine("unpacker_desk")).is_true()
-	assert_int(run.money).is_equal(20_00)
+	assert_bool(_tablet.can_sell("loading_bay")).is_true()
+	assert_bool(_tablet.sell_machine("loading_bay")).is_true()
+	assert_int(run.money).is_equal(15_00)
+
+
+## La scrivania arriva con lo sbustatore (§6.5): si vede tra i pezzi, mai alla Ferramenta.
+func test_the_desk_is_among_the_parts_but_not_in_the_store() -> void:
+	var run := _evening(1_000_00)
+	run.parts[BackroomSim.DESK_ID] = 1
+	_tablet.open(run, Tablet.Tab.HARDWARE, true)
+	assert_bool(_tablet.shows("loading_bay")).is_true()
+	assert_bool(_tablet.shows(BackroomSim.DESK_ID)).is_false()
+	assert_bool(_tablet.can_press_machine(BackroomSim.DESK_ID)).is_false()
+	assert_bool(_tablet.can_sell(BackroomSim.DESK_ID)).is_false()
+	_tablet.close()
+	_tablet.open(run, Tablet.Tab.PARTS)
+	assert_bool(_tablet.shows_part(BackroomSim.DESK_ID)).is_true()
 
 
 func test_away_from_the_counter_it_needs_the_online_catalog() -> void:

@@ -362,7 +362,7 @@ L'insieme di **Potenziamenti**, macchinari, gadget e complici che un'espansione 
 _Evita_: fase (che è una tappa del bilanciamento), tier, albero
 
 **Sbustatore**:
-Un dipendente che apre **Bustine** a una scrivania del **Retrobottega**; si compra una volta sola.
+Un dipendente che apre **Bustine** a una scrivania del **Retrobottega**; si compra una volta sola, insieme alla sua scrivania.
 _Evita_: dipendente, operaio
 
 **Duplicatore**:

@@ -26,7 +26,8 @@ enum Ports { STRAIGHT, SPLIT, MERGE, OUT_ONLY, IN_ANY, FREE, NONE }
 @export var effect_key := ""
 ## Il livello del retrobottega che lo sblocca (§6.3).
 @export var backroom := 2
-## Il prezzo alla Ferramenta, in centesimi (§6.3); si rivende alla metà.
+## Il prezzo alla Ferramenta, in centesimi (§6.3); si rivende alla metà. 0: la Ferramenta non lo
+## tratta, come la scrivania, che arriva con lo sbustatore (§6.5).
 @export var price := 0
 ## Quante celle occupa: di traverso × nel verso in cui guarda.
 @export var footprint := Vector2i.ONE
@@ -42,6 +43,11 @@ enum Ports { STRAIGHT, SPLIT, MERGE, OUT_ONLY, IN_ANY, FREE, NONE }
 @export var ports := Ports.STRAIGHT
 ## Quanto è alto il corpo solido, in metri: ci si sbatte e lo sguardo lo trova. Il modello può sporgere sopra.
 @export var height := 1.0
+
+
+## Se la Ferramenta lo vende e lo ricompra.
+func for_sale() -> bool:
+	return price > 0
 
 
 ## Quanto rende rivenderlo alla Ferramenta: la metà del prezzo (§6.3).

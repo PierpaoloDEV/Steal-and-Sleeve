@@ -451,6 +451,8 @@ func _rebuild_hardware() -> void:
 		var locked := level > run.backroom_level
 		_list.add_child(_level_title(level, locked))
 		for data in Machines.of_level(level):
+			if not data.for_sale():
+				continue
 			var line := _machine_row(data, locked)
 			if not locked:
 				_rows_by_id[data.id] = line

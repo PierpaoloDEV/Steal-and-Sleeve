@@ -269,6 +269,11 @@ func test_the_apprentice_waits_for_the_second_backroom() -> void:
 	assert_int(run.part_count(BackroomSim.DESK_ID)).is_equal(1)
 	run.expand_backroom()
 	assert_int(run.part_count(BackroomSim.DESK_ID)).is_equal(1)
+	# Il prossimo si paga come il secondo, e porta la sua scrivania.
+	assert_int(run.upgrade_price(Upgrades.UNPACKER_ID)).is_equal(
+			roundi(Upgrades.find(Upgrades.UNPACKER_ID).price(1) * 1.5))
+	run.buy_upgrade(Upgrades.UNPACKER_ID)
+	assert_int(run.part_count(BackroomSim.DESK_ID)).is_equal(2)
 
 
 func test_the_list_goes_from_the_cheapest_with_the_statue_last() -> void:
