@@ -282,6 +282,8 @@ Un **traguardo** è un riconoscimento scherzoso per aver fatto qualcosa di parti
 | **Tasche** | bustine rubate o comprate | 4 slot | potenziabile (giacca, cappotto, borsone) |
 | **Mani** | 1 oggetto "fisico" trasportato (bustina da comprare, box, chiave) | 1 | carrello da potenziamento |
 
+**A schermo** le tasche sono un solo sacchetto di carta, con 4 posti come con 20: vuoto, o con la bustina che spunta, e accanto quante bustine e carte rubate ci sono su quante ce ne stanno ("3/10"). Quando ne entra una la si vede scendere nel sacchetto; con lo scuotimento spento (§10.2) cambia solo il numero. Sacco dell'Aspiratore, Carrello, Borsone e corrieri sono scritti a fianco.
+
 ### 3.4 Svuotare le tasche: lo Scivolo
 - Quando le tasche sono piene l'HUD lo segnala: devi **tornare al tuo negozio**.
 - Appena entri c'è lo **Scivolo** (un tubo/cestone vicino alla porta): interazione "[E] Svuota tasche" → le bustine scivolano nel **Deposito** del retrobottega. Anche i box si buttano nello scivolo.
@@ -1740,7 +1742,7 @@ Tutte le schermate (HUD, tablet, resoconto serale, menu, pausa, impostazioni) ha
 
 **Fase giorno**
 - Orologio della giornata e soldi (in alto)
-- Slot tasche (in basso), oggetto in mano
+- Tasche (in basso): un solo sacchetto, vuoto o con la bustina che spunta, e il numero accanto ("3/10"); oggetto in mano
 - Prompt contestuali al centro: "[E] Ruba", "[E] Paga", "[E] Svuota tasche" ("[F] Prendi" resta nascosto, §3.5)
 - Foglietto del primo giorno, in mano con J (§2.2)
 - Richiami del negozio in cui ti trovi: tre caselle barrate in rosso ("1 su 3")
@@ -1836,7 +1838,7 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 - **Sottotitoli delle voci**, opzione separata.
 - **Premi una volta invece di tenere premuto**, per ognuna di queste azioni: rubare, aspiratore, raffica, stendere nastri, scatto, accovacciarsi, mirare la granata, saltare le scene. Ognuna ha la sua voce. Nel furto, con l'opzione attiva, la grazia di 0,4 s (§4.1) si sfrutta premendo di nuovo per fermarsi.
 - Oscillazione della testa camminando: sì/no.
-- Scuotimento della camera (vortice, granata, cacciata): sì/no.
+- Scuotimento della camera (vortice, granata, cacciata), e della bustina che entra nelle tasche (§3.3): sì/no.
 - **Riduci i lampi**: flash delle Polaroid, chiusura a cerchio della cacciata, neon.
 - Dimensione di testo e interfaccia: 100–150%. Un foglio che ingrandito non starebbe nella finestra si rimpicciolisce quanto basta; quello delle impostazioni scorre.
 - Mirino sempre visibile (acceso di default); spento, compare solo sopra una cosa che si può usare.
