@@ -62,7 +62,7 @@ def finish(parts, name):
 
 def window(x, z, w, h, style, shutters=True):
     """Finestra con cornice spessa, architrave e davanzale; `style` cambia il contorno."""
-    parts = [block(x, z, w, h, 0.02, PANE, 0)]
+    parts = [block(x, z, w - 0.1, h, 0.02, PANE, 0)]
     f = 0.1
     for side in (-1, 1):
         parts.append(block(x + side * (w - f) / 2, z, f, h, 0.09, TRIM))

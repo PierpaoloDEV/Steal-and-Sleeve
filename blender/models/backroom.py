@@ -106,7 +106,7 @@ def home_wall(p, a, b, ends=False):
 
 
 def store_wall(p, a, b, ends=False):
-    p.band(a, b, 0, 0.16, FLAT, "stone_grey")
+    p.band(a, b, 0, 0.16, FLAT - 0.006, "stone_grey")  # dietro i montanti
     p.strip([(-0.006, 0.16), (-0.006, 1.2)], a, b, RED)
     p.band(a, b, 1.2, 0.07, 0.014, CREAM)
     p.band(a, b, 2.75, 0.07, 0.014, RED)

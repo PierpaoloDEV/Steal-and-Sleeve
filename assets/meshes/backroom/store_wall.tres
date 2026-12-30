@@ -7,7 +7,7 @@
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_hx4fk"]
 _surfaces = [{
-"aabb": AABB(0, 0, 0, 1.5, 0.16, 0.018),
+"aabb": AABB(0, 0, 0, 1.5, 0.16, 0.012),
 "format": 34896613377,
 "index_count": 30,
 "index_data": PackedByteArray("AAABAAIAAAADAAEAAwAEAAEAAwAFAAQABQAGAAQABQAHAAYABwAIAAYABwAJAAgACQAKAAgACQALAAoA"),
@@ -15,7 +15,7 @@ _surfaces = [{
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 12,
-"vertex_data": PackedByteArray("AAAAAAAAAAD//wAA4rgAAP//AAAAAAAAAAAAAOK4AAD///8H//8AAAAA/wf//wAA////9///AAAAAP/3//8AAP/////iuAAAAAD//+K4AAD/////AAAAAAAA//8AAAAA")
+"vertex_data": PackedByteArray("AAAAAAAAAAD//wAAVJUAAP//AAAAAAAAAAAAAFSVAAD///8H//8AAAAA/wf//wAA////9///AAAAAP/3//8AAP////9UlQAAAAD//1SVAAD/////AAAAAAAA//8AAAAA")
 }, {
 "aabb": AABB(0, 0.16, 0, 1.5, 2.6599998, 0.014),
 "format": 34896613377,
@@ -53,7 +53,7 @@ blend_shape_mode = 0
 [resource]
 resource_name = "backroom_kit_store_wall"
 _surfaces = [{
-"aabb": AABB(0, 0, 0, 1.5, 0.16, 0.018),
+"aabb": AABB(0, 0, 0, 1.5, 0.16, 0.012),
 "format": 34896613383,
 "index_count": 30,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEA"),
@@ -62,7 +62,7 @@ _surfaces = [{
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 20,
-"vertex_data": PackedByteArray("AAAAAAAA/////wAA4rj/////AAAAAP//AAAAAOK4//8AAAAA4rhA3P///wf//0Dc//8AAOK4QNwAAP8H//9A3AAA/wf///+/////9////7////8H////vwAA//f///+/AAD/9///QNz/////4rhA3P////f//0DcAAD//+K4QNwAAP//4rj///////8AAP///////+K4//8AAP//AAD///9//z//f/8//3//P/9//z8lb3FfJW9xXyVvcV8lb3Ff/3//f/9//3//f/9//3//f9mQjaDZkI2g2ZCNoNmQjaD/f/+//3//v/9//7//f/+/")
+"vertex_data": PackedByteArray("AAAAAAAA/////wAAVJX/////AAAAAP//AAAAAFSV//8AAAAAVJVA3P///wf//0Dc//8AAFSVQNwAAP8H//9A3AAA/wf///+/////9////7////8H////vwAA//f///+/AAD/9///QNz/////VJVA3P////f//0DcAAD//1SVQNwAAP//VJX///////8AAP///////1SV//8AAP//AAD///9//z//f/8//3//P/9//z8lb3FfJW9xXyVvcV8lb3Ff/3//f/9//3//f/9//3//f9mQjaDZkI2g2ZCNoNmQjaD/f/+//3//v/9//7//f/+/")
 }, {
 "aabb": AABB(0, 0.16, 0, 1.5, 2.6599998, 0.014),
 "format": 34896613383,

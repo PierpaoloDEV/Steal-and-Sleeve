@@ -102,8 +102,8 @@ def facade():
         parts += awning(x, 4.6)
         parts.append(box(x, 0.47, w + 0.16, 0.08, -OUT - 0.03, 0.01, WOOD, 0.015))  # davanzale
     for side in (-1, 1):
-        parts.append(box(side * (DOOR + outer) / 2, 0, outer - DOOR, 0.42, -OUT * 0.7, 0.01, RED, 0))
-        parts.append(box(side * (DOOR + outer) / 2, 0, outer - DOOR, 0.1, -OUT * 0.9, 0.01, "stone_grey", 0))
+        parts.append(box(side * (DOOR + outer) / 2, 0, outer - DOOR - 0.04, 0.42, -OUT * 0.7, 0.01, RED, 0))
+        parts.append(box(side * (DOOR + outer) / 2, 0, outer - DOOR - 0.04, 0.1, -OUT * 0.9, 0.01, "stone_grey", 0))
         parts.append(box(side * (outer - 0.15), 0, 0.3, 2.7, -OUT, 0.01, CREAM))
         parts.append(box(side * (DOOR + 0.08), 0, 0.16, 2.36, -OUT, 0.2, WOOD, 0.015))
         for k in range(4):  # riquadri di legno sotto la vetrina

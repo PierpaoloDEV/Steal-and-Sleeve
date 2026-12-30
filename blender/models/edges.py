@@ -41,10 +41,11 @@ def chimney(s, x, y, z, h, mat, cap):
 
 
 def terrace(s, x, y, w, d, wall, trim):
-    """Un tetto piano col parapetto."""
+    """Un tetto piano col parapetto. Il bordo blu è un centimetro più grande: dove due tetti si toccano copre quello crema."""
+    grow = 0.02 if trim == "plastic_blue" else 0.0
     for z in (-1, 1):
         s.box(x, y + 0.35, z * (d / 2 - 0.12), w, 0.7, 0.24, wall, 0, skip="-y")
-        s.box(x, y + 0.74, z * (d / 2 - 0.12), w + 0.06, 0.14, 0.4, trim, 0)
+        s.box(x, y + 0.74, z * (d / 2 - 0.12), w + 0.06 + grow, 0.14 + grow, 0.4 + grow, trim, 0)
     for k in (-1, 1):
         s.box(x + k * (w / 2 - 0.12), y + 0.35, 0, 0.24, 0.7, d - 0.4, wall, 0, skip="-y")
     s.box(x, y + 0.03, 0, w - 0.2, 0.06, d - 0.2, "stone_grey", 0, skip="-y")
@@ -124,7 +125,7 @@ def hedge(s, style, z):
     s.box(122, 3.08, z, 1.5, 0.2, 40.2, cap, 0.05)
     if style == "sea":
         for i in range(9):
-            s.slab(122, 0, z - 20 + i * 5, 1.5, 3.3, 0.7, "plaster_white", 0, skip="-y")
+            s.slab(122, 0, z - 20 + i * 5, 1.54, 3.3, 0.7, "plaster_white", 0, skip="-y")
             s.ball(122, 3.6, z - 20 + i * 5, 0.36, "plastic_blue", 9, 6)
     else:
         for i in range(20):

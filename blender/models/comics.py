@@ -86,7 +86,7 @@ def comics_front():
     sign = kit.group("Sign", (0, -0.15, 3.55))
     b = Batch()
     b.prism(kit.burst(6.0, 1.75, 15, 0.78, seed=4), -0.03, 0.08, INK)
-    b.prism(kit.burst(5.8, 1.6, 15, 0.78, seed=4), -0.05, 0.06, "plastic_glossy_yellow")
+    b.prism(kit.burst(5.8, 1.6, 15, 0.78, seed=4), -0.04, 0.06, "plastic_glossy_yellow")
     bubble(b, 4.3, 0.86, 0, 0, 0, 0.05, (1.55, -0.78), 0.05)
     b.finish("Bubble", sign)
 

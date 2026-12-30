@@ -49,13 +49,13 @@ def facade(level):
         parts += kit.showcase(x, z, w, h, level, i * 2 + level, **STYLE[level])
     # Lo zoccolo si ferma ai lati della porta; al livello 3 è a scacchi.
     base = 0.3 if level in (4, 6) else 0.42
-    for a, b in ((-outer, d0), (d1, outer)):
+    for a, b in ((-outer + 0.02, d0 - 0.02), (d1, outer - 0.02)):  # le testate stanno dentro lesene e contorno
         parts.append(box((a + b) / 2, 0, b - a, base, -OUT * 0.7, 0.01, look["plinth"], 0))
         if level == 3:
             n = round((b - a) / 0.42)
             for i in range(0, n, 2):
                 s = (b - a) / n
-                parts.append(box(a + s * (i + 0.5), 0.02, s, base - 0.04, -OUT * 0.85, 0, "paint_cream", 0))
+                parts.append(box(a + s * (i + 0.5), 0.02, s - 0.01, base - 0.04, -OUT * 0.85, 0, "paint_cream", 0))
     # Lesene ai bordi, dove cominciano le palazzine, e tra una vetrina e l'altra.
     for side in (-1, 1):
         parts.append(box(side * (outer - 0.11), 0, 0.22, FASCIA[0], -OUT, 0.01, look["paint"] if level != 4 else "paint_steel"))

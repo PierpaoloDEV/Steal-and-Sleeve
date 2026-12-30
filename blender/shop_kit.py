@@ -194,7 +194,7 @@ def pack(x, z, h, color, y=0.09, tilt=0.0):
 
 def crate(x, z, w, h, color, y=0.095):
     """Box di bustine: scatola col coperchio crema e una fascia."""
-    return [box(x, z, w, h, y - 0.045, y + 0.045, color),
+    return [box(x, z, w, h * 0.9, y - 0.045, y + 0.045, color),
             box(x, z + h * 0.72, w + 0.03, h * 0.28, y - 0.055, y + 0.05, "paint_cream"),
             star(x, z + h * 0.36, h * 0.2, y - 0.055, y - 0.04, "paper_cream")]
 
