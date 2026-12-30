@@ -657,6 +657,7 @@ func _build() -> void:
 	_visual = _model_scene().instantiate()
 	_visual.name = "Visual"
 	add_child(_visual)
+	SmoothMotion.of(_visual)
 	_head = _visual.get_node("Head")
 	_hand = _visual.get_node("Hand")
 
@@ -700,5 +701,6 @@ func _label(font_size: int, at: Vector3) -> Label3D:
 	label.pixel_size = 0.003
 	label.position = at
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	add_child(label)
+	# Nel modello, che scorre fluido: da fuori tremerebbe sopra la testa.
+	_visual.add_child(label)
 	return label

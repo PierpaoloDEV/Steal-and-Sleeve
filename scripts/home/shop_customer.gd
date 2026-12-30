@@ -51,6 +51,7 @@ func setup(p_kind: YourShopSales.Kind, path: Array[Vector3], browse_at: int, bro
 	model = MODEL_SCENE.instantiate()
 	model.name = "Model"
 	add_child(model)
+	SmoothMotion.of(model)
 	model.set_skin(CharacterModel.SKIN_TONES[dice.randi_range(0, CharacterModel.SKIN_TONES.size() - 1)])
 	var look := ""
 	var tone := Babble.CUSTOMER

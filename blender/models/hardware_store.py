@@ -218,7 +218,7 @@ def interior(b):
         z = SILL + 0.07
         b.prism(kit.gear(0.4, 9, x - 1.8, z + 0.4), 0.3, 0.46, "paint_steel", "y", 0.03)
         b.prism(kit.circle(0.15, 10, x - 1.8, z + 0.4), 0.28, 0.48, IRON)
-        belt_roll(b, x + 1.85, 0.4, z, 0.34)
+        belt_roll(b, x + 1.85, 0.46, z, 0.34)  # il vetro è a 0,07: più avanti lo buca
         b.box((x - 0.75, 0.38, z + 0.18), (0.75, 0.32, 0.34), "plastic_red", 0.04)
         b.box((x - 0.75, 0.38, z + 0.46), (0.3, 0.06, 0.06), IRON)
         for dx in (-0.12, 0.12):

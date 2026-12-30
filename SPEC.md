@@ -1978,6 +1978,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 
 ### 12.4 Sistemi chiave
 - **Player**: `CharacterBody3D` prima persona, `RayCast3D` dalla camera per l'interazione.
+- **Movimento fluido** (`SmoothMotion`): il giocatore e i personaggi si muovono nella fisica, 60 volte al secondo; tra un passo e l'altro si sposta solo quello che si vede (la camera, i modelli), così a 120 o 144 fotogrammi non va a scatti. Coni, raggi e regole usano sempre il posto vero. Un salto di oltre 1 m in un passo è un teletrasporto e non scorre.
 - **Interagibili**: componente `Interactable` con le azioni disponibili ("ruba", "prendi", "paga", "apri", "svuota tasche", "parti a vendere").
 - **Visione NPC**: componente `VisionCone` riutilizzabile da commessi, controllori e telecamere: test angolo + distanza + raycast di occlusione; espone `can_see_directly(target)` e `in_peripheral(target)`. Il disegno a terra è nascosto e si accende solo con gli Occhiali speciali.
 - **NPC**: macchina a stati (§4.2) + `NavigationAgent3D` su `NavigationRegion3D` del negozio.

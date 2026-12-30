@@ -62,6 +62,7 @@ func setup(p_tier: int, skin: Color) -> void:
 	model = SCENES[kind].instantiate()
 	model.name = "Model"
 	add_child(model)
+	SmoothMotion.of(model)
 	_cargo = model.get_node("Cargo")
 	_cargo.visible = false
 	_crank = model.get_node_or_null("Crank")

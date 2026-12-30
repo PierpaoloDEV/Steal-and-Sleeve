@@ -30,6 +30,7 @@ RED, CREAM, WOOD, DARK, GOLD = "paint_tomato", "paint_cream", "wood_light", "woo
 HALF, TOP = 6.0, 3.5  # mezzo locale e altezza dei muri
 NEAR, FAR = 0.2, 8.2  # il locale va da qui a qui, dal muro della vetrina al muro di mezzo
 DOOR = 0.7  # mezza porta sulla strada
+GAP = 0.01  # quanto il muro sta dietro il legno della porta: sullo stesso piano sfarfallano
 PASSAGE = (-2.4, -1.0)  # il passaggio al retrobottega
 WINDOWS = [(-3.35, 0.55, 4.4, 1.65), (3.35, 0.55, 4.4, 1.65)]
 SIGN = (1.9, 1.6)  # il centro del Cartello
@@ -50,11 +51,11 @@ class HomeWall(rooms.Wall):
         self.spans = {"back": [(-half, PASSAGE[0] - 0.12), (PASSAGE[1] + 0.12, half)],
                       "front": [(-half, -DOOR - 0.12), (DOOR + 0.12, half)]}.get(side, [(-half, half)])
 
-    def frame(self, a, b, top, mat, out=0.035, w=0.12):
-        """Cornice di un'apertura da `a` a `b`."""
-        self.slab(a - w, a, 0, top + w, out, mat, 0.01)
-        self.slab(b, b + w, 0, top + w, out, mat, 0.01)
-        self.slab(a, b, top, w, out, mat, 0.01)
+    def frame(self, a, b, top, mat, out=0.035, w=0.12, lift=0.0):
+        """Cornice di un'apertura da `a` a `b`; con `lift` negativo entra nel muro."""
+        self.slab(a - w, a, 0, top + w, out, mat, 0.01, lift)
+        self.slab(b, b + w, 0, top + w, out, mat, 0.01, lift)
+        self.slab(a, b, top, w, out, mat, 0.01, lift)
 
 
 # --- facciata ----------------------------------------------------------------------------------
@@ -88,7 +89,7 @@ def fan_of_cards(z):
 
 
 def facade():
-    door = (-DOOR, DOOR, 0, 2.2)
+    door = (-DOOR - GAP, DOOR + GAP, 0, 2.2 + GAP)
     openings = [(x - w / 2, x + w / 2, z, z + h) for x, z, w, h in WINDOWS]
     wall = kit.wall(-HALF, HALF, 0, TOP, 0, kit.RECESS, openings + [door], "plaster_warm")
     wall.name = wall.data.name = "Wall"
@@ -105,10 +106,10 @@ def facade():
         parts.append(box(side * (DOOR + outer) / 2, 0, outer - DOOR - 0.04, 0.42, -OUT * 0.7, 0.01, RED, 0))
         parts.append(box(side * (DOOR + outer) / 2, 0, outer - DOOR - 0.04, 0.1, -OUT * 0.9, 0.01, "stone_grey", 0))
         parts.append(box(side * (outer - 0.15), 0, 0.3, 2.7, -OUT, 0.01, CREAM))
-        parts.append(box(side * (DOOR + 0.08), 0, 0.16, 2.36, -OUT, 0.2, WOOD, 0.015))
+        parts.append(box(side * (DOOR + 0.08), 0, 0.16, 2.36, -OUT, NEAR - GAP, WOOD, 0.015))
         for k in range(4):  # riquadri di legno sotto la vetrina
             parts.append(box(side * (1.15 + 0.55 + k * 1.1), 0.14, 0.9, 0.24, -OUT, 0.01, CREAM, 0.008))
-    parts.append(box(0, 2.2, 2 * DOOR + 0.32, 0.16, -OUT - 0.01, 0.2, WOOD, 0.015))
+    parts.append(box(0, 2.2, 2 * DOOR + 0.32, 0.16, -OUT - 0.01, NEAR - GAP, WOOD, 0.015))
     # la fascia dell'insegna, coi semi delle carte ai lati e il ventaglio al centro
     parts += [box(0, 2.74, 2 * outer, 0.62, -0.036, 0.01, RED, 0), box(0, 2.69, 2 * outer, 0.07, -OUT, 0.01, CREAM, 0.01),
               box(0, 3.34, 2 * outer, 0.1, -0.07, 0.01, CREAM, 0.015), box(0, 3.44, 2 * outer + 0.2, 0.26, -0.14, 0.02, WOOD, 0.02)]
@@ -142,7 +143,7 @@ def interior():
         wall.run(TOP - 0.1, 0.1, 0.06, CREAM, 0.025)
     back, left, right, front = (walls[s] for s in ("back", "left", "right", "front"))
     back.frame(*PASSAGE, 2.2, WOOD)
-    front.frame(-DOOR, DOOR, 2.2, WOOD)
+    front.frame(-DOOR, DOOR, 2.2, WOOD, lift=-3 * GAP)  # fin oltre lo smusso dei montanti: più corta lascia una fessura
     # quadri e carte giganti stanno sopra gli espositori
     left.add(rooms.giant_card(-1.75, 1.78, 0.98, "plastic_glossy_yellow", 0, -5))
     left.add(rooms.picture(0.2, 1.84, 1.1, 0.86, WOOD, "plastic_sky", 4))

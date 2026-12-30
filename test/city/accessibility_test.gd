@@ -229,7 +229,8 @@ func test_the_head_bobs_only_if_you_want() -> void:
 		var moved := 0.0
 		for i in 30:
 			await _frames(1)
-			moved = maxf(moved, _player.camera().position.length())
+			# Solo in verticale: di lato la camera si sposta anche per scorrere fluida (`SmoothMotion`).
+			moved = maxf(moved, absf(_player.camera().position.y))
 		Input.action_release("move_forward")
 		if wanted:
 			assert_float(moved).is_greater(0.005)

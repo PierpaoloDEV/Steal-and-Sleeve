@@ -38,6 +38,7 @@ func setup(index: int, at: Transform3D, seconds: float, dice_seed: int) -> void:
 	model.set_person(index)
 	model.keep_only_person()
 	add_child(model)
+	SmoothMotion.of(model)
 	model.scale = Vector3.ONE * model.stature()
 	model.set_skin(CharacterModel.SKIN_TONES[_dice.randi_range(0, CharacterModel.SKIN_TONES.size() - 1)])
 	var look := ShopCustomer.EVERYDAY_LOOKS[_dice.randi_range(0, ShopCustomer.EVERYDAY_LOOKS.size() - 1)]
