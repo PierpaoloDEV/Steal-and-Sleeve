@@ -26,6 +26,8 @@ DRIVEWAY = [(110.00, 0.01, 0.00), (111.00, 0.02, -0.06), (111.99, 0.15, 0.05), (
             (121.77, 5.74, -4.42), (122.38, 6.00, -5.21), (123.09, 6.25, -5.92), (123.92, 6.51, -6.47), (124.89, 6.76, -6.67), (125.74, 7.01, -6.19),
             (126.30, 7.27, -5.37), (126.77, 7.52, -4.49), (127.21, 7.77, -3.59), (127.67, 7.96, -2.70), (128.20, 8.00, -1.85), (128.90, 8.00, -1.15),
             (129.74, 8.00, -0.60), (130.66, 8.00, -0.21), (131.64, 8.00, -0.02)]
+# Il pilastrino nella punta del primo tornante; la sua collisione è `Limits/Turn` nella scena.
+TURN = (116.2, 5.35)
 # Il profilo della collina lontano dal vialetto: x → quota.
 SLOPE = [(111, 0.01), (113, 0.29), (115, 1.09), (117, 2.34), (119, 3.81), (121, 5.31), (123, 6.63), (125, 7.56), (127, 7.95), (129, 8.0)]
 
@@ -322,17 +324,38 @@ def driveway():
         k = math.hypot(dx, dz)
         return (p[0] - dz / k * off, p[1] + up, p[2] + dx / k * off)
 
+    def folded(i, side):
+        """All'interno del tornante il cordolo si ripiegherebbe su se stesso: lì finirebbe sul lastricato."""
+        x, _, z = beside(i, side * 1.68, 0)
+        for (ax, _, az), (bx, _, bz) in zip(DRIVEWAY, DRIVEWAY[1:]):
+            dx, dz = bx - ax, bz - az
+            t = max(0.0, min(1.0, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)))
+            if math.hypot(x - ax - dx * t, z - az - dz * t) < 1.55:
+                return True
+        return False
+
     n = len(DRIVEWAY)
     s.sheet([[beside(i, off, up) for off, up in ((-1.34, 0.12), (0, 0.13), (1.34, 0.12))] for i in range(n)], "paving_villa")
     for side in (-1, 1):
         shape = [(1.68, -0.3), (1.66, 0.17), (1.58, 0.25), (1.4, 0.25), (1.31, 0.18), (1.3, -0.1)]
         start, stop = 3 if side < 0 else 5, n - 3  # prima si aprono le ante del cancello
-        rows = [[beside(i, side * off, up) for off, up in (shape[::-1] if side > 0 else shape)] for i in range(start, stop)]
-        s.sheet(rows, STONE, smooth=50)
+        def row(i, to=None, lift=0.0):
+            dx, dz = (0, 0) if to is None else (to[0] - beside(i, side * 1.49, 0)[0], to[1] - beside(i, side * 1.49, 0)[2])
+            points = [beside(i, side * off, up) for off, up in (shape[::-1] if side > 0 else shape)]
+            return [(x + dx, y + lift, z + dz) for x, y, z in points]
+
+        inside = [i for i in range(start, stop) if folded(i, side) and 5 < i < 17]
+        if inside:  # i due bracci del tornante entrano nel pilastrino, sopra l'erba
+            s.sheet([row(i) for i in range(start, inside[0] - 1)] + [row(inside[0] - 1, None, 0.35), row(inside[0] - 1, TURN, 0.9)], STONE, smooth=50)
+            s.sheet([row(inside[-1] + 1, TURN)] + [row(i) for i in range(inside[-1] + 1, stop)], STONE, smooth=50)
+        else:
+            s.sheet([row(i) for i in range(start, stop)], STONE, smooth=50)
         for i in (start, stop - 1):
             p = beside(i, side * 1.45, 0)
             s.lathe([(0.26, 0), (0.24, 0.42), (0.1, 0.5)], p[0], p[1] - 0.1, p[2], STONE, 9)
             s.ball(p[0], p[1] + 0.56, p[2], 0.2, STONE, 8, 5)
+    s.lathe([(0.6, 0), (0.58, 0.3), (0.46, 0.42), (0.44, 2.1), (0.56, 2.18), (0.56, 2.34), (0.2, 2.46)], TURN[0], 1.3, TURN[1], STONE, 12)
+    s.ball(TURN[0], 3.98, TURN[1], 0.3, STONE, 10, 6)
     return s
 
 

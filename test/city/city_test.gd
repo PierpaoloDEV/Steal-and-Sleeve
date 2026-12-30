@@ -41,6 +41,8 @@ func _put_player(at: Vector3) -> void:
 func _first_hit(from: Vector3, to: Vector3) -> Object:
 	var query := PhysicsRayQueryParameters3D.create(from, to)
 	query.exclude = [_player.get_rid()]
+	# Lo sguardo passa dai muri che fermano solo il giocatore (strato 4).
+	query.collision_mask = ~8
 	var hit := _city.get_world_3d().direct_space_state.intersect_ray(query)
 	return hit.get("collider")
 
