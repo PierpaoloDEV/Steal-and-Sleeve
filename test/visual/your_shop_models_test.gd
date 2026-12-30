@@ -5,7 +5,7 @@ extends GdUnitTestSuite
 const HOME := "res://scenes/home/visual/%s.tscn"
 ## I triangoli che ogni scena può avere al massimo (guida di stile §1).
 const BUDGET: Dictionary[String, int] = {
-	"your_shop_building": 18000, "your_shop_decor": 4500, "display_case": 2000, "sealed_shelf": 2000,
+	"your_shop_building": 18000, "your_shop_decor": 4500, "display_case": 2000, "covered_display": 4000, "sealed_shelf": 2000,
 	"sign": 600, "chute": 1500, "workbench": 4000, "lectern": 2500, "pin_board": 1500,
 	"achievements_board": 1500, "trophy_shelf": 1000, "deed_frame": 600, "name_plate": 600,
 	"auction_stand": 1500, "polaroid": 200, "wall_tablet": 2000, "trophy_villa": 1500, "trophy_yacht": 1500,
@@ -24,7 +24,7 @@ const FLAT := 0.0205
 const INTO_WALL := 0.05
 ## Le scritte e i posti che un modello non deve coprire.
 const READABLE: Dictionary[String, Array] = {
-	"sign": ["Inside", "Outside"], "name_plate": ["Words"], "deed_frame": ["Words", "Stamp"],
+	"sign": ["Inside", "Outside"], "name_plate": ["Words"], "covered_display": ["Words"], "deed_frame": ["Words", "Stamp"],
 	"achievements_board": ["Title", "Count", "Row0", "Row1", "Row2", "Row3", "Row4"],
 	"pin_board": ["NoteSpot", "PhotoSpot0", "PhotoSpot3", "PhotoSpot5", "PhotoSpot8", "PhotoSpot11"],
 	"your_shop_decor": ["NeonSign/Words", "Boutique/Words"],

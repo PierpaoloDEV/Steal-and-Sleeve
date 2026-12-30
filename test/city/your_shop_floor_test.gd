@@ -80,9 +80,61 @@ func test_without_the_upgrade_the_shop_stays_as_it_was() -> void:
 		assert_bool((_floor.decor.get_node(group) as Node3D).visible).is_false()
 
 
+func test_the_first_displays_wait_under_a_cloth_and_nobody_can_use_them() -> void:
+	await _load(0, _cards(3))
+	assert_int(_floor.covered.size()).is_equal(YourShopSales.displays_at(1))
+	for i in _floor.covered.size():
+		var cover := _floor.covered[i]
+		assert_object(cover.transform).is_equal(_floor._marker("DisplaySpot%d" % i).transform)
+		assert_array(cover.find_children("*", "Interactable", true, false)).is_empty()
+	_floor.open_for(_player)
+	assert_bool(_floor.is_open()).is_false()
+	assert_bool(_run.show_top_card()).is_false()
+	_visit(YourShopSales.Kind.NORMAL)
+	await _frames(1)
+	assert_int(_floor.customer_count()).is_equal(0)
+
+
+func test_the_tag_says_how_to_unlock_in_every_language() -> void:
+	var before := TranslationServer.get_locale()
+	await _load(0)
+	for code in ["it", "en", "es", "fr", "de", "pt_BR"]:
+		TranslationServer.set_locale(code)
+		_run.backroom_level = 1
+		await _frames(1)
+		for cover in _floor.covered:
+			var words := cover.get_node("Words") as FittedSign
+			assert_str(words.text).contains(tr("UPG_YOUR_SHOP_1"))
+			assert_str(words.text).contains(tr("TABLET_SECTION_NEXT") % 2)
+			assert_bool(words.fits()).override_failure_message(code).is_true()
+			assert_int(words.font_size).override_failure_message(code).is_greater_equal(40)
+		_run.backroom_level = 2
+		await _frames(1)
+		for cover in _floor.covered:
+			assert_str((cover.get_node("Words") as FittedSign).text).is_equal(
+					tr("DISPLAY_COVERED") % tr("UPG_YOUR_SHOP_1"))
+	TranslationServer.set_locale(before)
+
+
+func test_buying_the_counter_takes_the_cloth_away_and_leaves_the_displays_there() -> void:
+	await _load(0)
+	var spots: Array[Transform3D] = []
+	for cover in _floor.covered:
+		spots.append(cover.global_transform)
+	_run.money += _run.upgrade_price(Upgrades.YOUR_SHOP_ID)
+	assert_bool(_run.buy_upgrade(Upgrades.YOUR_SHOP_ID)).is_true()
+	await _frames(2)
+	assert_array(_floor.covered).is_empty()
+	assert_array(_floor.find_children("Covered*", "", false, false)).is_empty()
+	assert_int(_floor.displays.size()).is_equal(spots.size())
+	for i in spots.size():
+		assert_object(_floor.displays[i].global_transform).is_equal(spots[i])
+
+
 func test_each_level_shows_its_displays_and_decor() -> void:
 	await _load(1)
 	assert_int(_floor.displays.size()).is_equal(2)
+	assert_array(_floor.covered).is_empty()
 	assert_object(_floor.clerk).is_not_null()
 	assert_object(_floor.sealed_shelf).is_null()
 	assert_bool((_floor.decor.get_node("NeonSign") as Node3D).visible).is_false()

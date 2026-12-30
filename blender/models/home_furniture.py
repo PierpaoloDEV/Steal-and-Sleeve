@@ -12,6 +12,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+import bmesh  # noqa: E402
+
 import pipeline  # noqa: E402
 import shop_kit as kit  # noqa: E402
 from pipeline import ball, lathe, rbox  # noqa: E402
@@ -110,6 +112,69 @@ def display_case():
         parts.append(rbox((1.15, 0.012, 0.045), (0, y - 0.062, z), 0.004, RED, segments=1))
         parts.append(rbox((1.15, 0.02, 0.19), (0, y + 0.062, z + 0.105), 0, "fabric_cream"))
     pipeline.join(parts, "display_case")
+
+
+def _cloth(rows, cloth, hem):
+    """Telo steso su un mobile contro il muro (aperto dietro). `rows` va dall'orlo in su: ognuna è
+    (z, mezza larghezza, profondità, quanto sporgono le pieghe); l'ultima chiude il telo in cima. La prima
+    striscia prende il materiale `hem`."""
+    sides, arcs, fronts, radius = 12, 6, 36, 0.05
+    steps = 2 * (sides + arcs) + fronts
+    bm = bmesh.new()
+    loops = []
+    for z, half, depth, fold in rows:
+        # Una U dal muro al muro: lungo il fianco, lo spigolo tondo, il fronte e di nuovo indietro.
+        # Gli stessi punti per tratto a ogni quota: lo spigolo resta uno spigolo e la teca non lo buca.
+        side, front = depth - radius, 2 * (half - radius)
+        loop = []
+        for i in range(steps + 1):
+            mirror = -1 if i > steps / 2 else 1
+            t = min(i, steps - i)
+            if t <= sides:
+                x, y, nx, ny = -half, -side * t / sides, -1, 0
+            elif t <= sides + arcs:
+                a = math.pi / 2 * (t - sides) / arcs
+                nx, ny = -math.cos(a), -math.sin(a)
+                x, y = -half + radius + radius * nx, -side + radius * ny
+            else:
+                x, y, nx, ny = -half + radius + front * (t - sides - arcs) / fronts, -depth, 0, -1
+            u = i / steps
+            wave = 0.5 + 0.5 * math.sin(2 * math.pi * 9 * u + 0.9 * math.sin(2 * math.pi * 2 * u))
+            push = fold * wave
+            drop = 0.6 * fold * math.sin(2 * math.pi * 3 * u) if fold > 0.03 else 0
+            loop.append(bm.verts.new(((x + nx * push) * mirror, min(y + ny * push, 0), z + drop)))
+        loops.append(loop)
+    for r, (low, high) in enumerate(zip(loops, loops[1:])):
+        for i in range(steps):
+            bm.faces.new((low[i], low[i + 1], high[i + 1], high[i])).material_index = 1 if r == 0 else 0
+    bm.faces.new(loops[-1])
+    for face in bm.faces:
+        face.smooth = True
+    obj = kit._mesh(bm, cloth)
+    obj.data.materials.append(pipeline.material(hem))
+    return obj
+
+
+def display_cover():
+    """Telo e cartellino della teca non ancora sbloccata (§5.4): cade su `display_case`, scivola lungo i
+    gradini e finisce a pieghe sopra lo zoccolo. Il cartellino è inclinato come il telo, a quota 1,10."""
+    parts = [_cloth([(0.13, 0.635, 0.485, 0.045), (0.19, 0.634, 0.484, 0.04), (0.35, 0.631, 0.481, 0.026), (0.5, 0.628, 0.478, 0.013),
+                     (0.62, 0.625, 0.475, 0.004), (0.9, 0.624, 0.393, 0), (1.63, 0.622, 0.179, 0), (1.655, 0.614, 0.165, 0),
+                     (1.668, 0.595, 0.145, 0)], "fabric_tomato", "fabric_cream")]
+    tilt = math.atan2(0.082, 0.28)
+    out, up = (-math.cos(tilt), math.sin(tilt)), (math.sin(tilt), math.cos(tilt))
+
+    def at(v, off):
+        """Il punto a `v` dal centro del cartellino lungo il telo e `off` fuori dal telo: (y, z)."""
+        return -0.334 + v * up[0] + off * out[0], 1.1 + v * up[1] + off * out[1]
+
+    turn = (-math.degrees(tilt), 0, 0)
+    parts.append(rbox((0.74, 0.016, 0.38), (0, *at(0, 0.010)), 0.007, WOOD, segments=2, rot=turn))
+    parts.append(rbox((0.7, 0.01, 0.34), (0, *at(0, 0.017)), 0.004, "paper_cream", segments=1, rot=turn))
+    for side in (-1, 1):
+        parts.append(kit.rod((side * 0.3, *at(0.18, 0.012)), (0, *at(0.42, 0.012)), 0.007, GOLD, 6))
+    parts.append(ball((0.026, 0.026, 0.026), (0, *at(0.42, 0.012)), GOLD, 12, 8))
+    pipeline.join(parts, "display_cover")
 
 
 def sealed_shelf():
@@ -391,7 +456,7 @@ def wall_tablet():
     pipeline.join(parts, "wall_tablet")
 
 
-BUDGET = {"home_counter": 4000, "display_case": 2000, "sealed_shelf": 2000, "name_plate": 600, "open_sign": 600,
+BUDGET = {"home_counter": 4000, "display_case": 2000, "display_cover": 2000, "sealed_shelf": 2000, "name_plate": 600, "open_sign": 600,
           "chute": 1500, "achievements_board": 1500, "pin_board": 1500, "push_pin": 200, "trophy_shelf": 1000,
           "deed_frame": 600, "auction_stand": 1500, "workbench": 4000, "lectern": 2500, "tablet_hook": 1000, "wall_tablet": 1000}
 

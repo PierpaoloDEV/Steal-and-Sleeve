@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/fitted_sign.gd" id="1_sign"]
+[ext_resource type="PackedScene" path="res://assets/models/display_case.glb" id="display_case"]
+[ext_resource type="PackedScene" path="res://assets/models/display_cover.glb" id="display_cover"]
+
+[sub_resource type="BoxShape3D" id="Shape_Case"]
+size = Vector3(1.25, 1.66, 0.48)
+
+[node name="CoveredDisplay" type="Node3D"]
+editor_description = "Un espositore non ancora sbloccato (SPEC §5.4), sotto un telo col cartellino. Origine a terra al centro del retro, contro il muro, come display_case.tscn; il fronte guarda +Z."
+
+[node name="Stand" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Stand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0.24)
+shape = SubResource("Shape_Case")
+
+[node name="Model" parent="Stand" instance=ExtResource("display_case")]
+
+[node name="Cover" parent="Stand" instance=ExtResource("display_cover")]
+
+[node name="Words" type="Label3D" parent="."]
+editor_description = "La scritta del cartellino, inclinata come il telo: la scrive il codice."
+transform = Transform3D(1, 0, 0, 0, 0.9597, 0.281, 0, -0.281, 0.9597, 0, 1.1073, 0.3589)
+pixel_size = 0.001
+modulate = Color(0.23, 0.21, 0.27, 1)
+outline_size = 0
+text = "DISPLAY_COVERED"
+font_size = 64
+autowrap_mode = 2
+width = 640.0
+script = ExtResource("1_sign")
+max_width = 0.64
+max_height = 0.3

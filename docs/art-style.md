@@ -223,6 +223,7 @@ Elenco per la milestone di produzione. Ogni asset arriva con la sua **scena visi
 - definitivi (#142): facciata e locale `your_shop` ✅, novità dei livelli `home_neon_sign`, `home_luxury`, `home_boutique` ✅
 - definitivi (#142): Scivolo ✅, Cartello APERTO/CHIUSO ✅, bancone con cassa e campanello ✅, targhetta ✅, espositori ✅, Scaffale sigillati ✅, piedistallo dell'asta ✅
 - definitivi (#142): banco da lavoro con la cassetta del Deposito e il vassoio ✅, album su leggio ✅, Bacheca con puntine e scatola delle foto ✅, Lavagnetta dei traguardi ✅, Mensola dei trofei ✅, Rogito incorniciato ✅, modellini di villa, yacht, castello e isola ✅
+- definitivi (#255): telo col cartellino sugli espositori non ancora sbloccati ✅
 - definitivi (#252): tablet appeso ✅ col suo gancio ✅, che la sera resta vuoto
 - Foglietto
 

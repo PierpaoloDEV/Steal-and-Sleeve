@@ -99,6 +99,7 @@ const NAMED := {
 	STUDIO: ["Parts", "Creature", "Camera", "WorldEnvironment"],
 	"res://scenes/home/visual/display_case.tscn": ["Stand", "Cards", "CardSpot0", "CardSpot19",
 			"BrowseSpot"],
+	"res://scenes/home/visual/covered_display.tscn": ["Stand", "Words"],
 	"res://scenes/home/visual/sealed_shelf.tscn": ["Stand", "PackSpot0", "PackSpot19", "BoxSpot0",
 			"BoxSpot3", "BrowseSpot"],
 	"res://scenes/home/visual/your_shop_decor.tscn": ["NeonSign", "Luxury", "Boutique"],
