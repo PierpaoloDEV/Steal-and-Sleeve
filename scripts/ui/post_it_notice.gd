@@ -33,8 +33,10 @@ func _shown() -> void:
 	pass
 
 
-## Mostra `text`, dopo gli avvisi già in coda.
+## Mostra `text`, dopo gli avvisi già in coda. Lo stesso avviso non si ripete finché si vede.
 func say(text: String) -> void:
+	if text == shown_text() or text in _queue:
+		return
 	_queue.append(text)
 	if not _note.visible:
 		_next()

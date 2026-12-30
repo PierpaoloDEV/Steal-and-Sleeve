@@ -346,7 +346,7 @@ Un miglioramento comprato con i soldi, che dura fino al **Cambio città**.
 _Evita_: upgrade, abilità
 
 **Tablet**:
-L'oggetto che il giocatore tira fuori con Tab per vedere i **Pezzi da montare** e comprare macchinari e **Potenziamenti**; di **Giornata** si può solo consultare.
+L'oggetto che il giocatore tira fuori con Tab per vedere i **Pezzi da montare** e comprare macchinari e **Potenziamenti**; di **Giornata** è appeso al muro del **Retrobottega** e si può solo consultare.
 _Evita_: menu dei potenziamenti, computer, telefono
 
 **Cartoleria**:

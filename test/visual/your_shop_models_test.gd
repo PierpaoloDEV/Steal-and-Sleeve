@@ -8,7 +8,7 @@ const BUDGET: Dictionary[String, int] = {
 	"your_shop_building": 18000, "your_shop_decor": 4500, "display_case": 2000, "sealed_shelf": 2000,
 	"sign": 600, "chute": 1500, "workbench": 4000, "lectern": 2500, "pin_board": 1500,
 	"achievements_board": 1500, "trophy_shelf": 1000, "deed_frame": 600, "name_plate": 600,
-	"auction_stand": 1500, "polaroid": 200, "trophy_villa": 1500, "trophy_yacht": 1500,
+	"auction_stand": 1500, "polaroid": 200, "wall_tablet": 2000, "trophy_villa": 1500, "trophy_yacht": 1500,
 	"trophy_castle": 1500, "trophy_island": 1500,
 }
 ## Facciata (muro e vetrine) e locale (arredo fisso e lampade), dentro `your_shop.glb`.

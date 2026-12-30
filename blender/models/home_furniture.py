@@ -353,9 +353,47 @@ def lectern():
     pipeline.join(parts, "lectern")
 
 
+def tablet_hook():
+    """Gancio del tablet, 0,34 × 0,46: tavoletta di legno col bordo pomodoro, un gancio d'ottone grosso e
+    due piolini su cui poggia il tablet. La sera resta vuoto."""
+    parts = [rbox((0.34, 0.022, 0.46), (0, -0.011, 0), 0.01, RED, segments=2),
+             rbox((0.3, 0.012, 0.42), (0, -0.022, 0), 0.006, WOOD, segments=2),
+             rbox((0.05, 0.012, 0.06), (0, -0.032, 0.17), 0.005, GOLD, segments=2),
+             rbox((0.018, 0.045, 0.018), (0, -0.055, 0.165), 0.006, GOLD, segments=2),
+             rbox((0.018, 0.018, 0.036), (0, -0.075, 0.176), 0.006, GOLD, segments=2)]
+    for side in (-1, 1):
+        parts.append(rbox((0.024, 0.045, 0.018), (side * 0.075, -0.045, -0.192), 0.006, GOLD, segments=2))
+    pipeline.join(parts, "tablet_hook")
+
+
+def wall_tablet():
+    """Il tablet appeso, 0,25 × 0,32: cornice scura, schermo a righe col margine rosso (SPEC §10) e il
+    cordino che gira sul gancio di `tablet_hook`."""
+    zc = -0.022
+    parts = [rbox((0.25, 0.026, 0.32), (0, -0.045, zc), 0.012, "plastic_dark"),
+             kit.box(0, zc - 0.125, 0.212, 0.265, -0.0595, -0.055, "paper_cream", 0),
+             kit.box(-0.078, zc - 0.125, 0.003, 0.265, -0.0605, -0.056, "plastic_red", 0),
+             ball((0.009, 0.004, 0.009), (0, -0.058, zc - 0.143), "plastic_grey", 10, 6)]
+    for i in range(8):
+        parts.append(kit.box(0, zc + 0.082 - i * 0.027, 0.212, 0.002, -0.0602, -0.056, "plastic_sky", 0))
+    # le barre dei prezzi: si capisce da lontano che è un listino
+    for i, (mat, w) in enumerate([("plastic_green", 0.05), ("plastic_orange", 0.05), ("plastic_grey", 0.05)]):
+        z = zc + 0.04 - i * 0.054
+        parts.append(kit.box(-0.018, z, 0.09, 0.013, -0.0612, -0.056, "plastic_dark", 0))
+        parts.append(kit.box(0.069, z - 0.004, w, 0.022, -0.0625, -0.056, mat, 0))
+    parts.append(kit.box(0.014, zc + 0.098, 0.16, 0.017, -0.0615, -0.056, "plastic_glossy_yellow", 0))
+    top, side_x, side_z = 0.186, 0.08, zc + 0.155
+    length = math.hypot(side_x, top - side_z)
+    tilt = math.degrees(math.atan2(side_x, top - side_z))
+    for side in (-1, 1):
+        parts.append(rbox((0.008, 0.008, length + 0.006), (side * side_x / 2, -0.06, (top + side_z) / 2), 0.003, RED,
+                          segments=1, rot=(0, -side * tilt, 0)))
+    pipeline.join(parts, "wall_tablet")
+
+
 BUDGET = {"home_counter": 4000, "display_case": 2000, "sealed_shelf": 2000, "name_plate": 600, "open_sign": 600,
           "chute": 1500, "achievements_board": 1500, "pin_board": 1500, "push_pin": 200, "trophy_shelf": 1000,
-          "deed_frame": 600, "auction_stand": 1500, "workbench": 4000, "lectern": 2500}
+          "deed_frame": 600, "auction_stand": 1500, "workbench": 4000, "lectern": 2500, "tablet_hook": 1000, "wall_tablet": 1000}
 
 if __name__ == "__main__":
     wanted = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else list(BUDGET)

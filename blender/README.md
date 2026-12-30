@@ -192,7 +192,7 @@ L'origine è a terra al centro del filo della facciata. Le vetrine sono in `WIND
 ## Il tuo negozio e il retrobottega
 
 - `models/your_shop.py` → `your_shop` (facciata `Wall`, `Inside`, `Front`; locale `Kit`, `Lamps`, `Bulbs`; origine dell'edificio, a terra al centro della porta) e le novità dei livelli `home_neon_sign`, `home_boutique`, `home_luxury`. Usa le vetrine di `shop_kit.py` e i quadri di `shop_interiors.py`, col suo aspetto nella riga 0 di `LEVELS`.
-- `models/home_furniture.py` → i mobili e gli oggetti: `home_counter`, `display_case`, `sealed_shelf`, `name_plate`, `open_sign`, `chute`, `achievements_board`, `pin_board`, `push_pin`, `trophy_shelf`, `deed_frame`, `auction_stand`, `workbench`, `lectern`. Le quote dei ripiani, del sughero e dell'ardesia sono quelle dei marker delle scene: se le sposti, sposta anche loro. Un test controlla che nessun modello copra una scritta o una Polaroid.
+- `models/home_furniture.py` → i mobili e gli oggetti: `home_counter`, `display_case`, `sealed_shelf`, `name_plate`, `open_sign`, `chute`, `achievements_board`, `pin_board`, `push_pin`, `trophy_shelf`, `deed_frame`, `auction_stand`, `workbench`, `lectern`, `tablet_hook`, `wall_tablet`. Le quote dei ripiani, del sughero e dell'ardesia sono quelle dei marker delle scene: se le sposti, sposta anche loro. Un test controlla che nessun modello copra una scritta o una Polaroid.
 - `models/trophies.py` → `trophy_villa`, `trophy_yacht`, `trophy_castle`, `trophy_island`.
 - Coi nomi in fondo si rifanno solo quelli: `blender -b -P blender/models/home_furniture.py -- lectern chute`.
 

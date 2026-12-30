@@ -1,6 +1,6 @@
 class_name Tablet
 extends Control
-## Il tablet (SPEC §9.0, "Il tablet"): **Tab** lo tira fuori sulla destra dello schermo, il
+## Il tablet (SPEC §9.0, "Il tablet"): la sera **Tab** lo tira fuori sulla destra dello schermo, il
 ## mondo resta visibile e si può camminare; Tab o Esc lo rimettono via. Ha tre schede:
 ## **I miei pezzi**, **Ferramenta** e **Potenziamenti**.
 ## - **I miei pezzi** (§6.1): i Pezzi da montare divisi per livello del retrobottega, col
@@ -14,7 +14,7 @@ extends Control
 ##   o ovunque col Catalogo online; altrimenti è grigia e lo dice.
 ## - **In cima, sempre:** i soldi, la barra della prossima espansione col pulsante **Espandi** e
 ##   la barra della villa con la percentuale.
-## - **Di giorno si guarda soltanto:** lo dice in cima e i prezzi non si premono; l'orologio non
+## - **Di giorno si guarda soltanto**, dal gancio del retrobottega (`WallTablet`): lo dice in cima e i prezzi non si premono; l'orologio non
 ##   si ferma. **Di sera si compra ovunque.** Niente conferma: il prezzo è il pulsante.
 ## - **La lista** viene da `UpgradeBoard`: sezioni, ordine dal meno caro, tacchette dei livelli
 ##   (gialle comprate, grigie comprabili, spente quelle del prossimo retrobottega), filtri.

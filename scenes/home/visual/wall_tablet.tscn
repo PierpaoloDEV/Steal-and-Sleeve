@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/tablet_hook.glb" id="tablet_hook"]
+[ext_resource type="PackedScene" path="res://assets/models/wall_tablet.glb" id="wall_tablet"]
+
+[sub_resource type="BoxShape3D" id="Shape_Board"]
+size = Vector3(0.34, 0.46, 0.07)
+
+[node name="WallTablet" type="Node3D"]
+editor_description = "Il tablet appeso nel retrobottega (SPEC §9.0): la tavoletta col gancio e, sopra, il tablet, che la sera non c'è. L'origine è al centro della tavoletta, contro il muro; il fronte guarda +Z."
+
+[node name="Board" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.035)
+shape = SubResource("Shape_Board")
+
+[node name="Hook" parent="Board" instance=ExtResource("tablet_hook")]
+
+[node name="Tablet" parent="." instance=ExtResource("wall_tablet")]
