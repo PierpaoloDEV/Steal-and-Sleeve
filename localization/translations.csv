@@ -232,6 +232,8 @@ LOAD_PACK_NOTE,[%s] una bustina,[%s] a pack,[%s] un sobre,[%s] un booster,[%s] e
 TAKE_BACK,[%s] riprendi tutto,[%s] take it all back,[%s] recupera todo,[%s] tout reprendre,[%s] alles zurücknehmen,[%s] pegar tudo de volta
 DEPART_CONFIRM_BOXES,"A bordo: %d carte, %d bustine e %d box sigillati. Valore stimato: %s. Partire a vendere?","On board: %d cards, %d sealed packs and %d sealed boxes. Estimated value: %s. Go and sell?","A bordo: %d cartas, %d sobres y %d cajas cerrados. Valor estimado: %s. ¿Ir a vender?","À bord : %d cartes, %d boosters et %d boîtes scellés. Valeur estimée : %s. Partir vendre ?","An Bord: %d Karten, %d versiegelte Booster und %d Displays. Geschätzter Wert: %s. Losfahren und verkaufen?","A bordo: %d cartas, %d pacotes e %d caixas lacrados. Valor estimado: %s. Partir para vender?"
 FILL_DISPLAYS,Riempi gli espositori,Fill the displays,Llenar los expositores,Remplir les présentoirs,Auslagen befüllen,Encher os expositores
+SHOW_TOP_CARD,Esponi la carta in cima,Display the top card,Exponer la carta de arriba,Exposer la carte du dessus,Oberste Karte ausstellen,Expor a carta de cima
+FILL_DISPLAYS_NOTE,[%s] scegli dal mazzetto,[%s] choose from the bundle,[%s] elige del montón,[%s] choisis dans la pile,[%s] aus dem Stapel wählen,[%s] escolha do maço
 DISPLAYS_TITLE,Gli espositori del negozio,Your shop's displays,Los expositores de la tienda,Les présentoirs de la boutique,Die Auslagen deines Ladens,Os expositores da loja
 DISPLAYS_CARDS,Carte in mostra: %d / %d,Cards on show: %d / %d,Cartas expuestas: %d / %d,Cartes exposées : %d / %d,Ausgestellte Karten: %d / %d,Cartas expostas: %d / %d
 DISPLAYS_SEALED,Scaffale sigillati: %d / %d posti,Sealed shelf: %d / %d spots,Estante de sellados: %d / %d huecos,Étagère scellés : %d / %d places,Regal für Versiegeltes: %d / %d Plätze,Prateleira de lacrados: %d / %d lugares
@@ -455,6 +457,8 @@ ACTION_GLASSES,Occhiali,Glasses,Gafas,Lunettes,Brille,Óculos
 ACTION_COIN,Lancia la moneta,Throw the coin,Lanzar la moneda,Lancer la pièce,Münze werfen,Jogar a moeda
 ACTION_TABLET,Tablet,Tablet,Tableta,Tablette,Tablet,Tablet
 ACTION_NOTE,Foglietto,Note,Nota,Pense-bête,Zettel,Bilhete
+ACTION_BUNDLE_PREVIOUS,Mazzetto: carta prima,Bundle: previous card,Montón: carta anterior,Pile : carte précédente,Stapel: vorherige Karte,Maço: carta anterior
+ACTION_BUNDLE_NEXT,Mazzetto: carta dopo,Bundle: next card,Montón: carta siguiente,Pile : carte suivante,Stapel: nächste Karte,Maço: próxima carta
 ACTION_BUILD_PLACE,Piazza un pezzo,Place a part,Colocar una pieza,Poser une pièce,Teil setzen,Colocar uma peça
 ACTION_ROTATE,Ruota un pezzo,Rotate a part,Girar una pieza,Tourner une pièce,Teil drehen,Girar uma peça
 ACTION_PUT_AWAY,Rimetti via,Put away,Guardar,Ranger,Weglegen,Guardar

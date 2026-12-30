@@ -8,7 +8,7 @@ extends Control
 ## - Con lo Scaffale sigillati (dal livello 3), **"Metti una bustina"** e **"Metti un box"**
 ##   prendono dal Deposito.
 ## In alto quante carte ci sono negli espositori e quanti posti dello scaffale sono presi.
-## Le carte entrano chiedendolo al Run (`Run.show_card` e gli altri). **E** o **Esc** chiudono.
+## Le carte entrano chiedendolo al Run (`Run.show_card` e gli altri). **F**, **E** o **Esc** chiudono.
 
 ## Il pannello è stato chiuso.
 signal closed
@@ -110,7 +110,7 @@ func sealed_count_text() -> String:
 func _input(event: InputEvent) -> void:
 	if not visible:
 		return
-	if event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel") \
+	if event.is_action_pressed("grab") or event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel") \
 			or event.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
 		close()
@@ -148,9 +148,7 @@ func _refresh_counts() -> void:
 
 func _refresh() -> void:
 	_refresh_counts()
-	_shown = run.bundle.duplicate()
-	var market := run.market
-	_shown.sort_custom(func(a: Card, b: Card) -> bool: return market.price(a) > market.price(b))
+	_shown = run.bundle_in_order().cards.duplicate()
 	for cell in _cells:
 		cell.queue_free()
 	_cells.clear()

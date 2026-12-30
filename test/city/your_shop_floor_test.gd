@@ -204,6 +204,100 @@ func test_the_panel_fills_the_displays_and_frees_the_player_when_closed() -> voi
 	assert_bool(_player.locked).is_false()
 
 
+func _show_top(index := 0) -> Interactable:
+	return _floor.displays[index].get_node("Stand/ShowTop") as Interactable
+
+
+func _wheel(button: MouseButton) -> void:
+	var notch := InputEventMouseButton.new()
+	notch.button_index = button
+	notch.pressed = true
+	_player._unhandled_input(notch)
+
+
+func _tap(action: String) -> void:
+	Input.action_press(action)
+	await _frames(1)
+	Input.action_release(action)
+	await _frames(1)
+
+
+## La rotella sceglie, E espone proprio quella che si vede in mano (§5.4, §7.4).
+func test_the_wheel_picks_the_card_that_e_puts_on_display() -> void:
+	await _load(1, _cards(5))
+	var order := _run.bundle_in_order()
+	var before := order.at
+	_wheel(MOUSE_BUTTON_WHEEL_DOWN)
+	_wheel(MOUSE_BUTTON_WHEEL_DOWN)
+	assert_int(order.at).is_equal(posmod(before + 2, 5))
+	_wheel(MOUSE_BUTTON_WHEEL_UP)
+	assert_int(order.at).is_equal(posmod(before + 1, 5))
+	await _frames(1)
+	var held := _player.get_node("Head/Camera/HeldBundle") as HeldBundle
+	var seen := held._card
+	assert_object(seen).is_same(order.top())
+	_show_top().interact(_player)
+	assert_array(_run.your_shop.cards).contains_exactly([seen])
+	assert_bool(_floor.is_open()).is_false()
+
+
+func test_the_wheel_leaves_the_bundle_alone_when_it_is_needed_elsewhere() -> void:
+	await _load(1, _cards(5))
+	var before := _run.bundle_in_order().at
+	_player.cursor_free = true
+	_wheel(MOUSE_BUTTON_WHEEL_DOWN)
+	_player.cursor_free = false
+	_run.building = true
+	_wheel(MOUSE_BUTTON_WHEEL_DOWN)
+	_run.building = false
+	_floor.open_for(_player)
+	_wheel(MOUSE_BUTTON_WHEEL_DOWN)
+	_floor.panel.close()
+	assert_int(_run.bundle_in_order().at).is_equal(before)
+
+
+## Il prompt dice tutti e due i tasti; senza una carta da esporre, o senza posto, resta F.
+func test_the_prompt_tells_both_keys_and_only_f_when_e_can_do_nothing() -> void:
+	await _load(1, _cards(1))
+	var stand := _floor.displays[0].get_node("Stand")
+	assert_object(Interactable.find_on(stand)).is_same(_show_top())
+	assert_str(_show_top().prompt_text()).contains("[E]").contains("[F]")
+	_show_top().interact(_player)
+	assert_object(Interactable.find_on(stand)).is_same(_use())
+	assert_str(_use().prompt_text()).contains("[F]")
+	_run.bundle.append_array(_cards(1))
+	while _run.your_shop.card_room() > 0:
+		_run.your_shop.cards.append(_cards(1)[0])
+	await _frames(1)
+	assert_object(Interactable.find_on(stand)).is_same(_use())
+
+
+## Mirando davvero l'espositore: F apre il pannello, F lo chiude e non si riapre da solo.
+func test_f_opens_the_panel_and_f_closes_it() -> void:
+	await _load(1, _cards(3))
+	var stand := _floor.displays[0]
+	var browse := (stand.get_node("BrowseSpot") as Node3D).global_position
+	_player.global_position = Vector3(browse.x, _player.global_position.y, browse.z)
+	_player.face(stand.to_global(Vector3(0, 0.6, 0)))
+	await _frames(3)
+	assert_object(_player.focused).is_same(_show_top())
+	await _tap("grab")
+	assert_bool(_floor.is_open()).is_true()
+	var press := InputEventAction.new()
+	press.action = "grab"
+	press.pressed = true
+	Input.parse_input_event(press)
+	await _frames(3)
+	assert_bool(_floor.is_open()).is_false()
+	var release := InputEventAction.new()
+	release.action = "grab"
+	Input.parse_input_event(release)
+	await _frames(2)
+	assert_bool(_floor.is_open()).is_false()
+	await _tap("interact")
+	assert_int(_run.your_shop.cards.size()).is_equal(1)
+
+
 func test_the_panel_puts_deposit_packs_on_the_sealed_shelf() -> void:
 	await _load(3)
 	_run.deposit.append(Pack.new(CardSets.base_set(), 1))

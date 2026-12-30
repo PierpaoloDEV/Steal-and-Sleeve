@@ -52,6 +52,19 @@ func test_empty_handed_there_is_nothing() -> void:
 	assert_array(hud.shown_lines()).is_empty()
 
 
+## La carta in cima (§7.4): nome, valore e posto seguono la rotella.
+func test_it_names_the_top_card_and_follows_the_wheel() -> void:
+	var run := Run.new_game(5)
+	run.bundle.append_array([_card(Rarity.COMMON), _card(Rarity.LEGENDARY)] as Array[Card])
+	var hud := _hud(run)
+	var legendary := run.bundle[1]
+	assert_str(hud.top_text()).contains(legendary.info().name).contains("1/2") \
+			.contains(MoneyText.text(run.market.price(legendary)))
+	run.bundle_in_order().scroll(1)
+	hud.show_run(run)
+	assert_str(hud.top_text()).contains(run.bundle[0].info().name).contains("2/2")
+
+
 ## Un errore di stampa non si segnala: se ne accorge il giocatore (§7.2).
 func test_a_misprint_reads_like_any_other_card() -> void:
 	var plain := Run.new_game(5)
@@ -59,7 +72,9 @@ func test_a_misprint_reads_like_any_other_card() -> void:
 	var wrong := Run.new_game(5)
 	wrong.bundle.append(_card(Rarity.RARE))
 	wrong.bundle[0].misprint = Card.Misprint.ART
-	assert_array(_hud(wrong).shown_lines()).is_equal(_hud(plain).shown_lines())
+	var wrong_hud := _hud(wrong)
+	assert_array(wrong_hud.shown_lines()).is_equal(_hud(plain).shown_lines())
+	assert_str(wrong_hud.top_text()).not_contains(tr("MISPRINT_LABEL")).not_contains(tr("MISPRINT_ART"))
 
 
 ## Il primo giorno il Foglietto è lì sotto: se ci arriva sopra, il conteggio va accanto all'orologio.

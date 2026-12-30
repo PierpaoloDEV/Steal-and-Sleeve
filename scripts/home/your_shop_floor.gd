@@ -3,8 +3,9 @@ extends Node3D
 ## Il locale del tuo negozio quando vende (SPEC §5.4), nello spazio dell'edificio: origine al
 ## centro della porta, il negozio va verso -Z.
 ## - Gli **espositori** (`display_case.tscn`) ai segnaposto `DisplaySpot<n>`, tanti quanti ne dà
-##   il livello: ognuno mostra le sue 20 carte colorate per rarità. Di sera "[E] Riempi gli
-##   espositori" apre il pannello (`DisplayPanel`): il giocatore resta fermo finché non lo chiude.
+##   il livello: ognuno mostra le sue 20 carte colorate per rarità. **E** espone la carta in
+##   cima al mazzetto, **F** apre il pannello (`DisplayPanel`): il giocatore resta fermo finché non
+##   lo chiude.
 ## - Lo **Scaffale sigillati** (`sealed_shelf.tscn`, dal livello 3) al `SealedSpot`, coi box e
 ##   le bustine messe in mostra.
 ## - Il **tuo commesso** dietro il bancone (`ClerkSpot`), con la targhetta del suo nome: il nome
@@ -51,6 +52,8 @@ var _customers: Node3D
 var _dice := RandomNumberGenerator.new()
 var _sound: AudioStreamPlayer3D
 var _player: Player
+## Il tasto che ha chiuso il pannello è ancora giù: finché non lo si lascia non fa altro.
+var _wait_release := false
 ## Per quanto il commesso batte ancora lo scontrino.
 var _working := 0.0
 ## Quale persona è il prossimo cliente (`CustomerModel.PEOPLE`).
@@ -156,9 +159,15 @@ func _sync() -> void:
 		_shown = shown
 		_show_cards()
 		_show_sealed()
+	if _wait_release and not Input.is_action_pressed("grab") and not Input.is_action_pressed("interact"):
+		_wait_release = false
 	for display in displays:
-		(display.get_node("Stand/Interactable") as Interactable).enabled = \
-				_can_fill() and not is_open()
+		var fill := display.get_node("Stand/Interactable") as Interactable
+		var top := display.get_node("Stand/ShowTop") as Interactable
+		fill.enabled = _can_fill() and not is_open() and not _wait_release
+		top.enabled = fill.enabled and run.can_show_top_card()
+		# Finché c'è una carta da esporre si legge E, e F sta nella sua nota.
+		fill.show_prompt = not top.enabled
 	for visit in shop.take_visits():
 		_arrive(visit)
 
@@ -183,8 +192,15 @@ func _rebuild(p_level: int) -> void:
 		var use := Interactable.new()
 		use.name = "Interactable"
 		use.prompt_key = "FILL_DISPLAYS"
+		use.input_action = "grab"
 		use.interacted.connect(_on_used)
 		display.get_node("Stand").add_child(use)
+		var top := Interactable.new()
+		top.name = "ShowTop"
+		top.prompt_key = "SHOW_TOP_CARD"
+		top.prompt_note = func() -> String: return tr("FILL_DISPLAYS_NOTE") % use.key_label()
+		top.interacted.connect(_on_show_top)
+		display.get_node("Stand").add_child(top)
 		displays.append(display)
 	var wants_shelf := level >= YourShopSales.SEALED_FROM
 	if wants_shelf and sealed_shelf == null:
@@ -340,7 +356,14 @@ func _on_used(by: Node) -> void:
 		open_for(by as Player)
 
 
+## E su un espositore: la carta in cima al mazzetto va in mostra.
+func _on_show_top(_by: Node) -> void:
+	if run.show_top_card():
+		_sync()
+
+
 func _on_closed() -> void:
+	_wait_release = true
 	if _player != null:
 		_player.unlock()
 		_player = null

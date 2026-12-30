@@ -20,6 +20,7 @@ const ACTIONS := {
 	"interact": DAY | HOME | BENCH, "grab": DAY | HOME,
 	"vacuum": DAY, "grenade": DAY, "glasses": DAY | HOME, "coin": DAY | HOME,
 	"tablet": DAY | HOME, "note": DAY | HOME,
+	"bundle_previous": DAY | HOME, "bundle_next": DAY | HOME,
 	"build_place": HOME, "rotate": HOME, "put_away": DAY | HOME, "build_remove": HOME,
 	"burst": BENCH, "auto_open": BENCH, "pause": DAY | HOME | BENCH,
 }
@@ -27,9 +28,12 @@ const ACTIONS := {
 ## finisce sopra va segnalato.
 const BENCH_TEAR := "bench_tear"
 const BENCH_TEAR_INPUT := "mouse:1"
-## I pulsanti del mouse che si possono scegliere: la rotella no, non si tiene premuta.
+## I pulsanti del mouse che si possono scegliere per tutti i comandi.
 const MOUSE_BUTTONS: Array[int] = [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE,
 		MOUSE_BUTTON_XBUTTON1, MOUSE_BUTTON_XBUTTON2]
+## La rotella non si tiene premuta: va solo ai comandi che vanno a scatti.
+const WHEEL: Array[int] = [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]
+const WHEEL_ACTIONS: Array[String] = ["bundle_previous", "bundle_next"]
 
 ## Comando -> i suoi tasti scritti come testo; accovacciarsi ne ha due.
 var _inputs := {}
@@ -63,10 +67,18 @@ func is_default() -> bool:
 	return ACTIONS.keys().all(func(action: String) -> bool: return inputs(action) == defaults(action))
 
 
+## Se `input` è un tasto che `action` può avere.
+static func accepts(action: String, input: String) -> bool:
+	var event := decode(input)
+	if event is InputEventMouseButton and (event as InputEventMouseButton).button_index in WHEEL:
+		return action in WHEEL_ACTIONS
+	return event != null
+
+
 ## Mette `input` al posto del tasto numero `slot` di `action`. False, senza cambiare niente, se il
 ## comando, il posto o il tasto non esistono.
 func rebind(action: String, slot: int, input: String) -> bool:
-	if not ACTIONS.has(action) or slot < 0 or slot >= inputs(action).size() or decode(input) == null:
+	if not ACTIONS.has(action) or slot < 0 or slot >= inputs(action).size() or not accepts(action, input):
 		return false
 	var changed := inputs(action).duplicate()
 	changed[slot] = input
@@ -122,7 +134,7 @@ func load_from(cfg: ConfigFile) -> void:
 			continue
 		var good := true
 		for input: Variant in saved:
-			good = good and input is String and decode(input) != null
+			good = good and input is String and accepts(action, input)
 		if good:
 			_inputs[action] = PackedStringArray(saved)
 
@@ -134,13 +146,13 @@ func save_to(cfg: ConfigFile) -> void:
 			cfg.set_value(SECTION, action, inputs(action))
 
 
-## Il testo di un tasto; vuoto se non si può usare per un comando (la rotella, un controller).
+## Il testo di un tasto; vuoto se non si può usare per un comando (un controller).
 static func encode(event: InputEvent) -> String:
 	if event is InputEventKey:
 		var key := event as InputEventKey
 		var code := key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode
 		return "key:%d" % code if code != KEY_NONE else ""
-	if event is InputEventMouseButton and (event as InputEventMouseButton).button_index in MOUSE_BUTTONS:
+	if event is InputEventMouseButton and (event as InputEventMouseButton).button_index in MOUSE_BUTTONS + WHEEL:
 		return "mouse:%d" % (event as InputEventMouseButton).button_index
 	return ""
 
@@ -156,7 +168,7 @@ static func decode(input: String) -> InputEvent:
 		key.device = -1
 		key.physical_keycode = code as Key
 		return key
-	if parts[0] == "mouse" and code in MOUSE_BUTTONS:
+	if parts[0] == "mouse" and code in MOUSE_BUTTONS + WHEEL:
 		var button := InputEventMouseButton.new()
 		button.device = -1
 		button.button_index = code as MouseButton

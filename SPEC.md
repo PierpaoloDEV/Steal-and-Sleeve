@@ -643,7 +643,7 @@ Un **guadagno in più**: rispetto a vendere tutto al grossista, +12–19% fino a
 A fine partita: 20 clienti × 2 carte × 10 minuti = **400 carte al giorno**. Con i Contatti all'ingrosso al massimo (+20%) il loro +30% vale meno: a fine partita il guadagno in più è circa +4–8%.
 
 **Riempire gli espositori.** Ognuno tiene **20 carte**; bustine e box vanno solo nello Scaffale sigillati, che ha **20 posti**: una bustina ne occupa uno, un box 5, come sul veicolo. I clienti pagano bustine e box al **prezzo in negozio** (il Riccone il doppio), senza il +30%: altrimenti venderle chiuse renderebbe più che aprirle.
-- **A mano, di giorno e di sera:** E sull'espositore apre il tuo **mazzetto** (§7.4); clicchi quelle da esporre, oppure **"Riempi con le più care"**.
+- **A mano, di giorno e di sera:** **E** sull'espositore mette in mostra la carta **in cima al mazzetto**, quella scelta con la rotella (§7.4), e in cima passa la successiva; con gli espositori pieni non succede niente. **F** apre il pannello col mazzetto intero: clicchi quelle da esporre, oppure **"Riempi con le più care"**. Il prompt dice tutti e due i tasti; a mani vuote, o con gli espositori pieni, resta solo F.
 - **Bustine e box, a mano, di giorno e di sera:** dallo Scaffale sigillati si prendono dal Deposito, dalla prima.
 - **In automatico:** l'uscita **Negozio** dello smistatore e l'**Alimentatore espositori** (§6.3, §6.4), che porta negli espositori le carte e, con lo Scaffale sigillati, anche le bustine.
 - Le carte non vendute restano esposte per il giorno dopo.
@@ -1133,6 +1133,7 @@ I nomi della prima città sono scritti a mano. Nella tabella i chi sono sempre n
 - L'Album è un **librone su un leggio a muro**, accanto al banco da lavoro. Non occupa celle.
 - Dal vassoio del banco, da una Cassetta carte o dal cestino di una scrivania prendi in mano il **mazzetto** con **E**: tutte le carte insieme, senza limite. È lo stesso mazzetto che si usa per gli espositori (§5.4) e per il veicolo (§5.2). Al vassoio, di giorno e di sera, **E** prende (le carte si aggiungono a quelle già in mano) e **F** posa tutto il mazzetto, anche sopra altre carte. Si posa solo lì, e non si divide.
 - **Il mazzetto in mano si vede:** una pila a sinistra, più spessa quando le carte sono di più, e sotto l'orologio un foglietto con quante sono e quante per rarità, dalla più rara, su due colonne: solo stelle e colore, senza nome, così resta piccolo. A mani vuote non c'è niente. Gli errori di stampa non li segnala (§7.2). In **modalità costruzione** (§6.1) il mazzetto non si vede e non si prende né si posa; uscendo torna in mano con le stesse carte.
+- **La rotella sceglie la carta in cima**, in ordine di valore: giù verso le meno care, su verso le più care, e dopo l'ultima si ricomincia. Il foglietto ne scrive nome, valore e posto ("12/45"). Quando prendi carte, in cima c'è l'ultima presa. Come nell'Album, il nome è quello stampato e valore e ordine tengono conto degli errori di stampa, senza dirlo. Con un pannello aperto, il tablet in mano o in modalità costruzione la rotella non tocca il mazzetto.
 - **E** sull'Album apre il libro: a sinistra la pagina del set, a destra la **griglia del mazzetto**, con le "NUOVA!" in cima e poi le altre dalla più preziosa. Passando il mouse su una carta se ne vede il valore e la carta compare **ingrandita** accanto alla griglia, sopra la pagina del set.
 - **Clic** su una carta: vola da sola al suo posto e il libro gira alla pagina giusta. **"Metti tutte le nuove"** mette in un colpo quelle con un numero mancante.
 - Doppioni e copie sono in grigio e non si possono mettere. **Un'errata** si vede con il suo errore (nome, Attacco/Difesa o illustrazione), e valore e ordine nella griglia ne tengono conto; è grigia solo se non può entrare, cioè se in quel posto c'è già un errore di stampa. L'etichetta "ERRORE DI STAMPA" compare comunque solo dopo averla messa.
@@ -1786,6 +1787,7 @@ Tutti i comandi passano dalle azioni dell'**Input Map** di Godot, mai da tasti s
 | Monetina | T | la lanci dove guardi (§9.1) |
 | Tablet | Tab | §9.0 |
 | Foglietto | J | solo finché non è finito (§2.2) |
+| Scorrere il mazzetto | rotella su / giù | §7.4; due azioni, le sole che accettano la rotella |
 | Piazzare / stendere nastri | clic (nastri: tieni premuto) | §6.1 |
 | Ruotare | R | in modalità costruzione (§6.1) |
 | Rimettere via il pezzo in mano / uscire dalla modalità costruzione | Q | §6.1 |

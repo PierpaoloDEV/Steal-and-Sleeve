@@ -75,7 +75,7 @@ func _input(event: InputEvent) -> void:
 		_stop_waiting()
 		return
 	var input := KeyBindings.encode(event)
-	if input.is_empty():
+	if not KeyBindings.accepts(_waiting, input):
 		return
 	var action := _waiting
 	_waiting = ""

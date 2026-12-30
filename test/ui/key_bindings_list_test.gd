@@ -77,6 +77,19 @@ func test_a_mouse_button_can_be_chosen() -> void:
 	assert_str(_list.key_button("coin").text).is_equal("Clic centrale")
 
 
+func test_the_wheel_can_be_chosen_only_for_the_bundle() -> void:
+	var notch := InputEventMouseButton.new()
+	notch.button_index = MOUSE_BUTTON_WHEEL_DOWN
+	notch.pressed = true
+	_list.wait_for("coin")
+	get_viewport().push_input(notch)
+	assert_bool(_list.is_waiting()).is_true()
+	_list.wait_for("bundle_previous")
+	get_viewport().push_input(notch)
+	assert_bool(_list.is_waiting()).is_false()
+	assert_str(_list.key_button("bundle_previous").text).is_equal("Rotella giù")
+
+
 func test_a_clash_is_written_on_both_rows() -> void:
 	assert_str(_list.warning("jump")).is_empty()
 	assert_str(_list.warning("burst")).is_empty()
