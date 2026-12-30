@@ -35,6 +35,7 @@ func setup(shop: Shop, p_raid: Gang.Raid, from_door: bool, skin: Color) -> void:
 	model = MODEL_SCENE.instantiate()
 	model.name = "Model"
 	add_child(model)
+	SmoothMotion.of(model)
 	model.set_skin(skin)
 	model.show_phone(false)
 	for geometry: GeometryInstance3D in model.find_children("*", "GeometryInstance3D", true, false):

@@ -70,6 +70,8 @@ var _prompt_shown := ""
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
+## Tra un passo di fisica e l'altro la vista scorre, non scatta (#247).
+@onready var _smooth := SmoothMotion.of($Head/Camera)
 @onready var _collision: CollisionShape3D = $Collision
 @onready var _head: Node3D = $Head
 @onready var _ray: RayCast3D = $Head/Camera/InteractRay
@@ -204,6 +206,7 @@ func lock() -> void:
 	is_sprinting = false
 	_sprint_once.stop()
 	_bob_weight = 0.0
+	_smooth.settle()
 	camera().position = Vector3.ZERO
 	cancel_steal()
 	grenade_aim.cancel()

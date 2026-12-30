@@ -160,6 +160,10 @@ locale/translations=PackedStringArray("res://localization/translations.it.transl
 
 3d_render/layer_2="arredi dei negozi"
 
+[physics]
+
+common/physics_jitter_fix=0.0
+
 [rendering]
 
 occlusion_culling/use_occlusion_culling=true
