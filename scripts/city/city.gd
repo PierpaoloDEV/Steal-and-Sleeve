@@ -142,7 +142,8 @@ var achievement_notice: AchievementNotice
 var lighting: CityLighting
 ## I rumori di fondo della strada e dei negozi (§10.3).
 var ambience: PlaceAmbience
-## Il tablet (§9.0): Tab lo tira fuori, anche di giorno, ovunque tu sia.
+## Il tablet (§9.0): la sera Tab lo tira fuori ovunque tu sia; di giorno è appeso nel retrobottega
+## (`WallTablet`) e si legge soltanto da lì.
 var tablet: Tablet
 ## La schermata di Tutto lo scaffale (§3.5), aperta al bancone di un negozio.
 var whole_shelf: WholeShelfPanel
@@ -270,6 +271,10 @@ func _process(_delta: float) -> void:
 	var player := _find_player()
 	if tablet.visible and (player == null or player.locked):
 		tablet.close()
+	# Letto dal gancio, torna lì appena ti allontani: di giorno non si porta in giro.
+	var hook := your_shop.wall_tablet
+	if hook.reading and not run.is_evening() and not hook.in_reach(player.global_position):
+		tablet.close()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -279,12 +284,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 ## Tira fuori il tablet, se il giocatore non è preso da un'altra scena: sulla scheda `tab`
-## (-1 per quella di prima); `at_counter` se lo si apre al bancone della Ferramenta.
-func open_tablet(tab := -1, at_counter := false) -> bool:
+## (-1 per quella di prima); `at_counter` se lo si apre al bancone della Ferramenta, `from_wall`
+## se lo si prende dal gancio. Di giorno sta appeso: da ogni altro posto si dice solo dov'è.
+func open_tablet(tab := -1, at_counter := false, from_wall := false) -> bool:
 	var player := _find_player()
 	if player == null or player.locked or confirm.visible or receipt.visible \
 			or change_sheet.visible or finale.is_playing():
 		return false
+	if not run.is_evening() and not from_wall:
+		set_notice.say(tr("TABLET_ON_THE_WALL"))
+		return false
+	your_shop.wall_tablet.reading = from_wall
 	tablet.open(run, tab, at_counter)
 	return true
 
@@ -732,6 +742,8 @@ func _build_tablet() -> void:
 	hud.add_child(tablet)
 	tablet.opened.connect(_on_tablet_shown.bind(true))
 	tablet.closed.connect(_on_tablet_shown.bind(false))
+	tablet.closed.connect(func() -> void: your_shop.wall_tablet.reading = false)
+	your_shop.wall_tablet.used.connect(func() -> void: open_tablet(-1, false, true))
 	tablet.bought.connect(func(id: String, level: int) -> void:
 		EventBus.upgrade_bought.emit(id, level)
 		SaveSystem.save_now())

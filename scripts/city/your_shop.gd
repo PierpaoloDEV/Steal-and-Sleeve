@@ -11,6 +11,8 @@ extends Node3D
 ##   Foglietto quando non è in mano.
 ## - Il **leggio con l'Album** (§7.4, `AlbumLectern`), a muro accanto al banco: di sera si apre
 ##   il librone e ci si mettono le carte del mazzetto.
+## - Il **tablet appeso** (§9.0, `WallTablet`), tra la Bacheca e il leggio: di giorno lo si legge da lì,
+##   la sera il gancio è vuoto.
 ## - Il **garage** (§5.2, `Garage`), la piazzola sulla stradina oltre il varco nel muro di fondo:
 ##   restando dentro, di giorno e di sera, si carica il pickup e lo si manda a vendere, dopo una conferma
 ##   (`depart_requested`).
@@ -59,6 +61,8 @@ var open_sign: StaticBody3D
 var workbench: Workbench
 var lectern: AlbumLectern
 var pin_board: PinBoard
+## Il tablet sul gancio (§9.0).
+var wall_tablet: WallTablet
 var garage: Garage
 ## La stanza del retrobottega che si vede adesso, e il suo livello.
 var backroom: Node3D
@@ -98,6 +102,7 @@ func setup(p_run: Run) -> void:
 	_build_workbench()
 	_build_pin_board()
 	_build_lectern()
+	_build_wall_tablet()
 	_build_backroom()
 	_build_garage()
 	_build_builder()
@@ -245,6 +250,14 @@ func _build_lectern() -> void:
 	lectern.transform = _marker("LecternSpot").transform
 	add_child(lectern)
 	lectern.setup(run)
+
+
+func _build_wall_tablet() -> void:
+	wall_tablet = WallTablet.new()
+	wall_tablet.name = "WallTablet"
+	wall_tablet.transform = _marker("TabletSpot").transform
+	add_child(wall_tablet)
+	wall_tablet.setup(run)
 
 
 ## Il garage col veicolo, al `GarageSpot` della stanza del retrobottega: segue il muro di fondo.

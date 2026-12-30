@@ -57,7 +57,7 @@ Le carte **non** si ispirano a nessun brand esistente: sono generate proceduralm
 ```
 
 **Regola delle due fasi:**
-- **Giorno = furti.** Durante il giorno nel tuo negozio puoi svuotare le tasche nello Scivolo, appena entri dalla porta, e **aprire bustine e box al banco da lavoro** (§6.2): serve solo a divertirsi, e l'orologio intanto scorre. Puoi anche prendere e posare il **mazzetto** al vassoio del banco, riempire gli **espositori** (§5.4) e caricare il **veicolo** e mandarlo a vendere (§5.2): tutto a mano, mentre l'orologio corre. Album, costruzione nel retrobottega, Ferramenta e ogni acquisto di potenziamenti sono disponibili **solo di sera**. Il tablet si può aprire anche di giorno, ma solo per guardare (§9.0).
+- **Giorno = furti.** Durante il giorno nel tuo negozio puoi svuotare le tasche nello Scivolo, appena entri dalla porta, e **aprire bustine e box al banco da lavoro** (§6.2): serve solo a divertirsi, e l'orologio intanto scorre. Puoi anche prendere e posare il **mazzetto** al vassoio del banco, riempire gli **espositori** (§5.4) e caricare il **veicolo** e mandarlo a vendere (§5.2): tutto a mano, mentre l'orologio corre. Album, costruzione nel retrobottega, Ferramenta e ogni acquisto di potenziamenti sono disponibili **solo di sera**. Di giorno il tablet è appeso nel retrobottega e si può solo guardare (§9.0).
 - **Sera = tutto il resto**, senza timer: finisci quando vuoi girando il **cartello** sulla vetrina del tuo negozio da CHIUSO ad APERTO (con conferma, "Apri il negozio e inizia la giornata?"). Confermato, si legge lo scontrino del resoconto (§5.5): quando lo strappi il tuo negozio apre come gli altri e parte l'orologio. A fine giornata, quando chiudono i negozi, il cartello torna su CHIUSO da solo.
 - Le cose **automatiche** che hai comprato (macchinari, vendita automatica, clienti col tuo commesso) continuano a lavorare anche di giorno: non richiedono la tua presenza, quindi non ti distraggono dal rubare. All'inizio della partita non ce n'è nessuna e la sera fai tutto a mano.
 
@@ -1436,9 +1436,10 @@ Ogni riga si aggiunge alle precedenti:
 Al massimo la Giacca porta a 20 tasche, Mani veloci abbassa il furto da 0,8 a ~0,35 s e i Contatti danno +20% dal grossista. I prezzi dei gruppi 1–3 sono in §8.2. I tetti della tabella sono stati provati con il simulatore (§8.1).
 
 #### Il tablet: dove si compra tutto
-Tutto ciò che si compra la sera passa da un solo oggetto, il **tablet** dei Pezzi da montare: tre schede, **I miei pezzi** (§6.1), **Ferramenta** (§6.3) e **Potenziamenti**. **Tab** lo tira fuori sulla destra dello schermo, il mondo resta visibile e puoi camminare; Tab o Esc lo rimettono via.
+Tutto ciò che si compra la sera passa da un solo oggetto, il **tablet** dei Pezzi da montare: tre schede, **I miei pezzi** (§6.1), **Ferramenta** (§6.3) e **Potenziamenti**. La sera **Tab** lo tira fuori sulla destra dello schermo, il mondo resta visibile e puoi camminare; Tab o Esc lo rimettono via.
 
-- **Si apre in qualsiasi momento, ma di giorno si guarda soltanto:** prezzi, livelli e barre si vedono, in cima c'è "Di giorno si guarda soltanto: si compra la sera" e i prezzi non si possono premere. L'orologio non si ferma. Di sera si compra ovunque ti trovi, anche in strada.
+- **La sera lo hai in mano:** si apre e si compra ovunque ti trovi, anche in strada, e il gancio nel retrobottega è vuoto.
+- **Di giorno è appeso al muro del retrobottega**, tra la Bacheca e il leggio, nello stesso punto a ogni livello. Guardandolo, **E** lo apre in sola lettura: prezzi, livelli e barre si vedono, in cima c'è "Di giorno si guarda soltanto: si compra la sera" e i prezzi non si possono premere. L'orologio non si ferma; se ti allontani di più di 3 m torna sul gancio. Altrove Tab non lo apre: un post-it dice "Il tablet è appeso nel retrobottega: si compra la sera".
 - **In cima, sempre:** i soldi, la barra della prossima espansione con il pulsante **Espandi** e la barra della villa con la percentuale.
 - **Una lista sola, dal meno caro**, divisa in sezioni:
   1. **Mai viste prima** (in giallo): solo le cose del tutto nuove portate dall'ultima espansione. Dopo aver chiuso il tablet la sera vanno al loro posto nella lista.
@@ -1748,7 +1749,7 @@ Tutte le schermate (HUD, tablet, resoconto serale, menu, pausa, impostazioni) ha
 
 **Fase sera**
 - Resoconto giornata: uno scontrino che si stampa riga per riga con i numeri che salgono; Spazio stampa tutto, poi lo strappa (§5.5)
-- Tablet (Tab, consultabile anche di giorno): schede I miei pezzi, Ferramenta e Potenziamenti; in cima, sempre, la prossima espansione del retrobottega e la villa con le loro barre; potenziamenti in una lista sola dal meno caro, con filtri (§9.0)
+- Tablet (Tab; di giorno si legge soltanto, dal gancio nel retrobottega): schede I miei pezzi, Ferramenta e Potenziamenti; in cima, sempre, la prossima espansione del retrobottega e la villa con le loro barre; potenziamenti in una lista sola dal meno caro, con filtri (§9.0)
 - Banco da lavoro (strappo, scalata delle stelle, raffica: §6.2)
 - Schermata di conferma partenza del veicolo, e pannello regole della Centralina
 - Catalogo della Ferramenta: la scheda del tablet, al bancone o ovunque col Catalogo online (§6.3)
@@ -2238,7 +2239,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Pezzi da montare in un tablet tirato fuori con Tab: lista per livello del retrobottega, livelli futuri bloccati in fondo, clic per prenderli in mano; scheda Ferramenta per comprare col Catalogo online (§6.1).
 - Salvataggio solo automatico; chi esce di giorno ricomincia la giornata da quando ha girato il cartello, di sera riprende dal punto esatto. 3 partite separate, nessun ritorno a giorni passati, copie nascoste delle ultime 3 mattine solo per i file rovinati (§12.5).
 - Ordine di sblocco: il livello del retrobottega apre tutti i gruppi di potenziamenti, dentro un gruppo si compra liberamente e per espandere bastano i soldi; si vede solo il prossimo gruppo. Aspiratore → Banda → granata. Un negozio non supera mai il livello del retrobottega (§9.0).
-- Un solo tablet per comprare tutto: I miei pezzi, Ferramenta e Potenziamenti. Si apre sempre, ma di giorno si guarda soltanto; potenziamenti in una lista sola dal meno caro, con le cose mai viste in cima e quelle al massimo chiuse in fondo; al bancone della Ferramenta si usa lo stesso tablet (§6.3, §9.0).
+- Un solo tablet per comprare tutto: I miei pezzi, Ferramenta e Potenziamenti. Di giorno è appeso nel retrobottega e si guarda soltanto, la sera si apre ovunque; potenziamenti in una lista sola dal meno caro, con le cose mai viste in cima e quelle al massimo chiuse in fondo; al bancone della Ferramenta si usa lo stesso tablet (§6.3, §9.0).
 - Guanti calamita: primo gadget, rubano a distanza una bustina alla volta e in silenzio (§9.1.4).
 - Corriere e droni sono una sola scala di trasporto: i droni ti seguono, bici e motorino vengono davanti al negozio in cui entri, senza tasto per chiamarli; il carico glielo consegni tu con [E]; Sciame e Drone cargo restano comodità (§9.5.1).
 - Niente complici: Palo, Hacker e Compratore tolti per ora. La Banda resta un'automazione a parte, con ladri, Banda addestrata, Banda furtiva e Capobanda (§9.5).

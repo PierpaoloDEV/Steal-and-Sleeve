@@ -198,6 +198,10 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1, 0, -8.9)
 editor_description = "Il leggio con l'Album (SPEC §7.4), sul muro di mezzo accanto al banco da lavoro; il suo +Z guarda il retrobottega, da dove arriva chi lo usa."
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.55, 0, -8.42)
 
+[node name="TabletSpot" type="Marker3D" parent="."]
+editor_description = "Il gancio del tablet (SPEC §9.0), sul muro di mezzo tra la Bacheca e il leggio: il centro della tavoletta, contro il muro; il suo +Z guarda il retrobottega. Sta dentro la Stanzetta, così non si sposta quando il retrobottega si espande."
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.905, 1.58, -8.42)
+
 [node name="BackroomSpot" type="Marker3D" parent="." unique_id=1125138999]
 editor_description = "Dove comincia il retrobottega: a terra al centro del muro di mezzo, sul lato del retrobottega. Qui si attacca la stanza del livello del retrobottega (backroom_l<n>.tscn), che si allunga verso -Z."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.4)

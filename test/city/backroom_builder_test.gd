@@ -309,7 +309,7 @@ func test_by_day_nothing_is_built() -> void:
 	_run.parts["card_box"] = 1
 	_run.open_shop()
 	assert_bool(_builder.hold("card_box")).is_false()
-	_city.open_tablet(Tablet.Tab.PARTS)
+	assert_bool(_city.open_tablet(Tablet.Tab.PARTS, false, true)).is_true()
 	assert_bool(_city.tablet.pick("card_box")).is_false()
 
 

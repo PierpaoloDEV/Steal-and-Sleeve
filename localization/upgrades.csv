@@ -1,6 +1,8 @@
 keys,it,en,es,fr,de,pt_BR
 TABLET_TAB_UPGRADES,Potenziamenti,Upgrades,Mejoras,Améliorations,Upgrades,Melhorias
 TABLET_DAY_ONLY_LOOK,Di giorno si guarda soltanto: si compra la sera,"By day you can only look: you buy in the evening","De día solo se mira: se compra por la noche","Le jour, on regarde seulement : on achète le soir","Tagsüber nur schauen: gekauft wird am Abend","De dia só se olha: compra-se à noite"
+TABLET_LOOK,Guarda il tablet,Look at the tablet,Mirar la tableta,Regarder la tablette,Tablet ansehen,Ver o tablet
+TABLET_ON_THE_WALL,"Il tablet è appeso nel retrobottega: si compra la sera","The tablet hangs in the back room: you buy in the evening","La tableta está colgada en la trastienda: se compra por la noche","La tablette est accrochée dans l'arrière-boutique : on achète le soir","Das Tablet hängt im Hinterzimmer: gekauft wird am Abend","O tablet está pendurado nos fundos: compra-se à noite"
 TABLET_BACKROOM,Retrobottega %d,Back room %d,Trastienda %d,Arrière-boutique %d,Hinterzimmer %d,Fundos %d
 TABLET_BACKROOM_TOP,Retrobottega al massimo,Back room maxed out,Trastienda al máximo,Arrière-boutique au maximum,Hinterzimmer ausgebaut,Fundos no máximo
 TABLET_EXPAND,Espandi %s,Expand %s,Ampliar %s,Agrandir %s,Ausbauen: %s,Expandir %s
