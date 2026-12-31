@@ -1,9 +1,11 @@
 """I mostri componibili delle illustrazioni disegnate: corpo, occhi, bocca, braccia, testa, cappello."""
 import bisect
+import contextlib
 import math
 import random
 
-from mathutils import noise
+import bpy
+from mathutils import Euler, Matrix, noise
 
 import ink_kit as k
 from ink_kit import V, ball, box, flat, lathe, mix, rgb, step, tube
@@ -101,15 +103,27 @@ def tufts(o, count, length, color, width, seed):
     k.feathers("ciuffi", rows, k.skin("ciuffi"), sharp=True)
 
 
+@contextlib.contextmanager
+def posed(at=(0, 0, 0), rot=(0, 0, 0), size=1.0):
+    """Gira, sposta e ingrandisce insieme tutto quello che si crea dentro il `with`: il mostro si fa
+    in piedi in (0, 0, 0) con le sue cose, poi si mette di profilo, a testa in giù, sdraiato..."""
+    before = set(bpy.context.scene.objects)
+    yield
+    m = Matrix.Translation(V(at)) @ Euler([math.radians(a) for a in rot]).to_matrix().to_4x4() @ Matrix.Scale(size, 4)
+    for o in bpy.context.scene.objects:
+        if o not in before and o.parent is None:
+            o.matrix_basis = m @ o.matrix_basis
+
+
 def monster(at=(0, 0, 0), h=3.4, w=2.4, shape="uovo", color="viola", spots=None, belly="ffe2b0", coat="liscio", lean=0.0,
             eyes=((-0.3, 0.3, 0.34), (0.3, 0.3, 0.34)), open_=0.85, tilt=0, look=(0, -1, 0), iris="2f8fd0", pupil=0.42,
-            mouth="grande", mouth_v=-0.32, mouth_w=0.55, mouth_h=0.24, nose=None, hands=(), legs=True, head=(), hat=None, seed=1):
-    """Un mostro intero in piedi in `at`. hands: (lato, punto, tipo[, altezza della spalla]); eyes: (u, v, raggio[, apertura])."""
+            mouth="grande", mouth_v=-0.32, mouth_w=0.55, mouth_h=0.24, nose=None, hands=(), legs=True, head=(), hat=None, tail=False, seed=1):
+    """Un mostro intero in `at`, in piedi o con `legs="seduto"`; belly=None senza pancia. hands: (lato, punto, tipo[, altezza della spalla]); eyes: (u, v, raggio[, apertura])."""
     at = V(at)
     d = w * 0.82
     size = w / 2.4
     top, low = (rgb(c) for c in COLORS[color])
-    belly_c, spot_c = rgb(belly), rgb(COLORS[spots][0]) if spots in COLORS else rgb(spots) if spots else None
+    belly_c, spot_c = rgb(belly) if belly else None, rgb(COLORS[spots][0]) if spots in COLORS else rgb(spots) if spots else None
     k.LID[0], k.LID[1] = top * 0.92, low
     m = k.skin("pelle", coat=0.0 if coat == "pelo" else 0.45)
     balls, face = shapes(shape, at, w, d, h, lean)
@@ -120,13 +134,23 @@ def monster(at=(0, 0, 0), h=3.4, w=2.4, shape="uovo", color="viola", spots=None,
         b, t = arm(at + V((side * w * 0.36 + lean * z * h * 0.35, -d * 0.12, z * h)), point, side, size ** 0.5, kind)
         balls += b
         tubes += t
-    if legs:
+    if legs == "seduto":
+        for s in (-1, 1):
+            foot = at + V((s * w * 0.36, -d * 0.5 - 0.62 * size, 0.42 * size))
+            balls.append((foot, (0.33 * size, 0.19 * size, 0.46 * size)))
+            tubes.append([(*(foot + V((0, 0.05, -0.18)) * size), 0.2 * size), (*(at + V((s * w * 0.28, -d * 0.1, 0.36 * size))), 0.32 * size)])
+            for i in (-1, 0, 1):
+                balls.append((foot + V((i * 0.19, -0.06, 0.42 - abs(i) * 0.06)) * size, 0.15 * size))
+    elif legs:
         for s in (-1, 1):
             foot = at + V((s * w * 0.27, -d * 0.24, 0.17 * size))
             balls.append((foot, (0.36 * size, 0.5 * size, 0.2 * size)))
             tubes.append([(*(foot + V((0, 0.12, 0)) * size), 0.24 * size), (*(at + V((s * w * 0.2, -d * 0.08, h * 0.3))), 0.26 * size)])
             for i in (-1, 0, 1):
                 balls.append((foot + V((i * 0.2, -0.43 + abs(i) * 0.06, -0.02)) * size, 0.15 * size))
+    if tail:
+        a = at + V((0, d * 0.3, 0.45 * size))
+        tubes.append([(*a, 0.34 * size), (*(a + V((0.9, 0.5, -0.1)) * size), 0.24 * size), (*(a + V((1.6, 0.4, 0.5)) * size), 0.16 * size), (*(a + V((1.5, 0.3, 1.25)) * size), 0.08 * size)])
     r = face.r
     if mouth in ("grande", "o"):
         mw, mh = (mouth_w * r.x, mouth_h * r.z) if mouth == "grande" else (0.2 * r.x, 0.2 * r.x)
@@ -140,7 +164,7 @@ def monster(at=(0, 0, 0), h=3.4, w=2.4, shape="uovo", color="viola", spots=None,
         elif spot_c:
             c = mix(c, spot_c, step(0.2, 0.27, noise.noise(p * 1.9 / size + V((seed, 0, 0)))))
         q = p - at - V((lean * 0.3 * h * 0.35, -d * 0.5, h * 0.26))
-        if abs(q.x) < w * 0.45:
+        if belly_c and abs(q.x) < w * 0.45:
             c = mix(c, belly_c, step(1.0, 0.92, math.sqrt((q.x / (w * 0.3)) ** 2 + (q.z / (h * 0.22)) ** 2)) * step(-0.05, -0.3, n.y))
         return c
     b = k.body("mostro", balls, tubes, paint, m, voxel=0.034 * max(size, 0.8), soft=7, mouths=cuts)
@@ -208,7 +232,7 @@ def monster(at=(0, 0, 0), h=3.4, w=2.4, shape="uovo", color="viola", spots=None,
             for s in (-1, 1):
                 p = face.c + V((s * r.x * 0.86, 0, r.z * 0.42))
                 o = tube("orecchio", [(*p, 0.24 * size), (*(p + V((s * 0.42, -0.02, 0.28)) * size), 0.23 * size), (*(p + V((s * 0.78, -0.05, 0.12)) * size), 0.05 * size)], m, squash=0.45)
-                k.paint(o.data, lambda p, n: mix(top, belly_c, step(0.1, 0.6, -n.y) * 0.8))
+                k.paint(o.data, lambda p, n: mix(top, belly_c or rgb("ffe2b0"), step(0.1, 0.6, -n.y) * 0.8))
         elif kind == "spine":
             for i in range(-3, 4):
                 p = face.top(i * 0.24, -0.1)

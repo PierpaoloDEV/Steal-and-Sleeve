@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402
 import ink_kit as k  # noqa: E402
 from ink_kit import V, ball, box, empty, flat, lathe, poster, tube  # noqa: E402
-from monsters import INK, monster  # noqa: E402
+from monsters import COLORS, INK, monster, posed  # noqa: E402
 
 PAPER = "fffaf0"
 
@@ -32,7 +32,7 @@ def wall(y=1.6, high="f3dfb8", low="7fa38c", line="b5583c", at=1.7):
 
 def floor(a="d9b48a", b="b98d66", y1=1.6, size=0.9):
     for i in range(-6, 7):
-        for j in range(9):
+        for j in range(13):
             box("mattonella", (size - 0.02, size - 0.02, 0.1), flat(a if (i + j) % 2 else b), (i * size, y1 - (j + 0.5) * size, -0.05), bevel=0.012)
 
 
@@ -406,6 +406,37 @@ def slipper(at, rot, color, size=1.0):
 def bills(spots):
     for x, y, z, w, rot in spots:
         poster("bolletta", (x, y, z), w, rot, curl=0.6)
+
+
+def monster_hand(color):
+    """La mano sinistra col braccio che torna alla spalla, per i saluti in primo piano: palmo verso di noi, dita in su."""
+    top, low = (k.rgb(c) for c in COLORS[color])
+    balls = [((0, 0, 0), (0.4, 0.2, 0.4))]
+    tubes = [[(0.5, 1.7, -0.45, 0.2), (0.2, 0.9, -0.85, 0.17), (0.03, 0.15, -0.5, 0.2), (0, 0, -0.1, 0.24)], [(-0.2, 0, -0.1, 0.16), (-0.5, -0.05, 0.05, 0.14), (-0.66, -0.05, 0.25, 0.13)]]
+    for a in (-24, 0, 24):
+        d = V((math.sin(math.radians(a)), 0, math.cos(math.radians(a))))
+        tubes.append([(*(d * 0.2), 0.17), (*(d * 0.6), 0.15), (*(d * 0.88), 0.14)])
+    pad = k.rgb("fff3c0")
+    k.body("mano", balls, tubes, lambda p, n: k.mix(k.mix(low, top, k.step(-0.6, 0.4, n.z)), pad, k.step(0.3, 0.24, V((p.x, 0, p.z)).length) * k.step(-0.2, -0.5, n.y)), k.skin("mano", coat=0.45), voxel=0.03, soft=6)
+
+
+def coins(spots, seed=1):
+    """Monete sparse: (x, y, z) del centro di ogni pila e quante."""
+    rng = random.Random(seed)
+    gold = flat("f7c23a", coat=0.9)
+    for x, y, z, n in spots:
+        for i in range(n):
+            lathe("moneta", [(0, 0), (0.24, 0), (0.24, 0.07), (0, 0.07)], gold, (x + rng.uniform(-0.04, 0.04), y + rng.uniform(-0.04, 0.04), z + i * 0.08), (rng.uniform(-5, 5), rng.uniform(-5, 5), 0), seg=24)
+
+
+def flowers(at, rot, size=1.0):
+    t = empty(at, rot, size)
+    lathe("carta", [(0, -0.7), (0.1, -0.7), (0.5, 0.3), (0.42, 0.3), (0, 0)], flat("7fd0e8"), parent=t)
+    for x, y, z, c in ((0, 0, 0.62, "f0406a"), (-0.34, -0.1, 0.45, "ffd23a"), (0.34, -0.1, 0.46, "fffaf0"), (0.08, -0.32, 0.42, "ff7a2e")):
+        for i in range(6):
+            a = i * math.tau / 6
+            ball("petalo", (x + math.cos(a) * 0.14, y - 0.05, z + math.sin(a) * 0.14), (0.11, 0.07, 0.11), flat(c)).parent = t
+        ball("cuore", (x, y - 0.12, z), 0.08, flat("c26a1c")).parent = t
 
 
 # ---------------------------------------------------------------- le carte
@@ -816,6 +847,269 @@ def card_118():
         x = 2.12 + (i % 3) * 0.13
         ball("acqua", (x, -1.8, 2.9 - i * 0.13), (0.055, 0.05, 0.15), flat("9fe4ff", glow=1))
     return dict(eye_at=(-0.8, -11.5, 2.4), target=(0.1, 0, 3.35), lens=67)
+
+
+def card_2():
+    """Trunerello col Citofono Rotto: ai tasti ci arriva solo con gli scatoloni."""
+    citofono()
+    yield
+    for x, z, w, a, c in ((0.75, 0.6, 1.9, 4, "e0ab64"), (0.8, 1.6, 1.5, -7, "c98a4c")):
+        box("scatolone", (w, 1.3, 1.1 if z < 1 else 0.85), flat(c), (x, -0.5, z), (0, 0, a), bevel=0.03)
+        box("nastro", (0.22, 1.33, 1.12 if z < 1 else 0.87), flat("f5d9a4"), (x, -0.5, z), (0, 0, a), bevel=0.01)
+    with posed((0.75, -0.5, 2.0), (0, 8, 0), 0.62):
+        monster((0, 0, 0), 3.0, 2.6, "uovo", "ocra", spots="mattone", eyes=((0, 0.28, 0.62),), open_=0.95, look=(0.7, -1, 0.5), iris="2f9f5a",
+                mouth="grande", mouth_v=-0.42, mouth_w=0.4, mouth_h=0.2, head=("antenne",), hands=((1, (1.5, -0.2, 3.5), "punta", 0.5), (-1, (-1.8, -0.7, 1.9), "aperta", 0.45)), tail=True)
+    return dict(target=(0.1, 0, 2.75), lens=74)
+
+
+def card_3():
+    """Brontomino col Citofono Rotto: "Pronto?" Da un'ora."""
+    citofono()
+    yield
+    with posed((-0.55, -0.6, 0), (0, 0, 52)):
+        monster((0, 0, 0), 4.2, 2.5, "pera", "viola", spots="salvia", belly="c9f0d8", eyes=((-0.42, 0.24, 0.38), (0.42, 0.24, 0.38)), open_=0.6, look=(-0.5, -1, 0.1), iris="ffb52e",
+                mouth="grande", mouth_w=0.6, mouth_h=0.34, mouth_v=-0.44, head=("corno", "orecchie"), hands=((-1, (-1.5, -0.7, 1.35), "aperta", 0.48), (1, (1.2, -1.5, 1.2), "presa", 0.42)), tail=True)
+    for i, z in enumerate((3.35, 3.0, 2.65)):
+        tube("urlo", [(1.05, -1.6, z, 0.045), (1.55, -1.6, z + (1 - i) * 0.18, 0.045)], flat("ffffff", glow=1), per=2, seg=6)
+    return dict(target=(0, 0, 2.85), lens=72)
+
+
+def card_4():
+    """Gnonocchio il Brontolone: seduto in fondo alle scale, col muso lungo."""
+    scale()
+    yield
+    monster((0, -0.5, 0), 3.0, 2.9, "uovo", "mattone", belly=None, spots="ocra", eyes=((-0.34, 0.24, 0.42), (0.34, 0.24, 0.42)), open_=0.42, tilt=26, look=(0, -1, -0.3), iris="2f9f5a",
+            mouth="broncio", mouth_v=-0.22, mouth_w=0.6, head=("ciuffo",), legs="seduto", hands=((1, (0.95, -1.7, 0.95), "presa", 0.42), (-1, (-0.95, -1.7, 0.95), "presa", 0.42)))
+    return dict(eye_at=(-1.6, -11, 1.2), target=(0, 0, 2.15), lens=80)
+
+
+def card_6():
+    """Sgramino senza Ascensore: crollato al terzo piano. Ne mancano due."""
+    scale()
+    yield
+    with posed((0.1, 0.4, 0.95), (-72, 0, 12)):
+        monster((0, 0, -2.1), 3.9, 2.4, "fagiolo", "malva", spots="ocra", eyes=((-0.34, 0.24, 0.4), (0.34, 0.24, 0.4)), open_=0.35, tilt=-18, look=(0.2, -1, 0), iris="4a90d9",
+                mouth="grande", mouth_w=0.45, mouth_h=0.26, mouth_v=-0.36, head=("corna",), hands=((1, (2.0, 0.1, 1.2), "aperta", 0.5), (-1, (-2.0, 0.1, 0.6), "aperta", 0.5)))
+    for x, y in ((-1.5, 0.9), (1.55, 1.1), (-1.8, 0.2)):
+        ball("goccia", (x, y, 0.6), (0.1, 0.1, 0.15), flat("7fd0e8", coat=0.8))
+    return dict(eye_at=(-0.5, -7.5, 9.5), target=(0.1, 1.3, 0.55), lens=80)
+
+
+def card_10():
+    """Blazzignac col Citofono Rotto: impigliato nel filo, a testa in giù."""
+    citofono()
+    sparks((2.0, 0.6, 5.4), 0.9)
+    yield
+    with posed((-0.4, -0.5, 6.0), (0, 172, 0)):
+        monster((0, 0, 0), 4.0, 2.5, "patata", "salvia", spots="malva", belly="ffc9d8", eyes=((-0.36, 0.26, 0.4), (0.34, 0.3, 0.34)), open_=0.98, look=(0.4, -1, 0.3), iris="c9761f", pupil=0.28,
+                mouth="grande", mouth_w=0.5, mouth_h=0.28, mouth_v=-0.4, head=("orecchie",), hands=((1, (1.8, -0.7, 3.6), "aperta", 0.5), (-1, (-1.5, -0.8, 3.9), "aperta", 0.5)))
+    cord([(-0.7, -0.6, 8.6), (-0.8, -0.9, 6.4), (0.5, -1.5, 5.1), (-1.5, -1.2, 4.4), (0.6, -1.6, 3.9), (2.0, 0.6, 3.6)], 70)
+    handset((1.55, -1.2, 1.35), (0, 38, 0), 1.0)
+    return dict(target=(0, 0, 3.6), lens=68)
+
+
+def card_11():
+    """Grucconocchio dell'Assemblea: discute col vicino. Il vicino e lo stesso di sempre."""
+    riunione()
+    yield
+    with posed((-1.35, 0, 0.2), (0, 6, 48), 0.86):
+        monster((0, 0, 0), 4.4, 2.2, "torre", "mattone", spots="ocra", coat="strisce", eyes=((-0.4, 0.3, 0.34), (0.4, 0.3, 0.34)), open_=0.55, tilt=24, iris="2f9fd0",
+                mouth="grande", mouth_w=0.62, mouth_h=0.4, mouth_v=-0.42, head=("spine",), legs=False, hands=((1, (1.0, -1.7, 3.3), "punta", 0.5), (-1, (-0.9, -1.4, 1.9), "presa", 0.42)))
+    with posed((1.55, 0, 0.2), (0, -5, -48), 0.8):
+        monster((0, 0, 0), 3.6, 2.6, "uovo", "salvia", eyes=((0, 0.3, 0.6),), open_=0.5, tilt=0, iris="e2382e", belly=None,
+                mouth="broncio", mouth_v=-0.36, mouth_w=0.5, head=("corno",), legs=False, hands=((-1, (-1.4, -1.2, 1.9), "presa", 0.45), (1, (1.2, -1.4, 2.0), "presa", 0.45)), seed=4)
+    return dict(target=(0.05, 0, 3.2), lens=70)
+
+
+def card_13():
+    """Blambapone del Pianerottolo: il pianerottolo è suo. Tutto."""
+    pianerottolo()
+    yield
+    with posed((0.5, -0.8, -1.5), (0, -7, -8), 1.62):
+        monster((0, 0, 0), 3.8, 2.9, "uovo", "malva", spots="viola", eyes=((-0.34, 0.26, 0.36), (0.02, 0.4, 0.42), (0.38, 0.24, 0.34)), open_=0.62, iris="2f9f5a",
+                mouth="sorriso", mouth_v=-0.22, mouth_w=0.7, head=("corna",), legs=False, hands=((-1, (-1.5, -1.0, 2.6), "aperta", 0.5),))
+    return dict(eye_at=(-0.6, -11.5, 2.4), target=(0.35, 0, 3.35), lens=82)
+
+
+def card_14():
+    """Bronbidorso il Ficcanaso: passava di qui per caso. Come sempre."""
+    pianerottolo(-0.9)
+    yield
+    with posed((3.0, -0.9, 0.2), (0, -30, -14), 1.1):
+        monster((0, 0, 0), 4.0, 2.3, "patata", "ocra", spots="salvia", eyes=((-0.36, 0.3, 0.44), (0.36, 0.3, 0.44)), open_=0.95, look=(-0.7, -1, 0.1), iris="8a3fd0", pupil=0.34,
+                mouth="o", mouth_v=-0.36, nose="e2563a", head=("antenne",), hands=((-1, (-1.7, -0.6, 1.5), "aperta", 0.45),))
+    return dict(target=(0.1, 0, 2.95), lens=70)
+
+
+def card_17():
+    """Gnogabrax in Ciabatte: legge il giornale sul tuo zerbino."""
+    pianerottolo(1.4)
+    yield
+    with posed((0, -0.7, 0), (0, 0, -10)):
+        monster((0, 0, 0), 3.5, 2.7, "pera", "salvia", spots="viola", eyes=((-0.44, 0.34, 0.38), (0.44, 0.34, 0.38)), open_=0.5, look=(0, -1, -0.5), iris="c9761f",
+                mouth="storta", mouth_v=-0.2, mouth_w=0.4, legs="seduto", hands=((1, (1.05, -1.65, 1.75), "presa", 0.45), (-1, (-1.05, -1.65, 1.75), "presa", 0.45)), hat="bigodini")
+        for s in (-1, 1):
+            slipper((s * 1.0, -2.05, 0.42), (0, s * 10, 0), "f0406a", 0.85)
+            t = empty((s * 0.52, -1.85, 1.55), (0, 0, s * 16))
+            box("giornale", (1.05, 0.03, 1.35), flat(PAPER), parent=t, bevel=0.01)
+            box("titolo", (0.8, 0.04, 0.16), flat(INK), (0, -0.01, 0.5), parent=t, bevel=0.005)
+            for q in range(4):
+                box("riga", (0.8, 0.04, 0.05), flat("8a86a0"), (0, -0.01, 0.24 - q * 0.14), parent=t, bevel=0.003)
+            box("foto", (0.5, 0.04, 0.3), flat("ffd23a" if s < 0 else "46b8a4"), (0, -0.012, -0.44), parent=t, bevel=0.005)
+    return dict(eye_at=(-0.6, -11.5, 2.6), target=(0, 0, 2.35), lens=77)
+
+
+def card_20():
+    """Trunedorso il Brontolone: piccolo, ma lo sentono fino al sesto piano."""
+    cortile()
+    box("coperchio", (2.25, 1.95, 0.24), flat("2f7d42", coat=0.3), (0, 0, 2.78), bevel=0.08)
+    yield
+    with posed((0, -0.1, 2.9), (0, 0, 0), 0.6):
+        monster((0, 0, 0), 3.4, 2.9, "uovo", "viola", coat="pelo", eyes=((-0.32, 0.26, 0.44), (0.32, 0.26, 0.44)), open_=0.45, tilt=30, iris="ffd23a",
+                mouth="grande", mouth_w=0.72, mouth_h=0.44, mouth_v=-0.36, head=("corna",), hands=((1, (1.75, -0.6, 3.7), "presa", 0.5), (-1, (-1.75, -0.6, 3.7), "presa", 0.5)))
+    for a in (30, 62, 90, 118, 150):
+        d = V((math.cos(math.radians(a)), 0, math.sin(math.radians(a))))
+        c = V((0, -0.2, 4.1))
+        tube("urlo", [(*(c + d * 1.75), 0.05), (*(c + d * 2.15), 0.05)], flat("ffffff", glow=1), per=2, seg=6)
+    return dict(eye_at=(-0.8, -11.0, 0.9), target=(0, 0, 3.15), lens=74)
+
+
+def card_23():
+    """Gruzilla del Sottoscala: sono in tre, l'affitto lo paga uno."""
+    sottoscala()
+    yield
+    with posed((-1.05, -0.9, 0), (0, 0, 8), 0.62):
+        monster((0, 0, 0), 3.2, 2.3, "pera", "salvia", eyes=((-0.42, 0.26, 0.42), (0.42, 0.26, 0.42)), open_=0.8, iris="d9442e", mouth="sorriso", mouth_v=-0.42, mouth_w=0.5, head=("antenne",),
+                hands=((-1, (-1.5, -0.7, 2.5), "aperta", 0.45), (1, (1.2, -0.8, 1.0), "presa", 0.42)))
+    with posed((1.05, -0.8, 0), (0, 0, -10), 0.72):
+        monster((0, 0, 0), 2.9, 2.8, "uovo", "mattone", spots="ocra", belly=None, eyes=((0, 0.26, 0.62),), open_=0.6, iris="2f9fd0", mouth="grande", mouth_v=-0.4, mouth_w=0.45, mouth_h=0.24, head=("spine",),
+                hands=((-1, (-1.6, -0.6, 1.1), "presa", 0.42), (1, (1.7, -0.6, 2.4), "aperta", 0.45)), seed=5)
+    with posed((0.0, -0.4, 2.1), (0, -6, 0), 0.66):
+        monster((0, 0, 0), 3.4, 2.4, "torre", "malva", coat="strisce", spots="viola", eyes=((-0.4, 0.22, 0.32), (0.4, 0.22, 0.32), (0, 0.5, 0.3)), open_=0.9, iris="2f9f5a", mouth="grande", mouth_v=-0.42, mouth_w=0.5, mouth_h=0.26, head=("corna",),
+                hands=((-1, (-1.9, -0.6, 2.9), "aperta", 0.5), (1, (1.9, -0.6, 2.9), "aperta", 0.5)), seed=7)
+    return dict(target=(0, 0, 2.7), lens=73)
+
+
+def card_24():
+    """Morlatto il Moroso: se ne va in punta di piedi, col malloppo."""
+    cassette()
+    yield
+    with posed((0.25, -0.6, 0.1), (0, -9, -56)):
+        monster((0, 0, 0), 3.9, 2.3, "pera", "viola", spots="malva", eyes=((-0.42, 0.28, 0.38), (0.42, 0.28, 0.38)), open_=0.7, look=(0.9, -0.75, 0), iris="ffd23a", pupil=0.34,
+                mouth="sorriso", mouth_v=-0.42, mouth_w=0.6, head=("orecchie",), hands=((-1, (-0.8, -1.6, 2.7), "aperta", 0.48), (1, (0.95, 0.6, 3.0), "presa", 0.5)), tail=True)
+    sack = flat("d9b06a")
+    ball("sacco", (1.75, -0.3, 2.75), (0.78, 0.66, 0.8), sack)
+    tube("collo", [(1.35, -0.6, 3.4, 0.24), (1.2, -0.7, 3.62, 0.12), (1.08, -0.8, 3.9, 0.26)], sack)
+    lathe("toppa", [(0, 0), (0.34, 0), (0.34, 0.06), (0, 0.06)], flat("f7c23a", coat=0.8), (1.75, -0.93, 2.75), (90, 0, 0))
+    coins(((2.0, -1.5, 0, 2), (2.45, -1.0, 0, 1), (1.45, -1.9, 0, 1), (2.2, -2.0, 0, 1)))
+    ball("moneta", (2.1, -1.1, 1.6), (0.24, 0.06, 0.24), flat("f7c23a", coat=0.9), (0, 0, 30))
+    return dict(target=(0.15, 0, 2.7), lens=73)
+
+
+def card_39():
+    """Morgnac Mai Salutato: stavolta non puoi non vederlo."""
+    ascensore()
+    yield
+    monster((0.5, -0.4, 0), 4.2, 2.7, "fagiolo", "ocra", spots="mattone", belly="fff3c0", eyes=((-0.34, 0.22, 0.42), (0.34, 0.22, 0.42)), open_=0.98, look=(-0.1, -1, 0.05), iris="2f9f8a", pupil=0.5,
+            mouth="grande", mouth_v=-0.36, mouth_w=0.6, mouth_h=0.26, head=("ciuffo",), hands=((1, (1.8, -0.8, 1.3), "aperta", 0.44),))
+    with posed((-1.3, -3.2, 2.55), (0, -8, 0), 1.45):
+        # la mano che saluta, vicinissima
+        monster_hand("ocra")
+    return dict(eye_at=(-0.2, -8.2, 1.5), target=(0.05, 0, 2.75), lens=46)
+
+
+def card_53():
+    """Morrupone Mai Salutato: ciao. Ciao! CIAO!"""
+    pianerottolo(-2.1)
+    yield
+    with posed((1.2, 0.2, 0), (0, 0, 128), 1.18):
+        monster((0, 0, 0), 4.0, 2.4, "torre", "salvia", spots="viola", coat="strisce", eyes=((-0.4, 0.26, 0.36), (0.4, 0.26, 0.36)), open_=0.4, iris="ffd23a", mouth="broncio", mouth_v=-0.42, mouth_w=0.4, head=("corna",),
+                hands=((-1, (-1.3, -0.8, 1.4), "presa", 0.42), (1, (1.3, -0.8, 1.4), "presa", 0.42)), tail=True)
+    with posed((-0.95, -1.5, 0), (0, 5, 16), 0.62):
+        monster((0, 0, 0), 3.1, 2.7, "uovo", "malva", eyes=((-0.34, 0.26, 0.5), (0.34, 0.26, 0.5)), open_=0.8, tilt=-22, look=(0.5, -1, 0.7), iris="4a90d9", pupil=0.52, mouth="grande", mouth_v=-0.42, mouth_w=0.45, mouth_h=0.24, head=("antenne",),
+                hands=((1, (1.7, -0.6, 3.6), "aperta", 0.5), (-1, (-1.9, -0.6, 3.2), "aperta", 0.5)))
+    return dict(target=(0.15, 0, 2.8), lens=71)
+
+
+def card_60():
+    """Zumtorello dell'Assemblea: ha chiesto la parola nel 2009 e non l'ha più ridata."""
+    riunione()
+    yield
+    with posed((0, -1.4, 1.54), (0, -4, 14), 0.92):
+        monster((0, 0, 0), 3.9, 2.2, "pera", "mattone", belly="ffd0a0", eyes=((-0.42, 0.3, 0.36), (0, 0.44, 0.34), (0.42, 0.3, 0.36)), open_=0.7, tilt=14, iris="2f9f5a",
+                mouth="grande", mouth_w=0.6, mouth_h=0.3, mouth_v=-0.42, head=("corno",), hands=((-1, (-1.7, -0.7, 3.8), "punta", 0.5), (1, (1.0, -1.35, 2.05), "presa", 0.46)))
+        t = empty((0.42, -1.2, 2.3), (0, 0, 0), 1.25)
+        lathe("megafono", [(0, 0), (0.12, 0), (0.18, 0.5), (0.5, 1.05), (0.44, 1.05), (0, 0.6)], flat("fffaf0", coat=0.5), (0, 0, 0), (0, 68, -28), parent=t)
+        lathe("bordo", [(0.46, 1.0), (0.55, 1.0), (0.55, 1.12), (0.46, 1.12), (0.46, 1.0)], flat("e2382e", coat=0.5), (0, 0, 0), (0, 68, -28), parent=t)
+    return dict(eye_at=(-0.8, -11.5, 0.9), target=(0, 0, 3.4), lens=70)
+
+
+def card_66():
+    """Riccomino il Ficcanaso: si cala dal balcone di sopra per salutare. Per sapere."""
+    balcone()
+    yield
+    with posed((-0.2, -0.6, 8.4), (0, 184, 0), 1.05):
+        monster((0, 0, 0), 5.0, 2.6, "torre", "malva", spots="salvia", belly="ffe2b0", eyes=((-0.4, 0.26, 0.42), (0.4, 0.26, 0.42)), open_=0.95, look=(0.3, -1, 0.1), iris="2fa86a", pupil=0.36,
+                mouth="sorriso", mouth_v=-0.4, mouth_w=0.6, nose="ffd23a", head=("orecchie",), hands=((1, (1.8, -0.8, 5.1), "aperta", 0.55), (-1, (-1.75, -0.8, 4.4), "aperta", 0.55)))
+    return dict(eye_at=(-0.8, -11.5, 2.4), target=(0, 0, 3.6), lens=67)
+
+
+def card_81():
+    """Mornebrax Mai Salutato: aveva portato i fiori."""
+    bacheca()
+    yield
+    with posed((-0.1, -0.7, 0), (0, 0, 20)):
+        monster((0, 0, 0), 3.9, 2.9, "fagiolo", "salvia", coat="pelo", eyes=((-0.34, 0.2, 0.44), (0.34, 0.2, 0.44)), open_=0.62, tilt=-28, look=(-0.3, -1, 0.35), iris="4a90d9", pupil=0.55,
+                mouth="broncio", mouth_v=-0.4, mouth_w=0.35, nose="f26a9c", legs="seduto", hands=((1, (1.05, -1.75, 1.75), "presa", 0.42), (-1, (-1.85, -0.9, 0.7), "aperta", 0.4)))
+        flowers((1.05, -1.95, 2.2), (6, 14, 0), 1.05)
+        ball("lacrima", (-0.62, -1.4, 2.45), (0.1, 0.08, 0.18), flat("7fd0e8", coat=0.9))
+    return dict(eye_at=(-0.8, -11.5, 2.9), target=(0.05, 0, 2.75), lens=71)
+
+
+def card_88():
+    """Zumzzignac col Citofono Rotto: l'ha aggiustato. A morsi."""
+    citofono(broken=True)
+    sparks((2.2, -0.9, 4.6), 1.0)
+    yield
+    with posed((-0.35, -0.6, -0.4), (0, 10, 34), 1.15):
+        monster((0, 0, 0), 4.3, 2.8, "uovo", "viola", coat="pelo", eyes=((-0.36, 0.34, 0.4), (0.36, 0.34, 0.4)), open_=0.5, tilt=26, iris="e2382e", pupil=0.32,
+                mouth="grande", mouth_w=0.7, mouth_h=0.4, mouth_v=-0.22, head=("corna",), hands=((1, (1.55, -1.5, 2.7), "presa", 0.48), (-1, (-1.75, -0.5, 1.5), "aperta", 0.44)))
+        t = empty((1.0, -1.75, 2.35), (0, 62, -14), 0.62)
+        box("piastra", (1.4, 0.3, 2.6), flat("b4bccf", coat=0.6), parent=t, bevel=0.08)
+        for j in range(4):
+            for i in (-1, 1):
+                lathe("tasto", [(0, 0), (0.15, 0), (0.14, 0.08), (0, 0.1)], flat("ff5a2e" if (i + j) % 3 == 0 else "ffd23a", coat=0.4), (i * 0.34, -0.15, 0.9 - j * 0.5), (90, 0, 0), seg=20, parent=t)
+    return dict(target=(0.1, 0, 3.0), lens=68)
+
+
+def card_98():
+    """Bronccoldo il Ficcanaso: col bicchiere sulla porta si sente anche il frigo."""
+    pianerottolo(-1.9)
+    yield
+    with posed((0.75, 0.0, 0), (0, -12, -62), 1.1):
+        monster((0, 0, 0), 3.9, 2.4, "pera", "ocra", spots="viola", coat="strisce", eyes=((-0.44, 0.28, 0.4), (0.44, 0.28, 0.4)), open_=0.75, look=(0.85, -0.6, 0.3), iris="2f9fd0",
+                mouth="sorriso", mouth_v=-0.42, mouth_w=0.6, nose="e2563a", head=("ciuffo",), hands=((-1, (-0.6, -1.5, 3.2), "presa", 0.5), (1, (1.35, -0.6, 1.15), "aperta", 0.44)), tail=True)
+    lathe("bicchiere", [(0, 0), (0.26, 0), (0.36, 0.75), (0.3, 0.75), (0, 0.1)], flat("bfeaf2", coat=0.9), (-1.05, -0.4, 3.65), (0, -90, -20))
+    return dict(target=(0.05, 0, 2.8), lens=72)
+
+
+def card_109():
+    """Grularello il Moroso: i soldi ce li ha. È seduto sopra."""
+    cantina()
+    rng = random.Random(12)
+    spots = []
+    for i in range(60):
+        a, d = rng.uniform(0, math.tau), rng.uniform(0.6, 2.7)
+        spots.append((math.cos(a) * d, -0.7 + math.sin(a) * d * 0.75, max(0, 1.15 - d * 0.42) * rng.uniform(0.7, 1), rng.randint(1, 3)))
+    ball("mucchio", (0, -0.5, 0), (2.3, 1.7, 1.0), flat("d99a22", coat=0.6))
+    yield
+    coins(spots, 3)
+    with posed((0, -0.5, 0.95), (0, 0, -8), 0.95):
+        monster((0, 0, 0), 4.0, 3.1, "uovo", "malva", spots="ocra", eyes=((-0.4, 0.3, 0.36), (0.0, 0.36, 0.42), (0.4, 0.3, 0.36)), open_=0.55, tilt=14, look=(0, -1, -0.2), iris="2f9f5a",
+                mouth="grande", mouth_w=0.66, mouth_h=0.28, mouth_v=-0.2, head=("corna",), legs="seduto", hands=((1, (1.9, -0.8, 2.6), "presa", 0.48), (-1, (-1.5, -1.2, 1.3), "presa", 0.42)))
+        ball("moneta", (1.95, -1.1, 3.05), (0.42, 0.09, 0.42), flat("f7c23a", coat=0.9), (0, 0, 10))
+        ball("rilievo", (1.95, -1.18, 3.05), (0.26, 0.06, 0.26), flat("ffe07a", coat=0.9), (0, 0, 10))
+    return dict(eye_at=(-1.0, -11.0, 5.2), target=(0, 0, 2.7), lens=68)
 
 
 def draw(folder, number):
