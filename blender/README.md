@@ -18,11 +18,30 @@ Lo script salva il `.blend` accanto a sé e il `.glb` in `assets/models/`. Al pr
 - `goal_kit.py`: obiettivi, cancelli, fondali e Statua (sotto, "Obiettivi, cancelli e fondali").
 - `models/`: uno script per modello.
 - `external.py` ed `external/`: i modelli scaricati da altri (sotto, "Modelli esterni").
+- `cards/`: le illustrazioni disegnate delle carte (sotto, "Illustrazioni delle carte").
 - `fixtures/import_check.py`: il modello di prova usato dai test in `test/import/`.
 
 ## Skill
 
 Per modellare con Claude si usano le skill in `.claude/skills/`; quale per quale lavoro è scritto nella guida di stile, §9. Se una skill contraddice questo file o la guida di stile, **valgono i nostri documenti**.
+
+## Illustrazioni delle carte
+
+Le scene disegnate delle carte (SPEC §7.2) si fanno in `cards/` e finiscono in `assets/cards/`: non sono modelli del gioco, quindi qui i colori sono liberi e i materiali sotto non c'entrano.
+
+```
+blender -b --factory-startup -P blender/cards/set_con.py -- <cartella> 51 97 113
+uv run --with pillow blender/cards/finish.py <cartella> assets/cards/set_con 51 97 113
+```
+
+I numeri sono quelli stampati sulle carte. Ci vogliono ~3 secondi a carta. I `.webp` nuovi vanno importati con compressione *Lossy* a 0,88, come `001.webp`.
+
+- `ink_kit.py`: materiali a tre toni con tratteggio, contorni Freestyle, forme, foto.
+- `monsters.py`: `monster(...)`, un mostro componibile (corpo, pelle, occhi, bocca, mani, corna, cappello), e i cinque accessori del set base.
+- `set_con.py`: i luoghi del set base e una funzione per carta. Quello che si crea prima di `yield` è lo sfondo, dopo è la creatura, che può uscire dalla cornice.
+- `finish.py`: scrive i `.webp` del gioco, con `_out` dalla Rara in su se qualcosa esce dalla finestra.
+
+Le carte 1, 83 e 119 vengono ancora dal prototipo, `prototypes/card_creatures/scenes.py`.
 
 ## Materiali
 
