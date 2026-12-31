@@ -1059,12 +1059,15 @@ I nomi della prima città sono scritti a mano. Nella tabella i chi sono sempre n
 **Uguali per tutti o no.** Le carte della prima città sono **identiche in ogni partita e per ogni giocatore** (seed fisso): due amici possono parlare della stessa Leggendaria. Dalla seconda città abbinamenti e carte cambiano da partita a partita.
 
 ### 7.2 Carta
-- **Nuova direzione, "Scrigno"** (decisione con l'utente, 2026-12-28, #221). Il resto di questa sezione descrive le carte di oggi e si aggiorna man mano che le issue di produzione (#224–#228) la portano nel gioco.
-  - **Carta:** cornice scolpita del colore della rarità, con l'illustrazione in un **arco**; gemma della rarità in alto a sinistra, tipo in alto a destra; il nome su un **nastro**; sotto, in un riquadro color carta, stelle, titolo, set e numero; Attacco e Difesa in due **medaglie grandi** negli angoli in basso.
-  - **Rarità:** i colori e le stelle restano questi, ma cambia anche la materia dei profili: ferro (Comune), bronzo (Non comune), argento (Rara e Ultra rara), oro con corona (Segreta e Leggendaria).
-  - **Scena:** la rarità cambia anche l'illustrazione. Comune e Non comune sono tranquille e stanno dentro l'arco; dalla Rara in su la creatura alza le braccia, prende una luce colorata ed **esce dalla cornice**; Segreta e Leggendaria sono viste dal basso, con raggi e scintille. Le parti della creatura restano quelle del suo seed.
-  - **Scartate:** "Racconto" (scena larga e riquadro con la frase: in piccolo il testo non si legge) e "Manifesto" (illustrazione a tutta carta e nome in diagonale). Scartati anche, sulla Scrigno, il segnalibro con le stelle (copre l'arco e in piccolo non si legge meglio) e la frase buffa sulla carta: resta nell'Album.
-  - **Da decidere:** Full art e olografiche (#226), cosa cambia lo stile del set ora che la finestra è un arco (#227).
+- **Nuova direzione, "Figurina"** (decisione con l'utente, 2026-12-31, #228; prende il posto della "Scrigno" della #221). Il resto di questa sezione descrive le carte di oggi e si aggiorna man mano che le issue di produzione la portano nel gioco.
+  - **Illustrazione:** una **scena disegnata** (colori a tre toni, tratteggio, linee a inchiostro) con il mostro in un luogo del set: spia dalla porta del vicino, scende dal corrimano, esce dall'ascensore. Si prepara prima in Blender e si carica dal disco: il gioco aggiunge solo cornice, testi e riflessi.
+  - **Carta:** colonna a sinistra del colore della rarità con tipo, stelle in verticale, Attacco e Difesa; illustrazione grande a destra; sotto, fascia scura col **nome grande**; in fondo titolo a sinistra e sigla del set con numero a destra. Il nome del set per esteso non c'è: resta la sigla.
+  - **Rarità:** la dicono il colore e le stelle. Dalla Rara in su la creatura può uscire dalla finestra, ma mai sopra la colonna.
+  - **Full art:** l'illustrazione copre tutta la carta, senza colonna né fasce; le stelle, più grandi, prendono il colore della rarità.
+  - **Olografica:** i riflessi stanno nella finestra; in una Full art sfumano anche verso la colonna, per non cambiare il colore di stelle, Attacco e Difesa.
+  - **Testi:** il titolo più lungo dei set (francese, "avec 3 Années-Lumière de Retard") scende da 28 a 20 px, il nome più lungo da 58 a 51 px.
+  - **Scartate:** "Scrigno" (cornice scolpita e metallica: stona col disegno), "Vignetta" (riquadro storto da fumetto) e "Grande scena" (illustrazione quasi a tutta carta), oltre a "Racconto" e "Manifesto" della #221.
+  - **Da decidere:** quale stile usa ogni set (#227); quante scene fare per set; cosa succede nelle altre città, perché con lo sfondo dentro l'immagine "chi" e "dove" non si rimescolano più (§7.1).
 - **Nome**: parola inventata da sillabe (uguale in tutte le lingue) + titolo tradotto dal tema del set (es. "Brontolauro il Furibondo" / "Brontolauro the Furious"). Dentro un set nessun nome inventato si ripete.
 - **Titoli: 10 per set**, 5 legati al chi ("Mai Lessato") e 5 al dove ("senza Ascensore"), così si rimescolano anche loro nelle altre città (§7.1). Sono 110 in tutto; ognuno torna su circa 12 carte del set.
 - **Frasi buffe:** solo le **Segrete e Leggendarie della prima città** (122 carte) hanno una frase comica scritta a mano, che si legge nell'Album (§7.4) e non sulla carta, dove non c'è spazio. Nessuna carta ha effetti o mosse: nel gioco non si combatte.

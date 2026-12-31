@@ -49,6 +49,14 @@ Le immagini alte 1200 sono in `renders/*_alta_*`. Confronti in `screenshots/layo
 
 **Da sistemare in produzione:** nell'immagine `_cut` Freestyle disegna anche le linee nascoste dietro gli oggetti della scena (si vede sulla porta, che infatti non la usa).
 
-**Non provato:** nomi e titoli nelle altre 5 lingue, Full art, olografiche, errori di stampa, carta in mano.
+**Esito (utente, 2026-12-31):** scelta la **3 · Figurina**.
 
-**Esito:** impaginazione da scegliere con l'utente.
+## Figurina sui casi difficili
+
+```
+godot --path ../.. res://prototypes/card_creatures/figurina.tscn -- --out=C:/tmp/carte
+```
+
+Immagini in `screenshots/figurina.png` e `screenshots/in_mano.png`. Reggono i titoli più lunghi degli 11 set nelle 6 lingue (il peggiore è francese: da 28 a 20 px), il nome più lungo (da 58 a 51 px), Full art, i tre errori di stampa, il timbro COPIA e la carta in mano. Nella Full art olografica i riflessi tingevano stelle e numeri: `holo_full.gdshader` li sfuma verso la colonna.
+
+**Non provato:** gli altri stili dei set, la carta sui nastri e negli espositori, i tempi di montaggio della faccia nel gioco.
