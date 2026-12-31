@@ -480,7 +480,7 @@ def fur(o, count, length, comb, color, mat, radius=0.012, seed=1, points=6, curl
     return f
 
 
-def feather(bm, at, along, normal, length, width, layer, color, bend=0.15):
+def feather(bm, at, along, normal, length, width, layer, color, bend=0.15, sharp=False):
     """Una penna: foglia curva, più chiara in punta."""
     along, normal = V(along).normalized(), V(normal)
     normal = (normal - along * normal.dot(along)).normalized()
@@ -489,7 +489,7 @@ def feather(bm, at, along, normal, length, width, layer, color, bend=0.15):
     prev = None
     for i in range(rows + 1):
         t = i / rows
-        w = width * (math.sin(math.pi * min(1, (t * 0.86 + 0.1))) ** 0.7)
+        w = width * (1 - t) ** 0.75 if sharp else width * (math.sin(math.pi * min(1, (t * 0.86 + 0.1))) ** 0.7)
         c = V(at) + along * length * t + normal * bend * length * math.sin(t * 2.2)
         ring = [bm.verts.new(c + side * w * s - normal * abs(s) * width * 0.3) for s in (-1, -0.5, 0, 0.5, 1)]
         for v, s in zip(ring, (-1, -0.5, 0, 0.5, 1)):
@@ -501,12 +501,12 @@ def feather(bm, at, along, normal, length, width, layer, color, bend=0.15):
         prev = ring
 
 
-def feathers(name, rows, mat):
+def feathers(name, rows, mat, sharp=False):
     """rows: elenco di (punto, verso, normale, lunghezza, larghezza, colore(t))."""
     bm = bmesh.new()
     layer = bm.verts.layers.float_color.new("Col")
     for at, along, normal, length, width, color in rows:
-        feather(bm, at, along, normal, length, width, layer, color)
+        feather(bm, at, along, normal, length, width, layer, color, sharp=sharp)
     m = bpy.data.meshes.new(name)
     bm.to_mesh(m)
     bm.free()

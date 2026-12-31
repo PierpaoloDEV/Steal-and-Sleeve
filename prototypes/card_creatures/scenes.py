@@ -17,6 +17,8 @@ from creatures import teeth  # noqa: E402
 from kit import V, ball, body, box, empty, eye, feathers, flat, fur, lathe, lids, mix, on_skin, rgb, skin, smile, step, tube  # noqa: E402
 
 INK = "241c2b"
+# 940 per la cornice Scrigno, 1200 per le impaginazioni alte
+HEIGHT = 940
 
 
 def wall(y=0.0, low="7fa38c", high="f3dfb8", gap=None):
@@ -36,7 +38,7 @@ def wall(y=0.0, low="7fa38c", high="f3dfb8", gap=None):
     kit.link("intonaco", me, flat(high, 0.7))
 
 
-def floor(y0=-7, y1=0.0, a="d9b48a", b="b98d66", size=0.8):
+def floor(y0=-8.8, y1=0.0, a="d9b48a", b="b98d66", size=0.8):
     for i in range(-7, 8):
         for j in range(int((y1 - y0) / size) + 1):
             box("mattonella", (size - 0.02, size - 0.02, 0.1), flat(a if (i + j) % 2 else b, 0.25, coat=0.3),
@@ -62,7 +64,7 @@ def tufts(o, count, length, comb, color, seed=1, width=0.075):
             continue
         c = color(p, n) * rng.choice((0.8, 1.0, 1.15))
         rows.append((p + n * 0.01, V(comb(p, n)) + n * 0.35, n, size * rng.uniform(0.7, 1.0), width, lambda q, c=c: c))
-    feathers("ciuffi", rows, skin("ciuffi"))
+    feathers("ciuffi", rows, skin("ciuffi"), sharp=True)
 
 
 # ---------------------------------------------------------------- la porta del vicino
@@ -123,7 +125,7 @@ def porta():
     def color(p, n):
         return mix(mix(pelo * 0.6, pelo * 1.1, step(1.0, 3.0, p.z)), chiaro, step(-1.0, -1.2, p.y))
     if kit.DRAWN:
-        tufts(b, 520, lambda p: length(p) * 1.5 if length(p) > 0.2 else 0, comb, color, width=0.13)
+        tufts(b, 620, lambda p: length(p) * 1.7 if length(p) > 0.2 else 0, comb, color, width=0.12)
     else:
         fur(b, 30000, length, comb, color, skin("pelo", ao=0.0, sss=0.0), radius=0.013)
     eye(h + V((-0.35, -0.55, 0.3)), 0.3, (0.18, -1, -0.04), m, 0.78, 10, "c9761f")
@@ -162,7 +164,7 @@ def porta():
 
 def scale():
     wall(1.75, low="6f8fb0", high="f2e2c0")
-    floor(-6, 1.75, "e6d2b5", "9a5f4d")
+    floor(-8.8, 1.75, "e6d2b5", "9a5f4d")
     marble, riser = flat("f1ece2", 0.2, coat=0.5), flat("b9a58c", 0.5)
     for i in range(12):
         x, z = -1.7 + i * 0.52, (i + 1) * 0.3
@@ -237,7 +239,7 @@ def scale():
 
 def ascensore():
     wall(0.0, low="a8475a", high="f0c98a", gap=(-1.5, 1.5, 4.3))
-    floor(-7, 0.0, "f0dcc0", "7c5a72")
+    floor(-8.8, 0.0, "f0dcc0", "7c5a72")
     steel, dark = flat("c4cad8", 0.25, metal=0.8, coat=0.5), flat("5f6680", 0.35, metal=0.6)
     for x in (-1.58, 1.58):
         box("montante", (0.24, 0.34, 4.4), steel, (x, -0.05, 2.2), bevel=0.04)
@@ -375,7 +377,7 @@ def ink(creature):
 def shoot(path, creature, eye_at, target, lens, lights, sun, scale_):
     s = bpy.context.scene
     d = bpy.data.cameras.new("CAM")
-    d.lens = lens
+    d.lens, d.sensor_fit = lens, "HORIZONTAL"
     c = bpy.data.objects.new("CAM", d)
     s.collection.objects.link(c)
     c.location = eye_at
@@ -385,7 +387,7 @@ def shoot(path, creature, eye_at, target, lens, lights, sun, scale_):
     s.world = w
     w.use_nodes = True
     bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND")
-    s.render.resolution_x, s.render.resolution_y = int(1024 * scale_), int(940 * scale_)
+    s.render.resolution_x, s.render.resolution_y = int(1024 * scale_), int(HEIGHT * scale_)
     s.view_settings.view_transform = "Standard"
     s.render.image_settings.file_format = "PNG"
     s.render.image_settings.color_mode = "RGBA"
@@ -424,6 +426,7 @@ def shoot(path, creature, eye_at, target, lens, lights, sun, scale_):
 if __name__ == "__main__":
     name, look, folder = sys.argv[sys.argv.index("--") + 1:][:3]
     rest = sys.argv[sys.argv.index("--") + 4:]
+    HEIGHT = int(rest[1]) if len(rest) > 1 else HEIGHT
     bpy.ops.wm.read_factory_settings(use_empty=True)
     kit.DRAWN = look == "disegno"
     if not kit.DRAWN:

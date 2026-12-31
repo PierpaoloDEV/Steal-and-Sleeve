@@ -30,4 +30,25 @@ Ogni scena è fatta di due immagini 1024x940 (in `renders/` convertite in WebP, 
 
 **Limiti:** con lo sfondo dentro l'immagine non si possono più rimescolare "chi" e "dove" nelle altre città (SPEC §7.1). Il pelo disegnato sembra ancora un po' fatto di foglie.
 
-**Esito:** da decidere con l'utente.
+**Esito (utente, 2026-12-31):** piacciono le scene disegnate; da cambiare l'impaginazione.
+
+## Terza prova: tre impaginazioni a inchiostro
+
+Al posto della Scrigno, tre impaginazioni nello stesso tratto del disegno, con l'illustrazione più grande. Le cornici sono SVG scritti in `layouts.gd`. Le scene sono solo tre: le altre rarità le riusano.
+
+- **1 · Vignetta:** riquadro storto da fumetto, nome su una targhetta in alto, didascalia in basso.
+- **2 · Grande scena:** illustrazione quasi a tutta carta, nome su un nastro piatto, dati in un foglio in basso.
+- **3 · Figurina:** tipo, stelle, Attacco e Difesa in colonna a sinistra, nome grande in basso.
+
+```
+blender -b --factory-startup -P scenes.py -- <porta|scale|ascensore> disegno <cartella> 1 1200
+godot --path ../.. res://prototypes/card_creatures/layouts.tscn -- --out=C:/tmp/carte
+```
+
+Le immagini alte 1200 sono in `renders/*_alta_*`. Confronti in `screenshots/layout*.png`.
+
+**Da sistemare in produzione:** nell'immagine `_cut` Freestyle disegna anche le linee nascoste dietro gli oggetti della scena (si vede sulla porta, che infatti non la usa).
+
+**Non provato:** nomi e titoli nelle altre 5 lingue, Full art, olografiche, errori di stampa, carta in mano.
+
+**Esito:** impaginazione da scegliere con l'utente.
