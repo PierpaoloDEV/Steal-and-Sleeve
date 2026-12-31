@@ -5,16 +5,15 @@
 Di solito lo chiama `make.py --save`.
 
 Scrive `083.webp` e, dalla Rara in su, `083_out.webp`: la stessa immagine con la sola creatura, che
-nella carta passa sopra la cornice. Le rarità sono quelle del set base e dei livelli 1 e 2.
+nella carta passa sopra la cornice. Da quale numero, dipende dal livello del set (`styles.py`).
 """
 import os
 import sys
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
-from styles import STYLES
+from styles import FIRST_RARE, OTHERS_FIRST_RARE, STYLES
 
-FIRST_RARE = 81
 # dove sta la finestra dentro l'immagine (CardFace.ART_RECT dentro PICTURE_RECT)
 WINDOW = (18 / 424, 26.5 / 593, 406 / 424, 566.5 / 593)
 
@@ -45,13 +44,14 @@ def finished(picture, style):
 
 
 source, target, *numbers = sys.argv[1:]
-style = os.environ.get("CARD_STYLE") or STYLES[os.path.basename(os.path.normpath(target))[-3:].upper()]
+code = os.path.basename(os.path.normpath(target))[-3:].upper()
+style = os.environ.get("CARD_STYLE") or STYLES[code]
 for number in map(int, numbers):
     name = "%03d" % number
     picture = Image.open(f"{source}/{name}.png").convert("RGBA")
     drawn = finished(picture, style)
     drawn.save(f"{target}/{name}.webp", quality=88, method=6)
-    if number < FIRST_RARE:
+    if number < FIRST_RARE.get(code, OTHERS_FIRST_RARE):
         continue
     # attorno alla creatura si tiene solo l'inchiostro del contorno: lo sfondo farebbe un filo chiaro
     mask = Image.open(f"{source}/{name}_mask.png").getchannel("A")

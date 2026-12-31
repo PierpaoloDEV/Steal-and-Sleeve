@@ -47,7 +47,7 @@ I numeri sono quelli stampati sulle carte. Ci vogliono ~3 secondi a carta. Dopo 
 
 ### Un set nuovo
 
-Un file `set_<sigla>.py` come `set_con.py`: una decina di luoghi, i corpi del tema e una funzione `card_<n>()` per ognuna delle 120 carte, che finisce con `k.draw_cards("<SIGLA>", globals())`. Il tema è il **nome del set**: chi ci sta è una verdura, un'auto, un elettrodomestico… non il mostro generico del condominio con un cappello. Ogni carta è una piccola scena buffa che segue il titolo; pose, forme, colori e inquadrature cambiano di continuo, e le 8 Segrete e Leggendarie (113-120) hanno una scena su misura.
+Un file `set_<sigla>.py` come `set_con.py`: una decina di luoghi, i corpi del tema e una funzione `card_<n>()` per ognuna delle 120 carte, che finisce con `k.draw_cards("<SIGLA>", globals())`. Il tema è il **nome del set**: chi ci sta è una verdura, un'auto, un elettrodomestico… non il mostro generico del condominio con un cappello. Ogni carta è una piccola scena buffa che segue il titolo; pose, forme, colori e inquadrature cambiano di continuo, e le Segrete e le Leggendarie hanno una scena su misura: sono le ultime carte, da 113 ai livelli 1 e 2, da 112 al 3, da 109 al 4 e alla Fiera, da 105 al 5.
 
 Errori già fatti, da non rifare:
 - la faccia si deve vedere: niente mani, cappelli o oggetti davanti a occhi e bocca; di profilo la mano dal lato della camera va in basso;
