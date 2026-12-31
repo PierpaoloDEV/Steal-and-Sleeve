@@ -14,12 +14,10 @@ const STYLE_NODES: Array[StringName] = [&"Classic", &"Comic", &"Pixel", &"Neon",
 ## sono diverse.
 const COUNT_KEYS: Array[String] = ["PACK_FIVE_CARDS", "PACK_FIVE_CARDS_COMIC", "PACK_FIVE_CARDS",
 		"PACK_FIVE_CARDS", "PACK_FIVE_CARDS", "PACK_FIVE_CARDS_SKETCH"]
-## La parte della foto della creatura da mostrare: il quadrato centrale, come nella carta.
-const ART_REGION := Rect2(0, 102, 512, 512)
 
 
 ## Mostra la confezione del set `card_set`, con la foto `art` di una sua creatura (fatta
-## come per una carta normale, 512×716: se ne prende il quadrato centrale).
+## come per una carta normale, più alta che larga: se ne prende il quadrato centrale).
 func show_set(card_set: CardSetData, art: Texture2D) -> void:
 	var style := card_set.style()
 	var shown: Control
@@ -36,7 +34,8 @@ func show_set(card_set: CardSetData, art: Texture2D) -> void:
 	if art != null:
 		cropped = AtlasTexture.new()
 		cropped.atlas = art
-		cropped.region = ART_REGION
+		var side := art.get_width()
+		cropped.region = Rect2(0, (art.get_height() - side) / 2.0, side, side)
 	(shown.find_child("Art", true, false) as TextureRect).texture = cropped
 	var main := card_set.pack_color()
 	var backdrop := card_set.place.background_colors if card_set.place != null else PackedColorArray()

@@ -294,16 +294,22 @@ func pricier(cents: int) -> int:
 	return roundi(cents * DifficultyCurve.shared().cost(city))
 
 
-## I set di questa città al livello `level` (§7.1).
+## I set venduti al livello `level`, gli stessi in ogni città (§7.1).
 func sets_of_level(level: int) -> Array[CardSetData]:
-	return CardSets.of_city_level(game_seed, city, level)
+	return CardSets.for_level(level)
 
 
-## Tutti i set delle città viste finora, dalla prima: le pagine dell'Album (§7.4).
+## Le pagine dell'Album (§7.4): gli 11 set e, nei salvataggi di prima della #225, quelli rimescolati
+## delle altre città che sono già nell'Album o nel mazzetto.
 func known_sets() -> Array[CardSetData]:
-	var out: Array[CardSetData] = []
-	for c in range(1, city + 1):
-		out.append_array(CardSets.of_city(game_seed, c))
+	var out := CardSets.all()
+	var others := album.set_ids()
+	for card in bundle:
+		others.append(card.card_set.id)
+	for id in others:
+		var card_set := CardSets.find(id)
+		if not out.has(card_set):
+			out.append(card_set)
 	return out
 
 

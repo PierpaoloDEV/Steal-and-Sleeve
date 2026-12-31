@@ -61,7 +61,7 @@ var _news: Array[String] = []
 ## Tutti i 32, nell'ordine della Lavagnetta: prima i set, poi gli scherzosi.
 static func all() -> Array[String]:
 	var out: Array[String] = []
-	for id in CardSets.FIRST_CITY_IDS:
+	for id in CardSets.IDS:
 		out.append(SET_PREFIX + id)
 	out.append(ALL_SETS)
 	out.append_array(JOKES)
@@ -174,11 +174,11 @@ func check(run: Run) -> void:
 	if run.past_days + run.day - (0 if run.is_evening() else 1) >= SLEEPLESS_DAYS:
 		unlock(SLEEPLESS)
 	var complete := 0
-	for card_set in CardSets.first_city():
+	for card_set in CardSets.all():
 		if run.album.is_complete(card_set):
 			complete += 1
 			unlock(SET_PREFIX + card_set.id)
-	if complete == CardSets.FIRST_CITY_IDS.size():
+	if complete == CardSets.IDS.size():
 		unlock(ALL_SETS)
 
 

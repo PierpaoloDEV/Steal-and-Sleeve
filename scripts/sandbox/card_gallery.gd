@@ -84,7 +84,7 @@ func _ready() -> void:
 		CardArt.prepare(_bench_cards)
 		_bench_start = Time.get_ticks_msec()
 	elif not _sheets.is_empty():
-		var sets := CardSets.first_city()
+		var sets := CardSets.all()
 		for i in sets.size():
 			# carte diverse, così si vedono accessori diversi
 			_set_cards.append(Card.new(sets[i], [3, 40, 77, 90, 105, 1, 8, 66, 114, 31, 99][i]))

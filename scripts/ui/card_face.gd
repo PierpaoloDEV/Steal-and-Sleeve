@@ -20,6 +20,9 @@ const ELEMENT_COLORS: Array[Color] = [Color("e8952e"), Color("ec6fa9"), Color("f
 const SIZE := Vector2(512, 716)
 ## La finestra dell'illustrazione in una carta normale.
 const ART_RECT := Rect2(104, 20, 388, 540)
+## Dove sta l'illustrazione disegnata (§7.2): un po' più grande della finestra, così la creatura
+## ne può uscire. Ha le proporzioni della carta, quindi va bene anche per le Full art.
+const PICTURE_RECT := Rect2(86, -6.5, 424, 593)
 ## La foto della creatura è più larga della finestra: qui quanto la si ingrandisce, e quale punto
 ## della foto (da 0 a 1) finisce al centro.
 const PHOTO_ZOOM := 1.3
@@ -39,10 +42,18 @@ var art: Texture2D:
 		art = value
 		_art.texture = value
 
+## La sola creatura dell'illustrazione disegnata, che esce dalla finestra dalla Rara in su. Se non
+## c'è, tutto resta dentro.
+var overflow: Texture2D
+## `art` è un'illustrazione disegnata e non la foto della creatura.
+var drawn := false
+
 @onready var _art: TextureRect = $Window/Art
 @onready var _art_blank: ColorRect = $Window/ArtBlank
 @onready var _window: Control = $Window
 @onready var _frame: Control = $Frame
+@onready var _overflow: Control = $Frame/Overflow
+@onready var _creature: TextureRect = $Frame/Overflow/Creature
 @onready var _full_art_shade: CanvasItem = $FullArtShade
 @onready var _name: Label = $Name
 @onready var _type: Node2D = $Type
@@ -63,7 +74,7 @@ func show_card(card: Card) -> void:
 	var info := card.info()
 	var rarity := card.rarity()
 	_paint(rarity, card.full_art)
-	_place_photo(card)
+	_place_art(card)
 	_art.visible = true
 	_art_blank.visible = false
 	_set_text(_name, card.printed_name())
@@ -93,7 +104,7 @@ func show_placeholder(rarity: CardSetData.Rarity) -> void:
 	_art.visible = false
 	_art_blank.visible = true
 	_art_blank.color = RARITY_COLORS[rarity].darkened(0.25)
-	for node: CanvasItem in [_name, _type, _stats, _number, _title, _copy_stamp]:
+	for node: CanvasItem in [_name, _type, _stats, _number, _title, _copy_stamp, _overflow]:
 		node.visible = false
 	_show_stars(rarity, false)
 
@@ -130,13 +141,25 @@ func _paint(rarity: CardSetData.Rarity, full_art: bool) -> void:
 	_number.add_theme_color_override("font_color", text)
 
 
-## Mette la foto della creatura nella finestra, capovolta se è l'errore di stampa (§7.2).
-func _place_photo(card: Card) -> void:
+## Mette l'illustrazione nella finestra, capovolta se è l'errore di stampa (§7.2), e la creatura
+## che ne esce.
+func _place_art(card: Card) -> void:
 	var upside_down := card.misprint == Card.Misprint.ART
-	var center := Vector2(PHOTO_CENTER.x, 1.0 - PHOTO_CENTER.y) if upside_down else PHOTO_CENTER
+	var place := Rect2(Vector2.ZERO, _window.size)
+	if not card.full_art:
+		if drawn:
+			place = Rect2(PICTURE_RECT.position - ART_RECT.position, PICTURE_RECT.size)
+		else:
+			place.size *= PHOTO_ZOOM
+			place.position = _window.size / 2.0 - PHOTO_CENTER * place.size
+	if upside_down:
+		place.position.y = _window.size.y - place.end.y
 	_art.flip_v = upside_down
-	_art.size = _window.size * (1.0 if card.full_art else PHOTO_ZOOM)
-	_art.position = Vector2.ZERO if card.full_art else _window.size / 2.0 - center * _art.size
+	_art.position = place.position
+	_art.size = place.size
+	_overflow.visible = overflow != null and not card.full_art and not upside_down \
+			and card.rarity() >= CardSetData.Rarity.RARE
+	_creature.texture = overflow
 
 
 ## Il colore di una carta piccola fatta come istanza (`rarity_card.gdshader`): quello della rarità, e
