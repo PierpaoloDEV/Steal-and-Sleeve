@@ -131,6 +131,15 @@ func show_card(card: Card) -> bool:
 	return true
 
 
+## Toglie `card` dagli espositori; false se non c'è.
+func take_card(card: Card) -> bool:
+	var at := cards.find(card)
+	if at < 0:
+		return false
+	cards.remove_at(at)
+	return true
+
+
 ## Mette in vendita la bustina sigillata `pack`, se c'è lo Scaffale sigillati e ha posto.
 func show_pack(pack: Pack) -> bool:
 	if pack == null or sealed_room() < 1:

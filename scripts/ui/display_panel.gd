@@ -2,37 +2,46 @@ class_name DisplayPanel
 extends Control
 ## Il pannello degli espositori del tuo negozio (SPEC §5.4), a tutto schermo e nell'aspetto
 ## Cartoleria (§10). Si apre da un espositore, di giorno e di sera: di giorno i clienti intanto comprano.
-## - **La griglia del mazzetto**, dalla carta più cara: passando il mouse se ne legge il valore,
-##   un clic la mette negli espositori.
+## - **A sinistra la griglia del mazzetto**, dalla carta più cara: passando il mouse se ne legge
+##   il valore, un clic la mette negli espositori.
+## - **A destra la griglia delle carte in mostra**, anche lei dalla più cara: un clic la riprende
+##   in mano, in cima al mazzetto. Se intanto un cliente ne compra una, sparisce da sola.
 ## - **"Riempi con le più care"** mette le più care finché c'è posto.
 ## - Con lo Scaffale sigillati (dal livello 3), **"Metti una bustina"** e **"Metti un box"**
 ##   prendono dal Deposito.
-## In alto quante carte ci sono negli espositori e quanti posti dello scaffale sono presi.
-## Le carte entrano chiedendolo al Run (`Run.show_card` e gli altri). **F**, **E** o **Esc** chiudono.
+## In alto quanti posti dello scaffale sono presi, e sopra ogni griglia quante carte ci sono.
+## Le carte entrano ed escono chiedendolo al Run (`Run.show_card` e gli altri). **F**, **E** o **Esc** chiudono.
 
 ## Il pannello è stato chiuso.
 signal closed
 
 const THUMB_SHADER := preload("res://assets/shaders/card_layer.gdshader")
 const CARD_RATIO := 716.0 / 512.0
-const COLUMNS := 8
+## Le colonne di ognuna delle due griglie.
+const COLUMNS := 7
 const CELL_WIDTH := 64.0
 
 var run: Run
 
 var _shown: Array[Card] = []
 var _cells: Array[Control] = []
+var _displayed: Array[Card] = []
+var _displayed_cells: Array[Control] = []
 var _mouse_before := Input.MOUSE_MODE_CAPTURED
 var _paper: PanelContainer
 var _cards_count: Label
 var _sealed_count: Label
+var _bundle_count: Label
 var _grid: GridContainer
+var _displayed_grid: GridContainer
 var _hover: Label
 var _fill: Button
 var _add_pack: Button
 var _add_box: Button
 ## Quanto c'era in mostra e nel Deposito all'ultima scritta: di giorno cambia anche da solo.
 var _seen: Array[int] = []
+## Le carte in mostra all'ultima volta che si è fatta la loro griglia, nell'ordine del negozio.
+var _seen_cards: Array[Card] = []
 
 
 func _ready() -> void:
@@ -70,6 +79,18 @@ func close() -> void:
 ## Le carte del mazzetto nell'ordine della griglia: dalla più cara.
 func bundle_shown() -> Array[Card]:
 	return _shown
+
+
+## Le carte in mostra nell'ordine della loro griglia: dalla più cara.
+func displayed_shown() -> Array[Card]:
+	return _displayed
+
+
+## Riprende in mano la carta in mostra `card`; false se intanto l'ha comprata un cliente.
+func take_back(card: Card) -> bool:
+	var done := run.take_from_display(card)
+	_refresh()
+	return done
 
 
 ## Mette `card` negli espositori; false se non c'è posto o non si può.
@@ -117,8 +138,12 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
-	if visible and run != null and _stock() != _seen:
+	if not visible or run == null:
+		return
+	if _stock() != _seen:
 		_refresh_counts()
+	if run.your_shop.cards != _seen_cards:
+		_refresh_displayed()
 
 
 func _stock() -> Array[int]:
@@ -149,17 +174,39 @@ func _refresh_counts() -> void:
 func _refresh() -> void:
 	_refresh_counts()
 	_shown = run.bundle_in_order().cards.duplicate()
-	for cell in _cells:
+	_bundle_count.text = tr("DISPLAYS_BUNDLE") % _shown.size()
+	_fill_grid(_grid, _cells, _shown, "", pick)
+	_refresh_displayed()
+
+
+## La griglia delle carte in mostra: di giorno cambia anche da sola.
+func _refresh_displayed() -> void:
+	_seen_cards = run.your_shop.cards.duplicate()
+	var order := BundleOrder.new()
+	order.sync(_seen_cards, run.market)
+	_displayed = order.cards
+	_fill_grid(_displayed_grid, _displayed_cells, _displayed, "DISPLAYS_TAKE_BACK", take_back)
+	_hover.text = _idle_text()
+
+
+## Rifà le caselle `cells` di `grid` con `cards`; un clic su una carta chiama `use`.
+func _fill_grid(grid: GridContainer, cells: Array[Control], cards: Array[Card], note_key: String,
+		use: Callable) -> void:
+	for cell in cells:
 		cell.queue_free()
-	_cells.clear()
-	for card in _shown:
-		var cell := _make_cell(card)
-		_grid.add_child(cell)
-		_cells.append(cell)
-	_hover.text = "" if not _shown.is_empty() else tr("DISPLAYS_NO_BUNDLE")
+	cells.clear()
+	for card in cards:
+		var cell := _make_cell(card, note_key, use)
+		grid.add_child(cell)
+		cells.append(cell)
 
 
-func _make_cell(card: Card) -> Control:
+## Quello che si legge in basso senza una carta sotto il mouse.
+func _idle_text() -> String:
+	return "" if not _shown.is_empty() else tr("DISPLAYS_NO_BUNDLE")
+
+
+func _make_cell(card: Card, note_key: String, use: Callable) -> Control:
 	var cell := Control.new()
 	cell.custom_minimum_size = Vector2(CELL_WIDTH, CELL_WIDTH * CARD_RATIO)
 	var thumb := RarityChip.new()
@@ -170,12 +217,14 @@ func _make_cell(card: Card) -> Control:
 	_paint(thumb, card)
 	cell.mouse_entered.connect(func() -> void:
 		_hover.text = "%s  %s" % [CardFace.stars_text(card.rarity()),
-				tr("ALBUM_VALUE") % MoneyText.text(run.market.price(card))])
-	cell.mouse_exited.connect(func() -> void: _hover.text = "")
+				tr("ALBUM_VALUE") % MoneyText.text(run.market.price(card))]
+		if not note_key.is_empty():
+			_hover.text += " · " + tr(note_key))
+	cell.mouse_exited.connect(func() -> void: _hover.text = _idle_text())
 	cell.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed \
 				and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
-			pick(card))
+			use.call(card))
 	return cell
 
 
@@ -199,7 +248,7 @@ func _paint(thumb: RarityChip, card: Card) -> void:
 func _on_art_ready(key: String) -> void:
 	if not visible:
 		return
-	for cell in _cells:
+	for cell in _cells + _displayed_cells:
 		var thumb := cell.get_node("Thumb") as ColorRect
 		if (thumb.get_meta("card") as Card).art_key() == key:
 			_paint(thumb, thumb.get_meta("card"))
@@ -229,26 +278,18 @@ func _build() -> void:
 	title.name = "Title"
 	title.text = "DISPLAYS_TITLE"
 	column.add_child(title)
-	var counts := HBoxContainer.new()
-	counts.add_theme_constant_override("separation", 28)
-	column.add_child(counts)
-	_cards_count = Cartoleria.ink_label(20)
-	_cards_count.name = "CardsCount"
-	counts.add_child(_cards_count)
 	_sealed_count = Cartoleria.ink_label(20)
 	_sealed_count.name = "SealedCount"
-	counts.add_child(_sealed_count)
-	var scroll := ScrollContainer.new()
-	scroll.name = "Scroll"
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.custom_minimum_size = Vector2(COLUMNS * (CELL_WIDTH + 6) + 12, 380)
-	column.add_child(scroll)
-	_grid = GridContainer.new()
-	_grid.name = "Grid"
-	_grid.columns = COLUMNS
-	_grid.add_theme_constant_override("h_separation", 6)
-	_grid.add_theme_constant_override("v_separation", 10)
-	scroll.add_child(_grid)
+	column.add_child(_sealed_count)
+	var sides := HBoxContainer.new()
+	sides.add_theme_constant_override("separation", 28)
+	column.add_child(sides)
+	_bundle_count = Cartoleria.ink_label(20)
+	_bundle_count.name = "BundleCount"
+	_grid = _build_side(sides, _bundle_count, "Grid")
+	_cards_count = Cartoleria.ink_label(20)
+	_cards_count.name = "CardsCount"
+	_displayed_grid = _build_side(sides, _cards_count, "DisplayedGrid")
 	_hover = Cartoleria.ink_label(18, Cartoleria.FADED_INK)
 	_hover.name = "Hover"
 	_hover.custom_minimum_size = Vector2(0, 26)
@@ -273,3 +314,23 @@ func _build() -> void:
 	shut.name = "Close"
 	shut.pressed.connect(close)
 	buttons.add_child(shut)
+
+
+## Una metà del foglio: il conto `heading` e sotto la griglia, che scorre.
+func _build_side(sides: HBoxContainer, heading: Label, grid_name: String) -> GridContainer:
+	var side := VBoxContainer.new()
+	side.add_theme_constant_override("separation", 6)
+	sides.add_child(side)
+	side.add_child(heading)
+	var scroll := ScrollContainer.new()
+	scroll.name = "Scroll"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(COLUMNS * (CELL_WIDTH + 6) + 12, 380)
+	side.add_child(scroll)
+	var grid := GridContainer.new()
+	grid.name = grid_name
+	grid.columns = COLUMNS
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 10)
+	scroll.add_child(grid)
+	return grid

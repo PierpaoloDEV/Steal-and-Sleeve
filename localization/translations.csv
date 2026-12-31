@@ -236,6 +236,8 @@ SHOW_TOP_CARD,Esponi la carta in cima,Display the top card,Exponer la carta de a
 FILL_DISPLAYS_NOTE,[%s] scegli dal mazzetto,[%s] choose from the bundle,[%s] elige del montón,[%s] choisis dans la pile,[%s] aus dem Stapel wählen,[%s] escolha do maço
 DISPLAYS_TITLE,Gli espositori del negozio,Your shop's displays,Los expositores de la tienda,Les présentoirs de la boutique,Die Auslagen deines Ladens,Os expositores da loja
 DISPLAYS_CARDS,Carte in mostra: %d / %d,Cards on show: %d / %d,Cartas expuestas: %d / %d,Cartes exposées : %d / %d,Ausgestellte Karten: %d / %d,Cartas expostas: %d / %d
+DISPLAYS_BUNDLE,Carte in mano: %d,Cards in hand: %d,Cartas en la mano: %d,Cartes en main : %d,Karten in der Hand: %d,Cartas na mão: %d
+DISPLAYS_TAKE_BACK,clicca per riprenderla,click to take it back,haz clic para recuperarla,clique pour la reprendre,klicken zum Zurücknehmen,clique para pegar de volta
 DISPLAYS_SEALED,Scaffale sigillati: %d / %d posti,Sealed shelf: %d / %d spots,Estante de sellados: %d / %d huecos,Étagère scellés : %d / %d places,Regal für Versiegeltes: %d / %d Plätze,Prateleira de lacrados: %d / %d lugares
 DISPLAYS_FILL_PRICIEST,Riempi con le più care,Fill with the priciest,Llenar con las más caras,Remplir avec les plus chères,Mit den teuersten füllen,Encher com as mais caras
 DISPLAYS_ADD_PACK,Metti una bustina (%d),Add a pack (%d),Poner un sobre (%d),Mettre un booster (%d),Einen Booster hinstellen (%d),Pôr um pacote (%d)
