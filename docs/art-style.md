@@ -188,7 +188,9 @@ Le illustrazioni si preparano prima in Blender, quindi il limite dei 3.000 trian
 
 Prototipo e immagini: `prototypes/card_creatures/`.
 
-Gli stili Fumetto, Pixel, Neon e Schizzo restano **filtri** sulla foto della creatura; il Museo cambia solo i materiali (marmo tinto, oro). Lo stile **Classico** diventa "cartoon a colori pieni" invece di "low-poly a colori piatti".
+**Varianti dell'inchiostro (#227):** Fumetto con ombre a retino e contorni grossi; Pixel a blocchi di 5 px e 44 colori; Neon di notte, con i contorni accesi del colore di ogni cosa; Museo con la creatura di marmo tinto e venato, corna e accessori d'oro; Schizzo a matita e pastello su foglio a quadretti. Sono in `blender/cards/`.
+
+Per le creature 3D di riserva gli stili Fumetto, Pixel, Neon e Schizzo restano **filtri** sulla foto della creatura; il Museo cambia solo i materiali (marmo tinto, oro). Lo stile **Classico** diventa "cartoon a colori pieni" invece di "low-poly a colori piatti".
 
 ## 8. Asset del mondo da produrre
 
