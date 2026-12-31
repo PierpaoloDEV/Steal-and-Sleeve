@@ -1035,7 +1035,7 @@ Colori provati con gli stili: i set si riconoscono in tutti e sei, anche se al M
 **Le altre città** (decisione con l'utente, 2026-12-31, #225). Ogni città vende **gli stessi 11 set**, con le stesse carte e lo stesso livello: le illustrazioni disegnate hanno lo sfondo dentro (§7.2) e non si possono rimescolare.
 - L'Album continua a riempirsi: un set lasciato a metà si può finire nella città dopo.
 - I set **non dipendono dal tema della città** (§9.8), che riguarda strada e obiettivo finale.
-- **Salvataggi vecchi:** prima della #225 le altre città avevano set rimescolati, un "chi" (accessori, colori, 5 titoli) con un "dove" (sfondo, 5 titoli) diverso ("Verdure del Condominio"). Non escono più, ma chi ne ha le carte le ritrova: nell'Album hanno le loro pagine dopo gli 11 set.
+- **Salvataggi vecchi:** prima della #225 le altre città avevano set rimescolati, un "chi" (accessori, colori, 5 titoli) con un "dove" (sfondo, 5 titoli) diverso ("Verdure del Condominio"). Non escono più: un negozio che ne vende ancora uno passa a uno degli 11 dalla mattina dopo. Chi ne ha le carte le ritrova: nell'Album hanno le loro pagine dopo gli 11 set.
 
 **Uguali per tutti.** Le carte sono **identiche in ogni partita, in ogni città e per ogni giocatore** (seed fisso): due amici possono parlare della stessa Leggendaria.
 
@@ -1975,7 +1975,7 @@ Il timer della giornata, l'economia, la vendita (veicolo, Centralina, clienti, a
 - `PrestigeBonus` (id, testi, prezzi per livello, potenziamenti che dà in anticipo; uno per bonus di Notorietà in `data/prestige/`)
 - `CityTheme` (tema di una città: nomi, fondale, cancello, obiettivo finale, modellino per la Mensola, luce della strada, colore della cartina; in `data/city_themes/`)
 
-Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti + copia/originale + già duplicata + comprata`; tutto il resto è rigenerato dal seed: fisso per la prima città, per le altre ricavato dal seed della partita (salvato) e dal numero della città.
+Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti + copia/originale + già duplicata + comprata`; tutto il resto è rigenerato dal seed del set, scritto nei dati e uguale in ogni città.
 
 ### 12.4 Sistemi chiave
 - **Player**: `CharacterBody3D` prima persona, `RayCast3D` dalla camera per l'interazione.
@@ -2195,7 +2195,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Sulla carta lo stile cambia solo l'illustrazione, il resto ha sempre il colore della rarità; la bustina invece ha una confezione propria per ogni stile (§7.2).
 - Gli 11 set della prima città, con nomi, accessori, sfondi e colori (§7.1).
 - Gli stessi 11 set in ogni città, perché le illustrazioni disegnate hanno lo sfondo dentro; l'Album continua dopo il cambio città (§7.1).
-- Prima città identica per tutti i giocatori, le altre diverse in ogni partita (§7.1).
+- Carte identiche per tutti i giocatori, in ogni città e in ogni partita (§7.1).
 - 10 titoli per set; frasi buffe solo per le 122 Segrete e Leggendarie della prima città, nell'Album; nessun effetto sulle carte (§7.2).
 - Completare un set non dà bonus, solo un traguardo: 11 per i set della prima città più uno per averli tutti. Le carte messe nell'album non si possono togliere (§7.4).
 - Giorni della settimana: si parte di lunedì; Fiera la domenica, Saldi del giovedì il giovedì, sommati alla Parlantina; l'HUD mostra "Lun · Giorno 6" (§3.2).

@@ -270,8 +270,12 @@ func _shoot_pack(card_set: CardSetData) -> void:
 		_pack_viewport.add_child(_pack_face)
 	var index := card_set.first_index(CardSetData.Rarity.LEGENDARY)
 	var art: Texture2D
-	if ResourceLoader.exists(illustration_path(card_set, index)):
-		art = load(illustration_path(card_set, index))
+	var path := illustration_path(card_set, index)
+	if ResourceLoader.exists(path):
+		ResourceLoader.load_threaded_request(path)
+		while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			await get_tree().process_frame
+		art = ResourceLoader.load_threaded_get(path)
 	else:
 		_studio.show_recipe(CreatureRecipe.for_card(card_set, index), false, float(BIG_SIZE.y) / BIG_SIZE.x)
 		_studio_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE

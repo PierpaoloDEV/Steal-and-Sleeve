@@ -82,8 +82,8 @@ func _ready() -> void:
 func open(p_run: Run) -> void:
 	run = p_run
 	_sets = run.known_sets()
-	if _page < 0:
-		_page = 0
+	# Le pagine dei set rimescolati spariscono quando non se ne ha più nessuna carta.
+	_page = clampi(_page, 0, _sets.size() - 1)
 	var news := run.album.new_cards(run.bundle)
 	if not news.is_empty():
 		_page = maxi(_sets.find(news[0].card_set), 0)

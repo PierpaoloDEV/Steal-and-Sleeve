@@ -2,11 +2,11 @@ class_name CardSetData
 extends Resource
 ## Un set di carte nei dati (SPEC §7.1, §12.3): 120 carte, divise per rarità secondo il
 ## livello del negozio che lo vende. Da `card_seed` vengono nome inventato, titolo, tipo,
-## Attacco e Difesa di ogni carta: lo stesso seed dà sempre le stesse carte, e quello dei
-## set della prima città è scritto nei dati, così sono uguali in ogni partita.
+## Attacco e Difesa di ogni carta: lo stesso seed dà sempre le stesse carte, e quello degli
+## 11 set è scritto nei dati, così sono uguali in ogni città e in ogni partita.
 ## Un set è un chi (`SetSubject`: accessori, colori delle creature, 5 titoli) più un dove
-## (`SetPlace`: sfondo e i suoi colori, altri 5 titoli). Nella prima città le coppie e i nomi
-## sono scritti a mano; nelle altre si abbinano diversamente (§7.1, `combine`).
+## (`SetPlace`: sfondo e i suoi colori, altri 5 titoli). Coppie e nomi sono scritti a mano;
+## `combine` rifà quelli rimescolati dei salvataggi di prima della #225.
 
 ## Ogni set ha 120 carte (§7.1).
 const CARD_COUNT := 120
@@ -50,14 +50,14 @@ const _SYLLABLES_MIDDLE := ["to", "bi", "la", "fo", "cco", "ga", "ru", "zzi", "m
 const _SYLLABLES_END := ["lauro", "zilla", "pone", "gnac", "tto", "dorso", "mino", "brax",
 		"nocchio", "ldo", "ffo", "rello"]
 
-## L'id del set nei salvataggi: la sigla nella prima città (es. "CON"), nelle altre anche tutto il
-## necessario per rifarlo (`CardSets.city_id`). Quella stampata è `code`.
+## L'id del set nei salvataggi: la sigla (es. "CON"), nei rimescolati dei salvataggi vecchi anche
+## tutto il necessario per rifarlo (`CardSets.city_id`). Quella stampata è `code`.
 @export var id := ""
 ## Chi sono le creature: accessori, colori, titoli da 0 a 4.
 @export var subject: SetSubject
 ## Dove stanno: sfondo, colori dello sfondo, titoli da 5 a 9.
 @export var place: SetPlace
-## Un set della prima città (§7.1): nome scritto a mano e frasi buffe nell'Album (§7.2).
+## Uno degli 11 set, non un rimescolato dei salvataggi vecchi (§7.1): nome scritto a mano e frasi buffe nell'Album (§7.2).
 @export var first_city := false
 ## Il livello del negozio che lo vende, da 1 a 5, o `FAIR_LEVEL` per la Fiera.
 @export var level := 1

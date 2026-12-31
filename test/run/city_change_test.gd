@@ -359,6 +359,20 @@ func test_old_saves_keep_their_mixed_sets() -> void:
 	assert_int(back.known_sets().size()).is_equal(12)
 
 
+func test_shops_of_old_saves_sell_the_eleven_sets_from_the_next_morning() -> void:
+	var run := _moved(_bought())
+	run.shops.clear()
+	for level: int in [1, 3, 5, 3]:
+		run.add_shop(ShopData.for_level(level))
+	var ids: Array[String] = ["VER-2-CON-1-5", "ELE-2-CON-3-5", "DIV-2-CON-5-5", "OLT-2-CON-3-5"]
+	for i in ids.size():
+		run.shops[i].card_set = CardSets.find(ids[i])
+	run.begin_day()
+	var sold := run.shops.map(func(shop: RunShop) -> String: return shop.card_set.id)
+	assert_array(sold).is_equal(["CON", "ELE", "DIV", "OLT"])
+	assert_str(run.shops[1].pack_at(0).card_set.id).is_equal("ELE")
+
+
 func test_the_new_city_survives_a_reload() -> void:
 	var next := _moved(_bought(), ["grandma_vacuum", "suitcase"])
 	var back := _reload(next)
