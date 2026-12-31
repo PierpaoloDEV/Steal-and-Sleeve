@@ -1768,6 +1768,7 @@ Tutte le schermate (HUD, tablet, resoconto serale, menu, pausa, impostazioni) ha
 - Scelta della partita: 3 partite, ognuna con città, giorno, soldi, percentuale della villa e tempo di gioco (§12.5)
 - Menu di pausa (Esc): "Ultimo salvataggio: 20 secondi fa", nessun tasto "Salva"; uscendo di giorno avvisa che la giornata ricomincerà da capo
 - Menu principale: un quaderno a righe (Continua, Nuova partita, Impostazioni, Esci) e una scheda per partita. Una partita piena si continua o si cancella (con conferma); una vuota ha solo "Nuova partita". "Continua" prende la partita giocata per ultima, "Nuova partita" il primo posto libero.
+- Dietro ai fogli del menu principale scorre un **video** della prima città tutta aperta, sotto una leggera velatura: 40 secondi, quattro riprese lente (strada con la villa in fondo, traversa dei fumetti, Galleria, dentro la Fiera) unite da dissolvenze, anche tra l'ultima e la prima. È registrato e non dal vivo perché costruire la città blocca il gioco circa 3,5 secondi (RX 6800 XT). Quando cambia la grafica della città si rifà con `tools/menu_video`. Nel video le insegne che cambiano con la lingua (villa e Fiera) sono senza scritta (#265).
 - Il tempo di gioco è quello passato nella partita (i tick del `Run`, pausa esclusa); la percentuale della villa sono i soldi sul suo prezzo (60 milioni di €, §8.1).
 
 ### 10.1 Comandi
@@ -1842,6 +1843,7 @@ Le opzioni sono comuni alle 3 partite (§12.5).
 - **Premi una volta invece di tenere premuto**, per ognuna di queste azioni: rubare, aspiratore, raffica, stendere nastri, scatto, accovacciarsi, mirare la granata, saltare le scene. Ognuna ha la sua voce. Nel furto, con l'opzione attiva, la grazia di 0,4 s (§4.1) si sfrutta premendo di nuovo per fermarsi.
 - Oscillazione della testa camminando: sì/no.
 - Scuotimento della camera (vortice, granata, cacciata), e della bustina che entra nelle tasche (§3.3): sì/no.
+- Sfondo del menu principale animato (acceso di default): spento, resta un'immagine ferma.
 - **Riduci i lampi**: flash delle Polaroid, chiusura a cerchio della cacciata, neon.
 - Dimensione di testo e interfaccia: 100–150%. Un foglio che ingrandito non starebbe nella finestra si rimpicciolisce quanto basta; quello delle impostazioni scorre.
 - Mirino sempre visibile (acceso di default); spento, compare solo sopra una cosa che si può usare.
@@ -1926,7 +1928,7 @@ res://
 │  └─ fonts/
 ├─ data/             # Resource .tres: set di carte, potenziamenti, negozi, clienti, DifficultyCurve
 ├─ localization/     # translations.csv
-├─ tools/            # balance_sim: il simulatore di bilanciamento (§8.1)
+├─ tools/            # balance_sim: il simulatore di bilanciamento (§8.1); menu_video: registra il video del menu (§10)
 ├─ scenes/
 │  ├─ main.tscn      # bootstrap: carica il menu oppure la città
 │  ├─ city/          # city.tscn (strada, traverse, villa, Fiera: un unico spazio), shop.tscn, player.tscn, vacuum.tscn, grenade.tscn

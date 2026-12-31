@@ -137,3 +137,35 @@ func _with_saved_at(file_path: String, when: int) -> Dictionary:
 	var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(file_path))
 	doc.saved_at = when
 	return doc
+
+
+func test_the_backdrop_plays_the_video_or_stays_still() -> void:
+	var path := Settings.path
+	var before: bool = Settings.get_value(MenuBackdrop.SETTING)
+	Settings.path = "user://test_settings/menu_backdrop.cfg"
+	Settings.set_value(MenuBackdrop.SETTING, true)
+	var backdrop := _menu().find_child("Backdrop", true, false) as MenuBackdrop
+	assert_bool(backdrop.video.is_playing()).is_true()
+	assert_bool(backdrop.video.loop).is_true()
+	Settings.set_value(MenuBackdrop.SETTING, false)
+	assert_object(backdrop.video).is_null()
+	assert_object(backdrop.still.texture).is_not_null()
+	Settings.set_value(MenuBackdrop.SETTING, true)
+	assert_object(backdrop.video).is_not_null()
+	Settings.set_value(MenuBackdrop.SETTING, before)
+	Settings.path = path
+
+
+func test_the_backdrop_covers_every_screen_without_stretching() -> void:
+	var image := Vector2(1920, 1080)
+	for room: Vector2 in [Vector2(1280, 720), Vector2(2560, 1080), Vector2(1280, 1024)]:
+		var place := MenuBackdrop.cover(image, room)
+		assert_float(place.size.aspect()).is_equal_approx(image.aspect(), 0.001)
+		assert_bool(place.grow(0.01).encloses(Rect2(Vector2.ZERO, room))).is_true()
+		assert_vector(place.get_center()).is_equal_approx(room / 2.0, Vector2.ONE * 0.01)
+
+
+func test_the_sheets_spread_with_the_screen() -> void:
+	assert_float(MainMenu.gap_for(1000.0)).is_equal(MainMenu.GAP_LEAST)
+	assert_float(MainMenu.gap_for(1280.0)).is_equal(210.0)
+	assert_float(MainMenu.gap_for(2560.0)).is_equal(MainMenu.GAP_MOST)

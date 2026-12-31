@@ -1,8 +1,8 @@
 class_name MainMenu
 extends Control
-## Il menu principale nello stile Cartoleria (SPEC §10, §12.5): sul piano di legno, a
-## sinistra un quaderno a righe con il titolo e le voci (Continua, Nuova partita,
-## Impostazioni, Esci); a destra le 3 partite su schede attaccate col nastro. Una scheda piena
+## Il menu principale nello stile Cartoleria (SPEC §10, §12.5): sopra il
+## video della città (`MenuBackdrop`), a sinistra un quaderno a righe con il titolo e le voci (Continua,
+## Nuova partita, Impostazioni, Esci); a destra le 3 partite su schede attaccate col nastro. Una scheda piena
 ## dice città, giorno, soldi, percentuale della villa e tempo di gioco, e si continua o si
 ## cancella (con conferma); una vuota comincia una partita nuova. All'apertura i fogli cadono
 ## uno dopo l'altro e si raddrizzano.
@@ -18,6 +18,11 @@ const SLOT_COUNT := SaveFiles.SLOT_COUNT
 const NOTEBOOK_SIZE := Vector2(480, 600)
 const CARD_WIDTH := 500.0
 const LINE_SPACING := 40.0
+## Tra il quaderno e le schede: il più largo possibile, per vedere la città in mezzo, ma non oltre questi limiti
+## e sempre con un po' di spazio ai lati.
+const GAP_LEAST := 90.0
+const GAP_MOST := 460.0
+const SIDE_ROOM := 45.0
 
 ## I file delle partite; i test ne passano altri.
 var files: SaveFiles
@@ -154,21 +159,20 @@ func _focus_first() -> void:
 
 
 func _build() -> void:
-	var desk := ColorRect.new()
-	desk.name = "Desk"
-	desk.color = Cartoleria.DESK
-	desk.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	desk.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(desk)
+	var backdrop := MenuBackdrop.new()
+	backdrop.name = "Backdrop"
+	add_child(backdrop)
 
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(center)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 90)
+	row.add_theme_constant_override("separation", int(GAP_LEAST))
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	center.add_child(row)
+	resized.connect(_spread.bind(row))
+	_spread(row)
 	UiFit.keep_inside(center, row)
 	_build_notebook(row)
 	var column := VBoxContainer.new()
@@ -192,6 +196,15 @@ func _build() -> void:
 	_settings.name = "Settings"
 	add_child(_settings)
 	_settings.closed.connect(_focus_first)
+
+
+## Allontana i fogli quanto lo permette lo schermo.
+func _spread(row: HBoxContainer) -> void:
+	row.add_theme_constant_override("separation", int(gap_for(size.x)))
+
+
+static func gap_for(width: float) -> float:
+	return clampf(width - NOTEBOOK_SIZE.x - CARD_WIDTH - SIDE_ROOM * 2.0, GAP_LEAST, GAP_MOST)
 
 
 ## Il quaderno a righe con il margine rosso, il titolo sottolineato e le voci.
