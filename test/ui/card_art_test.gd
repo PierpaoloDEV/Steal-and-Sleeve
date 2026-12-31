@@ -94,9 +94,9 @@ func test_holo_lights_only_the_illustration() -> void:
 	var art := Rect2(CardFace.ART_RECT.position / CardFace.SIZE, CardFace.ART_RECT.size / CardFace.SIZE)
 	assert_vector(area.position).is_equal_approx(art.position, Vector2.ONE * 0.001)
 	assert_vector(area.size).is_equal_approx(art.size, Vector2.ONE * 0.001)
-	# Full art: tutta la larghezza, ma non stelle e statistiche
+	# Full art: tutta la larghezza tranne il bordo, ma non nome e titolo
 	var full := CardFace.art_area(_card(0, {"full_art": true}))
-	assert_float(full.size.x).is_equal(1.0)
+	assert_float(full.size.x).is_greater(0.95)
 	assert_float(full.end.y).is_less(0.8)
 
 
@@ -180,7 +180,7 @@ func test_card_art_waits_without_a_video_card() -> void:
 
 func test_the_card_face_has_its_named_nodes() -> void:
 	var face: CardFace = auto_free((load(FACE) as PackedScene).instantiate())
-	for path in ["Art", "ArtBlank", "Frame", "Name", "Type/Disc", "Stats/Attack/Value",
+	for path in ["Window/Art", "Window/ArtBlank", "Frame", "FullArtShade", "Name", "Type/Disc", "Stats/Attack/Value",
 			"Stats/Defense/Value", "Stars", "BigStars", "Number", "Title", "FullArtStatsSpot", "CopyStamp"]:
 		assert_object(face.get_node_or_null(path)).override_failure_message("manca " + path).is_not_null()
 	for element in CardSetData.Element.size():
@@ -276,39 +276,48 @@ func test_a_creature_wears_an_accessory_of_its_set_over_its_background() -> void
 	assert_int(worn.size()).is_equal(SetSubject.ACCESSORY_COUNT)
 
 
-func test_each_style_has_its_frame_and_only_that_one_shows() -> void:
+func test_the_frame_is_the_same_for_every_set_and_takes_the_rarity_color() -> void:
 	var face: CardFace = auto_free((load(FACE) as PackedScene).instantiate())
 	add_child(face)
-	var frame := face.get_node("Frame")
-	for style_name in CardFace.FRAME_NODES:
-		assert_object(frame.get_node_or_null(NodePath(style_name))).override_failure_message(style_name).is_not_null()
 	for card_set in CardSets.first_city():
-		face.show_card(Card.new(card_set, 10))
-		var shown := frame.get_children().filter(func(c: CanvasItem) -> bool: return c.visible)
-		assert_int(shown.size()).is_equal(1)
-		assert_str(shown[0].name).is_equal(CardFace.FRAME_NODES[card_set.style()])
-		# il resto della carta resta del colore della rarità, in ogni stile
+		var card := Card.new(card_set, 10)
+		face.show_card(card)
+		assert_bool((face.get_node("Frame") as CanvasItem).visible).is_true()
+		assert_bool((face.get_node("FullArtShade") as CanvasItem).visible).is_false()
 		var panel := face.get_theme_stylebox("panel") as StyleBoxFlat
-		assert_object(panel.bg_color).is_equal(CardFace.RARITY_COLORS[Card.new(card_set, 10).rarity()])
+		assert_object(panel.bg_color).is_equal(CardFace.RARITY_COLORS[card.rarity()])
 
 
-func test_the_neon_tube_takes_the_rarity_color() -> void:
+## Il testo si rimpicciolisce finché ci sta, ma resta leggibile (§7.2).
+func test_the_longest_names_and_titles_fit_in_every_language() -> void:
 	var face: CardFace = auto_free((load(FACE) as PackedScene).instantiate())
 	add_child(face)
-	var spa := CardSets.find("SPA")
-	var legendary := Card.new(spa, spa.first_index(CardSetData.Rarity.LEGENDARY))
-	face.show_card(legendary)
-	var tube := face.get_node("Frame/Neon/Tube") as CanvasItem
-	assert_object(tube.modulate).is_equal(CardFace.RARITY_COLORS[CardSetData.Rarity.LEGENDARY].lightened(0.15))
+	var before := TranslationServer.get_locale()
+	for locale: String in ["it", "en", "es", "fr", "de", "pt_BR"]:
+		TranslationServer.set_locale(locale)
+		for card_set in CardSets.first_city():
+			for index in range(0, CardSetData.CARD_COUNT, 3):
+				face.show_card(Card.new(card_set, index))
+				for path: String in ["Name", "Title", "Number"]:
+					var label := face.get_node(path) as Label
+					var size := label.get_theme_font_size("font_size")
+					var width := label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+					assert_float(width).override_failure_message("%s: %s" % [locale, label.text]).is_less_equal(label.size.x)
+					assert_int(size).override_failure_message("%s: %s" % [locale, label.text]) \
+							.is_greater_equal(44 if path == "Name" else 18)
+	TranslationServer.set_locale(before)
 
 
-func test_placeholders_have_a_layer_per_rarity_and_style() -> void:
-	var seen := {}
-	for style in CardSetData.Style.size():
-		for rarity in CardSetData.Rarity.size():
-			seen[CardArtCache.placeholder_layer(rarity, style)] = true
-	assert_int(seen.size()).is_equal(CardArtCache.PLACEHOLDER_LAYERS)
-	assert_int(seen.keys().max()).is_equal(CardArtCache.PLACEHOLDER_LAYERS - 1)
+func test_the_photo_always_covers_the_window() -> void:
+	var face: CardFace = auto_free((load(FACE) as PackedScene).instantiate())
+	add_child(face)
+	for variants: Dictionary in [{}, {"full_art": true}, {"misprint": Card.Misprint.ART},
+			{"full_art": true, "misprint": Card.Misprint.ART}]:
+		face.show_card(_card(118, variants))
+		var art := face.get_node("Window/Art") as Control
+		var window := face.get_node("Window") as Control
+		assert_bool(art.get_rect().encloses(Rect2(Vector2.ZERO, window.size))) \
+				.override_failure_message(str(variants)).is_true()
 
 
 func test_the_style_changes_how_the_creature_is_photographed() -> void:
