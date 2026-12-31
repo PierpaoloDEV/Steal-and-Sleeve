@@ -1032,6 +1032,8 @@ Colori provati con gli stili: i set si riconoscono in tutti e sei, anche se al M
 | SCA | `2f55b5` blu penna, `d83a3a` rosso correzione, `f2c93a` giallo, `4f9a5a` verde, `6b6b6b` grafite | `fbfaf2`, `c9d8ea` foglio a quadretti |
 | INV | `c0723f` rame, `5fb8a8` verde acqua, `9a4a2a` ruggine, `d8b04a` ottone, `6f7a85` ferro | `3f6fae`, `234678` blu da progetto |
 
+**Deciso, da portare nel gioco (#225, 2026-12-31):** ogni città avrà **gli stessi 11 set**, con le stesse carte e lo stesso livello, perché le illustrazioni disegnate hanno lo sfondo dentro (§7.2). L'Album continuerà a riempirsi dopo il cambio città. Fino ad allora vale quello che segue.
+
 **Le altre città.** Ogni città ha **11 set nuovi** (nomi, colori e carte), con le stesse regole e gli stessi stili per livello. I 66 modelli propri dei set (§7.2) si fanno solo per la prima città; nelle altre si rimescolano così:
 - Ogni set si divide in due metà. Il **chi** porta i 5 accessori, i colori della creatura e 5 titoli; il **dove** porta lo sfondo, i suoi colori e altri 5 titoli. I singoli accessori non si mescolano tra loro, così ogni set ha un tema riconoscibile.
 - Ogni città abbina ciascun chi a un dove diverso; in una città ogni chi e ogni dove compare **una volta sola**. Il nome dice cosa si vede: "Verdure del Condominio" ha gli accessori delle verdure sullo sfondo del condominio.
@@ -1067,7 +1069,9 @@ I nomi della prima città sono scritti a mano. Nella tabella i chi sono sempre n
   - **Olografica:** i riflessi stanno nella finestra; in una Full art sfumano anche verso la colonna, per non cambiare il colore di stelle, Attacco e Difesa.
   - **Testi:** il titolo più lungo dei set (francese, "avec 3 Années-Lumière de Retard") scende da 28 a 20 px, il nome più lungo da 58 a 51 px.
   - **Scartate:** "Scrigno" (cornice scolpita e metallica: stona col disegno), "Vignetta" (riquadro storto da fumetto) e "Grande scena" (illustrazione quasi a tutta carta), oltre a "Racconto" e "Manifesto" della #221.
-  - **Da decidere:** quale stile usa ogni set (#227); quante scene fare per set; cosa succede nelle altre città, perché con lo sfondo dentro l'immagine "chi" e "dove" non si rimescolano più (§7.1).
+  - **Scene di un set:** una decina di luoghi, con mostri, pose e inquadrature che cambiano da carta a carta; una scena su misura per ogni Segreta e Leggendaria.
+  - **Stili:** tutti i set sono disegnati a inchiostro, ognuno con la variante del suo livello (retino, pixel, neon, marmo, matita), preparata in Blender. La cornice è uguale per tutti: lo stile si vede nell'illustrazione e nella bustina (#227).
+  - **Altre città:** gli stessi 11 set, con le stesse carte e lo stesso livello, perché lo sfondo è dentro il disegno (#225, §7.1).
 - **Nome**: parola inventata da sillabe (uguale in tutte le lingue) + titolo tradotto dal tema del set (es. "Brontolauro il Furibondo" / "Brontolauro the Furious"). Dentro un set nessun nome inventato si ripete.
 - **Titoli: 10 per set**, 5 legati al chi ("Mai Lessato") e 5 al dove ("senza Ascensore"), così si rimescolano anche loro nelle altre città (§7.1). Sono 110 in tutto; ognuno torna su circa 12 carte del set.
 - **Frasi buffe:** solo le **Segrete e Leggendarie della prima città** (122 carte) hanno una frase comica scritta a mano, che si legge nell'Album (§7.4) e non sulla carta, dove non c'è spazio. Nessuna carta ha effetti o mosse: nel gioco non si combatte.
