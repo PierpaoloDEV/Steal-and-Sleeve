@@ -66,7 +66,7 @@ _Evita_: espansione, serie, collezione
 Il primo **Set** della città, l'unico venduto nei **Negozi** di livello 1.
 
 **Chi** e **Dove**:
-Le due metà di un **Set**: il chi è il soggetto con i suoi accessori (Verdure), il dove è il luogo dello sfondo (del Condominio). Dopo il **Cambio città** si abbinano in modo nuovo.
+Le due metà di un **Set**: il chi è il soggetto con i suoi accessori (Verdure), il dove è il luogo dello sfondo (del Condominio). Le coppie sono fisse: gli stessi 11 set in ogni città.
 _Evita_: prefisso e suffisso, tema della città
 
 **Stile**:

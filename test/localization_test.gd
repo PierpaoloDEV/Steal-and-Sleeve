@@ -531,9 +531,9 @@ func _files(dir: String, extensions: Array) -> PackedStringArray:
 	return out
 
 
-## I set della prima città e quelli di alcune dopo: insieme usano tutti i chi e i dove.
+## Gli 11 set e uno rimescolato per ogni chi e ogni dove, come nei salvataggi vecchi.
 func _all_sets() -> Array[CardSetData]:
-	var out := CardSets.first_city()
-	for city in range(2, 6):
-		out.append_array(CardSets.of_city(7, city))
+	var out := CardSets.all()
+	for i in CardSets.IDS.size():
+		out.append(CardSets.find(CardSets.city_id(CardSets.IDS[i], 2, CardSets.IDS[(i + 3) % 11], 1, i)))
 	return out

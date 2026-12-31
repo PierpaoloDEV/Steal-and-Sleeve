@@ -194,7 +194,7 @@ func test_a_misprint_is_found_only_when_it_enters_the_album() -> void:
 
 func test_completing_a_set_and_then_all_of_them() -> void:
 	var run := _evening()
-	for card_set in CardSets.first_city():
+	for card_set in CardSets.all():
 		assert_bool(run.achievements.has(Achievements.ALL_SETS)).is_false()
 		var last := _almost_complete(run, card_set)
 		assert_bool(run.achievements.has(Achievements.SET_PREFIX + card_set.id)).is_false()
@@ -203,9 +203,9 @@ func test_completing_a_set_and_then_all_of_them() -> void:
 	assert_bool(run.achievements.has(Achievements.ALL_SETS)).is_true()
 
 
-func test_sets_of_other_cities_give_nothing() -> void:
+func test_mixed_sets_of_old_saves_give_nothing() -> void:
 	var run := _evening()
-	run.put_in_album(_almost_complete(run, CardSets.of_city(84, 2)[0]))
+	run.put_in_album(_almost_complete(run, CardSets.find("VER-2-CON-1-5")))
 	assert_array(run.achievements.unlocked).is_empty()
 
 

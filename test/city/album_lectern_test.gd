@@ -243,3 +243,15 @@ func test_the_notice_does_not_stop_the_game_and_goes_away() -> void:
 	assert_int(_city.set_notice.mouse_filter).is_equal(Control.MOUSE_FILTER_IGNORE)
 	_city.set_notice._process(SetCompletedNotice.SECONDS + 0.1)
 	assert_str(_city.set_notice.shown_text()).is_empty()
+
+
+func test_the_page_of_a_mixed_set_of_old_saves_goes_away_with_its_last_card() -> void:
+	var mixed := Card.new(CardSets.find("VER-2-CON-1-5"), 0)
+	await _load([mixed])
+	await _open()
+	assert_object(_book.shown_set()).is_same(mixed.card_set)
+	_book.close()
+	_run.bundle.clear()
+	await _frames(1)
+	await _open()
+	assert_object(_book.shown_set()).is_same(CardSets.all()[-1])

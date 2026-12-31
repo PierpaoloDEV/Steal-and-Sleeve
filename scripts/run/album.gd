@@ -51,6 +51,13 @@ func cards_at(set_id: String, index: int) -> Array[Card]:
 	return out
 
 
+## Le sigle dei set con almeno una carta.
+func set_ids() -> Array[String]:
+	var out: Array[String] = []
+	out.assign(_slots.keys())
+	return out
+
+
 ## Quanti posti pieni ha il set `card_set`.
 func filled(card_set: CardSetData) -> int:
 	return (_slots.get(card_set.id, {}) as Dictionary).size()

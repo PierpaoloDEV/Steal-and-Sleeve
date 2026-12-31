@@ -1,7 +1,9 @@
 extends Node
 ## Prepara e tiene in memoria le immagini delle carte (SPEC §7.2, §12.4).
 ##
-## Ogni carta si fotografa una volta sola: la creatura in `creature_studio.tscn`, dentro la
+## Le illustrazioni disegnate stanno in `ILLUSTRATIONS` (`illustration_path`) e si caricano in
+## sottofondo; per le carte che non ce l'hanno la creatura si fotografa in `creature_studio.tscn`.
+## Ogni carta si prepara una volta sola: l'illustrazione o la foto dentro la
 ## faccia `card_face.tscn`, in due `SubViewport` uno dentro l'altro. Ne escono:
 ## - la **grande** (512×716, con mipmap), per la carta in mano, l'Album, gli espositori e
 ##   l'asta: `big_texture(card)`. Ne restano al massimo 64, poi si butta la usata meno di
@@ -26,6 +28,9 @@ extends Node
 ## Un'immagine è pronta: chi mostra la carta con chiave `key` (`Card.art_key()`) la riprenda.
 signal art_ready(key: String)
 
+## Le illustrazioni disegnate della §7.2, una cartella per set: "set_con/083.webp" e, se la creatura
+## esce dalla finestra, "set_con/083_out.webp" con la sola creatura.
+const ILLUSTRATIONS := "res://assets/cards/"
 const FACE_SCENE := preload("res://scenes/ui/visual/card_face.tscn")
 const STUDIO_SCENE := preload("res://scenes/ui/visual/creature_studio.tscn")
 const PACK_FACE_SCENE := preload("res://scenes/ui/visual/pack_face.tscn")
@@ -58,6 +63,10 @@ var _device: RenderingDevice
 ## Una foto sta occupando i viewport.
 var _shooting := false
 var _next_frame := 0
+## La prossima carta e i suoi file (`_illustrations`), che arrivano dal disco mentre si prepara
+## quella prima.
+var _waiting: CardArtCache.Job
+var _waiting_files: Array[String] = []
 ## Le carte fotografate che stanno finendo le loro tappe.
 var _flights: Array[Flight] = []
 ## I materiali delle bustine, uno per set (`_pack_key`), e i set la cui faccia va fotografata.
@@ -175,39 +184,69 @@ func is_ready(card: Card, big := true) -> bool:
 
 ## Quante carte aspettano di essere preparate o finite.
 func pending() -> int:
-	return _cache.pending() + _flights.size()
+	return _cache.pending() + _flights.size() + (0 if _waiting == null else 1)
 
 
 func _process(_delta: float) -> void:
 	if not _enabled:
 		return
 	_finish_flights()
+	if _waiting == null:
+		_waiting = _cache.next_job()
+		if _waiting != null:
+			_waiting_files = _illustrations(_waiting.card)
+			for path in _waiting_files:
+				ResourceLoader.load_threaded_request(path)
 	if _shooting or Engine.get_process_frames() < _next_frame:
 		return
 	if not _pack_queue.is_empty():
 		_shoot_pack(_pack_queue.pop_front())
 		return
-	var job := _cache.next_job()
-	if job != null:
-		_shoot(job)
+	if _waiting != null and _waiting_files.all(func(path: String) -> bool:
+			return ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_IN_PROGRESS):
+		var job := _waiting
+		_waiting = null
+		_shoot(job, _waiting_files)
+
+
+## Il file dell'illustrazione disegnata di una carta, che può non esserci ancora: la scena intera o,
+## con `overflow`, la sola creatura che esce dalla finestra. Nella cartella c'è "set_" perché su
+## Windows "con" è un nome riservato.
+static func illustration_path(card_set: CardSetData, index: int, overflow := false) -> String:
+	return "%sset_%s/%03d%s.webp" % [ILLUSTRATIONS, card_set.id.to_lower(), index + 1, "_out" if overflow else ""]
+
+
+## I file da caricare per `card`: nessuno se non è ancora disegnata.
+static func _illustrations(card: Card) -> Array[String]:
+	var out: Array[String] = []
+	for overflow: bool in [false, true]:
+		var path := illustration_path(card.card_set, card.index, overflow)
+		if ResourceLoader.exists(path):
+			out.append(path)
+	return out
 
 
 ## Prima tappa: monta creatura e faccia, le fa disegnare al prossimo fotogramma e ne chiede
 ## l'immagine alla scheda video.
-func _shoot(job: CardArtCache.Job) -> void:
+func _shoot(job: CardArtCache.Job, files: Array[String]) -> void:
 	_shooting = true
 	var start := Time.get_ticks_usec()
 	var card := job.card
-	_studio.show_recipe(CreatureRecipe.for_card(card.card_set, card.index), card.full_art,
-			float(BIG_SIZE.y) / BIG_SIZE.x)
-	_face.art = _studio_viewport.get_texture()
+	_face.drawn = not files.is_empty()
+	_face.overflow = ResourceLoader.load_threaded_get(files[1]) as Texture2D if files.size() > 1 else null
+	if _face.drawn:
+		_face.art = ResourceLoader.load_threaded_get(files[0])
+	else:
+		_studio.show_recipe(CreatureRecipe.for_card(card.card_set, card.index), card.full_art,
+				float(BIG_SIZE.y) / BIG_SIZE.x)
+		_face.art = _studio_viewport.get_texture()
+		_studio_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	_face.show_card(card)
 	var flight := Flight.new()
 	flight.job = job
 	flight.language = TranslationServer.get_locale()
 	flight.work_usec = Time.get_ticks_usec() - start
 	_flights.append(flight)
-	_studio_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	_face_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	await RenderingServer.frame_post_draw
 	_read(flight)
@@ -215,8 +254,8 @@ func _shoot(job: CardArtCache.Job) -> void:
 	_next_frame = Engine.get_process_frames() + FRAMES_PER_CARD
 
 
-## La faccia della bustina di `card_set`: la creatura della sua prima Leggendaria nello studio,
-## poi la confezione intorno. Succede una volta per set, quindi le immagini si leggono senza
+## La faccia della bustina di `card_set`: l'illustrazione della sua prima Leggendaria, o la foto
+## della creatura, poi la confezione intorno. Succede una volta per set, quindi le immagini si leggono senza
 ## tappe.
 func _shoot_pack(card_set: CardSetData) -> void:
 	_shooting = true
@@ -230,10 +269,18 @@ func _shoot_pack(card_set: CardSetData) -> void:
 		_pack_face = PACK_FACE_SCENE.instantiate()
 		_pack_viewport.add_child(_pack_face)
 	var index := card_set.first_index(CardSetData.Rarity.LEGENDARY)
-	_studio.show_recipe(CreatureRecipe.for_card(card_set, index), false, float(BIG_SIZE.y) / BIG_SIZE.x)
-	_studio_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
-	await RenderingServer.frame_post_draw
-	var art := ImageTexture.create_from_image(_studio_viewport.get_texture().get_image())
+	var art: Texture2D
+	var path := illustration_path(card_set, index)
+	if ResourceLoader.exists(path):
+		ResourceLoader.load_threaded_request(path)
+		while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			await get_tree().process_frame
+		art = ResourceLoader.load_threaded_get(path)
+	else:
+		_studio.show_recipe(CreatureRecipe.for_card(card_set, index), false, float(BIG_SIZE.y) / BIG_SIZE.x)
+		_studio_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await RenderingServer.frame_post_draw
+		art = ImageTexture.create_from_image(_studio_viewport.get_texture().get_image())
 	_pack_face.show_set(card_set, art)
 	_pack_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	await RenderingServer.frame_post_draw

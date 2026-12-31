@@ -308,66 +308,69 @@ func test_the_statue_grows_half_a_meter_and_moves_out() -> void:
 		assert_float(prestige.statue_height()).is_equal_approx(bought * 0.5, 0.001)
 
 
-func test_every_later_city_pairs_who_and_where_by_a_new_shift() -> void:
-	var shifts := {}
-	for city in range(2, 12):
-		var sets := CardSets.of_city(42, city)
-		assert_int(sets.size()).is_equal(11)
-		var shift := CardSets.place_shift(42, city)
-		shifts[shift] = true
-		var whos := {}
-		for card_set in sets:
-			var i := CardSets.FIRST_CITY_IDS.find(card_set.subject.id)
-			assert_str(card_set.place.id).is_equal(CardSets.FIRST_CITY_IDS[(i + shift) % 11])
-			whos[i] = true
-		assert_int(whos.size()).is_equal(11)
-		assert_array(sets.map(func(s: CardSetData) -> int: return s.level)) \
-				.is_equal([1, 2, 2, 3, 3, 4, 4, 5, 5, 7, 7])
-	assert_int(shifts.size()).is_equal(10)
-	assert_bool(shifts.has(0)).is_false()
-
-
-func test_pairings_come_back_after_ten_cities_with_other_cards() -> void:
-	assert_int(CardSets.place_shift(42, 12)).is_equal(CardSets.place_shift(42, 2))
-	var ids := {}
-	for city in [2, 12]:
-		for card_set in CardSets.of_city(42, city):
-			ids[card_set.id] = true
-	assert_int(ids.size()).is_equal(22)
-
-
-func test_sets_come_from_the_seed_and_are_found_again_by_id() -> void:
-	for card_set in CardSets.of_city(42, 3):
-		assert_object(CardSets.find(card_set.id)).is_same(card_set)
-		assert_int(card_set.code().length()).is_equal(3)
-	assert_bool(CardSets.of_city(42, 3)[0].id == CardSets.of_city(43, 3)[0].id).is_false()
-	for bad in ["VER-1-CON-1-5", "XXX-2-CON-1-5", "VER-2-CON-6-5", "VER-2-CON-1", "VER-2-CON-1-05", "VER-2-CON-1--5"]:
-		assert_object(CardSets.find(bad)).override_failure_message(bad).is_null()
-
-
-func test_shops_and_fair_sell_the_new_sets() -> void:
+func test_every_city_sells_the_same_sets() -> void:
 	var run := _moved(_bought())
-	var mine := CardSets.of_city(run.game_seed, 2)
-	assert_object(run.shops[0].card_set).is_same(mine[0])
-	assert_object(run.shops[0].pack_at(0).card_set).is_same(mine[0])
-	assert_bool(mine.has(run.fair_set())).is_true()
+	assert_int(run.city).is_equal(2)
+	assert_object(run.shops[0].card_set).is_same(CardSets.base_set())
+	assert_object(run.shops[0].pack_at(0).card_set).is_same(CardSets.base_set())
+	assert_int(run.fair_set().level).is_equal(CardSets.find("SCA").level)
 	run.backroom_level = 2
 	run.phase = Run.Phase.EVENING
 	run.money = 1_000_000_00
 	assert_bool(run.level_up_shop(0)).is_true()
-	assert_object(run.shops[0].card_set).is_same(mine[1])
-	assert_object(run.shops[0].old_set).is_same(mine[0])
+	assert_bool(CardSets.for_level(2).has(run.shops[0].card_set)).is_true()
+	assert_object(run.shops[0].old_set).is_same(CardSets.base_set())
 
 
-func test_the_album_keeps_both_cities_apart() -> void:
+func test_the_album_goes_on_in_the_new_city() -> void:
 	var run := _bought()
 	run.album.add(Card.new(CardSets.base_set(), 3))
 	var next := _moved(run)
-	var same_code := CardSets.of_city(run.game_seed, 2).filter(func(s: CardSetData) -> bool: return s.code() == "CON")
-	assert_bool(next.album.add(Card.new(same_code[0], 3))).is_true()
-	assert_int(next.album.count()).is_equal(2)
-	assert_int(next.known_sets().size()).is_equal(22)
+	assert_bool(next.album.add(Card.new(CardSets.base_set(), 3))).is_false()
+	assert_bool(next.album.add(Card.new(CardSets.base_set(), 4))).is_true()
+	assert_int(next.known_sets().size()).is_equal(11)
 	assert_int(_reload(next).album.count()).is_equal(2)
+
+
+## I set non sono di una città sola: la pagina non ne scrive il nome.
+func test_the_album_page_does_not_name_a_city() -> void:
+	var book: AlbumBook = auto_free(AlbumBook.new())
+	add_child(book)
+	var next := _moved(_bought())
+	book.open(next)
+	var title: Label = book.find_child("SetName", true, false)
+	assert_str(title.text).not_contains(CityNames.name_of(next.game_seed, 1))
+	book.close()
+
+
+## Prima della #225 le altre città avevano set rimescolati, scritti nel salvataggio col loro id.
+func test_old_saves_keep_their_mixed_sets() -> void:
+	for bad in ["VER-1-CON-1-5", "XXX-2-CON-1-5", "VER-2-CON-6-5", "VER-2-CON-1", "VER-2-CON-1-05", "VER-2-CON-1--5"]:
+		assert_object(CardSets.find(bad)).override_failure_message(bad).is_null()
+	var mixed := CardSets.find("VER-2-CON-1-5")
+	var next := _moved(_bought())
+	next.shops[0].card_set = mixed
+	next.album.add(Card.new(mixed, 3))
+	var back := _reload(next)
+	assert_object(back).is_not_null()
+	assert_object(back.shops[0].card_set).is_same(mixed)
+	assert_int(back.album.filled(mixed)).is_equal(1)
+	assert_array(back.known_sets()).contains([mixed])
+	assert_int(back.known_sets().size()).is_equal(12)
+
+
+func test_shops_of_old_saves_sell_the_eleven_sets_from_the_next_morning() -> void:
+	var run := _moved(_bought())
+	run.shops.clear()
+	for level: int in [1, 3, 5, 3]:
+		run.add_shop(ShopData.for_level(level))
+	var ids: Array[String] = ["VER-2-CON-1-5", "ELE-2-CON-3-5", "DIV-2-CON-5-5", "OLT-2-CON-3-5"]
+	for i in ids.size():
+		run.shops[i].card_set = CardSets.find(ids[i])
+	run.begin_day()
+	var sold := run.shops.map(func(shop: RunShop) -> String: return shop.card_set.id)
+	assert_array(sold).is_equal(["CON", "ELE", "DIV", "OLT"])
+	assert_str(run.shops[1].pack_at(0).card_set.id).is_equal("ELE")
 
 
 func test_the_new_city_survives_a_reload() -> void:

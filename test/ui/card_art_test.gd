@@ -256,7 +256,7 @@ func _triangles(node: Node) -> int:
 
 func test_every_set_has_its_five_accessories_and_background_modeled() -> void:
 	var parts: Node3D = (load(SET_PARTS) as PackedScene).instantiate()
-	for card_set in CardSets.first_city():
+	for card_set in CardSets.all():
 		var names: Array[String] = [card_set.place.background_part()]
 		for accessory in SetSubject.ACCESSORY_COUNT:
 			names.append(card_set.subject.accessory_part(accessory))
@@ -279,7 +279,7 @@ func test_a_creature_wears_an_accessory_of_its_set_over_its_background() -> void
 func test_the_frame_is_the_same_for_every_set_and_takes_the_rarity_color() -> void:
 	var face: CardFace = auto_free((load(FACE) as PackedScene).instantiate())
 	add_child(face)
-	for card_set in CardSets.first_city():
+	for card_set in CardSets.all():
 		var card := Card.new(card_set, 10)
 		face.show_card(card)
 		assert_bool((face.get_node("Frame") as CanvasItem).visible).is_true()
@@ -295,7 +295,7 @@ func test_the_longest_names_and_titles_fit_in_every_language() -> void:
 	var before := TranslationServer.get_locale()
 	for locale: String in ["it", "en", "es", "fr", "de", "pt_BR"]:
 		TranslationServer.set_locale(locale)
-		for card_set in CardSets.first_city():
+		for card_set in CardSets.all():
 			for index in range(0, CardSetData.CARD_COUNT, 3):
 				face.show_card(Card.new(card_set, index))
 				for path: String in ["Name", "Title", "Number"]:
@@ -308,16 +308,64 @@ func test_the_longest_names_and_titles_fit_in_every_language() -> void:
 	TranslationServer.set_locale(before)
 
 
-func test_the_photo_always_covers_the_window() -> void:
+func test_the_illustration_always_covers_the_window() -> void:
 	var face: CardFace = auto_free((load(FACE) as PackedScene).instantiate())
 	add_child(face)
-	for variants: Dictionary in [{}, {"full_art": true}, {"misprint": Card.Misprint.ART},
-			{"full_art": true, "misprint": Card.Misprint.ART}]:
-		face.show_card(_card(118, variants))
-		var art := face.get_node("Window/Art") as Control
-		var window := face.get_node("Window") as Control
-		assert_bool(art.get_rect().encloses(Rect2(Vector2.ZERO, window.size))) \
-				.override_failure_message(str(variants)).is_true()
+	for drawn: bool in [false, true]:
+		face.drawn = drawn
+		for variants: Dictionary in [{}, {"full_art": true}, {"misprint": Card.Misprint.ART},
+				{"full_art": true, "misprint": Card.Misprint.ART}]:
+			face.show_card(_card(118, variants))
+			var art := face.get_node("Window/Art") as Control
+			var window := face.get_node("Window") as Control
+			assert_bool(art.get_rect().encloses(Rect2(Vector2.ZERO, window.size))) \
+					.override_failure_message("%s %s" % [drawn, variants]).is_true()
+
+
+## Dalla Rara in su, e mai sopra la colonna con tipo, stelle, Attacco e Difesa (§7.2).
+func test_the_creature_leaves_the_window_only_where_it_may() -> void:
+	var face: CardFace = auto_free((load(FACE) as PackedScene).instantiate())
+	add_child(face)
+	face.drawn = true
+	face.overflow = PlaceholderTexture2D.new()
+	var overflow := face.get_node("Frame/Overflow") as Control
+	var creature := overflow.get_node("Creature") as Control
+	face.show_card(_card(0))
+	assert_bool(overflow.visible).is_false()
+	face.show_card(_card(82))
+	assert_bool(overflow.is_visible_in_tree()).is_true()
+	assert_bool(overflow.clip_contents).is_true()
+	assert_float(overflow.position.x).is_greater_equal(CardFace.ART_RECT.position.x)
+	# la creatura che esce combacia con quella dentro la finestra
+	assert_object(Rect2(overflow.position + creature.position, creature.size)).is_equal(CardFace.PICTURE_RECT)
+	for variants: Dictionary in [{"misprint": Card.Misprint.ART}]:
+		face.show_card(_card(82, variants))
+		assert_bool(overflow.visible).is_false()
+	face.show_card(_card(118, {"full_art": true}))
+	assert_bool(overflow.is_visible_in_tree()).is_false()
+
+
+func test_every_illustration_belongs_to_a_card_and_has_its_proportions() -> void:
+	var found := 0
+	for card_set in CardSets.all():
+		for index in CardSetData.CARD_COUNT:
+			for overflow: bool in [false, true]:
+				var path := CardArt.illustration_path(card_set, index, overflow)
+				if not ResourceLoader.exists(path):
+					continue
+				found += 1
+				if overflow:
+					assert_bool(ResourceLoader.exists(CardArt.illustration_path(card_set, index))) \
+							.override_failure_message(path).is_true()
+				var size := (load(path) as Texture2D).get_size()
+				assert_float(size.y / size.x).override_failure_message(path) \
+						.is_equal_approx(CardFace.SIZE.y / CardFace.SIZE.x, 0.01)
+	var files := 0
+	for folder in DirAccess.get_directories_at(CardArt.ILLUSTRATIONS):
+		for file in DirAccess.get_files_at(CardArt.ILLUSTRATIONS + folder):
+			files += int(file.get_extension() == "webp")
+	assert_int(found).is_equal(files)
+	assert_int(found).is_greater(0)
 
 
 func test_the_style_changes_how_the_creature_is_photographed() -> void:

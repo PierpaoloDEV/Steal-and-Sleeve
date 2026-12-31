@@ -44,7 +44,7 @@ func _same_colors(colors: PackedColorArray, hex: Array) -> bool:
 
 
 func test_the_first_city_has_the_11_sets_of_the_table() -> void:
-	var sets := CardSets.first_city()
+	var sets := CardSets.all()
 	assert_int(sets.size()).is_equal(11)
 	for i in TABLE.size():
 		var row: Array = TABLE[i]
@@ -66,7 +66,7 @@ func test_one_set_at_level_one_two_per_level_after_and_two_at_the_fair() -> void
 
 
 func test_each_set_splits_into_who_and_where() -> void:
-	for card_set in CardSets.first_city():
+	for card_set in CardSets.all():
 		assert_object(card_set.subject).is_instanceof(SetSubject)
 		assert_object(card_set.place).is_instanceof(SetPlace)
 		# nella prima città chi e dove vengono dallo stesso set, e la sigla è quella del chi
@@ -78,7 +78,7 @@ func test_each_set_splits_into_who_and_where() -> void:
 
 func test_every_set_has_its_own_seed() -> void:
 	var seeds := {}
-	for card_set in CardSets.first_city():
+	for card_set in CardSets.all():
 		seeds[card_set.card_seed] = true
 	assert_int(seeds.size()).is_equal(11)
 	# il set base non cambia: le carte già nei salvataggi restano le stesse
@@ -88,7 +88,7 @@ func test_every_set_has_its_own_seed() -> void:
 func test_style_depends_only_on_the_level() -> void:
 	var expected := {1: Style.CLASSIC, 2: Style.COMIC, 3: Style.PIXEL, 4: Style.NEON,
 			5: Style.MUSEUM, CardSetData.FAIR_LEVEL: Style.SKETCH}
-	for card_set in CardSets.first_city():
+	for card_set in CardSets.all():
 		assert_int(card_set.style()).override_failure_message(card_set.id).is_equal(expected[card_set.level])
 
 
@@ -107,7 +107,7 @@ func test_names_titles_and_parts_are_translated_in_every_language() -> void:
 	for code: String in LANGUAGES:
 		TranslationServer.set_locale(code)
 		var seen := {}
-		for card_set in CardSets.first_city():
+		for card_set in CardSets.all():
 			var keys: Array[String] = ["SET_NAME_%s" % card_set.id, card_set.subject.name_key(),
 					card_set.place.name_key()]
 			for title in CardSetData.TITLE_COUNT:
@@ -136,7 +136,7 @@ func test_the_hand_written_name_and_the_combined_one() -> void:
 func test_122_quips_only_for_secrets_and_legendaries_of_the_first_city() -> void:
 	TranslationServer.set_locale("it")
 	var total := 0
-	for card_set in CardSets.first_city():
+	for card_set in CardSets.all():
 		var first_secret := card_set.first_index(Rarity.SECRET)
 		for index in CardSetData.CARD_COUNT:
 			var key := card_set.quip_key(index)
@@ -156,7 +156,7 @@ func test_122_quips_only_for_secrets_and_legendaries_of_the_first_city() -> void
 
 func test_each_set_names_five_accessories_and_a_background() -> void:
 	var names := {}
-	for card_set in CardSets.first_city():
+	for card_set in CardSets.all():
 		for accessory in SetSubject.ACCESSORY_COUNT:
 			names[card_set.subject.accessory_part(accessory)] = true
 		names[card_set.place.background_part()] = true
@@ -167,7 +167,7 @@ func test_each_set_names_five_accessories_and_a_background() -> void:
 
 func test_other_cities_pair_who_and_where_by_shift() -> void:
 	# §7.1: il chi i va col dove (i + s) mod 11; ogni chi e ogni dove una volta sola
-	var sets := CardSets.first_city()
+	var sets := CardSets.all()
 	for shift in range(1, 11):
 		var places := {}
 		for i in sets.size():

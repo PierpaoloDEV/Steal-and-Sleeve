@@ -30,7 +30,7 @@ func test_every_style_has_its_packaging_with_name_count_and_art() -> void:
 func test_the_packaging_follows_the_style_of_the_set() -> void:
 	var face: PackFace = auto_free((load(SCENE) as PackedScene).instantiate())
 	add_child(face)
-	for card_set in CardSets.first_city():
+	for card_set in CardSets.all():
 		face.show_set(card_set, null)
 		var shown := face.get_children().filter(func(c: CanvasItem) -> bool: return c.visible)
 		assert_int(shown.size()).is_equal(1)
@@ -73,7 +73,7 @@ func test_all_packs_of_a_set_share_one_material_colored_like_the_set() -> void:
 func test_the_burst_of_the_comic_pack_holds_its_words_in_every_language() -> void:
 	var previous := TranslationServer.get_locale()
 	var comic: CardSetData
-	for card_set in CardSets.of_city(7, 3) + CardSets.first_city():
+	for card_set in CardSets.all():
 		if card_set.style() == CardSetData.Style.COMIC:
 			comic = card_set
 	for language: String in GameSettings.LANGUAGES:

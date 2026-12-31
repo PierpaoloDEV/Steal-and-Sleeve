@@ -73,6 +73,27 @@ offset_bottom = 716.0
 mouse_filter = 2
 texture = ExtResource("tex_frame")
 
+[node name="Overflow" type="Control" parent="Frame"]
+visible = false
+editor_description = "Fin dove la creatura può uscire dalla finestra (SPEC §7.2): mai sopra la colonna né sul bordo della carta. La fascia del nome la copre."
+clip_contents = true
+layout_mode = 0
+offset_left = 107.0
+offset_top = 8.0
+offset_right = 504.0
+offset_bottom = 600.0
+mouse_filter = 2
+
+[node name="Creature" type="TextureRect" parent="Frame/Overflow"]
+layout_mode = 0
+offset_left = -21.0
+offset_top = -14.5
+offset_right = 403.0
+offset_bottom = 578.5
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
 [node name="Band" type="TextureRect" parent="Frame"]
 layout_mode = 0
 offset_top = 550.0
