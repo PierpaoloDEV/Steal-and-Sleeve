@@ -15,4 +15,19 @@ Blender scrive PNG; in `renders/` ci sono gli stessi convertiti in WebP (qualit�
 
 **Limiti:** le sei creature sono modellate una per una e superano i 3.000 triangoli. Per 1.320 servono corpi con parametri e parti intercambiabili. Provato solo lo stile Classico, senza Full art né olografiche.
 
+## Seconda prova: illustrazioni intere, in tema col set
+
+Richiesta dell'utente: provare anche carte disegnate, mostri dentro il condominio, immagini caricate dal disco. Tre scene (porta del vicino, corrimano delle scale, ascensore), ognuna in 3D (Cycles) e disegnata: stessi modelli, ma colori a tre toni, tratteggio e linee a inchiostro (EEVEE e Freestyle).
+
+```
+blender -b --factory-startup -P scenes.py -- <porta|scale|ascensore> <3d|disegno> <cartella> 1
+godot --path ../.. res://prototypes/card_creatures/scenes.tscn -- --out=C:/tmp/carte
+```
+
+Ogni scena è fatta di due immagini 1024x940 (in `renders/` convertite in WebP, qualità 86): `_full` tutta la scena, `_cut` solo la creatura, che dalla Rara in su va sopra la cornice. Confronto in `screenshots/scene.png`.
+
+**Misure:** `_full` 46–81 KB, `_cut` 37–81 KB; circa 6 ms per aprire ogni file (RX 6800 XT, file già in cache). Per 1.320 carte circa 100 MB, stimati da queste tre.
+
+**Limiti:** con lo sfondo dentro l'immagine non si possono più rimescolare "chi" e "dove" nelle altre città (SPEC §7.1). Il pelo disegnato sembra ancora un po' fatto di foglie.
+
 **Esito:** da decidere con l'utente.

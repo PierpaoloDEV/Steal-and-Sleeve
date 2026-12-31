@@ -31,8 +31,99 @@ def step(a, b, x):
 
 # ---------------------------------------------------------------- materiali
 
+# True: colori piatti a tre toni e tratteggio, da disegno (serve EEVEE); le linee le fa Freestyle
+DRAWN = False
+
+
+def toon(name, color=None, glow=0.0, shine=0.0):
+    """Materiale da disegno: luce a tre gradini, ombra virata al viola, tratteggio nelle ombre."""
+    m = bpy.data.materials.new("MAT_" + name)
+    m.use_nodes = True
+    t = m.node_tree
+    t.nodes.clear()
+
+    def node(kind, **values):
+        n = t.nodes.new("ShaderNode" + kind)
+        for k, v in values.items():
+            setattr(n, k, v)
+        return n
+    if color is None:
+        a = node("Attribute")
+        a.attribute_name = "Col"
+        base = a.outputs["Color"]
+    else:
+        a = node("RGB")
+        a.outputs[0].default_value = (*rgb(color), 1)
+        base = a.outputs[0]
+    out = node("OutputMaterial")
+    em = node("Emission")
+    t.links.new(em.outputs[0], out.inputs[0])
+    if glow:
+        t.links.new(base, em.inputs[0])
+        em.inputs[1].default_value = 1.1
+        return m
+
+    def ramp(source, stops):
+        q = node("ValToRGB")
+        q.color_ramp.interpolation = "CONSTANT"
+        e = q.color_ramp.elements
+        while len(e) < len(stops):
+            e.new(0.5)
+        for el, (at, v) in zip(e, stops):
+            el.position, el.color = at, (v, v, v, 1)
+        t.links.new(source, q.inputs[0])
+        return q.outputs[0]
+
+    def mixer(a, b, fac, blend="MIX"):
+        q = node("Mix", data_type="RGBA", blend_type=blend)
+        for sock, v in ((q.inputs[0], fac), (q.inputs[6], a), (q.inputs[7], b)):
+            if isinstance(v, (float, tuple)):
+                sock.default_value = v
+            else:
+                t.links.new(v, sock)
+        return q.outputs[2]
+    d = node("BsdfDiffuse")
+    d.inputs[0].default_value = (1, 1, 1, 1)
+    s2 = node("ShaderToRGB")
+    t.links.new(d.outputs[0], s2.inputs[0])
+    # il bordo dell'ombra trema un po', come a pennello
+    co = node("TexCoord")
+    no = node("TexNoise")
+    no.inputs["Scale"].default_value = 5.0
+    t.links.new(co.outputs["Object"], no.inputs["Vector"])
+    wob = node("Math", operation="MULTIPLY_ADD")
+    t.links.new(no.outputs[0], wob.inputs[0])
+    wob.inputs[1].default_value = 0.16
+    wob.inputs[2].default_value = -0.08
+    add = node("Math", operation="ADD")
+    t.links.new(s2.outputs[0], add.inputs[0])
+    t.links.new(wob.outputs[0], add.inputs[1])
+    tone = ramp(add.outputs[0], [(0.0, 0.0), (0.2, 0.5), (0.5, 1.0)])
+    dark = mixer(base, (0.34, 0.24, 0.5, 1), 1.0, "MULTIPLY")
+    col = mixer(dark, base, tone)
+    # tratteggio a inchiostro solo dove e scuro
+    wave = node("TexWave", bands_direction="DIAGONAL")
+    wave.inputs["Scale"].default_value = 26.0
+    wave.inputs["Distortion"].default_value = 1.2
+    t.links.new(co.outputs["Window"], wave.inputs["Vector"])
+    line = ramp(wave.outputs[0], [(0.0, 1.0), (0.24, 0.0)])
+    shadow = ramp(add.outputs[0], [(0.0, 0.5), (0.13, 0.0)])
+    hatch = mixer((0.0, 0.0, 0.0, 1), line, shadow, "MIX")
+    col = mixer(col, (0.018, 0.01, 0.03, 1), hatch)
+    if shine:
+        g = node("BsdfGlossy")
+        g.inputs["Roughness"].default_value = 0.22
+        s3 = node("ShaderToRGB")
+        t.links.new(g.outputs[0], s3.inputs[0])
+        col = mixer(col, (1, 1, 1, 1), ramp(s3.outputs[0], [(0.0, 0.0), (0.75, min(shine, 0.85))]))
+    t.links.new(col, em.inputs[0])
+    return m
+
+
 def skin(name, bump="", scale=14.0, strength=0.25, rough=0.5, sss=0.12, coat=0.0, metal=0.0, ao=0.65):
     """Colore dai vertici (attributo Col), pieghe più scure, grana opzionale: scales o noise."""
+    if DRAWN:
+        return toon(name, shine=coat)
     m = bpy.data.materials.new("MAT_" + name)
     m.use_nodes = True
     t = m.node_tree
@@ -82,6 +173,8 @@ _flat = {}
 
 def flat(color, rough=0.4, metal=0.0, coat=0.0, glow=0.0, sss=0.0):
     key = (color, rough, metal, coat, glow, sss)
+    if key not in _flat and DRAWN:
+        _flat[key] = toon(color, color, glow, coat)
     if key not in _flat:
         m = bpy.data.materials.new("MAT_" + color)
         m.use_nodes = True
@@ -456,6 +549,23 @@ def light(kind, at, target, energy, color, size):
     o.rotation_euler = (V(target) - V(at)).to_track_quat("-Z", "Y").to_euler()
 
 
+def gpu():
+    s = bpy.context.scene
+    s.render.engine = "CYCLES"
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for kind in ("OPTIX", "HIP", "CUDA"):
+        try:
+            prefs.compute_device_type = kind
+            prefs.get_devices()
+            if any(x.type == kind for x in prefs.devices):
+                for x in prefs.devices:
+                    x.use = x.type == kind
+                s.cycles.device = "GPU"
+                break
+        except TypeError:
+            pass
+
+
 def shoot(path, eye_at, target, lens, rim, rim_power=1.0, size=1024, samples=128, ambient=0.55):
     s = bpy.context.scene
     d = bpy.data.cameras.new("CAM")
@@ -475,19 +585,7 @@ def shoot(path, eye_at, target, lens, rim, rim_power=1.0, size=1024, samples=128
     bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND")
     bg.inputs[0].default_value = (0.75, 0.8, 1.0, 1)
     bg.inputs[1].default_value = ambient
-    s.render.engine = "CYCLES"
-    prefs = bpy.context.preferences.addons["cycles"].preferences
-    for kind in ("OPTIX", "HIP", "CUDA"):
-        try:
-            prefs.compute_device_type = kind
-            prefs.get_devices()
-            if any(x.type == kind for x in prefs.devices):
-                for x in prefs.devices:
-                    x.use = x.type == kind
-                s.cycles.device = "GPU"
-                break
-        except TypeError:
-            pass
+    gpu()
     s.cycles.samples = samples
     s.cycles.use_denoising = True
     s.render.film_transparent = True
