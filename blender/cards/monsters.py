@@ -16,6 +16,7 @@ CREAM = "ffe9b8"
 COLORS = {
     "mattone": ("ea5f3f", "9c2c30"), "viola": ("8f63ea", "42208f"), "ocra": ("f5b52e", "c26a1c"),
     "salvia": ("46b8a4", "1c6472"), "malva": ("f26a9c", "9c2566"),
+    "lenzuolo": ("fffaf0", "a9b4d8"),
 }
 
 
@@ -51,6 +52,37 @@ def shapes(shape, at, w, d, h, lean):
         return [face, (p(0.1, 0.3), (w * 0.47, d * 0.45, h * 0.3)), (p(0.16, 0.8), (w * 0.26, d * 0.3, h * 0.2))], Face(*face)
     face = (p(0, 0.54), (w / 2, d / 2, h * 0.47))
     return [face], Face(*face)
+
+
+# facce pronte per `mob`: (u, v, raggio) con raggio per un mostro largo 2.5
+EYES = {
+    1: ((0, 0.28, 0.58),),
+    2: ((-0.34, 0.27, 0.39), (0.34, 0.27, 0.39)),
+    "storti": ((-0.32, 0.24, 0.32), (0.32, 0.32, 0.46)),
+    3: ((-0.42, 0.24, 0.32), (0, 0.38, 0.38), (0.42, 0.24, 0.32)),
+    4: ((-0.38, 0.16, 0.3), (0.38, 0.16, 0.3), (-0.2, 0.55, 0.26), (0.2, 0.55, 0.26)),
+}
+MOUTHS = {
+    "urlo": dict(mouth="grande", mouth_w=0.62, mouth_h=0.36, mouth_v=-0.4),
+    "denti": dict(mouth="grande", mouth_w=0.48, mouth_h=0.2, mouth_v=-0.36),
+    "riso": dict(mouth="sorriso", mouth_w=0.58, mouth_v=-0.34),
+    "muso": dict(mouth="broncio", mouth_w=0.5, mouth_v=-0.36),
+    "boh": dict(mouth="storta", mouth_w=0.45, mouth_v=-0.34),
+    "oh": dict(mouth="o", mouth_v=-0.38),
+}
+
+
+def mob(h, w, shape, color, eyes, mouth, right=None, left=None, more=(), **kw):
+    """`monster` in breve: occhi e bocca da `EYES` e `MOUTHS`; right e left sono (x, y, z, tipo[, spalla])
+    e valgono per chi guarda la carta. `open_` "dorme" chiude gli occhi."""
+    hands = [(s, p[:3], p[3], *p[4:]) for s, p in ((1, right), (-1, left)) if p] + [(1 if p[0] > 0 else -1, p[:3], p[3], *p[4:]) for p in more]
+    lids = {}
+    if kw.get("open_") == "dorme":
+        kw["open_"] = 0.12
+        lids = dict(lower=0.8)
+    kw = {**MOUTHS[mouth], **kw}
+    open_ = kw.get("open_", 0.8)
+    return monster((0, 0, 0), h, w, shape, color, eyes=[(u, v, r * w / 2.5, open_) for u, v, r in EYES[eyes]], hands=hands, **lids, **kw)
 
 
 def arm(shoulder, hand, side, size, kind):
@@ -109,7 +141,8 @@ def posed(at=(0, 0, 0), rot=(0, 0, 0), size=1.0):
     in piedi in (0, 0, 0) con le sue cose, poi si mette di profilo, a testa in giù, sdraiato..."""
     before = set(bpy.context.scene.objects)
     yield
-    m = Matrix.Translation(V(at)) @ Euler([math.radians(a) for a in rot]).to_matrix().to_4x4() @ Matrix.Scale(size, 4)
+    sizes = size if isinstance(size, tuple) else (size,) * 3
+    m = Matrix.Translation(V(at)) @ Euler([math.radians(a) for a in rot]).to_matrix().to_4x4() @ Matrix.Diagonal((*sizes, 1))
     for o in bpy.context.scene.objects:
         if o not in before and o.parent is None:
             o.matrix_basis = m @ o.matrix_basis
@@ -117,7 +150,7 @@ def posed(at=(0, 0, 0), rot=(0, 0, 0), size=1.0):
 
 def monster(at=(0, 0, 0), h=3.4, w=2.4, shape="uovo", color="viola", spots=None, belly="ffe2b0", coat="liscio", lean=0.0,
             eyes=((-0.3, 0.3, 0.34), (0.3, 0.3, 0.34)), open_=0.85, tilt=0, look=(0, -1, 0), iris="2f8fd0", pupil=0.42,
-            mouth="grande", mouth_v=-0.32, mouth_w=0.55, mouth_h=0.24, nose=None, hands=(), legs=True, head=(), hat=None, tail=False, seed=1):
+            mouth="grande", mouth_v=-0.32, mouth_w=0.55, mouth_h=0.24, nose=None, hands=(), legs=True, head=(), hat=None, tail=False, seed=1, lower=0.0):
     """Un mostro intero in `at`, in piedi o con `legs="seduto"`; belly=None senza pancia. hands: (lato, punto, tipo[, altezza della spalla]); eyes: (u, v, raggio[, apertura])."""
     at = V(at)
     d = w * 0.82
@@ -183,7 +216,7 @@ def monster(at=(0, 0, 0), h=3.4, w=2.4, shape="uovo", color="viola", spots=None,
         u, v, er = e[:3]
         p = face.at(u, v)
         p.y += er * 0.3
-        k.eye(p, er, V(look) + V((u * 0.12, 0, 0)), m, e[3] if len(e) > 3 else open_, tilt * (-1 if u > 0.05 else 1 if u < -0.05 else 0), iris, pupil=pupil)
+        k.eye(p, er, V(look) + V((u * 0.12, 0, 0)), m, e[3] if len(e) > 3 else open_, tilt * (-1 if u > 0.05 else 1 if u < -0.05 else 0), iris, lower=lower, pupil=pupil)
     if nose:
         ball("naso", face.at(0, mouth_v + 0.3 if mouth_v < -0.1 else 0.05, 0.03), (0.2 * size, 0.15 * size, 0.14 * size), flat(nose, coat=0.8))
     # bocca

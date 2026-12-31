@@ -7,7 +7,7 @@ nella carta passa sopra la cornice. Le rarità sono quelle del set base e dei li
 """
 import sys
 
-from PIL import Image, ImageFilter
+from PIL import Image, ImageChops, ImageFilter
 
 FIRST_RARE = 81
 # dove sta la finestra dentro l'immagine (CardFace.ART_RECT dentro PICTURE_RECT)
@@ -20,8 +20,10 @@ for number in map(int, numbers):
     picture.convert("RGB").save(f"{target}/{name}.webp", quality=88, method=6)
     if number < FIRST_RARE:
         continue
-    # la maschera un po' allargata prende anche il contorno a inchiostro
-    alpha = Image.open(f"{source}/{name}_mask.png").getchannel("A").filter(ImageFilter.MaxFilter(7))
+    # attorno alla creatura si tiene solo l'inchiostro del contorno: lo sfondo farebbe un filo chiaro
+    mask = Image.open(f"{source}/{name}_mask.png").getchannel("A")
+    ink = picture.convert("L").point(lambda v: max(0, min(255, (110 - v) * 5)))
+    alpha = ImageChops.lighter(mask.filter(ImageFilter.MinFilter(3)), ImageChops.darker(mask.filter(ImageFilter.MaxFilter(7)), ink))
     w, h = alpha.size
     outside = alpha.copy()
     outside.paste(0, tuple(round(v * (w, h)[i % 2]) for i, v in enumerate(WINDOW)))
