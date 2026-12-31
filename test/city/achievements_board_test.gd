@@ -72,6 +72,20 @@ func test_the_key_that_closes_it_does_not_open_it_again() -> void:
 	assert_bool(_board.is_open()).is_true()
 
 
+## Un tocco così breve che E è già su quando il giocatore torna a leggerla.
+func test_a_quick_tap_closes_it_and_it_stays_closed() -> void:
+	await _aim_at_board()
+	_board.open_for(_player)
+	await _frames(3)
+	_runner.simulate_action_press("interact")
+	_runner.simulate_action_release("interact")
+	await _frames(5)
+	assert_bool(_board.is_open()).is_false()
+	_runner.simulate_action_press("interact")
+	await _frames(3)
+	assert_bool(_board.is_open()).is_true()
+
+
 func test_esc_closes_it_and_the_next_press_opens_it() -> void:
 	await _aim_at_board()
 	_board.open_for(_player)

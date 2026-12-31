@@ -363,6 +363,8 @@ func _use_action() -> StringName:
 
 
 func _update_use(delta: float) -> void:
+	# Vale ancora per questo passo: un tocco breve risulta appena premuto anche se E è già su.
+	var spent := _wait_release
 	_wait_release = _wait_release and Input.is_action_pressed("interact")
 	_update_hidden_use()
 	var action := _use_action()
@@ -375,7 +377,7 @@ func _update_use(delta: float) -> void:
 			hold.release()
 		_show_hold(0.0)
 		if focused != null and Input.is_action_just_pressed(action) \
-				and not (_wait_release and action == &"interact"):
+				and not (spent and action == &"interact"):
 			focused.interact(self)
 		return
 	# Con "premi una volta" una pressione comincia e un'altra ferma: mentre un commesso fa "Ah!" è
