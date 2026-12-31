@@ -2193,24 +2193,25 @@ def card_47():
 
 def card_48():
     """Frolalauro della Panchina: il cartello «vernice fresca» l'ha letto dopo."""
+    PAINT = "2b46d4"
     parco("giorno", trees=((-3.6, 6, 1.6, "3f9a5a"), (3.5, 6.5, 1.9, "4fae5c")), lamp_=(3.0, 4.6))
-    panchina((-0.9, 1.2, 0), 3.8, RED)
+    panchina((-0.9, 1.2, 0), 3.8, PAINT)
     lathe("barattolo", [(0, 0), (0.5, 0), (0.5, 0.75), (0.42, 0.75), (0, 0.6)], flat(STEEL, coat=0.6), (-2.2, -1.6, 0))
-    lathe("vernice", [(0, 0.62), (0.44, 0.62), (0.44, 0.68), (0, 0.68)], flat(RED, coat=0.6), (-2.2, -1.6, 0))
+    lathe("vernice", [(0, 0.62), (0.44, 0.62), (0.44, 0.68), (0, 0.68)], flat(PAINT, coat=0.6), (-2.2, -1.6, 0))
     tube("pennello", [(-2.25, -1.7, 0.6, 0.08), (-2.7, -1.7, 1.5, 0.06)], flat(WOOD), per=2)
     yield
-    red = rgb(RED)
+    paint = rgb(PAINT)
 
     def righe(p, n):
         if 0.35 < p.z < 2.0 and p.y < 0 and math.sin(p.z * 9.5) > 0.1 and abs(p.x) < 1.0:
-            return red
+            return paint
         return None
     with posed((0.35, -0.9, 0), (0, 0, 0)):
         g = god("celeste", "fff1d2", "tondo", right=(1.75, -1.4, 1.4, "aperta"), left=(-1.75, -1.4, 1.4, "aperta"), mouth="oh", beard="corta", brow=1.0, look=(0, -1, -0.9), open_=0.8, pattern=righe, robe2="f0dcb0", toga=0)
         coppola(g.top(0, -0.22), 0.95, color="4a6aa8")
     for x, z in ((2.1, 1.35), (-1.4, 1.35)):
-        ball("mano", (x, -2.65, z), (0.2, 0.06, 0.17), flat(RED, coat=0.6))
-    drops(((2.1, -2.6, 0.75), (0.4, -2.5, 0.3), (1.3, -2.5, 0.25)), 1.1, RED)
+        ball("mano", (x, -2.65, z), (0.2, 0.06, 0.17), flat(PAINT, coat=0.6))
+    drops(((2.1, -2.6, 0.75), (0.4, -2.5, 0.3), (1.3, -2.5, 0.25)), 1.1, PAINT)
     return view((0, 0, 2.6), 58)
 
 
