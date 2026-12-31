@@ -57,6 +57,8 @@ var cursor_free := false
 var glasses_on := false
 var focused: Interactable = null
 var hold := HoldProgress.new()
+## La E che ha chiuso un pannello è ancora giù: finché non la lasci non usa quello che miri (#268).
+var _wait_release := false
 ## Le azioni da tenere premute che le opzioni fanno "premi una volta" (§10.2).
 var _steal_once := PressOnce.new("once_steal")
 var _sprint_once := PressOnce.new("once_sprint")
@@ -234,6 +236,7 @@ func unlock() -> void:
 	locked = false
 	picking = false
 	hold.retarget(true)
+	_wait_release = Input.is_action_pressed("interact")
 
 
 ## Gira corpo e testa verso `point` (nel mondo); con `weight` sotto 1 solo un pezzo di strada.
@@ -360,6 +363,7 @@ func _use_action() -> StringName:
 
 
 func _update_use(delta: float) -> void:
+	_wait_release = _wait_release and Input.is_action_pressed("interact")
 	_update_hidden_use()
 	var action := _use_action()
 	# Con l'Aspiratore acceso le mani sono occupate: niente barra.
@@ -370,7 +374,8 @@ func _update_use(delta: float) -> void:
 		if not held:
 			hold.release()
 		_show_hold(0.0)
-		if focused != null and Input.is_action_just_pressed(action):
+		if focused != null and Input.is_action_just_pressed(action) \
+				and not (_wait_release and action == &"interact"):
 			focused.interact(self)
 		return
 	# Con "premi una volta" una pressione comincia e un'altra ferma: mentre un commesso fa "Ah!" è
