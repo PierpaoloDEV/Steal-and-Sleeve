@@ -55,6 +55,8 @@ const FIELDS := {
 	"crosshair_always": {"tab": "accessibility", "default": true},
 	"head_bob": {"tab": "accessibility", "default": true},
 	"camera_shake": {"tab": "accessibility", "default": true},
+	# Il video dietro al menu principale; spento resta un'immagine ferma (`MenuBackdrop`).
+	"menu_motion": {"tab": "accessibility", "default": true},
 	"reduce_flashes": {"tab": "accessibility", "default": false},
 	# "Premi una volta invece di tenere premuto", un'azione alla volta (`PressOnce`).
 	"once_steal": {"tab": "accessibility", "default": false},
