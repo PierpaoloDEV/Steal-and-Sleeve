@@ -4,6 +4,7 @@ Le creature guardano verso -Y, Z in alto. I materiali sono a tre toni con tratte
 linee a inchiostro le fa Freestyle (`shoot`).
 """
 import math
+import os
 
 import bmesh
 import bpy
@@ -27,7 +28,7 @@ def step(a, b, x):
     return t * t * (3 - 2 * t)
 
 
-def toon(name, color=None, glow=0.0, shine=0.0):
+def toon(name, color=None, glow=0.0, shine=0.0, image=None):
     """Materiale da disegno: luce a tre gradini, ombra virata al viola, tratteggio nelle ombre."""
     m = bpy.data.materials.new("MAT_" + name)
     m.use_nodes = True
@@ -39,7 +40,11 @@ def toon(name, color=None, glow=0.0, shine=0.0):
         for k, v in values.items():
             setattr(n, k, v)
         return n
-    if color is None:
+    if image:
+        a = node("TexImage")
+        a.image = bpy.data.images.load(image)
+        base = a.outputs["Color"]
+    elif color is None:
         a = node("Attribute")
         a.attribute_name = "Col"
         base = a.outputs["Color"]
@@ -444,6 +449,26 @@ def ink(creature):
         g = st.geometry_modifiers.new("mano", "PERLIN_NOISE_1D")
         g.frequency, g.amplitude = 8, 1.6 * k
         st.use_chaining = True
+
+
+def poster(name, at, width, rot=(0, 0, 0), parent=None, curl=0.0):
+    """Un foglio disegnato in Inkscape (`posters/manifesti.svg`), rivolto verso -Y e centrato in `at`.
+    `curl` arriccia l'angolo in basso a destra."""
+    mat = toon(name, image=os.path.join(os.path.dirname(os.path.abspath(__file__)), "posters", name + ".png"))
+    pixels = next(n for n in mat.node_tree.nodes if n.type == "TEX_IMAGE").image.size
+    height = width * pixels[1] / pixels[0]
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new("UV")
+    n = 12
+    rows = [[bm.verts.new(((i / n - 0.5) * width, -curl * width * max(0, i / n - j / n - 0.35) ** 2, (j / n - 0.5) * height)) for i in range(n + 1)] for j in range(n + 1)]
+    for j in range(n):
+        for i in range(n):
+            f = bm.faces.new((rows[j][i], rows[j][i + 1], rows[j + 1][i + 1], rows[j + 1][i]))
+            for loop, (u, v) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))):
+                loop[uv].uv = (u / n, v / n)
+    o = link("manifesto", smooth(mesh_of(bm)), mat)
+    o.location, o.rotation_euler, o.parent = at, [math.radians(a) for a in rot], parent
+    return o
 
 
 SIZE = (680, 951)

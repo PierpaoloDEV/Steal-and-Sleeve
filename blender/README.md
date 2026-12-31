@@ -38,6 +38,7 @@ I numeri sono quelli stampati sulle carte. Ci vogliono ~3 secondi a carta. I `.w
 
 - `ink_kit.py`: materiali a tre toni con tratteggio, contorni Freestyle, forme, foto.
 - `monsters.py`: `monster(...)`, un mostro componibile (corpo, pelle, occhi, bocca, mani, corna, cappello), e i cinque accessori del set base.
+- `posters/manifesti.svg`: cartelli, manifesti, bollette e zerbino, disegnati in Inkscape, uno per gruppo. Si ritoccano lì, poi `uv run --no-project blender/cards/posters/export.py <inkscape>` rifà i PNG e nelle scene si appendono con `ink_kit.poster("gatto", ...)`. **Niente parole**, solo figure: le carte sono le stesse in tutte le lingue.
 - `set_con.py`: i luoghi del set base e una funzione per carta. Quello che si crea prima di `yield` è lo sfondo, dopo è la creatura, che può uscire dalla cornice.
 - `finish.py`: scrive i `.webp` del gioco, con `_out` dalla Rara in su se qualcosa esce dalla finestra.
 

@@ -276,9 +276,7 @@ def zerbino(at, s):
     # piegato in avanti, se no dalla carta si vede solo il bordo
     t = k.empty(V(at) + V((0, -0.15, 0.3)) * s, (58, 5, 6), s)
     box("zerbino", (1.7, 0.95, 0.12), flat("c98a3c"), (0, -0.05, 0.05), parent=t, bevel=0.04)
-    box("bordo", (1.45, 0.72, 0.06), flat("8f5a24"), (0, -0.05, 0.1), parent=t, bevel=0.02)
-    for x in (-0.36, 0, 0.36):
-        box("riga", (0.12, 0.72, 0.03), flat("f0d9a0"), (x, -0.05, 0.14), parent=t, bevel=0.01)
+    k.poster("zerbino", (0, -0.05, 0.12), 1.6, (-90, 0, 0), t)
     for i in range(-8, 9):
         tube("frangia", [(i * 0.1, -0.5, 0.05, 0.025), (i * 0.1, -0.6, 0.0, 0.025), (i * 0.1, -0.64, -0.12, 0.015)], flat("f0d9a0"), per=2, seg=6).parent = t
 
