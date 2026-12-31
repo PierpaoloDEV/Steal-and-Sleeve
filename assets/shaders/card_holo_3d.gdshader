@@ -7,7 +7,7 @@ render_mode cull_disabled, unshaded;
 uniform sampler2D tex : source_color, filter_linear_mipmap_anisotropic;
 uniform float holo = 0.0;
 uniform float tilt = 0.0;
-uniform vec4 area = vec4(0.0625, 0.134, 0.875, 0.626);
+uniform vec4 area = vec4(0.203, 0.028, 0.758, 0.754);
 uniform float fade = 0.0;
 
 void fragment() {

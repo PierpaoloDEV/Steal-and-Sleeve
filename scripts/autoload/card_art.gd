@@ -11,9 +11,8 @@ extends Node
 ## Le immagini si preparano in sottofondo, una carta ogni 2 fotogrammi al massimo, a tappe
 ## perché nessun fotogramma rallenti: la foto, la lettura dalla scheda video (asincrona),
 ## rimpicciolimento e mipmap (in un thread), il caricamento delle texture. Finché una carta
-## non è pronta, si ha la sua **faccia semplificata** (colore della rarità, stelle e
-## cornice dello stile): la grande è una texture per rarità e stile, a metà risoluzione, la
-## piccola sono i primi 36 strati.
+## non è pronta, si ha la sua **faccia semplificata** (colore della rarità, cornice e stelle):
+## la grande è una texture per rarità, a metà risoluzione, la piccola sono i primi 6 strati.
 ## Quando un'immagine è pronta parte `art_ready`. Niente si salva su disco: dopo un
 ## caricamento le immagini si rifanno.
 ## Senza scheda video (i test, `--headless`) non si fotografa niente e le richieste restano
@@ -37,7 +36,7 @@ const BIG_SIZE := Vector2i(512, 716)
 const SMALL_SIZE := Vector2i(128, 178)
 ## Fotogrammi tra una carta e l'altra (§12.4): la preparazione non si sente.
 const FRAMES_PER_CARD := 2
-## Le facce semplificate grandi si tengono a metà risoluzione: durano poco, e sono 36.
+## Le facce semplificate grandi si tengono a metà risoluzione: durano poco.
 const PLACEHOLDER_SIZE := Vector2i(256, 358)
 
 ## La pila delle carte piccole: lo strato di una carta lo dà `small_layer(card)`. Ha subito
@@ -118,9 +117,8 @@ func big_texture(card: Card) -> Texture2D:
 	if texture != null:
 		return texture
 	_cache.request(card, true)
-	var placeholder := CardArtCache.placeholder_layer(card.rarity(), card.card_set.style())
-	if placeholder < _placeholders.size():
-		return _placeholders[placeholder]
+	if card.rarity() < _placeholders.size():
+		return _placeholders[card.rarity()]
 	return null
 
 
@@ -131,7 +129,7 @@ func small_layer(card: Card) -> int:
 	if layer >= 0:
 		return layer
 	_cache.request(card, false)
-	return CardArtCache.placeholder_layer(card.rarity(), card.card_set.style())
+	return card.rarity()
 
 
 ## Il materiale delle bustine del set `card_set` (§7.2), lo stesso per tutte: la confezione
@@ -304,25 +302,24 @@ func _finish_flights() -> void:
 		return
 
 
-## Le facce semplificate delle 6 rarità in ognuno dei 6 stili, grandi e nei primi strati
-## delle piccole: sono le prime cose che si fotografano, all'avvio (il Classico per primo).
+## Le facce semplificate delle 6 rarità, grandi e nei primi strati delle piccole: sono le prime
+## cose che si fotografano, all'avvio.
 func _make_placeholders() -> void:
 	_shooting = true
 	_face.art = null
-	for style in CardSetData.Style.size():
-		for rarity in CardSetData.Rarity.size():
-			_face.show_placeholder(rarity, style)
-			_face_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
-			await RenderingServer.frame_post_draw
-			var image := _face_viewport.get_texture().get_image()
-			image.convert(Image.FORMAT_RGBA8)
-			var small := image.duplicate() as Image
-			small.resize(SMALL_SIZE.x, SMALL_SIZE.y, Image.INTERPOLATE_CUBIC)
-			small.generate_mipmaps()
-			small_cards.update_layer(small, CardArtCache.placeholder_layer(rarity, style))
-			image.resize(PLACEHOLDER_SIZE.x, PLACEHOLDER_SIZE.y, Image.INTERPOLATE_CUBIC)
-			image.generate_mipmaps()
-			_placeholders.append(ImageTexture.create_from_image(image))
+	for rarity in CardSetData.Rarity.size():
+		_face.show_placeholder(rarity)
+		_face_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await RenderingServer.frame_post_draw
+		var image := _face_viewport.get_texture().get_image()
+		image.convert(Image.FORMAT_RGBA8)
+		var small := image.duplicate() as Image
+		small.resize(SMALL_SIZE.x, SMALL_SIZE.y, Image.INTERPOLATE_CUBIC)
+		small.generate_mipmaps()
+		small_cards.update_layer(small, rarity)
+		image.resize(PLACEHOLDER_SIZE.x, PLACEHOLDER_SIZE.y, Image.INTERPOLATE_CUBIC)
+		image.generate_mipmaps()
+		_placeholders.append(ImageTexture.create_from_image(image))
 	_shooting = false
 
 

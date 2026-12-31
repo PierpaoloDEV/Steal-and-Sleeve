@@ -2,7 +2,8 @@
 // carta, solo sull'illustrazione, così il colore della rarità resta leggibile. Sulle zone
 // scure il riflesso aggiunge luce, su quelle chiare le colora (sul bianco sommare luce non si
 // vedrebbe). `area` è la zona dell'illustrazione in UV (posizione, dimensione: la dà
-// CardFace.art_area); `fade` sfuma i riflessi verso il fondo della zona, per le Full art.
+// CardFace.art_area); `fade`, solo per le Full art, sfuma i riflessi verso il fondo della
+// zona e verso la colonna a sinistra con tipo, stelle, Attacco e Difesa.
 vec4 card_holo(vec4 base, vec2 uv, float holo, float tilt, float time, vec4 area, float fade) {
 	vec2 inside = (uv - area.xy) / area.zw;
 	if (holo < 0.5 || any(lessThan(inside, vec2(0.0))) || any(greaterThan(inside, vec2(1.0)))) {
@@ -14,7 +15,7 @@ vec4 card_holo(vec4 base, vec2 uv, float holo, float tilt, float time, vec4 area
 	vec2 cell = floor(uv * vec2(34.0, 48.0));
 	float h = fract(sin(dot(cell, vec2(12.99, 78.23))) * 43758.5);
 	float sparkle = step(0.93, h) * pow(0.5 + 0.5 * sin(time * 2.0 + h * 90.0 + tilt * 20.0), 6.0);
-	float keep = fade > 0.0 ? 1.0 - smoothstep(1.0 - fade, 1.0, inside.y) : 1.0;
+	float keep = fade > 0.0 ? (1.0 - smoothstep(1.0 - fade, 1.0, inside.y)) * smoothstep(0.2, 0.3, inside.x) : 1.0;
 	float lum = dot(base.rgb, vec3(0.3, 0.6, 0.1));
 	vec3 light = 1.0 - (1.0 - base.rgb) * (1.0 - rainbow * 0.55);
 	vec3 tint = base.rgb * mix(vec3(1.0), rainbow, 0.5);

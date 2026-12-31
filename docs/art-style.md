@@ -176,14 +176,17 @@ Effetti del prototipo (Forward+): **ombre morbide**, **SSAO**, **SSIL**, **bagli
 - **occhi e bocche** possono essere modelli o la faccia dipinta dallo shader dei personaggi (§2.1), con un'espressione fissa scelta dal seed;
 - **≤ 3.000 triangoli** per creatura, così la foto della carta resta nei tempi di §7.2 (20–45 ms).
 
-**Nuova direzione delle carte, "Scrigno" (con l'utente, 2026-12-28, #221):** la carta è un oggetto prezioso da collezione. Riferimenti Hearthstone e Magic, solo come ispirazione: niente cornici o simboli copiati. Si porta nel gioco con #224–#228; layout e regole nello SPEC §7.2.
+**Nuova direzione delle carte, "Figurina" (con l'utente, 2026-12-31, #228; prende il posto della "Scrigno" della #221):** la carta sembra una figurina stampata, disegnata a inchiostro. Layout e regole nello SPEC §7.2.
 
-- **cornici** disegnate in SVG con luce da in alto a sinistra, bordi smussati e profili di metallo: ferro, bronzo, argento, oro al salire della rarità;
-- **creatura** ritagliata, con contorno scuro sottile, colori più pieni del mondo e una luce di taglio del colore della rarità;
-- **sfondo** sfocato e virato verso il colore della rarità, così la creatura si stacca;
-- la **rarità si legge** da colore, stelle, materia della cornice e scena insieme, mai solo dal colore.
+- **illustrazione** disegnata: colori a tre toni, ombre virate al viola con tratteggio, contorno scuro più spesso sulla creatura e più fine sulla scena;
+- **scena a tema:** il mostro sta in un luogo del set e ci fa qualcosa, non è in posa su una pedana;
+- **cornice** piatta nello stesso tratto: linee scure un po' tremate, retino a puntini, niente metallo né sfumature;
+- **sagome diverse** tra loro prima dei dettagli; niente personaggi che ricordano quelli di altri film o giochi;
+- la **rarità si legge** da colore e stelle insieme, mai solo dal colore.
 
-Prototipo e immagini: `prototypes/card_direction/`.
+Le illustrazioni si preparano prima in Blender, quindi il limite dei 3.000 triangoli qui sopra vale solo per le creature montate nel gioco.
+
+Prototipo e immagini: `prototypes/card_creatures/`.
 
 Gli stili Fumetto, Pixel, Neon e Schizzo restano **filtri** sulla foto della creatura; il Museo cambia solo i materiali (marmo tinto, oro). Lo stile **Classico** diventa "cartoon a colori pieni" invece di "low-poly a colori piatti".
 
