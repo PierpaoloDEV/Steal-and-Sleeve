@@ -4,6 +4,7 @@ extends GdUnitTestSuite
 
 const CITY := "res://scenes/city/city.tscn"
 
+var _runner: GdUnitSceneRunner
 var _city: City
 var _player: Player
 var _board: AchievementsBoard
@@ -14,14 +15,16 @@ func before_test() -> void:
 	_run = Run.new_game(84)
 	_run.first_day = null
 	Game.start(_run)
-	var runner := scene_runner(CITY)
-	_city = runner.scene() as City
-	_player = runner.find_child("Player") as Player
+	_runner = scene_runner(CITY)
+	_city = _runner.scene() as City
+	_player = _runner.find_child("Player") as Player
 	_board = _city.your_shop.achievements_board
 	await _frames(3)
 
 
 func after_test() -> void:
+	for action: String in ["interact", "ui_cancel"]:
+		_runner.simulate_action_release(action)
 	Game.run = null
 
 
@@ -40,6 +43,60 @@ func test_it_opens_by_day_and_gives_the_player_back() -> void:
 	_board.close()
 	assert_bool(_player.locked).is_false()
 	assert_object(_player.get_viewport().get_camera_3d()).is_same(own)
+
+
+## In piedi davanti alla Lavagnetta, con lo sguardo sopra.
+func _aim_at_board() -> void:
+	var spot := _board.to_global(Vector3(0, 0, 1.2))
+	_player.global_position = Vector3(spot.x, _city.your_shop.global_position.y, spot.z)
+	_player.face(_board.global_position)
+	await _frames(3)
+
+
+func test_the_key_that_closes_it_does_not_open_it_again() -> void:
+	await _aim_at_board()
+	_runner.simulate_action_press("interact")
+	await _frames(3)
+	assert_bool(_board.is_open()).is_true()
+	_runner.simulate_action_release("interact")
+	await _frames(3)
+	# Tenuta premuta, la chiude e basta.
+	_runner.simulate_action_press("interact")
+	await _frames(10)
+	assert_bool(_board.is_open()).is_false()
+	_runner.simulate_action_release("interact")
+	await _frames(3)
+	assert_bool(_board.is_open()).is_false()
+	_runner.simulate_action_press("interact")
+	await _frames(3)
+	assert_bool(_board.is_open()).is_true()
+
+
+## Un tocco così breve che E è già su quando il giocatore torna a leggerla.
+func test_a_quick_tap_closes_it_and_it_stays_closed() -> void:
+	await _aim_at_board()
+	_board.open_for(_player)
+	await _frames(3)
+	_runner.simulate_action_press("interact")
+	_runner.simulate_action_release("interact")
+	await _frames(5)
+	assert_bool(_board.is_open()).is_false()
+	_runner.simulate_action_press("interact")
+	await _frames(3)
+	assert_bool(_board.is_open()).is_true()
+
+
+func test_esc_closes_it_and_the_next_press_opens_it() -> void:
+	await _aim_at_board()
+	_board.open_for(_player)
+	await _frames(3)
+	_runner.simulate_action_press("ui_cancel")
+	await _frames(3)
+	assert_bool(_board.is_open()).is_false()
+	assert_bool(_player.locked).is_false()
+	_runner.simulate_action_press("interact")
+	await _frames(3)
+	assert_bool(_board.is_open()).is_true()
 
 
 func test_an_unlock_is_announced_and_written_in_coloured_chalk() -> void:
