@@ -68,6 +68,23 @@ func test_interact_changes_the_cube() -> void:
 	assert_that(cube.color()).is_not_equal(before)
 
 
+## Un pannello chiuso con E ridà i comandi mentre il tasto è ancora giù (#268).
+func test_the_press_that_gives_the_controls_back_is_not_used_again() -> void:
+	var cube := _runner.find_child("Cube")
+	await _aim_at_cube()
+	_player.lock()
+	_runner.simulate_action_press("interact")
+	_player.unlock()
+	await _physics_frames(5)
+	assert_int(cube.uses).is_equal(0)
+	_runner.simulate_action_release("interact")
+	await _physics_frames(2)
+	_runner.simulate_action_press("interact")
+	await _physics_frames(2)
+	_runner.simulate_action_release("interact")
+	assert_int(cube.uses).is_equal(1)
+
+
 func test_interact_without_aim_does_nothing() -> void:
 	_runner.simulate_action_press("interact")
 	await _physics_frames(2)
