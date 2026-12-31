@@ -41,6 +41,16 @@ func _clerk() -> Clerk:
 	return _shop.clerks[0]
 
 
+## Aspetta che la mira legga lo stato di adesso. Il negozio si rimette in pari col Run a ogni fotogramma
+## disegnato, la mira lo rilegge al passo di fisica dopo: quindi prima i fotogrammi, poi i passi. Al
+## contrario, sul PC carico i passi cadono tutti prima del fotogramma e il foglietto resta quello vecchio.
+## Due per tipo, perché il segnale arriva prima che i nodi facciano il loro giro.
+func _settle_aim() -> void:
+	await _physics_frames(3)
+	await _runner.simulate_frames(2)
+	await _physics_frames(2)
+
+
 ## A `distance` metri dallo scaffale, con lo sguardo sulla bustina.
 func _aim_at(spot: int, distance := 1.0) -> void:
 	var pack := _shop.pack_body(spot).global_position + Vector3(0, Shop.PACK_SIZE.y / 2.0, 0)
@@ -48,8 +58,7 @@ func _aim_at(spot: int, distance := 1.0) -> void:
 	_player.rotation = Vector3.ZERO
 	var head := _player.get_node("Head") as Node3D
 	head.rotation.x = atan2(pack.y - Player.STAND_EYES, distance)
-	await _physics_frames(3)
-	await _runner.simulate_frames(2)
+	await _settle_aim()
 
 
 func _hold_interact(seconds: float) -> void:
@@ -80,8 +89,7 @@ func _aim_at_counter() -> void:
 	_player.rotation = Vector3(0, PI, 0)
 	var head := _player.get_node("Head") as Node3D
 	head.rotation.x = atan2(target.y - Player.STAND_EYES, 1.0)
-	await _physics_frames(3)
-	await _runner.simulate_frames(2)
+	await _settle_aim()
 
 
 # --- Mani veloci, Scarpe ---

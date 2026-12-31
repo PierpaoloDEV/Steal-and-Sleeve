@@ -50,14 +50,23 @@ func _frames(count: int) -> void:
 		await get_tree().physics_frame
 
 
+## Aspetta che la mira legga lo stato di adesso. Il negozio si rimette in pari col Run a ogni fotogramma
+## disegnato, la mira lo rilegge al passo di fisica dopo: quindi prima i fotogrammi, poi i passi. Al
+## contrario, sul PC carico i passi cadono tutti prima del fotogramma e il foglietto resta quello vecchio.
+## Due per tipo, perché il segnale arriva prima che i nodi facciano il loro giro.
+func _settle_aim() -> void:
+	await _frames(3)
+	await _runner.simulate_frames(2)
+	await _frames(2)
+
+
 ## Davanti a `target`, a `distance` metri verso `side`, con lo sguardo su di esso.
 func _look_at(target: Vector3, side: Vector3, distance := 1.0) -> void:
 	_player.global_position = Vector3(target.x, 0, target.z) + side * distance
 	_player.velocity = Vector3.ZERO
 	_player.rotation = Vector3(0, atan2(side.x, side.z), 0)
 	(_player.get_node("Head") as Node3D).rotation.x = atan2(target.y - Player.STAND_EYES, distance)
-	await _frames(3)
-	await _runner.simulate_frames(2)
+	await _settle_aim()
 
 
 func _hold(seconds: float) -> void:
