@@ -749,6 +749,17 @@ func show_top_card() -> bool:
 	return can_show_top_card() and show_card(bundle_in_order().top())
 
 
+## Riprende in mano la carta `card` esposta (§5.4): esce dagli espositori e va in cima al
+## mazzetto. False, senza cambiare niente, se non è più lì: un cliente può averla già comprata.
+func take_from_display(card: Card) -> bool:
+	if not can_fill_displays() or not your_shop.take_card(card):
+		return false
+	# In pari prima di prenderla: così l'ordine vede che il mazzetto è cresciuto.
+	bundle_in_order()
+	bundle.append(card)
+	return true
+
+
 ## "Riempi con le più care" (§5.4): le carte più care del mazzetto vanno negli espositori finché
 ## c'è posto. Restituisce quante ne sono andate; 0 se non si può.
 func fill_displays_with_priciest() -> int:

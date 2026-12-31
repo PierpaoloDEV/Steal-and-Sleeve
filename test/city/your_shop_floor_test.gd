@@ -342,6 +342,51 @@ func test_f_opens_the_panel_and_f_closes_it() -> void:
 	assert_int(_run.your_shop.cards.size()).is_equal(1)
 
 
+func _click(cell: Control) -> void:
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	cell.gui_input.emit(click)
+
+
+## A mani vuote e con gli espositori pieni F apre lo stesso, e un clic riprende la carta.
+func test_a_click_takes_a_card_back_from_the_full_displays() -> void:
+	await _load(1, _cards(40))
+	_run.fill_displays_with_priciest()
+	await _frames(1)
+	assert_array(_run.bundle).is_empty()
+	assert_bool(_use().enabled).is_true()
+	_use().interact(_player)
+	var panel := _floor.panel
+	assert_int(panel.displayed_shown().size()).is_equal(40)
+	var card := panel.displayed_shown()[3]
+	_click(panel._displayed_cells[3])
+	assert_array(_run.bundle).contains_exactly([card])
+	assert_array(panel.bundle_shown()).contains_exactly([card])
+	assert_int(panel.displayed_shown().size()).is_equal(39)
+	_click(panel._cells[0])
+	assert_array(_run.bundle).is_empty()
+	assert_int(panel.displayed_shown().size()).is_equal(40)
+	panel.close()
+
+
+## Un cliente compra mentre guardi: la carta sparisce dalla griglia e non si riprende più.
+func test_a_card_sold_while_the_panel_is_open_leaves_the_grid() -> void:
+	await _load(1, _cards(3))
+	_run.fill_displays_with_priciest()
+	_floor.open_for(_player)
+	var panel := _floor.panel
+	var sold := panel.displayed_shown()[0]
+	_run.your_shop.cards.erase(sold)
+	assert_bool(panel.take_back(sold)).is_false()
+	assert_array(_run.bundle).is_empty()
+	_run.your_shop.cards.pop_back()
+	await _frames(1)
+	assert_int(panel.displayed_shown().size()).is_equal(1)
+	assert_int(panel._displayed_cells.size()).is_equal(1)
+	panel.close()
+
+
 func test_the_panel_puts_deposit_packs_on_the_sealed_shelf() -> void:
 	await _load(3)
 	_run.deposit.append(Pack.new(CardSets.base_set(), 1))

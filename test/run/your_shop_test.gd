@@ -237,6 +237,41 @@ func test_by_hand_in_the_evening_cards_go_from_the_bundle_to_the_displays() -> v
 	assert_bool(run.show_card(card)).is_false()
 
 
+func test_a_card_on_display_comes_back_on_top_of_the_bundle() -> void:
+	var run := _evening()
+	run.bundle.append_array(_cards(4))
+	var card := run.bundle[1]
+	assert_bool(run.show_card(card)).is_true()
+	# Una carta entra e una esce senza che nessuno guardi il mazzetto in mezzo.
+	var other := run.bundle_in_order().top()
+	assert_bool(run.show_card(other)).is_true()
+	assert_bool(run.take_from_display(card)).is_true()
+	assert_array(run.your_shop.cards).contains_exactly([other])
+	assert_object(run.bundle_in_order().top()).is_same(card)
+	assert_int(run.bundle.size()).is_equal(3)
+	# Non è più lì: una seconda volta non ne crea un'altra.
+	assert_bool(run.take_from_display(card)).is_false()
+	assert_int(run.bundle.size()).is_equal(3)
+	var back := _through_json(run)
+	assert_int(back.bundle.size()).is_equal(3)
+	assert_int(back.your_shop.cards.size()).is_equal(1)
+
+
+func test_a_card_sold_to_a_customer_cannot_be_taken_back() -> void:
+	var run := _evening()
+	run.bundle.append_array(_cards(1))
+	var card := run.bundle[0]
+	run.show_card(card)
+	run.open_shop()
+	for i in DAY:
+		run.advance_tick()
+		if run.your_shop.cards.is_empty():
+			break
+	assert_array(run.your_shop.cards).is_empty()
+	assert_bool(run.take_from_display(card)).is_false()
+	assert_array(run.bundle).is_empty()
+
+
 func test_fill_with_the_priciest_takes_the_dearest_cards_first() -> void:
 	var run := _evening(1)
 	var card_set := CardSets.base_set()
