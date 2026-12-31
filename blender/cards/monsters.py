@@ -158,7 +158,7 @@ def monster(at=(0, 0, 0), h=3.4, w=2.4, shape="uovo", color="viola", spots=None,
     top, low = (rgb(c) for c in COLORS[color])
     belly_c, spot_c = rgb(belly) if belly else None, rgb(COLORS[spots][0]) if spots in COLORS else rgb(spots) if spots else None
     k.LID[0], k.LID[1] = top * 0.92, low
-    m = k.skin("pelle", coat=0.0 if coat == "pelo" else 0.45)
+    m = k.skin("pelle", coat=0.0 if coat == "pelo" else 0.45, line=COLORS[color][0] if color in COLORS else color)
     balls, face = shapes(shape, at, w, d, h, lean)
     tubes, cuts = [], []
     for hand in hands:
@@ -250,17 +250,17 @@ def monster(at=(0, 0, 0), h=3.4, w=2.4, shape="uovo", color="viola", spots=None,
         if kind == "corna":
             for s in (-1, 1):
                 p = face.top(s * 0.6, -0.12)
-                tube("corno", [(*p, 0.19 * size), (*(p + V((s * 0.3, -0.05, 0.3)) * size), 0.14 * size), (*(p + V((s * 0.26, -0.1, 0.72)) * size), 0.02)], flat(CREAM, coat=0.4))
+                tube("corno", [(*p, 0.19 * size), (*(p + V((s * 0.3, -0.05, 0.3)) * size), 0.14 * size), (*(p + V((s * 0.26, -0.1, 0.72)) * size), 0.02)], flat(k.trim(CREAM), coat=0.4))
         elif kind == "corno":
             p = face.top(0.0, -0.1)
-            tube("corno", [(*p, 0.2 * size), (*(p + V((0.03, -0.15, 0.42)) * size), 0.12 * size), (*(p + V((0.0, -0.32, 0.85)) * size), 0.02)], flat(CREAM, coat=0.4))
+            tube("corno", [(*p, 0.2 * size), (*(p + V((0.03, -0.15, 0.42)) * size), 0.12 * size), (*(p + V((0.0, -0.32, 0.85)) * size), 0.02)], flat(k.trim(CREAM), coat=0.4))
         elif kind == "antenne":
             for s in (-1, 1):
                 p = face.top(s * 0.4, -0.08)
                 q = p + V((s * 0.38, -0.1, 0.72)) * size
                 o = tube("antenna", [(*p, 0.075 * size), (*(p + V((s * 0.08, 0, 0.42)) * size), 0.06 * size), (*q, 0.05 * size)], m)
                 k.paint(o.data, lambda p, n: top)
-                ball("pallina", q, 0.17 * size, flat(COLORS[spots][0] if spots in COLORS else "ffd23a", coat=0.7))
+                ball("pallina", q, 0.17 * size, flat(k.trim(COLORS[spots][0] if spots in COLORS else "ffd23a"), coat=0.7))
         elif kind == "orecchie":
             for s in (-1, 1):
                 p = face.c + V((s * r.x * 0.86, 0, r.z * 0.42))
@@ -270,7 +270,7 @@ def monster(at=(0, 0, 0), h=3.4, w=2.4, shape="uovo", color="viola", spots=None,
             for i in range(-3, 4):
                 p = face.top(i * 0.24, -0.1)
                 t = V((i * 0.24, 0, 1)).normalized()
-                tube("spina", [(*p, 0.16 * size), (*(p + t * 0.26 * size), 0.09 * size), (*(p + t * 0.52 * size), 0.01)], flat(COLORS[spots][0] if spots in COLORS else CREAM, coat=0.3))
+                tube("spina", [(*p, 0.16 * size), (*(p + t * 0.26 * size), 0.09 * size), (*(p + t * 0.52 * size), 0.01)], flat(k.trim(COLORS[spots][0] if spots in COLORS else CREAM), coat=0.3))
         elif kind == "ciuffo":
             rows = []
             for i in range(-4, 5):

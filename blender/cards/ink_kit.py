@@ -3,14 +3,35 @@
 Le creature guardano verso -Y, Z in alto. I materiali sono a tre toni con tratteggio nelle ombre; le
 linee a inchiostro le fa Freestyle (`shoot`).
 """
+import colorsys
 import math
 import os
+import sys
 
 import bmesh
 import bpy
 from mathutils import Euler, Matrix
 from mathutils import Vector as V
 from mathutils.bvhtree import BVHTree
+
+from styles import STYLES
+
+# la variante in uso (`styles.py`), scelta da `draw_cards`; il pixel e il bagliore del neon li fa `finish.py`
+STYLE = "classico"
+GOLD = "f0b83a"
+SIZE = (680, 951)
+
+
+def trim(color):
+    """Il colore di corna, spine e accessori: d'oro sulle statue di marmo."""
+    return GOLD if STYLE == "marmo" else color
+
+
+def neon(color):
+    """Lo stesso colore, acceso come un tubo al neon."""
+    h, s, _ = colorsys.rgb_to_hsv(*(int(color[i:i + 2], 16) / 255 for i in (0, 2, 4)))
+    return (*rgb("%02x%02x%02x" % tuple(round(c * 255) for c in colorsys.hsv_to_rgb(h, min(1, s * 1.2) if s > 0.15 else 0.12, 1))), 1)
+
 
 def rgb(h):
     """Esadecimale sRGB -> colore lineare."""
@@ -28,9 +49,11 @@ def step(a, b, x):
     return t * t * (3 - 2 * t)
 
 
-def toon(name, color=None, glow=0.0, shine=0.0, image=None):
-    """Materiale da disegno: luce a tre gradini, ombra virata al viola, tratteggio nelle ombre."""
+def toon(name, color=None, glow=0.0, shine=0.0, image=None, line=None):
+    """Materiale da disegno: luce a tre gradini, ombra virata al viola, tratteggio nelle ombre.
+    Ogni variante cambia le ombre o la tinta. line: il colore dei contorni al neon."""
     m = bpy.data.materials.new("MAT_" + name)
+    m.line_color = neon(line or color or "ff4fd8")
     m.use_nodes = True
     t = m.node_tree
     t.nodes.clear()
@@ -52,13 +75,6 @@ def toon(name, color=None, glow=0.0, shine=0.0, image=None):
         a = node("RGB")
         a.outputs[0].default_value = (*rgb(color), 1)
         base = a.outputs[0]
-    out = node("OutputMaterial")
-    em = node("Emission")
-    t.links.new(em.outputs[0], out.inputs[0])
-    if glow:
-        t.links.new(base, em.inputs[0])
-        em.inputs[1].default_value = 1.1
-        return m
 
     def ramp(source, stops):
         q = node("ValToRGB")
@@ -79,12 +95,53 @@ def toon(name, color=None, glow=0.0, shine=0.0, image=None):
             else:
                 t.links.new(v, sock)
         return q.outputs[2]
+    def screen(scale, rotation):
+        """Coordinate dello schermo, ruotate e scalate: i segni restano fermi sul foglio."""
+        q = node("Mapping")
+        q.inputs["Scale"].default_value = (SIZE[0] / SIZE[1], 1, 0)
+        t.links.new(co.outputs["Window"], q.inputs[0])
+        turn = node("Mapping")
+        turn.inputs["Rotation"].default_value = (0, 0, math.radians(rotation))
+        t.links.new(q.outputs[0], turn.inputs[0])
+        size = node("Mapping")
+        size.inputs["Scale"].default_value = (scale[0], scale[1], 0)
+        t.links.new(turn.outputs[0], size.inputs[0])
+        return size.outputs[0]
+
+    co = node("TexCoord")
+    painted = color is None and not image
+    if STYLE == "neon" and not glow:
+        # notte: restano accesi la creatura e i contorni
+        base = mixer(base, (0.02, 0.008, 0.07, 1), 0.45 if painted else 0.85)
+    elif STYLE == "marmo" and painted:
+        grey = node("HueSaturation")
+        grey.inputs["Saturation"].default_value = 0.8
+        t.links.new(base, grey.inputs["Color"])
+        base = mixer(grey.outputs[0], (*rgb("f6f0e4"), 1), 0.46)
+        vein = node("TexNoise")
+        vein.inputs["Scale"].default_value, vein.inputs["Detail"].default_value, vein.inputs["Distortion"].default_value = 0.9, 5.0, 1.6
+        t.links.new(co.outputs["Object"], vein.inputs["Vector"])
+        base = mixer(base, (*rgb("8d86a0"), 1), ramp(vein.outputs[0], [(0.0, 0.0), (0.485, 0.55), (0.5, 0.0), (0.6, 0.3), (0.608, 0.0)]))
+        shine = max(shine, 0.6)
+    elif STYLE == "matita":
+        # il pastello lascia vedere la carta tra un tratto e l'altro
+        grain = node("TexNoise")
+        grain.inputs["Scale"].default_value, grain.inputs["Detail"].default_value = 1.0, 3.0
+        t.links.new(screen((14, 210), -38), grain.inputs["Vector"])
+        base = mixer(base, (*rgb("fbfaf2"), 1), ramp(grain.outputs[0], [(0.0, 0.0), (0.45, 0.1), (0.54, 0.3), (0.62, 0.55)] if painted else [(0.0, 0.2), (0.45, 0.35), (0.54, 0.5), (0.62, 0.7)]))
+        shine = 0.0
+    out = node("OutputMaterial")
+    em = node("Emission")
+    t.links.new(em.outputs[0], out.inputs[0])
+    if glow:
+        t.links.new(base, em.inputs[0])
+        em.inputs[1].default_value = 1.0 if STYLE == "matita" else 1.1
+        return m
     d = node("BsdfDiffuse")
     d.inputs[0].default_value = (1, 1, 1, 1)
     s2 = node("ShaderToRGB")
     t.links.new(d.outputs[0], s2.inputs[0])
     # il bordo dell'ombra trema un po', come a pennello
-    co = node("TexCoord")
     no = node("TexNoise")
     no.inputs["Scale"].default_value = 5.0
     t.links.new(co.outputs["Object"], no.inputs["Vector"])
@@ -95,18 +152,32 @@ def toon(name, color=None, glow=0.0, shine=0.0, image=None):
     add = node("Math", operation="ADD")
     t.links.new(s2.outputs[0], add.inputs[0])
     t.links.new(wob.outputs[0], add.inputs[1])
-    tone = ramp(add.outputs[0], [(0.0, 0.0), (0.2, 0.5), (0.5, 1.0)])
-    dark = mixer(base, (0.34, 0.24, 0.5, 1), 1.0, "MULTIPLY")
-    col = mixer(dark, base, tone)
-    # tratteggio a inchiostro solo dove e scuro
-    wave = node("TexWave", bands_direction="DIAGONAL")
-    wave.inputs["Scale"].default_value = 26.0
-    wave.inputs["Distortion"].default_value = 1.2
-    t.links.new(co.outputs["Window"], wave.inputs["Vector"])
-    line = ramp(wave.outputs[0], [(0.0, 1.0), (0.24, 0.0)])
-    shadow = ramp(add.outputs[0], [(0.0, 0.5), (0.13, 0.0)])
-    hatch = mixer((0.0, 0.0, 0.0, 1), line, shadow, "MIX")
-    col = mixer(col, (0.018, 0.01, 0.03, 1), hatch)
+    dark = mixer(base, (0.55, 0.5, 0.68, 1) if STYLE == "matita" else (0.34, 0.24, 0.5, 1), 1.0, "MULTIPLY")
+    ink_color = (0.018, 0.01, 0.03, 1)
+    if STYLE == "fumetto":
+        # retino: puntini nella mezz'ombra, più scuri e più grossi nell'ombra piena
+        cell = node("VectorMath", operation="FRACTION")
+        t.links.new(screen((SIZE[1] / 13, SIZE[1] / 13), 45), cell.inputs[0])
+        far = node("VectorMath", operation="DISTANCE")
+        t.links.new(cell.outputs[0], far.inputs[0])
+        far.inputs[1].default_value = (0.5, 0.5, 0)
+        dot = node("Math", operation="LESS_THAN")
+        t.links.new(far.outputs["Value"], dot.inputs[0])
+        t.links.new(ramp(add.outputs[0], [(0.0, 0.3), (0.2, 0.36), (0.5, 0.0)]), dot.inputs[1])
+        deep = ramp(add.outputs[0], [(0.0, 0.0), (0.2, 1.0)])
+        col = mixer(mixer(dark, base, deep), mixer(mixer(dark, ink_color, 0.7), dark, deep), dot.outputs[0])
+    else:
+        tone = ramp(add.outputs[0], [(0.0, 0.0), (0.2, 0.5), (0.5, 1.0)])
+        col = mixer(dark, base, tone)
+        if STYLE in ("classico", "marmo", "matita"):
+            # tratteggio a inchiostro solo dove e scuro
+            wave = node("TexWave", bands_direction="DIAGONAL")
+            wave.inputs["Scale"].default_value = 26.0
+            wave.inputs["Distortion"].default_value = 1.2
+            t.links.new(co.outputs["Window"], wave.inputs["Vector"])
+            line_ = ramp(wave.outputs[0], [(0.0, 1.0), (0.24, 0.0)])
+            shadow = ramp(add.outputs[0], [(0.0, 0.5), (0.2, 0.3), (0.5, 0.0)] if STYLE == "matita" else [(0.0, 0.5), (0.13, 0.0)])
+            col = mixer(col, ink_color, mixer((0.0, 0.0, 0.0, 1), line_, shadow, "MIX"))
     if shine:
         g = node("BsdfGlossy")
         g.inputs["Roughness"].default_value = 0.22
@@ -128,9 +199,9 @@ def flat(color, coat=0.0, glow=0.0, **_):
     return _flat[key]
 
 
-def skin(name, coat=0.0):
-    """Pelle dipinta punto per punto (attributo Col)."""
-    return toon(name, shine=coat)
+def skin(name, coat=0.0, line=None):
+    """Pelle dipinta punto per punto (attributo Col). line: il suo colore nei contorni al neon."""
+    return toon(name, shine=coat, line=line)
 
 
 def link(name, mesh, mat=None):
@@ -430,7 +501,7 @@ def ink(creature):
     s.collection.children.link(col)
     for o in creature:
         col.objects.link(o)
-    k = s.render.resolution_x / 1024
+    k = s.render.resolution_x / 1024 * {"fumetto": 1.4, "pixel": 1.7, "neon": 1.15, "matita": 0.8}.get(STYLE, 1.0)
     for name, width, inside in (("creatura", 4.6, True), ("scena", 2.4, False)):
         ls = f.linesets.new(name)
         ls.select_silhouette = ls.select_border = ls.select_crease = True
@@ -449,6 +520,13 @@ def ink(creature):
         g = st.geometry_modifiers.new("mano", "PERLIN_NOISE_1D")
         g.frequency, g.amplitude = 8, 1.6 * k
         st.use_chaining = True
+        if STYLE == "neon":
+            glow = st.color_modifiers.new("neon", "MATERIAL")
+            glow.material_attribute = "LINE"
+        elif STYLE == "matita":
+            # due passate di matita che non combaciano
+            st.chaining, st.rounds = "SKETCHY", 2
+            st.color, st.alpha, g.amplitude = (0.06, 0.055, 0.08), 0.8, 4.0 * k
 
 
 def poster(name, at, width, rot=(0, 0, 0), parent=None, curl=0.0):
@@ -469,9 +547,6 @@ def poster(name, at, width, rot=(0, 0, 0), parent=None, curl=0.0):
     o = link("manifesto", smooth(mesh_of(bm)), mat)
     o.location, o.rotation_euler, o.parent = at, [math.radians(a) for a in rot], parent
     return o
-
-
-SIZE = (680, 951)
 
 
 def shoot(path, creature, eye_at, target, lens, sun=(0.45, 0.7, -0.7)):
@@ -513,3 +588,25 @@ def shoot(path, creature, eye_at, target, lens, sun=(0.45, 0.7, -0.7)):
     s.eevee.taa_render_samples = 4
     s.render.filepath = path + "_mask.png"
     bpy.ops.render.render(write_still=True)
+
+
+def draw_cards(code, cards):
+    """Disegna i numeri scritti dopo `--`: cartella, poi le carte. `cards` ha le funzioni `card_<n>`: quello
+    che creano prima di `yield` è lo sfondo, dopo è la creatura. CARD_STYLE prova un'altra variante."""
+    global STYLE
+    STYLE = os.environ.get("CARD_STYLE") or STYLES[code]
+    folder, *numbers = sys.argv[sys.argv.index("--") + 1:]
+    for number in map(int, numbers):
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        _flat.clear()
+        make = cards["card_%d" % number]()
+        next(make)
+        before = set(bpy.context.scene.objects)
+        shot = dict(eye_at=(-0.8, -11.5, 3.3), target=(0, 0, 2.9), lens=70)
+        try:
+            next(make)
+        except StopIteration as end:
+            shot.update(end.value)
+        creature = [o for o in bpy.context.scene.objects if o not in before and o.type != "EMPTY"]
+        shoot(os.path.join(os.path.abspath(folder), "%03d" % number), creature, **shot)
+        print("FATTO", number)

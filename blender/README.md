@@ -30,17 +30,34 @@ Per modellare con Claude si usano le skill in `.claude/skills/`; quale per quale
 Le scene disegnate delle carte (SPEC §7.2) si fanno in `cards/` e finiscono in `assets/cards/`: non sono modelli del gioco, quindi qui i colori sono liberi e i materiali sotto non c'entrano.
 
 ```
-blender -b --factory-startup -P blender/cards/set_con.py -- <cartella> 51 97 113
-uv run --with pillow blender/cards/finish.py <cartella> assets/cards/set_con 51 97 113
+godot --headless --path . -s res://blender/cards/list_cards.gd -- VER                    # nomi, titoli e rarità
+uv run --no-project --with pillow blender/cards/make.py VER <cartella> 1-40 97           # disegna e fa i fogli
+uv run --no-project --with pillow blender/cards/make.py VER <cartella> 1-120 --save      # in assets/cards/set_ver
 ```
 
-I numeri sono quelli stampati sulle carte. Ci vogliono ~3 secondi a carta. I `.webp` nuovi vanno importati con compressione *Lossy* a 0,88, come `001.webp`.
+I numeri sono quelli stampati sulle carte. Ci vogliono ~3 secondi a carta. Dopo `--save` serve un `godot --headless --path . --import`.
 
 - `ink_kit.py`: materiali a tre toni con tratteggio, contorni Freestyle, forme, foto.
 - `monsters.py`: `monster(...)`, un mostro componibile (corpo, pelle, occhi, bocca, mani, corna, cappello), e i cinque accessori del set base. `with posed(at, rot, size)` gira e scala tutto quello che si crea dentro (profilo, a testa in giù, sdraiato, minuscolo); `legs="seduto"` lo mette seduto.
 - `posters/manifesti.svg`: cartelli, manifesti, bollette e zerbino, disegnati in Inkscape, uno per gruppo. Si ritoccano lì, poi `uv run --no-project blender/cards/posters/export.py <inkscape>` rifà i PNG e nelle scene si appendono con `ink_kit.poster("gatto", ...)`. **Niente parole**, solo figure: le carte sono le stesse in tutte le lingue.
 - `set_con.py`: i luoghi del set base e una funzione per carta. Quello che si crea prima di `yield` è lo sfondo, dopo è la creatura, che può uscire dalla cornice.
-- `finish.py`: scrive i `.webp` del gioco, con `_out` dalla Rara in su se qualcosa esce dalla finestra.
+- `props.py`: oggetti di scena buoni per ogni set (ombrello, palloncini, sedia, corona, zeta del sonno, lineette, note…).
+- `styles.py`: la **variante dell'inchiostro** di ogni set, dal suo livello: classico, fumetto (retino), pixel, neon, marmo, matita. La applicano da soli i materiali di `ink_kit.py` e `finish.py`: le scene si scrivono uguali. `CARD_STYLE=neon` davanti a un comando prova un'altra variante. Nei file dei set corna e accessori passano da `ink_kit.trim(colore)`, che sulle statue di marmo dà l'oro.
+- `finish.py`: scrive i `.webp` del gioco, con `_out` dalla Rara in su se qualcosa esce dalla finestra; aggiunge i pixel, il bagliore del neon e il foglio a quadretti.
+
+### Un set nuovo
+
+Un file `set_<sigla>.py` come `set_con.py`: una decina di luoghi, i corpi del tema e una funzione `card_<n>()` per ognuna delle 120 carte, che finisce con `k.draw_cards("<SIGLA>", globals())`. Il tema è il **nome del set**: chi ci sta è una verdura, un'auto, un elettrodomestico… non il mostro generico del condominio con un cappello. Ogni carta è una piccola scena buffa che segue il titolo; pose, forme, colori e inquadrature cambiano di continuo, e le 8 Segrete e Leggendarie (113-120) hanno una scena su misura.
+
+Errori già fatti, da non rifare:
+- la faccia si deve vedere: niente mani, cappelli o oggetti davanti a occhi e bocca; di profilo la mano dal lato della camera va in basso;
+- la finestra della carta taglia un po' i bordi dell'immagine: niente di importante a meno del 6% dal bordo;
+- gli oggetti tenuti in mano stanno più avanti della pancia (y circa -1,5; col pelo -2,3) e le mani li toccano davvero;
+- fogli, fette e bandiere vanno girati verso la camera, di taglio spariscono; una bocca disegnata non deve uscire dal corpo;
+- chi è sdraiato visto dall'alto vuole la camera alta (`eye_at=(-0.4, -8.8, 9.5)`) e lo spazio dietro la testa, sennò entra nel muro;
+- `ball(..., rot=)` vuole i gradi; un `tube` con `per=1` e angoli vivi si spezza: meglio un tubo per tratto;
+- al neon servono sfondi scuri; `glow=1` non prende ombre, va bene per cieli, luci e lineette;
+- niente parole né personaggi che ricordano film, giochi o marchi.
 
 Le carte 1, 83 e 119 vengono ancora dal prototipo, `prototypes/card_creatures/scenes.py`.
 
