@@ -9,9 +9,10 @@ uniform float holo = 0.0;
 uniform float tilt = 0.0;
 uniform vec4 area = vec4(0.203, 0.028, 0.758, 0.754);
 uniform float fade = 0.0;
+uniform vec3 badge = vec3(55.0, 436.0, 61.0);
 
 void fragment() {
-	vec4 b = card_holo(texture(tex, UV), UV, holo, tilt, TIME, area, fade);
+	vec4 b = card_holo(texture(tex, UV), UV, holo, tilt, TIME, area, fade, badge);
 	if (b.a < 0.5) {
 		discard;
 	}

@@ -32,6 +32,11 @@ const PHOTO_CENTER := Vector2(0.5, 0.61)
 const FULL_ART_HOLO_END := 0.78
 ## Il bordo scuro della carta, dove i riflessi non vanno.
 const FULL_ART_EDGE := Vector2(8, 8)
+## Il raggio della stella dell'Attacco: in una carta normale sporge sull'illustrazione, e i riflessi
+## dell'olografica le girano intorno.
+const ATTACK_RADIUS := 61.0
+const STATS_SPOT := Vector2(55, 436)
+const FULL_ART_STATS_SPOT := Vector2(55, 454)
 ## Titolo e numero sui colori chiari sono scuri, sugli altri bianchi.
 const INK := Color("1c1424")
 const LIGHT_LUMINANCE := 0.45
@@ -124,6 +129,8 @@ static func set_holo(material: ShaderMaterial, card: Card) -> void:
 	material.set_shader_parameter("holo", 1.0 if card.holo else 0.0)
 	material.set_shader_parameter("area", Vector4(area.position.x, area.position.y, area.size.x, area.size.y))
 	material.set_shader_parameter("fade", 0.12 if card.full_art else 0.0)
+	var stats := FULL_ART_STATS_SPOT if card.full_art else STATS_SPOT
+	material.set_shader_parameter("badge", Vector3(stats.x, stats.y, ATTACK_RADIUS))
 
 
 ## Colori, finestra e cornice: nelle Full art l'illustrazione copre tutta la carta (§7.2).

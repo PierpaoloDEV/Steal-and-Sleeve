@@ -4,8 +4,8 @@ extends Control
 ## Si lancia con la finestra (non headless):
 ##   godot --path . res://scenes/sandbox/card_gallery.tscn -- [--set=VER] [--shot=C:/tmp/carte.png] [--bench]
 ## `--set` sceglie il set (il set base se manca); `--shot` salva lo schermo quando tutte le
-## carte sono pronte e chiude; `--sheets=<cartella>` salva invece quattro fogli grandi (rarità,
-## varianti, una carta per ognuno degli 11 set e le loro bustine) e chiude; `--bench` fotografa tutte le 120
+## carte sono pronte e chiude; `--sheets=<cartella>` salva invece cinque fogli grandi (rarità,
+## varianti, Full art olografiche con ogni errore di stampa, una carta per ognuno degli 11 set e le loro bustine) e chiude; `--bench` fotografa tutte le 120
 ## carte del set, stampa il tempo medio per carta e chiude.
 
 const HOLO := preload("res://assets/shaders/card_holo.gdshader")
@@ -20,6 +20,8 @@ var _shot := ""
 var _set_id := CardSets.BASE_ID
 ## Una carta per ognuno degli 11 set della prima città, per il foglio dei set.
 var _set_cards: Array[Card] = []
+## Full art olografiche con ogni errore di stampa, per il foglio delle combinazioni.
+var _combo_cards: Array[Card] = []
 var _sheets := ""
 var _bench := false
 var _bench_cards: Array[Card] = []
@@ -84,6 +86,13 @@ func _ready() -> void:
 		CardArt.prepare(_bench_cards)
 		_bench_start = Time.get_ticks_msec()
 	elif not _sheets.is_empty():
+		for index in [113, 119]:
+			for misprint: int in Card.Misprint.values():
+				var card := Card.new(base, index)
+				card.full_art = true
+				card.holo = true
+				card.misprint = misprint
+				_combo_cards.append(card)
 		var sets := CardSets.all()
 		for i in sets.size():
 			# carte diverse, così si vedono accessori diversi
@@ -106,10 +115,10 @@ func _process(delta: float) -> void:
 		_big[i].texture = CardArt.big_texture(_cards[i])
 		(_big[i].material as ShaderMaterial).set_shader_parameter("tilt", tilt)
 	var base := _gallery_set()
-	for card in _set_cards:
+	for card in _set_cards + _combo_cards:
 		CardArt.big_texture(card)
 	var all_ready := _cards.all(func(c: Card) -> bool: return CardArt.is_ready(c)) \
-			and _set_cards.all(func(c: Card) -> bool: return CardArt.is_ready(c))
+			and (_set_cards + _combo_cards).all(func(c: Card) -> bool: return CardArt.is_ready(c))
 	for card in _set_cards:
 		CardArt.pack_material(card.card_set)
 		all_ready = all_ready and CardArt.is_pack_ready(card.card_set)
@@ -136,16 +145,18 @@ func _process(delta: float) -> void:
 		_save_sheets()
 
 
-## Salva in `--sheets=<cartella>` due fogli grandi, da guardare anche sul telefono: le 6
-## rarità e le varianti, con l'olografica ferma a metà inclinazione.
+## Salva in `--sheets=<cartella>` i fogli grandi, da guardare anche sul telefono: le 6
+## rarità, le varianti, i set e le combinazioni, con l'olografica ferma a metà inclinazione.
 func _save_sheets() -> void:
 	var dir := _sheets
 	_sheets = ""
 	var cards := _cards.duplicate()
 	cards.append_array(_set_cards)
+	cards.append_array(_combo_cards)
 	var groups := {"rarita": [0, 1, 2, 3, 4, 5], "varianti": [6, 7, 8, 9, 10, 11, 12, 13],
-			"set": range(_cards.size(), cards.size())}
-	var columns := {"rarita": 3, "varianti": 4, "set": 4}
+			"set": range(_cards.size(), _cards.size() + _set_cards.size()),
+			"combinazioni": range(_cards.size() + _set_cards.size(), cards.size())}
+	var columns := {"rarita": 3, "varianti": 4, "set": 4, "combinazioni": 4}
 	var cell := Vector2(CardFace.SIZE) * 0.75
 	var gap := 24.0
 	for sheet_name: String in groups:
