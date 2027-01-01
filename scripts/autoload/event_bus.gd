@@ -34,6 +34,9 @@ signal key_stolen(shop: int)
 ## Le vetrinette del negozio `shop` sono aperte; `picked` se col Grimaldello.
 @warning_ignore("unused_signal")
 signal cabinet_opened(shop: int, picked: bool)
+## Il passaggio della stanza segreta del negozio `shop` si sta aprendo.
+@warning_ignore("unused_signal")
+signal secret_opened(shop: int)
 ## Il giocatore è entrato nel negozio `shop` (l'HUD mostra i richiami di quel negozio).
 @warning_ignore("unused_signal")
 signal shop_entered(shop: int)

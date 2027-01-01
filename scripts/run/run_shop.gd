@@ -47,6 +47,11 @@ var old_set: CardSetData
 var cabinet_open := false
 ## Oggi qui è già stata lanciata una Granata risucchiatutto (§3.8 B): se ne lancia una al giorno.
 var grenaded := false
+## Il passaggio della sua stanza segreta è già stato trovato, e per sempre: la leva non si finge più
+## una bustina. Conta solo nei negozi che ne hanno una (`Run.has_secret_room`).
+var secret_found := false
+## Oggi il passaggio è aperto: si richiude da solo la mattina.
+var secret_open := false
 
 ## Quante volte gli scaffali sono cambiati: la scena si rimette in pari anche se una bustina va via e
 ## un'altra torna nello stesso momento. Non si salva.
@@ -292,6 +297,7 @@ func restock(p_stock_seed: int, p_old_set: CardSetData = null) -> void:
 	_table_cards.fill(1)
 	cabinet_open = false
 	grenaded = false
+	secret_open = false
 
 
 ## Il negozio sale al livello di `new_data` (§9.4): più grande, con più scaffali, e vende il
@@ -326,6 +332,8 @@ func to_dict() -> Dictionary:
 		"table_cards": "".join(Array(_table_cards).map(func(b: int) -> String: return str(b))),
 		"cabinet_open": cabinet_open,
 		"grenaded": grenaded,
+		"secret_found": secret_found,
+		"secret_open": secret_open,
 		"stock_seed": str(stock_seed),
 		"card_set": card_set.id if card_set != null else "",
 		"old_set": old_set.id if old_set != null else "",
@@ -379,6 +387,10 @@ static func from_reader(saved: SaveReader) -> RunShop:
 	# La Granata è arrivata dopo: nei salvataggi di prima non è stata lanciata.
 	if saved.optional("grenaded") != null:
 		shop.grenaded = saved.boolean("grenaded")
+	# Le stanze segrete sono arrivate dopo: nei salvataggi di prima sono ancora da trovare.
+	if saved.optional("secret_found") != null:
+		shop.secret_found = saved.boolean("secret_found")
+		shop.secret_open = saved.boolean("secret_open")
 	return shop
 
 
