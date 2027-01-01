@@ -100,6 +100,23 @@ func test_holo_lights_only_the_illustration() -> void:
 	assert_float(full.end.y).is_less(0.8)
 
 
+## La stella dell'Attacco sporge sull'illustrazione: lì i riflessi non devono arrivare (§7.2).
+func test_holo_goes_around_the_attack_star() -> void:
+	var face: CardFace = auto_free((load(FACE) as PackedScene).instantiate())
+	add_child(face)
+	for variants: Dictionary in [{}, {"full_art": true}]:
+		var card := _card(119, variants)
+		face.show_card(card)
+		var material := ShaderMaterial.new()
+		CardFace.set_holo(material, card)
+		var badge: Vector3 = material.get_shader_parameter("badge")
+		var star: Control = face.get_node("Stats/Attack/Shape")
+		var rect := Rect2((star.get_parent() as Node2D).position + (star.get_parent().get_parent() as Node2D).position
+				+ star.position, star.size)
+		assert_vector(Vector2(badge.x, badge.y)).is_equal_approx(rect.get_center(), Vector2.ONE * 0.5)
+		assert_float(badge.z).is_greater_equal(rect.size.x / 2.0)
+
+
 func test_the_cache_keeps_64_big_images_dropping_the_least_recent() -> void:
 	var cache := CardArtCache.new()
 	var texture := ImageTexture.new()

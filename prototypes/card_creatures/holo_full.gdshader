@@ -7,6 +7,6 @@ uniform float tilt = 0.0;
 
 void fragment() {
 	vec4 base = texture(TEXTURE, UV);
-	vec4 holo = card_holo(base, UV, 1.0, tilt, TIME, vec4(0.0, 0.0, 1.0, 0.78), 0.12);
+	vec4 holo = card_holo(base, UV, 1.0, tilt, TIME, vec4(0.0, 0.0, 1.0, 0.78), 0.12, vec3(0.0));
 	COLOR = mix(base, holo, smoothstep(0.2, 0.3, UV.x));
 }
