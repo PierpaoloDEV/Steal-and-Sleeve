@@ -7,7 +7,7 @@ on:
 jobs:
   gdunit4:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       GODOT_VERSION: 4.8-stable
     steps:
@@ -21,10 +21,11 @@ jobs:
 
       - name: Importa il progetto
         # Ogni tanto Godot va in crash mentre importa: si riparte da zero, fino a 3 volte.
+        # Con le 1.320 illustrazioni delle carte un tentativo può superare gli 80 secondi.
         run: |
           for tentativo in 1 2 3; do
             codice=0
-            timeout --kill-after=10 80 "$GODOT_BIN" --headless --path . --import || codice=$?
+            timeout --kill-after=10 240 "$GODOT_BIN" --headless --path . --import || codice=$?
             if [ "$codice" -eq 0 ]; then
               echo "Importazione riuscita al tentativo $tentativo."
               exit 0
