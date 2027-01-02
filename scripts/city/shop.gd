@@ -19,6 +19,7 @@ extends Node3D
 ## l'allarme e il commesso più vicino ti corre incontro. Il **Megastore** ha due piani: metà scaffali
 ## per piano, una griglia dei percorsi per piano e le scale in mezzo (`ShopData.stairs`).
 ## Dove gli scaffali lasciano posto ci sono i **tavoli** con chi si sfida a carte (§3.7, `GameTable`).
+## Cinque negozi per città hanno una **stanza segreta** dietro uno scaffale (§3.10, `SecretRoom`).
 ## L'aspetto sta nelle scene visive (§12.6): dentro e facciata indicate da `ShopData`, bancone,
 ## scaffale, bustina, specchio e targa delle Vecchie edizioni. Porta, posti delle bustine e del commesso si trovano coi loro
 ## `Marker3D`; qui restano solo le misure che servono alle regole (ingombri e disposizione). I mobili
@@ -128,6 +129,8 @@ var thieves: ShopThieves
 var radio: ShopRadio
 ## I tavoli con chi si sfida a carte (§3.7).
 var tables: Array[GameTable] = []
+## La stanza segreta (§3.10); null se questo negozio non ce l'ha.
+var secret: SecretRoom
 
 var _packs: Array[StaticBody3D] = []
 var _counter: StaticBody3D
@@ -204,11 +207,11 @@ func _process(delta: float) -> void:
 	radio.on = _player_inside
 
 
-## Se `point` (nel mondo) è dentro il negozio, tra i suoi muri.
+## Se `point` (nel mondo) è dentro il negozio, tra i suoi muri o nella sua stanza segreta.
 func contains(point: Vector3) -> bool:
 	var local := to_local(point)
 	var half := data.size / 2.0
-	return absf(local.x) < half.x and absf(local.z) < half.y
+	return (absf(local.x) < half.x and absf(local.z) < half.y) or (secret != null and secret.holds(local))
 
 
 ## L'allarme (§4.4): il commesso deve raggiungerti; se esci prima, finisce lì.
@@ -432,6 +435,8 @@ func _stairs_end(level: int) -> PackedVector3Array:
 func path(from: Vector3, to: Vector3) -> PackedVector3Array:
 	var a := to_local(from)
 	var b := to_local(to)
+	if secret != null and (secret.holds(a) or secret.holds(b)):
+		return _secret_path(from, to)
 	var points := PackedVector3Array()
 	var climbing := _on_stairs(a)
 	var to_stairs := _on_stairs(b)
@@ -454,6 +459,24 @@ func path(from: Vector3, to: Vector3) -> PackedVector3Array:
 		points = _floor_path(a, b, here)
 	for i in points.size():
 		points[i] = to_global(points[i])
+	return points
+
+
+## La strada che comincia o finisce nella stanza segreta: si passa dal varco.
+func _secret_path(from: Vector3, to: Vector3) -> PackedVector3Array:
+	var way := secret.way_in()
+	var outside := to_global(way[0])
+	var inside := to_global(way[1])
+	var points := PackedVector3Array()
+	if not secret.holds(to_local(from)):
+		points = path(from, outside)
+		points.append(inside)
+	elif not secret.holds(to_local(to)):
+		points.append(inside)
+		points.append(outside)
+		points.append_array(path(outside, to))
+		return points
+	points.append(Vector3(to.x, global_position.y, to.z))
 	return points
 
 
@@ -540,7 +563,7 @@ static func shelf_transforms(size: Vector2, count: int, entrance := ENTRANCE_DEP
 	var half := size / 2.0
 	var wall_gap := SHELF_DEPTH / 2.0 + 0.02
 
-	var back := floori((size.x - 2.0 * wall_gap) / SHELF_STEP)
+	var back := _back_count(size.x)
 	for i in back:
 		var x := (i - (back - 1) / 2.0) * SHELF_STEP
 		spots.append(Transform3D(Basis.IDENTITY, Vector3(x, 0, -half.y + wall_gap)))
@@ -574,6 +597,16 @@ static func shelf_transforms(size: Vector2, count: int, entrance := ENTRANCE_DEP
 	if spots.size() < count:
 		push_warning("Negozio %s: ci stanno %d scaffali, ne servono %d" % [size, spots.size(), count])
 	return spots.slice(0, count)
+
+
+## Quanti scaffali stanno lungo un muro di fondo largo `width`.
+static func _back_count(width: float) -> int:
+	return floori((width - 2.0 * (SHELF_DEPTH / 2.0 + 0.02)) / SHELF_STEP)
+
+
+## Quanti scaffali ha il muro di fondo del negozio `shop_data`, a terra: sono i primi di `shelves_of`.
+static func back_shelves(shop_data: ShopData) -> int:
+	return mini(_back_count(shop_data.size.x), shop_data.shelf_count())
 
 
 ## I centri degli scaffali di una fila larga al più `width`, col corridoio in mezzo se è lunga.
@@ -658,7 +691,8 @@ func _run_state() -> Array:
 			run.can_disguise(index), run.day, run.key_shop, run.boxes.size(), run.hands_used(),
 			run.shop_at(index).stock_seed,
 			run.has_to_pay(index), run.can_ask_box(index), boxes.state(),
-			run.shop_at(index).seat_packs(), run.shop_at(index).table_cards()]
+			run.shop_at(index).seat_packs(), run.shop_at(index).table_cards(),
+			secret.state() if secret != null else []]
 
 
 ## Se la porta va tenuta chiusa per te: cacciato (§4.2), o a negozi chiusi (§3.2). Chi è
@@ -735,6 +769,8 @@ func _sync() -> void:
 		pay.prompt_args = [MoneyText.text(run.held_price()), MoneyText.text(run.money)]
 
 	boxes.sync()
+	if secret != null:
+		secret.sync()
 	_sync_tables()
 	var disguise := _door.get_node("Panel/Disguise") as Interactable
 	disguise.enabled = run.can_disguise(index) and not _player_inside
@@ -906,7 +942,8 @@ func _build() -> void:
 	units.resize(placed.size())
 	var furniture: Array[Node3D] = []
 	furniture.resize(placed.size())
-	for unit in ShelfUnit.units_of(data):
+	var hiding := SecretRoom.shelf_for(data, run.secret_seed(index)) if run.has_secret_room(index) else -1
+	for unit in ShelfUnit.units_of(data, hiding):
 		var model: Node3D = unit.scene().instantiate()
 		model.transform = unit.transform
 		ShopLook.dress(model, data.level)
@@ -920,6 +957,11 @@ func _build() -> void:
 		var shelf := spot / ShopData.PACKS_PER_SHELF
 		var at := furniture[shelf].get_node(units[shelf].pack_spot(shelf, spot % ShopData.PACKS_PER_SHELF)) as Node3D
 		furniture[shelf].add_child(_pack(spot, at.transform))
+	if hiding >= 0:
+		secret = SecretRoom.new()
+		secret.name = "SecretRoom"
+		add_child(secret)
+		secret.setup(self, hiding, furniture[hiding])
 	for t in table_transforms(data):
 		var table := GameTable.new()
 		table.name = "GameTable%d" % tables.size()
@@ -1529,6 +1571,19 @@ func _show_pack(spot: int) -> void:
 	_pack_meshes[slot.x].set_instance_transform(slot.y, at)
 
 
+## Lo scaffale `shelf` si è spostato (il passaggio segreto): le sue bustine lo seguono.
+func shelf_moved(shelf: int) -> void:
+	var first := shelf * ShopData.PACKS_PER_SHELF
+	for spot in range(first, mini(first + ShopData.PACKS_PER_SHELF, _packs.size())):
+		_pack_at[spot] = _from_here(_packs[spot].get_node("Mesh") as Node3D)
+		_show_pack(spot)
+
+
+## L'interno del negozio (`ShopData.interior_scene`): muri, pavimento e luci.
+func interior() -> Node3D:
+	return _interior
+
+
 ## Dove sta `node` nello spazio del negozio.
 func _from_here(node: Node3D) -> Transform3D:
 	var t := Transform3D.IDENTITY
@@ -1541,10 +1596,11 @@ func _from_here(node: Node3D) -> Transform3D:
 
 ## Gli arredi (scaffali, bustine, bancone, specchi, commessi) vanno sullo strato 2: il sole non
 ## li usa per le ombre (stanno sotto il soffitto) e così non li ridisegna per ogni fascia d'ombra.
-## Pavimento, muri, soffitto e facciata restano sullo strato 1 e fanno ombra.
+## Pavimento, muri, soffitto e facciata restano sullo strato 1 e fanno ombra, e così la stanza segreta.
 func _mark_furniture() -> void:
 	for geometry: GeometryInstance3D in find_children("*", "GeometryInstance3D", true, false):
-		if not _interior.is_ancestor_of(geometry) and not _facade.is_ancestor_of(geometry):
+		if not _interior.is_ancestor_of(geometry) and not _facade.is_ancestor_of(geometry) \
+				and (secret == null or not secret.is_ancestor_of(geometry)):
 			geometry.layers = FURNITURE_LAYERS
 
 

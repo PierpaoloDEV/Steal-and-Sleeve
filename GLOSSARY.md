@@ -48,7 +48,7 @@ _Evita_: display, cassa, scatola
 
 **Vetrinetta**:
 Il mobile di vetro chiuso a chiave dove un **Negozio** tiene i **Box**; una volta aperta lo resta fino a sera.
-_Evita_: vetrina, teca, espositore (che è quello del **Tuo negozio**)
+_Evita_: vetrina, teca (che è quella della **Stanza segreta**), espositore (che è quello del **Tuo negozio**)
 
 **Chiave**:
 Quella che apre le **Vetrinette** di un **Negozio**; ogni mattina è nascosta in uno a caso dei suoi punti, e prenderla è un furto più lento.
@@ -137,6 +137,18 @@ _Evita_: cestone, offerte, usato
 **Tavolo dei giocatori**:
 Il tavolo nei **Negozi** con quattro persone che si sfidano a carte in due duelli, uno contro uno; ognuna ha una **Bustina** da sfilare, in tasca o sul tavolo, e a volte una carta rara in campo.
 _Evita_: tavolo da gioco, clienti (che sono quelli del tuo negozio)
+
+**Stanza segreta**:
+La stanza nascosta dietro uno scaffale di 5 **Negozi** per città, con una **Teca** al centro; il gioco non la segnala mai.
+_Evita_: caveau, retrobottega, passaggio (che è solo il varco)
+
+**Teca**:
+La scatola di vetro al centro di una **Stanza segreta**.
+_Evita_: vetrinetta (che è quella dei **Box**), espositore
+
+**Leva**:
+La finta **Bustina** su uno scaffale che apre il passaggio di una **Stanza segreta**.
+_Evita_: pulsante, interruttore
 
 **Lotto**:
 Il posto lungo una via dove sta o starà un **Negozio**; ha una larghezza fissa e il **Negozio** cresce al suo interno.

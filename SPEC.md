@@ -469,6 +469,19 @@ Per strada c'è gente: circa **8 passanti** di giorno, sui marciapiedi della str
 - Bustina e carta prendono un posto in tasca, come quelle rubate ai tavoli: la carta dallo Scivolo va nel **vassoio**. Se non rientri in tempo le perdi. Vale anche per "Ruba una bustina" del Foglietto (§2.2).
 - **La sera** ce ne sono 3, con le tasche vuote: senza timer si potrebbe rubare all'infinito.
 
+### 3.10 Le stanze segrete
+In ogni città **5 negozi** nascondono una stanza dietro uno scaffale del muro di fondo (decisioni con l'utente, 2027-01-01, #289). Il gioco non ne parla mai: si scoprono guardando bene.
+
+- **Quali negozi:** sempre gli stessi per tutta la città, scelti dal seed della partita. Uno è tra i primi 2 negozi, gli altri uno per fascia: 3º–5º, 6º–8º, 9º–14º, 15º–20º. Così la prima si può trovare presto e le altre man mano che la città cresce.
+- **Da quando:** la stanza compare quando il negozio arriva al **livello 2** e **resta anche potenziandolo**: cambia solo lo scaffale che la nasconde. Non si perde niente. La Fiera non ne ha.
+- **La leva** è una bustina in mezzo alle altre, su uno dei due ripiani centrali. Ha lo stesso prompt ("[E] Ruba"), la stessa durata e a tasche piene non si tocca, come loro. Tenendo premuto non va in tasca: lo scaffale rientra nel muro, poi scorre di lato con le sue bustine.
+- **Gli indizi:** graffi sul pavimento e luce sotto lo scaffale; è sempre uno scaffale piccolo; su un ripiano ci sono 3 bustine invece di 2; Aspiratore, Granata e Banda portano via tutto tranne quella; il Radar non ne dice niente.
+- **È un furto** (§4): se ti vedono prendi un richiamo e il passaggio resta chiuso.
+- **Resta aperto fino alla mattina dopo**, poi si richiude. Da quando l'hai trovato la leva dice **"[E] Apri il passaggio"** e funziona anche a tasche piene.
+- **Dentro** sei ancora nel negozio: chi sorveglia ti vede dal varco, ti può raggiungere e portare fuori. Se il negozio chiude con te dentro, il passaggio resta aperto ed esci come sempre.
+- **La stanza** è piccola (2,9 × 1,5 m, quanto lascia libero il lotto del Megastore), con al centro una **teca**. Per ora il contenuto è provvisorio: la Leggendaria unica arriva con la #290, l'aspetto definitivo e i suoni con la #294.
+- **Salvataggio:** per ogni negozio, se il passaggio è stato trovato e se oggi è aperto. Nei salvataggi di prima le stanze ci sono, tutte da trovare.
+
 ## 4. Stealth: commessi, controllori, telecamere
 
 ### 4.1 Coni visivi
@@ -2097,6 +2110,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `city/visual/cabinet.tscn` | la vetrinetta chiusa a chiave dei box (§3.6), con l'ingombro di uno scaffale | `Door`, `Door/Lock`, `BoxSpot0`…`BoxSpot3` |
 | `city/visual/box.tscn` | un box da 12 bustine, nella vetrinetta e in mano. `box.tres` è salvata nelle misure della bustina, così la confezione del set ci cade giusta, e la scala di `Mesh` la riporta alle sue | `Mesh`; sotto, `Trim` la fascia col bollino e `Trim/Count` la scritta «×12» |
 | `city/visual/key.tscn` | la chiave della vetrinetta | `Mesh` |
+| `city/visual/secret_room.tscn` | la stanza segreta (§3.10): pavimento, muri, teca, luce e gli indizi davanti allo scaffale; il varco nel muro lo taglia `SecretRoom` | `Room` (`Lamp`, `Case`), `Clues` (`Leak`) |
 | `city/visual/key_spot_*.tscn` | i nascondigli della chiave: cassa, giacca, vaso, cassetto, zerbino | `KeySpot` |
 | `home/visual/chute.tscn` | lo Scivolo con la sua collisione | — |
 | `home/visual/sign.tscn` | il Cartello APERTO/CHIUSO, con le due facce ai lati della vetrina | `Inside`, `Outside` (le scritte che cambia il codice) |
@@ -2208,6 +2222,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Moltiplicatori dei set per livello del negozio (§7.1) e curva di bilanciamento verso la villa (§8.1).
 - Sbustatori comprati una volta, tutti uguali, con la loro scrivania, nessuno stipendio; scala di velocità poi bracci meccanici (§6.5, §9.6).
 - Passanti in strada, 1 su 4 con una bustina o una carta che sporge: si sfila da dietro mentre camminano, nessuno ti becca, la sera hanno le tasche vuote (§3.9).
+- Stanze segrete: 5 negozi per città scelti a caso, uno tra i primi 2; dal livello 2 e restano potenziando. Si aprono con una leva camuffata da bustina; se ti vedono vale come un furto e il passaggio resta chiuso (§3.10).
 - 3 richiami per qualunque negozio, in tutto e non per commesso; anche il controllore ne dà 1 alla volta (§4.3).
 - Nessuna confisca: chi ti prende non ti toglie mai le bustine in tasca o nel sacco; torna sullo scaffale solo l'oggetto rubato che hai in mano, box compreso (§4.3).
 - Controllore: guarda sempre, giro fisso per la giornata. Telecamere: fanno scattare l'allarme e il commesso ti insegue; se ti raggiunge è 1 richiamo, se esci prima niente (§4.4).

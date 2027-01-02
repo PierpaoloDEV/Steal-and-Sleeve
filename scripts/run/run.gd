@@ -15,6 +15,11 @@ const FAIR := 1000
 ## Le due traverse (§3.1), nell'ordine in cui si aprono, e il retrobottega che apre ognuna.
 enum CrossStreets { COMICS, GALLERY }
 const CROSS_STREET_BACKROOMS: Array[int] = [5, 6]
+## Le stanze segrete (§3.10): una per fascia di negozi, nell'ordine in cui si aprono, così se ne trova
+## una subito e le altre man mano che la città cresce. Compaiono da questo livello.
+const SECRET_ROOM_BANDS: Array[Vector2i] = [Vector2i(0, 1), Vector2i(2, 4), Vector2i(5, 7), Vector2i(8, 13),
+		Vector2i(14, 19)]
+const SECRET_ROOM_FROM := 2
 
 ## Le fasi della giornata (§2): di giorno i negozi sono aperti e l'orologio corre; a tempo
 ## scaduto chiudono e hai `HOMECOMING_TICKS` per rientrare; la sera non ha timer.
@@ -1754,6 +1759,44 @@ func pick_lock(shop: int) -> bool:
 	if not can_pick_lock(shop):
 		return false
 	shop_at(shop).cabinet_open = true
+	return true
+
+
+# --- le stanze segrete (§3.10) ------------------------------------------------------------
+
+## I negozi con una stanza segreta: uno per ogni fascia di `SECRET_ROOM_BANDS`, a caso ma sempre gli
+## stessi in questa città. Anche quelli che non hai ancora aperto.
+func secret_shops() -> Array[int]:
+	var out: Array[int] = []
+	for band in SECRET_ROOM_BANDS:
+		var size := band.y - band.x + 1
+		out.append(band.x + posmod(hash([game_seed, city, "secret room", band.x]), size))
+	return out
+
+
+## Se il negozio `shop` ha una stanza segreta: compare dal livello 2 e resta anche potenziandolo.
+func has_secret_room(shop: int) -> bool:
+	return has_shop(shop) and shop_at(shop).level() >= SECRET_ROOM_FROM and secret_shops().has(shop)
+
+
+## Il numero da cui viene dove sta il passaggio nel negozio `shop`.
+func secret_seed(shop: int) -> int:
+	return hash([game_seed, city, "secret shelf", shop])
+
+
+## Se si può tirare adesso la leva del passaggio del negozio `shop`. Finché non l'hai trovata si
+## comporta come le bustine accanto: a tasche piene non si tocca, o si tradirebbe.
+func can_open_secret(shop: int) -> bool:
+	return has_secret_room(shop) and _open_for_you(shop) and hands_free() and not shop_at(shop).secret_open \
+			and (shop_at(shop).secret_found or not pockets_full())
+
+
+## Tirata la leva: il passaggio si apre fino a domattina ed è trovato per sempre. False se non si può.
+func open_secret(shop: int) -> bool:
+	if not can_open_secret(shop):
+		return false
+	shop_at(shop).secret_found = true
+	shop_at(shop).secret_open = true
 	return true
 
 

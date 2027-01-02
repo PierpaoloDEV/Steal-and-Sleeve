@@ -31,7 +31,8 @@ func pack_spot(shelf: int, pack: int) -> String:
 
 ## I mobili del negozio `data`: ogni fila di scaffali affiancati è fatta di mobili lunghi, coi piccoli
 ## ai capi per quelli che avanzano.
-static func units_of(data: ShopData) -> Array[ShelfUnit]:
+## Lo scaffale `alone` ha sempre un mobile piccolo tutto suo: è quello che copre il passaggio segreto.
+static func units_of(data: ShopData, alone := -1) -> Array[ShelfUnit]:
 	var placed := Shop.shelves_of(data)
 	@warning_ignore("integer_division")
 	var first_old := (data.packs - data.old_edition_packs()) / ShopData.PACKS_PER_SHELF
@@ -49,6 +50,11 @@ static func units_of(data: ShopData) -> Array[ShelfUnit]:
 		lane.sort_custom(func(a: int, b: int) -> bool: return along.call(a) < along.call(b))
 		var row: Array[int] = []
 		for i: int in lane:
+			if i == alone:
+				_split(row, placed, out)
+				row.clear()
+				_split([i] as Array[int], placed, out)
+				continue
 			if not row.is_empty() and along.call(i) - along.call(row.back()) > Shop.SHELF_STEP + GAP_MARGIN:
 				_split(row, placed, out)
 				row.clear()
