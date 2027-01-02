@@ -163,7 +163,7 @@ func test_variants_multiply_together() -> void:
 	assert_float(card.variant_multiplier()).is_equal(42.0)
 
 
-func test_a_card_saves_as_set_index_variants_copy_duplicated_paid() -> void:
+func test_a_card_saves_as_set_index_variants_copy_duplicated_paid_stamp() -> void:
 	var card := Card.new(_base(), 37)
 	card.holo = true
 	card.misprint = Card.Misprint.STATS
@@ -171,7 +171,7 @@ func test_a_card_saves_as_set_index_variants_copy_duplicated_paid() -> void:
 	card.paid = true
 	var saved := card.to_dict()
 	assert_array(saved.keys()).contains_exactly_in_any_order(
-			["set", "index", "holo", "full_art", "misprint", "copy", "duplicated", "paid"])
+			["set", "index", "holo", "full_art", "misprint", "copy", "duplicated", "paid", "stamp"])
 	var data := SaveReader.new(JSON.parse_string(JSON.stringify(saved)))
 	var back := Card.from_reader(data)
 	assert_bool(data.broken).is_false()

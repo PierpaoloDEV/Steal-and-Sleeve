@@ -162,6 +162,10 @@ _Evita_: bisca, sala giochi, asta illegale (che è un'altra cosa)
 La frase che apre la porta del **Casinò**, scritta su un biglietto in una **Stanza segreta**.
 _Evita_: password, codice
 
+**Timbro dorato**:
+Il sigillo d'oro su una **Carta** vinta al **Casinò**, che ne moltiplica il valore; non è una **Variante**.
+_Evita_: bonus, moltiplicatore, "COPIA" (che è il timbro rosso delle **Copie**)
+
 **Lotto**:
 Il posto lungo una via dove sta o starà un **Negozio**; ha una larghezza fissa e il **Negozio** cresce al suo interno.
 _Evita_: slot, terreno, parcella

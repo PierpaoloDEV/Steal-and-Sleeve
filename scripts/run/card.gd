@@ -33,6 +33,8 @@ var is_copy := false
 var duplicated := false
 ## Viene da una bustina pagata al bancone (§3.5).
 var paid := false
+## Il timbro dorato del casinò (§3.11): per quanto moltiplica il valore; 1 se non c'è. Le copie non l'hanno mai.
+var stamp := 1
 
 
 func _init(p_set: CardSetData = null, p_index := 0) -> void:
@@ -75,9 +77,11 @@ func printed_stats() -> Vector2i:
 
 
 ## Quale immagine le serve: le olografiche usano quella della carta normale (l'olografica è un
-## effetto di chi la mostra); Full art, errori di stampa e copie, col timbro "COPIA", no.
+## effetto di chi la mostra); Full art, errori di stampa, copie, col timbro "COPIA", e timbri dorati no.
 func art_key() -> String:
 	var key := "%s:%d:%d:%d" % [card_set.id, index, int(full_art), misprint]
+	if stamp > 1:
+		key += ":x%d" % stamp
 	return key + ":copy" if is_copy else key
 
 
@@ -94,7 +98,7 @@ func can_be_copied() -> bool:
 
 ## La copia del Duplicatore (§6.8): stessa carta, col timbro "COPIA", che non si duplica più. Le
 ## varianti diventano normali, salvo olografica e Full art con l'Inchiostro olografico
-## (`keep_variants`); il segno "comprata" passa alla copia (§3.5).
+## (`keep_variants`); il segno "comprata" passa alla copia (§3.5), il timbro dorato mai (§3.11).
 func photocopy(keep_variants: bool) -> Card:
 	var copy := Card.new(card_set, index)
 	copy.is_copy = true
@@ -104,6 +108,19 @@ func photocopy(keep_variants: bool) -> Card:
 		copy.holo = holo
 		copy.full_art = full_art
 	return copy
+
+
+## La stessa carta col timbro dorato `p_stamp` (§3.11). È un oggetto nuovo: chi si ricorda il prezzo di
+## quella di prima non si confonde.
+func with_stamp(p_stamp: int) -> Card:
+	var out := Card.new(card_set, index)
+	out.holo = holo
+	out.full_art = full_art
+	out.misprint = misprint
+	out.duplicated = duplicated
+	out.paid = paid
+	out.stamp = p_stamp
+	return out
 
 
 ## Il moltiplicatore di tutte le sue varianti insieme (una Leggendaria Full art olografica
@@ -121,7 +138,7 @@ func variant_multiplier() -> float:
 func same_as(other: Card) -> bool:
 	return other.card_set == card_set and other.index == index and other.holo == holo \
 			and other.full_art == full_art and other.misprint == misprint \
-			and other.is_copy == is_copy
+			and other.is_copy == is_copy and other.stamp == stamp
 
 
 func to_dict() -> Dictionary:
@@ -134,6 +151,7 @@ func to_dict() -> Dictionary:
 		"copy": is_copy,
 		"duplicated": duplicated,
 		"paid": paid,
+		"stamp": stamp,
 	}
 
 
@@ -147,6 +165,9 @@ static func from_reader(data: SaveReader) -> Card:
 	card.is_copy = data.boolean("copy")
 	card.duplicated = data.boolean("duplicated")
 	card.paid = data.boolean("paid")
+	# Il timbro è arrivato col casinò: le carte salvate prima non l'hanno.
+	if data.optional("stamp") != null:
+		card.stamp = 1 if card.is_copy else clampi(data.integer("stamp"), 1, Balance.shared().stamp_cap)
 	if card.card_set == null:
 		data.fail()
 		card.card_set = CardSets.base_set()

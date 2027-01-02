@@ -214,6 +214,22 @@ CASINO_KNOCK,Bussa,Knock,Llamar a la puerta,Frapper,Anklopfen,Bater na porta
 CASINO_ASK,Parola d'ordine?,Password?,¿Contraseña?,Mot de passe ?,Passwort?,Senha?
 CASINO_WELCOME,Prego. Giù per le scale.,Come in. Down the stairs.,Adelante. Baja las escaleras.,Entrez. En bas de l'escalier.,Herein. Die Treppe runter.,Entre. Desça a escada.
 CASINO_GO_AWAY,Allora hai sbagliato porta.,Then you've got the wrong door.,Entonces te has equivocado de puerta.,"Alors, vous vous trompez de porte.",Dann ist das die falsche Tür.,Então você errou de porta.
+GOLD_STAMP,timbro dorato ×%d,gold stamp ×%d,sello dorado ×%d,tampon doré ×%d,Goldstempel ×%d,carimbo dourado ×%d
+ROULETTE_TITLE,Roulette,Roulette,Ruleta,Roulette,Roulette,Roleta
+ROULETTE_PLAY,Gioca alla roulette,Play roulette,Jugar a la ruleta,Jouer à la roulette,Roulette spielen,Jogar na roleta
+ROULETTE_SPIN,Punta e gira,Bet and spin,Apostar y girar,Miser et lancer,Setzen und drehen,Apostar e girar
+ROULETTE_RED,Rosso,Red,Rojo,Rouge,Rot,Vermelho
+ROULETTE_BLACK,Nero,Black,Negro,Noir,Schwarz,Preto
+ROULETTE_EVEN,Pari,Even,Par,Pair,Gerade,Par
+ROULETTE_ODD,Dispari,Odd,Impar,Impair,Ungerade,Ímpar
+ROULETTE_ODDS,Vince con %d numeri su %d,Wins on %d of %d numbers,Gana con %d de %d números,Gagne avec %d numéros sur %d,Gewinnt bei %d von %d Zahlen,Ganha com %d de %d números
+ROULETTE_PRIZE,"Se vinci, timbro ×%d: la carta vale %s. Se perdi, non la rivedi.","Win and it's stamped ×%d: the card is worth %s. Lose and it's gone.","Si ganas, sello ×%d: la carta vale %s. Si pierdes, no la vuelves a ver.","Gagné : tampon ×%d, la carte vaut %s. Perdu : tu ne la revois plus.","Gewonnen: Stempel ×%d, die Karte ist %s wert. Verloren: Sie ist weg.","Se ganhar, carimbo ×%d: a carta vale %s. Se perder, já era."
+ROULETTE_CAPPED,Oltre ×%d il timbro non va.,The stamp stops at ×%d.,El sello no pasa de ×%d.,Le tampon s'arrête à ×%d.,Über ×%d geht der Stempel nicht.,O carimbo não passa de ×%d.
+ROULETTE_NO_CARDS,Non hai carte in mano.,You have no cards in hand.,No tienes cartas en la mano.,Tu n'as pas de cartes en main.,Du hast keine Karten auf der Hand.,Você não tem cartas na mão.
+ROULETTE_NO_COPIES,Le copie qui non le vogliono.,No copies accepted here.,Aquí no quieren copias.,"Ici, on n'accepte pas les copies.",Kopien nehmen die hier nicht.,Aqui não aceitam cópias.
+ROULETTE_STAMP_FULL,Ha già il timbro ×%d: di più non si può.,It already has the ×%d stamp: that's the maximum.,Ya tiene el sello ×%d: es el máximo.,Elle a déjà le tampon ×%d : c'est le maximum.,Sie hat schon den Stempel ×%d: mehr geht nicht.,Já tem o carimbo ×%d: é o máximo.
+ROULETTE_WON,Hai vinto: timbro ×%d,You won: ×%d stamp,Has ganado: sello ×%d,Gagné : tampon ×%d,Gewonnen: Stempel ×%d,Você ganhou: carimbo ×%d
+ROULETTE_LOST,"Persa. La carta resta qui.",Lost. The card stays here.,Has perdido. La carta se queda aquí.,Perdu. La carte reste ici.,Verloren. Die Karte bleibt hier.,Perdeu. A carta fica aqui.
 CASINO_SHUT,Di giorno qui non c'è nessuno.,There's nobody here by day.,De día aquí no hay nadie.,"Le jour, il n'y a personne ici.",Tagsüber ist hier niemand.,De dia não tem ninguém aqui.
 OPEN_SECRET,Apri il passaggio,Open the passage,Abrir el pasadizo,Ouvrir le passage,Geheimgang öffnen,Abrir a passagem
 OPEN_CABINET,Apri la vetrinetta,Open the display case,Abrir la vitrina,Ouvrir la vitrine,Vitrine öffnen,Abrir a vitrine

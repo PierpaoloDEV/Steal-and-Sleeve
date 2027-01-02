@@ -486,6 +486,34 @@ In ogni città **5 negozi** nascondono una stanza dietro uno scaffale del muro d
   - **Se ti cacciano da quel negozio o resti per strada di notte** con la carta ancora in tasca, torna nella sua teca. Quando è sul vassoio a casa è al sicuro.
 - **Salvataggio:** per ogni negozio, se il passaggio è stato trovato, se oggi è aperto e se la teca è vuota. Nei salvataggi di prima le stanze ci sono, tutte da trovare e con le teche piene.
 
+### 3.11 Il casinò nascosto
+Sotto la **Via delle fumetterie** c'è un casinò (decisioni con l'utente, 2027-01-02, #291). Come le stanze segrete, il gioco non ne parla mai: né minimappa, né tablet, né Foglietto.
+
+- **Dove:** in fondo alla via, dietro l'edicola di destra, si apre un **vicolo** largo 2 m. In fondo c'è una **porta senza insegna**; dietro, una scala scende al locale, sotto terra. Arriva quindi col retrobottega 5, da metà partita in poi.
+- **Quando:** **solo di sera**, quando si accende la luce sopra la porta. Di giorno si può bussare, ma rispondono solo che non c'è nessuno.
+- **Come si entra:** "[E] Bussa". Dallo **spioncino** due occhi chiedono la parola d'ordine: se la sai la dici da solo e la porta si apre, se no ti mandano via. Si può ribussare quanto si vuole, senza conseguenze.
+- **La parola d'ordine** è su un **biglietto** appeso in una delle **prime 3 stanze segrete** (§3.10), a caso ma sempre la stessa in quella città: quindi in uno dei primi 8 negozi. Dice anche dov'è la porta. Si legge con E, non è un furto, e resta appeso per chi se la dimentica.
+- **Trovata una volta vale per sempre**, anche dopo il cambio città.
+- **Il mazzetto** (§7.4) resta in mano: è quello che si punta. C'è il tavolo della roulette; il blackjack arriva con la #293.
+- **La porta resta aperta finché sei lì** e si richiude quando ti allontani: si bussa di nuovo. Scala e locale si disegnano solo a porta aperta, quindi dalla strada non costano niente.
+- **Salvataggio:** se hai letto la parola d'ordine. Nei salvataggi di prima è da trovare. Chi ha salvato dentro al locale ricomincia da lì, con la porta aperta.
+- L'aspetto definitivo, i suoni e la musica arrivano con la #294.
+
+**La roulette** (decisioni con l'utente, 2027-01-02, #292)
+- Si punta **una carta del mazzetto** alla volta, **mai soldi**. **E** sul tavolo apre il pannello: a sinistra la carta in cima al mazzetto (si cambia con la rotella o le frecce), a destra il panno. Sotto si legge con quanti numeri su 37 si vince e quanto varrebbe la carta. "Punta e gira" chiude il pannello, la carta va sul tavolo e la ruota gira per 6 secondi, mentre ci si può muovere.
+- È la **roulette europea vera**, con 37 numeri e un solo zero:
+
+| Puntata | Vince | Paga |
+|---|---|---|
+| Rosso/nero, pari/dispari, 1–18/19–36 | 48,6% | ×2 |
+| Dozzina, colonna | 32,4% | ×3 |
+| Numero secco (anche lo zero) | 2,7% | ×36 |
+
+- Con lo **zero** perdono tutte le altre puntate. In media il banco si tiene il **2,7%** di quanto si punta.
+- **Se perdi** la carta è persa per sempre. **Se vinci** torna in cima al mazzetto col **timbro dorato** (§7.2), e si può rigiocare.
+- **Non si puntano** le copie del Duplicatore e le carte col timbro già al massimo. Le Leggendarie uniche sì, a tuo rischio.
+- **Il gioco salva appena punti, prima che la ruota si fermi:** il numero è già deciso. Chiudere e riaprire fa rivedere lo stesso giro con lo stesso risultato; se comincia la giornata a ruota in moto, il giro finisce da solo.
+
 ## 4. Stealth: commessi, controllori, telecamere
 
 ### 4.1 Coni visivi
@@ -956,7 +984,7 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 **Regole per non rompere l'economia**
 - **Una copia non si può duplicare** e **ogni originale si duplica una sola volta** (dopo il primo passaggio riceve il segno "già fotocopiata"). Senza queste regole basterebbe mettere 10 duplicatori in fila per moltiplicare le carte all'infinito.
 - Le carte che non si possono duplicare (copie, originali già fotocopiati e Leggendarie uniche, §7.5) **passano e basta**: non serve filtrarle prima.
-- Le copie **non valgono per l'album**.
+- Le copie **non valgono per l'album**, non hanno il **timbro dorato** dell'originale e non si puntano al casinò (§3.11).
 - Le comprano tutti, grossista e clienti, al valore della copia.
 - Le copie vendute al grossista contano per la saturazione del mercato (§7.3): vendere 50 copie della stessa carta in un giorno ne abbassa il prezzo.
 
@@ -1119,9 +1147,12 @@ Colori provati con gli stili: i set si riconoscono in tutti e sei, anche se al M
   - **Full art ×3**, il **5%** delle **sole Segrete e Leggendarie** (~1 ogni 600 bustine). L'illustrazione copre tutta la carta, senza bordo colorato; la rarità si legge dalle stelle, più grandi e del colore della rarità. Se è anche olografica, i riflessi sfumano verso la colonna di stelle, Attacco e Difesa, per non cambiarne il colore.
   - **Errore di stampa**, **1 carta su 1.000** di qualunque rarità (~1 bustina su 200): un dato della carta è sbagliato, e più l'errore è vistoso più vale: **nome storpiato ×3**, **Attacco/Difesa assurdi ×5** (es. −7 e 9999), **illustrazione capovolta ×7**. Uno solo per carta, con la stessa probabilità: in media ×5. **Il gioco non lo segnala**: l'errore si vede sulla carta, anche nel mazzetto dell'Album, ma sta al giocatore accorgersene. L'unico posto dove è scritto è l'Album, dopo che ce l'hai messa (§7.4). Lo smistatore programmabile può riconoscerlo (§6.4).
 
+- **Timbro dorato** (solo dal casinò, §3.11): un sigillo d'oro nell'angolo in basso a destra dell'illustrazione, col suo moltiplicatore (×2, ×3, ×36…). Non è una variante: l'Album non lo chiede, ma se metti una carta timbrata resta visibile. Rivincendo i timbri si moltiplicano tra loro, fino a **×36** in tutto (`stamp_cap`). Le copie del Duplicatore non lo ereditano.
+
 ### 7.3 Prezzo di mercato
-`prezzo = valore_base_rarità × moltiplicatore_set × varianti × domanda × moltiplicatore_Notorietà × (qualità_copia se è una copia)`
+`prezzo = valore_base_rarità × moltiplicatore_set × varianti × timbro dorato × domanda × moltiplicatore_Notorietà × (qualità_copia se è una copia)`
 - **Moltiplicatore della Notorietà:** ×1 nella prima città, poi fino a ×12 (§9.8). Dopo il cambio città anche i prezzi nei negozi lo seguono.
+- **Timbro dorato:** ×1 se non c'è (§7.2). Conta dovunque si venda la carta: grossista, clienti, Riccone e asta illegale.
 - **Domanda**: ogni carta ha un andamento che oscilla giorno per giorno (±30%); **saturazione:** al grossista ogni carta uguale venduta nello stesso giorno (giornata più sera, §6.7) vale l'**1% in meno della prima**, fino a un minimo del **40%** (la 2ª vale il 99%, la 51ª il 50%). Quasi non si sente fino al retrobottega 5; a fine partita toglie circa il 20%. Le compere dei clienti non contano (incentiva lo smistamento e i clienti).
 - Il resoconto serale mostra le "carte in tendenza".
 
@@ -1245,6 +1276,7 @@ godot --headless --path . -s res://tools/balance_sim/balance_sim.gd -- tutti par
 | Espande di corsa | 128 (122–131) | ~22 |
 | **Compra invece di rubare** | 231 (201–235) | ~33,5 |
 
+- **Il casinò** (§3.11) non fa arrivare prima alla villa. Simulato col giocatore tipico che dal retrobottega 5 punta ogni sera le sue 20 carte più care, una volta ciascuna e 10 secondi l'una (6 partite; a metà classifica, tra parentesi la prima e l'ultima): senza casinò giorno 92 (88–96) e ~16 ore, sempre sul rosso giorno 91 (88–97) e ~17,5 ore, sempre su un numero giorno 93 (88–95) e ~18 ore. I giorni sono gli stessi, a parte la fortuna; le ore in più sono quelle passate al tavolo. Si rilancia con `-- tipico roulette azzardo partite=6 svelto`.
 - **Espandere di corsa** non è un trucco: si arriva presto al retrobottega 4 (giorno 21), poi ci si resta bloccati, e alla fine si va più piano.
 - **Senza automazione le scrivanie si fermano:** ognuna riempie le sue due cassette con 40 bustine e aspetta la sera. Dal retrobottega 4–5 sono i Nastri al veicolo con la Centralina a far crescere l'incasso, più degli sbustatori.
 - **Chi compra** comincia davvero quando ha il Carrello e la Parlantina al massimo (−30%, verso il giorno 13): prima il margine è così sottile che bastano pochi giorni sfortunati per restare al verde.
@@ -2133,10 +2165,11 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `city/visual/key.tscn` | la chiave della vetrinetta | `Mesh` |
 | `city/visual/secret_room.tscn` | la stanza segreta (§3.10): pavimento, muri, teca, luce e gli indizi davanti allo scaffale; il varco nel muro lo taglia `SecretRoom` | `Room` (`Lamp`, `Case`, `Note` il biglietto del casinò), `Clues` (`Leak`) |
 | `city/visual/casino.tscn` | il casinò nascosto (§3.11), con modelli provvisori: vicolo, porta con lo spioncino, scala e locale sotto terra; origine a terra al centro della porta, il vicolo va verso +Z | `Alley/Lit` la luce accesa quando è aperto; `Door` (il perno è sul cardine), `Door/Hatch`, `Door/Eyes`; `Bubble` la battuta; `Room` scala e locale, con `RouletteSpot` e `BlackjackSpot` dove vanno i tavoli e `Bouncer` |
+| `city/visual/roulette_table.tscn` | il tavolo della roulette (§3.11), con modelli provvisori; origine a terra al centro, chi gioca sta verso +Z; ruota e panno sono disegnati in `assets/textures/casino/` | `Body/Shape`, `Wheel/Numbers` la ruota, `Ball`, `CardSpot` dove va la carta puntata, `Result` il numero uscito |
 | `city/visual/key_spot_*.tscn` | i nascondigli della chiave: cassa, giacca, vaso, cassetto, zerbino | `KeySpot` |
 | `home/visual/chute.tscn` | lo Scivolo con la sua collisione | — |
 | `home/visual/sign.tscn` | il Cartello APERTO/CHIUSO, con le due facce ai lati della vetrina | `Inside`, `Outside` (le scritte che cambia il codice) |
-| `ui/visual/card_face.tscn` | la faccia della carta (512×716, script `CardFace`, impaginazione Figurina): fondo del colore della rarità, cornice uguale per tutti i set (`assets/textures/card/`), scritte, simbolo del tipo, stelle; la fotografa `CardArt` | `Window/Art` (l'illustrazione), `Window/ArtBlank`, `Frame` (`Line`, `Band`), `FullArtShade`, `Name`, `Type` (`Ring`, `Paper`, `Disc`, `Glyph0`…`Glyph5`), `Stats/Attack/Value`, `Stats/Defense/Value`, `Stars`, `BigStars` (Full art), `Number`, `Title`; `FullArtStatsSpot` (`Marker2D`) dove scendono le statistiche nelle Full art |
+| `ui/visual/card_face.tscn` | la faccia della carta (512×716, script `CardFace`, impaginazione Figurina): fondo del colore della rarità, cornice uguale per tutti i set (`assets/textures/card/`), scritte, simbolo del tipo, stelle; la fotografa `CardArt` | `Window/Art` (l'illustrazione), `Window/ArtBlank`, `Frame` (`Line`, `Band`), `FullArtShade`, `Name`, `Type` (`Ring`, `Paper`, `Disc`, `Glyph0`…`Glyph5`), `Stats/Attack/Value`, `Stats/Defense/Value`, `Stars`, `BigStars` (Full art), `Number`, `Title`, `CopyStamp`, `GoldStamp/Value` (il timbro dorato); `FullArtStatsSpot` (`Marker2D`) dove scendono le statistiche nelle Full art |
 | `ui/visual/creature_studio.tscn` | il set fotografico delle creature (script `CreatureStudio`): luci, camera, sfondo, le parti di `creature_parts.glb` e gli accessori e gli sfondi dei set di `set_parts.glb` nascosti, il filtro degli stili Fumetto, Pixel, Neon e Schizzo (`creature_style.gdshader`); il Museo cambia invece i materiali (`creature_marble.tres`, `creature_gold.tres`) | `Parts`, `SetParts`, `Creature` (dove si monta la creatura), `Camera`, `WorldEnvironment`, `StyleFilter` |
 | `ui/visual/pack_face.tscn` | la faccia della bustina di un set (512×752, script `PackFace`): una confezione per stile col nome del set, una sua creatura e "5 carte"; i nodi con `metadata/paint` prendono i colori del set. La fotografa `CardArt` una volta per set | `Classic`, `Comic`, `Pixel`, `Neon`, `Museum`, `Sketch`, ognuna con `Name1`, `Name2`, `Count`, `Art` |
 
@@ -2245,6 +2278,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Sbustatori comprati una volta, tutti uguali, con la loro scrivania, nessuno stipendio; scala di velocità poi bracci meccanici (§6.5, §9.6).
 - Leggendarie uniche: 5 carte fuori dai set, una per stanza segreta, da 250 €. Furto lento dalla teca; lasciarlo a metà fa suonare l'allarme. Pagina speciale nell'Album che non si completa; il Duplicatore non le copia (§7.5).
 - Casinò sotto la Via delle fumetterie, solo di sera: una porta in un vicolo e una parola d'ordine, scritta su un biglietto in una delle prime 3 stanze segrete; trovata una volta vale in ogni città (§3.11).
+- Roulette europea con le probabilità vere: si punta una carta, se vince torna col timbro dorato ×2, ×3 o ×36, che si può rigiocare fino a ×36 in tutto; le copie non si puntano, e il timbro resta visibile nell'Album senza contare come variante (§3.11, §7.2).
 - Passanti in strada, 1 su 4 con una bustina o una carta che sporge: si sfila da dietro mentre camminano, nessuno ti becca, la sera hanno le tasche vuote (§3.9).
 - Stanze segrete: 5 negozi per città scelti a caso, uno tra i primi 2; dal livello 2 e restano potenziando. Si aprono con una leva camuffata da bustina; se ti vedono vale come un furto e il passaggio resta chiuso (§3.10).
 - Casinò nascosto con roulette e blackjack veri: si puntano carte, mai soldi. Niente classificazione ufficiale per età: il gioco esce su Steam, che non la chiede; si compila comunque il suo questionario (fonti e rischi in `docs/eta-consigliata.md`, #288).

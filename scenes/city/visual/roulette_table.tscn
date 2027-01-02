@@ -1,0 +1,208 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/casino/roulette_wheel.png" id="roulette_wheel"]
+[ext_resource type="Texture2D" path="res://assets/textures/casino/roulette_cloth.png" id="roulette_cloth"]
+[ext_resource type="Material" path="res://assets/materials/wood_walnut.tres" id="wood_walnut"]
+[ext_resource type="Material" path="res://assets/materials/wood_dark.tres" id="wood_dark"]
+[ext_resource type="Material" path="res://assets/materials/metal_brass.tres" id="metal_brass"]
+[ext_resource type="Material" path="res://assets/materials/plastic_white.tres" id="plastic_white"]
+
+[sub_resource type="StandardMaterial3D" id="WheelMat"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+albedo_texture = ExtResource("roulette_wheel")
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="ClothMat"]
+albedo_texture = ExtResource("roulette_cloth")
+roughness = 0.7
+
+[sub_resource type="BoxShape3D" id="ST"]
+size = Vector3(2.3, 0.9, 1.1)
+
+[sub_resource type="BoxMesh" id="M3"]
+material = ExtResource("wood_walnut")
+size = Vector3(2.3, 0.08, 1.1)
+
+[sub_resource type="BoxMesh" id="M4"]
+material = ExtResource("wood_dark")
+size = Vector3(2.1, 0.16, 0.9)
+
+[sub_resource type="CylinderMesh" id="M5"]
+material = ExtResource("wood_dark")
+top_radius = 0.09
+bottom_radius = 0.14
+height = 0.62
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="M6"]
+material = ExtResource("metal_brass")
+top_radius = 0.24
+bottom_radius = 0.28
+height = 0.05
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="M7"]
+material = ExtResource("wood_dark")
+top_radius = 0.09
+bottom_radius = 0.14
+height = 0.62
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="M8"]
+material = ExtResource("metal_brass")
+top_radius = 0.24
+bottom_radius = 0.28
+height = 0.05
+radial_segments = 24
+rings = 1
+
+[sub_resource type="QuadMesh" id="M9"]
+material = SubResource("ClothMat")
+size = Vector2(1.26, 0.465759)
+
+[sub_resource type="CylinderMesh" id="M10"]
+material = ExtResource("wood_walnut")
+top_radius = 0.45
+bottom_radius = 0.42
+height = 0.06
+radial_segments = 24
+rings = 1
+
+[sub_resource type="TorusMesh" id="RIM"]
+material = ExtResource("wood_dark")
+inner_radius = 0.4
+outer_radius = 0.46
+rings = 48
+ring_segments = 12
+
+[sub_resource type="QuadMesh" id="M12"]
+material = SubResource("WheelMat")
+size = Vector2(0.8, 0.8)
+
+[sub_resource type="CylinderMesh" id="M13"]
+material = ExtResource("wood_walnut")
+top_radius = 0.05
+bottom_radius = 0.2
+height = 0.05
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="M14"]
+material = ExtResource("metal_brass")
+top_radius = 0.018
+bottom_radius = 0.03
+height = 0.1
+radial_segments = 24
+rings = 1
+
+[sub_resource type="BoxMesh" id="M15"]
+material = ExtResource("metal_brass")
+size = Vector3(0.2, 0.014, 0.02)
+
+[sub_resource type="BoxMesh" id="M16"]
+material = ExtResource("metal_brass")
+size = Vector3(0.02, 0.014, 0.2)
+
+[sub_resource type="SphereMesh" id="BALL"]
+material = ExtResource("plastic_white")
+radius = 0.016
+height = 0.032
+radial_segments = 16
+rings = 8
+
+[node name="RouletteTable" type="Node3D"]
+editor_description = "Il tavolo della roulette del casinò (SPEC §3.11); origine a terra al centro, chi gioca sta verso +Z. Modelli provvisori fino alla #294."
+
+[node name="Body" type="StaticBody3D" parent="."]
+editor_description = "Il tavolo: quello che si mira per giocare."
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("ST")
+
+[node name="Top" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+mesh = SubResource("M3")
+
+[node name="Apron" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0)
+mesh = SubResource("M4")
+
+[node name="LegLeft" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.35, 0)
+mesh = SubResource("M5")
+
+[node name="LegLeftFoot" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.025, 0)
+mesh = SubResource("M6")
+
+[node name="LegRight" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.35, 0)
+mesh = SubResource("M7")
+
+[node name="LegRightFoot" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.025, 0)
+mesh = SubResource("M8")
+
+[node name="Cloth" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.45, 0.903, 0.14)
+cast_shadow = 0
+mesh = SubResource("M9")
+
+[node name="Bowl" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.93, 0)
+mesh = SubResource("M10")
+
+[node name="Rim" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.965, 0)
+mesh = SubResource("RIM")
+
+[node name="Wheel" type="Node3D" parent="."]
+editor_description = "La ruota: il codice la fa girare attorno a Y. Lo zero sta verso -Z."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.963, 0)
+
+[node name="Numbers" type="MeshInstance3D" parent="Wheel"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("M12")
+
+[node name="Hub" type="MeshInstance3D" parent="Wheel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+mesh = SubResource("M13")
+
+[node name="Spindle" type="MeshInstance3D" parent="Wheel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("M14")
+
+[node name="Cross" type="MeshInstance3D" parent="Wheel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("M15")
+
+[node name="Cross2" type="MeshInstance3D" parent="Wheel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("M16")
+
+[node name="Ball" type="MeshInstance3D" parent="."]
+editor_description = "La pallina: il codice la porta nel numero uscito."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.979, -0.25)
+visible = false
+mesh = SubResource("BALL")
+
+[node name="CardSpot" type="Marker3D" parent="."]
+editor_description = "Dove si posa la carta puntata: il centro, dritta per chi gioca."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.908, -0.33)
+
+[node name="Result" type="Label3D" parent="."]
+editor_description = "Il numero uscito e com'è andata: li scrive il codice."
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 1.4, 0)
+pixel_size = 0.0011
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.98, 0.9, 1)
+outline_size = 20
+font_size = 96

@@ -146,6 +146,7 @@ const NAMED := {
 	"res://scenes/city/visual/street_grate.tscn": ["Body/Shape", "Words"],
 	"res://scenes/city/visual/casino.tscn": ["Alley/Lit", "Door/Hatch", "Door/Eyes", "Door/Shape", "Bubble",
 			"Room/RouletteSpot", "Room/BlackjackSpot", "Room/Bouncer/Model"],
+	"res://scenes/city/visual/roulette_table.tscn": ["Body/Shape", "Wheel/Numbers", "Ball", "CardSpot", "Result"],
 	"res://scenes/city/visual/comics_street.tscn": ["Roadworks/Grate", "Passage", "Sign", "Beyond"],
 	"res://scenes/city/visual/gallery_street.tscn": ["Roadworks/Grate", "Passage", "Sign", "Beyond",
 			"Beyond/FairPoster"],

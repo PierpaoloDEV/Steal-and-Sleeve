@@ -5,7 +5,8 @@ extends SceneTree
 ##
 ##     godot --headless --path . -s res://tools/balance_sim/balance_sim.gd -- [chi] [opzioni]
 ##
-## - **chi:** `tipico` (se non si dice niente), `bravo`, `scarso`, `completo`, `corsa`, `compra` o `tutti`.
+## - **chi:** `tipico` (se non si dice niente), `bravo`, `scarso`, `completo`, `corsa`, `compra` o `tutti`; fuori
+##   da `tutti`, `roulette` è il tipico che ogni sera punta sul rosso le sue carte più care, `azzardo` su un numero.
 ## - **`partite=3`:** quante partite, ognuna con la sua fortuna; partono insieme, una per processo.
 ## - **`giorni=130`:** a che giorno smettere se la villa non arriva.
 ## - **`svelto`:** quando non c'è più niente da comprare i giorni che mancano alla villa si contano
@@ -25,6 +26,8 @@ const WHO := {
 	"corsa": ["tipico", "corsa", false],
 	"compra": ["tipico", "tipico", true],
 }
+## Chi va al casinò (§3.11), e su cosa punta: gioca come il tipico.
+const GAMBLERS := {"roulette": "RED", "azzardo": "17"}
 ## Le tappe stampate, nell'ordine.
 const MILESTONES: Array[String] = ["retrobottega 2", "compra", "negozio 2", "unpacker", "retrobottega 3", "vacuum",
 		"negozio 3", "retrobottega 4", "automazione", "grenade", "duplicatore", "negozio 4", "retrobottega 5",
@@ -40,7 +43,7 @@ func _initialize() -> void:
 	var short := false
 	var out_path := ""
 	for word in OS.get_cmdline_user_args():
-		if WHO.has(word):
+		if WHO.has(word) or GAMBLERS.has(word):
 			who.append(word)
 		elif word == "tutti":
 			who.assign(WHO.keys())
@@ -72,8 +75,9 @@ func _initialize() -> void:
 
 ## Gioca la partita col seed `game_seed` e la scrive in `path`.
 func _play_one(who: String, game_seed: int, last_day: int, short: bool, path: String) -> void:
-	var setup: Array = WHO[who]
+	var setup: Array = WHO.get(who, WHO.tipico)
 	var player: RefCounted = load(PLAYER).new(game_seed, setup[0], setup[1], setup[2])
+	player.roulette_bet = GAMBLERS.get(who, "")
 	var started := Time.get_ticks_msec()
 	player.play(last_day if last_day > 0 else (300 if setup[2] else 130), short)
 	var file := FileAccess.open(path, FileAccess.WRITE)
