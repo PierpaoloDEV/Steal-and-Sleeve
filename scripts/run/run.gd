@@ -191,6 +191,8 @@ var auction: IllegalAuction = null
 var last_auction_day := 0
 ## Il giro di roulette in corso al casinò (§3.11), con la carta puntata; null se la ruota è ferma.
 var roulette: RouletteSpin = null
+## La mano di blackjack in corso al casinò (§3.11), con la carta puntata; null se non ce n'è.
+var blackjack: BlackjackHand = null
 ## Il seed della partita e il generatore casuale che ne viene (§12.2, §12.4): tutta la
 ## casualità passa da `rng`, così ricaricare non cambia la fortuna.
 var game_seed := 0
@@ -557,6 +559,7 @@ func open_shop() -> bool:
 		return false
 	close_auction()
 	settle_roulette()
+	settle_blackjack()
 	close_report()
 	day += 1
 	# La Segreta garantita vale solo il primo giorno e la prima sera (§2.2).
@@ -1875,7 +1878,7 @@ func can_enter_casino() -> bool:
 ## Se `card` si può puntare al casinò: è nel mazzetto, non è una copia del Duplicatore e il suo timbro non è
 ## già al massimo.
 func can_wager(card: Card) -> bool:
-	return can_enter_casino() and roulette == null and bundle.has(card) and not card.is_copy \
+	return can_enter_casino() and bundle.has(card) and not card.is_copy \
 			and card.stamp < Balance.shared().stamp_cap
 
 
@@ -1883,7 +1886,7 @@ func can_wager(card: Card) -> bool:
 ## la chiama salva subito, prima di far vedere com'è andata; poi `settle_roulette`. False, senza cambiare
 ## niente, se non si può.
 func play_roulette(card: Card, bet: String) -> bool:
-	if not can_wager(card) or not Roulette.is_bet(bet):
+	if roulette != null or not can_wager(card) or not Roulette.is_bet(bet):
 		return false
 	# In pari dopo averla tolta: così l'ordine vede che al ritorno il mazzetto è cresciuto.
 	bundle.erase(card)
@@ -1901,7 +1904,35 @@ func settle_roulette() -> Card:
 	roulette = null
 	if not spin.won():
 		return null
-	var back := spin.card.with_stamp(Roulette.stamp_after(spin.card, spin.bet))
+	return _give_back(spin.card, Roulette.payout(spin.bet))
+
+
+## Punta `card` al blackjack: la carta lascia il mazzetto e l'ordine del mazzo è già deciso. Poi si gioca su
+## `blackjack`, salvando a ogni mossa, e si finisce con `settle_blackjack`. False se non si può.
+func deal_blackjack(card: Card) -> bool:
+	if blackjack != null or not can_wager(card):
+		return false
+	bundle.erase(card)
+	bundle_in_order()
+	blackjack = BlackjackHand.deal(card, rng)
+	return true
+
+
+## La mano è finita: la carta torna in cima al mazzetto, col timbro se hai vinto e com'era se è un pareggio, o è
+## persa. Una mano lasciata a metà vale come "sto". Restituisce la carta tornata; null se ha perso o non c'era
+## una mano.
+func settle_blackjack() -> Card:
+	if blackjack == null:
+		return null
+	var hand := blackjack
+	blackjack = null
+	hand.stand()
+	var multiplier: float = BlackjackHand.PAYOUTS[hand.outcome()]
+	return _give_back(hand.card, multiplier) if multiplier > 0.0 else null
+
+
+func _give_back(card: Card, multiplier: float) -> Card:
+	var back := card.with_stamp(card.stamp_after(multiplier))
 	bundle.append(back)
 	return back
 
@@ -2317,6 +2348,7 @@ func to_dict() -> Dictionary:
 		"auction": auction.to_dict() if auction != null else null,
 		"last_auction_day": last_auction_day,
 		"roulette": roulette.to_dict() if roulette != null else null,
+		"blackjack": blackjack.to_dict() if blackjack != null else null,
 		"seed": str(game_seed),
 		"rng_state": str(rng.state),
 		"market": market.to_dict(),
@@ -2371,6 +2403,8 @@ static func from_dict(source: Variant) -> Run:
 		run.last_auction_day = data.integer("last_auction_day")
 	if data.optional("roulette") != null:
 		run.roulette = RouletteSpin.from_reader(data.child(data.optional("roulette")))
+	if data.optional("blackjack") != null:
+		run.blackjack = BlackjackHand.from_reader(data.child(data.optional("blackjack")))
 	run.game_seed = data.big_integer("seed")
 	run.rng.seed = run.game_seed
 	run.rng.state = data.big_integer("rng_state")
@@ -2554,7 +2588,7 @@ static func from_dict(source: Variant) -> Run:
 			or run.vehicle_income_since_report < 0:
 		return null
 	if run.last_auction_day < 0 or run.last_auction_day > run.day \
-			or ((run.auction != null or run.roulette != null) and run.phase != Phase.EVENING):
+			or ((run.auction != null or run.roulette != null or run.blackjack != null) and run.phase != Phase.EVENING):
 		return null
 	for item in run.held_items:
 		if not run.has_shop(item.shop) or item.shop != run.held_shop:

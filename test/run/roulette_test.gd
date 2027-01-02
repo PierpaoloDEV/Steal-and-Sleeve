@@ -87,7 +87,7 @@ func test_winning_brings_it_back_on_top_with_the_stamp() -> void:
 	var back := _spin(run, card, "DOZEN1", 5)
 	assert_int(run.bundle.size()).is_equal(3)
 	assert_object(run.bundle_in_order().top()).is_same(back)
-	assert_int(back.stamp).is_equal(3)
+	assert_float(back.stamp).is_equal(3.0)
 	assert_bool(back.holo and back.paid and back.duplicated).is_true()
 	assert_int(run.market.price(back)).is_between(price * 3 - 2, price * 3 + 2)
 	assert_str(back.art_key()).is_not_equal(card.art_key())
@@ -97,12 +97,12 @@ func test_stamps_multiply_up_to_the_cap() -> void:
 	var run := _run_at_casino()
 	var cap := Balance.shared().stamp_cap
 	var card := run.bundle[0]
-	for expected: int in [2, 4, 8, 16, 32, cap]:
+	for expected: float in [2.0, 4.0, 8.0, 16.0, 32.0, cap]:
 		card = _spin(run, card, "RED", 1)
-		assert_int(card.stamp).is_equal(expected)
+		assert_float(card.stamp).is_equal(expected)
 	assert_bool(run.can_wager(card)).is_false()
 	assert_bool(run.play_roulette(card, "RED")).is_false()
-	assert_int(Roulette.stamp_after(run.bundle[0].with_stamp(3), "17")).is_equal(cap)
+	assert_float(run.bundle[0].with_stamp(3).stamp_after(36)).is_equal(cap)
 
 
 func test_what_cannot_be_wagered() -> void:
@@ -126,7 +126,7 @@ func test_copies_do_not_inherit_the_stamp() -> void:
 	var card := Card.new(CardSets.for_level(1)[0], 119).with_stamp(12)
 	for ink: bool in [false, true]:
 		var copy := card.photocopy(ink)
-		assert_int(copy.stamp).is_equal(1)
+		assert_float(copy.stamp).is_equal(1.0)
 		assert_float(Market.base_price(copy, 1.0)).is_equal_approx(Market.base_price(card) / 12.0, 0.01)
 
 
@@ -160,7 +160,7 @@ func test_the_album_keeps_the_stamp_but_does_not_ask_for_it() -> void:
 	assert_bool(album.can_add(plain.with_stamp(2))).override_failure_message("non è una variante").is_false()
 	var other := Album.new()
 	other.add(plain.with_stamp(2))
-	assert_int(other.cards_at(plain.card_set.id, 7)[0].stamp).is_equal(2)
+	assert_float(other.cards_at(plain.card_set.id, 7)[0].stamp).is_equal(2.0)
 
 
 func test_reloading_mid_spin_changes_nothing() -> void:
@@ -177,8 +177,8 @@ func test_reloading_mid_spin_changes_nothing() -> void:
 		assert_bool(back != null).is_equal(number == 1)
 		# E il timbro resta.
 		var later := Run.from_dict(JSON.parse_string(JSON.stringify(again.to_dict())))
-		assert_array(later.bundle.map(func(c: Card) -> int: return c.stamp)).is_equal(
-				[1, 1, 2] if number == 1 else [1, 1])
+		assert_array(later.bundle.map(func(c: Card) -> float: return c.stamp)).is_equal(
+				[1.0, 1.0, 2.0] if number == 1 else [1.0, 1.0])
 
 
 func test_a_spin_left_halfway_ends_when_the_day_starts() -> void:
@@ -202,5 +202,5 @@ func test_damaged_spins_and_old_cards() -> void:
 	good.bundle[0].erase("stamp")
 	good.bundle[1].stamp = 500
 	var old := Run.from_dict(good)
-	assert_int(old.bundle[0].stamp).is_equal(1)
-	assert_int(old.bundle[1].stamp).is_equal(Balance.shared().stamp_cap)
+	assert_float(old.bundle[0].stamp).is_equal(1.0)
+	assert_float(old.bundle[1].stamp).is_equal(Balance.shared().stamp_cap)

@@ -43,4 +43,4 @@ static func percent(number: String) -> String:
 
 ## Un moltiplicatore, al massimo due decimali: "×2,5", "×0,85".
 static func factor(value: float) -> String:
-	return "×" + decimal(String.num(value, 2))
+	return "×" + decimal(String.num(value, 2).trim_suffix(".0"))

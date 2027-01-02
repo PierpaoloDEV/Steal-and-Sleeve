@@ -104,7 +104,7 @@ func test_damaged_data_gives_no_run() -> void:
 			"boxes", "key_shop", "deposit_boxes", "boxes_home_today", "your_shop",
 			"last_auction_day", "grenades_used_today", "gang", "bag_boxes", "couriers",
 			"cross_street_days", "stats", "prestige", "polaroids", "achievements",
-			"casino_password", "roulette"]
+			"casino_password", "roulette", "blackjack"]
 	for key in good.keys():
 		if good[key] == null or key in optional:
 			continue

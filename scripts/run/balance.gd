@@ -110,7 +110,7 @@ const PATH := "res://data/balance.tres"
 
 @export_group("Casinò")
 ## Quanto può arrivare a moltiplicare in tutto il timbro dorato di una carta (§3.11).
-@export var stamp_cap := 36
+@export var stamp_cap := 36.0
 
 static var _shared: Balance
 

@@ -94,7 +94,7 @@ func test_the_bet_is_saved_before_the_result_and_the_card_comes_back() -> void:
 	assert_bool(_table.is_spinning()).is_false()
 	assert_str(_table.result_text()).contains("7").contains("×2")
 	assert_int(_run.bundle.size()).is_equal(2)
-	assert_int(_run.bundle_in_order().top().stamp).is_equal(2)
+	assert_float(_run.bundle_in_order().top().stamp).is_equal(2.0)
 	_table._process(0.0)
 	assert_bool(_table.play.enabled).is_true()
 

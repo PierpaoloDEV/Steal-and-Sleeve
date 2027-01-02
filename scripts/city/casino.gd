@@ -29,6 +29,7 @@ const LINE_SECONDS := 2.2
 var run: Run
 var knock: Interactable
 var roulette: RouletteTable
+var blackjack: BlackjackTable
 
 var _scene: Node3D
 var _door: StaticBody3D
@@ -70,6 +71,9 @@ func setup(p_run: Run) -> void:
 	roulette = RouletteTable.new()
 	_room.get_node("RouletteSpot").add_child(roulette)
 	roulette.setup(run)
+	blackjack = BlackjackTable.new()
+	_room.get_node("BlackjackSpot").add_child(blackjack)
+	blackjack.setup(run)
 	_room.visible = false
 	sync()
 
