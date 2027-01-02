@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/wood_walnut.tres" id="wood_walnut"]
+[ext_resource type="Material" path="res://assets/materials/fabric_petrol.tres" id="fabric_petrol"]
+[ext_resource type="Material" path="res://assets/materials/wood_dark.tres" id="wood_dark"]
+[ext_resource type="Material" path="res://assets/materials/metal_brass.tres" id="metal_brass"]
+[ext_resource type="Material" path="res://assets/materials/plastic_dark.tres" id="plastic_dark"]
+[ext_resource type="Material" path="res://assets/materials/paper_cream.tres" id="paper_cream"]
+[ext_resource type="Material" path="res://assets/materials/paint_gold.tres" id="paint_gold"]
+
+[sub_resource type="BoxShape3D" id="ST"]
+size = Vector3(2, 0.9, 1.1)
+
+[sub_resource type="BoxMesh" id="M1"]
+material = ExtResource("wood_walnut")
+size = Vector3(2, 0.08, 1.1)
+
+[sub_resource type="BoxMesh" id="M2"]
+material = ExtResource("fabric_petrol")
+size = Vector3(1.86, 0.006, 0.96)
+
+[sub_resource type="BoxMesh" id="M3"]
+material = ExtResource("wood_dark")
+size = Vector3(1.8, 0.16, 0.9)
+
+[sub_resource type="CylinderMesh" id="M4"]
+material = ExtResource("wood_dark")
+top_radius = 0.09
+bottom_radius = 0.14
+height = 0.62
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="M5"]
+material = ExtResource("metal_brass")
+top_radius = 0.24
+bottom_radius = 0.28
+height = 0.05
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="M6"]
+material = ExtResource("wood_dark")
+top_radius = 0.09
+bottom_radius = 0.14
+height = 0.62
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="M7"]
+material = ExtResource("metal_brass")
+top_radius = 0.24
+bottom_radius = 0.28
+height = 0.05
+radial_segments = 24
+rings = 1
+
+[sub_resource type="BoxMesh" id="M8"]
+material = ExtResource("plastic_dark")
+size = Vector3(0.16, 0.12, 0.24)
+
+[sub_resource type="BoxMesh" id="M9"]
+material = ExtResource("paper_cream")
+size = Vector3(0.13, 0.02, 0.19)
+
+[sub_resource type="BoxMesh" id="M10"]
+material = ExtResource("paint_gold")
+size = Vector3(0.19, 0.002, 0.25)
+
+[node name="BlackjackTable" type="Node3D"]
+editor_description = "Il tavolo del blackjack del casinò (SPEC §3.11); origine a terra al centro, chi gioca sta verso +Z. Modelli provvisori fino alla #294."
+
+[node name="Body" type="StaticBody3D" parent="."]
+editor_description = "Il tavolo: quello che si mira per giocare."
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("ST")
+
+[node name="Top" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+mesh = SubResource("M1")
+
+[node name="Cloth" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.901, 0)
+cast_shadow = 0
+mesh = SubResource("M2")
+
+[node name="Apron" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0)
+mesh = SubResource("M3")
+
+[node name="LegLeft" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.35, 0)
+mesh = SubResource("M4")
+
+[node name="LegLeftFoot" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.025, 0)
+mesh = SubResource("M5")
+
+[node name="LegRight" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.35, 0)
+mesh = SubResource("M6")
+
+[node name="LegRightFoot" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.025, 0)
+mesh = SubResource("M7")
+
+[node name="Shoe" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0.964, -0.28)
+mesh = SubResource("M8")
+
+[node name="ShoeCards" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 1.034, -0.28)
+cast_shadow = 0
+mesh = SubResource("M9")
+
+[node name="BetFrame" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.905, 0.22)
+cast_shadow = 0
+mesh = SubResource("M10")
+
+[node name="CardSpot" type="Marker3D" parent="."]
+editor_description = "Dove si posa la carta puntata: il centro, dritta per chi gioca."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.909, 0.22)
+
+[node name="Rules" type="Label3D" parent="."]
+editor_description = "Le regole del banco, scritte sul panno: le mette il codice."
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.1, 0.914, -0.22)
+pixel_size = 0.0014
+modulate = Color(0.98, 0.92, 0.75, 1)
+font_size = 56
+outline_size = 0
+autowrap_mode = 2
+width = 950.0

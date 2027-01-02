@@ -54,8 +54,3 @@ static func covered(bet: String) -> int:
 static func payout(bet: String) -> int:
 	@warning_ignore("integer_division")
 	return 36 / covered(bet)
-
-
-## Il timbro dorato che avrebbe `card` vincendo `bet`: si moltiplica con quello che ha già, fino al tetto.
-static func stamp_after(card: Card, bet: String) -> int:
-	return mini(card.stamp * payout(bet), Balance.shared().stamp_cap)

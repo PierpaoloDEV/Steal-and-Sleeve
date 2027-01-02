@@ -106,7 +106,7 @@ func show_card(card: Card) -> void:
 	_title.visible = true
 	_copy_stamp.visible = card.is_copy
 	_gold_stamp.visible = card.stamp > 1
-	(_gold_stamp.get_node("Value") as Label).text = "×%d" % card.stamp
+	(_gold_stamp.get_node("Value") as Label).text = NumberText.factor(card.stamp)
 
 
 ## La faccia semplificata (§12.4), finché l'immagine vera non è pronta: colore della rarità,

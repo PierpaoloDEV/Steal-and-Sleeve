@@ -494,7 +494,7 @@ Sotto la **Via delle fumetterie** c'è un casinò (decisioni con l'utente, 2027-
 - **Come si entra:** "[E] Bussa". Dallo **spioncino** due occhi chiedono la parola d'ordine: se la sai la dici da solo e la porta si apre, se no ti mandano via. Si può ribussare quanto si vuole, senza conseguenze.
 - **La parola d'ordine** è su un **biglietto** appeso in una delle **prime 3 stanze segrete** (§3.10), a caso ma sempre la stessa in quella città: quindi in uno dei primi 8 negozi. Dice anche dov'è la porta. Si legge con E, non è un furto, e resta appeso per chi se la dimentica.
 - **Trovata una volta vale per sempre**, anche dopo il cambio città.
-- **Il mazzetto** (§7.4) resta in mano: è quello che si punta. C'è il tavolo della roulette; il blackjack arriva con la #293.
+- **Il mazzetto** (§7.4) resta in mano: è quello che si punta. Due tavoli: roulette e blackjack.
 - **La porta resta aperta finché sei lì** e si richiude quando ti allontani: si bussa di nuovo. Scala e locale si disegnano solo a porta aperta, quindi dalla strada non costano niente.
 - **Salvataggio:** se hai letto la parola d'ordine. Nei salvataggi di prima è da trovare. Chi ha salvato dentro al locale ricomincia da lì, con la porta aperta.
 - L'aspetto definitivo, i suoni e la musica arrivano con la #294.
@@ -513,6 +513,22 @@ Sotto la **Via delle fumetterie** c'è un casinò (decisioni con l'utente, 2027-
 - **Se perdi** la carta è persa per sempre. **Se vinci** torna in cima al mazzetto col **timbro dorato** (§7.2), e si può rigiocare.
 - **Non si puntano** le copie del Duplicatore e le carte col timbro già al massimo. Le Leggendarie uniche sì, a tuo rischio.
 - **Il gioco salva appena punti, prima che la ruota si fermi:** il numero è già deciso. Chiudere e riaprire fa rivedere lo stesso giro con lo stesso risultato; se comincia la giornata a ruota in moto, il giro finisce da solo.
+
+**Il blackjack** (decisioni con l'utente, 2027-01-02, #293)
+- Si punta come alla roulette, una carta del mazzetto per mano, e si gioca tutto nel pannello che si apre con **E**: la mano del banco sopra, la tua sotto, le carte arrivano una alla volta.
+- **Il mazzo sono le 48 Comuni di Mostri del Condominio**, rimescolate a ogni mano: 12 valori × 4 carte, nell'ordine del set: asso, da 2 a 9 e tre figure da 10. Il valore è su un **bollino** bianco in alto a sinistra, "A" o il numero: uguale in tutte le lingue, leggibile senza colori e anche con le carte sovrapposte.
+- **Le azioni** sono solo **"Carta"** e **"Sto"**: niente raddoppio né divisione. L'asso vale 11 finché non fa sballare, poi 1. A 21 ci si ferma da soli.
+- **Il banco pesca fino a 16 e sta su ogni 17**, anche con un asso da 11: è scritto sul tavolo. Una sua carta resta coperta finché non hai finito. Se uno dei due ha un blackjack (asso e dieci nelle prime due) la mano finisce subito.
+
+| Risultato | La carta puntata |
+|---|---|
+| Vittoria | timbro ×2 |
+| Blackjack | timbro ×2,5 |
+| Pareggio | la riprendi com'era |
+| Sconfitta | persa per sempre |
+
+- **Vantaggio del banco**, approvato dall'utente: **3,1%** contro chi gioca alla perfezione, **3,9%** con la strategia classica, **5,3%** per chi pesca sempre fino a 17: calcolo esatto, confermato da una simulazione. Con quattro dieci in meno di un mazzo classico i numeri noti non valgono. Si rimisura con `godot --headless --path . -s res://tools/blackjack_sim/blackjack_sim.gd`. Arrotondando i timbri per difetto il banco guadagna ancora un po' quando si rigioca una carta già timbrata.
+- **Il gioco salva a ogni mossa, prima di far vedere la carta**, e l'ordine del mazzo è deciso quando si punta: chiudere e riaprire non cambia la mano. Una mano lasciata a metà si riprende con E ("Riprendi la mano"); se comincia la giornata vale come "Sto".
 
 ## 4. Stealth: commessi, controllori, telecamere
 
@@ -1147,7 +1163,7 @@ Colori provati con gli stili: i set si riconoscono in tutti e sei, anche se al M
   - **Full art ×3**, il **5%** delle **sole Segrete e Leggendarie** (~1 ogni 600 bustine). L'illustrazione copre tutta la carta, senza bordo colorato; la rarità si legge dalle stelle, più grandi e del colore della rarità. Se è anche olografica, i riflessi sfumano verso la colonna di stelle, Attacco e Difesa, per non cambiarne il colore.
   - **Errore di stampa**, **1 carta su 1.000** di qualunque rarità (~1 bustina su 200): un dato della carta è sbagliato, e più l'errore è vistoso più vale: **nome storpiato ×3**, **Attacco/Difesa assurdi ×5** (es. −7 e 9999), **illustrazione capovolta ×7**. Uno solo per carta, con la stessa probabilità: in media ×5. **Il gioco non lo segnala**: l'errore si vede sulla carta, anche nel mazzetto dell'Album, ma sta al giocatore accorgersene. L'unico posto dove è scritto è l'Album, dopo che ce l'hai messa (§7.4). Lo smistatore programmabile può riconoscerlo (§6.4).
 
-- **Timbro dorato** (solo dal casinò, §3.11): un sigillo d'oro nell'angolo in basso a destra dell'illustrazione, col suo moltiplicatore (×2, ×3, ×36…). Non è una variante: l'Album non lo chiede, ma se metti una carta timbrata resta visibile. Rivincendo i timbri si moltiplicano tra loro, fino a **×36** in tutto (`stamp_cap`). Le copie del Duplicatore non lo ereditano.
+- **Timbro dorato** (solo dal casinò, §3.11): un sigillo d'oro nell'angolo in basso a destra dell'illustrazione, col suo moltiplicatore (×2, ×2,5, ×36…). Non è una variante: l'Album non lo chiede, ma se metti una carta timbrata resta visibile. Rivincendo i timbri si moltiplicano tra loro, fino a **×36** in tutto (`stamp_cap`), per difetto a un solo decimale (×2,5 due volte fa ×6,2). Le copie del Duplicatore non lo ereditano.
 
 ### 7.3 Prezzo di mercato
 `prezzo = valore_base_rarità × moltiplicatore_set × varianti × timbro dorato × domanda × moltiplicatore_Notorietà × (qualità_copia se è una copia)`
@@ -1982,7 +1998,7 @@ res://
 │  └─ fonts/
 ├─ data/             # Resource .tres: set di carte, potenziamenti, negozi, clienti, DifficultyCurve
 ├─ localization/     # translations.csv
-├─ tools/            # balance_sim: il simulatore di bilanciamento (§8.1); menu_video: registra il video del menu (§10)
+├─ tools/            # balance_sim: il simulatore di bilanciamento (§8.1); blackjack_sim: il vantaggio del banco (§3.11); menu_video: registra il video del menu (§10)
 ├─ scenes/
 │  ├─ main.tscn      # bootstrap: carica il menu oppure la città
 │  ├─ city/          # city.tscn (strada, traverse, villa, Fiera: un unico spazio), shop.tscn, player.tscn, vacuum.tscn, grenade.tscn
@@ -2166,6 +2182,7 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `city/visual/secret_room.tscn` | la stanza segreta (§3.10): pavimento, muri, teca, luce e gli indizi davanti allo scaffale; il varco nel muro lo taglia `SecretRoom` | `Room` (`Lamp`, `Case`, `Note` il biglietto del casinò), `Clues` (`Leak`) |
 | `city/visual/casino.tscn` | il casinò nascosto (§3.11), con modelli provvisori: vicolo, porta con lo spioncino, scala e locale sotto terra; origine a terra al centro della porta, il vicolo va verso +Z | `Alley/Lit` la luce accesa quando è aperto; `Door` (il perno è sul cardine), `Door/Hatch`, `Door/Eyes`; `Bubble` la battuta; `Room` scala e locale, con `RouletteSpot` e `BlackjackSpot` dove vanno i tavoli e `Bouncer` |
 | `city/visual/roulette_table.tscn` | il tavolo della roulette (§3.11), con modelli provvisori; origine a terra al centro, chi gioca sta verso +Z; ruota e panno sono disegnati in `assets/textures/casino/` | `Body/Shape`, `Wheel/Numbers` la ruota, `Ball`, `CardSpot` dove va la carta puntata, `Result` il numero uscito |
+| `city/visual/blackjack_table.tscn` | il tavolo del blackjack (§3.11), con modelli provvisori; origine a terra al centro, chi gioca sta verso +Z | `Body/Shape`, `CardSpot` dove va la carta puntata, `Rules` le regole del banco, scritte dal codice |
 | `city/visual/key_spot_*.tscn` | i nascondigli della chiave: cassa, giacca, vaso, cassetto, zerbino | `KeySpot` |
 | `home/visual/chute.tscn` | lo Scivolo con la sua collisione | — |
 | `home/visual/sign.tscn` | il Cartello APERTO/CHIUSO, con le due facce ai lati della vetrina | `Inside`, `Outside` (le scritte che cambia il codice) |
@@ -2279,6 +2296,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Leggendarie uniche: 5 carte fuori dai set, una per stanza segreta, da 250 €. Furto lento dalla teca; lasciarlo a metà fa suonare l'allarme. Pagina speciale nell'Album che non si completa; il Duplicatore non le copia (§7.5).
 - Casinò sotto la Via delle fumetterie, solo di sera: una porta in un vicolo e una parola d'ordine, scritta su un biglietto in una delle prime 3 stanze segrete; trovata una volta vale in ogni città (§3.11).
 - Roulette europea con le probabilità vere: si punta una carta, se vince torna col timbro dorato ×2, ×3 o ×36, che si può rigiocare fino a ×36 in tutto; le copie non si puntano, e il timbro resta visibile nell'Album senza contare come variante (§3.11, §7.2).
+- Blackjack con le 48 Comuni del set base, solo "carta" e "sto": il banco sta su ogni 17, il blackjack paga ×2,5, vantaggio del banco dal 3,1% in su. Il timbro può avere un decimale (§3.11).
 - Passanti in strada, 1 su 4 con una bustina o una carta che sporge: si sfila da dietro mentre camminano, nessuno ti becca, la sera hanno le tasche vuote (§3.9).
 - Stanze segrete: 5 negozi per città scelti a caso, uno tra i primi 2; dal livello 2 e restano potenziando. Si aprono con una leva camuffata da bustina; se ti vedono vale come un furto e il passaggio resta chiuso (§3.10).
 - Casinò nascosto con roulette e blackjack veri: si puntano carte, mai soldi. Niente classificazione ufficiale per età: il gioco esce su Steam, che non la chiede; si compila comunque il suo questionario (fonti e rischi in `docs/eta-consigliata.md`, #288).

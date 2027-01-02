@@ -333,7 +333,7 @@ func _refresh_detail() -> void:
 	if card.holo:
 		_detail_name.text += "  ✦ " + tr("HOLO_CARD")
 	if card.stamp > 1:
-		_detail_name.text += "  ✦ " + tr("GOLD_STAMP") % card.stamp
+		_detail_name.text += "  ✦ " + tr("GOLD_STAMP") % NumberText.factor(card.stamp)
 	_misprint.text = misprint_label(card)
 	_misprint.visible = not _misprint.text.is_empty()
 	var quip := card.card_set.quip_key(card.index)

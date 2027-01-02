@@ -33,8 +33,9 @@ var is_copy := false
 var duplicated := false
 ## Viene da una bustina pagata al bancone (§3.5).
 var paid := false
-## Il timbro dorato del casinò (§3.11): per quanto moltiplica il valore; 1 se non c'è. Le copie non l'hanno mai.
-var stamp := 1
+## Il timbro dorato del casinò (§3.11): per quanto moltiplica il valore, con al massimo un
+## decimale; 1 se non c'è. Le copie non l'hanno mai.
+var stamp := 1.0
 
 
 func _init(p_set: CardSetData = null, p_index := 0) -> void:
@@ -81,7 +82,7 @@ func printed_stats() -> Vector2i:
 func art_key() -> String:
 	var key := "%s:%d:%d:%d" % [card_set.id, index, int(full_art), misprint]
 	if stamp > 1:
-		key += ":x%d" % stamp
+		key += ":x%.1f" % stamp
 	return key + ":copy" if is_copy else key
 
 
@@ -112,7 +113,7 @@ func photocopy(keep_variants: bool) -> Card:
 
 ## La stessa carta col timbro dorato `p_stamp` (§3.11). È un oggetto nuovo: chi si ricorda il prezzo di
 ## quella di prima non si confonde.
-func with_stamp(p_stamp: int) -> Card:
+func with_stamp(p_stamp: float) -> Card:
 	var out := Card.new(card_set, index)
 	out.holo = holo
 	out.full_art = full_art
@@ -121,6 +122,12 @@ func with_stamp(p_stamp: int) -> Card:
 	out.paid = paid
 	out.stamp = p_stamp
 	return out
+
+
+## Il timbro che avrebbe vincendo `multiplier` volte: si moltiplica con quello che ha già, per difetto a un
+## decimale e mai oltre il tetto.
+func stamp_after(multiplier: float) -> float:
+	return minf(floorf(stamp * multiplier * 10.0 + 0.001) / 10.0, Balance.shared().stamp_cap)
 
 
 ## Il moltiplicatore di tutte le sue varianti insieme (una Leggendaria Full art olografica
@@ -167,7 +174,8 @@ static func from_reader(data: SaveReader) -> Card:
 	card.paid = data.boolean("paid")
 	# Il timbro è arrivato col casinò: le carte salvate prima non l'hanno.
 	if data.optional("stamp") != null:
-		card.stamp = 1 if card.is_copy else clampi(data.integer("stamp"), 1, Balance.shared().stamp_cap)
+		var saved := roundf(data.number("stamp") * 10.0) / 10.0
+		card.stamp = 1.0 if card.is_copy else clampf(saved, 1.0, Balance.shared().stamp_cap)
 	if card.card_set == null:
 		data.fail()
 		card.card_set = CardSets.base_set()
