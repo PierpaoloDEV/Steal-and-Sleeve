@@ -116,7 +116,8 @@ func test_with_the_password_you_walk_in_from_the_street_with_your_bundle() -> vo
 	var foot := Casino.DOOR + Vector3(0, 0, -9.0)
 	assert_bool(await _walk(foot)).is_true()
 	for table: String in ["Roulette", "Blackjack"]:
-		var spot := _casino.table_spot(table).origin
+		# Davanti al tavolo, dove sta chi gioca.
+		var spot := _casino.table_spot(table) * Vector3(0, 0, 1.0)
 		assert_bool(await _walk(spot)).is_true()
 		assert_float(_player.global_position.y).is_equal_approx(spot.y, 0.15)
 		assert_bool(_casino.contains(_player.global_position)).is_true()

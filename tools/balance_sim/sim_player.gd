@@ -39,6 +39,9 @@ const STILL_DAYS := 7
 ## Coi soldi di chi comincia a comprare, e sotto quanto torna a rubare, in centesimi.
 const FIRST_SHOPPING := 200_00
 const BROKE := 100_00
+## Chi va al casinò (§3.11): quante carte punta ogni sera, le più care, e quanti secondi per ognuna.
+const SPINS := 20
+const SPIN_SECONDS := 10.0
 
 var run: Run
 var profile: Dictionary
@@ -46,6 +49,8 @@ var style: Dictionary
 ## Se prova a finire la partita comprando invece di rubare.
 var wants_to_buy := false
 var buys := false
+## Su cosa punta ogni sera alla roulette; vuoto se non ci va.
+var roulette_bet := ""
 var dice := RandomNumberGenerator.new()
 var factory := Factory.new()
 var plan := Factory.Plan.new()
@@ -299,6 +304,7 @@ func _play_evening() -> void:
 	_evening_left = kit.evening() * 60.0
 	_open_by_hand(kit)
 	run.take_tray()
+	_gamble()
 	run.fill_displays_with_priciest()
 	var spare := _spare(kit)
 	# Mentre sistema e sceglie cosa comprare i veicoli vanno e vengono.
@@ -315,6 +321,19 @@ func _play_evening() -> void:
 	if run.can_buy_villa():
 		run.buy_villa()
 		_reach("villa")
+
+
+## Punta una volta ciascuna le `SPINS` carte più care che ha in mano, da quando il casinò si può raggiungere:
+## la parola d'ordine si conta come già trovata.
+func _gamble() -> void:
+	run.casino_password = true
+	if roulette_bet.is_empty() or not run.can_enter_casino():
+		return
+	for card: Card in run.bundle_in_order().cards.filter(run.can_wager).slice(0, SPINS):
+		run.play_roulette(card, roulette_bet)
+		run.settle_roulette()
+		_evening_left -= SPIN_SECONDS
+		_wait(SPIN_SECONDS)
 
 
 ## Passa a prendere le carte delle cassette.

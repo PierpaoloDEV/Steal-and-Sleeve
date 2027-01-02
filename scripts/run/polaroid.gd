@@ -64,6 +64,7 @@ static func with_cards(p_moment: Moment, p_cards: Array[Card], p_who := Who.PLAY
 		var shown := Card.new(card.card_set, card.index)
 		shown.holo = card.holo
 		shown.full_art = card.full_art
+		shown.stamp = card.stamp
 		photo.cards.append(shown)
 	return photo
 

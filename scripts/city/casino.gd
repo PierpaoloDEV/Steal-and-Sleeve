@@ -28,6 +28,7 @@ const LINE_SECONDS := 2.2
 
 var run: Run
 var knock: Interactable
+var roulette: RouletteTable
 
 var _scene: Node3D
 var _door: StaticBody3D
@@ -66,6 +67,9 @@ func setup(p_run: Run) -> void:
 	_door.add_child(knock)
 	_voice = Babble.speaker(_scene, Babble.HOODED, HEARD_FROM)
 	_knocking = Audio.speaker(_scene, "Knock", &"auction_knock", HEARD_FROM)
+	roulette = RouletteTable.new()
+	_room.get_node("RouletteSpot").add_child(roulette)
+	roulette.setup(run)
 	_room.visible = false
 	sync()
 

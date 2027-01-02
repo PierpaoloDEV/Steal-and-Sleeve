@@ -1,7 +1,7 @@
 class_name Market
 extends RefCounted
 ## Il prezzo di mercato delle carte (SPEC §7.3):
-## `valore_base_rarità × moltiplicatore_set × varianti × domanda × qualità_copia`, in centesimi.
+## `valore_base_rarità × moltiplicatore_set × varianti × timbro × domanda × qualità_copia`, in centesimi.
 ## La qualità vale solo per le copie del Duplicatore (§6.8). Nelle città dopo la prima tutto è
 ## moltiplicato per `value_factor` (§9.8): il moltiplicatore delle carte della Notorietà per il calo
 ## dei ricavi della difficoltà; lo seguono anche i prezzi dei negozi.
@@ -55,7 +55,7 @@ func shop_price(cents: int) -> int:
 ## Duplicatore vale `quality` dell'originale (§6.8).
 static func base_price(card: Card, quality := Balance.shared().duplicator_qualities[0]) -> float:
 	var value := Balance.shared().rarity_values[card.rarity()] * card.card_set.multiplier() \
-			* card.variant_multiplier()
+			* card.variant_multiplier() * card.stamp
 	return value * quality if card.is_copy else value
 
 
