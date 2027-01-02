@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CardSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/run/card_set_data.gd" id="1_set"]
+
+[resource]
+script = ExtResource("1_set")
+id = "UNI"
+first_city = true
+level = 0
+card_seed = 2900290029

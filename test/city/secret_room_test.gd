@@ -235,3 +235,64 @@ func test_closing_time_does_not_trap_you_inside() -> void:
 	assert_bool(_run.shops[0].secret_open).is_true()
 	assert_bool(_shop.is_door_closed()).is_false()
 	assert_bool((_shop.secret.find_child("Room", true, false) as Node3D).visible).is_true()
+
+
+# --- La teca con la Leggendaria unica (§7.5) ---
+
+
+## Nella stanza, davanti alla teca e con lo sguardo sulla carta.
+func _look_at_case() -> void:
+	var target := _shop.secret.case_body().global_position
+	_player.global_position = Vector3(target.x, 0, target.z + 0.95)
+	_player.velocity = Vector3.ZERO
+	_player.rotation = Vector3.ZERO
+	(_player.get_node("Head") as Node3D).rotation.x = atan2(target.y - Player.STAND_EYES, 0.95)
+	await _settle()
+
+
+func _card_in_case() -> Node3D:
+	return _shop.secret.find_child("Card", true, false) as Node3D
+
+
+func test_holding_e_to_the_end_takes_the_card() -> void:
+	await _open(2, true)
+	await _look_at_case()
+	assert_str(_prompt()).contains("Ruba la carta dalla teca")
+	assert_bool(_card_in_case().visible).is_true()
+	await _hold(Perks.unique_seconds(_run) + 0.3)
+	assert_int(_run.pocket_cards.size()).is_equal(1)
+	assert_bool(_run.pocket_cards[0].is_unique()).is_true()
+	assert_bool(_card_in_case().visible).is_false()
+	assert_object(_shop.alarm_clerk).is_null()
+	assert_str(_prompt()).not_contains("teca")
+
+
+func test_letting_go_halfway_rings_the_alarm_and_leaves_the_card() -> void:
+	await _open(2, true)
+	await _look_at_case()
+	await _hold(Perks.unique_seconds(_run) / 2.0)
+	assert_object(_shop.alarm_clerk).is_not_null()
+	assert_int(_run.pocket_cards.size()).is_equal(0)
+	assert_object(_run.unique_in_case(0)).is_not_null()
+	_shop.end_alarm(false)
+	await _hold(Perks.unique_seconds(_run) + 0.3)
+	assert_int(_run.pocket_cards.size()).is_equal(1)
+
+
+func test_looking_away_halfway_rings_it_too() -> void:
+	await _open(2, true)
+	await _look_at_case()
+	_runner.simulate_action_press("interact")
+	await _frames(20)
+	_player.rotation.y = PI
+	await _settle()
+	assert_object(_shop.alarm_clerk).is_not_null()
+	_runner.simulate_action_release("interact")
+
+
+func test_an_interrupted_lever_rings_nothing() -> void:
+	await _open()
+	await _look_at_lever()
+	await _hold(0.2)
+	assert_object(_shop.alarm_clerk).is_null()
+	assert_bool(_run.shops[0].secret_open).is_false()

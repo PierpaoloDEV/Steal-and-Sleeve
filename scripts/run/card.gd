@@ -81,9 +81,15 @@ func art_key() -> String:
 	return key + ":copy" if is_copy else key
 
 
-## Se il Duplicatore può ancora fotocopiarla (§6.8): è un originale mai passato di lì.
+## Se è una Leggendaria unica, quella di una stanza segreta (§7.5).
+func is_unique() -> bool:
+	return card_set.is_unique()
+
+
+## Se il Duplicatore può ancora fotocopiarla (§6.8): è un originale mai passato di lì, e non una
+## Leggendaria unica.
 func can_be_copied() -> bool:
-	return not is_copy and not duplicated
+	return not is_copy and not duplicated and not is_unique()
 
 
 ## La copia del Duplicatore (§6.8): stessa carta, col timbro "COPIA", che non si duplica più. Le
@@ -144,7 +150,7 @@ static func from_reader(data: SaveReader) -> Card:
 	if card.card_set == null:
 		data.fail()
 		card.card_set = CardSets.base_set()
-	elif card.index < 0 or card.index >= CardSetData.CARD_COUNT:
+	elif card.index < 0 or card.index >= card.card_set.card_count():
 		data.fail()
 		card.index = 0
 	return card

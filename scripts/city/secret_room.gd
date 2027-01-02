@@ -6,10 +6,15 @@ extends Node3D
 ## Gli indizi sono nel negozio: graffi e luce sotto lo scaffale, e una bustina di troppo che
 ## Aspiratore e Granata non portano via.
 ## Tirare la leva è un furto come gli altri: chi ti vede ti dà un richiamo e il passaggio resta chiuso.
-## Non tocca i dati: chiede al Run (`open_secret`). L'aspetto è in `secret_room.tscn`, con l'origine al
+## Nella teca c'è una **Leggendaria unica** (§7.5). Prenderla è un furto lento, e se lo lasci a metà la
+## teca suona: il commesso più vicino ti corre incontro come per una telecamera.
+## Non tocca i dati: chiede al Run (`open_secret`, `steal_unique`). L'aspetto è in `secret_room.tscn`, con l'origine al
 ## centro del varco; il muro di fondo e le sue decorazioni si tagliano qui, perché il varco cambia posto.
 
 const ROOM_SCENE := preload("res://scenes/city/visual/secret_room.tscn")
+const CARD_SHADER := preload("res://assets/shaders/card_holo_3d.gdshader")
+## Da quanto lontano si sente la teca che suona.
+const ALARM_HEARD_FROM := 60.0
 ## Il varco: metà larghezza e altezza. Lo scaffale è più basso, quindi dietro porta un pannello.
 const HALF_DOOR := 0.62
 const DOOR_HEIGHT := 1.95
@@ -39,6 +44,11 @@ var _lever: StaticBody3D
 var _scene: Node3D
 var _open := false
 var _moving: Tween
+## La carta che si vede nella teca; null se è vuota.
+var _card: Card
+var _card_view: MeshInstance3D
+var _take: Interactable
+var _alarm: AudioStreamPlayer3D
 
 
 ## Quale scaffale nasconde il varco: uno del muro di fondo al piano terra, non agli estremi.
@@ -59,6 +69,7 @@ func setup(shop: Shop, p_shelf: int, model: Node3D) -> void:
 	_build_panel()
 	_open_wall()
 	_build_lever()
+	_build_case()
 	_open = _shop.run.shop_at(_shop.index).secret_open
 	if _open:
 		_model.position = _home + PUSH + SLIDE
@@ -68,7 +79,7 @@ func setup(shop: Shop, p_shelf: int, model: Node3D) -> void:
 ## Quello che cambia qui: il negozio lo guarda per sapere quando rimettersi in pari.
 func state() -> Array:
 	var here := _shop.run.shop_at(_shop.index)
-	return [here.secret_found, here.secret_open]
+	return [here.secret_found, here.secret_open, here.unique_taken]
 
 
 func lever_body() -> StaticBody3D:
@@ -77,6 +88,20 @@ func lever_body() -> StaticBody3D:
 
 func is_moving() -> bool:
 	return _moving != null and _moving.is_running()
+
+
+## Il vetro della teca, che è quello che si mira per rubare la carta.
+func case_body() -> StaticBody3D:
+	return _scene.get_node("Room/Case/Glass")
+
+
+## La teca suona, o smette: lo decide il negozio (`Shop.start_alarm`).
+func ring(on: bool) -> void:
+	if on:
+		Audio.play(_alarm)
+		EventBus.sound_heard.emit("CAPTION_ALARM", _alarm, ALARM_HEARD_FROM)
+	else:
+		Audio.stop(_alarm)
 
 
 ## Se `local` (nello spazio del negozio) è nella stanza o nel varco.
@@ -90,7 +115,7 @@ func way_in() -> PackedVector3Array:
 	return [position + STEP_OUT, position + STEP_IN]
 
 
-## Rimette in pari leva e scaffale col Run.
+## Rimette in pari leva, teca e scaffale col Run.
 func sync() -> void:
 	var run := _shop.run
 	var here := run.shop_at(_shop.index)
@@ -98,6 +123,7 @@ func sync() -> void:
 	pull.enabled = run.can_open_secret(_shop.index)
 	pull.hold_seconds = Perks.steal_seconds(run)
 	pull.prompt_key = "OPEN_SECRET" if here.secret_found else "STEAL"
+	_sync_case()
 	if here.secret_open == _open:
 		return
 	_open = here.secret_open
@@ -151,6 +177,45 @@ func _build_lever() -> void:
 	pull.interacted.connect(_on_pulled)
 	_lever.add_child(pull)
 	_model.add_child(_lever)
+
+
+func _build_case() -> void:
+	_card_view = _scene.get_node("Room/Case/Card")
+	var paint := ShaderMaterial.new()
+	paint.shader = CARD_SHADER
+	_card_view.material_override = paint
+	_take = Interactable.new()
+	_take.name = "Interactable"
+	_take.prompt_key = "STEAL_UNIQUE"
+	_take.is_theft = true
+	_take.by_hand = true
+	_take.interacted.connect(_on_taken)
+	_take.given_up.connect(func(_by: Node) -> void: _shop.start_alarm(self))
+	case_body().add_child(_take)
+	_alarm = Audio.speaker(case_body(), "Alarm", &"alarm", ALARM_HEARD_FROM)
+	CardArt.art_ready.connect(_on_art_ready)
+	_sync_case()
+
+
+func _sync_case() -> void:
+	var run := _shop.run
+	_take.enabled = run.can_steal_unique(_shop.index)
+	_take.hold_seconds = Perks.unique_seconds(run)
+	_card = run.unique_in_case(_shop.index)
+	_card_view.visible = _card != null
+	if _card != null:
+		(_card_view.material_override as ShaderMaterial).set_shader_parameter("tex", CardArt.big_texture(_card))
+
+
+## La carta è pronta: prende il posto della faccia semplificata.
+func _on_art_ready(key: String) -> void:
+	if _card != null and _card.art_key() == key:
+		_sync_case()
+
+
+func _on_taken(_by: Node) -> void:
+	_shop.run.steal_unique(_shop.index)
+	_shop.refresh()
 
 
 ## Il pannello dietro lo scaffale: chiude il varco col colore del muro e si muove con lui.

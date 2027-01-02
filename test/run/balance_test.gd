@@ -9,7 +9,7 @@ func test_the_levers_of_the_spec() -> void:
 			{2: 100_00, 3: 500_00, 4: 15_000_00, 5: 90_000_00, 6: 4_000_000_00} as Dictionary[int, int])
 	assert_int(balance.day_seconds).is_equal(4 * 60)
 	assert_dict(balance.set_multipliers).is_equal(
-			{1: 1.0, 2: 2.5, 3: 6.0, 4: 15.0, 5: 40.0, 7: 100.0} as Dictionary[int, float])
+			{0: 1.0, 1: 1.0, 2: 2.5, 3: 6.0, 4: 15.0, 5: 40.0, 7: 100.0} as Dictionary[int, float])
 
 
 func test_every_list_is_filled() -> void:

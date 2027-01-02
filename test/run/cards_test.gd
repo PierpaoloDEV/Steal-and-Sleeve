@@ -45,7 +45,8 @@ func test_higher_levels_have_more_secrets_and_legendaries() -> void:
 	for level: int in CardSetData.RARITY_COUNTS:
 		var counts: Array = CardSetData.RARITY_COUNTS[level]
 		assert_int(counts.reduce(func(a: int, b: int) -> int: return a + b)) \
-				.override_failure_message("livello %d" % level).is_equal(CardSetData.CARD_COUNT)
+				.override_failure_message("livello %d" % level).is_equal(
+				5 if level == CardSetData.UNIQUE_LEVEL else CardSetData.CARD_COUNT)
 	assert_array(CardSetData.RARITY_COUNTS[5]).is_equal([40, 32, 22, 10, 10, 6])
 
 

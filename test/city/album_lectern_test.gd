@@ -255,3 +255,19 @@ func test_the_page_of_a_mixed_set_of_old_saves_goes_away_with_its_last_card() ->
 	await _frames(1)
 	await _open()
 	assert_object(_book.shown_set()).is_same(CardSets.all()[-1])
+
+
+func test_the_unique_legendaries_have_a_page_with_five_big_places() -> void:
+	var unique := Card.new(CardSets.unique_set(), 3)
+	await _load([unique])
+	await _open()
+	assert_object(_book.shown_set()).is_same(CardSets.unique_set())
+	assert_bool((_book.find_child("UniqueSlots", true, false) as Control).visible).is_true()
+	assert_bool((_book.find_child("Slots", true, false) as Control).visible).is_false()
+	assert_bool(_book.pick(unique)).is_true()
+	assert_str((_book.find_child("Progress", true, false) as Label).text).is_equal("1/5")
+	_book.click_slot(3)
+	assert_str(_book.quip_text()).is_equal(tr("CARD_QUIP_UNI_3"))
+	assert_bool(_book.stamp_shown()).is_false()
+	_book.turn(1)
+	assert_bool((_book.find_child("Slots", true, false) as Control).visible).is_true()

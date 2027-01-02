@@ -206,6 +206,7 @@ PICK_CARD,Sfila la carta dalla tasca,Pick the card from the pocket,Birlar la car
 STEAL_TABLE_PACK,Ruba la bustina dal tavolo,Steal the pack from the table,Robar el sobre de la mesa,Voler le booster sur la table,Booster vom Tisch klauen,Roubar o pacote da mesa
 STEAL_TABLE_CARD,Ruba la carta dal tavolo,Steal the card from the table,Robar la carta de la mesa,Voler la carte sur la table,Karte vom Tisch klauen,Roubar a carta da mesa
 STEAL_KEY,Ruba la chiave,Steal the key,Robar la llave,Voler la clé,Schlüssel klauen,Roubar a chave
+STEAL_UNIQUE,Ruba la carta dalla teca,Steal the card from the case,Robar la carta de la vitrina,Voler la carte dans la vitrine,Karte aus der Vitrine klauen,Roubar a carta da vitrine
 OPEN_SECRET,Apri il passaggio,Open the passage,Abrir el pasadizo,Ouvrir le passage,Geheimgang öffnen,Abrir a passagem
 OPEN_CABINET,Apri la vetrinetta,Open the display case,Abrir la vitrina,Ouvrir la vitrine,Vitrine öffnen,Abrir a vitrine
 CABINET_LOCKED,Chiusa: serve la chiave,Locked: you need the key,Cerrada: hace falta la llave,Fermée : il faut la clé,Verschlossen: Schlüssel fehlt,Trancada: precisa da chave

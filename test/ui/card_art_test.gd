@@ -305,6 +305,19 @@ func test_the_frame_is_the_same_for_every_set_and_takes_the_rarity_color() -> vo
 		assert_object(panel.bg_color).is_equal(CardFace.RARITY_COLORS[card.rarity()])
 
 
+## Una Leggendaria unica si riconosce a colpo d'occhio: color notte coi testi d'oro (§7.5).
+func test_a_unique_legendary_does_not_look_like_a_legendary() -> void:
+	var face: CardFace = auto_free((load(FACE) as PackedScene).instantiate())
+	add_child(face)
+	var panel := face.get_theme_stylebox("panel") as StyleBoxFlat
+	face.show_card(Card.new(CardSets.unique_set(), 0))
+	assert_object(panel.bg_color).is_equal(CardFace.UNIQUE_COLOR)
+	assert_str((face.get_node("Number") as Label).text).is_equal("UNI 1/5")
+	face.show_card(_card(118))
+	assert_object(panel.bg_color).is_equal(CardFace.RARITY_COLORS[CardSetData.Rarity.LEGENDARY])
+	assert_object((face.get_node("Name") as Label).get_theme_color("font_color")).is_equal(Color.WHITE)
+
+
 ## Il testo si rimpicciolisce finché ci sta, ma resta leggibile (§7.2).
 func test_the_longest_names_and_titles_fit_in_every_language() -> void:
 	var face: CardFace = auto_free((load(FACE) as PackedScene).instantiate())
@@ -312,8 +325,8 @@ func test_the_longest_names_and_titles_fit_in_every_language() -> void:
 	var before := TranslationServer.get_locale()
 	for locale: String in ["it", "en", "es", "fr", "de", "pt_BR"]:
 		TranslationServer.set_locale(locale)
-		for card_set in CardSets.all():
-			for index in range(0, CardSetData.CARD_COUNT, 3):
+		for card_set in CardSets.all() + [CardSets.unique_set()]:
+			for index in range(0, card_set.card_count(), 1 if card_set.is_unique() else 3):
 				face.show_card(Card.new(card_set, index))
 				for path: String in ["Name", "Title", "Number"]:
 					var label := face.get_node(path) as Label
@@ -364,8 +377,8 @@ func test_the_creature_leaves_the_window_only_where_it_may() -> void:
 
 func test_every_illustration_belongs_to_a_card_and_has_its_proportions() -> void:
 	var found := 0
-	for card_set in CardSets.all():
-		for index in CardSetData.CARD_COUNT:
+	for card_set in CardSets.all() + [CardSets.unique_set()]:
+		for index in card_set.card_count():
 			for overflow: bool in [false, true]:
 				var path := CardArt.illustration_path(card_set, index, overflow)
 				if not ResourceLoader.exists(path):

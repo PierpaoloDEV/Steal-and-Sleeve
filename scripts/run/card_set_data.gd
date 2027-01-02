@@ -8,7 +8,7 @@ extends Resource
 ## (`SetPlace`: sfondo e i suoi colori, altri 5 titoli). Coppie e nomi sono scritti a mano;
 ## `combine` rifà quelli rimescolati dei salvataggi di prima della #225.
 
-## Ogni set ha 120 carte (§7.1).
+## Ogni set ha 120 carte (§7.1), tranne le Leggendarie uniche (`card_count`).
 const CARD_COUNT := 120
 ## Le rarità (§7.2), dalla più comune alla più rara.
 enum Rarity { COMMON, UNCOMMON, RARE, ULTRA_RARE, SECRET, LEGENDARY }
@@ -17,9 +17,14 @@ const RARITY_KEYS: Array[String] = ["RARITY_COMMON", "RARITY_UNCOMMON", "RARITY_
 		"RARITY_ULTRA_RARE", "RARITY_SECRET", "RARITY_LEGENDARY"]
 ## Il livello dei set della Fiera, che non è un livello di negozio (§7.1).
 const FAIR_LEVEL := 7
+## Il livello delle Leggendarie uniche (§7.5), che nessun negozio vende.
+const UNIQUE_LEVEL := 0
+## I loro nomi, scritti a mano e uguali in tutte le lingue: una carta per ogni stanza segreta.
+const UNIQUE_NAMES: Array[String] = ["Sgraffilauro", "Tecamino", "Serrabrax", "Zittibombo", "Fantorchio"]
 ## Quante carte di ogni rarità ha un set, per livello (§7.1): salendo ci sono più Segrete e
 ## Leggendarie al posto di qualche Comune.
 const RARITY_COUNTS := {
+	UNIQUE_LEVEL: [0, 0, 0, 0, 0, 5],
 	1: [48, 32, 22, 10, 6, 2],
 	2: [48, 32, 22, 10, 6, 2],
 	3: [47, 32, 22, 10, 6, 3],
@@ -35,6 +40,7 @@ const TITLE_COUNT := 10
 enum Style { CLASSIC, COMIC, PIXEL, NEON, MUSEUM, SKETCH }
 ## Lo stile di ogni livello (§7.2): il Megastore (6) vende un set del 5, quindi Museo.
 const STYLES := {
+	UNIQUE_LEVEL: Style.CLASSIC,
 	1: Style.CLASSIC,
 	2: Style.COMIC,
 	3: Style.PIXEL,
@@ -57,7 +63,7 @@ const _SYLLABLES_END := ["lauro", "zilla", "pone", "gnac", "tto", "dorso", "mino
 @export var subject: SetSubject
 ## Dove stanno: sfondo, colori dello sfondo, titoli da 5 a 9.
 @export var place: SetPlace
-## Uno degli 11 set, non un rimescolato dei salvataggi vecchi (§7.1): nome scritto a mano e frasi buffe nell'Album (§7.2).
+## Uno degli 11 set o le Leggendarie uniche, non un rimescolato dei salvataggi vecchi (§7.1): nome scritto a mano e frasi buffe nell'Album (§7.2).
 @export var first_city := false
 ## Il livello del negozio che lo vende, da 1 a 5, o `FAIR_LEVEL` per la Fiera.
 @export var level := 1
@@ -75,6 +81,16 @@ func code() -> String:
 ## Quante carte di rarità `rarity` ha il set.
 func rarity_count(rarity: Rarity) -> int:
 	return RARITY_COUNTS[level][rarity]
+
+
+## Quante carte ha il set.
+func card_count() -> int:
+	return UNIQUE_NAMES.size() if is_unique() else CARD_COUNT
+
+
+## Se sono le Leggendarie uniche delle stanze segrete (§7.5), fuori dagli 11 set.
+func is_unique() -> bool:
+	return level == UNIQUE_LEVEL
 
 
 ## Quanto vale il set rispetto al set base (§7.1).
@@ -137,7 +153,7 @@ func quip_count() -> int:
 ## (§7.2, §7.4), es. "CARD_QUIP_CON_0"; vuota se la carta non ne ha.
 func quip_key(index: int) -> String:
 	var first := first_index(Rarity.SECRET)
-	if not first_city or index < first or index >= CARD_COUNT:
+	if not first_city or index < first or index >= card_count():
 		return ""
 	return "CARD_QUIP_%s_%d" % [id, index - first]
 
@@ -162,7 +178,7 @@ func first_index(rarity: Rarity) -> int:
 	return first
 
 
-## Cosa c'è stampato sulla carta numero `index`, da 0 a `CARD_COUNT - 1`.
+## Cosa c'è stampato sulla carta numero `index`, da 0 a `card_count() - 1`.
 func card(index: int) -> CardInfo:
 	if _cards.is_empty():
 		_cards = _make_cards()
@@ -175,16 +191,19 @@ func _make_cards() -> Array[CardInfo]:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = card_seed
 	var titles: Array[int] = []
-	for i in CARD_COUNT:
+	for i in card_count():
 		titles.append(i % TITLE_COUNT)
-	_shuffle(titles, rng)
+	if not is_unique():
+		_shuffle(titles, rng)
 	var used := {}
 	var cards: Array[CardInfo] = []
-	for index in CARD_COUNT:
+	for index in card_count():
 		var info := CardInfo.new()
 		info.name = _pick(rng, _SYLLABLES_START) + _pick(rng, _SYLLABLES_MIDDLE) + _pick(rng, _SYLLABLES_END)
 		while used.has(info.name):
 			info.name = _pick(rng, _SYLLABLES_START) + _pick(rng, _SYLLABLES_MIDDLE) + _pick(rng, _SYLLABLES_END)
+		if is_unique():
+			info.name = UNIQUE_NAMES[index]
 		used[info.name] = true
 		var rarity := rarity_of(index)
 		info.title = titles[index]

@@ -11,6 +11,9 @@ extends Node
 
 ## Emesso quando il giocatore usa l'oggetto.
 signal interacted(by: Node)
+## Emesso quando il giocatore lascia a metà un'azione da tenere premuta: molla, guarda altrove o si
+## allontana. Non se lo ferma un commesso.
+signal given_up(by: Node)
 
 ## Chiave di traduzione del verbo mostrato nel prompt.
 @export var prompt_key := "INTERACT_GENERIC"
