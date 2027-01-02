@@ -479,8 +479,12 @@ In ogni città **5 negozi** nascondono una stanza dietro uno scaffale del muro d
 - **È un furto** (§4): se ti vedono prendi un richiamo e il passaggio resta chiuso.
 - **Resta aperto fino alla mattina dopo**, poi si richiude. Da quando l'hai trovato la leva dice **"[E] Apri il passaggio"** e funziona anche a tasche piene.
 - **Dentro** sei ancora nel negozio: chi sorveglia ti vede dal varco, ti può raggiungere e portare fuori. Se il negozio chiude con te dentro, il passaggio resta aperto ed esci come sempre.
-- **La stanza** è piccola (2,9 × 1,5 m, quanto lascia libero il lotto del Megastore), con al centro una **teca**. Per ora il contenuto è provvisorio: la Leggendaria unica arriva con la #290, l'aspetto definitivo e i suoni con la #294.
-- **Salvataggio:** per ogni negozio, se il passaggio è stato trovato e se oggi è aperto. Nei salvataggi di prima le stanze ci sono, tutte da trovare.
+- **La stanza** è piccola (2,9 × 1,5 m, quanto lascia libero il lotto del Megastore), con al centro una **teca**. L'aspetto definitivo e i suoni arrivano con la #294.
+- **Nella teca** c'è una **Leggendaria unica** (§7.5), una diversa per ognuna delle 5 stanze. Si ruba tenendo premuto **E** ("Ruba la carta dalla teca"), da vicino: è un furto **lento, 4 volte** quello di una bustina (3,2 s, meno con Mani veloci), e serve posto in tasca.
+  - **Se lasci a metà** (molli, guardi altrove o ti allontani) **la teca suona**: il commesso più vicino ti corre incontro come con una telecamera (§4.4). Se ti raggiunge è 1 richiamo, se esci prima niente. La carta resta nella teca e si può riprovare. Vale anche per un tocco breve.
+  - **Presa la carta, la teca resta vuota** fino al cambio città, anche potenziando il negozio.
+  - **Se ti cacciano da quel negozio o resti per strada di notte** con la carta ancora in tasca, torna nella sua teca. Quando è sul vassoio a casa è al sicuro.
+- **Salvataggio:** per ogni negozio, se il passaggio è stato trovato, se oggi è aperto e se la teca è vuota. Nei salvataggi di prima le stanze ci sono, tutte da trovare e con le teche piene.
 
 ## 4. Stealth: commessi, controllori, telecamere
 
@@ -519,7 +523,7 @@ Il sospetto cala nel tempo se non fai nulla di strano: −10%/s fuori dalla vist
 ### 4.3 Richiami
 - Il limite è **sempre 3 richiami**, qualunque sia il livello del negozio (per ora; si potrà rivedere in bilanciamento).
 - Un flagrante costa **1 richiamo**, che sia del **commesso** o del **controllore**. Le **telecamere** non ne danno da sole, ma se durante l'allarme il commesso ti raggiunge ne prendi 1 (§4.4).
-- **Nessuno ti toglie mai le bustine che hai in tasca o nel sacco.** Quando ti prendono (flagrante, allarme o sirena della granata) torna sullo scaffale solo l'oggetto rubato che hai in mano, bustina o box.
+- **Nessuno ti toglie mai le bustine che hai in tasca o nel sacco.** Quando ti prendono (flagrante, allarme o sirena della granata) torna sullo scaffale solo l'oggetto rubato che hai in mano, bustina o box. Unica eccezione la **Leggendaria unica**: se ti cacciano dal suo negozio prima di averla portata a casa torna nella teca (§3.10), sennò sarebbe persa fino al cambio città.
 - Sono **del negozio**, non del singolo osservatore: con più commessi restano 3 in tutto.
 - I richiami si azzerano ogni giornata.
 
@@ -951,7 +955,7 @@ Una grossa "fotocopiatrice" per carte (Ferramenta, livello 4 del retrobottega, 4
 
 **Regole per non rompere l'economia**
 - **Una copia non si può duplicare** e **ogni originale si duplica una sola volta** (dopo il primo passaggio riceve il segno "già fotocopiata"). Senza queste regole basterebbe mettere 10 duplicatori in fila per moltiplicare le carte all'infinito.
-- Le carte che non si possono duplicare (copie e originali già fotocopiati) **passano e basta**: non serve filtrarle prima.
+- Le carte che non si possono duplicare (copie, originali già fotocopiati e Leggendarie uniche, §7.5) **passano e basta**: non serve filtrarle prima.
 - Le copie **non valgono per l'album**.
 - Le comprano tutti, grossista e clienti, al valore della copia.
 - Le copie vendute al grossista contano per la saturazione del mercato (§7.3): vendere 50 copie della stessa carta in un giorno ne abbassa il prezzo.
@@ -1150,6 +1154,23 @@ Colori provati con gli stili: i set si riconoscono in tutti e sei, anche se al M
   - una riga nel resoconto serale (§5.5);
   - un timbro dorato **"COMPLETO"** sulla pagina del set nell'album.
 - Dopo il cambio città l'Album resta (§12.5) e si continua: i set sono gli stessi (§7.1).
+
+### 7.5 Leggendarie uniche
+Cinque carte fuori dagli 11 set, che si trovano **solo nelle teche delle stanze segrete** (§3.10), una per stanza (decisioni con l'utente, 2027-01-02, #290). Non escono mai da bustine, tavoli, passanti o Vecchie edizioni.
+
+| N. | Nome | Titolo | Frase buffa |
+|---|---|---|---|
+| 1 | Sgraffilauro | Copia Unica | In tutto il mondo ne esiste una copia sola. Ogni città ha la sua. |
+| 2 | Tecamino | Sotto Vetro | Vive sotto vetro da trent'anni. Quando vuole un po' di privacy, ci alita sopra. |
+| 3 | Serrabrax | dei Sette Lucchetti | Sette lucchetti e le chiavi introvabili. Nessuno ha il coraggio di dirgli che le ha in testa. |
+| 4 | Zittibombo | in Punta di Piedi | Non fa il minimo rumore. L'allarme suona solo per fargli compagnia. |
+| 5 | Fantorchio | dell'Uscita Sbagliata | Ha scavato tre anni per scappare dalla teca. È uscito in quella accanto. |
+
+- **Aspetto:** stessa impaginazione delle altre, ma la carta è **color notte con nome, titolo e numero d'oro**, mentre una Leggendaria normale è tutta d'oro. Sigla **UNI**, numero su 5. Ogni illustrazione è una scena su misura.
+- **Valore:** 250 €, come una Leggendaria del set base. È un trofeo, non un guadagno.
+- **Cosa ci si fa:** è una carta come le altre. Si vende, si mette in un espositore o nell'Album; smistatori, Raccoglitore e vendita la trattano da Leggendaria. Il Duplicatore la fa passare senza copiarla.
+- **Nell'Album** hanno una **pagina speciale** con cinque posti grandi. Compare solo quando ne hai una, nel mazzetto o nell'Album: prima non si sa che esistono. Non è un set: non dà timbro, avviso né traguardo, e non conta per completare gli 11.
+- **Al cambio città** le teche della città nuova sono di nuovo piene, con le stesse cinque carte.
 
 ---
 
@@ -2221,6 +2242,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Errori di stampa di valore diverso: nome ×3, Attacco/Difesa ×5, illustrazione capovolta ×7; si vedono anche nel mazzetto dell'Album, ma l'etichetta compare solo a cose fatte (§7.2, §7.4).
 - Moltiplicatori dei set per livello del negozio (§7.1) e curva di bilanciamento verso la villa (§8.1).
 - Sbustatori comprati una volta, tutti uguali, con la loro scrivania, nessuno stipendio; scala di velocità poi bracci meccanici (§6.5, §9.6).
+- Leggendarie uniche: 5 carte fuori dai set, una per stanza segreta, da 250 €. Furto lento dalla teca; lasciarlo a metà fa suonare l'allarme. Pagina speciale nell'Album che non si completa; il Duplicatore non le copia (§7.5).
 - Passanti in strada, 1 su 4 con una bustina o una carta che sporge: si sfila da dietro mentre camminano, nessuno ti becca, la sera hanno le tasche vuote (§3.9).
 - Stanze segrete: 5 negozi per città scelti a caso, uno tra i primi 2; dal livello 2 e restano potenziando. Si aprono con una leva camuffata da bustina; se ti vedono vale come un furto e il passaggio resta chiuso (§3.10).
 - 3 richiami per qualunque negozio, in tutto e non per commesso; anche il controllore ne dà 1 alla volta (§4.3).

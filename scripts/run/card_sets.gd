@@ -11,6 +11,8 @@ const BASE_ID := "CON"
 ## Gli 11 set, nell'ordine della tabella di §7.1: dal livello 1 alla Fiera.
 const IDS: Array[String] = ["CON", "VER", "PAR", "ELE", "OLT", "SPA", "ABI", "DIV",
 		"NOB", "SCA", "INV"]
+## Le Leggendarie uniche delle stanze segrete (§7.5): non stanno tra gli 11, quindi nessuno le vende.
+const UNIQUE_ID := "UNI"
 
 static var _loaded := {}
 
@@ -33,6 +35,11 @@ static func find(id: String) -> CardSetData:
 
 static func base_set() -> CardSetData:
 	return find(BASE_ID)
+
+
+## Le 5 Leggendarie uniche (§7.5).
+static func unique_set() -> CardSetData:
+	return find(UNIQUE_ID)
 
 
 ## Gli 11 set, nell'ordine di `IDS`.
@@ -61,7 +68,7 @@ static func _of_later_city(id: String) -> CardSetData:
 	var city := parts[1].to_int()
 	var level := parts[3].to_int()
 	var card_seed := parts[4].to_int()
-	if city < 2 or not CardSetData.RARITY_COUNTS.has(level) \
+	if city < 2 or level < 1 or not CardSetData.RARITY_COUNTS.has(level) \
 			or city_id(parts[0], city, parts[2], level, card_seed) != id:
 		return null
 	var card_set := CardSetData.combine(find(parts[0]).subject, find(parts[2]).place, level, card_seed)

@@ -344,11 +344,15 @@ func _update_focus() -> void:
 			_hidden.append(interactable)
 	var prompt := hit.prompt_text() if hit != null else ""
 	if hit != focused:
+		var left: Interactable = focused if _hold_shown > 0.0 and is_instance_valid(focused) else null
 		focused = hit
 		_prompt_shown = prompt
 		_steal_once.stop()
 		hold.retarget(Input.is_action_pressed(_use_action()) and not _steal_once.enabled())
 		focus_changed.emit(focused)
+		if is_instance_valid(left) and left.enabled:
+			_show_hold(0.0)
+			left.given_up.emit(self)
 	elif prompt != _prompt_shown:
 		# Stesso oggetto, verbo cambiato (il prezzo, i soldi che hai): si riscrive il foglietto.
 		# Se invece l'oggetto è stato tolto mentre lo miravi, qui diventa null e il foglietto sparisce.
@@ -386,11 +390,14 @@ func _update_use(delta: float) -> void:
 	if vacuum.is_on():
 		_steal_once.stop()
 		held = false
+	var started := _hold_shown > 0.0
 	var done := hold.update(delta, held, focused.hold_seconds)
 	_show_hold(hold.fraction(focused.hold_seconds))
 	if done:
 		_steal_once.stop()
 		focused.interact(self)
+	elif started and not held:
+		focused.given_up.emit(self)
 
 
 ## Le azioni senza prompt si usano premendo il loro tasto. F a vuoto rimette giù la bustina

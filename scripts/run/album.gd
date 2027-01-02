@@ -63,9 +63,10 @@ func filled(card_set: CardSetData) -> int:
 	return (_slots.get(card_set.id, {}) as Dictionary).size()
 
 
-## Se il set `card_set` è completo: tutti i 120 posti pieni (§7.4).
+## Se il set `card_set` è completo: tutti i 120 posti pieni (§7.4). La pagina delle Leggendarie uniche
+## non è un set e non si completa (§7.5).
 func is_complete(card_set: CardSetData) -> bool:
-	return filled(card_set) >= CardSetData.CARD_COUNT
+	return not card_set.is_unique() and filled(card_set) >= card_set.card_count()
 
 
 ## Quanti posti pieni ci sono, in tutti i set.
@@ -136,7 +137,7 @@ static func from_reader(data: SaveReader) -> Album:
 				continue
 			# Il JSON dà i numeri come float: vanno bene solo interi.
 			if not (item is int or (item is float and item == floorf(item))) \
-					or item < 0 or item >= CardSetData.CARD_COUNT:
+					or item < 0 or item >= card_set.card_count():
 				data.fail()
 				continue
 			album.add(Card.new(card_set, int(item)))

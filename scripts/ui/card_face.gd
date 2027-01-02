@@ -37,6 +37,9 @@ const FULL_ART_EDGE := Vector2(8, 8)
 const ATTACK_RADIUS := 61.0
 const STATS_SPOT := Vector2(55, 436)
 const FULL_ART_STATS_SPOT := Vector2(55, 454)
+## Le Leggendarie uniche (§7.5) sono color notte coi testi d'oro: da una Leggendaria, che è tutta d'oro,
+## si distinguono anche da lontano.
+const UNIQUE_COLOR := Color("231542")
 ## Titolo e numero sui colori chiari sono scuri, sugli altri bianchi.
 const INK := Color("1c1424")
 const LIGHT_LUMINANCE := 0.45
@@ -78,7 +81,7 @@ var drawn := false
 func show_card(card: Card) -> void:
 	var info := card.info()
 	var rarity := card.rarity()
-	_paint(rarity, card.full_art)
+	_paint(rarity, card.full_art, card.is_unique())
 	_place_art(card)
 	_art.visible = true
 	_art_blank.visible = false
@@ -95,7 +98,7 @@ func show_card(card: Card) -> void:
 	_stats.visible = true
 	_stats.position = _full_art_stats_spot if card.full_art else _stats_spot
 	_show_stars(rarity, card.full_art)
-	_set_text(_number, "%s %d/%d" % [card.card_set.code(), card.index + 1, CardSetData.CARD_COUNT])
+	_set_text(_number, "%s %d/%d" % [card.card_set.code(), card.index + 1, card.card_set.card_count()])
 	_set_text(_title, tr(card.card_set.title_key(info.title)))
 	_number.visible = true
 	_title.visible = true
@@ -134,8 +137,8 @@ static func set_holo(material: ShaderMaterial, card: Card) -> void:
 
 
 ## Colori, finestra e cornice: nelle Full art l'illustrazione copre tutta la carta (§7.2).
-func _paint(rarity: CardSetData.Rarity, full_art: bool) -> void:
-	var color := Color.BLACK if full_art else RARITY_COLORS[rarity]
+func _paint(rarity: CardSetData.Rarity, full_art: bool, unique := false) -> void:
+	var color := Color.BLACK if full_art else UNIQUE_COLOR if unique else RARITY_COLORS[rarity]
 	(get_theme_stylebox("panel") as StyleBoxFlat).bg_color = color
 	var window := Rect2(Vector2.ZERO, SIZE) if full_art else ART_RECT
 	_window.position = window.position
@@ -143,7 +146,9 @@ func _paint(rarity: CardSetData.Rarity, full_art: bool) -> void:
 	_frame.visible = not full_art
 	_full_art_shade.visible = full_art
 	_name.add_theme_constant_override("outline_size", 16 if full_art else 0)
-	var text := INK if color.get_luminance() > LIGHT_LUMINANCE else Color.WHITE
+	var gold := RARITY_COLORS[CardSetData.Rarity.LEGENDARY]
+	_name.add_theme_color_override("font_color", gold if unique else Color.WHITE)
+	var text := gold if unique else INK if color.get_luminance() > LIGHT_LUMINANCE else Color.WHITE
 	_title.add_theme_color_override("font_color", text)
 	_number.add_theme_color_override("font_color", text)
 

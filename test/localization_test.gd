@@ -116,9 +116,9 @@ func test_keys_built_from_a_set_are_in_the_files() -> void:
 		else:
 			check.call(card_set.subject.name_key())
 			check.call(card_set.place.name_key())
-		for title in 10:
+		for title in mini(10, card_set.card_count()):
 			check.call(card_set.title_key(title))
-		for index in CardSetData.CARD_COUNT:
+		for index in card_set.card_count():
 			var quip := card_set.quip_key(index)
 			if not quip.is_empty():
 				check.call(quip)
@@ -162,7 +162,7 @@ func test_invented_names_are_the_same_in_every_language() -> void:
 		TranslationServer.set_locale(language)
 		var here: Array[String] = [CityNames.name_of(1, 7), CityNames.name_of(2, 7), CityNames.name_of(5, 99)]
 		for card_set in _all_sets():
-			for index in CardSetData.CARD_COUNT:
+			for index in card_set.card_count():
 				here.append(card_set.card(index).name)
 		names[language] = here
 	for language: String in LANGUAGES:
@@ -534,6 +534,7 @@ func _files(dir: String, extensions: Array) -> PackedStringArray:
 ## Gli 11 set e uno rimescolato per ogni chi e ogni dove, come nei salvataggi vecchi.
 func _all_sets() -> Array[CardSetData]:
 	var out := CardSets.all()
+	out.append(CardSets.unique_set())
 	for i in CardSets.IDS.size():
 		out.append(CardSets.find(CardSets.city_id(CardSets.IDS[i], 2, CardSets.IDS[(i + 3) % 11], 1, i)))
 	return out

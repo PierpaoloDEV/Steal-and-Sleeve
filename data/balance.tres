@@ -45,6 +45,7 @@ duplicator_qualities = Array[float]([0.4, 0.5, 0.6, 0.7])
 duplicator_rates = Array[int]([6, 15, 30])
 rarity_values = Array[int]([5, 25, 150, 800, 4000, 25000])
 set_multipliers = Dictionary[int, float]({
+0: 1.0,
 1: 1.0,
 2: 2.5,
 3: 6.0,

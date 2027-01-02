@@ -136,8 +136,8 @@ var _packs: Array[StaticBody3D] = []
 var _counter: StaticBody3D
 ## I percorsi, un piano per griglia.
 var _grids: Array[AStarGrid2D] = []
-## La telecamera che ha fatto partire l'allarme in corso.
-var _alarm_camera: SecurityCamera
+## La telecamera o la teca che ha fatto partire l'allarme in corso.
+var _alarm_source: Node3D
 ## Il seed della mattina di cui i controllori fanno il giro.
 var _guards_seed := 0
 var _shelves: Array[Transform3D] = []
@@ -343,9 +343,9 @@ func _fly_to_mouth(real: MeshInstance3D, player: Player) -> void:
 	tween.tween_callback(ghost.queue_free)
 
 
-## La telecamera `camera` ti ha ripreso mentre rubavi: il commesso più vicino ti corre incontro.
+## La telecamera o la teca (§3.10) `source` ti ha scoperto: suona (`ring`) e il commesso più vicino ti corre incontro.
 ## False se non parte: c'è già un allarme, ti hanno appena preso o nel negozio non c'è un commesso.
-func start_alarm(camera: SecurityCamera) -> bool:
+func start_alarm(source: Node3D) -> bool:
 	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
 	if alarm_clerk != null or grenade.siren_on() or _catch_left > 0.0 or ejection != null or player == null \
 			or not contains(player.global_position):
@@ -353,8 +353,8 @@ func start_alarm(camera: SecurityCamera) -> bool:
 	alarm_clerk = nearest_to(clerks, player.global_position) as Clerk
 	if alarm_clerk == null:
 		return false
-	_alarm_camera = camera
-	camera.ring(true)
+	_alarm_source = source
+	source.call("ring", true)
 	alarm_clerk.start_chase()
 	EventBus.alarm_started.emit(index)
 	return true
@@ -366,8 +366,8 @@ func end_alarm(caught: bool) -> void:
 		return
 	alarm_clerk.stop_chase()
 	alarm_clerk = null
-	_alarm_camera.ring(false)
-	_alarm_camera = null
+	_alarm_source.call("ring", false)
+	_alarm_source = null
 	EventBus.alarm_ended.emit(index, caught)
 
 

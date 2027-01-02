@@ -7,7 +7,8 @@ extends Control
 ##   un posto lo mostra in basso, più grande, e un altro clic sfoglia le sue carte. Lì si
 ##   leggono l'etichetta **"ERRORE DI STAMPA"** con tipo e valore, solo per le errate messe, e
 ##   la **frase buffa** delle Segrete e Leggendarie della prima città. Un set completo ha il
-##   timbro dorato **"COMPLETO"**.
+##   timbro dorato **"COMPLETO"**. Le Leggendarie uniche (§7.5) hanno una pagina speciale con cinque
+##   posti grandi, che si vede solo quando se ne ha una e non si completa.
 ## - **A destra la griglia del mazzetto:** prima le "NUOVA!", poi le altre dalla più preziosa;
 ##   passando il mouse se ne legge il valore e la si vede ingrandita sopra la pagina del set.
 ##   Un'errata si vede col suo errore e vale di conseguenza, ma nessuna scritta lo dice (§7.4).
@@ -26,6 +27,8 @@ const CARD_RATIO := 716.0 / 512.0
 ## La griglia della pagina del set: 15 colonne per 8 righe fanno i 120 posti.
 const SLOT_COLUMNS := 15
 const SLOT_WIDTH := 36.0
+## I posti della pagina speciale, tutti in una riga larga quanto la griglia.
+const UNIQUE_SLOT_WIDTH := 112.0
 const BUNDLE_COLUMNS := 7
 const BUNDLE_WIDTH := 64.0
 ## La carta ingrandita passando il mouse sul mazzetto: quanto è larga e quanto sta staccata.
@@ -45,10 +48,15 @@ var _browse := 0
 ## Le carte del mazzetto nell'ordine della griglia, e i loro riquadri.
 var _shown_bundle: Array[Card] = []
 var _bundle_cells: Array[Control] = []
+## I posti della pagina aperta: quelli di un set o quelli delle Leggendarie uniche.
 var _slot_cells: Array[Control] = []
+var _set_cells: Array[Control] = []
+var _unique_cells: Array[Control] = []
 var _mouse_before := Input.MOUSE_MODE_CAPTURED
 
 var _set_name: Label
+var _set_grid: Control
+var _unique_grid: Control
 var _progress: Label
 var _stamp: Label
 var _detail_art: TextureRect
@@ -282,7 +290,10 @@ func _refresh_page() -> void:
 		return
 	var card_set := shown_set()
 	_set_name.text = "%s  (%s)" % [card_set.display_name(), card_set.code()]
-	_progress.text = "%d/%d" % [run.album.filled(card_set), CardSetData.CARD_COUNT]
+	_progress.text = "%d/%d" % [run.album.filled(card_set), card_set.card_count()]
+	_slot_cells = _unique_cells if card_set.is_unique() else _set_cells
+	_set_grid.visible = not card_set.is_unique()
+	_unique_grid.visible = card_set.is_unique()
 	_stamp.visible = run.album.is_complete(card_set)
 	_stamp.scale = Vector2.ONE
 	_stamp.modulate.a = 1.0
@@ -318,7 +329,7 @@ func _refresh_detail() -> void:
 		return
 	_detail_art.texture = CardArt.big_texture(card)
 	_detail_name.text = "%s · %s · %d/%d" % [card.printed_name(), tr(CardSetData.RARITY_KEYS[card.rarity()]),
-			card.index + 1, CardSetData.CARD_COUNT]
+			card.index + 1, card.card_set.card_count()]
 	if card.holo:
 		_detail_name.text += "  ✦ " + tr("HOLO_CARD")
 	_misprint.text = misprint_label(card)
@@ -465,10 +476,26 @@ func _build_set_page() -> Control:
 	grid.add_theme_constant_override("h_separation", 3)
 	grid.add_theme_constant_override("v_separation", 3)
 	column.add_child(grid)
+	_set_grid = grid
 	for index in CardSetData.CARD_COUNT:
-		var cell := _make_slot_cell(index)
+		var cell := _make_slot_cell(index, SLOT_WIDTH)
 		grid.add_child(cell)
-		_slot_cells.append(cell)
+		_set_cells.append(cell)
+	var row := HBoxContainer.new()
+	row.name = "UniqueSlots"
+	row.add_theme_constant_override("separation", 5)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	# Alta quanto la griglia, così girando pagina il libro non cambia misura.
+	row.custom_minimum_size = grid.get_combined_minimum_size()
+	row.visible = false
+	column.add_child(row)
+	_unique_grid = row
+	for index in CardSets.unique_set().card_count():
+		var cell := _make_slot_cell(index, UNIQUE_SLOT_WIDTH)
+		cell.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(cell)
+		_unique_cells.append(cell)
+	_slot_cells = _set_cells
 	var detail := HBoxContainer.new()
 	detail.name = "Detail"
 	detail.custom_minimum_size = Vector2(0, 116)
@@ -552,10 +579,10 @@ func _build_bundle_page() -> Control:
 	return page
 
 
-func _make_slot_cell(index: int) -> Control:
+func _make_slot_cell(index: int, width: float) -> Control:
 	var cell := Panel.new()
 	cell.name = "Slot%d" % index
-	cell.custom_minimum_size = Vector2(SLOT_WIDTH, SLOT_WIDTH * CARD_RATIO)
+	cell.custom_minimum_size = Vector2(width, width * CARD_RATIO)
 	var pencil := StyleBoxFlat.new()
 	pencil.bg_color = Color(0, 0, 0, 0.04)
 	pencil.border_color = Cartoleria.FADED_INK

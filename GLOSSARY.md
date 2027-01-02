@@ -80,6 +80,10 @@ _Evita_: cognome, soprannome
 **Rarità**:
 La categoria di valore di una **Carta**: Comune, Non comune, Rara, Ultra rara, Segreta, Leggendaria.
 
+**Leggendaria unica**:
+Una delle cinque **Carte** fuori dai **Set** che si trovano solo nelle **Teche** delle **Stanze segrete**; nell'**Album** ha una pagina sua, che non si completa.
+_Evita_: carta segreta (Segreta è una **Rarità**), rarità nuova (è una Leggendaria)
+
 **Variante**:
 Una versione speciale di una **Carta** che ne moltiplica il valore: Olografica, **Full art** o **Errore di stampa**. Può averne più di una.
 _Evita_: edizione, versione
@@ -143,7 +147,7 @@ La stanza nascosta dietro uno scaffale di 5 **Negozi** per città, con una **Tec
 _Evita_: caveau, retrobottega, passaggio (che è solo il varco)
 
 **Teca**:
-La scatola di vetro al centro di una **Stanza segreta**.
+La scatola di vetro al centro di una **Stanza segreta**, con dentro una **Leggendaria unica**.
 _Evita_: vetrinetta (che è quella dei **Box**), espositore
 
 **Leva**:

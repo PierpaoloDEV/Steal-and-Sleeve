@@ -52,6 +52,9 @@ var grenaded := false
 var secret_found := false
 ## Oggi il passaggio è aperto: si richiude da solo la mattina.
 var secret_open := false
+## La Leggendaria unica non è più nella teca della sua stanza segreta, e non ci torna fino al cambio
+## città; se la perdi prima di metterla al sicuro torna al suo posto (`Run._return_uniques`).
+var unique_taken := false
 
 ## Quante volte gli scaffali sono cambiati: la scena si rimette in pari anche se una bustina va via e
 ## un'altra torna nello stesso momento. Non si salva.
@@ -334,6 +337,7 @@ func to_dict() -> Dictionary:
 		"grenaded": grenaded,
 		"secret_found": secret_found,
 		"secret_open": secret_open,
+		"unique_taken": unique_taken,
 		"stock_seed": str(stock_seed),
 		"card_set": card_set.id if card_set != null else "",
 		"old_set": old_set.id if old_set != null else "",
@@ -391,6 +395,9 @@ static func from_reader(saved: SaveReader) -> RunShop:
 	if saved.optional("secret_found") != null:
 		shop.secret_found = saved.boolean("secret_found")
 		shop.secret_open = saved.boolean("secret_open")
+	# Anche le Leggendarie uniche: la teca è ancora piena.
+	if saved.optional("unique_taken") != null:
+		shop.unique_taken = saved.boolean("unique_taken")
 	return shop
 
 

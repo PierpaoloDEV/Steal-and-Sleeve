@@ -304,8 +304,8 @@ func sets_of_level(level: int) -> Array[CardSetData]:
 	return CardSets.for_level(level)
 
 
-## Le pagine dell'Album (§7.4): gli 11 set e, nei salvataggi di prima della #225, quelli rimescolati
-## delle altre città che sono già nell'Album o nel mazzetto.
+## Le pagine dell'Album (§7.4): gli 11 set e, solo se ne hai già qualche carta nell'Album o nel
+## mazzetto, le Leggendarie uniche (§7.5) e i set rimescolati dei salvataggi di prima della #225.
 func known_sets() -> Array[CardSetData]:
 	var out := CardSets.all()
 	var others := album.set_ids()
@@ -1800,6 +1800,40 @@ func open_secret(shop: int) -> bool:
 	return true
 
 
+## La Leggendaria unica della stanza segreta del negozio `shop` (§7.5), una per fascia; null se il negozio
+## non ha una stanza o la teca è già vuota.
+func unique_in_case(shop: int) -> Card:
+	if not has_secret_room(shop) or shop_at(shop).unique_taken:
+		return null
+	return Card.new(CardSets.unique_set(), secret_shops().find(shop))
+
+
+## Se si può rubare adesso la carta dalla teca del negozio `shop`: serve quello che serve per rubare dallo
+## scaffale, e il passaggio aperto.
+func can_steal_unique(shop: int) -> bool:
+	return unique_in_case(shop) != null and shop_at(shop).secret_open and _open_for_you(shop) \
+			and hands_free() and not pockets_full()
+
+
+## La carta della teca va in tasca. False, senza cambiare niente, se non si può.
+func steal_unique(shop: int) -> bool:
+	if not can_steal_unique(shop):
+		return false
+	pocket_cards.append(unique_in_case(shop))
+	shop_at(shop).unique_taken = true
+	return true
+
+
+## Le Leggendarie uniche ancora in tasca tornano nella loro teca (§7.5): solo quella del negozio `only`, o
+## tutte. Senza, persa una volta non si troverebbe più fino al cambio città.
+func _return_uniques(only := -1) -> void:
+	var homes := secret_shops()
+	for card in pocket_cards.duplicate():
+		if card.is_unique() and (only < 0 or homes[card.index] == only):
+			pocket_cards.erase(card)
+			shop_at(homes[card.index]).unique_taken = false
+
+
 ## Se il box al posto `spot` del negozio `shop` si può prendere adesso: la vetrinetta è aperta e
 ## c'è posto in mano, nel Carrello o nel Borsone.
 func can_take_box(shop: int, spot: int) -> bool:
@@ -2101,13 +2135,14 @@ func catch_red_handed(shop: int, leaving := false) -> bool:
 
 
 ## Il negozio `shop` chiude per te fino a domani: quello che hai in mano e non hai pagato torna al
-## suo posto.
+## suo posto, e con lui la Leggendaria unica della sua teca, se l'hai ancora in tasca.
 func _ban(shop: int) -> void:
 	shop_at(shop).banned = true
 	if first_day_here() != null:
 		first_day_here().release_clock()
 	ejected_today.append(shop)
 	_return_packs(shop)
+	_return_uniques(shop)
 	if key_shop == shop:
 		put_back_key()
 
@@ -2520,6 +2555,7 @@ func _stranded() -> void:
 	boxes.clear()
 	bag_boxes.clear()
 	pockets.clear()
+	_return_uniques()
 	pocket_cards.clear()
 	cart_paid.clear()
 	_begin_evening()
