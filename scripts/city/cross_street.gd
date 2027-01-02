@@ -59,6 +59,8 @@ var run: Run
 ## Il nastro da spezzare; null se la via è chiusa o ci sei già passato.
 var ribbon: Node3D
 var scenery: Node3D
+## Il casinò nascosto in fondo alla Via delle fumetterie (§3.11); null in Galleria.
+var casino: Casino
 
 var _roadworks: Node3D
 var _was_open := false
@@ -73,6 +75,10 @@ func setup(p_run: Run, p_which: Run.CrossStreets, theme: CityTheme) -> void:
 	_roadworks = scenery.get_node("Roadworks")
 	(scenery.get_node("Sign") as Node3D).visible = false
 	_build_houses(theme)
+	if which == Run.CrossStreets.COMICS:
+		casino = Casino.new()
+		scenery.get_node("Beyond").add_child(casino)
+		casino.setup(run)
 	see(false)
 	sync()
 
@@ -143,8 +149,10 @@ static func depth(street: int, point: Vector3) -> float:
 	return point.z * SIDE[street]
 
 
-## Se `point` è nel passaggio o nella via `street`, piazza e lotti compresi.
+## Se `point` è nel passaggio o nella via `street`, piazza, lotti e casinò compresi.
 static func contains(street: int, point: Vector3) -> bool:
+	if street == Run.CrossStreets.COMICS and Casino.holds(point):
+		return true
 	var deep := depth(street, point)
 	if deep <= City.STREET_HALF or deep > END[street]:
 		return false

@@ -58,7 +58,7 @@ Le carte **non** si ispirano a nessun brand esistente: sono generate proceduralm
 
 **Regola delle due fasi:**
 - **Giorno = furti.** Durante il giorno nel tuo negozio puoi svuotare le tasche nello Scivolo, appena entri dalla porta, e **aprire bustine e box al banco da lavoro** (§6.2): serve solo a divertirsi, e l'orologio intanto scorre. Puoi anche prendere e posare il **mazzetto** al vassoio del banco, riempire gli **espositori** (§5.4) e caricare il **veicolo** e mandarlo a vendere (§5.2): tutto a mano, mentre l'orologio corre. Album, costruzione nel retrobottega, Ferramenta e ogni acquisto di potenziamenti sono disponibili **solo di sera**. Di giorno il tablet è appeso nel retrobottega e si può solo guardare (§9.0).
-- **Sera = tutto il resto**, senza timer: finisci quando vuoi girando il **cartello** sulla vetrina del tuo negozio da CHIUSO ad APERTO (con conferma, "Apri il negozio e inizia la giornata?"). Confermato, si legge lo scontrino del resoconto (§5.5): quando lo strappi il tuo negozio apre come gli altri e parte l'orologio. A fine giornata, quando chiudono i negozi, il cartello torna su CHIUSO da solo.
+- **Sera = tutto il resto**, senza timer: finisci quando vuoi girando il **cartello** sulla vetrina del tuo negozio da CHIUSO ad APERTO (con conferma, "Apri il negozio e inizia la giornata?"). Confermato, si legge lo scontrino del resoconto (§5.5): quando lo strappi il tuo negozio apre come gli altri e parte l'orologio. A fine giornata, quando chiudono i negozi, il cartello torna su CHIUSO da solo. Di sera apre anche il casinò nascosto, per chi lo trova (§3.11).
 - Le cose **automatiche** che hai comprato (macchinari, vendita automatica, clienti col tuo commesso) continuano a lavorare anche di giorno: non richiedono la tua presenza, quindi non ti distraggono dal rubare. All'inizio della partita non ce n'è nessuna e la sera fai tutto a mano.
 
 Il loop è infinito: ogni giornata fa guadagnare di più, i potenziamenti sbloccano negozi più ricchi (ma più sorvegliati), più automazione nel retrobottega e clienti migliori. All'inizio è tutto manuale; con i potenziamenti il negozio inizia a guadagnare anche mentre sei fuori a rubare (la parte *idle* dell'incrementale).
@@ -479,7 +479,7 @@ In ogni città **5 negozi** nascondono una stanza dietro uno scaffale del muro d
 - **È un furto** (§4): se ti vedono prendi un richiamo e il passaggio resta chiuso.
 - **Resta aperto fino alla mattina dopo**, poi si richiude. Da quando l'hai trovato la leva dice **"[E] Apri il passaggio"** e funziona anche a tasche piene.
 - **Dentro** sei ancora nel negozio: chi sorveglia ti vede dal varco, ti può raggiungere e portare fuori. Se il negozio chiude con te dentro, il passaggio resta aperto ed esci come sempre.
-- **La stanza** è piccola (2,9 × 1,5 m, quanto lascia libero il lotto del Megastore), con al centro una **teca**. L'aspetto definitivo e i suoni arrivano con la #294.
+- **La stanza** è piccola (2,9 × 1,5 m, quanto lascia libero il lotto del Megastore), con al centro una **teca**. In una sola delle prime tre è appeso il biglietto con la parola d'ordine del casinò (§3.11). L'aspetto definitivo e i suoni arrivano con la #294.
 - **Nella teca** c'è una **Leggendaria unica** (§7.5), una diversa per ognuna delle 5 stanze. Si ruba tenendo premuto **E** ("Ruba la carta dalla teca"), da vicino: è un furto **lento, 4 volte** quello di una bustina (3,2 s, meno con Mani veloci), e serve posto in tasca.
   - **Se lasci a metà** (molli, guardi altrove o ti allontani) **la teca suona**: il commesso più vicino ti corre incontro come con una telecamera (§4.4). Se ti raggiunge è 1 richiamo, se esci prima niente. La carta resta nella teca e si può riprovare. Vale anche per un tocco breve.
   - **Presa la carta, la teca resta vuota** fino al cambio città, anche potenziando il negozio.
@@ -2131,7 +2131,8 @@ Le carte **non** si salvano una per una: si salvano `set_id + indice + varianti 
 | `city/visual/cabinet.tscn` | la vetrinetta chiusa a chiave dei box (§3.6), con l'ingombro di uno scaffale | `Door`, `Door/Lock`, `BoxSpot0`…`BoxSpot3` |
 | `city/visual/box.tscn` | un box da 12 bustine, nella vetrinetta e in mano. `box.tres` è salvata nelle misure della bustina, così la confezione del set ci cade giusta, e la scala di `Mesh` la riporta alle sue | `Mesh`; sotto, `Trim` la fascia col bollino e `Trim/Count` la scritta «×12» |
 | `city/visual/key.tscn` | la chiave della vetrinetta | `Mesh` |
-| `city/visual/secret_room.tscn` | la stanza segreta (§3.10): pavimento, muri, teca, luce e gli indizi davanti allo scaffale; il varco nel muro lo taglia `SecretRoom` | `Room` (`Lamp`, `Case`), `Clues` (`Leak`) |
+| `city/visual/secret_room.tscn` | la stanza segreta (§3.10): pavimento, muri, teca, luce e gli indizi davanti allo scaffale; il varco nel muro lo taglia `SecretRoom` | `Room` (`Lamp`, `Case`, `Note` il biglietto del casinò), `Clues` (`Leak`) |
+| `city/visual/casino.tscn` | il casinò nascosto (§3.11), con modelli provvisori: vicolo, porta con lo spioncino, scala e locale sotto terra; origine a terra al centro della porta, il vicolo va verso +Z | `Alley/Lit` la luce accesa quando è aperto; `Door` (il perno è sul cardine), `Door/Hatch`, `Door/Eyes`; `Bubble` la battuta; `Room` scala e locale, con `RouletteSpot` e `BlackjackSpot` dove vanno i tavoli e `Bouncer` |
 | `city/visual/key_spot_*.tscn` | i nascondigli della chiave: cassa, giacca, vaso, cassetto, zerbino | `KeySpot` |
 | `home/visual/chute.tscn` | lo Scivolo con la sua collisione | — |
 | `home/visual/sign.tscn` | il Cartello APERTO/CHIUSO, con le due facce ai lati della vetrina | `Inside`, `Outside` (le scritte che cambia il codice) |
@@ -2243,6 +2244,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Moltiplicatori dei set per livello del negozio (§7.1) e curva di bilanciamento verso la villa (§8.1).
 - Sbustatori comprati una volta, tutti uguali, con la loro scrivania, nessuno stipendio; scala di velocità poi bracci meccanici (§6.5, §9.6).
 - Leggendarie uniche: 5 carte fuori dai set, una per stanza segreta, da 250 €. Furto lento dalla teca; lasciarlo a metà fa suonare l'allarme. Pagina speciale nell'Album che non si completa; il Duplicatore non le copia (§7.5).
+- Casinò sotto la Via delle fumetterie, solo di sera: una porta in un vicolo e una parola d'ordine, scritta su un biglietto in una delle prime 3 stanze segrete; trovata una volta vale in ogni città (§3.11).
 - Passanti in strada, 1 su 4 con una bustina o una carta che sporge: si sfila da dietro mentre camminano, nessuno ti becca, la sera hanno le tasche vuote (§3.9).
 - Stanze segrete: 5 negozi per città scelti a caso, uno tra i primi 2; dal livello 2 e restano potenziando. Si aprono con una leva camuffata da bustina; se ti vedono vale come un furto e il passaggio resta chiuso (§3.10).
 - Casinò nascosto con roulette e blackjack veri: si puntano carte, mai soldi. Niente classificazione ufficiale per età: il gioco esce su Steam, che non la chiede; si compila comunque il suo questionario (fonti e rischi in `docs/eta-consigliata.md`, #288).

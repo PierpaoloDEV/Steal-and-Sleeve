@@ -67,3 +67,12 @@ func _inside(mesh: MeshInstance3D, box: AABB) -> PackedVector3Array:
 			if out.size() == 3:
 				break
 	return out
+
+
+## Il casinò sta sotto terra (§3.11): lo sfondo non passa sopra la sua scala.
+func test_the_backdrop_leaves_the_casino_free(city: int, test_parameters := [[1], [2], [3], [4]]) -> void:
+	var hill := _hill(city)
+	Casino.dig(hill)
+	for mesh: MeshInstance3D in hill.find_children("*", "MeshInstance3D", true, false):
+		assert_array(_inside(mesh, Casino.DUG.grow(-0.05))).override_failure_message(
+				"città %d: %s" % [city, mesh.name]).is_empty()

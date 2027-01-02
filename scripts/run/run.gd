@@ -20,6 +20,8 @@ const CROSS_STREET_BACKROOMS: Array[int] = [5, 6]
 const SECRET_ROOM_BANDS: Array[Vector2i] = [Vector2i(0, 1), Vector2i(2, 4), Vector2i(5, 7), Vector2i(8, 13),
 		Vector2i(14, 19)]
 const SECRET_ROOM_FROM := 2
+## In quante stanze segrete, dalla prima fascia, può stare il biglietto con la parola d'ordine del casinò (§3.11).
+const PASSWORD_ROOMS := 3
 
 ## Le fasi della giornata (§2): di giorno i negozi sono aperti e l'orologio corre; a tempo
 ## scaduto chiudono e hai `HOMECOMING_TICKS` per rientrare; la sera non ha timer.
@@ -64,6 +66,8 @@ var fair: RunShop = null
 var cross_street_days: Array[int] = [0, 0]
 ## Il nastro con i palloncini di ogni traversa è già stato spezzato.
 var ribbons_cut: Array[bool] = [false, false]
+## Hai letto la parola d'ordine del casinò (§3.11): vale per sempre, anche nelle città dopo.
+var casino_password := false
 ## Le bustine afferrate per comprarle (SPEC §3.5 A), non ancora pagate, nell'ordine in cui
 ## sono state prese: tutte dello stesso negozio, dove si pagano e dove tornano. Se ne porta una
 ## per volta, dieci col Carrello della spesa (§9.1); con qualcosa in mano non si ruba.
@@ -282,6 +286,7 @@ func next_city(change: CityChange) -> Run:
 	next.album = album
 	next.deeds = deeds.duplicate()
 	next.credits_seen = credits_seen
+	next.casino_password = casino_password
 	next.first_day = first_day
 	next.past_days = past_days + day
 	next.past_stolen = past_stolen + stats.packs_stolen
@@ -1834,6 +1839,36 @@ func _return_uniques(only := -1) -> void:
 			shop_at(homes[card.index]).unique_taken = false
 
 
+# --- il casinò nascosto (§3.11) -----------------------------------------------------------
+
+## Il negozio che ha nella stanza segreta il biglietto con la parola d'ordine: uno delle prime
+## `PASSWORD_ROOMS` fasce, sempre lo stesso in questa città. Anche se non l'hai ancora aperto.
+func password_shop() -> int:
+	return secret_shops()[posmod(hash([game_seed, city, "casino password"]), PASSWORD_ROOMS)]
+
+
+## Se si può leggere adesso il biglietto nella stanza segreta del negozio `shop`. Leggerlo non è un furto.
+func can_read_password(shop: int) -> bool:
+	return not casino_password and shop == password_shop() and has_secret_room(shop) and shop_at(shop).secret_open
+
+
+## Letto il biglietto. False, senza cambiare niente, se non si può.
+func read_password(shop: int) -> bool:
+	if not can_read_password(shop):
+		return false
+	casino_password = true
+	return true
+
+
+## Il casinò apre solo di sera, da quando c'è la Via delle fumetterie.
+func is_casino_open() -> bool:
+	return is_evening() and is_cross_street_open(CrossStreets.COMICS)
+
+
+func can_enter_casino() -> bool:
+	return is_casino_open() and casino_password
+
+
 ## Se il box al posto `spot` del negozio `shop` si può prendere adesso: la vetrinetta è aperta e
 ## c'è posto in mano, nel Carrello o nel Borsone.
 func can_take_box(shop: int, spot: int) -> bool:
@@ -2202,6 +2237,7 @@ func to_dict() -> Dictionary:
 		"fair": fair.to_dict() if fair != null else null,
 		"cross_street_days": cross_street_days.duplicate(),
 		"ribbons_cut": ribbons_cut.duplicate(),
+		"casino_password": casino_password,
 		"held_items": held_items.map(func(h: HeldItem) -> Dictionary: return h.to_dict()),
 		"cart_paid": cart_paid.map(func(p: Pack) -> Dictionary: return p.to_dict()),
 		"boxes": boxes.map(func(c: CarriedBox) -> Dictionary: return c.to_dict()),
@@ -2393,6 +2429,9 @@ static func from_dict(source: Variant) -> Run:
 		shop.shop_name = RunShop.name_for(run.shops.size())
 		run.shops.append(shop)
 	run._read_cross_streets(data)
+	# Il casinò è arrivato dopo: nei salvataggi di prima la parola d'ordine è da trovare.
+	if data.optional("casino_password") != null:
+		run.casino_password = data.boolean("casino_password")
 	# La Banda è arrivata dopo: i salvataggi di prima non hanno colpi in corso.
 	run.gang = Gang.from_list(data, _optional_list(data, "gang"), run.shops)
 	# Corriere e droni sono arrivati dopo: nei salvataggi di prima sono tutti lì con te.

@@ -23,10 +23,11 @@ func after_test() -> void:
 
 
 ## Un negozio di livello `level` con la stanza segreta, e il giocatore fuori dalla porta.
-func _open(level := 2, found_open := false) -> void:
+func _open(level := 2, found_open := false, note_room := -1) -> void:
 	var data := ShopData.for_level(level)
 	_run = Run.new()
-	while _run.secret_shops()[0] != 0:
+	# `note_room`: 1 col biglietto del casinò, 0 senza, -1 come capita.
+	while _run.secret_shops()[0] != 0 or (note_room >= 0 and (_run.password_shop() == 0) != (note_room == 1)):
 		_run.game_seed += 1
 	var root: Node3D = auto_free(Node3D.new())
 	_shop = SHOP_SCENE.instantiate()
@@ -296,3 +297,25 @@ func test_an_interrupted_lever_rings_nothing() -> void:
 	await _hold(0.2)
 	assert_object(_shop.alarm_clerk).is_null()
 	assert_bool(_run.shops[0].secret_open).is_false()
+
+
+## Il biglietto del casinò (§3.11): in una stanza sola per città, si legge con E e non è un furto.
+func test_the_note_with_the_password_is_read_not_stolen() -> void:
+	await _open(2, true, 1)
+	var note := _shop.secret.note_body()
+	var read := note.get_node("Interactable") as Interactable
+	assert_bool(note.visible).is_true()
+	assert_bool(read.enabled).is_true()
+	assert_bool(read.is_theft).is_false()
+	assert_str(_shop.secret.note_text()).contains(tr("COMICS_STREET")).contains(tr("CASINO_PASSWORD"))
+	read.interact(_player)
+	assert_bool(_run.casino_password).is_true()
+	assert_bool(read.enabled).is_false()
+	# Resta appeso, per chi se la dimentica.
+	assert_bool(note.visible).is_true()
+
+
+func test_the_other_rooms_have_no_note() -> void:
+	await _open(2, true, 0)
+	assert_bool(_shop.secret.note_body().visible).is_false()
+	assert_bool((_shop.secret.note_body().get_node("Interactable") as Interactable).enabled).is_false()

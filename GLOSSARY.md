@@ -154,6 +154,14 @@ _Evita_: vetrinetta (che è quella dei **Box**), espositore
 La finta **Bustina** su uno scaffale che apre il passaggio di una **Stanza segreta**.
 _Evita_: pulsante, interruttore
 
+**Casinò**:
+Il locale sotto la Via delle fumetterie dove si puntano le **Carte**; si entra di sera da una porta in un vicolo, con la **Parola d'ordine**.
+_Evita_: bisca, sala giochi, asta illegale (che è un'altra cosa)
+
+**Parola d'ordine**:
+La frase che apre la porta del **Casinò**, scritta su un biglietto in una **Stanza segreta**.
+_Evita_: password, codice
+
 **Lotto**:
 Il posto lungo una via dove sta o starà un **Negozio**; ha una larghezza fissa e il **Negozio** cresce al suo interno.
 _Evita_: slot, terreno, parcella

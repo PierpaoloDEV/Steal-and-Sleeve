@@ -144,6 +144,8 @@ const NAMED := {
 	"res://scenes/home/visual/trophy_island.tscn": ["Words"],
 	"res://scenes/home/visual/deed_frame.tscn": ["Words"],
 	"res://scenes/city/visual/street_grate.tscn": ["Body/Shape", "Words"],
+	"res://scenes/city/visual/casino.tscn": ["Alley/Lit", "Door/Hatch", "Door/Eyes", "Door/Shape", "Bubble",
+			"Room/RouletteSpot", "Room/BlackjackSpot", "Room/Bouncer/Model"],
 	"res://scenes/city/visual/comics_street.tscn": ["Roadworks/Grate", "Passage", "Sign", "Beyond"],
 	"res://scenes/city/visual/gallery_street.tscn": ["Roadworks/Grate", "Passage", "Sign", "Beyond",
 			"Beyond/FairPoster"],

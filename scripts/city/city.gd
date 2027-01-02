@@ -390,7 +390,7 @@ func _update_place() -> void:
 	var shop := shop_with_player()
 	if your_shop.contains(at):
 		lighting.place = CityLighting.Place.YOUR_SHOP
-	elif shop != null or hardware.contains(at):
+	elif shop != null or hardware.contains(at) or casino().contains(at):
 		lighting.place = CityLighting.Place.SHOP
 	else:
 		lighting.place = CityLighting.Place.STREET
@@ -974,9 +974,14 @@ func all_shops() -> Array[Shop]:
 	return out
 
 
-## Se `point` è per strada: fuori dai negozi, dalla Ferramenta e dal tuo negozio.
+## Il casinò nascosto in fondo alla Via delle fumetterie (§3.11).
+func casino() -> Casino:
+	return cross_streets[Run.CrossStreets.COMICS].casino
+
+
+## Se `point` è per strada: fuori dai negozi, dalla Ferramenta, dal casinò e dal tuo negozio.
 func is_on_street(point: Vector3) -> bool:
-	return not your_shop.contains(point) and not hardware.contains(point) \
+	return not your_shop.contains(point) and not hardware.contains(point) and not casino().contains(point) \
 			and not all_shops().any(func(shop: Shop) -> bool: return shop.contains(point))
 
 
@@ -1229,6 +1234,7 @@ func _build_scenery() -> void:
 		_swap(scenery.get_node("Edges/Gate"), theme.gate)
 		_swap(scenery.get_node("Hill"), theme.goal)
 	add_child(scenery)
+	Casino.dig(scenery.get_node("Hill"))
 	villa = scenery.get_node("Hill/Villa")
 	_sale_words = scenery.get_node("Hill/SaleSign/Words")
 	gate = VillaGate.new()
