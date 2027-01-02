@@ -67,7 +67,8 @@ func _process(_delta: float) -> void:
 		return
 	turn_to(City.street_at(player.global_position))
 	var ahead := -player.global_basis.z
-	_arrow.position = to_map(player.global_position)
+	# In fondo al casinò (§3.11) saresti fuori dal foglietto: la freccetta si ferma sul bordo.
+	_arrow.position = to_map(player.global_position).clamp(Vector2.ONE * ARROW, CARD - Vector2.ONE * ARROW)
 	_arrow.rotation = Vector2(ahead.x, ahead.z).angle()
 
 

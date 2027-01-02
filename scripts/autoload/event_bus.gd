@@ -37,6 +37,9 @@ signal cabinet_opened(shop: int, picked: bool)
 ## Il passaggio della stanza segreta del negozio `shop` si sta aprendo.
 @warning_ignore("unused_signal")
 signal secret_opened(shop: int)
+## Letto il biglietto con la parola d'ordine del casinò (§3.11).
+@warning_ignore("unused_signal")
+signal password_read
 ## Il giocatore è entrato nel negozio `shop` (l'HUD mostra i richiami di quel negozio).
 @warning_ignore("unused_signal")
 signal shop_entered(shop: int)

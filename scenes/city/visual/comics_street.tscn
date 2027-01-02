@@ -26,10 +26,17 @@ albedo_color = Color(0.878, 0.753, 0.478, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_46"]
 material = SubResource("StandardMaterial3D_45")
-size = Vector3(90, 9, 8)
+size = Vector3(47.85, 9, 8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_47"]
-size = Vector3(90, 9, 8)
+size = Vector3(47.85, 9, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_48"]
+material = SubResource("StandardMaterial3D_45")
+size = Vector3(40, 9, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_49"]
+size = Vector3(40, 9, 8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_72"]
 size = Vector3(2.4, 2.1, 1.2)
@@ -84,13 +91,27 @@ mesh = SubResource("BoxMesh_44")
 shape = SubResource("BoxShape3D_42")
 
 [node name="EndRow" type="StaticBody3D" parent="Beyond"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 4.5, -125.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.925, 4.5, -125.5)
 
 [node name="Mesh" type="MeshInstance3D" parent="Beyond/EndRow"]
 mesh = SubResource("BoxMesh_46")
 
 [node name="Shape" type="CollisionShape3D" parent="Beyond/EndRow"]
 shape = SubResource("BoxShape3D_47")
+
+[node name="EndRow2" type="StaticBody3D" parent="Beyond"]
+editor_description = "Tra questo e EndRow c'è il vicolo del casinò (§3.11), largo 2,15 m."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87, 4.5, -125.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Beyond/EndRow2"]
+mesh = SubResource("BoxMesh_48")
+
+[node name="Shape" type="CollisionShape3D" parent="Beyond/EndRow2"]
+shape = SubResource("BoxShape3D_49")
+
+[node name="Mural" parent="Beyond" index="2"]
+editor_description = "Più piccolo del modello e spostato a sinistra: a destra resta l'imbocco del vicolo."
+transform = Transform3D(0.76, 0, 0, 0, 0.76, 0, 0, 0, 0.76, 13.78, 0, -29.16)
 
 [node name="Newsstand1" type="Node3D" parent="Beyond"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 58.2, 0, -118.6)

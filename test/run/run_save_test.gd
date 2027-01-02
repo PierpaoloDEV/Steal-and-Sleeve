@@ -96,14 +96,15 @@ func test_damaged_data_gives_no_run() -> void:
 	# e per la Banda (gang_test), per il sacco dell'Aspiratore (run_vacuum_test) , per Corriere
 	# e droni (couriers_test), per le traverse (cross_streets_test) e per statistiche e Rogiti (villa_test)
 	# e per la Notorietà (city_change_test) e per le Polaroid (polaroids_test)
-	# e per i traguardi (achievements_test).
+	# e per i traguardi (achievements_test) e per la parola d'ordine del casinò (casino_test).
 	var optional := ["tray", "bundle", "album", "sleight_level", "fleet",
 			"vehicle_income_since_report", "sets_completed_since_report", "backroom_level",
 			"upgrades", "news_level", "held_items", "cart_paid", "supplies", "disguise_used_today",
 			"first_day", "pocket_cards", "parts", "layout", "sorter_memory",
 			"boxes", "key_shop", "deposit_boxes", "boxes_home_today", "your_shop",
 			"last_auction_day", "grenades_used_today", "gang", "bag_boxes", "couriers",
-			"cross_street_days", "stats", "prestige", "polaroids", "achievements"]
+			"cross_street_days", "stats", "prestige", "polaroids", "achievements",
+			"casino_password"]
 	for key in good.keys():
 		if good[key] == null or key in optional:
 			continue

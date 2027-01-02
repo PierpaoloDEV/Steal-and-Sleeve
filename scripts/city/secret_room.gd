@@ -49,6 +49,7 @@ var _card: Card
 var _card_view: MeshInstance3D
 var _take: Interactable
 var _alarm: AudioStreamPlayer3D
+var _read: Interactable
 
 
 ## Quale scaffale nasconde il varco: uno del muro di fondo al piano terra, non agli estremi.
@@ -70,6 +71,7 @@ func setup(shop: Shop, p_shelf: int, model: Node3D) -> void:
 	_open_wall()
 	_build_lever()
 	_build_case()
+	_build_note()
 	_open = _shop.run.shop_at(_shop.index).secret_open
 	if _open:
 		_model.position = _home + PUSH + SLIDE
@@ -79,7 +81,7 @@ func setup(shop: Shop, p_shelf: int, model: Node3D) -> void:
 ## Quello che cambia qui: il negozio lo guarda per sapere quando rimettersi in pari.
 func state() -> Array:
 	var here := _shop.run.shop_at(_shop.index)
-	return [here.secret_found, here.secret_open, here.unique_taken]
+	return [here.secret_found, here.secret_open, here.unique_taken, _shop.run.casino_password]
 
 
 func lever_body() -> StaticBody3D:
@@ -124,6 +126,7 @@ func sync() -> void:
 	pull.hold_seconds = Perks.steal_seconds(run)
 	pull.prompt_key = "OPEN_SECRET" if here.secret_found else "STEAL"
 	_sync_case()
+	_read.enabled = run.can_read_password(_shop.index)
 	if here.secret_open == _open:
 		return
 	_open = here.secret_open
@@ -215,6 +218,38 @@ func _on_art_ready(key: String) -> void:
 
 func _on_taken(_by: Node) -> void:
 	_shop.run.steal_unique(_shop.index)
+	_shop.refresh()
+
+
+## Il biglietto con la parola d'ordine del casinò (§3.11), solo nella stanza che ce l'ha. Letto una volta resta
+## lì, per chi se la dimentica.
+func _build_note() -> void:
+	var note := note_body()
+	_read = Interactable.new()
+	_read.name = "Interactable"
+	_read.prompt_key = "READ_NOTE"
+	_read.by_hand = true
+	_read.enabled = _shop.run.can_read_password(_shop.index)
+	_read.interacted.connect(_on_read)
+	note.add_child(_read)
+	var here := _shop.run.password_shop() == _shop.index
+	note.visible = here
+	(note.get_node("Shape") as CollisionShape3D).disabled = not here
+	(note.get_node("Words") as Label3D).text = note_text()
+
+
+func note_body() -> StaticBody3D:
+	return _scene.get_node("Room/Note")
+
+
+## Quello che c'è scritto sul biglietto: dove bussare, quando e la parola d'ordine.
+func note_text() -> String:
+	return tr("CASINO_NOTE") % [tr("COMICS_STREET"), tr("CASINO_PASSWORD")]
+
+
+func _on_read(_by: Node) -> void:
+	if _shop.run.read_password(_shop.index):
+		EventBus.password_read.emit()
 	_shop.refresh()
 
 

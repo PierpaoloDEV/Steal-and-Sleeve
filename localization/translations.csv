@@ -207,6 +207,14 @@ STEAL_TABLE_PACK,Ruba la bustina dal tavolo,Steal the pack from the table,Robar 
 STEAL_TABLE_CARD,Ruba la carta dal tavolo,Steal the card from the table,Robar la carta de la mesa,Voler la carte sur la table,Karte vom Tisch klauen,Roubar a carta da mesa
 STEAL_KEY,Ruba la chiave,Steal the key,Robar la llave,Voler la clé,Schlüssel klauen,Roubar a chave
 STEAL_UNIQUE,Ruba la carta dalla teca,Steal the card from the case,Robar la carta de la vitrina,Voler la carte dans la vitrine,Karte aus der Vitrine klauen,Roubar a carta da vitrine
+READ_NOTE,Leggi il biglietto,Read the note,Lee la nota,Lire le mot,Zettel lesen,Ler o bilhete
+CASINO_NOTE,"%s, in fondo, dietro l'edicola. Solo di sera. Bussa e di': «%s»","%s, at the far end, behind the newsstand. Evenings only. Knock and say: “%s”","%s, al fondo, detrás del quiosco. Solo de noche. Llama y di: «%s»","%s, tout au fond, derrière le kiosque. Le soir seulement. Frappe et dis : « %s »","%s, ganz hinten, hinter dem Kiosk. Nur abends. Klopf an und sag: „%s“","%s, no fundo, atrás da banca. Só à noite. Bata e diga: “%s”"
+CASINO_PASSWORD,Mai rubato niente,Never stole a thing,Nunca he robado nada,Jamais rien volé,Noch nie was geklaut,Nunca roubei nada
+CASINO_KNOCK,Bussa,Knock,Llamar a la puerta,Frapper,Anklopfen,Bater na porta
+CASINO_ASK,Parola d'ordine?,Password?,¿Contraseña?,Mot de passe ?,Passwort?,Senha?
+CASINO_WELCOME,Prego. Giù per le scale.,Come in. Down the stairs.,Adelante. Baja las escaleras.,Entrez. En bas de l'escalier.,Herein. Die Treppe runter.,Entre. Desça a escada.
+CASINO_GO_AWAY,Allora hai sbagliato porta.,Then you've got the wrong door.,Entonces te has equivocado de puerta.,"Alors, vous vous trompez de porte.",Dann ist das die falsche Tür.,Então você errou de porta.
+CASINO_SHUT,Di giorno qui non c'è nessuno.,There's nobody here by day.,De día aquí no hay nadie.,"Le jour, il n'y a personne ici.",Tagsüber ist hier niemand.,De dia não tem ninguém aqui.
 OPEN_SECRET,Apri il passaggio,Open the passage,Abrir el pasadizo,Ouvrir le passage,Geheimgang öffnen,Abrir a passagem
 OPEN_CABINET,Apri la vetrinetta,Open the display case,Abrir la vitrina,Ouvrir la vitrine,Vitrine öffnen,Abrir a vitrine
 CABINET_LOCKED,Chiusa: serve la chiave,Locked: you need the key,Cerrada: hace falta la llave,Fermée : il faut la clé,Verschlossen: Schlüssel fehlt,Trancada: precisa da chave
