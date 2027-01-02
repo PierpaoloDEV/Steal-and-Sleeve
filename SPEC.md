@@ -2223,6 +2223,7 @@ Le regole di aspetto (forme, bevel, budget di triangoli, colori, luce) sono nell
 - Sbustatori comprati una volta, tutti uguali, con la loro scrivania, nessuno stipendio; scala di velocità poi bracci meccanici (§6.5, §9.6).
 - Passanti in strada, 1 su 4 con una bustina o una carta che sporge: si sfila da dietro mentre camminano, nessuno ti becca, la sera hanno le tasche vuote (§3.9).
 - Stanze segrete: 5 negozi per città scelti a caso, uno tra i primi 2; dal livello 2 e restano potenziando. Si aprono con una leva camuffata da bustina; se ti vedono vale come un furto e il passaggio resta chiuso (§3.10).
+- Casinò nascosto con roulette e blackjack veri: si puntano carte, mai soldi. Niente classificazione ufficiale per età: il gioco esce su Steam, che non la chiede; si compila comunque il suo questionario (fonti e rischi in `docs/eta-consigliata.md`, #288).
 - 3 richiami per qualunque negozio, in tutto e non per commesso; anche il controllore ne dà 1 alla volta (§4.3).
 - Nessuna confisca: chi ti prende non ti toglie mai le bustine in tasca o nel sacco; torna sullo scaffale solo l'oggetto rubato che hai in mano, box compreso (§4.3).
 - Controllore: guarda sempre, giro fisso per la giornata. Telecamere: fanno scattare l'allarme e il commesso ti insegue; se ti raggiunge è 1 richiamo, se esci prima niente (§4.4).
